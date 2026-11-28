@@ -316,6 +316,23 @@ button,input,select{font-family:inherit}
 .it.fc{text-align:left;padding-top:14px}.it.fc .fcode{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.4px;background:#eef5ff;color:#2457a6;border-radius:999px;padding:3px 9px;margin-bottom:8px}
 .it.fc h3{margin:0}.it.fc p.fper{display:block!important;margin:3px 0 10px;font-size:.8rem;color:#5a6378;flex:1}.it.fc .fper small{font-size:.72rem}.it.fc .fper em{font-style:normal;color:#8a93a6}
 .it.fc .foot{text-align:left;align-items:flex-start}.it.fc .pr em{font-style:normal;font-size:.8rem;color:#8a93a6;font-family:'Nunito',sans-serif}
+/* design lift (28 Nov 2026): header in the tray's navy, the hub's washi waves behind the cards, yellow as the accent */
+@media screen{body{background:#FFF8EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23F59E0B' stroke-width='1.1' opacity='.13'%3E%3Cpath d='M0 40a20 20 0 0 1 40 0M8 40a12 12 0 0 1 24 0M16 40a4 4 0 0 1 8 0'/%3E%3Cpath d='M40 40a20 20 0 0 1 40 0M48 40a12 12 0 0 1 24 0M56 40a4 4 0 0 1 8 0'/%3E%3Cpath d='M-20 20a20 20 0 0 1 40 0M-12 20a12 12 0 0 1 24 0M-4 20a4 4 0 0 1 8 0'/%3E%3Cpath d='M20 20a20 20 0 0 1 40 0M28 20a12 12 0 0 1 24 0M36 20a4 4 0 0 1 8 0'/%3E%3Cpath d='M60 20a20 20 0 0 1 40 0M68 20a12 12 0 0 1 24 0M76 20a4 4 0 0 1 8 0'/%3E%3C/g%3E%3C/svg%3E")}}
+.top.toy{background:#1e2433!important;color:#fff;border-bottom:3px solid #ffd166!important;box-shadow:0 8px 24px -10px rgba(30,36,51,.45)!important}
+.top.toy h1{color:#fff!important}.top.toy .brand p{color:#c3c9d8!important}.top.toy .back{color:#7fe3cf!important}
+.top.toy .cur{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}.top.toy .cur button{color:#e6e9f2!important}
+.top.toy .cur button[aria-checked=true],.top.toy .cur button[aria-pressed=true],.top.toy .cur button.on{background:#facc15!important;color:#1e2433!important}
+.top.toy #reset,.top.toy .reset{background:transparent!important;color:#ffd166!important;border-color:rgba(255,209,102,.45)!important}
+.top.toy .mtabs{border-top:1px solid rgba(255,255,255,.08)!important}
+.top.toy .mtabs button{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.13)!important;color:#eef0f6!important;box-shadow:none!important}
+.top.toy .mtabs button[aria-selected=true]{background:#facc15!important;border-color:#facc15!important;color:#1e2433!important;box-shadow:0 4px 14px -4px rgba(250,204,21,.55)!important}
+.top.toy .mtabs button i.tp{background:rgba(255,209,102,.14)!important;color:#ffd166!important}
+.top.toy .mtabs button[aria-selected=true] i.tp{background:#1e2433!important;color:#ffd166!important}
+.top.toy .mtabs button[data-tab=review]{background:rgba(52,211,153,.14)!important;border-color:rgba(52,211,153,.4)!important;color:#a7f3d0!important}.top.toy .mtabs button[data-tab=review] i.tp{background:rgba(52,211,153,.18)!important;color:#a7f3d0!important}
+.top.toy .mtabs button[data-tab=review][aria-selected=true]{background:#34d399!important;color:#06210f!important}
+.top.toy .mtabs button[data-tab=book]{background:#E94560!important;border-color:#E94560!important;color:#fff!important}
+.it{border:1px solid #f1e8d6!important;box-shadow:0 10px 28px -18px rgba(30,36,51,.35)!important}.it.on{border-color:#f59e0b!important;box-shadow:0 0 0 3px #fde68a,0 14px 30px -16px rgba(245,158,11,.4)!important}
+.fday,.extra .row,.extra .prow{background:rgba(255,255,255,.92)}}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
