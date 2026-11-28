@@ -254,6 +254,7 @@ async function sendWords(req, res, b, email, country, origin) {
 // partner links are fixed below (the same Sub IDs as the page; w86 checks they match).
 const BUDGET_LINKS = [
   ['flights', 'Flights', 'Search flights', 'https://aviasales.tpo.lu/E6VxsbuE'],
+  ['hotels', 'Hotels (book early)', 'Compare hotel prices', 'https://www.trip.com/t/EcsTc1Ml6U2'],
   ['jrpass', 'Japan Rail Pass', 'Check today\'s price and book', 'https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass'],
   ['shinkansen', 'Shinkansen tickets', 'Book Shinkansen tickets online', 'https://www.japan-bullettrain.com/?via=packsmart'],
   ['subway', 'Tokyo Subway Ticket', 'Check today\'s price and book', 'https://www.getyourguide.com/s/?q=tokyo%20subway%20ticket&partner_id=D7IXONS&cmp=ps-budget-subway'],
@@ -282,11 +283,11 @@ async function sendBudget(req, res, b, email, country, origin) {
   const who = [ad + ' adult' + (ad > 1 ? 's' : ''), ch ? ch + ' child' + (ch > 1 ? 'ren' : '') : '', inf ? inf + ' under 6' : ''].filter(Boolean).join(', ');
   const trip = who + ' · ' + nights + ' night' + (nights > 1 ? 's' : '') + (areas.length ? ' (' + areas.join(', ') + ')' : '');
   const kan = n('nk') + n('no'), jr = P.jr === '1';
-  const want = ['flights'].concat(jr ? ['jrpass'] : [], n('nt') && kan && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
+  const want = ['flights', 'hotels'].concat(jr ? ['jrpass'] : [], n('nt') && kan && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
   const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map(l =>
     '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(l[1]) + '</div>' +
     '<a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a></td></tr>').join('');
-  const plain = ['Hotels: book early, with your usual booking site'];
+  const plain = [];
   const tips = false;
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
@@ -304,7 +305,7 @@ async function sendBudget(req, res, b, email, country, origin) {
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = 'Your Japan trip budget\n' + trip + '\n\nYour estimated budget: ' + total + '\n\nOpen your budget: ' + open + '\n\nTo book:\n' +
-    plain.map(t => '- ' + t).join('\n') + '\n' + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + l[1] + ': ' + l[3]).join('\n');
+    (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + l[1] + ': ' + l[3]).join('\n');
   let step = 'connect';
   try {
     const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
