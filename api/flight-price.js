@@ -10,7 +10,7 @@ const ORIGINS = new Set([
   'BOM', 'DEL', 'BLR', 'MAA', 'HYD', 'CCU', 'CMB', 'KTM', 'DAC',
   'SYD', 'MEL', 'BNE', 'PER', 'AKL',
   'DXB', 'AUH', 'DOH', 'RUH', 'IST',
-  'LON', 'PAR', 'FRA', 'MUC', 'BER', 'AMS', 'ZRH', 'VIE', 'MAD', 'BCN', 'ROM', 'MIL', 'HEL', 'WAW',
+  'LON', 'PAR', 'FRA', 'MUC', 'BER', 'AMS', 'ZRH', 'VIE', 'MAD', 'BCN', 'ROM', 'MIL', 'HEL', 'WAW', 'MOW',
   'LAX', 'SFO', 'SEA', 'NYC', 'CHI', 'HNL', 'YVR', 'YTO',
 ]);
 const DESTS = new Set(['TYO', 'OSA', 'SPK']);   // Tokyo (Narita and Haneda), Osaka (Kansai), Sapporo (New Chitose)
