@@ -79,7 +79,8 @@ DATA = {
     "harrypotter": {"usd": 43, "src": "Warner Bros. Studio Tour Tokyo, The Making of Harry Potter: from US$43 a person on a ticket seller's listing (the price on our Japan guide), not the official price; date and time are fixed when you book", "checked": "28 Nov 2026"},
     # Ticket sellers' "from" prices as shown on our own Japan guides (partner tiles, checked 14 to 18 Nov 2026), in US$.
     "tours": {"kn": 51, "fh": 56, "pv": 309, "su": 107, "src": "a ticket seller's from-price as shown on our Japan guides (checked 14 to 18 Nov 2026), not an official price; it changes by date"},
-    "sim": {"a": 3500, "src": "Travel SIM card, data only: from 3,500 yen before tax (3 GB a day on docomo, or unlimited on au), the provider's price as shown on our Japan guide", "checked": "28 Nov 2026"},
+    "sim": {"a": 3850, "src": "Travel SIM card, data only: from 3,850 yen including tax (3,500 yen before tax), the provider's own plans page", "checked": "28 Nov 2026"},
+    "wifi": {"day": 329, "src": "Pocket Wi-Fi: from 329 yen a day including tax (299 yen before tax), the provider's own plans page; the total depends on your dates", "checked": "28 Nov 2026"},
     "usj": {"a": 8400, "src": "Universal Studios Japan 1 Day Studio Pass: adult from 8,400 yen incl. tax; prices vary by date", "url": "https://www.usj.co.jp/web/en/us", "checked": "28 Nov 2026"},
     "shibuyasky": {"lo": 2700, "hi": 3400, "c": 1200, "src": "Shibuya Sky: 12 and over 2,700 yen before 15:00, 3,400 yen from 15:00 (web); children 1,200 yen at the counter on the day; under 6 free", "url": "https://www.shibuya-scramble-square.com/sky/", "checked": "28 Nov 2026"},
     "skytree": {"alo": 1800, "ahi": 3000, "clo": 900, "chi": 1500, "src": "Tokyo Skytree: 15 and over from 1,800 yen (Tembo Deck) to from 3,000 yen (both decks); 6 to 14 from 900 to 1,500 yen; 5 and under free", "url": "https://www.tokyo-skytree.jp/en/", "checked": "28 Nov 2026"},
@@ -764,8 +765,8 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(S.nt&&kan&&!jrp){var SH=shin(),sk=SH.sk,rides=SH.rides,bl=SH.lo,bh=SH.hi;lo+=bl;hi+=bh;
   G.rail+=line('Shinkansen Tokyo ⇄ '+(S.nk?'Kyoto':'Shin-Osaka')+': '+rides+' ride'+(rides>1?'s':'')+' each',y(bl)+'–'+y(bh),'<small>'+esc(sk.src)+', checked '+sk.checked+(inf?'; under 6 free on a lap':'')+''+reg(sk)+'</small>'+bk('shinkansen'));}
  if(S.nt&&kan&&jrp)G.rail+=line('Shinkansen Tokyo ⇄ Kyoto','with the pass','<small>The Japan Rail Pass covers Hikari and Kodama trains; Nozomi needs an extra ticket (4,960 yen per ride between Tokyo and Kyoto, japanrailpass.net, checked 24 Nov 2026).</small>');
- if(S.sm){var smv=D.sim.a*ad;sum+=smv;G.pre+=line('Travel SIM card: '+ad+' × from '+y(D.sim.a)+' before tax','from '+y(smv),'<small>'+esc(D.sim.src)+', checked '+D.sim.checked+'; one per adult and teen</small>'+sak('sim','Get a travel SIM'));}
- if(S.wf)G.pre+=line('Pocket Wi-Fi for the group','<span class="np">not priced yet</span>','<small>the price depends on your dates; one device for every phone</small>'+sak('wifi','Rent a pocket Wi-Fi'));
+ if(S.sm){var smv=D.sim.a*ad;sum+=smv;G.pre+=line('Travel SIM card: '+ad+' × from '+y(D.sim.a),'from '+y(smv),'<small>'+esc(D.sim.src)+', checked '+D.sim.checked+'; one per adult and teen</small>'+sak('sim','Get a travel SIM'));}
+ var wdays=S.nt+S.nk+S.no+S.nh+1;if(S.wf){var wfv=D.wifi.day*wdays;sum+=wfv;G.pre+=line('Pocket Wi-Fi for the group: 1 device × '+wdays+' days × from '+y(D.wifi.day),'from '+y(wfv),'<small>'+esc(D.wifi.src)+', checked '+D.wifi.checked+'; one device for every phone</small>'+sak('wifi','Rent a pocket Wi-Fi'));}
  var tx=D.tax.each*ppl;sum+=tx;G.pre+=line('Departure tax: '+ppl+' × '+y(D.tax.each),y(tx),'<small>JNTO, checked '+CH+'; check JNTO for who is exempt'+reg(D.tax)+'</small>');
  // the reader's own numbers
  var hs=document.getElementById('hstyle').value,fs=document.getElementById('fstyle').value,H=D.hotelStyles[hs],F=D.foodStyles[fs];
@@ -991,8 +992,8 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='hp'){var hq2=Math.round(D.harrypotter.usd*D.usdJpy/100)*100*g.ad;return {n:S.hp,label:'Adults and teens, from',pr:[hq2,hq2]};}
  if(k==='kn'||k==='fh'||k==='su'){var tv=usdY(D.tours[k])*(g.ad+g.ch);return {n:S[k],label:(g.ad+g.ch)+' people, from',pr:[tv,tv]};}
  if(k==='pv'){var pcn=g.cars,pvv=usdY(D.tours.pv)*pcn;return {n:S.pv,label:pcn+' car'+(pcn>1?'s':'')+', from',pr:[pvv,pvv]};}
- if(k==='sm'){var smn=D.sim.a*g.ad;return {n:S.sm,label:g.ad+' SIM'+(g.ad>1?'s':'')+', from, before tax',pr:[smn,smn]};}
- if(k==='wf')return {n:S.wf,label:'One device for the group',pr:null,note:'price depends on your dates'};
+ if(k==='sm'){var smn=D.sim.a*g.ad;return {n:S.sm,label:g.ad+' SIM'+(g.ad>1?'s':'')+', from',pr:[smn,smn]};}
+ if(k==='wf'){var wv=D.wifi.day*g.days;return {n:S.wf,label:'1 device, '+g.days+' days, from',pr:[wv,wv]};}
  if(k==='sh'){var SH=shin();if(!SH.on)return {n:0,off:1,label:'Add Tokyo and Kyoto or Osaka nights',pr:null};if(SH.jr)return {n:1,fixed:1,label:'Covered by your rail pass',pr:null,note:'Nozomi trains cost extra'};return {n:1,fixed:1,label:'Tokyo ⇄ '+SH.to+', '+SH.rides+' ride'+(SH.rides>1?'s':'')+' each',pr:[SH.lo,SH.hi]};}
  if(k==='tl'){var tn2=g.ad+g.ch;return {n:S.tl,label:'Group, rough guide',pr:[D.teamlab.lo*tn2,D.teamlab.hi*tn2]};}
  if(k==='sk')return {n:S.sk,label:'Group, web tickets',pr:[D.shibuyasky.lo*g.ad+D.shibuyasky.c*g.ch,D.shibuyasky.hi*g.ad+D.shibuyasky.c*g.ch]};
