@@ -305,7 +305,7 @@ button,input,select{font-family:inherit}
 .it.tapc .tags{padding:0 30px}
 .fday{padding:2px 0 0}.fdh{margin:2px 0 6px;font-weight:700;font-size:.92rem;color:#1e2433}.fdh small{display:block;font-weight:600;font-size:.74rem;color:#8a93a6}
 .fdr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f3eee2}.fde{font-size:1.1rem;width:22px;text-align:center}.fdr div{flex:1;min-width:0}.fdr b{font-size:.86rem;margin-right:4px}.fdr small{display:inline}.fdr small{display:block;font-size:.74rem;color:#5a6378;line-height:1.25}
-.fdp{font-family:'Fredoka',sans-serif;font-weight:700;color:#d97706;white-space:nowrap;font-size:.95rem}.fdn{margin:6px 0 0;font-size:.74rem;color:#8a93a6;line-height:1.4}
+.fdp{font-family:'Fredoka',sans-serif;font-weight:700;color:#d97706;white-space:nowrap;font-size:.95rem}.fdr.off{opacity:.5}.fdn{margin:6px 0 0;font-size:.74rem;color:#8a93a6;line-height:1.4}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
@@ -358,7 +358,7 @@ button,input,select{font-family:inherit}
     <div class="filters"><div class="fchips" id="fchips"></div></div>
     <div class="extra" data-tab="trav"><div class="prow"><p class="lab">Quick group preset</p><div class="chips" data-g="who"></div></div><div class="seg" id="styles" hidden></div></div>
     <div class="extra" data-tab="stays">
-    <details class="info" id="hinfo"><summary>ⓘ How we price this</summary><p class="hint" id="hhint"></p></details>
+    <div class="fday" id="sday"></div><details class="info" id="hinfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="hhint"></p></details>
     <div class="row" id="hrooms" hidden><label>Rooms<small>most Japanese rooms sleep 2</small></label><div class="step" data-k="rm"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>2</output><button type="button" data-d="1" aria-label="More">+</button></div></div>
     <div class="row" id="hown" hidden><label for="hotel">Your hotel per night<small>all rooms together</small></label><input type="number" id="hotel" inputmode="numeric" min="0" step="1000" placeholder="e.g. 25000"></div>
     </div>
@@ -455,7 +455,13 @@ dep.addEventListener('change',function(){dep.dataset.set='1';calc();});
 [way,document.getElementById('jr'),document.getElementById('zoo'),document.getElementById('sanrio')].forEach(function(x){x.addEventListener('change',calc);});
 ['hotel','food','fly'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
 function styleUI(){var hs=document.getElementById('hstyle').value,fs=document.getElementById('fstyle').value,H=D.hotelStyles[hs],F=D.foodStyles[fs];
- var hh=document.getElementById('hhint');document.getElementById('hinfo').hidden=!H;if(H)hh.innerHTML='<b>'+esc(H.name)+':</b> '+esc(H.desc)+'. Per room per night, room only (breakfast is counted under food): '+['nt','nk','no','nh'].map(function(k){return esc(D.areaNames[k])+' '+y(H.by[k][0])+'–'+y(H.by[k][1]);}).join(', ')+'; '+esc(D.styleNote)+'.';
+ var sd=document.getElementById('sday'),CE={nt:'🗼',nk:'⛩️',no:'🏯',nh:'🏔️'};
+ if(H){var hc=CARDS.filter(function(c){return c[1]==='h:'+hs;})[0],rm=S.rm||1;
+  sd.innerHTML='<p class="fdh">🏨 What you pay: <b>'+esc(hc?hc[4].replace(/^Hotel: /,''):H.name)+'</b></p>'+['nt','nk','no','nh'].map(function(k){var n=S[k]||0,r=H.by[k];
+   return '<div class="fdr'+(n?'':' off')+'"><span class="fde" aria-hidden="true">'+CE[k]+'</span><div><b>'+esc(D.areaNames[k])+'</b><small>'+(n?n+' night'+(n>1?'s':'')+' × '+rm+' room'+(rm>1?'s':'')+': '+y(r[0]*n*rm)+'–'+y(r[1]*n*rm).replace(/^[¥$₹]/,''):'not in your trip')+'</small></div><span class="fdp">'+y(r[0])+'–'+y(r[1]).replace(/^[¥$₹]/,'')+'</span></div>';}).join('')
+  +'<p class="fdn">Per room a night, room only (breakfast is under Food). '+esc(H.desc.charAt(0).toUpperCase()+H.desc.slice(1))+'. A rough guide (November 2026); prices rise in cherry blossom season, Golden Week, New Year and ski season. Tap a style below to compare.</p>';}
+ else sd.innerHTML='<p class="fdh">🏨 Your own rate <small>per night, all rooms together</small></p>';
+ var hh=document.getElementById('hhint');if(H)hh.innerHTML='<b>'+esc(H.name)+':</b> '+esc(H.desc)+'. Per room per night, room only (breakfast is counted under food): '+['nt','nk','no','nh'].map(function(k){return esc(D.areaNames[k])+' '+y(H.by[k][0])+'–'+y(H.by[k][1]);}).join(', ')+'; '+esc(D.styleNote)+'.';
  document.getElementById('hrooms').hidden=!H;document.getElementById('hown').hidden=hs!=='own';
  var MEALS={budget:[['🌅','Breakfast','onigiri and coffee from a konbini, or a bakery',.2],['🍜','Lunch','ramen, curry or a gyudon bowl',.3],['🍱','Dinner','a set meal at a chain restaurant, or konbini picnic',.5]],
   mid:[['🌅','Breakfast','a café morning set, or the hotel buffet',.2],['🥢','Lunch','a café lunch or a teishoku set meal',.3],['🏮','Dinner','an izakaya or family restaurant',.5]],
@@ -492,7 +498,9 @@ function bk(k,t){var l=LK[k];if(!l)return '';var off=l[2]==='official';return '<
 function kl(u,tag,t){return '<a class="bkl" href="'+u+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-klook-'+tag+'" data-go="'+tag+'">'+esc(t||'Check final price')+' →</a>';}
 function gyg(q,tag,t){return '<a class="bkl" href="https://www.getyourguide.com/s/?q='+encodeURIComponent(q)+'&partner_id=D7IXONS&cmp=ps-budget-'+tag+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+tag+'" data-go="'+tag+'">'+esc(t||'Check final price')+' →</a>';}
 function go(k){var l=LK[k],off=l[2]==='official';return '<a class="go" href="'+esc(l[1])+'"'+(off?' target="_blank" rel="noopener"':l[2]?' target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+k+'"':'')+' data-go="'+k+'">'+esc(l[0])+'<small>'+(off?'official site ↗':l[2]?'partner link ↗':'→')+'</small></a>';}
+var INSUI=0;
 function calc(){
+ if((TAB==='stays'||TAB==='food')&&!INSUI){INSUI=1;try{styleUI();}finally{INSUI=0;}}
  SRC=[];var tn=S.tn,ad=S.ad+tn,ch=S.ch,inf=S.in,ppl=ad+ch+inf,nights=S.nt+S.nk+S.no+S.nh,kan=S.nk+S.no,days=nights+1,cars=Math.ceil(ppl/4),h='',sum=0,lo=0,hi=0,miss=[];
  // airport to town, both ends
  // the airport trips, both ways, as one line: the way back is the same kind from the airport you fly home from
