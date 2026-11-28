@@ -123,7 +123,11 @@ LINKS = {
     "tours_family": ["Compare family-friendly multi-day Japan tours", "https://www.tourradar.com/srp/d-japan?age_range=13-17%2C7-12&adults=2&children=2&utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=family-tours", True],
     "esim": ["See eSIM data plans for Japan", "https://airalo.tpo.lu/u2N5qgJl", True],
     "flights": ["Search flights", "https://aviasales.tpo.lu/E6VxsbuE", True],
-    "hotels": ["Compare hotel prices", "https://www.trip.com/t/EcsTc1Ml6U2", True],   # the Japan hotel link already on the Japan articles (D46 keeps it for hotels)   # Aviasales, Sub ID budget-flights (28 Nov 2026)
+    "hotels": ["Compare hotel prices", "https://www.trip.com/t/EcsTc1Ml6U2", True],   # the Japan hotel link already on the Japan articles (D46 keeps it for hotels); fallback
+    "hotels_nt": ["Hotels in Tokyo", "https://www.trip.com/t/e4IyfbKsLX2", True],   # trip_sub1 budget-hotels-tokyo (owner, 28 Nov 2026)
+    "hotels_nk": ["Hotels in Kyoto", "https://www.trip.com/t/4JsycAMsLX2", True],   # trip_sub1 budget-hotels-kyoto (owner, 28 Nov 2026)
+    "hotels_no": ["Hotels in Osaka", "https://www.trip.com/t/1OsGXPLsLX2", True],   # trip_sub1 budget-hotels-osaka (owner, 28 Nov 2026)
+    "hotels_nh": ["Hotels in Sapporo", "https://www.trip.com/t/Fs5qalMsLX2", True],   # trip_sub1 budget-hotels-sapporo (owner, 28 Nov 2026)   # Aviasales, Sub ID budget-flights (28 Nov 2026)
     "jrpass": ["Japan Rail Pass", "https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass", True],
     "insurance": ["Get a travel medical insurance quote", "https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador", True],
 }
@@ -435,7 +439,7 @@ button,input,select{font-family:inherit}
 .it.tapc .tags{padding:0 30px}
 .fday{padding:2px 0 0}.fdh{margin:2px 0 6px;font-weight:700;font-size:.92rem;color:#1e2433}.fdh small{display:block;font-weight:600;font-size:.74rem;color:#8a93a6}
 .fdr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f3eee2}.fde{font-size:1.1rem;width:22px;text-align:center}.fdr div{flex:1;min-width:0}.fdr b{font-size:.86rem;margin-right:4px}.fdr small{display:inline}.fdr small{display:block;font-size:.74rem;color:#5a6378;line-height:1.25}
-.fdp{font-family:'Fredoka',sans-serif;font-weight:700;color:#d97706;white-space:nowrap;font-size:.95rem}.fdr.off{opacity:.5}.fdk{margin:8px 0 2px;font-size:.86rem}.fdk .bkl{display:inline;font-weight:800;color:#0a8f78;margin:0;padding:0;border:0;background:none}.fdk small{color:#8a93a6;font-size:.74rem}.fdn{margin:6px 0 0;font-size:.74rem;color:#8a93a6;line-height:1.4}
+.fdp{font-family:'Fredoka',sans-serif;font-weight:700;color:#d97706;white-space:nowrap;font-size:.95rem}.fdr.off{opacity:.5}.fdk{margin:8px 0 2px;font-size:.86rem}.fdl .bkl{display:inline-block;font-weight:800;font-size:.8rem;color:#0a8f78;margin:2px 0 0;padding:0;border:0;background:none}.fdk .bkl{display:inline;font-weight:800;color:#0a8f78;margin:0;padding:0;border:0;background:none}.fdk small{color:#8a93a6;font-size:.74rem}.fdn{margin:6px 0 0;font-size:.74rem;color:#8a93a6;line-height:1.4}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
@@ -588,8 +592,8 @@ function styleUI(){var hs=document.getElementById('hstyle').value,fs=document.ge
  var sd=document.getElementById('sday'),CE={nt:'🗼',nk:'⛩️',no:'🏯',nh:'🏔️'};
  if(H){var hc=CARDS.filter(function(c){return c[1]==='h:'+hs;})[0],rm=S.rm||1;
   sd.innerHTML='<p class="fdh">🏨 What you pay: <b>'+esc(hc?hc[4].replace(/^Hotel: /,''):H.name)+'</b></p>'+['nt','nk','no','nh'].map(function(k){var n=S[k]||0,r=H.by[k];
-   return '<div class="fdr'+(n?'':' off')+'"><span class="fde" aria-hidden="true">'+CE[k]+'</span><div><b>'+esc(D.areaNames[k])+'</b><small>'+(n?n+' night'+(n>1?'s':'')+' × '+rm+' room'+(rm>1?'s':'')+': '+y(r[0]*n*rm)+'–'+y(r[1]*n*rm).replace(/^[¥$₹]/,''):'not in your trip')+'</small></div><span class="fdp">'+y(r[0])+'–'+y(r[1]).replace(/^[¥$₹]/,'')+'</span></div>';}).join('')
-  +'<p class="fdn">Per room a night, room only (breakfast is under Food). '+esc(H.desc.charAt(0).toUpperCase()+H.desc.slice(1))+'. A rough guide (November 2026); prices rise in cherry blossom season, Golden Week, New Year and ski season. Tap a style below to compare.</p><p class="fdk">'+bk('hotels','Compare hotel prices in '+(['nt','nk','no','nh'].filter(function(k){return S[k];}).map(function(k){return D.areaNames[k];}).join(', ')||'Japan'))+' <small>(partner link)</small></p>';}
+   return '<div class="fdr'+(n?'':' off')+'"><span class="fde" aria-hidden="true">'+CE[k]+'</span><div><b>'+esc(D.areaNames[k])+'</b><small>'+(n?n+' night'+(n>1?'s':'')+' × '+rm+' room'+(rm>1?'s':'')+': '+y(r[0]*n*rm)+'–'+y(r[1]*n*rm).replace(/^[¥$₹]/,''):'not in your trip')+'</small>'+(n?'<span class="fdl">'+bk('hotels_'+k,'Hotels in '+(k==='nh'?'Sapporo':D.areaNames[k]))+'</span>':'')+'</div><span class="fdp">'+y(r[0])+'–'+y(r[1]).replace(/^[¥$₹]/,'')+'</span></div>';}).join('')
+  +'<p class="fdn">Per room a night, room only (breakfast is under Food). '+esc(H.desc.charAt(0).toUpperCase()+H.desc.slice(1))+'. A rough guide (November 2026); prices rise in cherry blossom season, Golden Week, New Year and ski season. Tap a style below to compare.</p><p class="fdk"><small>Hotel links are partner links.</small></p>';}
  else sd.innerHTML='<p class="fdh">🏨 Your own rate <small>per night, all rooms together</small></p><p class="fdk">'+bk('hotels','Compare hotel prices')+' <small>(partner link)</small></p>';
  var hh=document.getElementById('hhint');if(H)hh.innerHTML='<b>'+esc(H.name)+':</b> '+esc(H.desc)+'. Per room per night, room only (breakfast is counted under food): '+['nt','nk','no','nh'].map(function(k){return esc(D.areaNames[k])+' '+y(H.by[k][0])+'–'+y(H.by[k][1]);}).join(', ')+'; '+esc(D.styleNote)+'.';
  document.getElementById('hrooms').hidden=!H;document.getElementById('hown').hidden=hs!=='own';
@@ -677,8 +681,8 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  // the reader's own numbers
  var hs=document.getElementById('hstyle').value,fs=document.getElementById('fstyle').value,H=D.hotelStyles[hs],F=D.foodStyles[fs];
  var fr=document.getElementById('from').value,hot=hs==='own'?num('hotel'):0,food=fs==='own'?num('food'):0,fly=fr==='own'?num('fly'):0,own='',hotDone=!!hot,foodDone=!!food,flyDone=!!fly;
- if(hot){G.stay+=line('Hotel: '+nights+' nights × '+y(hot),y(hot*nights),bk('hotels','Compare hotel prices'));sum+=hot*nights;}
- if(H&&H.by&&nights){var hl=0,hh2=0,hw=[];['nt','nk','no','nh'].forEach(function(k){if(S[k]){hl+=H.by[k][0]*S.rm*S[k];hh2+=H.by[k][1]*S.rm*S[k];hw.push(S[k]+' in '+D.areaNames[k]);}});lo+=hl;hi+=hh2;hotDone=true;G.stay+=line('Hotel, '+esc(H.name.toLowerCase())+': '+S.rm+' room'+(S.rm>1?'s':'')+', '+nights+' night'+(nights>1?'s':''),y(hl)+'–'+y(hh2),'<small>'+esc(hw.join(', '))+'; '+esc(D.styleNote)+'</small>'+bk('hotels','Compare hotel prices'));}
+ if(hot){G.stay+=line('Hotel: '+nights+' nights × '+y(hot),y(hot*nights),hotLinks());sum+=hot*nights;}
+ if(H&&H.by&&nights){var hl=0,hh2=0,hw=[];['nt','nk','no','nh'].forEach(function(k){if(S[k]){hl+=H.by[k][0]*S.rm*S[k];hh2+=H.by[k][1]*S.rm*S[k];hw.push(S[k]+' in '+D.areaNames[k]);}});lo+=hl;hi+=hh2;hotDone=true;G.stay+=line('Hotel, '+esc(H.name.toLowerCase())+': '+S.rm+' room'+(S.rm>1?'s':'')+', '+nights+' night'+(nights>1?'s':''),y(hl)+'–'+y(hh2),'<small>'+esc(hw.join(', '))+'; '+esc(D.styleNote)+'</small>'+hotLinks());}
  if(food){G.stay+=line('Food: '+(ad+ch+inf)+' people × '+days+' days × '+y(food),y(food*ppl*days));sum+=food*ppl*days;}
  if(F&&F.lo){var fw=ad+(ch+inf)/2,fl=Math.round(F.lo*fw*days),fh2=Math.round(F.hi*fw*days);lo+=fl;hi+=fh2;foodDone=true;G.stay+=line('Food, '+esc(F.name.toLowerCase())+': '+ppl+' '+(ppl>1?'people':'person')+' × '+days+' days',y(fl)+'–'+y(fh2),'<small>'+y(F.lo)+'–'+y(F.hi)+' per adult per day, three meals including breakfast'+(ch+inf?'; children about half':'')+'; '+esc(D.foodNote)+'</small>');}
  if(fly){G.fly+=line('Flights',y(fly),bk('flights'));sum+=fly;}
@@ -790,6 +794,7 @@ var TABS=[['trav','👨‍👩‍👧‍👦','Travelers','Who is going, and you
  ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.']],TAB='trav',FIL='';
 var FILS=[['kid','🧸','Kid-Friendly'],['rail','🚄','JR Pass / Rail'],['nocar','🚶','No Car Needed'],['budget','🪙','Budget Pick']];
 function hotelBy(){return D.hotelStyles[$('hstyle').value];}
+function hotLinks(){var a=['nt','nk','no','nh'].filter(function(k){return S[k];});return a.length?a.map(function(k){return bk('hotels_'+k,'Hotels in '+(k==='nh'?'Sapporo':D.areaNames[k]));}).join(''):bk('hotels','Compare hotel prices');}
 function carCost(d,c){var h=D.carhire;d=Math.max(1,d);return [(h.d1[0]+h.dx[0]*(d-1))*c,(h.d1[1]+h.dx[1]*(d-1))*c];}
 function pickCost(){var g=ppl0(),a=D.pickup[arr.value],b=D.pickup[dep.value],v=Math.ceil((g.ad+g.ch+g.inf)/4);if(!a||!b)return null;var t=Math.round((a+b)*v*D.eurJpy/100)*100;return [t,t];}
 function airCost(k){var g=ppl0();function pickK(ap,cur){var a=D.airport[ap].ways;return (cur&&a.filter(function(x){return x.id===cur&&x.k===k;})[0])||a.filter(function(x){return x.k===k;})[0]||null;}
