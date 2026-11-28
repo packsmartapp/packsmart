@@ -80,8 +80,12 @@ DATA = {
     "shibuyasky": {"lo": 2700, "hi": 3400, "c": 1200, "src": "Shibuya Sky: 12 and over 2,700 yen before 15:00, 3,400 yen from 15:00 (web); children 1,200 yen at the counter on the day; under 6 free", "url": "https://www.shibuya-scramble-square.com/sky/", "checked": "28 Nov 2026"},
     "skytree": {"alo": 1800, "ahi": 3000, "clo": 900, "chi": 1500, "src": "Tokyo Skytree: 15 and over from 1,800 yen (Tembo Deck) to from 3,000 yen (both decks); 6 to 14 from 900 to 1,500 yen; 5 and under free", "url": "https://www.tokyo-skytree.jp/en/", "checked": "28 Nov 2026"},
     "ghibli": {"a": 1000, "t": 700, "c": 400, "i": 100, "src": "Ghibli Museum, Mitaka: 19 and over 1,000 yen, 13 to 18 700 yen, 7 to 12 400 yen, 4 to 6 100 yen, 3 and under free; advance reservation only", "url": "https://www.ghibli-museum.jp/en/", "checked": "28 Nov 2026"},
-    "carhire": {"lo": 8580, "hi": 14960, "src": "a rough guide: a rental company's own list prices for a compact car, 24 hours, tax included (higher in Tokyo); plus fuel, tolls and insurance options", "checked": "28 Nov 2026, from search results of the company's price pages; to confirm"},
-    "pickup": {"narita": [22000, 28000], "haneda": [10000, 15000], "kansai": [15000, 31000], "src": "a rough guide from the transfer booking site's own pages: one vehicle, one way to the city centre, sedan to minivan, tolls included", "checked": "28 Nov 2026, from search results; to confirm"},
+    # Toyota Rent a Car English price list (owner's screenshots, 28 Nov 2026; in JPY, 10% tax included; the special-period, holiday and season rows shown).
+    # Compact C1 (Yaris, Vitz, Roomy): up to 24 hours 13,200-14,410, each extra 24 hours 11,660-12,650. C2 (Corolla, Aqua, Yaris): 16,500-17,930, extra 13,970-15,180.
+    "carhire": {"d1": [13200, 17930], "dx": [11660, 15180], "src": "Toyota Rent a Car list prices, compact car, tax included", "checked": "28 Nov 2026", "url": "https://rent.toyota.co.jp/eng/pricelist.aspx?tab=H"},
+    # The airport-transfer partner's booking page (owner's screenshots, 28 Nov 2026), quoted for Mon 30 Nov 12:00, 4 people and 4 bags, taxes and fees included:
+    # Narita to Tokyo Station, sedan, EUR 112; Haneda to Tokyo Station, sedan, EUR 87; Kansai to Osaka Station, minivan, EUR 155. Converted at eurJpy.
+    "pickup": {"narita": 112, "haneda": 87, "kansai": 155, "src": "the transfer booking site's price for one vehicle with 4 people and 4 bags (Narita and Haneda to Tokyo Station, Kansai to Osaka Station), taxes and fees included; the price depends on the time and your hotel", "checked": "28 Nov 2026"},
     "teamlab": {"lo": 3400, "hi": 4900, "src": "teamLab Planets: a rough guide, about the same as Sanrio Puroland (owner, 28 Nov 2026); the official price is not checked yet, so check it before you book", "checked": "28 Nov 2026"},
     "uenozoo": {"a": 600, "src": "Ueno Zoo: general 600 yen, junior high 200 yen, free up to 6th grade", "url": "https://www.tokyo-zoo.net/english/ueno/", "checked": "27 Nov 2026"},
     "shinkansen": {"a": 13970, "c": 6980, "src": "Smart EX Service, Nozomi, reserved seat, normal season (off-peak 200 yen less, busiest 400 yen more; children half that)", "url": "https://smart-ex.jp/en/", "checked": "27 Nov 2026"},
@@ -102,6 +106,7 @@ DATA = {
     # Japan guides, and SafetyWing's own "from around $2 a day for travelers under 40 (roughly $56-63 per 4 weeks)".
     # Converted at a round rate so the total stays in yen; the line says so. Update usdJpy if the yen moves a lot.
     "usdJpy": 155,
+    "eurJpy": 170,
     "inrJpy": 1.8,   # rough, stated on the page; update with usdJpy
     "esim": {"plans": [[3, 1, 4.0], [7, 3, 8.0], [15, 5, 10.5]], "src": "our Japan eSIM partner's plans as listed on our Japan guides"},
     "insurance": {"lo": 2.0, "hi": 2.25, "src": "SafetyWing: from around US$2 a day for travellers under 40 (about US$56 to 63 per 4 weeks); it rises with age"},
@@ -632,7 +637,7 @@ function calc(){
  function cost(w){if(!w)return null;if(w.car)return {lo:w.car[0]*cars,hi:w.car[1]*cars};var v=w.a*ad+(w.c||0)*ch;if(w.c===null&&ch&&miss.indexOf(w.s)<0)miss.push('Children\'s fare on the '+w.s);return {lo:v,hi:v};}
  function airLine(){var wi=KIND==='private'?null:pick(arr.value,way.value),wo=KIND==='private'?null:(dep.value===arr.value?wi:pick(dep.value,''));
   var bkCar=bk('transfer',KIND==='taxi'?'Pre-book a private car':KIND==='private'?'Check final price':'Or a private car');
-  if(KIND==='private'){var pc=pickCost();if(pc){lo+=pc[0];hi+=pc[1];return line('Airport pickup with driver, both ways'+(pc[0]>(D.pickup[arr.value][0]+D.pickup[dep.value][0])?' (2 vehicles)':''),y(pc[0])+'–'+y(pc[1]),'<small>'+esc(D.pickup.src)+'; the final price shows when you book</small>'+bkCar);}}
+  if(KIND==='private'){var pc=pickCost();if(pc){lo+=pc[0];hi+=pc[1];var pv=Math.ceil(ppl/4);return line('Airport pickup with driver, both ways'+(pv>1?' ('+pv+' vehicles)':''),'about '+y(pc[0]),'<small>'+esc(D.pickup.src)+', checked '+esc(D.pickup.checked)+'</small>'+bkCar);}}
   if(!wi||!wo){var t=KIND==='private'?'Private car, both ways':'Airport transfers';return line(t+(cars>1&&KIND==='private'?' ('+cars+' cars)':''),'<span class="np">not priced yet</span>','<small>'+(KIND==='private'?'a pre-booked car meets you at arrivals':'choose how you will get to and from the airport')+'</small>'+bkCar);}
   var both=wi===wo,nexBoth=both&&wi.id==='nex',ci=cost(wi),co=nexBoth?{lo:0,hi:0}:cost(wo),l=ci.lo+co.lo,h=ci.hi+co.hi;if(l===h)sum+=l;else{lo+=l;hi+=h;}
   var what=nexBoth?'Narita Express round trip':both?wi.s+' × 2':wi.s+' in, '+wo.s+' out';
@@ -642,7 +647,7 @@ function calc(){
 var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jmWXAbkc',kansai:'https://klook.tpo.lu/YhvjP926'};
  if(S.lg&&LGL2[arr.value])G.move+=line('Luggage delivery, airport ⇄ hotel','<span class="np">not priced yet</span>','<small>priced per bag on the booking page</small>'+kl(LGL2[arr.value],'luggage'));
  if(S.ic&&arr.value==='kansai')G.move+=line('ICOCA card, picked up at Kansai Airport','<span class="np">not priced yet</span>','<small>a tap-in card for trains and buses; you top it up as you go</small>'+kl('https://klook.tpo.lu/bwJN4mpw','icoca'));
- if(S.cr){lo+=D.carhire.lo*cars*S.cr;hi+=D.carhire.hi*cars*S.cr;}if(S.cr)G.move+=line('Rental car: '+S.cr+' day'+(S.cr>1?'s':'')+(cars>1?' ('+cars+' cars)':''),y(D.carhire.lo*cars*S.cr)+'–'+y(D.carhire.hi*cars*S.cr),'<small>'+esc(D.carhire.src)+'</small><small>plus fuel, tolls and parking; most visitors need an International Driving Permit (check current rules)</small><a class="bkl" href="#carbox" data-go="car">Compare live prices ↓</a>');
+ var crc=carCost(S.cr,cars);if(S.cr){lo+=crc[0];hi+=crc[1];}if(S.cr)G.move+=line('Rental car: '+S.cr+' day'+(S.cr>1?'s':'')+(cars>1?' ('+cars+' cars)':''),y(crc[0])+'–'+y(crc[1]),(reg({src:D.carhire.src,url:D.carhire.url}),'<small>'+esc(D.carhire.src)+', checked '+esc(D.carhire.checked)+'</small>')+'<small>higher at New Year and other peak periods; plus fuel, tolls and parking; most visitors need an International Driving Permit (check current rules)</small><a class="bkl" href="#carbox" data-go="car">Compare live prices ↓</a>');
  if(S.nt){var t=D.tokyoTicket,n=Math.ceil((S.nt+1)/t.days),v=n*(t.a*ad+t.c*ch);sum+=v;G.move+=line('Tokyo subway: '+n+' × 72-hour ticket'+(n>1?'s':''),y(v),src(t.src,t.url)+bk('subway'));}
  if(S.nk){var kd=D.kyotoDay,kv=S.nk*(kd.a*ad+kd.c*ch);sum+=kv;G.move+=line('Kyoto buses and subway: '+S.nk+' one-day pass'+(S.nk>1?'es':''),y(kv),'<small>'+esc(kd.src)+', checked 27 Nov 2026'+reg(kd)+'</small>');}
  if(S.no){var od=D.osakaDay,ol=S.no*(od.lo*ad+od.c*ch),oh=S.no*(od.hi*ad+od.c*ch);lo+=ol;hi+=oh;G.move+=line('Osaka subway and buses: '+S.no+' one-day pass'+(S.no>1?'es':''),y(ol)+'–'+y(oh),'<small>'+esc(od.src)+', checked 27 Nov 2026'+reg(od)+'</small>'+kl('https://klook.tpo.lu/cgJhxL5B','osaka-pass'));}
@@ -784,7 +789,8 @@ var TABS=[['trav','👨‍👩‍👧‍👦','Travelers','Who is going, and you
  ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.']],TAB='trav',FIL='';
 var FILS=[['kid','🧸','Kid-Friendly'],['rail','🚄','JR Pass / Rail'],['nocar','🚶','No Car Needed'],['budget','🪙','Budget Pick']];
 function hotelBy(){return D.hotelStyles[$('hstyle').value];}
-function pickCost(){var g=ppl0(),a=D.pickup[arr.value],b=D.pickup[dep.value],v=Math.ceil((g.ad+g.ch+g.inf)/8);if(!a||!b)return null;return [(a[0]+b[0])*v,(a[1]+b[1])*v];}
+function carCost(d,c){var h=D.carhire;d=Math.max(1,d);return [(h.d1[0]+h.dx[0]*(d-1))*c,(h.d1[1]+h.dx[1]*(d-1))*c];}
+function pickCost(){var g=ppl0(),a=D.pickup[arr.value],b=D.pickup[dep.value],v=Math.ceil((g.ad+g.ch+g.inf)/4);if(!a||!b)return null;var t=Math.round((a+b)*v*D.eurJpy/100)*100;return [t,t];}
 function airCost(k){var g=ppl0();function pickK(ap,cur){var a=D.airport[ap].ways;return (cur&&a.filter(function(x){return x.id===cur&&x.k===k;})[0])||a.filter(function(x){return x.k===k;})[0]||null;}
  var wi=pickK(arr.value,KIND===k?way.value:''),wo=dep.value===arr.value?wi:pickK(dep.value,'');if(!wi)return null;if(!wo)wo=D.airport[dep.value].ways[0];
  function c(w){return w.car?[w.car[0]*g.cars,w.car[1]*g.cars]:[w.a*g.ad+(w.c||0)*g.ch,w.a*g.ad+(w.c||0)*g.ch];}
@@ -855,7 +861,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='zoo')return {n:$('zoo').value==='1'?1:0,label:'Group entry',pr:[D.uenozoo.a*g.ad,D.uenozoo.a*g.ad]};
  if(k==='jr'){var j=D.jrpass,v=j.a*g.ad+j.c*g.ch;return {n:$('jr').value==='1'?1:0,label:'7 days, group',pr:[v,v]};}
  if(k==='tx'){var t=Math.max(1,S.tx);return {n:S.tx,q:1,unit:'ride',label:S.tx?S.tx+' ride'+(S.tx>1?'s':''):'Per ride',pr:[D.taxi.lo*g.cars*t,D.taxi.hi*g.cars*t]};}
- if(k==='cr'){var cd=Math.max(1,S.cr);return {n:S.cr,q:1,unit:'day',label:(S.cr?S.cr+' day'+(S.cr>1?'s':''):'Per day')+(g.cars>1?', '+g.cars+' cars':'')+', rough guide',pr:[D.carhire.lo*g.cars*cd,D.carhire.hi*g.cars*cd],hot:1};}
+ if(k==='cr'){var cd=Math.max(1,S.cr);return {n:S.cr,q:1,unit:'day',label:(S.cr?S.cr+' day'+(S.cr>1?'s':''):'First day')+(g.cars>1?', '+g.cars+' cars':'')+', compact car',pr:carCost(cd,g.cars),hot:1};}
  if(k==='es'){var ep=D.esim.plans.filter(function(x){return x[0]>=g.days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(g.days/ep[0])),ev=Math.round(ep[2]*en*g.ad*D.usdJpy/10)*10;return {n:S.es,label:g.ad+' phone'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[ev,ev]};}
  if(k==='ins')return {n:S.ins,label:g.ad+' adult'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[Math.round(D.insurance.lo*g.days*g.ad*D.usdJpy/100)*100,Math.round(D.insurance.hi*g.days*g.ad*D.usdJpy/100)*100]};
  if(k==='tax'){var pp=g.ad+g.ch+g.inf;return {n:1,fixed:1,label:pp+' × ¥'+D.tax.each.toLocaleString('en-US'),pr:[D.tax.each*pp,D.tax.each*pp]};}
@@ -865,7 +871,7 @@ function state(c){var k=c[1],g=ppl0();
   if(fk==='own')return {n:on?1:0,radio:1,label:'Per person a day',pr:on&&num('food')?[num('food')*(g.ad+g.ch+g.inf)*g.days,num('food')*(g.ad+g.ch+g.inf)*g.days]:null,note:'type it below'};
   return {n:on?1:0,radio:1,label:g.days+' days, group',pr:[Math.round(F.lo*fw*g.days),Math.round(F.hi*fw*g.days)]};}
  if(k.indexOf('a:')===0){var ak=k.slice(2),have=kindsOf(arr.value),on2=KIND===ak;if(!have[ak])return {n:0,radio:1,off:1,label:'Not at this airport',pr:null};
-  var pr2=ak==='private'?pickCost():airCost(ak);return {n:on2?1:0,radio:1,label:ak==='private'?'Both ways, rough guide':'Both ways, group',pr:pr2,note:ak==='private'&&!pr2?'not priced for this airport yet':''};}
+  var pr2=ak==='private'?pickCost():airCost(ak);return {n:on2?1:0,radio:1,label:ak==='private'?(pr2?'Both ways, about':'Both ways'):'Both ways, group',pr:pr2,note:ak==='private'&&!pr2?'not priced for this airport yet':''};}
  return {n:0};}
 function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0],g=ppl0();if(cur[0]!==TAB)TAB=cur[0];
  $('mtabs').innerHTML=TABS.map(function(t){var n=CARDS.filter(function(c){var st=state(c);return c[0]===t[0]&&st.n&&!st.fixed&&!st.radio&&!st.ppl;}).length;return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===TAB)+'"><span aria-hidden="true">'+t[1]+'</span> '+t[2]+(n?' <i>'+n+'</i>':'')+'</button>';}).join('');
