@@ -1243,6 +1243,11 @@ export default [
 "u": []
 },
 {
+"t": "japan prices > Japan prices: official sources (for Packy) > Cars added 28 Nov 2026",
+"x": "- Rental car: the budget calculator uses a major Japanese rental company's list prices (source recorded in `tools/w86_japan_budget.py`). Not given to Packy, because car hire is booked through the compare-car-hire search on our guides.",
+"u": []
+},
+{
 "t": "kansai > Kansai Airport (KIX): sources and facts (research for Packy, B54)",
 "x": "Started 25 Nov 2026. The airport's own site (www.kansai-airport.or.jp) refuses automated visitors, even a real browser,",
 "u": []
