@@ -379,6 +379,8 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .planner .it.on .tags span:first-child{background:#fff7e0!important;border-color:#fde3a3!important;color:#a15c00!important}.planner .it.on .tags span:first-child::before{background:#f59e0b}
 .planner .it .tags:not(:empty){margin-bottom:12px}
 .planner .it h3,.planner .it.on h3{color:#1e2433!important;font-weight:600!important;font-size:1.05rem!important;line-height:1.25;letter-spacing:0!important}
+.extra.mvx .mvg .lab{margin:0 0 8px}.extra.mvx .mvg+.mvg,.extra.mvx .mvg.mvw{margin-top:12px}
+@media(min-width:900px){.extra.mvx:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr);gap:0 22px;align-items:start}.extra.mvx .mvg+.mvg,.extra.mvx .mvg.mvw{margin-top:0!important}.extra.mvx .mvg{min-width:0}.extra.mvx .mvg:not(:first-child){border-left:1px solid #f1ece0;padding-left:22px}.extra.mvx .kinds{grid-column:1/-1}.extra.mvx .mvg[hidden]{display:none}.extra.mvx .mvg .chips{flex-wrap:wrap!important;overflow:visible!important;margin:0!important;padding:0!important}}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
@@ -443,7 +445,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
     <div class="extra" data-tab="food"><div class="fday" id="fday"></div><details class="info" id="finfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="fhint"></p></details>
       <div class="row" id="fown" hidden><label for="food">Food per person per day</label><input type="number" id="food" inputmode="numeric" min="0" step="500" placeholder="e.g. 5000"></div>
     </div>
-    <div class="extra" data-tab="move"><p class="lab">🛬 Land at</p><div class="chips" data-g="arr"></div><p class="lab">🛫 Fly home from</p><div class="chips" data-g="dep"></div><div class="kinds" id="kinds" hidden></div><p class="lab" id="waylab">Which one</p><div class="chips sm" data-g="way"></div></div>
+    <div class="extra mvx" data-tab="move"><div class="mvg"><p class="lab">Land at</p><div class="chips" data-g="arr"></div></div><div class="mvg"><p class="lab">Fly home from</p><div class="chips" data-g="dep"></div></div><div class="kinds" id="kinds" hidden></div><div class="mvg mvw"><p class="lab" id="waylab">Which one</p><div class="chips sm" data-g="way"></div></div></div>
     <div class="items" id="items"></div>
     <div class="rpanel" id="rpanel" hidden></div>
     <nav class="stepnav" id="stepnav" aria-label="Step through the planner"></nav>
@@ -884,7 +886,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
  $('tsum').textContent=cities.length?[cities.join(' · '),hsn,frn||fsn].filter(Boolean).join(' · '):'Tap "+ Add" on a city to start!';
  if($('whol'))$('whol').textContent=S.ad+S.tn+' adult'+(S.ad+S.tn>1?'s':'')+(S.ch+S.in?', '+(S.ch+S.in)+' kid'+(S.ch+S.in>1?'s':''):'');
  var fr=$('from').value;if($('froml'))$('froml').textContent=fr&&fr!=='own'?cityName(fr):fr==='own'?'Your own fare':'Flying from';
- var wl=document.querySelector('[data-g="way"]');$('waylab').hidden=!wl||wl.hidden;}
+ var wl=document.querySelector('[data-g="way"]');$('waylab').hidden=!wl||wl.hidden;var wg=$('waylab').closest('.mvg');if(wg)wg.hidden=!wl||wl.hidden;}
 var CARW='';
 function carBox(){var box=$('carbox');box.hidden=!S.cr;if(!S.cr)return;
  var pl=S.nh?['chitose','cts','New Chitose Airport (Sapporo)']:arr.value==='haneda'?['tokyo','hnd','Tokyo Haneda']:arr.value==='kansai'?['osaka','kix','Osaka Kansai']:arr.value==='chitose'?['chitose','cts','New Chitose Airport (Sapporo)']:['tokyo','nrt','Tokyo Narita'];
