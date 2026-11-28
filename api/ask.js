@@ -167,7 +167,7 @@ function budgetParams(text) {
     parts.forEach((k, i) => p.push(k + '=' + (i === 0 ? nights - each * (parts.length - 1) : each)));
     if (!tok) p.push('nt=0');
   }
-  if (/disney/.test(t)) p.push('dn=' + (/disneyland/.test(t) && /disneysea/.test(t) ? 2 : 1));
+  if (/disney/.test(t)) { const sea = /disney ?sea/.test(t), land = /disney ?land/.test(t); p.push(sea && !land ? 'ds=1' : 'dn=1'); if (sea && land) p.push('ds=1'); }
   return p.length ? '&' + p.join('&') : '';
 }
 const redact = q => q.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').replace(/\+?\d[\d\s-]{7,}\d/g, '[number]').slice(0, MAX_Q);
