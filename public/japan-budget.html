@@ -303,6 +303,9 @@ button,input,select{font-family:inherit}
 .hokcar button{flex:0 0 auto;font:inherit;font-weight:800;font-size:.82rem;border:0;border-radius:999px;padding:9px 12px;background:#E94560;color:#fff;cursor:pointer}
 .carbox{background:#fffbeb;border:2px solid #fde68a}.carbox[hidden]{display:none}.carmount{min-height:120px}
 .it.tapc .tags{padding:0 30px}
+.fday{padding:2px 0 0}.fdh{margin:2px 0 6px;font-weight:700;font-size:.92rem;color:#1e2433}.fdh small{display:block;font-weight:600;font-size:.74rem;color:#8a93a6}
+.fdr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f3eee2}.fde{font-size:1.1rem;width:22px;text-align:center}.fdr div{flex:1;min-width:0}.fdr b{font-size:.86rem;margin-right:4px}.fdr small{display:inline}.fdr small{display:block;font-size:.74rem;color:#5a6378;line-height:1.25}
+.fdp{font-family:'Fredoka',sans-serif;font-weight:700;color:#d97706;white-space:nowrap;font-size:.95rem}.fdn{margin:6px 0 0;font-size:.74rem;color:#8a93a6;line-height:1.4}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
@@ -364,7 +367,7 @@ button,input,select{font-family:inherit}
     <p class="hint" id="flyhint" hidden></p>
     <div class="row" id="flyown" hidden><label for="fly">Flights, total<small>all travellers, return</small></label><input type="number" id="fly" inputmode="numeric" min="0" step="1000" placeholder="e.g. 280000"></div>
     </div>
-    <div class="extra" data-tab="food"><details class="info" id="finfo"><summary>ⓘ How we price this</summary><p class="hint" id="fhint"></p></details>
+    <div class="extra" data-tab="food"><div class="fday" id="fday"></div><details class="info" id="finfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="fhint"></p></details>
       <div class="row" id="fown" hidden><label for="food">Food per person per day</label><input type="number" id="food" inputmode="numeric" min="0" step="500" placeholder="e.g. 5000"></div>
     </div>
     <div class="extra" data-tab="move"><p class="lab">🛬 Land at</p><div class="chips" data-g="arr"></div><p class="lab">🛫 Fly home from</p><div class="chips" data-g="dep"></div><div class="kinds" id="kinds" hidden></div><p class="lab" id="waylab">Which one</p><div class="chips sm" data-g="way"></div></div>
@@ -454,7 +457,14 @@ dep.addEventListener('change',function(){dep.dataset.set='1';calc();});
 function styleUI(){var hs=document.getElementById('hstyle').value,fs=document.getElementById('fstyle').value,H=D.hotelStyles[hs],F=D.foodStyles[fs];
  var hh=document.getElementById('hhint');document.getElementById('hinfo').hidden=!H;if(H)hh.innerHTML='<b>'+esc(H.name)+':</b> '+esc(H.desc)+'. Per room per night, room only (breakfast is counted under food): '+['nt','nk','no','nh'].map(function(k){return esc(D.areaNames[k])+' '+y(H.by[k][0])+'–'+y(H.by[k][1]);}).join(', ')+'; '+esc(D.styleNote)+'.';
  document.getElementById('hrooms').hidden=!H;document.getElementById('hown').hidden=hs!=='own';
- var fh=document.getElementById('fhint');document.getElementById('finfo').hidden=!F;if(F)fh.innerHTML='<b>'+esc(F.name)+':</b> '+esc(F.desc)+'.'+' About '+y(F.lo)+'–'+y(F.hi)+' per adult per day for three meals, breakfast included, since many hotels charge extra for it (children about half); '+esc(D.foodNote)+'.';
+ var MEALS={budget:[['🌅','Breakfast','onigiri and coffee from a konbini, or a bakery',.2],['🍜','Lunch','ramen, curry or a gyudon bowl',.3],['🍱','Dinner','a set meal at a chain restaurant, or konbini picnic',.5]],
+  mid:[['🌅','Breakfast','a café morning set, or the hotel buffet',.2],['🥢','Lunch','a café lunch or a teishoku set meal',.3],['🏮','Dinner','an izakaya or family restaurant',.5]],
+  treat:[['🌅','Breakfast','the hotel buffet',.15],['🍣','Lunch','a sushi counter or tempura lunch set',.3],['🥩','Dinner','wagyu, kaiseki or omakase sushi',.55]]};
+ var fd=document.getElementById('fday'),fk=document.getElementById('fstyle').value;
+ if(MEALS[fk]&&F){var fc=CARDS.filter(function(c){return c[1]==='f:'+fk;})[0];fd.innerHTML='<p class="fdh">🍽️ A day of eating: <b>'+esc(fc?fc[4]:F.name)+'</b></p>'+MEALS[fk].map(function(m){var a=Math.round(F.lo*m[3]/100)*100,b=Math.round(F.hi*m[3]/100)*100;return '<div class="fdr"><span class="fde" aria-hidden="true">'+m[0]+'</span><div><b>'+m[1]+'</b><small>'+esc(m[2])+'</small></div><span class="fdp">'+y(a)+'–'+y(b).replace(/^[¥$₹]/,'')+'</span></div>';}).join('')+'<p class="fdn">Per adult, about '+y(F.lo)+'–'+y(F.hi)+' a day (children about half). Breakfast counts, as many hotels charge for it. A rough guide; tap a style below to compare.</p>';}
+ else if(fk==='own'){fd.innerHTML='<p class="fdh">Your own amount <small>per person a day, all meals</small></p>';}
+ else fd.innerHTML='';
+ var fh=document.getElementById('fhint');if(F)fh.innerHTML='<b>'+esc(F.name)+':</b> '+esc(F.desc)+'.'+' About '+y(F.lo)+'–'+y(F.hi)+' per adult per day for three meals, breakfast included, since many hotels charge extra for it (children about half); '+esc(D.foodNote)+'.';
  document.getElementById('fown').hidden=fs!=='own';calc();}
 var FARE=null,fareKey='';
 function dt(iso){try{return new Date(iso+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(e){return iso;}}
