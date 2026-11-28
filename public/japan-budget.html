@@ -694,7 +694,7 @@ function $(id){return document.getElementById(id);}
 function fire(x){x.dispatchEvent(new Event('change'));}
 function setS(k,v){S[k]=v;var o=document.querySelector('.step[data-k="'+k+'"] output');if(o)o.textContent=v;}
 var WHO={solo:[1,0,0,0,'Solo','1 adult'],couple:[2,0,0,0,'Couple','2 adults'],family:[2,0,2,0,'Family','2 adults, 2 kids'],friends:[4,0,0,0,'Friends','4 adults']};
-var POP=['LAX','NYC','LON','SYD','SIN','HKG','SEL','BKK','BOM','TPE'],OTHER=false,FLYC=['LAX','BLR','BOM','DEL','NYC','LON','SYD','SIN','HKG','SEL','BKK','TPE'],FARES={},FTIMER=0;
+var POP=['LAX','NYC','LON','SYD','SIN','HKG','SEL','BKK','BOM','TPE'],OTHER=false,FLYC=['SEL','TPE','HKG','BJS','BKK','MNL','SIN','SGN','LAX','NYC','SYD','LON','FRA','DEL','BOM','BLR'],FARES={},FTIMER=0;
 function cityName(c){var o=[].filter.call($('from').options,function(x){return x.value===c;})[0];return o?o.text:c;}
 function short(o){return o.map(function(x){return [x[0],x[1].replace(/ \(.*\)/,'')];});}
 function opts(sel){return [].map.call(sel.options,function(o){return [o.value,o.text];});}
