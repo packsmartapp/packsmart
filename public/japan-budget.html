@@ -322,6 +322,8 @@ button,input,select{font-family:inherit}
 .top.toy h1{color:#fff!important}.top.toy .brand p{color:#c3c9d8!important}.top.toy .back{color:#7fe3cf!important}
 .top.toy .cur{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}.top.toy .cur button{color:#e6e9f2!important}
 .top.toy .cur button[aria-checked=true],.top.toy .cur button[aria-pressed=true],.top.toy .cur button.on{background:#facc15!important;color:#1e2433!important}
+.reset .ri{display:none}
+@media(max-width:700px){.hrow2{flex-wrap:nowrap!important;margin-bottom:8px}.top.toy .brand{min-width:0;flex:1 1 auto}.top.toy h1{font-size:1rem!important;line-height:1.2}.hright{width:auto!important;flex:0 0 auto;gap:6px!important}.cur .cc{display:none}.cur button{min-width:32px;padding:6px 8px!important;font-size:.85rem!important}.reset .rl{display:none}.reset .ri{display:inline;font-size:1.05rem;line-height:1}.top.toy .reset{width:36px;height:36px;padding:0!important;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}}
 .top.toy #reset,.top.toy .reset{background:transparent!important;color:#ffd166!important;border-color:rgba(255,209,102,.45)!important}
 .top.toy .mtabs{border-top:1px solid rgba(255,255,255,.08)!important}
 .top.toy .mtabs button{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.13)!important;color:#eef0f6!important;box-shadow:none!important}
@@ -418,7 +420,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 <body>
 <header class="top toy">
   <a class="back" href="/japan?src=budget">‹ Japan</a>
-  <div class="hrow2"><div class="brand"><span class="flag" aria-hidden="true">🇯🇵</span><div><h1>Japan Trip Budget Planner</h1><p>Tap cards to build your trip and see a live cost estimate</p></div></div><div class="hright"><div class="cur" id="cur" role="radiogroup" aria-label="Currency"></div><button type="button" class="reset" id="reset">Reset defaults</button></div></div>
+  <div class="hrow2"><div class="brand"><span class="flag" aria-hidden="true">🇯🇵</span><div><h1>Japan Trip Budget Planner</h1><p>Tap cards to build your trip and see a live cost estimate</p></div></div><div class="hright"><div class="cur" id="cur" role="radiogroup" aria-label="Currency"></div><button type="button" class="reset" id="reset" aria-label="Reset defaults"><span class="rl">Reset defaults</span><span class="ri" aria-hidden="true">↺</span></button></div></div>
   <div class="ctrls">
     <button type="button" class="pill" id="whob" hidden aria-expanded="false" aria-controls="whosheet"><span aria-hidden="true">👨‍👩‍👧‍👦</span> <b id="whol"></b> ▾</button>
     <button type="button" class="pill" id="fromb" hidden aria-expanded="false" aria-controls="fromsheet"><span aria-hidden="true">🛫</span> <b id="froml">Flying from</b> ▾</button>
@@ -486,7 +488,6 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
       <p class="err" id="emerr" hidden></p>
     </div>
   </section>
-  <p class="plan">Want a day-by-day plan too? <a id="planlink" href="/?dest=Japan&amp;src=budget_plan#plan" data-go="plan">Try Plan My Trip</a>.</p>
   <details class="srcs" id="srcs"><summary>Where these prices come from</summary><ul id="srclist"></ul></details>
   <p class="note">Prices are from the operators' and JNTO's official pages (listed under "Where these prices come from"), checked 24 Nov 2026, and are rounded: they change, so check the official page before you buy. Amounts are in Japanese yen. Partner links are marked; we may earn a commission at no cost to you.</p>
 </main>
@@ -653,7 +654,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   var cc=CURS[CUR];function k(n){n=n/cc[1];return n>=995000?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1000)+'K':Math.round(n).toLocaleString('en-US');}var tmid=Math.round((tlo+thi)/2/1000)*1000;document.getElementById('barv').textContent=(thi>tlo?'≈ ':'')+cc[0]+k(tmid);document.getElementById('barr').textContent=thi>tlo?cc[0]+k(tlo)+'–'+k(thi):'';document.getElementById('barv').setAttribute('data-full',tv);document.getElementById('barfull').textContent=(thi>tlo?'About ':'')+y(tmid);document.getElementById('tpp').textContent=ppl+' people · '+nights+' nights';document.getElementById('tper').textContent='about '+y(Math.round(tmid/Math.max(1,ppl)/100)*100)+' / person';
   document.getElementById('srclist').innerHTML=SRC.map(function(x){return '<li><a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0]||x[1])+'</a></li>';}).join('');
   sync();items();kidsUI();if(TAB==='review')rrows();var bb=document.getElementById('bar');if(bb.getAttribute('data-v')!==tv){bb.setAttribute('data-v',tv);bb.classList.remove('tick');void bb.offsetWidth;bb.classList.add('tick');}
- document.getElementById('planlink').href='/?dest=Japan&adults='+ad+'&kids='+(ch+inf)+'&src=budget_plan#plan';
+ 
  saveUrl();
 }
 document.getElementById('res').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;track('link',a.getAttribute('data-go'));var pl=a.getAttribute('data-ps-placement');if(pl)try{if(window.gtag)gtag('event','affiliate_interact',{event_category:'monetization',placement:pl,page_path:location.pathname});}catch(x){}});
@@ -805,7 +806,7 @@ var CARDS=[
  ['move','jr','ticket','#e6efff','Japan Rail Pass','7 days of JR trains, for long trips',['Rail','7 days'],['rail','nocar']],
  ['move','tx','taxi','#fff3c4','Taxi rides in town','About 7 km each',['City'],['nocar','kid']],
  ['car','a:private','van','#ffe3e3','Airport pickup (with driver)','Pre-booked; a driver meets you at arrivals and takes you to your hotel, both ways',['Both ways'],['nocar','kid']],
- ['car','cr','car','#ffe3e3','Rental car (you drive)','Go at your own pace anywhere in Japan: Tokyo to the Alps, Kanazawa and Nagoya, Hokkaido or Kyushu. Live prices in Book; most visitors need an International Driving Permit (check current rules)',['Road trips','Anywhere in Japan'],[]],
+ ['car','cr','car','#ffe3e3','Rental car (you drive)','Go at your own pace anywhere in Japan: Tokyo to the Alps, Kanazawa and Nagoya, Hokkaido or Kyushu. Price is per day; extra days cost a little less. Most visitors need an International Driving Permit (check current rules)',['Road trips','Anywhere in Japan'],[]],
  ['pre','es','phone','#e6efff','eSIM data','Maps and messages from landing; one per adult and teen',['Before you fly','Per phone'],['kid','budget']],
  ['pre','ins','health','#e6faf5','Travel medical insurance','From about US$2 a day under 40; rises with age',['Before you fly','Per person'],['kid']],
  ['pre','tax','receipt','#f4faf8','Departure tax','Japan\'s international tourist tax, usually added to your flight ticket',['Always included'],['budget']]];
@@ -833,7 +834,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='zoo')return {n:$('zoo').value==='1'?1:0,label:'Group entry',pr:[D.uenozoo.a*g.ad,D.uenozoo.a*g.ad]};
  if(k==='jr'){var j=D.jrpass,v=j.a*g.ad+j.c*g.ch;return {n:$('jr').value==='1'?1:0,label:'7 days, group',pr:[v,v]};}
  if(k==='tx'){var t=Math.max(1,S.tx);return {n:S.tx,q:1,unit:'ride',label:S.tx?S.tx+' ride'+(S.tx>1?'s':''):'Per ride',pr:[D.taxi.lo*g.cars*t,D.taxi.hi*g.cars*t]};}
- if(k==='cr'){var cd=Math.max(1,S.cr);return {n:S.cr,q:1,unit:'day',label:(S.cr?S.cr+' day'+(S.cr>1?'s':''):'First day')+(g.cars>1?', '+g.cars+' cars':'')+', compact car',pr:carCost(cd,g.cars),hot:1};}
+ if(k==='cr'){var cd=Math.max(1,S.cr);return {n:S.cr,q:1,unit:'day',label:(S.cr?S.cr+' day'+(S.cr>1?'s':''):'Per day')+(g.cars>1?', '+g.cars+' cars':'')+', compact car',pr:carCost(cd,g.cars),hot:1};}
  if(k==='es'){var ep=D.esim.plans.filter(function(x){return x[0]>=g.days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(g.days/ep[0])),ev=Math.round(ep[2]*en*g.ad*D.usdJpy/10)*10;return {n:S.es,label:g.ad+' phone'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[ev,ev]};}
  if(k==='ins')return {n:S.ins,label:g.ad+' adult'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[Math.round(D.insurance.lo*g.days*g.ad*D.usdJpy/100)*100,Math.round(D.insurance.hi*g.days*g.ad*D.usdJpy/100)*100]};
  if(k==='tax'){var pp=g.ad+g.ch+g.inf;return {n:1,fixed:1,label:pp+' × ¥'+D.tax.each.toLocaleString('en-US'),pr:[D.tax.each*pp,D.tax.each*pp]};}
@@ -942,7 +943,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rsheet'
 
 function kidsUI(){var on=S.ch+S.in+S.tn>0;$('kidsw').setAttribute('aria-pressed',on);$('kidsl').textContent='With kids: '+(on?'ON':'OFF');}
 $('kidsw').addEventListener('click',function(){var on=S.ch+S.in+S.tn>0;if(on){setS('ch',0);setS('in',0);setS('tn',0);}else{setS('ch',2);}setS('rm',Math.max(1,Math.ceil((S.ad+S.tn+S.ch)/2)));track('kids',on?'off':'on');calc();});
-function curBtns(){$('cur').innerHTML=[['JPY','JPY ¥'],['INR','INR ₹'],['USD','USD $']].map(function(c){return '<button type="button" role="radio" data-cur="'+c[0]+'" aria-checked="'+(CUR===c[0])+'">'+c[1]+'</button>';}).join('');}
+function curBtns(){$('cur').innerHTML=[['JPY','JPY ¥'],['INR','INR ₹'],['USD','USD $']].map(function(c){return '<button type="button" role="radio" data-cur="'+c[0]+'" aria-label="'+c[0]+'" aria-checked="'+(CUR===c[0])+'"><span class="cc">'+c[0]+' </span>'+c[1].slice(4)+'</button>';}).join('');}
 $('cur').addEventListener('click',function(e){var b=e.target.closest('[data-cur]');if(!b)return;CUR=b.getAttribute('data-cur');curBtns();track('currency',CUR);styleUI();});
 $('reset').addEventListener('click',function(){track('reset');location.href=location.pathname;});
 var tt=null;document.addEventListener('click',function(e){if(e.target.closest('.step,select')){clearTimeout(tt);tt=setTimeout(function(){track('change');},1500);}});
