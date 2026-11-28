@@ -505,6 +505,12 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .seanote{margin:8px 2px 0;font-size:.74rem;color:#6b7280;text-align:left}
 @media(max-width:560px){.extra .chips.seachips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bar.tray .ttot .barr{display:block;font-size:.72rem;font-weight:700;color:#9aa3b8;white-space:nowrap;margin-top:1px}
+.planner .it .tags{gap:6px}
+.planner .it .tags span,.planner .it .tags span.t0,.planner .it .tags span.t1,.planner .it .tags span.t2,.planner .it .tags span.tf{text-transform:none!important;letter-spacing:0!important;font-family:'Nunito',sans-serif;font-weight:700!important;font-size:.72rem!important;line-height:1.2;padding:4px 9px!important;border-radius:8px!important;border:1px solid #e9e4d8!important;background:#faf8f3!important;color:#5a6378!important}
+.planner .it .tags span:first-child{display:inline-flex;align-items:center;gap:5px;background:#ecfaf5!important;border-color:#c8efe3!important;color:#0a7a62!important}
+.planner .it .tags span:first-child::before{content:"";width:6px;height:6px;border-radius:50%;background:#00C9A7;flex:0 0 auto}
+.planner .it .tags span.tf{background:#fff1f3!important;border-color:#ffd5dc!important;color:#c0293f!important}.planner .it .tags span.tf::before{background:#E94560}
+.planner .it.on .tags span:first-child{background:#fff7e0!important;border-color:#fde3a3!important;color:#a15c00!important}.planner .it.on .tags span:first-child::before{background:#f59e0b}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
@@ -901,11 +907,11 @@ var CARDS=[
  ['cities','nk','torii','#fff3c4','Kyoto','Temples, shrines and old streets; easy by bus and subway',['No car','Rail'],['nocar','rail']],
  ['cities','no','castle2','#e6faf5','Osaka','Street food, Osaka Castle and easy day trips',['Kid fav','No car'],['kid','nocar']],
  ['cities','nh','mount','#e6efff','Hokkaido (Sapporo)','Snow, open countryside and fresh food; a car helps outside the city',['Countryside'],[]],
- ['stays','h:budget','hotel','#fff3c4','Hotel: Budget','Business hotels and simple twin rooms',['Budget pick','Hotel tier'],['budget']],
- ['stays','h:mid','hotel','#e6efff','Hotel: Mid-range','3-star and good business hotels',['Popular','Hotel tier'],['kid']],
- ['stays','h:upscale','hotel','#efe9ff','Hotel: Upscale','4-star hotels, including the Disney partner hotels',['Comfort','Hotel tier'],['kid']],
- ['stays','h:luxury','hotel','#ffe9f3','Hotel: Luxury','5-star hotels and top ryokan',['Treat','Hotel tier'],[]],
- ['stays','h:own','hotel','#e6faf5','Hotel: My own rate','Type what you expect to pay a night, all rooms together',['Custom','Hotel tier'],[]],
+ ['stays','h:budget','hotel','#fff3c4','Hotel: Budget','Business hotels and simple twin rooms',['Budget pick'],['budget']],
+ ['stays','h:mid','hotel','#e6efff','Hotel: Mid-range','3-star and good business hotels',['Popular'],['kid']],
+ ['stays','h:upscale','hotel','#efe9ff','Hotel: Upscale','4-star hotels, including the Disney partner hotels',['Comfort'],['kid']],
+ ['stays','h:luxury','hotel','#ffe9f3','Hotel: Luxury','5-star hotels and top ryokan',['Treat'],[]],
+ ['stays','h:own','hotel','#e6faf5','Hotel: My own rate','Type what you expect to pay a night, all rooms together',['Custom'],[]],
  ['fun','dn','castle','#fff3c4','Tokyo Disney','Disneyland or DisneySea, one park a day',['Kid fav','Tokyo','1 park a day'],['kid','nocar'],'big'],
  ['fun','us','globe','#e6efff','Universal Studios Japan','Osaka\'s big theme park; prices vary by date',['Kid fav','Osaka','By date'],['kid','nocar'],'big'],
  ['fun','sanrio','bow','#ffe3ea',"Sanrio Puroland","Hello Kitty's indoor theme park",['Kid fav','Tokyo','Indoors'],['kid','nocar','budget'],'indoor'],
