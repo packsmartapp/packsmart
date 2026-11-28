@@ -893,7 +893,7 @@ var CARDS=[
  ['move','jr','ticket','#e6efff','Japan Rail Pass','7 days of JR trains, for long trips',['Rail','7 days'],['rail','nocar']],
  ['move','tx','taxi','#fff3c4','Taxi rides in town','About 7 km each',['City'],['nocar','kid']],
  ['car','a:private','van','#ffe3e3','Airport pickup (with driver)','Pre-booked; a driver meets you at arrivals and takes you to your hotel, both ways',['Both ways'],['nocar','kid']],
- ['car','cr','car','#ffe3e3','Rental car (you drive)','For places far from the train lines: Hokkaido, Okinawa, the Alps and the countryside. Live prices in Book; most visitors need an International Driving Permit (check current rules)',['Road trips','Hokkaido & countryside'],[]],
+ ['car','cr','car','#ffe3e3','Rental car (you drive)','Go at your own pace anywhere in Japan: Tokyo to the Alps, Kanazawa and Nagoya, Hokkaido or Kyushu. Live prices in Book; most visitors need an International Driving Permit (check current rules)',['Road trips','Anywhere in Japan'],[]],
  ['pre','es','phone','#e6efff','eSIM data','Maps and messages from landing; one per adult and teen',['Before you fly','Per phone'],['kid','budget']],
  ['pre','ins','health','#e6faf5','Travel medical insurance','From about US$2 a day under 40; rises with age',['Before you fly','Per person'],['kid']],
  ['pre','tax','receipt','#f4faf8','Departure tax','Japan\'s international tourist tax, usually added to your flight ticket',['Always included'],['budget']]];
