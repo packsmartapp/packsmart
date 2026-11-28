@@ -511,6 +511,8 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .planner .it .tags span:first-child::before{content:"";width:6px;height:6px;border-radius:50%;background:#00C9A7;flex:0 0 auto}
 .planner .it .tags span.tf{background:#fff1f3!important;border-color:#ffd5dc!important;color:#c0293f!important}.planner .it .tags span.tf::before{background:#E94560}
 .planner .it.on .tags span:first-child{background:#fff7e0!important;border-color:#fde3a3!important;color:#a15c00!important}.planner .it.on .tags span:first-child::before{background:#f59e0b}
+.planner .it .tags:not(:empty){margin-bottom:12px}
+.planner .it h3,.planner .it.on h3{color:#1e2433!important;font-weight:600!important;font-size:1.05rem!important;line-height:1.25;letter-spacing:0!important}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
