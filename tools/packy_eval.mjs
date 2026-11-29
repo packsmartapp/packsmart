@@ -21,6 +21,8 @@ const N = 9;   // what ask.js passes to the model
 //  optionally a regex on note titles that must NOT be among the notes handed to the model]
 const CASES = [
   ['What should I do if I need a doctor in Tokyo?', '', /visitor hotline|119/i],
+  // 29 Nov: the hub's "Need data from the moment you land?" button asks Packy this
+  ['How do I get mobile data when I land in Japan? SIM, eSIM or pocket Wi-Fi?', '', /sim|wi-fi|pocket/i],
   ['emergency number in Japan', '', /119/],
   // 29 Nov: the opening questions on the Japan articles (data-starters in packy.js)
   ['Plan 7 days in Tokyo and Kyoto for me', '', /kyoto/i],

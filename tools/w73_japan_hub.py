@@ -504,7 +504,7 @@ def passes_html():
         % (code, name, serves, line, q, name.replace(" Airport", ""), pk, pk, slug)
         for code, name, serves, line, pk, slug, q in PASSES)
     return ("""<section id="arriving" aria-labelledby="jpPassT"><div class="jp-pass-h"><span class="jp-kick"><span lang="ja">空港</span> · Airports</span><h2 id="jpPassT">Where are you landing?</h2><p>Pick your airport: its Pocket Guide works offline at the gate, no app needed, and Packy can answer the rest.</p></div>
-<div class="jp-passes">""" + cards + """</div><p class="jp-esim-line">📶 Need data from the moment you land? <a href="/blog/best-esim-international-travel-comparison?src=hub_japan#esim-japan">Which eSIM for Japan? Compare travel eSIMs &rarr;</a></p></section>""")
+<div class="jp-passes">""" + cards + """</div><p class="jp-esim-line">📶 Need data from the moment you land? <button type="button" class="jp-pass-ask" data-q="How do I get mobile data when I land in Japan? SIM, eSIM or pocket Wi-Fi?">💬 Ask Packy: SIM, eSIM or Wi-Fi?</button></p></section>""")
 
 def _words():   # the cat's starter words, shared with the "Email me these words" email (api/_japan_words.js)
     src = open(os.path.join(ROOT, "api", "_japan_words.js"), encoding="utf-8").read()
