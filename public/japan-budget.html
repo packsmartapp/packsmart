@@ -341,7 +341,7 @@ main{padding-bottom:calc(var(--trayh,90px) + 100px)!important}
 .stepnav .sp{background:transparent;color:#e6e9f2;padding:9px 12px;font-size:.88rem}.stepnav .sn{background:#facc15;color:#1e2433;padding:10px 16px;font-size:.92rem;box-shadow:0 3px 0 #d6a50c}
 .stepnav .sdots{color:#9aa3b8;font-size:.74rem;font-weight:800;letter-spacing:.5px}
 @media(max-width:380px){.stepnav .sp span{display:none}.stepnav .sdots{display:none}}
-@media print{.stepnav{display:none}.carbox,.tray,#stepnav{display:none!important}#mtabs{display:none!important}.ihead{background:#fff!important;border-bottom:1px solid #eee}.ihead h2,.ihead p{color:#1e2433!important}a.bkl{display:inline-block!important;color:#0a8f78!important;text-decoration:underline!important;font-weight:700;margin:4px 12px 0 0;break-inside:avoid}}
+@media print{.stepnav{display:none}.carbox,.tray,#stepnav{display:none!important}#mtabs{display:none!important}.ihead{background:#fff!important;border-bottom:1px solid #eee}.ihead h2,.ihead p{color:#1e2433!important}a.bkl[data-tabgo]{display:none!important}a.bkl:not([data-tabgo]){display:inline-block!important;color:#0a8f78!important;text-decoration:underline!important;font-weight:700;margin:4px 12px 0 0;break-inside:avoid}}
 html{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav button{font-weight:700;letter-spacing:0!important}
 .it .pr,.tsum,#barv{font-variant-numeric:tabular-nums;letter-spacing:.2px!important}
@@ -640,10 +640,10 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(FARE&&fr&&fr!=='own'){var fp=ppl,fl2=FARE.lo*fp,fh3=FARE.hi*fp;lo+=fl2;hi+=fh3;flyDone=true;G.fly+=line('Flights, economy return: '+fp+' × '+y(FARE.lo)+'–'+y(FARE.hi),y(fl2)+'–'+y(fh3),'<small>Recent fares found in flight searches, checked '+esc(dt(FARE.checked))+'. Babies under 2 usually pay much less; fares change daily.</small>'+bk('flights'));}
  // what is not priced
  var np='';
- if(!flyDone)G.fly+=line('Flights','<span class="np">not priced</span>','<small>choose your city in the Flight tab, or type your fare</small>'+bk('flights','Search flights'));
+ if(!flyDone)G.fly+=line('Flights','<span class="np">not priced</span>','<small>choose your city in the Flight tab, or type your fare</small>'+bk('flights','Search flights')+'<a class="bkl" href="#mtabs" data-tabgo="flight">Choose your city ↑</a>');
  if(!hotDone)G.stay+=line('Hotels','<span class="np">not priced</span>','<small>choose a hotel level in the Stays tab</small>');
  if(!foodDone)G.stay+=line('Food and drinks','<span class="np">not priced</span>','<small>choose a food style in the Food tab</small>');
- G.exp+=line(S.dn||S.ds||document.getElementById('sanrio').value==='1'?'Other theme parks and tickets':'Theme parks and tickets','<span class="np">not priced yet</span>',bk('parks','See tickets'));
+ G.exp+=line(S.dn||S.ds||document.getElementById('sanrio').value==='1'?'Other theme parks and tickets':'Theme parks and tickets','<span class="np">not priced yet</span>',bk('parks','See tickets')+'<a class="bkl" href="#mtabs" data-tabgo="fun">'+(S.dn||S.ds||document.getElementById('sanrio').value==='1'?'Add more parks':'Pick a park')+' ↑</a>');
  if(S.es){var ep=D.esim.plans.filter(function(x){return x[0]>=days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(days/ep[0])),ev=Math.round(ep[2]*en*ad*D.usdJpy/10)*10;sum+=ev;
  G.pre+=line('eSIM data: '+ad+' phone'+(ad>1?'s':'')+' × '+(en>1?en+' × ':'')+ep[1]+' GB, '+ep[0]+' days',y(ev),'<small>US$'+(ep[2]%1?ep[2].toFixed(2):ep[2])+' each, '+esc(D.esim.src)+'; one per adult and teen; at about ¥'+D.usdJpy+' to US$1</small>'+bk('esim'));}
  if(S.ins){var il=Math.round(D.insurance.lo*days*ad*D.usdJpy/100)*100,ih=Math.round(D.insurance.hi*days*ad*D.usdJpy/100)*100;lo+=il;hi+=ih;
@@ -962,6 +962,7 @@ $('review').addEventListener('click',function(){if(TAB==='review')$('rgo').click
 function trayBtn(){var b=$('review'),h=TAB==='review'?'Book<span class="long"> Now</span> <span aria-hidden="true">👉</span>':TAB==='book'?'<span aria-hidden="true">👈</span> Review<span class="long"> Plan</span>':'Review<span class="long"> Plan</span> <span aria-hidden="true">👉</span>';if(b.innerHTML!==h)b.innerHTML=h;}$('rclose').addEventListener('click',closeReview);
 $('rgo').addEventListener('click',function(){track('review','book');TAB='book';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
 (function(){var rp=$('rpanel');rp.appendChild($('rlist'));rp.appendChild($('rsum'));rp.appendChild($('rgo'));$('bpanel').appendChild($('rmore'));var m=$('rmore');[$('res'),$('keep'),document.querySelector('.plan'),$('srcs'),document.querySelector('main > .note')].forEach(function(x){if(x)m.appendChild(x);});})();
+$('bpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(!t)return;e.preventDefault();TAB=t.getAttribute('data-tabgo');FIL='';items();track('jump',TAB);scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
 $('rpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(t){TAB=t.getAttribute('data-tabgo');FIL='';closeReview();items();document.querySelector('.planner').scrollIntoView({behavior:'smooth'});return;}
  var b=e.target.closest('[data-act]');if(!b)return;var k=b.getAttribute('data-k'),a=b.getAttribute('data-act');
  if(['sanrio','zoo','jr'].indexOf(k)>=0){$(k).value='0';fire($(k));}else{var n=S[k];n=a==='rm'?0:a==='inc'?Math.min(MAX[k],n+1):Math.max(0,n-1);setS(k,n);calc();}
