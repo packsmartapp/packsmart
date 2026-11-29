@@ -674,7 +674,21 @@ function y(n){var c=CURS[CUR],v=n/c[1];v=Math.round(v/c[2])*c[2];return c[0]+Mat
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var INTRO=null;function introOn(){if(INTRO!==null)return INTRO;var seen=false;try{seen=localStorage.getItem('budgetIntro')==='1';}catch(e){}INTRO=!seen&&!/[?&](nt|nk|no|nh|ad|ch|dn|ds|fr|hs|fs|cr)=/.test(location.search);return INTRO;}
 function introDone(){INTRO=false;try{localStorage.setItem('budgetIntro','1');}catch(e){}}
-function track(s,x){try{if(window.gtag)gtag('event','budget_calc',{event_category:'engagement',status:s,item:x||'',page_path:location.pathname});}catch(e){}}
+/* where this visitor came from (owner, 29 Nov 2026: the Google Search ad test). The landing ?src= (sanitised to [a-z0-9_-],
+   40 chars) and whether it was a paid click (gclid/gbraid/wbraid, or utm_medium cpc) are kept for 30 days in localStorage
+   'psAttr', so a reader who comes back later still counts. A paid visit is not overwritten by our own internal ?src= links. */
+var ATTR=(function(){var q,src='',paid=false,a=null;try{q=new URLSearchParams(location.search);src=(q.get('src')||q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);paid=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||/^(cpc|ppc|paid)$/i.test(q.get('utm_medium')||'');}catch(e){}
+ try{a=JSON.parse(localStorage.getItem('psAttr')||'null');}catch(e){}
+ if(a&&!(Date.now()-a.t<30*864e5))a=null;
+ if(paid||(src&&!(a&&a.paid))){a={src:src||(a&&a.src)||'',paid:paid?1:0,t:Date.now()};try{localStorage.setItem('psAttr',JSON.stringify(a));}catch(e){}}
+ return a||{src:'',paid:0};})();
+function ev(n,p){try{if(window.gtag){p=p||{};p.src=ATTR.src||'(none)';p.paid=ATTR.paid?'yes':'no';p.page_path=location.pathname;gtag('event',n,p);}}catch(e){}}
+function track(s,x){ev('budget_calc',{event_category:'engagement',status:s,item:x||''});}
+/* every partner link on the page, wherever it sits: affiliate_interact (the site-wide placement event) and budget_partner
+   (the key event to import into Google Ads as a conversion). GetYourGuide links carry "-ads" in cmp for a paid visitor. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ps-placement]');if(!a)return;var pl=a.getAttribute('data-ps-placement');
+ if(ATTR.paid&&/getyourguide\.com/.test(a.href)&&!/cmp=[^&]*-ads/.test(a.href))a.href=a.href.replace(/(cmp=[^&#]*)/,'$1-ads');
+ ev('affiliate_interact',{event_category:'monetization',placement:pl});ev('budget_partner',{placement:pl});},true);
 var arr=document.getElementById('arr'),dep=document.getElementById('dep'),way=document.getElementById('way');
 Object.keys(D.airport).forEach(function(k){arr.add(new Option(D.airport[k].name,k));dep.add(new Option(D.airport[k].name,k));});
 var STY={budget:['Budget','simple hotels, konbini','budget','budget','cheap'],mid:['Mid-range','3-star, cafés','mid','mid','train'],comfort:['Comfort','4-star, dinners out','upscale','treat','taxi']},STYLE='mid';
@@ -840,7 +854,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  
  saveUrl();
 }
-document.getElementById('res').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;track('link',a.getAttribute('data-go'));var pl=a.getAttribute('data-ps-placement');if(pl)try{if(window.gtag)gtag('event','affiliate_interact',{event_category:'monetization',placement:pl,page_path:location.pathname});}catch(x){}});
+document.getElementById('res').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;track('link',a.getAttribute('data-go'));});
 // ---- the trip in the address: Copy link, WhatsApp and the email all open this exact budget
 var TOT=null,SEL={a:'arr',d:'dep',w:'way',jr:'jr',zo:'zoo',sa:'sanrio',hs:'hstyle',fs:'fstyle',fr:'from'},OWN={ho:'hotel',fo:'food',fl:'fly'};
 function qs(){var q=[];Object.keys(S).forEach(function(k){q.push(k+'='+S[k]);});Object.keys(SEL).forEach(function(k){var v=document.getElementById(SEL[k]).value;if(v&&v!=='0')q.push(k+'='+encodeURIComponent(v));});
@@ -866,7 +880,7 @@ function topics(){var t=[];if(S.nt)t.push('tokyo');if(S.nk)t.push('kyoto');if(S.
 emf.addEventListener('submit',function(e){e.preventDefault();var addr=document.getElementById('emaddr').value.trim(),btn=emf.querySelector('.send');emerr.hidden=true;btn.disabled=true;btn.textContent='Sending…';
  post({kind:'budget',country:'japan',email:addr,q:qs(),lo:TOT&&TOT.lo,hi:TOT&&TOT.hi}).then(function(j){btn.disabled=false;btn.textContent='Send';
   if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;track('email','failed');return;}
-  try{localStorage.setItem('packyEmail',addr);}catch(x){}SENT=addr;track('email','sent');
+  try{localStorage.setItem('packyEmail',addr);}catch(x){}SENT=addr;track('email','sent');ev('budget_email',{});
   em.innerHTML='<p class="ok">Sent to <b>'+esc(addr)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p><p class="ok" style="margin-top:10px">Would you like a few Japan trip tips before you go? Only for your trip, stop any time.</p><button type="button" class="tips" id="tipsyes">Yes please</button>';
   document.getElementById('tipsyes').addEventListener('click',function(){var t=this;t.disabled=true;post({update:true,tips:true,from:'budget',country:'japan',email:SENT,topics:topics()}).then(function(r){
    t.outerHTML=r&&r.ok?'<p class="ok" style="margin-top:8px">Done. Your first trip tip is on its way ✓</p>':'<p class="err">Sorry, that did not work. Please try again later.</p>';track('tips',r&&r.ok?'yes':'failed');},function(){t.disabled=false;});});
