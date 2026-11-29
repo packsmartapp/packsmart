@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""
+w91: the owner's own October 2026 photos on the Japan attraction tiles (29 Nov 2026, owner: the ticket seller has not
+replied about using its photos, so we use our own). Each tile in the "Book Japan's big attractions ahead" box
+(<a class="ps-kd-t" data-aid="japan-att-...">) has a coloured square with an emoji (<span class="ps-kd-ph ...">);
+for the attractions in PHOTOS this script puts the photo in that square instead, with a small "Our photo" credit.
+
+The photos are the owner's own, checked before use: they show what the tile sells (the Harry Potter studio tour
+set, the Sanrio Puroland entrance, teamLab Planets, DisneySea's Mediterranean Harbor with the volcano), with no
+identifiable faces; files in public/images/att-*.webp, 640x360.
+
+Idempotent: a tile that already has the photo is left as it is (marker: class "ps-kd-img"). Run after the scripts
+that write the attraction boxes:  python3 tools/w91_attraction_photos.py
+Stops without writing if a listed page has none of the tiles.
+"""
+import os, re, sys
+
+ROOT = os.getcwd()
+PAGES = ["japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"]
+PHOTOS = {   # data-aid suffix: (file, alt)
+    "harrypotter": ("att-harrypotter", "A Hogwarts common room set with portraits, a chandelier and costumes at the Harry Potter studio tour in Tokyo"),
+    "sanrio": ("att-sanrio", "The rainbow-arched entrance of Sanrio Puroland under a blue sky"),
+    "teamlab": ("att-teamlab-planets", "Glowing egg-shaped light sculptures on grass at teamLab Planets in Toyosu"),
+    "disneysea": ("att-disneysea", "Tokyo DisneySea's harbour plaza with the volcano behind on a sunny day"),
+}
+CSS = ('<style id="ps-kd-img-css">.ps-kd-ph.ps-kd-img{position:relative;padding:0;overflow:hidden;background:#eee}'
+       '.ps-kd-ph.ps-kd-img img{width:100%;height:100%;object-fit:cover;display:block}'
+       '.ps-kd-ph.ps-kd-img small{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1;color:#fff;'
+       'background:rgba(15,15,35,.55);padding:3px 6px;border-radius:999px}</style>\n')
+TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-att-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*" aria-hidden="true">[^<]*</span>' % "|".join(PHOTOS))
+
+plans, problems = {}, []
+for slug in PAGES:
+    path = os.path.join(ROOT, "public", "blog", slug + ".html")
+    s = open(path, encoding="utf-8").read()
+    if 'data-aid="japan-att-' not in s:
+        problems.append(slug + " (no attraction tiles)")
+        continue
+    def put(m):
+        f, alt = PHOTOS[m.group(2)]
+        return (m.group(1) + '<span class="ps-kd-ph ps-kd-img"><img src="/images/%s.webp" alt="%s" width="640" height="360" loading="lazy">'
+                '<small>Our photo</small></span>') % (f, alt)
+    new = TILE.sub(put, s)
+    if 'id="ps-kd-img-css"' not in new:
+        new = new.replace("</head>", CSS + "</head>", 1)
+    if new != s:
+        plans[path] = new
+if problems:
+    sys.exit("w91 aborted, nothing written: " + "; ".join(problems))
+for path, s in plans.items():
+    open(path, "w", encoding="utf-8").write(s)
+print("w91 done. Own photos on the attraction tiles of %d page(s); %d file(s) changed." % (len(PAGES), len(plans)))
