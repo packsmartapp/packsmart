@@ -137,6 +137,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w85_share_rows.py` | w85: a "Share this" row on the Japan hub and Travel Essentials (the Phrasebook has its own ❤️ button since 27 Nov) (27 Nov 2026, a tester: n |
 | `w86_japan_budget.py` | w86: Japan trip budget calculator, /japan-budget (27 Nov 2026; launched the same day). |
 | `w87_budget_banner_articles.py` | w87: the trip cost calculator banner ("What will your Japan trip cost?", the train ticket from the Japan hub) on the |
+| `w88_safetywing_reward_code.py` | w88: SafetyWing's Audience Reward Code in the SafetyWing box on every page that has it (29 Nov 2026, owner). |
+| `w89_safetywing_campaign_links.py` | w89: SafetyWing's unique campaign links on the articles chosen for SafetyWing's growth bonus (29 Nov 2026, owner). |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `packy_eval.mjs` | data file read by the scripts above |
