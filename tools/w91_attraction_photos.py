@@ -6,7 +6,7 @@ replied about using its photos, so we use our own). Each tile in the "Book Japan
 for the attractions in PHOTOS this script puts the photo in that square instead, with a small "Our photo" credit.
 
 The photos are the owner's own, checked before use: they show what the tile sells (the Harry Potter studio tour
-set, the Sanrio Puroland entrance, teamLab Planets, DisneySea's Mediterranean Harbor with the volcano), with no
+entrance, teamLab Borderless, the Sanrio Puroland entrance, teamLab Planets, DisneySea's Mediterranean Harbor with the volcano), with no
 identifiable faces; files in public/images/att-*.webp, 640x360.
 
 Idempotent: a tile that already has the photo is left as it is (marker: class "ps-kd-img"). Run after the scripts
@@ -18,7 +18,8 @@ import os, re, sys
 ROOT = os.getcwd()
 PAGES = ["japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"]
 PHOTOS = {   # data-aid suffix: (file, alt)
-    "harrypotter": ("att-harrypotter", "A Hogwarts common room set with portraits, a chandelier and costumes at the Harry Potter studio tour in Tokyo"),
+    "harrypotter": ("att-harrypotter", "Visitors walking up to the glass entrance of the Making of Harry Potter studio tour in Tokyo"),
+    "teamlab-borderless": ("att-teamlab-borderless", "A room of glowing amber and silver light spheres at teamLab Borderless in Tokyo"),
     "sanrio": ("att-sanrio", "The rainbow-arched entrance of Sanrio Puroland under a blue sky"),
     "teamlab": ("att-teamlab-planets", "Glowing egg-shaped light sculptures on grass at teamLab Planets in Toyosu"),
     "disneysea": ("att-disneysea", "Tokyo DisneySea's harbour plaza with the volcano behind on a sunny day"),
