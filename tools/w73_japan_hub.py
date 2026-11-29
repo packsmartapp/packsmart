@@ -405,6 +405,7 @@ body[data-season=winter] .jp-petal svg{transform:scale(.7)}
 .jp-pass-stub small{font-size:.66rem;font-weight:800;letter-spacing:.12em;opacity:.85}
 .jp-pass-stub a{display:block;text-align:center;background:#0f0f23;color:#fff;text-decoration:none;font-weight:800;font-size:.8rem;border-radius:10px;padding:8px 6px;line-height:1.2}
 .jp-pass-stub a{font-size:.86rem;padding:12px 6px}
+.jp-pass-read{display:block;margin:.55rem 0 0;font-size:.78rem;font-weight:600;color:#5a6378;text-decoration:underline;text-underline-offset:2px}.jp-pass-read:hover{color:#0a8f78}
 .jp-stub-note{display:block;text-align:center;font-size:.68rem;font-weight:700;line-height:1.3;opacity:.92}
 .jp-steps{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:.7rem auto 0;padding:0;max-width:720px}
 .jp-steps li{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E1F2EE;border-radius:999px;padding:5px 13px 5px 5px;font-size:.88rem;font-weight:700;color:#0f0f23}
@@ -508,10 +509,11 @@ def passes_html():
     cards = "".join(
         '<article class="jp-pass"><div class="jp-pass-main"><div class="jp-pass-top"><span>Arriving at</span></div>'
         '<div class="jp-pass-code">%s<small>✈</small></div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">For %s</div>'
-        '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button></div>'
+        '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button>'
+        '<a class="jp-pass-read" href="/blog/%s">Full %s guide&nbsp;&rarr;</a></div>'
         '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
         '<div class="jp-pass-stub"><small>GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
-        % (code, name, serves, line, q, name.replace(" Airport", ""), stamp_of(pk), pk, pk, name)
+        % (code, name, serves, line, q, name.replace(" Airport", ""), slug, name.replace(" Airport", ""), stamp_of(pk), pk, pk, name)
         for code, name, serves, line, pk, slug, q in PASSES)
     return ("""<section id="arriving" aria-labelledby="jpPassT"><div class="jp-pass-h"><span class="jp-kick"><span lang="ja">空港</span> · Airports</span><h2 id="jpPassT">Where are you landing?</h2>%s</div>
 <div class="jp-passes">""" % STEPS_AIR + cards + """</div><p class="jp-esim-line">📶 Need data from the moment you land? <button type="button" class="jp-pass-ask" data-q="How do I get mobile data when I land in Japan? SIM, eSIM or pocket Wi-Fi?">💬 Ask Packy: SIM, eSIM or Wi-Fi?</button></p></section>""")
@@ -820,10 +822,11 @@ def stations_html():
         short = g["name"].replace(" Station", "").replace(" and Umeda", "")
         out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">乗車券</span> · Station ticket</span></div>'
                    '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">In %s</div>'
-                   '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="What should I know about %s?">💬 Ask Packy about %s</button></div>'
+                   '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="What should I know about %s?">💬 Ask Packy about %s</button>'
+                   '<a class="jp-pass-read" href="/blog/%s">Full %s guide&nbsp;&rarr;</a></div>'
                    '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
                    '<div class="jp-pass-stub"><small><span lang="ja">改札</span> · GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
-                   % (KANJI[key], g["name"], g["stop"], g["blurb"], g["name"], short, stamp_of(key), key, key, g["name"]))
+                   % (KANJI[key], g["name"], g["stop"], g["blurb"], g["name"], short, slug, short, stamp_of(key), key, key, g["name"]))
     return ('<section class="jp-sec" id="stations" aria-labelledby="jpStT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">駅</span> · Stations</span>'
             '<h2 id="jpStT">Find your way in the big stations</h2>'
             + STEPS_ST + '</div>'
