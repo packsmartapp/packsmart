@@ -590,7 +590,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
     <div class="items" id="items"></div>
     <div class="rpanel" id="rpanel" hidden></div>
     <nav class="stepnav" id="stepnav" aria-label="Step through the planner"></nav>
-    <div class="rpanel" id="bpanel" hidden><section class="card carbox" id="carbox" data-ps-placement="discovercars-budget" hidden><h2>🚗 Rental car: compare live prices</h2><p class="h" id="carwhere"></p><div class="carmount" id="carmount"></div><p class="h" style="margin-top:8px">Partner search: we may earn a commission, at no cost to you. Most visitors need an International Driving Permit; get it before you fly.</p></section></div>
+    <div class="rpanel" id="bpanel" hidden></div>
   </section>
   <div id="raw" hidden>
     <div class="row"><label>Adults<small>18 and older</small></label><div class="step" data-k="ad"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>2</output><button type="button" data-d="1" aria-label="More">+</button></div></div>
@@ -734,7 +734,7 @@ function calc(){
 var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jmWXAbkc',kansai:'https://klook.tpo.lu/YhvjP926'};
  if(S.lg&&LGL2[arr.value])G.move+=line('Luggage delivery, airport ⇄ hotel','<span class="np">not priced yet</span>','<small>priced per bag on the booking page</small>'+kl(LGL2[arr.value],'luggage'));
  if(S.ic&&arr.value==='kansai')G.move+=line('ICOCA card, picked up at Kansai Airport','<span class="np">not priced yet</span>','<small>a tap-in card for trains and buses; you top it up as you go</small>'+kl('https://klook.tpo.lu/bwJN4mpw','icoca'));
- var crc=carCost(S.cr,cars);if(S.cr){lo+=crc[0];hi+=crc[1];}if(S.cr)G.move+=line('Rental car: '+S.cr+' day'+(S.cr>1?'s':'')+(cars>1?' ('+cars+' cars)':''),y(crc[0])+'–'+y(crc[1]),'<small>'+esc(D.carhire.src)+', checked '+esc(D.carhire.checked)+'; compare live prices across companies below</small>'+'<small>higher at New Year and other peak periods; plus fuel, tolls and parking; most visitors need an International Driving Permit (check current rules)</small><a class="bkl" href="#carbox" data-go="car">Compare live prices ↓</a>');
+ var crc=carCost(S.cr,cars);if(S.cr){lo+=crc[0];hi+=crc[1];}if(S.cr)G.move+=line('Rental car: '+S.cr+' day'+(S.cr>1?'s':'')+(cars>1?' ('+cars+' cars)':''),y(crc[0])+'–'+y(crc[1]),'<small>'+esc(D.carhire.src)+', checked '+esc(D.carhire.checked)+'; compare live prices before you book</small>'+'<small>higher at New Year and other peak periods; plus fuel, tolls and parking; most visitors need an International Driving Permit (check current rules)</small>');
  if(S.nt){var t=D.tokyoTicket,n=Math.ceil((S.nt+1)/t.days),v=n*(t.a*ad+t.c*ch);sum+=v;G.move+=line('Tokyo subway: '+n+' × 72-hour ticket'+(n>1?'s':''),y(v),src(t.src,t.url)+bk('subway'));}
  if(S.nk){var kd=D.kyotoDay,kv=S.nk*(kd.a*ad+kd.c*ch);sum+=kv;G.move+=line('Kyoto buses and subway: '+S.nk+' one-day pass'+(S.nk>1?'es':''),y(kv),'<small>'+esc(kd.src)+', checked 27 Nov 2026'+reg(kd)+'</small>');}
  if(S.no){var od=D.osakaDay,ol=S.no*(od.lo*ad+od.c*ch),oh=S.no*(od.hi*ad+od.c*ch);lo+=ol;hi+=oh;G.move+=line('Osaka subway and buses: '+S.no+' one-day pass'+(S.no>1?'es':''),y(ol)+'–'+y(oh),'<small>'+esc(od.src)+', checked 27 Nov 2026'+reg(od)+'</small>'+kl('https://klook.tpo.lu/cgJhxL5B','osaka-pass'));}
@@ -1059,13 +1059,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
  if($('whol'))$('whol').textContent=S.ad+S.tn+' adult'+(S.ad+S.tn>1?'s':'')+(S.ch+S.in?', '+(S.ch+S.in)+' kid'+(S.ch+S.in>1?'s':''):'');
  var fr=$('from').value;if($('froml'))$('froml').textContent=fr&&fr!=='own'?cityName(fr):fr==='own'?'Your own fare':'Flying from';
  var wl=document.querySelector('[data-g="way"]');$('waylab').hidden=!wl||wl.hidden;var wg=$('waylab').closest('.mvg');if(wg)wg.hidden=!wl||wl.hidden;}
-var CARW='';
-function carBox(){var box=$('carbox');box.hidden=!S.cr;if(!S.cr)return;
- var pl=S.nh?['chitose','cts','New Chitose Airport (Sapporo)']:arr.value==='haneda'?['tokyo','hnd','Tokyo Haneda']:arr.value==='kansai'?['osaka','kix','Osaka Kansai']:arr.value==='chitose'?['chitose','cts','New Chitose Airport (Sapporo)']:['tokyo','nrt','Tokyo Narita'];
- $('carwhere').textContent='Pick up at '+pl[2]+' for '+S.cr+' day'+(S.cr>1?'s':'')+'. Change the dates and place in the search.';
- if(CARW===pl[1])return;CARW=pl[1];var m=$('carmount');m.innerHTML='';var sc=document.createElement('script');sc.async=true;sc.charset='utf-8';
- sc.src='https://tpwdg.com/content?trs=508747&shmarker=711400&country=japan&city='+pl[0]+'&place='+pl[1]+'&locale=en&powered_by=false&bg_color=%23fffbeb&font_color=%23333333&button_color=%2300C9A7&button_font_color=%23ffffff&button_text=Search&rounded_corners=true&benefits=false&dc_powered_by=false&supplier_logos=false&top_logo=false&logo_style=dark&top_color=%23007ac2&campaign_id=117&promo_id=3873';
- m.appendChild(sc);try{if(window.gtag)gtag('event','affiliate_view',{event_category:'monetization',placement:'discovercars-budget',page_path:location.pathname});}catch(e){}}
+function carBox(){}
 function openSheet(id){['whosheet','fromsheet'].forEach(function(x){var o=x===id&&$(x).hidden;$(x).hidden=!o;$(x==='whosheet'?'whob':'fromb').setAttribute('aria-expanded',o);});}
 
 
@@ -1106,7 +1100,7 @@ function closeReview(){$('rsheet').hidden=true;document.body.style.overflow='';}
 $('review').addEventListener('click',function(){if(TAB==='review')$('rgo').click();else openReview();});
 function trayBtn(){var b=$('review'),h=TAB==='review'?'Book<span class="long"> Now</span> <span aria-hidden="true">👉</span>':TAB==='book'?'<span aria-hidden="true">👈</span> Review<span class="long"> Plan</span>':'Review<span class="long"> Plan</span> <span aria-hidden="true">👉</span>';if(b.innerHTML!==h)b.innerHTML=h;}$('rclose').addEventListener('click',closeReview);
 $('rgo').addEventListener('click',function(){track('review','book');TAB='book';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
-(function(){var rp=$('rpanel');rp.appendChild($('rlist'));rp.appendChild($('rsum'));rp.appendChild($('rgo'));$('bpanel').appendChild($('rmore'));var m=$('rmore');[$('res'),$('keep'),document.querySelector('.plan'),$('srcs'),document.querySelector('main > .note')].forEach(function(x){if(x)m.appendChild(x);});var rs=$('res');rs.parentNode.insertBefore($('carbox'),rs.nextSibling);})();
+(function(){var rp=$('rpanel');rp.appendChild($('rlist'));rp.appendChild($('rsum'));rp.appendChild($('rgo'));$('bpanel').appendChild($('rmore'));var m=$('rmore');[$('res'),$('keep'),document.querySelector('.plan'),$('srcs'),document.querySelector('main > .note')].forEach(function(x){if(x)m.appendChild(x);});})();
 $('rpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(t){TAB=t.getAttribute('data-tabgo');FIL='';closeReview();items();document.querySelector('.planner').scrollIntoView({behavior:'smooth'});return;}
  var b=e.target.closest('[data-act]');if(!b)return;var k=b.getAttribute('data-k'),a=b.getAttribute('data-act');
  if(['sanrio','zoo','jr'].indexOf(k)>=0){$(k).value='0';fire($(k));}else{var n=S[k];n=a==='rm'?0:a==='inc'?Math.min(MAX[k],n+1):Math.max(0,n-1);setS(k,n);calc();}
