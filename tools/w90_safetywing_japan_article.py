@@ -145,6 +145,8 @@ BODY = """
 
 <p>It wasn't the only small thing that has gone wrong on our family trips. Our checked luggage once arrived long after we did, and another time we lost a digital camera. None of these were disasters. They were the ordinary hiccups of travelling with children, and each time I realised how much calmer I would have felt knowing exactly what we were covered for, and what to do next.</p>
 
+<figure style="margin:28px 0;text-align:center;"><img src="/images/hakuba-river.webp" alt="A rocky river in Hakuba with the Northern Alps behind, under a blue sky" width="1200" height="794" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Hakuba, in the Japanese Alps: the chilliest stop of our road trip, and a long way from a big city hospital. Photo: our own, October 2026.</figcaption></figure>
+
 <p>So when we planned our October trip around Japan, with a rental minivan, mountain towns and a lot of driving, I wanted to understand travel medical insurance properly. This guide is what I found: how it works for a visitor to Japan, what SafetyWing's plans cover and what they don't, and what to do if you do need a doctor.</p>
 
 <div class="sw-quick"><h3>The short version</h3><ul>
@@ -170,6 +172,7 @@ BODY = """
 
 <h2 id="why">Why medical cover matters in Japan</h2>
 <p>Japan's hospitals are excellent, but as a visitor you are outside the national health insurance system, so you pay for treatment yourself. JNTO, Japan's national tourism organisation, says plainly that "there are cases in which medical expenses during a trip to Japan can add up to a high amount", and gives examples: a collision with a bicycle that led to surgery and a 19-day hospital stay came to 7.5 million yen, and a heart attack with a 45-day stay to 10 million yen. JNTO's own advice ends with: "Don't forget to buy travel insurance!"</p>
+<figure style="margin:28px 0;text-align:center;"><img src="/images/kanazawa-higashi-chaya.webp" alt="Old wooden teahouses along a stone street in Kanazawa's Higashi Chaya district" width="1200" height="849" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Kanazawa's Higashi Chaya district on a grey October afternoon. Photo: our own, October 2026.</figcaption></figure>
 <p>Most trips will never need any of that. What a family is far more likely to meet is the small stuff: a fever, a stomach bug, a twisted ankle on a temple staircase. Those are exactly the moments when knowing you're covered lets you simply go and see someone, instead of debating it in a hotel room. JNTO also points out that "there is travel insurance that you can purchase even after you enter Japan", which matters if you've arrived without cover.</p>
 
 <h2 id="plans">SafetyWing's plans: Essential, Essential Annual and Complete</h2>
@@ -343,7 +346,7 @@ HEAD = """<!DOCTYPE html>
 <body>
     """ + NAV + """
 
-    <div class="hero-blog" style="background: linear-gradient(135deg,#0f0f23 0%,#1a3a4a 60%,#00C9A7 140%); background-size: cover; background-position: center;">
+    <div class="hero-blog" style="background: linear-gradient(rgba(15,15,35,0.55), rgba(26,26,62,0.65)), url('/images/japan-alps-autumn.webp'); background-size: cover; background-position: center;">
         <h1>""" + TITLE.replace("&", "&amp;") + """</h1>
         <div class="meta">November 29, 2026 · 9 min read</div>
         <div class="meta">Travel Insurance</div>
