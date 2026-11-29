@@ -12,6 +12,9 @@
   var country = (me.getAttribute('data-country') || 'japan').toLowerCase();
   var topic = (me.getAttribute('data-topic') || '').toLowerCase();
   var hideWhen = me.getAttribute('data-hide-when');
+  // data-offers="safetywing": on the SafetyWing article, show only SafetyWing among partner buttons (its bonus rules
+  // allow no other brand on the page); Packy still answers everything, and our own buttons still show (owner, 29 Nov)
+  var onlyOffers = (me.getAttribute('data-offers') || '').toLowerCase();
 
   var COUNTRIES = {
     japan: {
@@ -29,7 +32,8 @@
         narita: ['How do I get from Narita Airport to Tokyo Station?', 'Skyliner or Narita Express: which is faster?', 'Is the Skyliner covered by the JR Pass?'],
         haneda: ['How do I get from Haneda to Shinjuku?', 'Monorail or Keikyu from Haneda: which should I take?', 'How do I get from Haneda to Tokyo Station?'],
         kansai: ['How do I get from Kansai Airport to Kyoto?', 'Haruka or Nankai to Osaka: which should I take?', 'Do I need cash in Japan?'],
-        japan: ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Do I need cash in Japan?']
+        japan: ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Do I need cash in Japan?'],
+        health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }
     }
   };
@@ -165,6 +169,7 @@
   var OFFER_ICON = { insurance: '🩺', esim: '📶', bags: '🧳', transfer: '🚐', limousine: '🚌', car: '🚗', hotel: '🏨', tour: '🎟️', plan: '🗺️', budget: '🧮', jrpass: '🚄', shinkansen: '🚄', nex: '🚆', skyliner: '🚆' };
   function offerHtml(o) {
     if (!o || !o.url || !/^(https:\/\/|\/)/.test(o.url)) return '';
+    if (onlyOffers === 'safetywing' && o.partner && !/safetywing\.com/.test(o.url)) return '';
     var ext = /^https:/.test(o.url);
     return '<a class="pk-offer" data-offer="' + esc(o.id || '') + '" href="' + esc(o.url) + '"' + (ext ? ' target="_blank" rel="nofollow noopener sponsored"' : '') + '>' +
       '<i aria-hidden="true">' + (OFFER_ICON[o.id] || (o.partner ? '🎟️' : '👉')) + '</i><b>' + esc(o.label) + '</b>' + (o.partner ? '<small>partner link</small>' : '') +

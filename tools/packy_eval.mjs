@@ -22,6 +22,9 @@ const N = 9;   // what ask.js passes to the model
 const CASES = [
   ['What should I do if I need a doctor in Tokyo?', '', /visitor hotline|119/i],
   ['emergency number in Japan', '', /119/],
+  ['Where can I find an English-speaking doctor in Japan?', 'health', /visitor hotline|medical institution|english/i],
+  ['Can I buy travel insurance after arriving in Japan?', 'health', /after you enter japan|travel insurance/i],
+  ['What number do I call for an ambulance in Japan?', 'health', /119/],
   ['I feel sick, who can I call?', '', /visitor hotline|119/i],
   ['I lost my wallet, what should I do?', '', /\b110\b|police|lost/i],
   ['How do I get from Narita to Shinjuku?', '', /narita express|n'ex/i],

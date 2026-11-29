@@ -29,7 +29,8 @@ Facts, and only these, with where they come from:
 Wording follows SafetyWing's content rules and CLAUDE.md: no "recommend" or "best", no advice of the "if you do X,
 this plan is for you" kind, no monthly pricing, no other brands, no scare stories.
 
-Run:  python3 tools/w90_safetywing_japan_article.py   then w64, w88, w66, w69, w76, w72.
+Run:  python3 tools/w90_safetywing_japan_article.py   then w64, w88, w89, w66, w69, w75 (Packy, health starters,
+SafetyWing-only partner buttons), w76, w72.
 """
 import json, os, re, sys
 

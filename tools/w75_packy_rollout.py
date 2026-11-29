@@ -38,6 +38,8 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/kyoto-travel-guide.html": ("japan", "kyoto", ""),
     "blog/osaka-travel-guide.html": ("japan", "osaka", ""),
     "blog/japan-travel-packing-guide-from-india.html": ("japan", "japan", ""),
+    # 29 Nov: the SafetyWing article, health starters and only SafetyWing among partner buttons (its bonus rules)
+    "blog/japan-travel-medical-insurance.html": ("japan", "health", ' data-offers="safetywing"'),
     "blog/japan-7-day-itinerary-budget.html": ("japan", "japan", ""),
     # 27 Nov: Fuku's Phrasebook (w81), for any Japan question next to the phrases (needs internet; the page works offline)
     "japan-phrasebook.html": ("japan", "japan", ""),
