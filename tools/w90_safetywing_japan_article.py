@@ -349,7 +349,7 @@ HEAD = """<!DOCTYPE html>
 <body>
     """ + NAV + """
 
-    <div class="hero-blog" style="background: linear-gradient(rgba(15,15,35,0.55), rgba(26,26,62,0.65)), url('/images/japan-alps-autumn.webp'); background-size: cover; background-position: center;">
+    <div class="hero-blog" style="background: linear-gradient(rgba(15,15,35,0.3), rgba(15,15,35,0.5)), url('/images/hakuba-valley-road.webp'); background-size: cover; background-position: center 60%;">
         <h1>""" + TITLE.replace("&", "&amp;") + """</h1>
         <div class="meta">November 29, 2026 · 12 min read</div>
         <div class="meta">Travel Insurance</div>
