@@ -7,7 +7,8 @@ for the attractions in PHOTOS this script puts the photo in that square instead,
 
 The photos are the owner's own, checked before use: they show what the tile sells (the Harry Potter studio tour
 entrance, teamLab Borderless, the Sanrio Puroland entrance, teamLab Planets, DisneySea's Mediterranean Harbor with the volcano), with no
-identifiable faces; files in public/images/att-*.webp, 640x360.
+identifiable faces; files in public/images/att-*.webp, 640x360. One exception, marked with its own credit: the USJ
+tile uses a public-domain (CC0) photo from Wikimedia Commons, since the owner has not been to USJ.
 
 Idempotent: a tile that already has the photo is left as it is (marker: class "ps-kd-img"). Run after the scripts
 that write the attraction boxes:  python3 tools/w91_attraction_photos.py
@@ -23,6 +24,8 @@ PHOTOS = {   # data-aid suffix: (file, alt)
     "sanrio": ("att-sanrio", "The rainbow-arched entrance of Sanrio Puroland under a blue sky"),
     "teamlab": ("att-teamlab-planets", "Glowing egg-shaped light sculptures on grass at teamLab Planets in Toyosu"),
     "disneysea": ("att-disneysea", "Tokyo DisneySea's harbour plaza with the volcano behind on a sunny day"),
+    # not ours: Rebirth10, CC0 (public domain), via Wikimedia Commons, File:USJ_2018.09-24.jpg; credited anyway
+    "usj": ("att-usj", "The entrance arch of Universal Studios Japan in Osaka under a blue sky", "Photo: Rebirth10, CC0"),
 }
 CSS = ('<style id="ps-kd-img-css">.ps-kd-ph.ps-kd-img{position:relative;padding:0;overflow:hidden;background:#eee}'
        '.ps-kd-ph.ps-kd-img img{width:100%;height:100%;object-fit:cover;display:block}'
@@ -38,9 +41,9 @@ for slug in PAGES:
         problems.append(slug + " (no attraction tiles)")
         continue
     def put(m):
-        f, alt = PHOTOS[m.group(2)]
+        f, alt, credit = (PHOTOS[m.group(2)] + ("Our photo",))[:3]
         return (m.group(1) + '<span class="ps-kd-ph ps-kd-img"><img src="/images/%s.webp" alt="%s" width="640" height="360" loading="lazy">'
-                '<small>Our photo</small></span>') % (f, alt)
+                '<small>%s</small></span>') % (f, alt, credit)
     new = TILE.sub(put, s)
     if 'id="ps-kd-img-css"' not in new:
         new = new.replace("</head>", CSS + "</head>", 1)
