@@ -95,6 +95,7 @@
     '.pk-chips .pk-lbl{width:100%;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5a6378;margin:2px 0 0}' +
     '.pk-chips button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;background:#fff;color:#0f0f23;border:1.5px solid #BFEDE3;border-radius:999px;padding:7px 12px;cursor:pointer;animation:pkIn .3s ease both;transition:border-color .15s,transform .15s}' +
     '.pk-chips .pk-mailchip{border-color:#F7B9C6;background:#FFF5F7}' +
+    '.pk-chips .pk-planchip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;color:#0f0f23;background:#FFF8DB;border:1.5px solid #F5CF5B;border-radius:14px;padding:8px 12px;animation:pkIn .35s both}.pk-chips .pk-planchip:hover{border-color:#E0A800}' +
     '.pk-sent b{overflow-wrap:anywhere}.pk-other{background:none;border:0;padding:0;color:#0a8f78;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}' +
     '.pk-chips button:hover{border-color:#00C9A7;transform:translateY(-1px)}' +
     '.pk-form{display:flex;gap:8px;align-items:center;padding:10px 12px 8px;background:#fff;border-top:1px solid #E6EEF0}' +
@@ -195,6 +196,13 @@
       b.addEventListener('click', function () { track('chip'); ask(q); }); box.appendChild(b);
     });
     if (fc) box.appendChild(fc);   // the follow-up questions come first; the fact is a bonus below them (owner, 26 Nov)
+    // the first questions also offer the trip budget calculator (owner, 29 Nov); not on the calculator itself
+    if (list === STARTERS && country === 'japan' && !/^\/japan-budget/.test(location.pathname)) {
+      var pb = el('a', 'pk-planchip', '<span aria-hidden="true">\uD83E\uDDEE</span>Work out my Japan trip budget&nbsp;→');
+      pb.href = '/japan-budget?src=packy_start'; pb.style.animationDelay = (list.length * 0.07) + 's';
+      pb.addEventListener('click', function () { track('planner_chip'); });
+      box.appendChild(pb);
+    }
     if (mailChip) {
       var m = el('button', 'pk-mailchip', '<span aria-hidden="true">\uD83D\uDCE9</span>' + (known ? (sentN() ? 'Email the updated chat to ' : 'Email this chat to ') + esc(mask(known)) : 'Email me this chat')); m.type = 'button'; m.style.animationDelay = (list.length * 0.07) + 's';
       m.addEventListener('click', function () {
