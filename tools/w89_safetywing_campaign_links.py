@@ -21,7 +21,8 @@ COMPLETE = "https://explore.safetywing.com/nomad-insurance-complete?selectedPlan
 PAGES = {   # page -> campaign name, as created in the dashboard
     "france-travel-packing-guide": "ari---blog---france-travel-packing-guide---nov-2026",
     "germany-travel-packing-guide": "ari---blog---germany-travel-packing-guide---nov-2026",
-    "japan-travel-packing-guide": "ari---blog---japan-travel-packing-guide---nov-2026",   # to see what the Japan guide sells (owner, 29 Nov)
+    "japan-travel-packing-guide": "ari---blog---japan-travel-packing-guide---nov-2026",
+    "japan-travel-medical-insurance": "ari---blog---japan-travel-medical-insurance---dec-2026",   # the SafetyWing article (w90)   # to see what the Japan guide sells (owner, 29 Nov)
 }
 LINK = re.compile(r'href="(https://(?:www\.|explore\.)?safetywing\.com/[^"]*)"')
 
