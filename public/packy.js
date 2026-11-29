@@ -52,7 +52,7 @@
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Packy: a little teal backpack with a face
-  var FACE = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd166"/><g transform="translate(8.3 8.3) scale(.74)">' +
+  var FACE = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><g transform="translate(1.6 1.6) scale(.95)">' +
     '<rect x="12" y="18" width="40" height="38" rx="7" fill="#7cc4f5" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 18v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
     '<circle cx="25" cy="34" r="2.6" fill="#1f2937"/><circle cx="39" cy="34" r="2.6" fill="#1f2937"/><path d="M27.5 41q4.5 3.5 9 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
     '<circle cx="20" cy="40" r="2.4" fill="#ff8fa3"/><circle cx="44" cy="40" r="2.4" fill="#ff8fa3"/></g></svg>';
@@ -60,9 +60,9 @@
   var css = '' +
     '.pk-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:8px;background:#fff;color:#1f2937;border:2px solid #1f2937;border-radius:16px;padding:5px 16px 5px 5px;min-height:54px;font:800 15px/1 "DM Sans","Plus Jakarta Sans",sans-serif;box-shadow:0 8px 16px rgba(15,15,35,.22);cursor:pointer;transition:bottom .2s,transform .15s}' +
     '.pk-fab:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:pkHalo 2.8s ease-out infinite}' +
-    '@keyframes pkHalo{0%{box-shadow:0 0 0 1px rgba(255,209,102,.9)}70%,100%{box-shadow:0 0 0 16px rgba(255,209,102,0)}}' +
+    '@keyframes pkHalo{0%{box-shadow:0 0 0 1px rgba(0,201,167,.6)}70%,100%{box-shadow:0 0 0 16px rgba(0,201,167,0)}}' +
     '.pk-fab:hover{transform:translateY(-2px)}.pk-fab:active{transform:scale(.97)}' +
-    '.pk-fab .pk-face{width:40px;height:40px}.pk-fab:hover{background:#FFF8E6}' +
+    '.pk-fab .pk-face{width:40px;height:40px}.pk-fab:hover{background:#F4FAF8}' +
     '.pk-fab.pk-hello{animation:pkBounce 1s ease 1}' +
     '.pk-tip{position:fixed;right:16px;z-index:100;max-width:230px;background:#0f0f23;color:#fff;font:600 14px/1.35 "DM Sans",sans-serif;padding:10px 32px 10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 22px rgba(15,15,35,.3);animation:pkPop .3s ease}' +
     '.pk-tip button{position:absolute;top:4px;right:4px;background:none;border:0;color:#C9D1F0;font-size:18px;width:26px;height:26px;cursor:pointer}' +
