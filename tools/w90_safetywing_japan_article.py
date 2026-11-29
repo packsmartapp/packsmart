@@ -39,7 +39,7 @@ SLUG = "japan-travel-medical-insurance"
 OUT = os.path.join(ROOT, "public", "blog", SLUG + ".html")
 URL = "https://www.packsmartapp.com/blog/" + SLUG
 CODE = "PACKSMART26"
-CAMPAIGN = None   # the campaign name for this article, once made in the dashboard (e.g. "ari---blog---japan-travel-medical-insurance---dec-2026")
+CAMPAIGN = "ari---blog---japan-travel-medical-insurance---dec-2026"   # the campaign name for this article, once made in the dashboard (e.g. "ari---blog---japan-travel-medical-insurance---dec-2026")
 CHECKED = "29 November 2026"
 
 def sw(url_kind="nomad"):
