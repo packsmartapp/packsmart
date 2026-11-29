@@ -138,7 +138,7 @@ CSS_RAW = """<style id="jp-guide-css">
 .jp-namesign-st{flex:none;transform:rotate(-10deg);border:2px solid #E94560;color:#E94560;border-radius:8px;padding:3px 6px;font-size:.6rem;font-weight:800;letter-spacing:.05em;text-align:center;line-height:1.15;opacity:.85}
 .hero-blog h1,.hero-blog .meta{text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .jg-ask{margin:22px 0 26px;background:#FDF0F2 """ + WAVE + """;border:1px solid #F3D3DA;border-radius:20px;padding:16px 16px 14px}
-.jg-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.jg-h .av{flex:none;width:42px;height:42px;background:#fff;border-radius:12px;padding:3px;box-shadow:0 4px 12px rgba(0,168,140,.15)}
+.jg-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.jg-h .av{flex:none;width:42px;height:42px;border-radius:10px;box-shadow:0 4px 12px rgba(15,15,35,.12)}
 .jg-h .av svg{width:100%;height:100%;display:block}.jg-h b{display:block;font-size:1.08rem;color:#0f0f23}.jg-h small{color:#5a6378;font-size:.82rem}
 .jg-f{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid #BFEDE3;border-radius:999px;padding:4px 4px 4px 14px}
 .jg-f input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;background:transparent;padding:8px 0;color:#0f0f23}

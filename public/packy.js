@@ -52,17 +52,17 @@
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Packy: a little teal backpack with a face
-  var FACE = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="#0f0f23" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<rect x="7" y="8" width="26" height="28" rx="9" fill="#00C9A7"/><rect x="11" y="24" width="18" height="9" rx="4" fill="#00A88C"/>' +
-    '<circle cx="15.5" cy="17" r="3.2" fill="#fff"/><circle cx="24.5" cy="17" r="3.2" fill="#fff"/><circle cx="16.2" cy="17.6" r="1.6" fill="#0f0f23"/><circle cx="25.2" cy="17.6" r="1.6" fill="#0f0f23"/>' +
-    '<path d="M17 21.4c1.7 1.5 4.3 1.5 6 0" fill="none" stroke="#0f0f23" stroke-width="1.6" stroke-linecap="round"/><circle cx="12.6" cy="21" r="1.4" fill="#E94560" opacity=".55"/><circle cx="27.4" cy="21" r="1.4" fill="#E94560" opacity=".55"/></svg>';
+  var FACE = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd166"/><g transform="translate(8.3 8.3) scale(.74)">' +
+    '<rect x="12" y="18" width="40" height="38" rx="7" fill="#7cc4f5" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 18v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<circle cx="25" cy="34" r="2.6" fill="#1f2937"/><circle cx="39" cy="34" r="2.6" fill="#1f2937"/><path d="M27.5 41q4.5 3.5 9 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<circle cx="20" cy="40" r="2.4" fill="#ff8fa3"/><circle cx="44" cy="40" r="2.4" fill="#ff8fa3"/></g></svg>';
 
   var css = '' +
-    '.pk-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#00C9A7,#00A88C);color:#fff;border:0;border-radius:999px;padding:6px 18px 6px 6px;min-height:52px;font:800 15px/1 "DM Sans","Plus Jakarta Sans",sans-serif;box-shadow:0 8px 22px rgba(15,15,35,.25),0 0 0 3px rgba(178,255,236,.7),0 0 26px 6px rgba(120,255,220,.6);cursor:pointer;transition:bottom .2s,transform .15s}' +
+    '.pk-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:8px;background:#fff;color:#1f2937;border:2px solid #1f2937;border-radius:16px;padding:5px 16px 5px 5px;min-height:54px;font:800 15px/1 "DM Sans","Plus Jakarta Sans",sans-serif;box-shadow:0 8px 16px rgba(15,15,35,.22);cursor:pointer;transition:bottom .2s,transform .15s}' +
     '.pk-fab:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:pkHalo 2.8s ease-out infinite}' +
-    '@keyframes pkHalo{0%{box-shadow:0 0 0 2px rgba(150,255,228,.75)}70%,100%{box-shadow:0 0 0 18px rgba(150,255,228,0)}}' +
+    '@keyframes pkHalo{0%{box-shadow:0 0 0 1px rgba(255,209,102,.9)}70%,100%{box-shadow:0 0 0 16px rgba(255,209,102,0)}}' +
     '.pk-fab:hover{transform:translateY(-2px)}.pk-fab:active{transform:scale(.97)}' +
-    '.pk-fab .pk-face{width:40px;height:40px;background:#fff;border-radius:50%;padding:3px}' +
+    '.pk-fab .pk-face{width:40px;height:40px}.pk-fab:hover{background:#FFF8E6}' +
     '.pk-fab.pk-hello{animation:pkBounce 1s ease 1}' +
     '.pk-tip{position:fixed;right:16px;z-index:100;max-width:230px;background:#0f0f23;color:#fff;font:600 14px/1.35 "DM Sans",sans-serif;padding:10px 32px 10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 22px rgba(15,15,35,.3);animation:pkPop .3s ease}' +
     '.pk-tip button{position:absolute;top:4px;right:4px;background:none;border:0;color:#C9D1F0;font-size:18px;width:26px;height:26px;cursor:pointer}' +
@@ -71,7 +71,7 @@
     '.pk-panel{position:fixed;right:20px;bottom:20px;z-index:101;width:390px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#F4FAF8;border-radius:24px;box-shadow:0 24px 60px rgba(15,15,35,.35);font-family:"DM Sans","Plus Jakarta Sans",sans-serif;color:#0f0f23;overflow:hidden;transform-origin:bottom right;animation:pkOpen .22s cubic-bezier(.2,.9,.3,1.2)}' +
     '.pk-head{position:relative;display:flex;align-items:center;gap:10px;padding:14px 10px 16px 14px;background:linear-gradient(135deg,#0f0f23 0%,#1d2b5a 100%);color:#fff}' +
     '.pk-head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#00C9A7,#7FE3D0,#E94560)}' +
-    '.pk-head .pk-face{width:44px;height:44px;background:#fff;border-radius:14px;padding:3px}' +
+    '.pk-head .pk-face{width:44px;height:44px}' +
     '.pk-head b{font-size:18px;letter-spacing:-.01em}.pk-head small{display:block;font-size:12.5px;color:#C9D1F0;font-weight:500;margin-top:2px}' +
     '.pk-tag{display:inline-block;font-size:11px;font-weight:800;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:2px}' +
     '.pk-beta{background:#E94560}' +

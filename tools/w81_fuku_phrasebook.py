@@ -87,7 +87,8 @@ ICONS['heart'] = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s
 ICONS['left'] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 ICONS['right'] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 IJSON = json.dumps(ICONS, ensure_ascii=False).replace("</", "<\\/")
-FACE = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="#0f0f23" stroke-width="2.6" stroke-linecap="round"/><rect x="7" y="8" width="26" height="28" rx="9" fill="#00C9A7"/><rect x="11" y="24" width="18" height="9" rx="4" fill="#00A88C"/><circle cx="15.5" cy="17" r="3.2" fill="#fff"/><circle cx="24.5" cy="17" r="3.2" fill="#fff"/><circle cx="16.2" cy="17.6" r="1.6" fill="#0f0f23"/><circle cx="25.2" cy="17.6" r="1.6" fill="#0f0f23"/><path d="M17 21.4c1.7 1.5 4.3 1.5 6 0" fill="none" stroke="#0f0f23" stroke-width="1.6" stroke-linecap="round"/></svg>'  # Packy's face, as in public/packy.js
+# Packy's drawing, taken from public/packy.js so every page shows the same Packy
+FACE = "".join(re.findall(r"'([^']*)'", re.search(r"var FACE = ((?:'[^']*'\s*\+?\s*)+);", open(os.path.join(PUB, "packy.js"), encoding="utf-8").read()).group(1)))
 
 PAGE_HTML = """<!DOCTYPE html>
 <html lang="en">
@@ -163,8 +164,8 @@ main{max-width:640px;margin:0 auto;padding:4px 16px calc(96px + env(safe-area-in
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #e3ece9;box-shadow:0 -4px 18px rgba(15,15,35,.07);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 .bar .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:6px}
 .bar button{flex:0 0 46px;height:46px;border:0;border-radius:14px;background:#f1f6f4;color:var(--dark);font:inherit;font-size:1.6rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.bar #askPacky{background:#e6faf5}
-.bar #askPacky svg{width:32px;height:32px}
+.bar #askPacky{background:none}
+.bar #askPacky svg{width:42px;height:42px}
 .bar #love{background:#FFF1F4}.bar #love svg{width:24px;height:24px}
 .bar .nav{flex:1;min-width:0;display:flex;align-items:center;height:52px;background:var(--dark);border-radius:16px;box-shadow:0 4px 14px rgba(15,15,35,.18)}
 .bar .nav button{background:none;color:#fff;height:52px;border-radius:16px}

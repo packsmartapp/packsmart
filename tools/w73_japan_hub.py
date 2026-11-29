@@ -164,7 +164,7 @@ HUB_CSS = """<style id="jp-hub-css">
 .jp-ask{position:relative;max-width:760px;margin:6.2rem auto 1.8rem;background:#fff;border:1.5px solid #BFEDE3;border-radius:18px;padding:14px 16px;box-shadow:0 2px 12px rgba(15,15,35,.05)}
 .jp-ask-top{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.95rem;color:#0f0f23}.jp-ask-top>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
 .jp-ask-top b{font-weight:800}
-.jp-ask-av{flex:none;width:40px;height:40px;background:#fff;border-radius:12px;padding:2px;box-shadow:0 2px 8px rgba(15,15,35,.12)}.jp-ask-av svg{width:100%;height:100%;display:block}
+.jp-ask-av{flex:none;width:40px;height:40px;border-radius:10px;box-shadow:0 2px 8px rgba(15,15,35,.12)}.jp-ask-av svg{width:100%;height:100%;display:block}
 .jp-ask-sub{color:#5a6378;font-size:.85rem}
 .jp-ask-kick{font-size:.68rem;font-weight:800;letter-spacing:.03em;background:#E94560;color:#fff;border-radius:999px;padding:2px 8px;align-self:center}
 .jp-ask-form{display:flex;gap:8px;align-items:center;background:#F5F7F9;border:1.5px solid #E3E8EC;border-radius:14px;padding:4px 4px 4px 12px}
