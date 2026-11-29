@@ -30,6 +30,9 @@ PHOTOS = {   # data-aid suffix: (file, alt)
     "disneyland": ("att-disneyland", "Cinderella Castle at Tokyo Disneyland with a pond in front, under a clear blue sky", "Photo: Dick Thomas Johnson, CC BY 2.0"),
     # not ours: PeterW1950, CC0, via Wikimedia Commons, File:Shinkansen_700_series_2016-10-22.jpg (the train tiles)
     "shinkansen": ("att-shinkansen", "A white and blue Shinkansen bullet train waiting at a station platform", "Photo: PeterW1950, CC0"),
+    # not ours: PH1 (AW) M. Clayton Farrington, public domain (US Navy), via Wikimedia Commons, File:Sumoworkout.JPG;
+    # cropped to the ring and the wrestlers' legs so no face is shown
+    "sumo-practice": ("att-sumo", "Sumo wrestlers in loincloths stepping around the rope ring of a stable's practice floor", "Photo: M. C. Farrington, public domain"),
     "usj": ("att-usj", "The entrance arch of Universal Studios Japan in Osaka under a blue sky", "Photo: Rebirth10, CC0"),
 }
 # Full credits with links, added once under each box that holds a photo from another photographer (CC BY asks for the
@@ -37,6 +40,7 @@ PHOTOS = {   # data-aid suffix: (file, alt)
 CREDITS = {
     "disneyland": 'Tokyo Disneyland photo: <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Disneyland_Cinderella_Castle_(53441923868).jpg" rel="noopener">Dick Thomas Johnson</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a>, via Wikimedia Commons, cropped.',
     "shinkansen": 'Shinkansen photo: <a href="https://commons.wikimedia.org/wiki/File:Shinkansen_700_series_2016-10-22.jpg" rel="noopener">PeterW1950</a>, CC0, via Wikimedia Commons.',
+    "sumo-practice": 'Sumo photo: <a href="https://commons.wikimedia.org/wiki/File:Sumoworkout.JPG" rel="noopener">PH1 (AW) M. Clayton Farrington</a>, public domain, via Wikimedia Commons, cropped.',
     "usj": 'USJ photo: <a href="https://commons.wikimedia.org/wiki/File:USJ_2018.09-24.jpg" rel="noopener">Rebirth10</a>, CC0, via Wikimedia Commons.',
 }
 FOOT = re.compile(r'(<p class="ps-kd-f">[^<]*</p>)(?:\n<p class="ps-kd-cr">.*?</p>)?')
@@ -65,7 +69,7 @@ for slug in PAGES:
     for m in FOOT.finditer(new):
         start = new.rfind('class="ps-kd-g', 0, m.start())
         box = new[start:m.start()] if start >= 0 else ""
-        cr = [CREDITS[k] for k in CREDITS if re.search(r'data-aid="japan-(?:att|rail)-%s"' % re.escape(k), box) and 'att-%s.webp' % k in box]
+        cr = [CREDITS[k] for k in CREDITS if re.search(r'data-aid="japan-(?:att|rail)-%s"' % re.escape(k), box) and '/images/%s.webp' % PHOTOS[k][0] in box]
         out.append(new[pos:m.start()] + m.group(1) + ('\n<p class="ps-kd-cr">%s</p>' % " ".join(cr) if cr else ""))
         pos = m.end()
     new = "".join(out) + new[pos:]
