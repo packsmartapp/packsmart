@@ -33,6 +33,8 @@ PHOTOS = {   # data-aid suffix: (file, alt)
     # not ours: PH1 (AW) M. Clayton Farrington, public domain (US Navy), via Wikimedia Commons, File:Sumoworkout.JPG;
     # cropped to the ring and the wrestlers' legs so no face is shown
     "sumo-practice": ("att-sumo", "Sumo wrestlers in loincloths stepping around the rope ring of a stable's practice floor", "Photo: M. C. Farrington, public domain"),
+    # the owner's own: the valley road in Hakuba under the Alps (the private car with driver, "you plan the route")
+    "fuji-hakone": ("att-private-car", "A quiet road through farmland in Hakuba with the Japanese Alps behind", "Our photo"),
     "usj": ("att-usj", "The entrance arch of Universal Studios Japan in Osaka under a blue sky", "Photo: Rebirth10, CC0"),
 }
 # Full credits with links, added once under each box that holds a photo from another photographer (CC BY asks for the
@@ -50,7 +52,7 @@ CSS = ('<style id="ps-kd-img-css">.ps-kd-ph.ps-kd-img{position:relative;padding:
        '.ps-kd-ph.ps-kd-img small{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1;color:#fff;'
        'background:rgba(15,15,35,.55);padding:3px 6px;border-radius:999px}'
        '.ps-kd-cr{font-size:11px;color:#999;margin:4px 0 0;text-align:center}.ps-kd-cr a{color:#888}</style>\n')
-TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-(?:att|rail)-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*" aria-hidden="true">[^<]*</span>' % "|".join(PHOTOS))
+TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-(?:att|rail|car)-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*" aria-hidden="true">[^<]*</span>' % "|".join(PHOTOS))
 
 plans, problems = {}, []
 for slug in PAGES:
@@ -69,7 +71,7 @@ for slug in PAGES:
     for m in FOOT.finditer(new):
         start = new.rfind('class="ps-kd-g', 0, m.start())
         box = new[start:m.start()] if start >= 0 else ""
-        cr = [CREDITS[k] for k in CREDITS if re.search(r'data-aid="japan-(?:att|rail)-%s"' % re.escape(k), box) and '/images/%s.webp' % PHOTOS[k][0] in box]
+        cr = [CREDITS[k] for k in CREDITS if re.search(r'data-aid="japan-(?:att|rail|car)-%s"' % re.escape(k), box) and '/images/%s.webp' % PHOTOS[k][0] in box]
         out.append(new[pos:m.start()] + m.group(1) + ('\n<p class="ps-kd-cr">%s</p>' % " ".join(cr) if cr else ""))
         pos = m.end()
     new = "".join(out) + new[pos:]
