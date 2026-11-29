@@ -185,12 +185,13 @@
       // SafetyWing's reward code under its button (tools/w88_safetywing_reward_code.py, api/_offers.js SW_REWARD)
       (/safetywing\.com/.test(o.url) ? '<p class="pk-swcode">🎁 Code <b>PACKSMART26</b>: 8 weeks of electronics theft cover free with a new Essential plan. Enter it via a pink camera on the Nomad Insurance page before signing up. New members only; it then renews as a paid add-on.</p>' : '');
   }
-  // order under an answer: our own guide first (keeps the reader on PackSmart), then the booking button, then the official
-  // sources, small and last (they open in a new tab)
+  // order under an answer: the booking button, then the official sources, small and last (they open in a new tab)
   function splitSrc(a) { var m = String(a || '').match(/\n?[ \t]*\**Sources?:\**[ \t]*(.+)\s*$/i); return m ? [a.slice(0, m.index).trim(), m[1]] : [a, '']; }
   function answerHtml(a, guide, offer) {
     var p = splitSrc(a);
-    return fmt(p[0]) + (guide ? '<p class="pk-more">📖 More in our <a href="' + esc(guide.url) + '">' + esc(guide.title) + '</a></p>' : '') + offerHtml(offer) +
+    // no "More in our <article>" link on the page (owner, 29 Nov): the reader is already here; Packy should lead to a
+    // decision (the booking button), not send them back to read. The emailed chat still lists the guide.
+    return fmt(p[0]) + offerHtml(offer) +
       // a trip-planning answer also offers the budget calculator (owner, 29 Nov)
       (offer && offer.id === 'plan' && country === 'japan' ? offerHtml({ id: 'budget', label: 'Japan budget planner', url: '/japan-budget?src=packy_plan' }) : '') +
       (p[1] ? '<p class="pk-src">Source: ' + fmt(p[1]).replace(/^<p>|<\/p>$/g, '') + '</p>' : '');

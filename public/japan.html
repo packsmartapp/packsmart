@@ -571,7 +571,7 @@ function ask(text){
    .then(function(x){var ok=x[0],d=x[1];
      if(!ok||!d.ok){out.className='jp-ask-out err';out.innerHTML='<p>'+esc((d&&d.error)||'Sorry, something went wrong.')+'</p>';track('error');return;}
      out.className='jp-ask-out';
-     out.innerHTML='<p class="jp-ask-q"><span>You asked</span>'+esc(text)+'</p><div class="jp-ask-a"><span class="jp-ask-by">Packy</span>'+fmt(d.answer)+'</div>'+(d.guide?'<p class="jp-ask-more">More in our <a href="'+esc(d.guide.url)+'">'+esc(d.guide.title)+'</a></p>':'');
+     out.innerHTML='<p class="jp-ask-q"><span>You asked</span>'+esc(text)+'</p><div class="jp-ask-a"><span class="jp-ask-by">Packy</span>'+fmt(d.answer)+'</div>';
      track('answered');})
    .catch(function(){out.className='jp-ask-out err';out.innerHTML='<p>No connection. Please try again when you are online.</p>';track('offline');})
    .then(function(){b.disabled=false;});
@@ -829,7 +829,7 @@ document.getElementById('menuBtn').addEventListener('click', function() {
 })();
 </script>
 
-<script src="/packy.js?v=0ff5cf8952" data-country="japan" data-topic="japan" defer></script>
+<script src="/packy.js?v=9c74718425" data-country="japan" data-topic="japan" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
