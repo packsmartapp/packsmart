@@ -11,7 +11,7 @@ export const BUDGETQ = /total (?:cost|budget|price|spend)|\bbudget\b|how much (?
 // packy-transfer, packy-esim, packy-bags-tokyo/-osaka/-kyoto), so Packy's sales show up separately from the site's.
 export const OFFERS = [
   // the budget calculator; ask.js adds what the reader said (people, nights, Disney days) to the link
-  { id: 'budget', rx: BUDGETQ, label: 'Work out your trip budget', url: '/japan-budget?src=packy', partner: false },
+  { id: 'budget', rx: BUDGETQ, label: 'Japan budget planner', url: '/japan-budget?src=packy', partner: false },
   // guided multi-day tours: off (see TOURS_ON in tools/w86_japan_budget.py) until TourRadar confirms
   { id: 'multitour', rx: /package (?:tour|holiday|trip)|tour package|holiday package|multi-?day tours?|guided (?:trip|holiday|tour of japan)|group tours?|organi[sz]ed tours?|escorted tours?|all[- ]inclusive|someone (?:else )?(?:to )?(?:handle|organi[sz]e|arrange|book) (?:it|everything)|(?:easier|simpler|better) (?:with|to (?:take|book|join)) a tour|join a tour/, label: 'Compare guided multi-day Japan tours', url: 'https://www.tourradar.com/d/japan?utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=packy-tours', partner: true },
   { id: 'plan', rx: ITINQ, not: /\bpass\b|ticket|valid|visa|stay (?:up to|for)|lockers?|bus\b/, label: 'Build a day-by-day Japan plan', url: '/?dest=Japan&src=packy#plan', partner: false },
@@ -43,7 +43,7 @@ export const TOUR_PLACES = ['niseko', 'otaru', 'noboribetsu', 'furano', 'biei', 
 const GYG = /^https:\/\/www\.getyourguide\.com\/s\/\?q=[a-z0-9%]+&partner_id=D7IXONS&cmp=ps-packy-[a-z]+$/;
 export function knownOffer(o) {
   if (!o || typeof o.url !== 'string') return null;
-  if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|dn)=\d{1,2})*$/.test(o.url)) return { label: 'Work out your trip budget', url: o.url, partner: false };
+  if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|dn)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
   if (GYG.test(o.url)) {
     const label = String(o.label || '');
     return /^Compare [a-z ]{3,60}$/i.test(label) ? { label, url: o.url, partner: true } : null;

@@ -161,7 +161,7 @@
   function botRow(html, cls) { var r = el('div', 'pk-row'); r.innerHTML = '<span class="pk-face">' + FACE + '</span>'; var m = el('div', 'pk-msg pk-bot' + (cls ? ' ' + cls : ''), html); r.appendChild(m); body.appendChild(r); return r; }
   function meRow(q) { var m = el('div', 'pk-msg pk-me', esc(q)); body.appendChild(m); return m; }
   // one icon per kind of offer (the ticket only for tours and tickets)
-  var OFFER_ICON = { insurance: '🩺', esim: '📶', bags: '🧳', transfer: '🚐', limousine: '🚌', car: '🚗', hotel: '🏨', tour: '🎟️', plan: '🗺️', jrpass: '🚄', shinkansen: '🚄', nex: '🚆', skyliner: '🚆' };
+  var OFFER_ICON = { insurance: '🩺', esim: '📶', bags: '🧳', transfer: '🚐', limousine: '🚌', car: '🚗', hotel: '🏨', tour: '🎟️', plan: '🗺️', budget: '🧮', jrpass: '🚄', shinkansen: '🚄', nex: '🚆', skyliner: '🚆' };
   function offerHtml(o) {
     if (!o || !o.url || !/^(https:\/\/|\/)/.test(o.url)) return '';
     var ext = /^https:/.test(o.url);
@@ -175,6 +175,8 @@
   function answerHtml(a, guide, offer) {
     var p = splitSrc(a);
     return fmt(p[0]) + (guide ? '<p class="pk-more">📖 More in our <a href="' + esc(guide.url) + '">' + esc(guide.title) + '</a></p>' : '') + offerHtml(offer) +
+      // a trip-planning answer also offers the budget calculator (owner, 29 Nov)
+      (offer && offer.id === 'plan' && country === 'japan' ? offerHtml({ id: 'budget', label: 'Japan budget planner', url: '/japan-budget?src=packy_plan' }) : '') +
       (p[1] ? '<p class="pk-src">Source: ' + fmt(p[1]).replace(/^<p>|<\/p>$/g, '') + '</p>' : '');
   }
   function chips(list, label, fact) {
@@ -198,7 +200,7 @@
     if (fc) box.appendChild(fc);   // the follow-up questions come first; the fact is a bonus below them (owner, 26 Nov)
     // the first questions also offer the trip budget calculator (owner, 29 Nov); not on the calculator itself
     if (list === STARTERS && country === 'japan' && !/^\/japan-budget/.test(location.pathname)) {
-      var pb = el('a', 'pk-planchip', '<span aria-hidden="true">\uD83E\uDDEE</span>Work out my Japan trip budget&nbsp;→');
+      var pb = el('a', 'pk-planchip', '<span aria-hidden="true">\uD83E\uDDEE</span>Japan budget planner&nbsp;→');
       pb.href = '/japan-budget?src=packy_start'; pb.style.animationDelay = (list.length * 0.07) + 's';
       pb.addEventListener('click', function () { track('planner_chip'); });
       box.appendChild(pb);
