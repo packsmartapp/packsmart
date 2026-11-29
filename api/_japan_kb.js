@@ -1244,7 +1244,7 @@ export default [
 },
 {
 "t": "japan prices > Japan prices: official sources (for Packy) > Cars added 28 Nov 2026",
-"x": "- Rental car: the budget calculator uses a major Japanese rental company's list prices (source recorded in `tools/w86_japan_budget.py`). Not given to Packy, because car hire is booked through the compare-car-hire search on our guides.",
+"x": "- Rental car: since 29 Nov 2026 the budget calculator uses the prices found on our car rental partner's own search (8 days from Narita, by car class; recorded in `tools/w86_japan_budget.py`). Not given to Packy, because car hire is booked through the compare-car-hire search on our guides.",
 "u": []
 },
 {
