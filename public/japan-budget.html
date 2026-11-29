@@ -323,6 +323,7 @@ button,input,select{font-family:inherit}
 .top.toy .cur{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}.top.toy .cur button{color:#e6e9f2!important}
 .top.toy .cur button[aria-checked=true],.top.toy .cur button[aria-pressed=true],.top.toy .cur button.on{background:#facc15!important;color:#1e2433!important}
 .cgrp .cgl{margin-left:auto;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;color:#0a8f78;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}@media(max-width:600px){.cgrp{flex-wrap:wrap}.cgrp .cgl{margin-left:0;flex-basis:100%}}
+.drive{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px;margin:0}.drive .qty{display:flex;align-items:center;gap:6px;border:2px solid #f59e0b;background:#fffbeb;border-radius:999px;padding:4px;flex:0 0 auto}.drive .qty button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#1e2433;font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}.drive .qty b{font-size:.92rem;text-align:center;white-space:nowrap}.drt b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:#1e2433;font-size:1rem}.drt small{display:block;color:#6b7280;font-size:.84rem;margin-top:2px}.drive .qty b{min-width:64px}.drive .qty button:disabled{opacity:.35;cursor:default}
 .reset .ri{display:none}
 .top.toy .help{width:34px;height:34px;flex:0 0 auto;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#e6e9f2;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
 .introov{position:fixed;inset:0;z-index:60;background:rgba(15,15,35,.55);display:flex;align-items:center;justify-content:center;padding:16px}.introov[hidden]{display:none}html.ilock,html.ilock body{overflow:hidden}
@@ -468,6 +469,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
     <div class="extra" data-tab="food"><div class="fday" id="fday"></div><details class="info" id="finfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="fhint"></p></details>
       <div class="row" id="fown" hidden><label for="food">Food per person per day</label><input type="number" id="food" inputmode="numeric" min="0" step="500" placeholder="e.g. 5000"></div>
     </div>
+    <div class="extra" data-tab="car"><div class="drive"><div class="drt"><b>How many days will you drive?</b><small id="drsub"></small></div><div class="qty"><button type="button" data-dr="-1" aria-label="Fewer days">−</button><b id="drn"></b><button type="button" data-dr="1" aria-label="More days">+</button></div></div></div>
     <div class="extra mvx" data-tab="move"><div class="mvg"><p class="lab">Land at</p><div class="chips" data-g="arr"></div></div><div class="mvg"><p class="lab">Fly home from</p><div class="chips" data-g="dep"></div></div><div class="kinds" id="kinds" hidden></div><div class="mvg mvw"><p class="lab" id="waylab">Which one</p><div class="chips sm" data-g="way"></div></div></div>
     <div class="items" id="items"></div>
     <div class="rpanel" id="rpanel" hidden></div>
@@ -774,8 +776,8 @@ var TABS=[['trav','👨‍👩‍👧‍👦','Travelers','Who is going, and you
  ['flight','✈️','Flight','Where you fly from. Economy return fares from recent searches.'],
  ['food','🍜','Food','How you like to eat, per day for the group.'],
  ['fun','🎢','Attractions','Big parks, Tokyo favourites and day trips. Tap + for more days at Disney or USJ.'],
- ['move','🚆','Transit','Airport trains, buses and taxis, the rail pass and city travel.'],
- ['car','🚗','Personal car','A driver who meets you at the airport, or a car you drive yourself.'],
+ ['move','🚆','Transit','Getting into town from the airport, the rail pass and city travel.'],
+ ['car','🚗','Self-drive','Drive yourself anywhere in Japan: Tokyo to the Alps, Kanazawa and Nagoya, Hokkaido or Kyushu. Most visitors need an International Driving Permit (check current rules).'],
  ['pre','🧳','Essentials','eSIM, insurance and the departure tax.'],
  ['review','🧾','Review','Your whole trip. Change anything here or in the tabs above.'],
  ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.']],TAB='trav',FIL='';
@@ -790,6 +792,7 @@ function tabSum(t){var g=ppl0(),nn=S.nt+S.nk+S.no+S.nh;
  if(t==='trav'){var pp=g.ad+g.ch+g.inf;return pp+(pp>1?' people':' person');}
  if(t==='cities')return nn+' night'+(nn>1?'s':'');
  if(t==='book')return '';
+ if(t==='car'){if(!S.cr)return '';var cc=carCost(S.cr);return sy(cc[0],cc[1]);}
  if(t==='review')return $('barv').textContent;
  if(t==='stays'){var hs=$('hstyle').value,H=D.hotelStyles[hs];if(hs==='own'){var hv=num('hotel')*nn;return hv?sy(hv,hv):'';}if(!H)return '';var a=0,b=0;['nt','nk','no','nh'].forEach(function(k){a+=H.by[k][0]*S.rm*S[k];b+=H.by[k][1]*S.rm*S[k];});return a?sy(a,b):'';}
  var lo=0,hi=0,any=0;CARDS.forEach(function(c){if(c[0]!==t)return;var st=state(c);if(st.n&&!st.ppl&&!st.city&&st.pr){lo+=st.pr[0];hi+=st.pr[1];any=1;}});
@@ -850,16 +853,15 @@ var CARDS=[
  ['food','f:mid','coffee','#fff3c4','Cafés & family izakaya','A café lunch and an izakaya or family restaurant dinner',['Kid fav'],['kid']],
  ['food','f:treat','sushi','#ffe3e3','Treat yourself','Sit-down sushi, wagyu or kaiseki dinners',['Splurge'],[]],
  ['food','f:own','pen','#f4faf8','My own amount','Type what you expect to spend per person a day',['Your figure'],[]],
- ['move','lg','bag','#e6faf5','Luggage delivery','Send big bags between the airport and your hotel; travel light on the train',['Hands-free','Airport'],[]],
- ['move','ic','ticket','#e6efff','ICOCA card','Tap-in card for trains, buses and shops in Kansai; pick it up at Kansai Airport',['Kansai','Trains'],[]],
  ['move','a:train','train','#e6efff','Airport by train','Both ways; the fastest way into town',['Rail','Both ways'],['rail','nocar','budget']],
  ['move','a:bus','bus','#e6faf5','Airport by bus','Both ways; door to the big hotels and stations',['Both ways'],['nocar','kid']],
- ['move','a:taxi','taxi','#fff3c4','Airport taxi','Fixed fare at the airport taxi rank, both ways',['Both ways'],['nocar','kid']],
+ ['move','a:taxi','taxi','#fff3c4','Airport taxi','From the airport taxi rank at a fixed fare, both ways; no booking needed',['Both ways','No booking'],['nocar','kid']],
+ ['move','a:private','van','#ffe3e3','Private car with driver','Pre-booked; your driver meets you at arrivals and takes you to your hotel, both ways',['Both ways','Meets you'],['nocar','kid']],
  ['move','sh','train','#e6efff','Shinkansen between cities','The bullet train between Tokyo and Kyoto or Osaka; added when your trip has both',['Bullet train','Book ahead'],['rail','nocar']],
  ['move','jr','ticket','#e6efff','Japan Rail Pass','7 days of JR trains, for long trips',['Rail','7 days'],['rail','nocar']],
- ['move','tx','taxi','#fff3c4','Taxi rides in town','About 7 km each',['City'],['nocar','kid']],
- ['car','a:private','van','#ffe3e3','Airport pickup (with driver)','Pre-booked; a driver meets you at arrivals and takes you to your hotel, both ways',['Both ways'],['nocar','kid']],
- ['car','cr','car','#ffe3e3','Rental car (you drive)','Go at your own pace anywhere in Japan: Tokyo to the Alps, Kanazawa and Nagoya, Hokkaido or Kyushu. Pick the car below. Most visitors need an International Driving Permit (check current rules)',['Road trips','Anywhere in Japan'],[]],
+ ['move','tx','taxi','#fff3c4','Taxis around town','Short rides in the city, about 7 km each',['City'],['nocar','kid']],
+ ['move','lg','bag','#e6faf5','Luggage delivery','Send big bags between the airport and your hotel; travel light on the train',['Hands-free','Airport'],[]],
+ ['move','ic','ticket','#e6efff','ICOCA card','Tap-in card for trains, buses and shops in Kansai; pick it up at Kansai Airport',['Kansai','Trains'],[]],
  ['car','v:0','car','#ffe3e3','Compact','5 seats; easy to park in cities and old towns',['Best value','Couples'],['budget'],'cars'],
  ['car','v:1','car','#e6efff','Estate / large car','5 seats and a big boot for suitcases',['More luggage'],[],'cars'],
  ['car','v:2','suv','#e6faf5','SUV','5 seats; mountains, snow and Hokkaido in winter',['Popular','Snow'],[],'cars'],
@@ -901,7 +903,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='jr'){var j=D.jrpass,v=j.a*g.ad+j.c*g.ch;return {n:$('jr').value==='1'?1:0,label:'7 days, group',pr:[v,v]};}
  if(k==='tx'){var t=Math.max(1,S.tx);return {n:S.tx,q:1,unit:'ride',label:S.tx?S.tx+' ride'+(S.tx>1?'s':''):'Per ride',pr:[D.taxi.lo*g.cars*t,D.taxi.hi*g.cars*t]};}
  if(k==='cr'){var cd=Math.max(1,S.cr),rc=rCars();return {n:S.cr,q:1,unit:'day',label:(S.cr?S.cr+' day'+(S.cr>1?'s':''):'Per day')+(rc>1?', '+rc+' cars':'')+', '+carCls()[1].replace(/ \(.*/,'').toLowerCase(),pr:carCost(cd),hot:1};}
- if(k.indexOf('v:')===0){var vi=+k.slice(2),vc=D.carhire.classes[vi],vd=carDay(vc);return {n:S.cr&&S.cv===vi?1:0,radio:1,label:'Per car a day',pr:vd};}
+ if(k.indexOf('v:')===0){var vi=+k.slice(2),vc=D.carhire.classes[vi],vd=carDay(vc);var von=S.cr&&S.cv===vi;return {n:von?1:0,radio:1,label:von?S.cr+' day'+(S.cr>1?'s':'')+(rCars()>1?', '+rCars()+' cars':''):'Per car a day',pr:von?carCost(S.cr):vd};}
  if(k==='es'){var ep=D.esim.plans.filter(function(x){return x[0]>=g.days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(g.days/ep[0])),ev=Math.round(ep[2]*en*g.ad*D.usdJpy/10)*10;return {n:S.es,label:g.ad+' phone'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[ev,ev]};}
  if(k==='ins')return {n:S.ins,label:g.ad+' adult'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[Math.round(D.insurance.lo*g.days*g.ad*D.usdJpy/100)*100,Math.round(D.insurance.hi*g.days*g.ad*D.usdJpy/100)*100]};
  if(k==='tax'){var pp=g.ad+g.ch+g.inf;return {n:1,fixed:1,label:pp+' × ¥'+D.tax.each.toLocaleString('en-US'),pr:[D.tax.each*pp,D.tax.each*pp]};}
@@ -918,12 +920,12 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
  stepUI();trayH();
  $('memo').innerHTML=ico(TICO[cur[0]],'hi');$('mtitle').textContent=cur[2];$('msub').textContent=cur[3]+' Prices are for your group.';
  $('fchips').innerHTML='<button type="button" data-fil="" aria-pressed="'+(!FIL)+'" class="all">All options</button>'+FILS.map(function(f){return '<button type="button" data-fil="'+f[0]+'" aria-pressed="'+(FIL===f[0])+'"><span aria-hidden="true">'+f[1]+'</span> '+f[2]+'</button>';}).join('');
- if(typeof trayBtn==='function')trayBtn();var frx=$('from').value,flyX=OTHER||(frx&&FLYC.indexOf(frx)<0);[].forEach.call(document.querySelectorAll('.extra'),function(x){x.hidden=x.getAttribute('data-tab')!==TAB||(TAB==='flight'&&!flyX);});var isR=TAB==='review',isB=TAB==='book';if(isB)carBox();$('rpanel').hidden=!isR;$('bpanel').hidden=!isB;document.querySelector('.filters').hidden=true;FIL='';if(isR)rrows();
+ if(typeof trayBtn==='function')trayBtn();if(typeof drUI==='function')drUI();var frx=$('from').value,flyX=OTHER||(frx&&FLYC.indexOf(frx)<0);[].forEach.call(document.querySelectorAll('.extra'),function(x){x.hidden=x.getAttribute('data-tab')!==TAB||(TAB==='flight'&&!flyX);});var isR=TAB==='review',isB=TAB==='book';if(isB)carBox();$('rpanel').hidden=!isR;$('bpanel').hidden=!isB;document.querySelector('.filters').hidden=true;FIL='';if(isR)rrows();
  var list=(TAB==='review'||TAB==='book')?[]:CARDS.filter(function(c){return c[0]===TAB&&!state(c).hide&&(!FIL||c[7].indexOf(FIL)>=0);});var pp0=g.ad+g.ch+g.inf,nn0=S.nt+S.nk+S.no+S.nh,fr0=$('from').value,FSN={budget:'Konbini & casual',mid:'Cafés & izakaya',treat:'Treat yourself',own:'Your food figure'};
  var ncity=['nt','nk','no','nh'].filter(function(x){return S[x];}).length,hsn0={budget:'Budget',mid:'Mid-range',upscale:'Upscale',luxury:'Luxury',own:'Your rate'}[$('hstyle').value]||'';
  $('mcount').textContent={trav:pp0+' travellers · '+(STYLE?STY[STYLE][0]:'Custom'),cities:ncity+' cit'+(ncity===1?'y':'ies')+' · '+nn0+' nights',stays:hsn0+(S.se?' · '+SEAS[S.se][1]:'')+' · '+S.rm+' room'+(S.rm>1?'s':'')+' · '+nn0+' nights',
   flight:fr0&&fr0!=='own'?cityName(fr0)+' · economy return':'Choose your city',food:(FSN[$('fstyle').value]||'')+' · '+(nn0+1)+' days',fun:'Kid-friendly parks',
-  car:(S.cr?S.cr+' rental day'+(S.cr>1?'s':''):'No rental car')+(KIND==='private'?' · airport pickup':''),move:'Arrival: '+(D.airport[arr.value]||{name:''}).name.replace(/ \(.*\)/,'')+' · '+({train:'Train',bus:'Bus',taxi:'Taxi',private:'Private car'}[KIND]||''),pre:'Before you fly',review:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent),book:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent)}[TAB]||'';
+  car:S.cr?carCls()[1].replace(/ \(.*/,'')+' · '+S.cr+' day'+(S.cr>1?'s':''):'No car yet',move:'Arrival: '+(D.airport[arr.value]||{name:''}).name.replace(/ \(.*\)/,'')+' · '+({train:'Train',bus:'Bus',taxi:'Taxi',private:'Private car'}[KIND]||''),pre:'Before you fly',review:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent),book:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent)}[TAB]||'';
  if($('psel'))$('psel').textContent=fr0&&fr0!=='own'?'Selected: '+cityName(fr0):'';
  var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips & tours','with a guide or a driver'],cars:['car','Pick your car','one car for up to 4 people, a van for up to 6']},lastG='';
  var hok=TAB==='cities'&&S.nh&&!S.cr?'<div class="hokcar"><span aria-hidden="true">🚗</span><div><b>Exploring Hokkaido?</b><small>Lakes, ski towns and open country are far from the train lines; most visitors drive.</small></div><button type="button" data-hokcar="1">+ Add a rental car</button></div>':'';
@@ -973,7 +975,7 @@ $('stepnav').addEventListener('click',function(e){var b=e.target.closest('[data-
  pl.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;var ids=TABS.map(function(z){return z[0];}),i=ids.indexOf(TAB);goTab(ids[dx<0?i+1:i-1],dx<0?'swipe-next':'swipe-back');},{passive:true});
  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var ids=TABS.map(function(z){return z[0];}),i=ids.indexOf(TAB);goTab(ids[e.key==='ArrowRight'?i+1:i-1],'key');});})();
 $('mtabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;goTab(b.getAttribute('data-tab'));});
-document.querySelector('.planner').addEventListener('click',function(e){var sb=e.target.closest('[data-se]');if(sb){S.se=+sb.getAttribute('data-se');applySeason();seasonUI();styleUI();calc();track('season',SEAS[S.se][0]);return;}var fc=e.target.closest('[data-fly]');if(fc){var c=fc.getAttribute('data-fly');if(c==='other'){OTHER=true;$('fromrow').hidden=false;items();try{$('fromrow').scrollIntoView({block:'center',behavior:'smooth'});$('from').focus({preventScroll:true});}catch(x){}track('from','other');return;}OTHER=false;$('from').value=c;$('fromrow').hidden=true;track('from',c);fareUI();items();return;}var hb=e.target.closest('[data-hokcar]');if(hb){setS('cr',ADD.cr||2);calc();track('add','cr-hokkaido');return;}if(e.target.closest('#rpanel,#bpanel'))return;var f=e.target.closest('[data-fil]');if(f){var v=f.getAttribute('data-fil');FIL=(!v||FIL===v)?'':v;items();track('filter',FIL);return;}
+document.querySelector('.planner').addEventListener('click',function(e){var sb=e.target.closest('[data-se]');if(sb){S.se=+sb.getAttribute('data-se');applySeason();seasonUI();styleUI();calc();track('season',SEAS[S.se][0]);return;}var fc=e.target.closest('[data-fly]');if(fc){var c=fc.getAttribute('data-fly');if(c==='other'){OTHER=true;$('fromrow').hidden=false;items();try{$('fromrow').scrollIntoView({block:'center',behavior:'smooth'});$('from').focus({preventScroll:true});}catch(x){}track('from','other');return;}OTHER=false;$('from').value=c;$('fromrow').hidden=true;track('from',c);fareUI();items();return;}var hb=e.target.closest('[data-hokcar]');if(hb){S.cv=2;setS('cr',ADD.cr||2);TAB='car';FIL='';calc();items();scrollTo(0,0);track('add','cr-hokkaido');return;}if(e.target.closest('#rpanel,#bpanel'))return;var f=e.target.closest('[data-fil]');if(f){var v=f.getAttribute('data-fil');FIL=(!v||FIL===v)?'':v;items();track('filter',FIL);return;}
  var b=e.target.closest('[data-act]')||e.target.closest('.it[data-tap]');if(!b||b.disabled)return;var k=b.getAttribute('data-k'),a=b.getAttribute('data-act')||b.getAttribute('data-tap');if(!a)return;
  if(a==='from'){var pl=document.querySelector('.panel');if(pl)pl.scrollIntoView({behavior:'smooth',block:'center'});return;}
  if(a==='cadd'||a==='crm'){var ck2=k.slice(2);setS(ck2,a==='cadd'?(ADD[ck2]||2):0);calc();track(a==='cadd'?'add':'remove',k);return;}
@@ -996,6 +998,7 @@ function closeReview(){$('rsheet').hidden=true;document.body.style.overflow='';}
 function introShow(on){var o=$('introov');o.hidden=!on;document.documentElement.classList.toggle('ilock',on);if(on)setTimeout(function(){o.querySelector('.igot').focus();},50);}
 $('introov').addEventListener('click',function(e){var b=e.target.closest('[data-intro]');if(!b&&e.target!==this)return;track('intro',b&&b.getAttribute('data-intro')==='ok'?'start':'close');introDone();introShow(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('introov').hidden){track('intro','close');introDone();introShow(false);}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dr]');if(!b)return;var v=Math.max(0,Math.min(MAX.cr,S.cr+(+b.getAttribute('data-dr'))));setS('cr',v);calc();track('drive_days',String(v));});
 $('help').addEventListener('click',function(){track('intro','reopen');introShow(true);});
 if(introOn())introShow(true);
 $('tshare').addEventListener('click',function(){var b=this,u=link('budget_tray'),t='Our Japan trip budget: about '+(TOT?y(TOT.lo)+(TOT.hi>TOT.lo?'–'+y(TOT.hi).replace(/^[¥$₹]/,''):''):'')+'. '+summary();
@@ -1003,6 +1006,7 @@ $('tshare').addEventListener('click',function(){var b=this,u=link('budget_tray')
  track('share','tray_copy');function ok(){b.classList.add('ok');b.setAttribute('aria-label','Link copied');setTimeout(function(){b.classList.remove('ok');b.setAttribute('aria-label','Share this budget');},1800);}
  if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('Copy this link:',u);});else prompt('Copy this link:',u);});
 $('review').addEventListener('click',function(){if(TAB==='review')$('rgo').click();else openReview();});
+function drUI(){var n=$('drn');if(!n)return;n.textContent=S.cr?S.cr+' day'+(S.cr>1?'s':''):'No car';var c=carCls(),rc=rCars(),t=carCost(S.cr);$('drsub').textContent=S.cr?c[1]+(rc>1?' × '+rc+' cars':'')+': '+(t[0]===t[1]?y(t[0]):y(t[0])+'–'+y(t[1]).replace(/^[¥$₹]/,''))+' for '+S.cr+' day'+(S.cr>1?'s':''):'Add days, then pick a car below';[].forEach.call(document.querySelectorAll('[data-dr="-1"]'),function(b){b.disabled=!S.cr;});}
 function trayBtn(){var shw=TAB==='review'||TAB==='book';$('tshare').hidden=!shw;$('bar').classList.toggle('shr',shw);var b=$('review'),h=TAB==='review'?'Book<span class="long"> Now</span> <span aria-hidden="true">👉</span>':TAB==='book'?'<span aria-hidden="true">👈</span> Review<span class="long"> Plan</span>':'Review<span class="long"> Plan</span> <span aria-hidden="true">👉</span>';if(b.innerHTML!==h)b.innerHTML=h;}$('rclose').addEventListener('click',closeReview);
 $('rgo').addEventListener('click',function(){track('review','book');TAB='book';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
 (function(){var bp=$('bpanel'),st=document.createElement('div');st.className='shtop';st.id='shtop';st.innerHTML='<span class="stl">Keep or share this budget</span><div class="sti">'+[].map.call(document.querySelectorAll('#keep [data-sh]'),function(b){var k=b.getAttribute('data-sh'),lab={wa:'WhatsApp',copy:'Copy link',pdf:'PDF',email:'Email'}[k];return '<button type="button" data-st="'+k+'" aria-label="'+(k==='pdf'?'Save as PDF':k==='email'?'Email it to me':lab)+'">'+b.querySelector('svg').outerHTML+'<span>'+lab+'</span></button>';}).join('')+'</div>';bp.insertBefore(st,bp.firstChild);
