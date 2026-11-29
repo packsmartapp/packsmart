@@ -22,7 +22,7 @@ PUB = os.path.join(ROOT, "public")
 PAGES = {  # page: (country, topic, extra attributes)
     # no data-hide-when="#ask": hiding the button while the hub's Ask box was on screen looked like Packy vanishing (25 Nov)
     "japan.html": ("japan", "japan", ""),
-    "blog/japan-travel-packing-guide.html": ("japan", "japan", ""),
+    "blog/japan-travel-packing-guide.html": ("japan", "japan", ' data-starters="guide"'),
     "blog/sapporo-station-guide.html": ("japan", "sapporo", ""),
     "blog/new-chitose-airport-guide.html": ("japan", "new-chitose", ""),
     "blog/ueno-station-guide.html": ("japan", "ueno", ""),
@@ -35,12 +35,13 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/narita-airport-guide.html": ("japan", "narita", ""),
     "blog/haneda-airport-guide.html": ("japan", "haneda", ""),
     "blog/kansai-airport-guide.html": ("japan", "kansai", ""),
-    "blog/kyoto-travel-guide.html": ("japan", "kyoto", ""),
-    "blog/osaka-travel-guide.html": ("japan", "osaka", ""),
-    "blog/japan-travel-packing-guide-from-india.html": ("japan", "japan", ""),
+    "blog/kyoto-travel-guide.html": ("japan", "kyoto", ' data-starters="kyoto-city"'),
+    "blog/osaka-travel-guide.html": ("japan", "osaka", ' data-starters="osaka-city"'),
+    "blog/japan-travel-packing-guide-from-india.html": ("japan", "japan", ' data-starters="india"'),
+    # 29 Nov: the 7-day itinerary's opening questions are about planning the week
+    "blog/japan-7-day-itinerary-budget.html": ("japan", "japan", ' data-starters="itinerary"'),
     # 29 Nov: the SafetyWing article, health starters and only SafetyWing among partner buttons (its bonus rules)
     "blog/japan-travel-medical-insurance.html": ("japan", "health", ' data-offers="safetywing"'),
-    "blog/japan-7-day-itinerary-budget.html": ("japan", "japan", ""),
     # 27 Nov: Fuku's Phrasebook (w81), for any Japan question next to the phrases (needs internet; the page works offline)
     "japan-phrasebook.html": ("japan", "japan", ""),
 }

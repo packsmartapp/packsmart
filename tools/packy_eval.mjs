@@ -22,6 +22,17 @@ const N = 9;   // what ask.js passes to the model
 const CASES = [
   ['What should I do if I need a doctor in Tokyo?', '', /visitor hotline|119/i],
   ['emergency number in Japan', '', /119/],
+  // 29 Nov: the opening questions on the Japan articles (data-starters in packy.js)
+  ['Plan 7 days in Tokyo and Kyoto for me', '', /kyoto/i],
+  ['What should I pack for Japan in winter?', '', /winter|pack|cold|snow/i],
+  ['What plug do I need in Japan?', '', /plug|volt/i],
+  ['Do Indian passport holders need a visa for Japan?', '', /visa/i],
+  ['Can I use my card in Japan?', '', /card/i],
+  ['How do I get to Fushimi Inari?', 'kyoto', /fushimi/i],
+  ['How do I get around Kyoto by bus?', 'kyoto', /bus/i],
+  ['How do I get from Kyoto to Osaka?', 'kyoto', /osaka/i],
+  ['Is Nara a good day trip from Osaka?', 'osaka', /nara/i],
+  ['Is there a day pass for the Osaka subway?', 'osaka', /day pass|one-day|enjoy eco|osaka metro/i],
   ['Where can I find an English-speaking doctor in Japan?', 'health', /visitor hotline|medical institution|english/i],
   ['Can I buy travel insurance after arriving in Japan?', 'health', /after you enter japan|travel insurance/i],
   ['What number do I call for an ambulance in Japan?', 'health', /119/],

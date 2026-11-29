@@ -33,13 +33,21 @@
         haneda: ['How do I get from Haneda to Shinjuku?', 'Monorail or Keikyu from Haneda: which should I take?', 'How do I get from Haneda to Tokyo Station?'],
         kansai: ['How do I get from Kansai Airport to Kyoto?', 'Haruka or Nankai to Osaka: which should I take?', 'Do I need cash in Japan?'],
         japan: ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Do I need cash in Japan?'],
+        itinerary: ['Plan 7 days in Tokyo and Kyoto for me', 'How long is the Shinkansen from Tokyo to Kyoto?', 'Is the Japan Rail Pass worth it?'],
+        guide: ['What should I pack for Japan in winter?', 'Do I need a visa for Japan?', 'What plug do I need in Japan?'],
+        india: ['Do Indian passport holders need a visa for Japan?', 'Can I use my card in Japan?', 'Do I need cash in Japan?'],
+        'kyoto-city': ['How do I get to Fushimi Inari?', 'How do I get around Kyoto by bus?', 'How do I get from Kyoto to Osaka?'],
+        'osaka-city': ['Is Nara a good day trip from Osaka?', 'Is there a day pass for the Osaka subway?', 'How do I get from Osaka to Kyoto?'],
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }
     }
   };
   var C = COUNTRIES[country];
   if (!C) return;
-  var STARTERS = C.starters[topic] || C.starters[''];
+  // data-starters picks the opening questions for a page without changing its topic (owner, 29 Nov: the first three
+  // questions should be about the page the reader is on)
+  var startKey = (me.getAttribute('data-starters') || '').toLowerCase();
+  var STARTERS = (startKey && C.starters[startKey]) || C.starters[topic] || C.starters[''];
   var KEY = 'packy_' + country, HINT = 'packy_hint';
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
