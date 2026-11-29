@@ -11,7 +11,7 @@ The renewal is stated on the page so nobody is surprised by the charge. A referr
 credited to us even when the reader did not click our link. The code is meant to be shared, so it is not a secret.
 
 What it does: inside the w64 SafetyWing box (marker "<!-- SAFETYWING INSURANCE WIDGET -->"), just after the
-"Get a Quote" button, it inserts one reward line with the code and a Copy button (GA4 event "sw_code_copy").
+price calculator (inside its wrapper, so on wide Japan pages it sits under the calculator in the right column), it inserts one reward line with the code and a Copy button (GA4 event "sw_code_copy").
 The line sits between <!-- ps-sw-code --> markers and is replaced as a whole, so re-running is safe.
 CODE below is the one place the code is set; tools/w86_japan_budget.py and api/_offers.js carry the same code.
 
@@ -24,13 +24,14 @@ CODE = "PACKSMART26"
 ROOT = os.getcwd()
 MARK = "<!-- SAFETYWING INSURANCE WIDGET -->"
 BLOCK = re.compile(r"\n<!-- ps-sw-code -->.*?<!-- /ps-sw-code -->", re.S)
+WID = re.compile(r'(<div class="safetywing-price-widget"[^>]*></div>)')
 BTN = re.compile(r'(<a href="https://(?:www\.)?safetywing\.com/nomad-insurance\?[^"]*"[^>]*>Get a Quote from SafetyWing (?:&rarr;|→)</a>)')
 
 LINE = (
     '<!-- ps-sw-code -->'
     # phones: the price calculator is hidden (it scaled badly and left a gap; the quote button above goes to the same page)
-    '<style>@media (max-width:600px){div:has(>.safetywing-price-widget){display:none!important}}</style>'
-    '<div class="ps-sw-code" style="margin:14px auto 0;max-width:560px;background:#fff;border:2px dashed #F49AB0;border-radius:14px;'
+    '<style>@media (max-width:600px){.safetywing-price-widget{position:absolute!important;left:-9999px!important;top:0!important;visibility:hidden!important}div:has(>.safetywing-price-widget){margin-top:0!important}}</style>'
+    '<div class="ps-sw-code" style="margin:16px auto 0;max-width:450px;box-sizing:border-box;background:#fff;border:2px dashed #F49AB0;border-radius:14px;'
     'padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">'
     '<div style="flex:1 1 220px;font-size:0.78rem;line-height:1.45;color:#6C757D;">'
     '<b style="display:block;font-size:0.9rem;color:#212529;">🎁 8 weeks of electronics theft cover, free</b>'
@@ -53,9 +54,9 @@ for path in pages:
         continue
     new = BLOCK.sub("", s)
     start = new.find(MARK)
-    m = BTN.search(new, start)
-    if not m or m.start() - start > 4000:
-        problems.append(os.path.relpath(path, ROOT) + " (quote button not found in the SafetyWing box)")
+    m = WID.search(new, start)   # under the price calculator (right column on wide Japan pages; hidden on phones)
+    if not m or m.start() - start > 6000:
+        problems.append(os.path.relpath(path, ROOT) + " (price calculator not found in the SafetyWing box)")
         continue
     new = new[:m.end()] + "\n" + LINE + new[m.end():]
     n += 1

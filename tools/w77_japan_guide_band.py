@@ -206,12 +206,11 @@ CSS_RAW = """<style id="jp-guide-css">
 /* wide screens: the travel-insurance box in two columns (owner, 25 Nov): heading, text, button and the Complete card on the
    left, the price calculator on the right, so the box is much shorter, and as wide as the text panel above it (it ran
    edge to edge); browsers without :has() keep the stacked box */
-@media (min-width:1200px){div:has(>div>.safetywing-price-widget){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto auto 1fr;column-gap:36px;align-items:start;text-align:left!important;padding:28px 32px!important;max-width:var(--gw);box-sizing:border-box;margin:30px auto!important}
+@media (min-width:1200px){div:has(>div>.safetywing-price-widget){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:36px;align-items:start;text-align:left!important;padding:28px 32px!important;max-width:var(--gw);box-sizing:border-box;margin:30px auto!important}
  div:has(>div>.safetywing-price-widget)>*{grid-column:1}
  div:has(>div>.safetywing-price-widget)>a{justify-self:start}
- div:has(>div>.safetywing-price-widget)>div:has(>.safetywing-price-widget){grid-column:2;grid-row:1/7;margin-top:0!important}
- div:has(>div>.safetywing-price-widget)>.ps-sw-code{grid-row:5;margin:14px 0 0!important;max-width:none!important}
- div:has(>div>.safetywing-price-widget)>[data-ps-placement="safetywing-complete"]{grid-row:6;margin:20px 0 0!important;max-width:none!important}}
+ div:has(>div>.safetywing-price-widget)>div:has(>.safetywing-price-widget){grid-column:2;grid-row:1/6;margin-top:0!important}
+ div:has(>div>.safetywing-price-widget)>[data-ps-placement="safetywing-complete"]{grid-row:5;margin:20px 0 0!important;max-width:none!important}}
 /* the transfer box without its own heading (the three general Japan articles): everything moves up a row, the fares line
    on 1500px+ the partner's form (its loader script is replaced by a div#powered_by_<promo>_<n>) joins the right column as
    on the guides and the fares line runs full width under the photo and form (owner preferred the guides' look);
