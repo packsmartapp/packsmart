@@ -28,12 +28,15 @@ PHOTOS = {   # data-aid suffix: (file, alt)
     # not ours: Dick Thomas Johnson, CC BY 2.0 (credit required), via Wikimedia Commons,
     # File:Tokyo_Disneyland_Cinderella_Castle_(53441923868).jpg; the linked credit goes in the line under the box (CREDITS)
     "disneyland": ("att-disneyland", "Cinderella Castle at Tokyo Disneyland with a pond in front, under a clear blue sky", "Photo: Dick Thomas Johnson, CC BY 2.0"),
+    # not ours: PeterW1950, CC0, via Wikimedia Commons, File:Shinkansen_700_series_2016-10-22.jpg (the train tiles)
+    "shinkansen": ("att-shinkansen", "A white and blue Shinkansen bullet train waiting at a station platform", "Photo: PeterW1950, CC0"),
     "usj": ("att-usj", "The entrance arch of Universal Studios Japan in Osaka under a blue sky", "Photo: Rebirth10, CC0"),
 }
 # Full credits with links, added once under each box that holds a photo from another photographer (CC BY asks for the
 # author, the licence and a link; a tile is itself a link, so the linked credit sits in the box's footer instead)
 CREDITS = {
     "disneyland": 'Tokyo Disneyland photo: <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Disneyland_Cinderella_Castle_(53441923868).jpg" rel="noopener">Dick Thomas Johnson</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a>, via Wikimedia Commons, cropped.',
+    "shinkansen": 'Shinkansen photo: <a href="https://commons.wikimedia.org/wiki/File:Shinkansen_700_series_2016-10-22.jpg" rel="noopener">PeterW1950</a>, CC0, via Wikimedia Commons.',
     "usj": 'USJ photo: <a href="https://commons.wikimedia.org/wiki/File:USJ_2018.09-24.jpg" rel="noopener">Rebirth10</a>, CC0, via Wikimedia Commons.',
 }
 FOOT = re.compile(r'(<p class="ps-kd-f">[^<]*</p>)(?:\n<p class="ps-kd-cr">.*?</p>)?')
@@ -43,7 +46,7 @@ CSS = ('<style id="ps-kd-img-css">.ps-kd-ph.ps-kd-img{position:relative;padding:
        '.ps-kd-ph.ps-kd-img small{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1;color:#fff;'
        'background:rgba(15,15,35,.55);padding:3px 6px;border-radius:999px}'
        '.ps-kd-cr{font-size:11px;color:#999;margin:4px 0 0;text-align:center}.ps-kd-cr a{color:#888}</style>\n')
-TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-att-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*" aria-hidden="true">[^<]*</span>' % "|".join(PHOTOS))
+TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-(?:att|rail)-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*" aria-hidden="true">[^<]*</span>' % "|".join(PHOTOS))
 
 plans, problems = {}, []
 for slug in PAGES:
@@ -62,7 +65,7 @@ for slug in PAGES:
     for m in FOOT.finditer(new):
         start = new.rfind('class="ps-kd-g', 0, m.start())
         box = new[start:m.start()] if start >= 0 else ""
-        cr = [CREDITS[k] for k in CREDITS if 'data-aid="japan-att-%s"' % k in box and 'att-%s.webp' % k in box]
+        cr = [CREDITS[k] for k in CREDITS if re.search(r'data-aid="japan-(?:att|rail)-%s"' % re.escape(k), box) and 'att-%s.webp' % k in box]
         out.append(new[pos:m.start()] + m.group(1) + ('\n<p class="ps-kd-cr">%s</p>' % " ".join(cr) if cr else ""))
         pos = m.end()
     new = "".join(out) + new[pos:]
