@@ -1510,5 +1510,30 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <script src="/packy.js?v=6ecbb52c3b" data-country="japan" data-topic="narita" defer></script>
+<!-- ps-budget-float -->
+<style>
+.ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:center;gap:8px;
+ text-decoration:none;color:#1e2433;background:linear-gradient(135deg,#FFF3D1 0%,#FFE4EA 60%,#E3F7F1 100%);border:2px solid #1e2433;
+ border-radius:999px;padding:6px 16px 6px 6px;min-height:52px;box-sizing:border-box;font:800 15px/1 "DM Sans","Plus Jakarta Sans",sans-serif;
+ box-shadow:0 8px 22px rgba(15,15,35,.22);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.ps-bf.on{opacity:1;transform:none;pointer-events:auto}
+.ps-bf i{font-style:normal;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;font-size:20px;
+ box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ps-bf:hover{transform:translateY(-2px)}.ps-bf:focus-visible{outline:3px solid #E94560;outline-offset:3px}
+@media (max-width:600px){.ps-bf{padding:5px;min-height:0;width:54px;height:54px;justify-content:center}.ps-bf span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ps-bf i{width:42px;height:42px}}
+@media print{.ps-bf{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ps-bf{transition:none}}
+</style>
+<a class="ps-bf" id="psBf" href="/japan-budget?src=float_budget" aria-label="What will my Japan trip cost? Open the trip cost calculator"><i aria-hidden="true">🧮</i><span>What will my trip cost?</span></a>
+<script>(function(){var b=document.getElementById('psBf');if(!b)return;var banner=false;
+var bar=document.getElementById('psPocketBar');
+function upd(){b.classList.toggle('on',scrollY>500&&!banner);
+ /* stay clear of a guide's bottom "Pocket Guide" bar, as Packy does */
+ var lift=(bar&&bar.classList.contains('on'))?bar.getBoundingClientRect().height:0;b.style.bottom=lift?(lift+12)+'px':'';}
+if(bar&&'MutationObserver' in window)new MutationObserver(upd).observe(bar,{attributes:true,attributeFilter:['class']});
+var t=document.querySelector('.jp-bud');if(t&&'IntersectionObserver' in window){new IntersectionObserver(function(e){banner=e[0].isIntersecting;upd();}).observe(t);}
+addEventListener('scroll',upd,{passive:true});upd();
+b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
+<!-- /ps-budget-float -->
 </body>
 </html>
