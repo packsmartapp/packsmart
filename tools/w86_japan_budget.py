@@ -132,6 +132,7 @@ LINKS = {
     "tours_family": ["Compare family-friendly multi-day Japan tours", "https://www.tourradar.com/srp/d-japan?age_range=13-17%2C7-12&adults=2&children=2&utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=family-tours", True],
     "esim": ["See eSIM data plans for Japan", "https://airalo.tpo.lu/u2N5qgJl", True],
     "flights": ["Search flights", "https://aviasales.tpo.lu/E6VxsbuE", True],
+    "cars": ["Compare rental car prices", "https://discovercars.tpo.lu/boS5HCXO", True],   # the rental car partner's Travelpayouts link (owner, 29 Nov 2026)
     "hotels": ["Compare hotel prices", "https://www.trip.com/t/EcsTc1Ml6U2", True],   # the Japan hotel link already on the Japan articles (D46 keeps it for hotels); fallback
     "hotels_nt": ["Hotels in Tokyo", "https://www.trip.com/t/e4IyfbKsLX2", True],   # trip_sub1 budget-hotels-tokyo (owner, 28 Nov 2026)
     "hotels_nk": ["Hotels in Kyoto", "https://www.trip.com/t/4JsycAMsLX2", True],   # trip_sub1 budget-hotels-kyoto (owner, 28 Nov 2026)
@@ -465,6 +466,7 @@ button,input,select{font-family:inherit}
 .top.toy h1{color:#fff!important}.top.toy .brand p{color:#c3c9d8!important}.top.toy .back{color:#7fe3cf!important}
 .top.toy .cur{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}.top.toy .cur button{color:#e6e9f2!important}
 .top.toy .cur button[aria-checked=true],.top.toy .cur button[aria-pressed=true],.top.toy .cur button.on{background:#facc15!important;color:#1e2433!important}
+.cgrp .cgl{margin-left:auto;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;color:#0a8f78;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}@media(max-width:600px){.cgrp{flex-wrap:wrap}.cgrp .cgl{margin-left:0;flex-basis:100%}}
 .reset .ri{display:none}
 .top.toy .help{width:34px;height:34px;flex:0 0 auto;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#e6e9f2;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
 .introov{position:fixed;inset:0;z-index:60;background:rgba(15,15,35,.55);display:flex;align-items:center;justify-content:center;padding:16px}.introov[hidden]{display:none}html.ilock,html.ilock body{overflow:hidden}
@@ -761,7 +763,7 @@ function calc(){
 var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jmWXAbkc',kansai:'https://klook.tpo.lu/YhvjP926'};
  if(S.lg&&LGL2[arr.value])G.move+=line('Luggage delivery, airport ⇄ hotel','<span class="np">not priced yet</span>','<small>priced per bag on the booking page</small>'+kl(LGL2[arr.value],'luggage'));
  if(S.ic&&arr.value==='kansai')G.move+=line('ICOCA card, picked up at Kansai Airport','<span class="np">not priced yet</span>','<small>a tap-in card for trains and buses; you top it up as you go</small>'+kl('https://klook.tpo.lu/bwJN4mpw','icoca'));
- var crc=carCost(S.cr),rcn=rCars();if(S.cr){lo+=crc[0];hi+=crc[1];}if(S.cr)G.move+=line('Rental car, '+carCls()[1]+': '+S.cr+' day'+(S.cr>1?'s':'')+(rcn>1?' ('+rcn+' cars)':''),crc[0]===crc[1]?'from '+y(crc[0]):y(crc[0])+'–'+y(crc[1]),'<small>'+esc(D.carhire.src)+'; at about '+D.usdJpy+' yen to the dollar; compare live prices before you book</small>'+'<small>higher at New Year and other peak periods; plus fuel, tolls and parking; most visitors need an International Driving Permit (check current rules)</small>');
+ var crc=carCost(S.cr),rcn=rCars();if(S.cr){lo+=crc[0];hi+=crc[1];}if(S.cr)G.move+=line('Rental car, '+carCls()[1]+': '+S.cr+' day'+(S.cr>1?'s':'')+(rcn>1?' ('+rcn+' cars)':''),crc[0]===crc[1]?'from '+y(crc[0]):y(crc[0])+'–'+y(crc[1]),'<small>'+esc(D.carhire.src)+'; at about '+D.usdJpy+' yen to the dollar; compare live prices before you book</small>'+bk('cars','Compare car prices')+'<small>higher at New Year and other peak periods; plus fuel, tolls and parking; most visitors need an International Driving Permit (check current rules)</small>');
  if(S.nt){var t=D.tokyoTicket,n=Math.ceil((S.nt+1)/t.days),v=n*(t.a*ad+t.c*ch);sum+=v;G.move+=line('Tokyo subway: '+n+' × 72-hour ticket'+(n>1?'s':''),y(v),src(t.src,t.url)+bk('subway'));}
  if(S.nk){var kd=D.kyotoDay,kv=S.nk*(kd.a*ad+kd.c*ch);sum+=kv;G.move+=line('Kyoto buses and subway: '+S.nk+' one-day pass'+(S.nk>1?'es':''),y(kv),'<small>'+esc(kd.src)+', checked 27 Nov 2026'+reg(kd)+'</small>');}
  if(S.no){var od=D.osakaDay,ol=S.no*(od.lo*ad+od.c*ch),oh=S.no*(od.hi*ad+od.c*ch);lo+=ol;hi+=oh;G.move+=line('Osaka subway and buses: '+S.no+' one-day pass'+(S.no>1?'es':''),y(ol)+'–'+y(oh),'<small>'+esc(od.src)+', checked 27 Nov 2026'+reg(od)+'</small>'+kl('https://klook.tpo.lu/cgJhxL5B','osaka-pass'));}
@@ -1070,7 +1072,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
  var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips & tours','with a guide or a driver'],cars:['car','Pick your car','one car for up to 4 people, a van for up to 6']},lastG='';
  var hok=TAB==='cities'&&S.nh&&!S.cr?'<div class="hokcar"><span aria-hidden="true">🚗</span><div><b>Exploring Hokkaido?</b><small>Lakes, ski towns and open country are far from the train lines; most visitors drive.</small></div><button type="button" data-hokcar="1">+ Add a rental car</button></div>':'';
  if(TAB==='flight')list=[];
- $('items').innerHTML=hok+(TAB==='flight'?flyCards():list.length?list.map(function(c){var st=state(c),k=c[1],on=st.n>0,gh='';if(c[8]&&c[8]!==lastG){lastG=c[8];var gn=GRPN[c[8]];gh='<h3 class="cgrp">'+ico(gn[0],'gi')+' '+gn[1]+' <small>'+gn[2]+'</small></h3>';}
+ $('items').innerHTML=hok+(TAB==='flight'?flyCards():list.length?list.map(function(c){var st=state(c),k=c[1],on=st.n>0,gh='';if(c[8]&&c[8]!==lastG){lastG=c[8];var gn=GRPN[c[8]];gh='<h3 class="cgrp">'+ico(gn[0],'gi')+' '+gn[1]+' <small>'+gn[2]+'</small>'+(c[8]==='cars'&&LK.cars?'<a class="cgl" href="'+esc(LK.cars[1])+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-cars-pick" data-go="cars">Compare live prices (partner link) →</a>':'')+'</h3>';}
   var price=st.big?esc(st.big):st.pr?rng(st.pr[0],st.pr[1]):'<em>'+esc(st.note||'')+'</em>';
   var act=st.fixed?'<button type="button" class="add rm" disabled>✓ Included</button>'
    :st.flight?'<button type="button" class="add'+(on?' rm':'')+'" data-act="from">'+(on?'✎ Change city':'Choose city')+'</button>'
