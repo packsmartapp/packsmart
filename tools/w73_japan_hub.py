@@ -125,6 +125,16 @@ HUB_CSS = """<style id="jp-hub-css">
 @keyframes jpPing{50%{box-shadow:0 0 0 7px rgba(233,69,96,.18)}}
 @media (prefers-reduced-motion:reduce){.jp-lesson li.hot button{animation:none}}
 .jp-wa{display:block;margin:10px 0 0;text-align:center;font-weight:800;font-size:.9rem;color:#fff;background:#25D366;border-radius:999px;padding:10px 14px;text-decoration:none}
+.jp-bud{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 22px;padding:26px 28px;border-radius:24px;background:#1e2433;color:#fff;text-decoration:none;box-shadow:0 14px 34px rgba(15,15,35,.22);border-bottom:5px solid #facc15;position:relative;overflow:hidden;transition:transform .15s}
+.jp-bud:hover{transform:translateY(-2px)}.jp-bud:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.18),transparent 70%)}
+.jp-bud-l{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}.jp-bud-k{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1e2433;background:#facc15;border-radius:999px;padding:4px 10px}
+.jp-bud-h{font-size:1.65rem;line-height:1.15;letter-spacing:-.01em}.jp-bud-p{font-size:.95rem;line-height:1.5;color:#c3c9d8}
+.jp-bud-c{display:flex;flex-wrap:wrap;gap:6px}.jp-bud-c span{font-size:.78rem;font-weight:600;color:#e6e9f2;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px}
+.jp-bud-go{align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;gap:8px;background:#facc15;color:#1e2433;font-weight:800;font-size:1rem;border-radius:14px;padding:12px 20px;box-shadow:0 4px 0 #d6a50c}.jp-bud-go i{font-style:normal}
+.jp-bud-r{position:relative;z-index:1;display:flex;justify-content:center}.jp-bud-card{display:flex;flex-direction:column;gap:6px;width:100%;max-width:320px;background:#fff;color:#1e2433;border-radius:18px;padding:16px 18px;box-shadow:0 10px 26px rgba(0,0,0,.25);transform:rotate(1.5deg)}
+.jp-bud-card small{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9aa3b2}.jp-bud-pill{align-self:flex-start;font-size:.72rem;font-weight:800;background:#facc15;border-radius:999px;padding:3px 9px}
+.jp-bud-card b{font-size:1.45rem}.jp-bud-sub{font-size:.78rem;color:#6b7280}.jp-bud-rows{display:grid;gap:4px;margin-top:4px;border-top:1px dashed #e5e7eb;padding-top:8px}.jp-bud-rows span{display:flex;justify-content:space-between;font-size:.82rem}.jp-bud-rows em{font-style:normal}.jp-bud-rows em+em{font-weight:700}
+@media(max-width:760px){.jp-bud{grid-template-columns:1fr;padding:22px 18px;gap:16px}.jp-bud-h{font-size:1.35rem}.jp-bud-r{display:none}.jp-bud-go{align-self:stretch;justify-content:center}}
 .jp-plan-cta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:18px 0 0;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#E94560,#ff6b85);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(233,69,96,.25)}
 .jp-budget-cta{background:linear-gradient(135deg,#0f0f23,#1d2b5a);box-shadow:0 6px 18px rgba(15,15,35,.2)}.jp-plan-2{margin-top:10px}.jp-plan-cta b em{font-style:normal;opacity:.8;font-weight:700}
 .jp-plan-cta>span{font-size:1.5rem;grid-row:span 2}.jp-plan-cta b{font-size:1.02rem}.jp-plan-cta small{grid-column:2;font-size:.82rem;opacity:.92}.jp-plan-cta i{font-style:normal;font-size:1.3rem;grid-row:1/3;grid-column:3}
@@ -778,6 +788,18 @@ def checked_on(key):  # the date the Pocket Guide's facts were last checked, rea
         die("no checked date in %s-pocket.html" % key)
     return max(set(ds), key=ds.count)
 
+# The trip cost calculator, our own key tool, as the first thing under "Plan your trip" (owner, 29 Nov 2026: it must
+# stand out; the old Step 2 to Plan My Trip is dropped from the hub). The sample figure is labelled as an example.
+BUDGET_CTA = ('<a class="jp-bud" href="/japan-budget?src=hub_budget" data-board="budget_calc">'
+    '<span class="jp-bud-l"><span class="jp-bud-k">Trip cost calculator</span>'
+    '<b class="jp-bud-h">What will your Japan trip cost?</b>'
+    '<span class="jp-bud-p">Pick your group, cities, hotel style, flights and things to do, and watch the estimate add up. Every price says where it comes from.</span>'
+    '<span class="jp-bud-c"><span>✈️ Flights from your city</span><span>🏨 Hotels by city</span><span>🎢 Disney, teamLab, Harry Potter</span><span>🚗 Self-drive cars</span><span>📄 Save as PDF</span></span>'
+    '<span class="jp-bud-go">Work out my budget <i aria-hidden="true">→</i></span></span>'
+    '<span class="jp-bud-r" aria-hidden="true"><span class="jp-bud-card"><small>Example estimate</small><span class="jp-bud-pill">4 people · 9 nights</span>'
+    '<b>About ¥748,000</b><span class="jp-bud-sub">Tokyo · mid-range hotel · cafés and izakaya</span>'
+    '<span class="jp-bud-rows"><span><em>🏨 Hotels</em><em>¥324K–630K</em></span><span><em>🍱 Food</em><em>¥150K–270K</em></span><span><em>🚆 Transit</em><em>¥15K</em></span></span></span></span></a>')
+
 def plan_html():
     out = []
     for slug in PLAN:
@@ -786,13 +808,8 @@ def plan_html():
         out.append('<a class="jp-plan" href="%s"><img src="%s" alt="%s" loading="lazy" width="680" height="340">'
                    '<span class="jp-plan-b"><b>%s</b><small>%s</small><i>%s &rarr;</i></span></a>' % (d["url"], d["img"], d["alt"], t, sub, d["read"]))
     return ('<section class="jp-sec" id="plan" aria-labelledby="jpPlanT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">旅の計画</span> · Plan</span><h2 id="jpPlanT">Plan your trip</h2>'
-            '<p>Visas, seasons, budget, packing and a 7-day route.</p></div><div class="jp-plans">' + "".join(out) + '</div>'
-            # the site's trip planner as the next step (27 Nov 2026, a tester: no single call to action for the personal plan)
-            # two steps, cost first (owner, 27 Nov 2026: which comes first, the budget or the plan?)
-            '<a class="jp-plan-cta jp-budget-cta" href="/japan-budget?src=hub_budget" data-board="budget_calc"><span aria-hidden="true">💴</span>'
-            '<b><em>Step 1 · </em>What will Japan cost?</b><small>Work out your budget in 2 minutes: trains, taxis, Disney and the departure tax from official prices</small><i aria-hidden="true">→</i></a>'
-            '<a class="jp-plan-cta jp-plan-2" href="/?dest=Japan&amp;src=hub_plan#plan" data-board="plan_my_trip"><span aria-hidden="true">🗺️</span>'
-            '<b><em>Step 2 · </em>Plan your days</b><small>Plan My Trip: a day-by-day plan for your dates and group, with the weather and a packing list</small><i aria-hidden="true">→</i></a></section>')
+            '<p>Visas, seasons, budget, packing and a 7-day route.</p></div>' + BUDGET_CTA + '<div class="jp-plans">' + "".join(out) + '</div>'
+            '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌"}
 def stations_html():
