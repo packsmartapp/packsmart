@@ -106,7 +106,7 @@ PHRASES = [
     ("A receipt, please.", "領収書をお願いします。", "Ryōshūsho o onegai shimasu."),
     ("A medical certificate, please.", "診断書をお願いします。", "Shindansho o onegai shimasu."),
 ]
-PHRASE_ROWS = "".join('<tr><td>%s</td><td lang="ja"><b>%s</b><br><small>%s</small></td></tr>' % p for p in PHRASES)
+PHRASE_ROWS = "".join('<tr><td>%s</td><td lang="ja"><b>%s</b><br><small>%s</small></td><td><button type="button" class="sw-say" data-say="%s" aria-label="Hear it in Japanese">🔊</button></td></tr>' % (p[0], p[1], p[2], p[1]) for p in PHRASES)
 
 ARTICLE_CSS = """<style id="swj-css">
 .sw-quick{background:#f0faf7;border:1px solid #C8E6DC;border-radius:14px;padding:18px 20px;margin:24px 0}
@@ -123,6 +123,15 @@ ARTICLE_CSS = """<style id="swj-css">
 .sw-steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#00C9A7;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .sw-phr{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}.sw-phr td{border-bottom:1px solid #eee;padding:9px 8px;vertical-align:top}.sw-phr td small{color:#888}
 .sw-cons{background:#fff7f8;border-left:4px solid #E94560;border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}.sw-cons li{margin:6px 0}
+.sw-toc{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;margin:20px 0}.sw-toc b{display:block;margin-bottom:6px}.sw-toc ol{margin:0;padding-left:1.2rem;columns:2;column-gap:28px;font-size:.92rem}.sw-toc li{margin:3px 0;break-inside:avoid}.sw-toc a{color:#0a8f78}
+.sw-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.sw-card{border:2px solid #C8E6DC;border-radius:16px;padding:16px 18px;background:#fff;display:flex;flex-direction:column}.sw-card h3{margin:0;font-size:1.15rem}.sw-price{margin:4px 0 8px;color:#0a8f78;font-weight:700}.sw-card ul{margin:0 0 14px;padding-left:1.1rem;flex:1}.sw-card li{margin:4px 0;font-size:.92rem}.sw-card a{align-self:flex-start;background:#00C9A7;color:#fff!important;text-decoration:none;font-weight:700;border-radius:9px;padding:9px 16px}
+.sw-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.sw-like,.sw-dislike{border-radius:14px;padding:14px 18px}.sw-like{background:#f0faf7;border:1px solid #C8E6DC}.sw-dislike{background:#fff7f8;border:1px solid #f6c9d2}.sw-two ul{margin:8px 0 0;padding-left:1.1rem}.sw-two li{margin:6px 0;font-size:.92rem}
+.sw-decide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.sw-decide div{background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:12px;text-align:center}.sw-decide span{display:block;font-size:1.6rem}.sw-decide b{display:block;font-size:.92rem;margin:4px 0}.sw-decide small{display:block;color:#666;font-size:.8rem;line-height:1.35}
+.sw-say{border:0;background:#f0faf7;border-radius:999px;width:38px;height:38px;font-size:1.05rem;cursor:pointer}.sw-phr td:last-child{width:46px;text-align:right}
+.sw-staffbtn{display:block;margin:10px auto 22px;font:inherit;font-weight:700;background:#0f0f23;color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+.sw-staff{position:fixed;inset:0;z-index:100;background:rgba(15,15,35,.6);display:flex;align-items:center;justify-content:center;padding:16px}.sw-staff[hidden]{display:none}.sw-staff-in{background:#fff;border-radius:18px;padding:22px;max-width:520px;width:100%}.sw-staff-ja{font-size:1.45rem;line-height:1.6;font-weight:700;margin:0 0 12px;color:#0f0f23}.sw-staff-en{color:#666;font-size:.9rem;margin:0 0 14px}.sw-staff-in button{font:inherit;font-weight:700;border:0;background:#E94560;color:#fff;border-radius:10px;padding:10px 18px;cursor:pointer}
+.sw-check{list-style:none;padding:0;margin:10px 0}.sw-check li{padding:6px 0;border-bottom:1px solid #f0f0f0}.sw-check input{margin-right:8px;transform:scale(1.15)}
+@media(max-width:700px){.sw-cards,.sw-two{grid-template-columns:1fr}.sw-decide{grid-template-columns:1fr 1fr}.sw-toc ol{columns:1}}
 .faq-section details{border-bottom:1px solid #eee;padding:12px 0}.faq-section summary{font-weight:700;cursor:pointer}.faq-section details p{margin:8px 0 0;color:#444}
 @media(max-width:600px){.sw-plans{font-size:.85rem}.sw-plans td:first-child{width:auto}}
 </style>"""
@@ -131,6 +140,8 @@ BODY = """
 <p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">This article contains partner links to SafetyWing. If you buy through them, we may earn a commission, at no extra cost to you. Prices and plan details are SafetyWing's own, checked """ + CHECKED + """; check the current terms before you buy.</p>
 
 <p>It started with a warm forehead at bedtime. By morning one of our kids was pale, a little feverish and queasy, and we were in a hotel room far from home, quietly asking each other the same questions. Do we find a doctor? Where? How do we explain it? And what will it cost? It passed with a day of rest, but the feeling stayed with me.</p>
+
+<p>We did have travel insurance on our trips, from another provider. But in moments like that, having a policy and knowing what to actually do with it felt like two very different things.</p>
 
 <p>It wasn't the only small thing that has gone wrong on our family trips. Our checked luggage once arrived long after we did, and another time we lost a digital camera. None of these were disasters. They were the ordinary hiccups of travelling with children, and each time I realised how much calmer I would have felt knowing exactly what we were covered for, and what to do next.</p>
 
@@ -144,6 +155,13 @@ BODY = """
 
 """ + btn("See current pricing", "top") + CODEBOX + """
 
+<nav class="sw-toc" aria-label="In this guide"><b>In this guide</b><ol>
+<li><a href="#why">Why medical cover matters in Japan</a></li><li><a href="#plans">Essential, Essential Annual and Complete</a></li>
+<li><a href="#covers">What Essential covers</a></li><li><a href="#already">Already in Japan? What a new policy can cover</a></li>
+<li><a href="#electronics">Electronics theft and our reward code</a></li><li><a href="#doctor">If you need a doctor in Japan</a></li>
+<li><a href="#likes">What I like, and what I'd change</a></li><li><a href="#cons">What it doesn't cover</a></li>
+<li><a href="#how">How to get covered</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+
 <div class="sw-worry"><p>Sound familiar?</p><ul>
 <li>"What happens if one of the kids gets sick halfway up a mountain?"</li>
 <li>"I'm already in Japan. Is it too late to get insured?"</li>
@@ -156,6 +174,10 @@ BODY = """
 
 <h2 id="plans">SafetyWing's plans: Essential, Essential Annual and Complete</h2>
 <p>SafetyWing's Nomad Insurance comes in three ways to pay and two levels of cover. For a holiday in Japan, Essential is the plan built for trips; Complete is full health insurance for people living abroad.</p>
+<div class="sw-cards">
+<div class="sw-card"><h3>Essential</h3><p class="sw-price">From around $2 a day</p><ul><li>Travel medical insurance for trips</li><li>Up to 364 days at a time</li><li>Buy before or during a trip</li><li>Paid every 4 weeks, or once a year (Essential Annual)</li></ul><a href="{{SW}}" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="swj-card-essential">See Essential &rarr;</a></div>
+<div class="sw-card"><h3>Complete</h3><p class="sw-price">Costs more, 12-month commitment</p><ul><li>Full health insurance for living abroad</li><li>Renewable, cover up to US$1,500,000</li><li>Year-round home country cover</li><li>Built for expats and nomads, not one holiday</li></ul><a href="{{SWC}}" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="swj-card-complete">See Complete &rarr;</a></div>
+</div>
 <table class="sw-plans"><thead><tr><th></th><th>What it is</th><th>Price (SafetyWing's figures)</th></tr></thead><tbody>
 <tr><td>Essential</td><td>Travel medical insurance for up to 364 days at a time. Buy before or during a trip. Paid every 4 weeks.</td><td>From US$62.72 per 4 weeks, ages 18 to 39 (around $2 a day). Rises with age.</td></tr>
 <tr><td>Essential Annual</td><td>The same cover as Essential, paid once for 364 days. Includes a US$150 digital prepaid card for eligible medical expenses (the limit restores once documents are approved).</td><td>About US$734 for 364 days, ages 18 to 39; about 10% less than paying every 4 weeks for the same period.</td></tr>
@@ -178,6 +200,17 @@ BODY = """
 
 """ + btn("See exactly what's included", "mid") + """
 
+<h2 id="already">Already in Japan? What a new policy can and can't cover</h2>
+<p>JNTO notes that you can buy travel insurance after you enter Japan, and SafetyWing sells Essential to people who are already travelling. The catch is the same for every insurer: a policy covers <b>new, unexpected</b> events after it starts, not things that have already happened.</p>
+<table class="sw-plans sw-sit"><thead><tr><th>What happened</th><th>Under a policy you buy now</th></tr></thead><tbody>
+<tr><td>Your luggage was delayed on arrival, before you bought it</td><td>Generally not covered: it happened first</td></tr>
+<tr><td>A child already had a fever when you bought it</td><td>Generally not covered as a new illness</td></tr>
+<tr><td>A child falls ill after your cover has started</td><td>May be covered, as a new, unexpected illness</td></tr>
+<tr><td>A fall or accident after your cover has started</td><td>May be covered</td></tr>
+<tr><td>A flight home delayed after your cover has started</td><td>May be covered, under travel delays</td></tr>
+</tbody></table>
+<p class="sw-src">A general guide, not a promise: what is covered depends on the policy wording. Check SafetyWing's terms before you buy.</p>
+
 <h2 id="electronics">The electronics theft add-on, and our reward code</h2>
 <p>Phones, cameras and laptops do a lot of work on a trip to Japan: maps, train apps, translation and every photo. SafetyWing offers electronics theft cover as an optional add-on to Essential. Note that it covers theft; losing something, as we did with our camera, is a different matter, so read what the add-on covers before you rely on it.</p>
 <p>With our reward code <b>""" + CODE + """</b>, new SafetyWing members get <b>8 weeks of the electronics theft add-on free</b> with a new Essential plan, paid every 28 days or yearly. There is no box for the code at checkout, so the order matters:</p>
@@ -185,6 +218,11 @@ BODY = """
 
 <h2 id="doctor">If you need a doctor in Japan: what to do</h2>
 <p>This is the part I wish I'd known before that feverish night. It comes from JNTO's guide for visitors, checked 26 November 2026.</p>
+<div class="sw-decide" aria-label="Where to go">
+<div><span>💊</span><b>Mild symptoms</b><small>Pharmacy or drugstore</small></div>
+<div><span>🏥</span><b>Need a doctor</b><small>Clinic or general hospital, in opening hours</small></div>
+<div><span>🚑</span><b>Emergency</b><small>Call 119, or an emergency hospital (24 h)</small></div>
+<div><span>☎️</span><b>Unsure, need English</b><small>Japan Visitor Hotline 050-3816-2787 (24 h)</small></div></div>
 <ol class="sw-steps">
 <li><b>Not serious? Start at a pharmacy.</b> For mild symptoms, a pharmacy or drugstore can help. JNTO notes that some medicines can only be sold when the pharmacist is there.</li>
 <li><b>Need a doctor? A clinic or general hospital</b> during regular hours. Outside those hours, or in an emergency, an emergency hospital is open 24 hours.</li>
@@ -196,6 +234,34 @@ BODY = """
 <h3>Phrases to show or say</h3>
 <p>Save this page on your phone; you can show the Japanese to staff.</p>
 <table class="sw-phr"><tbody>""" + PHRASE_ROWS + """</tbody></table>
+<p class="sw-src">🔊 plays the Japanese with your phone's own voice, where it has a Japanese voice.</p>
+<button type="button" class="sw-staffbtn" id="swStaffBtn">Show a note to staff &rarr;</button>
+<div class="sw-staff" id="swStaff" hidden role="dialog" aria-modal="true" aria-label="Note for staff"><div class="sw-staff-in">
+<p lang="ja" class="sw-staff-ja">体調が悪いので、医者に診てもらいたいです。<br>英語を話せる医者はいますか？<br>旅行保険に入っています。<br>領収書と診断書をお願いします。</p>
+<p class="sw-staff-en">I'm unwell and would like to see a doctor. Is there a doctor who speaks English? I have travel insurance. A receipt and a medical certificate, please.</p>
+<button type="button" id="swStaffX">Close</button></div></div>
+<h3>What to keep for your claim</h3>
+<ul class="sw-check">
+<li><label><input type="checkbox"> The receipt: <span lang="ja">領収書</span> (ryōshūsho)</label></li>
+<li><label><input type="checkbox"> A medical certificate if asked: <span lang="ja">診断書</span> (shindansho)</label></li>
+<li><label><input type="checkbox"> Any prescription or pharmacy receipt</label></li>
+<li><label><input type="checkbox"> Your passport details and the dates of your trip</label></li>
+<li><label><input type="checkbox"> Your policy number, saved on your phone</label></li></ul>
+<p class="sw-src">Check SafetyWing's claim page for exactly which documents it needs.</p>
+
+<h2 id="likes">What I like about SafetyWing, and what I'd change</h2>
+<p>Having read through SafetyWing's plans with our own trips in mind, here is my honest take, based on what SafetyWing itself states.</p>
+<div class="sw-two"><div class="sw-like"><b>What I like</b><ul>
+<li><b>You can buy it once you've left.</b> Useful if you only think about it after landing, or a trip runs longer.</li>
+<li><b>A clear daily price</b> for the 18 to 39 age group, from around $2 a day.</li>
+<li><b>Children are part of the plan,</b> with free cover for children up to 10 listed as a feature.</li>
+<li><b>Annual option:</b> one payment for 364 days, about 10% less, plus a prepaid card for eligible medical costs.</li>
+<li><b>Lost checked luggage and travel delays</b> are part of Essential, not an extra.</li></ul></div>
+<div class="sw-dislike"><b>What I'd change</b><ul>
+<li><b>The price rises with age,</b> so the headline figure isn't what every parent will pay.</li>
+<li><b>There's no box for a reward code at checkout;</b> you have to find the pink camera first.</li>
+<li><b>Electronics cover is an add-on, and it's for theft,</b> not for losing something.</li>
+<li><b>Billing is every 4 weeks,</b> not by calendar month, which takes a moment to get used to.</li></ul></div></div>
 
 <h2 id="cons">What SafetyWing doesn't cover, and when it may not suit you</h2>
 <div class="sw-cons"><ul>
@@ -217,11 +283,18 @@ BODY = """
 
 <p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Planning the rest of the trip? See our <a href="/japan?src=swj" style="color:#00C9A7;text-decoration:underline;">Japan hub</a>, with airport and station guides, or work out what the whole trip will cost with the <a href="/japan-budget?src=swj" style="color:#00C9A7;text-decoration:underline;">Japan budget planner</a>.</p>
 
-<div class="faq-section" style="margin:50px 0 30px;padding:30px 0;border-top:2px solid #f0f0f0;">
+<div class="faq-section" id="faq" style="margin:50px 0 30px;padding:30px 0;border-top:2px solid #f0f0f0;">
 <h2 style="font-size:1.6rem;color:#0f0f23;margin-bottom:20px;padding-bottom:8px;border-bottom:3px solid #00C9A7;display:inline-block;">Frequently Asked Questions</h2>
 """ + FAQ_HTML + """
 </div>
+<script>(function(){var V=null;function pick(){var v=speechSynthesis.getVoices();V=v.filter(function(x){return /^ja/i.test(x.lang);})[0]||null;}
+if('speechSynthesis' in window){pick();speechSynthesis.addEventListener('voiceschanged',pick);}
+document.addEventListener('click',function(e){var b=e.target.closest('.sw-say');if(!b)return;if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang='ja-JP';if(V)u.voice=V;u.rate=.9;speechSynthesis.speak(u);try{gtag('event','swj_say',{event_category:'engagement'});}catch(x){}});
+var s=document.getElementById('swStaff');document.getElementById('swStaffBtn').addEventListener('click',function(){s.hidden=false;try{gtag('event','swj_staff_card',{event_category:'engagement'});}catch(x){}});
+document.getElementById('swStaffX').addEventListener('click',function(){s.hidden=true;});s.addEventListener('click',function(e){if(e.target===s)s.hidden=true;});})();</script>
 """
+
+BODY = BODY.replace("{{SW}}", sw()).replace("{{SWC}}", sw("complete"))
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
