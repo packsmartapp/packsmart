@@ -44,6 +44,7 @@ def main_text(s):
         s = m.group(0) if m else s
     s = re.sub(r"<!-- jp-ask-guide -->.*?<!-- /jp-ask-guide -->", " ", s, flags=re.S)   # w77's Ask Packy box is not reading text
     s = re.sub(r"<!-- ps-hub-card -->.*?<!-- /ps-hub-card -->", " ", s, flags=re.S)   # nor is w79's Japan hub card
+    s = re.sub(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->", " ", s, flags=re.S)   # nor w87's budget banner
     s = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", s, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", s))
 
