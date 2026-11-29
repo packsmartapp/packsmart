@@ -61,7 +61,7 @@
     '.pk-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:8px;background:#fff;color:#1f2937;border:2px solid #1f2937;border-radius:16px;padding:5px 16px 5px 5px;min-height:54px;font:800 15px/1 "DM Sans","Plus Jakarta Sans",sans-serif;box-shadow:0 8px 16px rgba(15,15,35,.22);cursor:pointer;transition:bottom .2s,transform .15s}' +
     '.pk-fab:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:pkHalo 2.8s ease-out infinite}' +
     '@keyframes pkHalo{0%{box-shadow:0 0 0 1px rgba(0,201,167,.6)}70%,100%{box-shadow:0 0 0 16px rgba(0,201,167,0)}}' +
-    '.pk-fab:hover{transform:translateY(-2px)}.pk-fab:active{transform:scale(.97)}' +
+    '@media (hover:hover){.pk-fab:hover{transform:translateY(-2px)}}.pk-fab:active{transform:scale(.97)}' +
     '.pk-fab .pk-face{width:40px;height:40px}.pk-fab:hover{background:#F4FAF8}' +
     '.pk-fab.pk-hello{animation:pkBounce 1s ease 1}' +
     '.pk-tip{position:fixed;right:16px;z-index:100;max-width:230px;background:#0f0f23;color:#fff;font:600 14px/1.35 "DM Sans",sans-serif;padding:10px 32px 10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 22px rgba(15,15,35,.3);animation:pkPop .3s ease}' +
