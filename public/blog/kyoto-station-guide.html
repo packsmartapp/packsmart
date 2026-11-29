@@ -493,11 +493,12 @@
 /* wide screens: the travel-insurance box in two columns (owner, 25 Nov): heading, text, button and the Complete card on the
    left, the price calculator on the right, so the box is much shorter, and as wide as the text panel above it (it ran
    edge to edge); browsers without :has() keep the stacked box */
-@media (min-width:1200px){div:has(>div>.safetywing-price-widget){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:36px;align-items:start;text-align:left!important;padding:28px 32px!important;max-width:var(--gw);box-sizing:border-box;margin:30px auto!important}
+@media (min-width:1200px){div:has(>div>.safetywing-price-widget){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto auto 1fr;column-gap:36px;align-items:start;text-align:left!important;padding:28px 32px!important;max-width:var(--gw);box-sizing:border-box;margin:30px auto!important}
  div:has(>div>.safetywing-price-widget)>*{grid-column:1}
  div:has(>div>.safetywing-price-widget)>a{justify-self:start}
- div:has(>div>.safetywing-price-widget)>div:has(>.safetywing-price-widget){grid-column:2;grid-row:1/6;margin-top:0!important}
- div:has(>div>.safetywing-price-widget)>[data-ps-placement="safetywing-complete"]{grid-row:5;margin:20px 0 0!important;max-width:none!important}}
+ div:has(>div>.safetywing-price-widget)>div:has(>.safetywing-price-widget){grid-column:2;grid-row:1/7;margin-top:0!important}
+ div:has(>div>.safetywing-price-widget)>.ps-sw-code{grid-row:5;margin:14px 0 0!important;max-width:none!important}
+ div:has(>div>.safetywing-price-widget)>[data-ps-placement="safetywing-complete"]{grid-row:6;margin:20px 0 0!important;max-width:none!important}}
 /* the transfer box without its own heading (the three general Japan articles): everything moves up a row, the fares line
    on 1500px+ the partner's form (its loader script is replaced by a div#powered_by_<promo>_<n>) joins the right column as
    on the guides and the fares line runs full width under the photo and form (owner preferred the guides' look);
@@ -580,6 +581,27 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 /* small phones: a tighter label so the stamp never covers it (360px) */
 @media (max-width:400px){.jp-namesign-e small{letter-spacing:.06em;padding:5px 10px;font-size:.7rem}}
 </style>
+<style id="ps-menu-css">
+.nav-dd{position:relative;display:inline-flex;align-items:center}
+.nav-dd-c{font-size:.7em;margin-left:2px;display:inline-block;transition:transform .15s}
+.nav-dd:hover .nav-dd-c,.nav-dd:focus-within .nav-dd-c{transform:rotate(180deg)}
+.nav-dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:14px;z-index:1000}
+.nav-dd-menu:before{content:"";position:absolute;inset:14px 0 0;background:#fff;border:1px solid #BFEDE3;border-radius:14px;box-shadow:0 14px 34px rgba(15,15,35,.14);z-index:-1}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex;flex-direction:column;min-width:200px;padding:22px 10px 10px}
+.nav-links .nav-dd-menu a{color:#0f0f23!important;font-weight:600;padding:8px 10px;border-radius:10px;white-space:nowrap}
+.nav-links .nav-dd-menu a:hover{background:#E6FAF5;color:#0a8f78!important}
+.nav-links .nav-dd-menu a::after{display:none}
+.nav-links .nav-dd-menu a.nav-dd-all{color:#0a8f78!important;font-weight:800;border-top:1px solid #E6EEF0;border-radius:0 0 10px 10px;margin-top:4px}
+/* the open phone menu is a white panel: dark links even before the page scrolls (white-on-white bug before 25 Nov) */
+.nav-links.open a:not(.nav-cta-btn){color:#333!important}
+.nav-links.open .nav-dd-menu a.nav-dd-all{color:#0a8f78!important}
+.nav-links.open .nav-dd{flex-direction:column;align-items:center}
+.nav-links.open .nav-dd-c{display:none}
+.nav-links.open .nav-dd-menu{display:flex;flex-direction:column;align-items:center;position:static;transform:none;padding:6px 0 0;min-width:0;gap:2px}
+.nav-links.open .nav-dd-menu:before{display:none}
+.nav-links.open .nav-dd-menu a{padding:6px 0;font-weight:500}
+.nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
+</style>
 <style id="ps-hubc-css">
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
 .hubc{max-width:800px;margin:2.6rem auto 0;padding:0 2rem;box-sizing:border-box}
@@ -605,27 +627,6 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
  .hubc-in{grid-template-columns:1fr;gap:14px;padding:14px 14px 18px}
  .hubc-art{aspect-ratio:auto;height:160px}
  .hubc-t{font-size:1.25rem}.hubc-btn{display:block;text-align:center}}
-</style>
-<style id="ps-menu-css">
-.nav-dd{position:relative;display:inline-flex;align-items:center}
-.nav-dd-c{font-size:.7em;margin-left:2px;display:inline-block;transition:transform .15s}
-.nav-dd:hover .nav-dd-c,.nav-dd:focus-within .nav-dd-c{transform:rotate(180deg)}
-.nav-dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:14px;z-index:1000}
-.nav-dd-menu:before{content:"";position:absolute;inset:14px 0 0;background:#fff;border:1px solid #BFEDE3;border-radius:14px;box-shadow:0 14px 34px rgba(15,15,35,.14);z-index:-1}
-.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex;flex-direction:column;min-width:200px;padding:22px 10px 10px}
-.nav-links .nav-dd-menu a{color:#0f0f23!important;font-weight:600;padding:8px 10px;border-radius:10px;white-space:nowrap}
-.nav-links .nav-dd-menu a:hover{background:#E6FAF5;color:#0a8f78!important}
-.nav-links .nav-dd-menu a::after{display:none}
-.nav-links .nav-dd-menu a.nav-dd-all{color:#0a8f78!important;font-weight:800;border-top:1px solid #E6EEF0;border-radius:0 0 10px 10px;margin-top:4px}
-/* the open phone menu is a white panel: dark links even before the page scrolls (white-on-white bug before 25 Nov) */
-.nav-links.open a:not(.nav-cta-btn){color:#333!important}
-.nav-links.open .nav-dd-menu a.nav-dd-all{color:#0a8f78!important}
-.nav-links.open .nav-dd{flex-direction:column;align-items:center}
-.nav-links.open .nav-dd-c{display:none}
-.nav-links.open .nav-dd-menu{display:flex;flex-direction:column;align-items:center;position:static;transform:none;padding:6px 0 0;min-width:0;gap:2px}
-.nav-links.open .nav-dd-menu:before{display:none}
-.nav-links.open .nav-dd-menu a{padding:6px 0;font-weight:500}
-.nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
 </style>
 <style id="ps-bud-css">
 .jp-bud{display:grid;grid-template-columns:minmax(0,1fr) 270px;margin:0 0 22px;border-radius:22px;text-decoration:none;color:#0f0f23;box-shadow:0 12px 30px rgba(15,15,35,.15);transition:transform .15s}
@@ -1369,7 +1370,7 @@ html.ps-pb body{padding-bottom:84px}
     <p style="color:#6C757D;font-size:0.85rem;margin:0 0 6px;">Trusted by 1M+ travelers. Coverage from around $2 per day.</p>
     <p style="color:#6C757D;font-size:0.85rem;margin:0 0 16px;">Travelling often? The Essential Annual plan covers 364 days with one payment and costs about 10% less than paying every 4 weeks.</p>
     <a href="https://www.safetywing.com/nomad-insurance?referenceID=26492686&amp;utm_source=26492686&amp;utm_medium=Ambassador" target="_blank" rel="noopener sponsored nofollow" style="display:inline-block;background:#00C9A7;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:background 0.2s;">Get a Quote from SafetyWing &rarr;</a>
-<!-- ps-sw-code --><div class="ps-sw-code" style="margin:16px auto 0;max-width:560px;background:#fff;border:2px dashed #F49AB0;border-radius:14px;padding:12px 16px;text-align:left;display:flex;gap:12px;align-items:center;flex-wrap:wrap;"><div style="flex:1 1 260px;font-size:0.88rem;line-height:1.5;color:#495057;"><b style="color:#212529;">🎁 8 weeks of electronics theft cover, free.</b> Use reward code <b style="font-family:monospace;font-size:0.98rem;letter-spacing:0.04em;color:#E94560;">PACKSMART26</b> with a new Nomad Insurance Essential plan (paid every 28 days or yearly): on the Nomad Insurance page, tap a pink camera and enter the code before you create your account. Only for people who have never had a SafetyWing account. After the 8 weeks the add-on renews as a normal paid add-on (on annual plans, 2 months of it come off the total).</div><button type="button" style="flex:0 0 auto;font:inherit;font-weight:700;font-size:0.85rem;background:#212529;color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;" onclick="var b=this;try{navigator.clipboard.writeText('PACKSMART26').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy code';},2000);});}catch(e){prompt('Copy this code:','PACKSMART26');}try{if(window.gtag)gtag('event','sw_code_copy',{event_category:'monetization',page_path:location.pathname});}catch(e){}">Copy code</button></div><!-- /ps-sw-code -->
+<!-- ps-sw-code --><style>@media (max-width:600px){div:has(>.safetywing-price-widget){display:none!important}}</style><div class="ps-sw-code" style="margin:14px auto 0;max-width:560px;background:#fff;border:2px dashed #F49AB0;border-radius:14px;padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><div style="flex:1 1 220px;font-size:0.78rem;line-height:1.45;color:#6C757D;"><b style="display:block;font-size:0.9rem;color:#212529;">🎁 8 weeks of electronics theft cover, free</b>With a new Essential plan: tap a pink camera on the Nomad Insurance page and enter the code before signing up. New members only; it then renews as a paid add-on.</div><button type="button" aria-label="Copy the code PACKSMART26" style="flex:0 0 auto;font:inherit;font-weight:700;font-size:0.85rem;background:#212529;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;" onclick="var b=this,t=b.innerHTML;try{navigator.clipboard.writeText('PACKSMART26').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.innerHTML=t;},2000);});}catch(e){prompt('Copy this code:','PACKSMART26');}try{if(window.gtag)gtag('event','sw_code_copy',{event_category:'monetization',page_path:location.pathname});}catch(e){}"><span style="font-family:monospace;letter-spacing:0.04em;color:#FFB3C1;">PACKSMART26</span> · Copy</button></div><!-- /ps-sw-code -->
     <div style="margin-top:20px;">
         <div class="safetywing-price-widget" data-safetywingaffiliateid="26492686" data-scale="1.0"></div>
         <script defer type="text/javascript" src="https://storage.googleapis.com/safetywing-static/widget/safetywing-price-widget.js"></script>
@@ -1461,6 +1462,6 @@ document.addEventListener('click', function(e) {
   window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME')eng(a.closest('[data-ps-placement]'));},0);});
 })();
 </script>
-<script src="/packy.js?v=4a22271829" data-country="japan" data-topic="kyoto" defer></script>
+<script src="/packy.js?v=52729d6ead" data-country="japan" data-topic="kyoto" defer></script>
 </body>
 </html>

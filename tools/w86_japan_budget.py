@@ -118,8 +118,8 @@ DATA = {
     "eurJpy": 170,
     "inrJpy": 1.8,   # rough, stated on the page; update with usdJpy
     "esim": {"plans": [[3, 1, 4.0], [7, 3, 8.0], [15, 5, 10.5]], "src": "our Japan eSIM partner's plans as listed on our Japan guides"},
-    "swReward": "Reward code PACKSMART26: 8 weeks of electronics theft cover free with a new Nomad Insurance Essential plan. Tap a pink camera on the Nomad Insurance page and enter the code before you create your account. Only for people who have never had a SafetyWing account; after 8 weeks the add-on renews as a normal paid add-on.",   # SafetyWing's reward code, same as tools/w88 and api/_offers.js
-    "insurance": {"lo": 2.0, "hi": 2.25, "src": "SafetyWing: from around US$2 a day for travellers under 40 (about US$56 to 63 per 4 weeks); it rises with age"},
+    "swReward": "Code PACKSMART26: 8 weeks of electronics theft cover free with a new Essential plan. Enter it via a pink camera on the Nomad Insurance page before signing up. New members only; it then renews as a paid add-on.",   # SafetyWing's reward code, same as tools/w88 and api/_offers.js
+    "insurance": {"lo": 2.0, "hi": 2.25, "src": "SafetyWing: from around US$2 a day under 40; rises with age"},
     "tax": {"each": 3000, "src": "JNTO: International Tourist Tax", "url": "https://www.japan.travel/en/plan/international-tourist-tax/"},
 }
 # Ways to find what we do not price. Partner links carry the page's own Sub IDs (budget-esim, budget-transfer).
@@ -471,6 +471,7 @@ button,input,select{font-family:inherit}
 .why{padding:2px}.why .wyh{display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.05rem;color:#1e2433;margin:0 0 10px}.why ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.why li{background:#f4faf8;border-radius:14px;padding:10px 12px;font-size:.84rem;color:#4b5563;line-height:1.4}.why li span{display:block;font-size:1.3rem;margin-bottom:4px}.why li b{display:block;color:#1e2433;font-size:.9rem;margin-bottom:2px}.why .wyn{margin:0;font-size:.82rem;color:#6b7280;line-height:1.45}.why li small{display:block;font-size:inherit}@media(max-width:900px){.why ul{grid-template-columns:1fr 1fr}}@media(max-width:600px){.why ul{gap:8px;margin-bottom:8px}.why li{display:flex;align-items:center;gap:8px;padding:8px 10px}.why li span{display:inline;font-size:1.15rem;margin:0}.why li b{margin:0;font-size:.82rem;line-height:1.25}.why li small{display:none}.why .wyh{font-size:.98rem;margin-bottom:8px}.why .wyn{font-size:.78rem}}
 .drive{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px;margin:0}.drive .qty{display:flex;align-items:center;gap:6px;border:2px solid #f59e0b;background:#fffbeb;border-radius:999px;padding:4px;flex:0 0 auto}.drive .qty button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#1e2433;font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}.drive .qty b{font-size:.92rem;text-align:center;white-space:nowrap}.drt b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:#1e2433;font-size:1rem}.drt small{display:block;color:#6b7280;font-size:.84rem;margin-top:2px}.drive .qty b{min-width:64px}.drive .qty button:disabled{opacity:.35;cursor:default}
 .res .ln .lk:has(.bkl[data-tabgo]){flex-direction:row;align-items:center}.res .ln .lk:has(.bkl[data-tabgo]) .bkl{white-space:nowrap;padding-left:8px;padding-right:8px}.res .ln .lk .bkl[data-tabgo]{order:-1;flex:0 0 auto;white-space:nowrap}
+.ln small.swcode{font-size:.72rem;line-height:1.4;margin-top:4px}
 .reset .ri{display:none}
 .top.toy .help{width:34px;height:34px;flex:0 0 auto;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#e6e9f2;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
 .introov{position:fixed;inset:0;z-index:60;background:rgba(15,15,35,.55);display:flex;align-items:center;justify-content:center;padding:16px}.introov[hidden]{display:none}html.ilock,html.ilock body{overflow:hidden}
@@ -821,7 +822,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(S.es){var ep=D.esim.plans.filter(function(x){return x[0]>=days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(days/ep[0])),ev=Math.round(ep[2]*en*ad*D.usdJpy/10)*10;sum+=ev;
  G.pre+=line('eSIM data: '+ad+' phone'+(ad>1?'s':'')+' × '+(en>1?en+' × ':'')+ep[1]+' GB, '+ep[0]+' days',y(ev),'<small>US$'+(ep[2]%1?ep[2].toFixed(2):ep[2])+' each, '+esc(D.esim.src)+'; one per adult and teen; at about ¥'+D.usdJpy+' to US$1</small>'+bk('esim'));}
  if(S.ins){var il=Math.round(D.insurance.lo*days*ad*D.usdJpy/100)*100,ih=Math.round(D.insurance.hi*days*ad*D.usdJpy/100)*100;lo+=il;hi+=ih;
- G.pre+=line('Travel medical insurance: '+ad+' × '+days+' days',y(il)+'–'+y(ih),'<small>'+esc(D.insurance.src)+(ch+inf?'; ask the quote about children':'')+'; at about ¥'+D.usdJpy+' to US$1</small><small class="swcode">🎁 '+esc(D.swReward)+'</small>'+bk('insurance','Get a quote'));}
+ G.pre+=line('Travel medical insurance: '+ad+' × '+days+' days',y(il)+'–'+y(ih),'<small>'+esc(D.insurance.src)+(ch+inf?'; ask about children':'')+'; at about ¥'+D.usdJpy+' to US$1</small><small class="swcode">🎁 '+esc(D.swReward)+'</small>'+bk('insurance','Get a quote'));}
  if(S.nh&&(S.nt||S.nk))G.move+=line('Getting to Hokkaido (usually a domestic flight)','<span class="np">not priced</span>');
  miss.forEach(function(m){G.move+=line(esc(m),'<span class="np">not priced yet</span>');});
   // each section shows its own lines and subtotal (from the line amounts); the summary card adds them up
@@ -1015,7 +1016,7 @@ var CARDS=[
  ['car','v:3','van','#fff3c4','Minivan','6 to 7 seats; Toyota Sienta, Honda Odyssey or similar; one car for the whole family',['Families','Groups'],['kid'],'cars'],
  ['car','v:4','van','#efe9ff','Premium van','7 seats, roomy and quiet; Toyota Alphard, Vellfire or similar',['Treat','Groups'],['kid'],'cars'],
  ['pre','es','phone','#e6efff','eSIM data','Maps and messages from landing; one per adult and teen',['Before you fly','Per phone'],['kid','budget']],
- ['pre','ins','health','#e6faf5','Travel medical insurance','From about US$2 a day under 40; rises with age. Code PACKSMART26: 8 weeks of electronics theft cover free (details in Review)',['Before you fly','Per person'],['kid']],
+ ['pre','ins','health','#e6faf5','Travel medical insurance','From about US$2 a day under 40; rises with age. code PACKSMART26 adds 8 weeks of theft cover',['Before you fly','Per person'],['kid']],
  ['pre','sm','sim','#ffe9f3','Travel SIM card','Data only, no phone number; pick it up at the airport. Instead of an eSIM',['For one traveller','Airport pickup'],[]],
  ['pre','wf','wifi','#e6efff','Pocket Wi-Fi','One device for every phone in your group; pick it up at the airport',['Families & groups','Airport pickup'],['kid']],
  ['pre','tax','receipt','#f4faf8','Departure tax','Japan\'s international tourist tax, usually added to your flight ticket',['Always included'],['budget']]];
