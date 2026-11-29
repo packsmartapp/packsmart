@@ -141,7 +141,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w89_safetywing_campaign_links.py` | w89: SafetyWing's unique campaign links on the articles chosen for SafetyWing's growth bonus (29 Nov 2026, owner). |
 | `w90_safetywing_japan_article.py` | w90: "Travel Medical Insurance for Japan: SafetyWing Essential Explained" (29 Nov 2026, owner), a dedicated SafetyWing |
 | `w91_attraction_photos.py` | w91: the owner's own October 2026 photos on the Japan attraction tiles (29 Nov 2026, owner: the ticket seller has not |
-| `w92_budget_float.py` | w92: a floating "What will my trip cost?" button for the trip cost calculator (29 Nov 2026, owner: the calculator is a |
+| `w92_budget_float.py` | w92: a floating "My Japan trip planner" bar, styled as the banner's ticket, for the trip cost calculator (29 Nov 2026, owner: the calculator |
+| `w93_pocket_skin.py` | w93: the Pocket Guides in the trip planner's look (owner, 29 Nov 2026: "the planner design has gone to another level; |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `packy_eval.mjs` | data file read by the scripts above |
