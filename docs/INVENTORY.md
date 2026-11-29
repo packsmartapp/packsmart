@@ -139,6 +139,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w87_budget_banner_articles.py` | w87: the trip cost calculator banner ("What will your Japan trip cost?", the train ticket from the Japan hub) on the |
 | `w88_safetywing_reward_code.py` | w88: SafetyWing's Audience Reward Code in the SafetyWing box on every page that has it (29 Nov 2026, owner). |
 | `w89_safetywing_campaign_links.py` | w89: SafetyWing's unique campaign links on the articles chosen for SafetyWing's growth bonus (29 Nov 2026, owner). |
+| `w90_safetywing_japan_article.py` | w90: "Travel Medical Insurance for Japan: SafetyWing Essential Explained" (29 Nov 2026, owner), a dedicated SafetyWing |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `packy_eval.mjs` | data file read by the scripts above |
@@ -152,11 +153,11 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 **Pocket Guides (10):** `haneda-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shinjuku-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
-**Blog and guides (`public/blog/`, 72 pages).** Japan-related (11): `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
+**Blog and guides (`public/blog/`, 73 pages).** Japan-related (12): `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 170 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 175 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 
