@@ -404,7 +404,12 @@ body[data-season=winter] .jp-petal svg{transform:scale(.7)}
 .jp-pass-stub:before{top:-8px}.jp-pass-stub:after{bottom:-8px}
 .jp-pass-stub small{font-size:.66rem;font-weight:800;letter-spacing:.12em;opacity:.85}
 .jp-pass-stub a{display:block;text-align:center;background:#0f0f23;color:#fff;text-decoration:none;font-weight:800;font-size:.8rem;border-radius:10px;padding:8px 6px;line-height:1.2}
-.jp-pass-stub a.g{background:rgba(255,255,255,.18)}
+.jp-pass-stub a{font-size:.86rem;padding:12px 6px}
+.jp-stub-note{display:block;text-align:center;font-size:.68rem;font-weight:700;line-height:1.3;opacity:.92}
+.jp-steps{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:.7rem auto 0;padding:0;max-width:720px}
+.jp-steps li{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E1F2EE;border-radius:999px;padding:5px 13px 5px 5px;font-size:.88rem;font-weight:700;color:#0f0f23}
+.jp-steps b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E94560;color:#fff;font-size:.78rem}
+@media (max-width:600px){.jp-steps{flex-direction:column;align-items:center;gap:6px}.jp-steps li{font-size:.8rem}}
 .jp-stamp{position:absolute;right:130px;top:12px;transform:rotate(-12deg);border:2px solid #E94560;color:#E94560;border-radius:8px;padding:2px 6px;font-size:.62rem;font-weight:800;letter-spacing:.08em;opacity:.85;text-align:center;line-height:1.15}
 @media (max-width:760px){.jp-passes{grid-template-columns:1fr}}
 /* phones: smaller airport cards so more of them show per screen */
@@ -494,17 +499,22 @@ def hero_html():
 <div class="jp-scene jp-mini-scene" aria-hidden="true" data-season="%%SEASON%%">""" + FUJI_SVG + """</div>
 </div></div>""").replace("%%SEASON%%", season_of(TODAY_M))
 
+def _steps(a):
+    return ('<ol class="jp-steps"><li><b>1</b>%s</li><li><b>2</b>Save its guide to your phone</li><li><b>3</b>Open it offline when you get there</li></ol>' % a)
+STEPS_AIR = _steps("Pick where you land")
+STEPS_ST = _steps("Pick your station")
+
 def passes_html():
     cards = "".join(
         '<article class="jp-pass"><div class="jp-pass-main"><div class="jp-pass-top"><span>Arriving at</span></div>'
         '<div class="jp-pass-code">%s<small>✈</small></div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">For %s</div>'
         '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button></div>'
-        '<span class="jp-stamp" aria-hidden="true">確認<br>CHECKED</span>'
-        '<div class="jp-pass-stub"><small>GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s">📱 Pocket Guide</a><a class="g" href="/blog/%s">Airport guide</a></div></article>'
-        % (code, name, serves, line, q, name.replace(" Airport", ""), pk, pk, slug)
+        '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
+        '<div class="jp-pass-stub"><small>GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
+        % (code, name, serves, line, q, name.replace(" Airport", ""), stamp_of(pk), pk, pk, name)
         for code, name, serves, line, pk, slug, q in PASSES)
-    return ("""<section id="arriving" aria-labelledby="jpPassT"><div class="jp-pass-h"><span class="jp-kick"><span lang="ja">空港</span> · Airports</span><h2 id="jpPassT">Where are you landing?</h2><p>Pick your airport: its Pocket Guide works offline at the gate, no app needed, and Packy can answer the rest.</p></div>
-<div class="jp-passes">""" + cards + """</div><p class="jp-esim-line">📶 Need data from the moment you land? <button type="button" class="jp-pass-ask" data-q="How do I get mobile data when I land in Japan? SIM, eSIM or pocket Wi-Fi?">💬 Ask Packy: SIM, eSIM or Wi-Fi?</button></p></section>""")
+    return ("""<section id="arriving" aria-labelledby="jpPassT"><div class="jp-pass-h"><span class="jp-kick"><span lang="ja">空港</span> · Airports</span><h2 id="jpPassT">Where are you landing?</h2>%s</div>
+<div class="jp-passes">""" % STEPS_AIR + cards + """</div><p class="jp-esim-line">📶 Need data from the moment you land? <button type="button" class="jp-pass-ask" data-q="How do I get mobile data when I land in Japan? SIM, eSIM or pocket Wi-Fi?">💬 Ask Packy: SIM, eSIM or Wi-Fi?</button></p></section>""")
 
 def _words():   # the cat's starter words, shared with the "Email me these words" email (api/_japan_words.js)
     src = open(os.path.join(ROOT, "api", "_japan_words.js"), encoding="utf-8").read()
@@ -774,6 +784,10 @@ def short_title(t):   # "Kyoto Travel Guide 2026: Private Guide, ..." -> ("Kyoto
     a, _, b = t.partition(":")
     return re.sub(r"\s*20\d\d\b", "", a).strip(), b.strip()
 
+def stamp_of(key):  # '19 NOV<br>2026' for the 確認 stamp
+    d = checked_on(key).split()
+    return '%s %s<br>%s' % (d[0], d[1][:3].upper(), d[2])
+
 def checked_on(key):  # the date the Pocket Guide's facts were last checked, read from the guide itself
     pg = open(os.path.join(ROOT, "public", key + "-pocket.html"), encoding="utf-8").read()
     ds = re.findall(r"[Cc]hecked (?:on )?(\d{1,2} [A-Z][a-z]+ 20\d\d)", pg)
@@ -808,11 +822,11 @@ def stations_html():
                    '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">In %s</div>'
                    '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="What should I know about %s?">💬 Ask Packy about %s</button></div>'
                    '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
-                   '<div class="jp-pass-stub"><small><span lang="ja">改札</span> · GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s">📱 Pocket Guide</a><a class="g" href="/blog/%s">Station guide</a></div></article>'
-                   % (KANJI[key], g["name"], g["stop"], g["blurb"], g["name"], short, "%s %s<br>%s" % (lambda d: (d[0], d[1][:3].upper(), d[2]))(checked_on(key).split()), key, key, slug))
+                   '<div class="jp-pass-stub"><small><span lang="ja">改札</span> · GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
+                   % (KANJI[key], g["name"], g["stop"], g["blurb"], g["name"], short, stamp_of(key), key, key, g["name"]))
     return ('<section class="jp-sec" id="stations" aria-labelledby="jpStT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">駅</span> · Stations</span>'
             '<h2 id="jpStT">Find your way in the big stations</h2>'
-            '<p>Exits, platforms, lockers and ATMs, in a Pocket Guide that works offline, no app needed. Each stamp shows when we last checked the facts.</p></div>'
+            + STEPS_ST + '</div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div></section>')
 
 LOWER_CSS = """
@@ -837,7 +851,7 @@ LOWER_CSS += """
 @media (max-width:600px){.jp-tk .jp-pass-code{font-size:1.6rem;letter-spacing:.04em;white-space:nowrap;margin-top:.6rem}.jp-tk .jp-pass-ask{font-size:.78rem;white-space:nowrap}}
 .jp-tk .jp-stamp{font-size:.56rem;padding:3px 5px}
 .jp-tk .jp-pass-stub{background:linear-gradient(135deg,#0f0f23,#26335c)}
-.jp-tk .jp-pass-stub a{background:#00C9A7}.jp-tk .jp-pass-stub a.g{background:rgba(255,255,255,.14)}
+.jp-tk .jp-pass-stub a{background:#00C9A7;color:#0f0f23}
 @media (min-width:1500px){.jp-tks{grid-template-columns:repeat(3,1fr)}}
 """
 HERO_CSS += LOWER_CSS
