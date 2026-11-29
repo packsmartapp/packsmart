@@ -9,6 +9,9 @@ export const ITINQ = /itin[ea]r|iten[ae]r|itenar|\b(?:make|build|create|give|sug
 export const BUDGETQ = /total (?:cost|budget|price|spend)|\bbudget\b|how much (?:will|would|does|do|should) (?:it|the trip|a trip|our trip|my trip|we|i) (?:cost|need|spend|budget)|how much (?:money|cash) (?:will|would|should|do) (?:i|we) (?:need|bring|budget)|(?:trip|holiday|vacation) (?:cost|costs|budget)|cost (?:of|for) (?:the|a|our|my) (?:trip|holiday|vacation)|likely (?:total|cost)|overall cost|all included|all-inclusive|estimate (?:the |our |my )?(?:cost|budget)/;
 // 27 Nov 2026: the airport transfer, eSIM and bag storage buttons use Packy's own Travelpayouts links (Sub IDs
 // packy-transfer, packy-esim, packy-bags-tokyo/-osaka/-kyoto), so Packy's sales show up separately from the site's.
+// SafetyWing's reward code (tools/w88_safetywing_reward_code.py sets the same code on the articles), shown under
+// every SafetyWing button in Packy and the emails, in SafetyWing's own words (dashboard note, 29 Nov 2026).
+export const SW_REWARD = 'Reward code PACKSMART26: 8 weeks of electronics theft cover free with a new Nomad Insurance Essential plan. Tap a pink camera on the Nomad Insurance page and enter the code before you create your account. Only for people who have never had a SafetyWing account; after 8 weeks the add-on renews as a normal paid add-on.';
 export const OFFERS = [
   // the budget calculator; ask.js adds what the reader said (people, nights, Disney days) to the link
   { id: 'budget', rx: BUDGETQ, label: 'Japan budget planner', url: '/japan-budget?src=packy', partner: false },

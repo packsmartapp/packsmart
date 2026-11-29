@@ -94,6 +94,7 @@
     '.pk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:36px}' +
     '.pk-chips .pk-lbl{width:100%;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5a6378;margin:2px 0 0}' +
     '.pk-chips button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;background:#fff;color:#0f0f23;border:1.5px solid #BFEDE3;border-radius:999px;padding:7px 12px;cursor:pointer;animation:pkIn .3s ease both;transition:border-color .15s,transform .15s}' +
+    '.pk-swcode{margin:6px 0 8px;padding:8px 10px;border:1.5px dashed #F49AB0;border-radius:10px;background:#fff;font-size:12.5px;line-height:1.45;color:#495057}.pk-swcode b{color:#E94560;font-family:monospace;letter-spacing:.03em}' +
     '.pk-chips .pk-mailchip{border-color:#F7B9C6;background:#FFF5F7}' +
     '.pk-chips .pk-planchip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;color:#0f0f23;background:#FFF8DB;border:1.5px solid #F5CF5B;border-radius:14px;padding:8px 12px;animation:pkIn .35s both}.pk-chips .pk-planchip:hover{border-color:#E0A800}' +
     '.pk-sent b{overflow-wrap:anywhere}.pk-other{background:none;border:0;padding:0;color:#0a8f78;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}' +
@@ -167,7 +168,9 @@
     var ext = /^https:/.test(o.url);
     return '<a class="pk-offer" data-offer="' + esc(o.id || '') + '" href="' + esc(o.url) + '"' + (ext ? ' target="_blank" rel="nofollow noopener sponsored"' : '') + '>' +
       '<i aria-hidden="true">' + (OFFER_ICON[o.id] || (o.partner ? '🎟️' : '👉')) + '</i><b>' + esc(o.label) + '</b>' + (o.partner ? '<small>partner link</small>' : '') +
-      '<em aria-hidden="true">' + (ext ? '↗' : '→') + '</em></a>';
+      '<em aria-hidden="true">' + (ext ? '↗' : '→') + '</em></a>' +
+      // SafetyWing's reward code under its button (tools/w88_safetywing_reward_code.py, api/_offers.js SW_REWARD)
+      (/safetywing\.com/.test(o.url) ? '<p class="pk-swcode">🎁 Reward code <b>PACKSMART26</b>: 8 weeks of electronics theft cover free with a new Nomad Insurance Essential plan. Tap a pink camera on the Nomad Insurance page and enter the code before you create your account. Only for people who have never had a SafetyWing account; after 8 weeks the add-on renews as a normal paid add-on.</p>' : '');
   }
   // order under an answer: our own guide first (keeps the reader on PackSmart), then the booking button, then the official
   // sources, small and last (they open in a new tab)

@@ -12,7 +12,7 @@
 // to the logs.
 import nodemailer from 'nodemailer';
 import { deflateRawSync } from 'zlib';
-import { knownOffer } from './_offers.js';
+import { knownOffer, SW_REWARD } from './_offers.js';
 import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
 
@@ -143,7 +143,8 @@ export default async function handler(req, res) {
     (x.g ? '<p style="margin:10px 0 0;font-size:14px;border-top:1px dashed #D5DCE0;padding-top:8px;">&#128214; More in our <a href="' + SITE + esc(x.g.url) + '" style="color:#0a8f78;font-weight:bold;">' + esc(x.g.title) + '</a></p>' : '') +
     (x.o ? '<p style="margin:10px 0 4px;"><a href="' + esc(x.o.url.startsWith('/') ? SITE + x.o.url : x.o.url) + '"' + (x.o.partner ? ' rel="nofollow noopener sponsored"' : '') +
       ' style="display:block;background:#FFF1F4;border:1.5px solid #F7B9C6;border-radius:12px;padding:10px 12px;color:#0f0f23;text-decoration:none;font-weight:bold;">' +
-      (x.o.partner ? '&#127903;&#65039; ' : '&#128073; ') + esc(x.o.label) + (x.o.partner ? ' <span style="font-weight:normal;font-size:12px;color:#8a5563;">(partner link)</span>' : '') + '</a></p>' : '') +
+      (x.o.partner ? '&#127903;&#65039; ' : '&#128073; ') + esc(x.o.label) + (x.o.partner ? ' <span style="font-weight:normal;font-size:12px;color:#8a5563;">(partner link)</span>' : '') + '</a></p>' +
+      (/safetywing\.com/.test(x.o.url) ? '<p style="margin:2px 0 8px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</p>' : '') : '') +
     (srcSplit(x.a)[1] ? '<p style="margin:8px 0 0;font-size:11px;color:#8a93a6;">Source: ' + md(srcSplit(x.a)[1], SITE).replace(/^<p[^>]*>|<\/p>$/g, '').replace(/font-weight:bold;/g, '') + '</p>' : '') +
     '</div></td></tr></table></div>').join('');
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
@@ -164,7 +165,7 @@ export default async function handler(req, res) {
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;">You received this because you asked Packy to email this chat on packsmartapp.com.' +
     (tips ? ' You also asked for trip tips for ' + name + '; reply "stop" at any time and we will not email you again.' : ' We will not email you again unless you ask.') +
     ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
-  const text = 'Your Packy chat about ' + name + '\n\n' + items.map(x => 'Q: ' + x.q + '\n' + x.a + (x.o ? '\n' + x.o.label + (x.o.partner ? ' (partner link)' : '') + ': ' + (x.o.url.startsWith('/') ? SITE + x.o.url : x.o.url) : '') +
+  const text = 'Your Packy chat about ' + name + '\n\n' + items.map(x => 'Q: ' + x.q + '\n' + x.a + (x.o ? '\n' + x.o.label + (x.o.partner ? ' (partner link)' : '') + ': ' + (x.o.url.startsWith('/') ? SITE + x.o.url : x.o.url) + (/safetywing\.com/.test(x.o.url) ? '\n' + SW_REWARD : '') : '') +
       (x.g ? '\nMore in our ' + x.g.title + ': ' + SITE + x.g.url : '')).join('\n\n') + (pocket ? '\n\nSave the ' + POCKETS[pocket] + ' Pocket Guide: ' + SITE + '/' + pocket + '-pocket?src=packy_email' : '') +
     '\n\nPrices and times change, so check the source before you travel.\nContinue this chat with Packy: ' + continueLink(items, next, page, country, SITE);
 
@@ -291,7 +292,8 @@ async function sendBudget(req, res, b, email, country, origin) {
   const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], n('nt') && kan && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
   const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map(l =>
     '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(l[1]) + '</div>' +
-    '<a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a></td></tr>').join('');
+    '<a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a>' +
+    (l[0] === 'insurance' ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('');
   const plain = [];
   const tips = false;
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +

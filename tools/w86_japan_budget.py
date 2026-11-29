@@ -118,6 +118,7 @@ DATA = {
     "eurJpy": 170,
     "inrJpy": 1.8,   # rough, stated on the page; update with usdJpy
     "esim": {"plans": [[3, 1, 4.0], [7, 3, 8.0], [15, 5, 10.5]], "src": "our Japan eSIM partner's plans as listed on our Japan guides"},
+    "swReward": "Reward code PACKSMART26: 8 weeks of electronics theft cover free with a new Nomad Insurance Essential plan. Tap a pink camera on the Nomad Insurance page and enter the code before you create your account. Only for people who have never had a SafetyWing account; after 8 weeks the add-on renews as a normal paid add-on.",   # SafetyWing's reward code, same as tools/w88 and api/_offers.js
     "insurance": {"lo": 2.0, "hi": 2.25, "src": "SafetyWing: from around US$2 a day for travellers under 40 (about US$56 to 63 per 4 weeks); it rises with age"},
     "tax": {"each": 3000, "src": "JNTO: International Tourist Tax", "url": "https://www.japan.travel/en/plan/international-tourist-tax/"},
 }
@@ -820,7 +821,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(S.es){var ep=D.esim.plans.filter(function(x){return x[0]>=days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(days/ep[0])),ev=Math.round(ep[2]*en*ad*D.usdJpy/10)*10;sum+=ev;
  G.pre+=line('eSIM data: '+ad+' phone'+(ad>1?'s':'')+' × '+(en>1?en+' × ':'')+ep[1]+' GB, '+ep[0]+' days',y(ev),'<small>US$'+(ep[2]%1?ep[2].toFixed(2):ep[2])+' each, '+esc(D.esim.src)+'; one per adult and teen; at about ¥'+D.usdJpy+' to US$1</small>'+bk('esim'));}
  if(S.ins){var il=Math.round(D.insurance.lo*days*ad*D.usdJpy/100)*100,ih=Math.round(D.insurance.hi*days*ad*D.usdJpy/100)*100;lo+=il;hi+=ih;
- G.pre+=line('Travel medical insurance: '+ad+' × '+days+' days',y(il)+'–'+y(ih),'<small>'+esc(D.insurance.src)+(ch+inf?'; ask the quote about children':'')+'; at about ¥'+D.usdJpy+' to US$1</small>'+bk('insurance','Get a quote'));}
+ G.pre+=line('Travel medical insurance: '+ad+' × '+days+' days',y(il)+'–'+y(ih),'<small>'+esc(D.insurance.src)+(ch+inf?'; ask the quote about children':'')+'; at about ¥'+D.usdJpy+' to US$1</small><small class="swcode">🎁 '+esc(D.swReward)+'</small>'+bk('insurance','Get a quote'));}
  if(S.nh&&(S.nt||S.nk))G.move+=line('Getting to Hokkaido (usually a domestic flight)','<span class="np">not priced</span>');
  miss.forEach(function(m){G.move+=line(esc(m),'<span class="np">not priced yet</span>');});
   // each section shows its own lines and subtotal (from the line amounts); the summary card adds them up
@@ -1014,7 +1015,7 @@ var CARDS=[
  ['car','v:3','van','#fff3c4','Minivan','6 to 7 seats; Toyota Sienta, Honda Odyssey or similar; one car for the whole family',['Families','Groups'],['kid'],'cars'],
  ['car','v:4','van','#efe9ff','Premium van','7 seats, roomy and quiet; Toyota Alphard, Vellfire or similar',['Treat','Groups'],['kid'],'cars'],
  ['pre','es','phone','#e6efff','eSIM data','Maps and messages from landing; one per adult and teen',['Before you fly','Per phone'],['kid','budget']],
- ['pre','ins','health','#e6faf5','Travel medical insurance','From about US$2 a day under 40; rises with age',['Before you fly','Per person'],['kid']],
+ ['pre','ins','health','#e6faf5','Travel medical insurance','From about US$2 a day under 40; rises with age. Code PACKSMART26: 8 weeks of electronics theft cover free (details in Review)',['Before you fly','Per person'],['kid']],
  ['pre','sm','sim','#ffe9f3','Travel SIM card','Data only, no phone number; pick it up at the airport. Instead of an eSIM',['For one traveller','Airport pickup'],[]],
  ['pre','wf','wifi','#e6efff','Pocket Wi-Fi','One device for every phone in your group; pick it up at the airport',['Families & groups','Airport pickup'],['kid']],
  ['pre','tax','receipt','#f4faf8','Departure tax','Japan\'s international tourist tax, usually added to your flight ticket',['Always included'],['budget']]];
