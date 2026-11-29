@@ -30,18 +30,16 @@ FLOAT = r"""<!-- ps-budget-float -->
  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
 .ps-bf.on{opacity:1;transform:none;pointer-events:auto}
 .ps-bf .m{flex:1;display:flex;align-items:center;gap:10px;min-width:0;background:#fff;border:2px solid #1e2433;border-right:0;border-radius:16px 0 0 16px;padding:0 12px 0 8px}
-.ps-bf .m i{font-style:normal;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#f6f3ec;font-size:20px}
+.ps-bf .m i{font-style:normal;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#FFE4EA;padding:5px;box-sizing:border-box}.ps-bf .m i svg{width:100%;height:100%}
 .ps-bf .m span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-bf .s{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:58px;
  background:linear-gradient(160deg,#FFF3D1 0%,#FFE4EA 60%,#E3F7F1 100%);border:2px solid #1e2433;border-left:2px dashed #1e2433;border-radius:0 16px 16px 0;font-size:22px}
-.ps-bf .s:before,.ps-bf .s:after{content:"";position:absolute;left:-9px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #1e2433}
-.ps-bf .s:before{top:-9px}.ps-bf .s:after{bottom:-9px}
 .ps-bf:hover .s{background:#E94560;color:#fff}.ps-bf:focus-visible{outline:3px solid #E94560;outline-offset:3px;border-radius:16px}
-@media (max-width:600px){.ps-bf{left:12px;height:54px;font-size:14px;line-height:1.1}.ps-bf .m{gap:7px;padding:0 6px 0 6px}.ps-bf .m i{width:30px;height:30px;font-size:17px;border-radius:8px}.ps-bf .m span{white-space:normal;overflow:visible}.ps-bf .s{width:40px;font-size:19px}}
+@media (max-width:600px){.ps-bf{left:12px;height:54px;font-size:14px;line-height:1.1}.ps-bf .m{gap:7px;padding:0 6px 0 6px}.ps-bf .m i{width:32px;height:32px;padding:4px;border-radius:8px}.ps-bf .m span{white-space:normal;overflow:visible}.ps-bf .s{width:40px;font-size:19px}}
 @media print{.ps-bf{display:none!important}}
 @media (prefers-reduced-motion:reduce){.ps-bf{transition:none}}
 </style>
-<a class="ps-bf" id="psBf" href="/japan-budget?src=float_budget" aria-label="My Japan trip planner: work out what your trip costs"><span class="m"><i aria-hidden="true">🧮</i><span>My Japan trip planner</span></span><span class="s" aria-hidden="true">→</span></a>
+<a class="ps-bf" id="psBf" href="/japan-budget?src=float_budget" aria-label="My Japan trip planner: work out what your trip costs"><span class="m"><i aria-hidden="true">%%ICON%%</i><span>My Japan trip planner</span></span><span class="s" aria-hidden="true">→</span></a>
 <script>(function(){var b=document.getElementById('psBf');if(!b)return;var banner=false,bar=document.getElementById('psPocketBar');
 function upd(){b.classList.toggle('on',scrollY>500&&!banner);
  /* stay clear of a guide's bottom "Pocket Guide" bar, as Packy does */
@@ -54,6 +52,11 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 """
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json
+_src = open(os.path.join(ROOT, "tools", "w86_japan_budget.py"), encoding="utf-8").read()
+FLOAT = FLOAT.replace("%%ICON%%", json.loads(re.search(r"var ICON=window\.__ICON=(\{.*?\});\n", _src).group(1))["receipt"])
 
 plans, problems = {}, []
 for rel in PAGES:
