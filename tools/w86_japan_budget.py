@@ -467,6 +467,7 @@ button,input,select{font-family:inherit}
 .top.toy .cur{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important}.top.toy .cur button{color:#e6e9f2!important}
 .top.toy .cur button[aria-checked=true],.top.toy .cur button[aria-pressed=true],.top.toy .cur button.on{background:#facc15!important;color:#1e2433!important}
 .cgrp .cgl{margin-left:auto;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;color:#0a8f78;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}@media(max-width:600px){.cgrp{flex-wrap:wrap}.cgrp .cgl{margin-left:0;flex-basis:100%}}
+.why{padding:2px}.why .wyh{display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.05rem;color:#1e2433;margin:0 0 10px}.why ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.why li{background:#f4faf8;border-radius:14px;padding:10px 12px;font-size:.84rem;color:#4b5563;line-height:1.4}.why li span{display:block;font-size:1.3rem;margin-bottom:4px}.why li b{display:block;color:#1e2433;font-size:.9rem;margin-bottom:2px}.why .wyn{margin:0;font-size:.82rem;color:#6b7280;line-height:1.45}.why li small{display:block;font-size:inherit}@media(max-width:900px){.why ul{grid-template-columns:1fr 1fr}}@media(max-width:600px){.why ul{gap:8px;margin-bottom:8px}.why li{display:flex;align-items:center;gap:8px;padding:8px 10px}.why li span{display:inline;font-size:1.15rem;margin:0}.why li b{margin:0;font-size:.82rem;line-height:1.25}.why li small{display:none}.why .wyh{font-size:.98rem;margin-bottom:8px}.why .wyn{font-size:.78rem}}
 .drive{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px;margin:0}.drive .qty{display:flex;align-items:center;gap:6px;border:2px solid #f59e0b;background:#fffbeb;border-radius:999px;padding:4px;flex:0 0 auto}.drive .qty button{width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#1e2433;font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}.drive .qty b{font-size:.92rem;text-align:center;white-space:nowrap}.drt b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:#1e2433;font-size:1rem}.drt small{display:block;color:#6b7280;font-size:.84rem;margin-top:2px}.drive .qty b{min-width:64px}.drive .qty button:disabled{opacity:.35;cursor:default}
 .reset .ri{display:none}
 .top.toy .help{width:34px;height:34px;flex:0 0 auto;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#e6e9f2;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
@@ -613,7 +614,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
     <div class="extra" data-tab="food"><div class="fday" id="fday"></div><details class="info" id="finfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="fhint"></p></details>
       <div class="row" id="fown" hidden><label for="food">Food per person per day</label><input type="number" id="food" inputmode="numeric" min="0" step="500" placeholder="e.g. 5000"></div>
     </div>
-    <div class="extra" data-tab="car"><div class="drive"><div class="drt"><b>How many days will you drive?</b><small id="drsub"></small></div><div class="qty"><button type="button" data-dr="-1" aria-label="Fewer days">−</button><b id="drn"></b><button type="button" data-dr="1" aria-label="More days">+</button></div></div></div>
+    <div class="extra" data-tab="car"><div class="why"><b class="wyh">Why drive in Japan?</b><ul><li><span aria-hidden="true">🗻</span><b>Go where trains don't</b><small>Fuji's five lakes, the Japanese Alps, Hokkaido's open country and Kyushu's coast</small></li><li><span aria-hidden="true">🍡</span><b>Your own timetable</b><small>Stop at roadside stations for local food, onsen towns and viewpoints on the way</small></li><li><span aria-hidden="true">🧳</span><b>Easy with family and bags</b><small>Door to door, with no suitcases to carry through busy stations</small></li><li><span aria-hidden="true">🛣️</span><b>Calm, well-kept roads</b><small>Expressway signs are in English as well as Japanese; Japan drives on the left</small></li></ul><p class="wyn"><b>Good to know:</b> most visitors need an International Driving Permit (check current rules); expressways charge tolls; city parking is costly, so drive between cities.</p></div></div>
     <div class="extra mvx" data-tab="move"><div class="mvg"><p class="lab">Land at</p><div class="chips" data-g="arr"></div></div><div class="mvg"><p class="lab">Fly home from</p><div class="chips" data-g="dep"></div></div><div class="kinds" id="kinds" hidden></div><div class="mvg mvw"><p class="lab" id="waylab">Which one</p><div class="chips sm" data-g="way"></div></div></div>
     <div class="items" id="items"></div>
     <div class="rpanel" id="rpanel" hidden></div>
@@ -921,7 +922,7 @@ var TABS=[['trav','👨‍👩‍👧‍👦','Travelers','Who is going, and you
  ['food','🍜','Food','How you like to eat, per day for the group.'],
  ['fun','🎢','Attractions','Big parks, Tokyo favourites and day trips. Tap + for more days at Disney or USJ.'],
  ['move','🚆','Transit','Getting into town from the airport, the rail pass and city travel.'],
- ['car','🚗','Self-drive','Drive yourself anywhere in Japan: Tokyo to the Alps, Kanazawa and Nagoya, Hokkaido or Kyushu. Most visitors need an International Driving Permit (check current rules).'],
+ ['car','🚗','Self-drive','A car you drive yourself, anywhere in Japan. Pick one to add it; the price is per car.'],
  ['pre','🧳','Essentials','eSIM, insurance and the departure tax.'],
  ['review','🧾','Review','Your whole trip. Change anything here or in the tabs above.'],
  ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.']],TAB='trav',FIL='';
@@ -1047,7 +1048,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='jr'){var j=D.jrpass,v=j.a*g.ad+j.c*g.ch;return {n:$('jr').value==='1'?1:0,label:'7 days, group',pr:[v,v]};}
  if(k==='tx'){var t=Math.max(1,S.tx);return {n:S.tx,q:1,unit:'ride',label:S.tx?S.tx+' ride'+(S.tx>1?'s':''):'Per ride',pr:[D.taxi.lo*g.cars*t,D.taxi.hi*g.cars*t]};}
  if(k==='cr'){var cd=Math.max(1,S.cr),rc=rCars();return {n:S.cr,q:1,unit:'day',label:(S.cr?S.cr+' day'+(S.cr>1?'s':''):'Per day')+(rc>1?', '+rc+' cars':'')+', '+carCls()[1].replace(/ \(.*/,'').toLowerCase(),pr:carCost(cd),hot:1};}
- if(k.indexOf('v:')===0){var vi=+k.slice(2),vc=D.carhire.classes[vi],vd=carDay(vc);var von=S.cr&&S.cv===vi;return {n:von?1:0,radio:1,label:von?S.cr+' day'+(S.cr>1?'s':'')+(rCars()>1?', '+rCars()+' cars':''):'Per car a day',pr:von?carCost(S.cr):vd};}
+ if(k.indexOf('v:')===0){var vi=+k.slice(2),vc=D.carhire.classes[vi],vd=carDay(vc);var von=S.cr&&S.cv===vi;if(von)return {n:S.cr,q:1,unit:'day',label:S.cr+' day'+(S.cr>1?'s':'')+(rCars()>1?', '+rCars()+' cars':''),pr:carCost(S.cr)};return {n:0,radio:1,label:'Per car a day',pr:vd};}
  if(k==='es'){var ep=D.esim.plans.filter(function(x){return x[0]>=g.days;})[0]||D.esim.plans[D.esim.plans.length-1],en=Math.max(1,Math.ceil(g.days/ep[0])),ev=Math.round(ep[2]*en*g.ad*D.usdJpy/10)*10;return {n:S.es,label:g.ad+' phone'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[ev,ev]};}
  if(k==='ins')return {n:S.ins,label:g.ad+' adult'+(g.ad>1?'s':'')+', '+g.days+' days',pr:[Math.round(D.insurance.lo*g.days*g.ad*D.usdJpy/100)*100,Math.round(D.insurance.hi*g.days*g.ad*D.usdJpy/100)*100]};
  if(k==='tax'){var pp=g.ad+g.ch+g.inf;return {n:1,fixed:1,label:pp+' × ¥'+D.tax.each.toLocaleString('en-US'),pr:[D.tax.each*pp,D.tax.each*pp]};}
@@ -1071,7 +1072,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
   flight:fr0&&fr0!=='own'?cityName(fr0)+' · economy return':'Choose your city',food:(FSN[$('fstyle').value]||'')+' · '+(nn0+1)+' days',fun:'Kid-friendly parks',
   car:S.cr?carCls()[1].replace(/ \(.*/,'')+' · '+S.cr+' day'+(S.cr>1?'s':''):'No car yet',move:'Arrival: '+(D.airport[arr.value]||{name:''}).name.replace(/ \(.*\)/,'')+' · '+({train:'Train',bus:'Bus',taxi:'Taxi',private:'Private car'}[KIND]||''),pre:'Before you fly',review:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent),book:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent)}[TAB]||'';
  if($('psel'))$('psel').textContent=fr0&&fr0!=='own'?'Selected: '+cityName(fr0):'';
- var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips & tours','with a guide or a driver'],cars:['car','Pick your car','one car for up to 4 people, a van for up to 6']},lastG='';
+ var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips & tours','with a guide or a driver'],cars:['car','Pick your car','tap one, then set the days on it; up to 4 people a car, 6 a van']},lastG='';
  var hok=TAB==='cities'&&S.nh&&!S.cr?'<div class="hokcar"><span aria-hidden="true">🚗</span><div><b>Exploring Hokkaido?</b><small>Lakes, ski towns and open country are far from the train lines; most visitors drive.</small></div><button type="button" data-hokcar="1">+ Add a rental car</button></div>':'';
  if(TAB==='flight')list=[];
  $('items').innerHTML=hok+(TAB==='flight'?flyCards():list.length?list.map(function(c){var st=state(c),k=c[1],on=st.n>0,gh='';if(c[8]&&c[8]!==lastG){lastG=c[8];var gn=GRPN[c[8]];gh='<h3 class="cgrp">'+ico(gn[0],'gi')+' '+gn[1]+' <small>'+gn[2]+'</small>'+(c[8]==='cars'&&LK.cars?'<a class="cgl" href="'+esc(LK.cars[1])+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-cars-pick" data-go="cars">Compare live prices (partner link) →</a>':'')+'</h3>';}
@@ -1124,6 +1125,7 @@ document.querySelector('.planner').addEventListener('click',function(e){var sb=e
  if(a==='from'){var pl=document.querySelector('.panel');if(pl)pl.scrollIntoView({behavior:'smooth',block:'center'});return;}
  if(a==='cadd'||a==='crm'){var ck2=k.slice(2);setS(ck2,a==='cadd'?(ADD[ck2]||2):0);calc();track(a==='cadd'?'add':'remove',k);return;}
  if(a==='pick'){if(k.indexOf('h:')===0){$('hstyle').value=k.slice(2);fire($('hstyle'));}else if(k.indexOf('f:')===0){$('fstyle').value=k.slice(2);fire($('fstyle'));}else if(k.indexOf('v:')===0){S.cv=+k.slice(2);if(!S.cr)S.cr=ADD.cr;calc();}else{KIND=k.slice(2);ways();calc();}track('pick',k);return;}
+ if(k&&k.indexOf('v:')===0)k='cr';
  if(['sanrio','zoo','jr'].indexOf(k)>=0){$(k).value=a==='add'?'1':'0';fire($(k));}
  else{var n=S[k];n=a==='add'?(ADD[k]||1):a==='rm'?0:a==='inc'?Math.min(MAX[k],n+1):Math.max(k==='ad'?1:0,n-1);setS(k,n);if(['ad','tn','ch','in'].indexOf(k)>=0)setS('rm',Math.max(1,Math.ceil((S.ad+S.tn+S.ch)/2)));calc();}
  track(a==='add'||a==='inc'?'add':'remove',k);});
@@ -1161,6 +1163,7 @@ $('rgo').addEventListener('click',function(){track('review','book');TAB='book';F
 $('bpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(!t)return;e.preventDefault();TAB=t.getAttribute('data-tabgo');FIL='';items();track('jump',TAB);scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
 $('rpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(t){TAB=t.getAttribute('data-tabgo');FIL='';closeReview();items();document.querySelector('.planner').scrollIntoView({behavior:'smooth'});return;}
  var b=e.target.closest('[data-act]');if(!b)return;var k=b.getAttribute('data-k'),a=b.getAttribute('data-act');
+ if(k&&k.indexOf('v:')===0)k='cr';
  if(['sanrio','zoo','jr'].indexOf(k)>=0){$(k).value='0';fire($(k));}else{var n=S[k];n=a==='rm'?0:a==='inc'?Math.min(MAX[k],n+1):Math.max(0,n-1);setS(k,n);calc();}
  rrows();track(a==='inc'?'add':'remove',k);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rsheet').hidden)closeReview();});
