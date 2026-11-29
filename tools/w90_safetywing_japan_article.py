@@ -145,7 +145,7 @@ BODY = """
 
 <p>It wasn't the only small thing that has gone wrong on our family trips. Our checked luggage once arrived long after we did, and another time we lost a digital camera. None of these were disasters. They were the ordinary hiccups of travelling with children, and each time I realised how much calmer I would have felt knowing exactly what we were covered for, and what to do next.</p>
 
-<figure style="margin:28px 0;text-align:center;"><img src="/images/hakuba-river.webp" alt="A rocky river in Hakuba with the Northern Alps behind, under a blue sky" width="1200" height="794" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Hakuba, in the Japanese Alps: the chilliest stop of our road trip, and a long way from a big city hospital. Photo: our own, October 2026.</figcaption></figure>
+<figure style="margin:28px 0;text-align:center;"><img src="/images/minivan-beach-japan.webp" alt="A white rental minivan parked on a sandy beach by the sea, with people far off at the water's edge" width="1200" height="700" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Our rental minivan on a beach you can drive on, along the Sea of Japan coast. A long way from home, with the whole family on board. Photo: our own, October 2026.</figcaption></figure>
 
 <p>So when we planned our October trip around Japan, with a rental minivan, mountain towns and a lot of driving, I wanted to understand travel medical insurance properly. This guide is what I found: how it works for a visitor to Japan, what SafetyWing's plans cover and what they don't, and what to do if you do need a doctor.</p>
 
@@ -212,6 +212,7 @@ BODY = """
 <tr><td>A fall or accident after your cover has started</td><td>May be covered</td></tr>
 <tr><td>A flight home delayed after your cover has started</td><td>May be covered, under travel delays</td></tr>
 </tbody></table>
+<figure style="margin:28px 0;text-align:center;"><img src="/images/gotemba-road.webp" alt="A town street near Gotemba with road signs to Lake Yamanaka and Gotemba station, mountains behind" width="1174" height="790" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Driving through Gotemba, near Mt Fuji, with signs to Lake Yamanaka. Photo: our own, October 2026.</figcaption></figure>
 <p class="sw-src">A general guide, not a promise: what is covered depends on the policy wording. Check SafetyWing's terms before you buy.</p>
 
 <h2 id="electronics">The electronics theft add-on, and our reward code</h2>
@@ -220,6 +221,7 @@ BODY = """
 """ + CODEBOX + """
 
 <h2 id="doctor">If you need a doctor in Japan: what to do</h2>
+<figure style="margin:28px 0;text-align:center;"><img src="/images/hakuba-river.webp" alt="A rocky river in Hakuba with the Northern Alps behind, under a blue sky" width="1200" height="794" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Hakuba, in the Japanese Alps: the chilliest stop of our road trip, and a long way from a big city hospital. Photo: our own, October 2026.</figcaption></figure>
 <p>This is the part I wish I'd known before that feverish night. It comes from JNTO's guide for visitors, checked 26 November 2026.</p>
 <div class="sw-decide" aria-label="Where to go">
 <div><span>💊</span><b>Mild symptoms</b><small>Pharmacy or drugstore</small></div>
