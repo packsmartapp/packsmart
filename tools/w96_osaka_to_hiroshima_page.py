@@ -27,7 +27,9 @@ Nozomi and Mizuho, and the last JR trains from Miyajimaguchi to Hiroshima.
 Partner blocks (no Klook, no hotels, no car rental): the Shinkansen tickets box the Japan station guides already carry
 (the same tracked link, copied from the Shin-Osaka guide; placement jw-shinkansen-osaka-to-hiroshima), a tours and
 tickets search for Hiroshima (placement gyg-osaka-to-hiroshima, cmp ps-osaka-to-hiroshima-gyg) and the eSIM tiles
-copied from the Japan guide (placement airalo-osaka-to-hiroshima). SafetyWing comes from w64.
+copied from the Japan guide (placement airalo-osaka-to-hiroshima). SafetyWing comes from w64. Added 30 Nov 2026
+(owner-approved): one targeted tour search under the tours box, "Hiroshima and Miyajima day trips from Osaka"
+(placement gyg-osaka-to-hiroshima-picks, cmp ps-osaka-to-hiroshima-1), outside the box so it stays if the widget fails.
 
 Hero: no photo, a plain dark title card as on the Hiroshima Station guide. The blog card image
 public/images/osaka-to-hiroshima-card-680.webp is drawn here with Pillow in the same style (dark gradient, title, a
@@ -682,6 +684,13 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-osaka-to-hiroshima").replace("__HEAD
            .replace("__PARTNER__", GYG_PARTNER).replace("__SEARCH__", html.escape(GYG_SEARCH))
            .replace("__Q__", "Hiroshima").replace("__CMP__", GYG_CMP))
 
+# ---- one targeted tour search under the tours box (owner-approved, 30 Nov 2026): our own words, no partner name,
+#      outside the box so it stays if the widget does not load.
+GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="gyg-osaka-to-hiroshima-picks" style="margin:4px 0 24px;">'
+                 '<strong style="color:#0f0f23;">Popular from Osaka</strong> (partner link): '
+                 '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">Hiroshima and Miyajima day trips from Osaka</a></p>'
+                 % html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-osaka-to-hiroshima-1" % (quote("hiroshima miyajima day trip from osaka"), GYG_PARTNER)))
+
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
                '<a href="/affiliate-disclosure" style="color:#00C9A7;">Learn more</a>.</p>')
@@ -720,6 +729,7 @@ BODY = "\n\n".join([
     FIRSTLAST,
     DAYTRIP,
     GYG_BOX,
+    GYG_PICKS_ROW,
     ARRIVING,
     airalo,
     COSTS,
@@ -856,7 +866,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-osaka-to-hiroshima", "gyg-osaka-to-hiroshima", "airalo-osaka-to-hiroshima"):
+for _pid in ("jw-shinkansen-osaka-to-hiroshima", "gyg-osaka-to-hiroshima", "gyg-osaka-to-hiroshima-picks", "airalo-osaka-to-hiroshima"):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")

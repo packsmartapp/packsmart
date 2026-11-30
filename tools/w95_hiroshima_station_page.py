@@ -26,6 +26,14 @@ Partner blocks (no Klook, no car rental, no hotel links): a tours-and-tickets bo
 (placement gyg-hiroshima-station, cmp ps-hiroshima-station-gyg) after the museum section, the eSIM tiles copied from
 the Japan guide (placement airalo-hiroshima-station), and in the Pocket Guide one tours link after the utility tiles
 (D51), labelled "(partner link)".
+Added 30 Nov 2026 (owner-approved list): the Shinkansen tickets box copied at build time from the Shin-Osaka guide as
+w96 does (same tracked link, placement jw-shinkansen-hiroshima-station) at the end of the Shinkansen section; the
+airport transfer box copied from the Japan guide's pickups-japan block as w53's pickups_block does (placement
+pickups-hiroshima-station, LOCAL=['Hiroshima'], no fare line) after the airport bus facts (utility first); and a
+"Popular from Hiroshima" row of two tour searches under the tours box (placement gyg-hiroshima-station-picks,
+cmp ps-hiroshima-station-1 and -2). The row sits outside the tours box, so it stays when the widget fails to load.
+Also 30 Nov 2026: a luggage storage callout with the owner-supplied tracked link for Hiroshima (placement
+hiroshima-station-luggage) after the lockers and luggage service facts. The Pocket Guide has none of these.
 
 Hero: no photo. A plain dark title card, as the New Chitose guide (w70). The blog card image
 public/images/hiroshima-station-card-680.webp is drawn here with Pillow the same way (dark gradient, title, a tram);
@@ -55,6 +63,7 @@ ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
 SITEMAP = os.path.join(ROOT, "public", "sitemap.xml")
 TEMPLATE = os.path.join(BLOG, "japan-travel-packing-guide.html")
+OSAKA_GUIDE = os.path.join(BLOG, "osaka-station-guide.html")   # source of the Shinkansen tickets box (as w96)
 SLUG = "hiroshima-station-guide"
 OUT = os.path.join(BLOG, SLUG + ".html")
 SITE = "https://www.packsmartapp.com"
@@ -197,6 +206,10 @@ for _o, _n in ((", opens Airalo", ", opens our eSIM partner"),
 
 
 # ---------------------------------------------------------------- body content
+# ---- luggage storage callout (owner-supplied tracked link for Hiroshima, 30 Nov 2026), as the Ueno and Narita guides
+BAGS_P = '<p data-ps-placement="%s" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">&#129523; %s <a href="https://radicalstorage.tpo.lu/8qZibGHV" target="_blank" rel="nofollow noopener sponsored" style="color:#00C9A7;text-decoration:underline;">Store your bags in Hiroshima</a> (partner link) %s</p>'
+
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -613,6 +626,7 @@ STATION = """<h2 id="at-the-station">At the station: information, luggage, cash,
 <li><strong>Luggage service inside the station (Crosta Hiroshima):</strong> 800 yen a piece, the same for any size except large; 1,000 yen for a large piece (the three sides add up to 140 cm or more, or one side is 69 cm or more). Open 9:00 to 20:00, every day. Pay with cash or a transit IC card. Tel. <a href="tel:+819028674941">090-2867-4941</a>. Dive! Hiroshima does not say where in the station it is, so ask at a tourist information office.</li>
 <li><strong>Delivery to your hotel:</strong> the same service delivers to 65 hotels in Hiroshima city, 1,500 yen a piece, if you hand it in by 14:00 for the same day.</li>
 </ul>
+__BAGS__
 
 <h3>Cash and cards</h3>
 <ul>
@@ -628,6 +642,7 @@ STATION = """<h2 id="at-the-station">At the station: information, luggage, cash,
 <li><strong>eSIM:</strong> set it up on your phone before the trip and switch it on when you need it. It needs an eSIM-ready, unlocked phone.</li>
 </ul>
 """
+STATION = STATION.replace("__BAGS__", BAGS_P % ("hiroshima-station-luggage", "No locker free, or a bag too big for one?", "and explore hands-free."))
 STATION2 = """
 <h3>Lost something?</h3>
 <ul>
@@ -804,6 +819,67 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-hiroshima-station").replace("__HEAD_
            .replace("__PARTNER__", GYG_PARTNER).replace("__SEARCH__", html.escape(GYG_SEARCH))
            .replace("__Q__", "Hiroshima").replace("__CMP__", GYG_CMP))
 
+# ---- targeted tour searches under the tours box (owner-approved list, 30 Nov 2026). Our own words, no partner name;
+#      outside the box, so the row stays if the widget does not load.
+GYG_PICKS_PID = "gyg-hiroshima-station-picks"
+GYG_PICKS = [("Hiroshima Peace Park guided tours", "hiroshima peace memorial park tour"),
+             ("Miyajima day trips from Hiroshima", "miyajima day trip from hiroshima")]
+GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
+                 '<strong style="color:#0f0f23;">Popular from Hiroshima</strong> (partner link): %s</p>') % (
+    GYG_PICKS_PID, " &middot; ".join(
+        '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
+            html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-hiroshima-station-%d" % (quote(q), GYG_PARTNER, n)), lab)
+        for n, (lab, q) in enumerate(GYG_PICKS, 1)))
+
+# ---- the Shinkansen tickets box, as on the Shin-Osaka guide (same tracked link and wording as w96; its own placement id)
+if not os.path.isfile(OSAKA_GUIDE):
+    die("Shin-Osaka guide not found: " + OSAKA_GUIDE)
+_og = open(OSAKA_GUIDE, encoding="utf-8").read().split("\n")
+_jb = next((l for l in _og if l.lstrip().startswith('<div data-ps-placement="jw-shinkansen-osaka"')), None)
+if _jb is None:
+    die("Shinkansen tickets box (jw-shinkansen-osaka) not found on the Shin-Osaka guide")
+if _jb.count("<div") != _jb.count("</div>"):
+    die("Shinkansen tickets box is not on one line any more (Shin-Osaka guide changed?)")
+JB_LINK = "https://www.japan-bullettrain.com/?via=packsmart"
+if _jb.count(JB_LINK) < 2:
+    die("Shinkansen tickets box: tracked link not found")
+_RN = '<div class="jb-rn"><span class="jb-dot"></span><strong style="color:#0f0f23;font-size:1rem;">%s</strong></div>'
+for _o, _n in (('data-ps-placement="jw-shinkansen-osaka"', 'data-ps-placement="jw-shinkansen-hiroshima-station"'),
+               (_RN % "Shin-Osaka Station", _RN % "Hiroshima Station"),
+               (_RN % "Tokyo" + _RN % "Hiroshima", _RN % "Shin-Osaka" + _RN % "Tokyo"),
+               ('Shinkansen to Tokyo, Nagoya, Hiroshima and Hakata leave from Shin-Osaka Station. ',
+                'Shinkansen to Shin-Osaka, Kyoto, Tokyo and Hakata leave from Hiroshima Station&rsquo;s tracks on the 3rd floor. ')):
+    if _jb.count(_o) != 1:
+        die("Shinkansen tickets box: text not found once: %r" % _o[:80])
+    _jb = _jb.replace(_o, _n)
+if "Going on by bullet train?" not in _jb:
+    die("Shinkansen tickets box: heading not found")
+JB_BOX = _jb.strip()
+
+# ---- airport transfer box: the Japan guide's pickups-japan block, as w53's pickups_block (no fare line, own LOCAL list)
+def pickups_block(pid, heading, local):
+    b = block("pickups-japan").replace("pickups-japan", pid)
+    old = "var LOCAL=['Tokyo','Osaka','Sapporo']"
+    if b.count(old) != 1:
+        die("pickups LOCAL list not found")
+    b = b.replace(old, "var LOCAL=[%s]" % ",".join("'%s'" % c for c in local), 1)
+    m = re.search(r'<p data-ps-anchor="pickups"[^>]*>Typical fares[^<]*</p>\n?', b)
+    if not m:
+        die("pickups fare line not found")
+    b = b.replace(m.group(0), "")
+    for need in ("tpwdg.com/content?", "campaign_id=627&promo_id=8951", "powered_by=false"):
+        if need not in b:
+            die("pickups widget script changed in the Japan guide: " + need)
+    k = b.find("</style>")
+    if k < 0:
+        die("pickups style close not found")
+    k += len("</style>")
+    h3 = ('\n    <h3 style="margin:0 0 16px 0;color:#0f0f23;font-size:1.3rem;line-height:1.3;">' + heading + "</h3>")
+    return b[:k] + h3 + b[k:]
+
+
+PICKUPS = pickups_block("pickups-hiroshima-station", "Your Driver at Hiroshima Airport, to Your Hiroshima Hotel", ["Hiroshima"])
+
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
                '<a href="/affiliate-disclosure" style="color:#00C9A7;">Learn more</a>.</p>')
@@ -838,13 +914,16 @@ BODY = "\n\n".join([
     LAYOUT,
     TRAMS,
     SHINKANSEN,
+    JB_BOX,
     MIYAJIMA,
     AIRPORT,
+    PICKUPS,
     STATION,
     airalo,
     STATION2,
     MUSEUM,
     GYG_BOX,
+    GYG_PICKS_ROW,
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown. '
     'Heading on by Shinkansen? See our <a href="/blog/osaka-station-guide">Shin-Osaka and Osaka Station guide</a> and <a href="/blog/kyoto-station-guide">Kyoto Station guide</a>.\n</div>',
@@ -961,7 +1040,8 @@ if "data-ps-placement=\"pickups-japan\"" in page or "airalo-japan" in page:
     die("placement id rename failed")
 
 # GA4 click names for the Sakura and Japan Bullet Train partner links (idempotent)
-for _dom, _nm in (("p.sakuramobile.jp", "Sakura_Mobile"), ("japan-bullettrain.com", "Japan_Bullet_Train"), ("klook.tpo.lu", "Klook")):
+for _dom, _nm in (("p.sakuramobile.jp", "Sakura_Mobile"), ("japan-bullettrain.com", "Japan_Bullet_Train"), ("klook.tpo.lu", "Klook"),
+                  ("radicalstorage.tpo.lu", "Radical_Storage")):
     if "'%s'" % _dom not in page:
         page = page.replace("'klook.tpx.li': 'Klook',", "'%s': '%s',\n        'klook.tpx.li': 'Klook'," % (_dom, _nm), 1)
     if "'%s'" % _dom not in page:
@@ -971,6 +1051,18 @@ for _dom, _nm in (("p.sakuramobile.jp", "Sakura_Mobile"), ("japan-bullettrain.co
 for _bad in ("Sapporo", "sapporo-pocket", "Odori", "spr", "Great Torii of Itsukushima Shrine at high tide", "Getting back", "visitor-tax"):
     if re.search(r"\b%s\b" % re.escape(_bad), re.sub(r"<script[^>]*>.*?</script>", "", page, flags=re.S)):
         die("leftover Sapporo or Miyajima text in the Hiroshima Station article: %r" % _bad)
+
+# every partner link on the page sends the referrer and is labelled sponsored (w72 checks this too)
+for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.com|getyourguide\.com|[a-z.]*airalo|airalo\.tpx\.li|[a-z.]*tpx\.li|[a-z.]*tpo\.lu)[^"]*"[^>]*>', page):
+    _rel = re.search(r'rel="([^"]*)"', _a)
+    if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
+        die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
+for _pid in ("jw-shinkansen-hiroshima-station", "pickups-hiroshima-station", "gyg-hiroshima-station",
+             "gyg-hiroshima-station-picks", "airalo-hiroshima-station", "hiroshima-station-luggage"):
+    if len(re.findall(r'(?<!\[)data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # not the box's own querySelector
+        die("placement %s not on the page exactly once" % _pid)
+if page.count("var LOCAL=['Hiroshima']") != 1 or "Typical fares" in page:
+    die("airport transfer box not adapted (LOCAL list or fare line)")
 
 # ---- Hiroshima Station Pocket Guide: standalone page + service worker + manifest (works offline once visited)
 POCKET_PATH = "/hiroshima-pocket"

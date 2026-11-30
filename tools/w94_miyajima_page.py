@@ -23,6 +23,10 @@ Partner blocks (no Klook, no car rental, no hotel links): a tours-and-tickets bo
 (placement gyg-hiroshima-to-miyajima, cmp ps-hiroshima-to-miyajima-gyg) after the on-the-spot sections, the eSIM tiles
 copied from the Japan guide (placement airalo-hiroshima-to-miyajima), and in the Pocket Guide one tours link after the
 utility tiles (D51), labelled "(partner link)".
+Added 30 Nov 2026 (owner-approved): a "Popular for Miyajima" row of two tour searches under the tours box (placement
+gyg-hiroshima-to-miyajima-picks, cmp ps-hiroshima-to-miyajima-1 and -2; outside the box, so it stays if the widget
+fails), and a luggage storage callout with the owner-supplied Hiroshima tracked link (placement miyajima-luggage)
+after the lockers facts. The Pocket Guide is unchanged.
 
 Hero photo: public/images/miyajima-great-torii-1600.jpg (CC0, Balon Greyjoy, via Wikimedia Commons; checked by eye:
 the Great Torii in the sea, mountains behind, no people). og:image stays og-default.png (CLAUDE.md).
@@ -199,6 +203,11 @@ for _o, _n in ((", opens Airalo", ", opens our eSIM partner"),
 
 
 # ---------------------------------------------------------------- body content
+# ---- luggage storage callout (owner-supplied tracked link, a Hiroshima search; 30 Nov 2026), as the Ueno and Narita guides
+BAGS_P = '<p data-ps-placement="%s" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">&#129523; %s <a href="https://radicalstorage.tpo.lu/8qZibGHV" target="_blank" rel="nofollow noopener sponsored" style="color:#00C9A7;text-decoration:underline;">Store your bags in Hiroshima</a> (partner link) %s</p>'
+BAGS_MIYAJIMA = BAGS_P % ("miyajima-luggage", "Going over to the island with big bags?", "before you set off, and see Miyajima hands-free.")
+
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -639,10 +648,12 @@ ISLAND = """<h2 id="island">On the island: shrine, ropeway, deer, cash and help<
 <li><strong>Wheelchairs:</strong> free loan at the Miyajima tourist information office, 9:00 to 17:30, about 15 chairs, same day only, no booking.</li>
 <li><strong>Dogs</strong> are allowed on the island; on both ferries they stay on deck, not in the cabin.</li>
 </ul>
+__BAGS__
 
 <h3>How long to stay</h3>
 <p>&ldquo;Most visitors see Miyajima in 2 to 3 hours,&rdquo; says the Tourist Association. Add time for the ropeway (last ride down at 16:30) or to walk out to the torii at low tide. The Omotesando shopping street and the roads around the shrine are closed to vehicles from 10:00 to 17:30. Other hours: Daishoin 8:00 to 17:00; Daiganji 8:30 to 17:00; Miyajima Aquarium 9:00 to 17:00 (last entry 16:00); the History and Folklore Museum 9:00 to 17:00, closed on Mondays.</p>
 """ + sources(["divetic", "rope", "shadm", "shroute", "shworks", "ropefare", "ropeaccess", "deer", "jpbank", "divelock", "mtafaq", "mtamap", "mtaprice", "mkticket"], "Hours change, so check before you go.")
+ISLAND = ISLAND.replace("__BAGS__", BAGS_MIYAJIMA)
 ISLAND = ISLAND.replace("__SHADM__", ext("shadm", "Itsukushima Shrine")).replace("__ROPEFARE__", ext("ropefare", "Miyajima Ropeway"))
 
 CONNECTED = """<h2 id="connected">Getting online</h2>
@@ -815,6 +826,14 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-hiroshima-to-miyajima").replace("__H
            .replace("__PARTNER__", GYG_PARTNER).replace("__SEARCH__", html.escape(GYG_SEARCH))
            .replace("__Q__", "Miyajima").replace("__CMP__", GYG_CMP))
 
+# ---- targeted tour searches under the tours box (owner-approved list, 30 Nov 2026): our own words, no partner name,
+#      outside the box so the row stays if the widget does not load.
+GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="gyg-hiroshima-to-miyajima-picks" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
+                 '<strong style="color:#0f0f23;">Popular for Miyajima</strong> (partner link): %s</p>') % " &middot; ".join(
+    '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
+        html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-hiroshima-to-miyajima-%d" % (quote(q), GYG_PARTNER, n)), lab)
+    for n, (lab, q) in enumerate([('Miyajima tours', 'miyajima tour'), ('Hiroshima and Miyajima day trips', 'hiroshima and miyajima day trip')], 1))
+
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
                '<a href="/affiliate-disclosure" style="color:#00C9A7;">Learn more</a>.</p>')
@@ -853,6 +872,7 @@ BODY = "\n\n".join([
     CONNECTED,
     airalo,
     GYG_BOX,
+    GYG_PICKS_ROW,
     BACK,
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown. '
@@ -970,7 +990,8 @@ if "data-ps-placement=\"pickups-japan\"" in page or "airalo-japan" in page:
     die("placement id rename failed")
 
 # GA4 click names for the Sakura and Japan Bullet Train partner links (idempotent)
-for _dom, _nm in (("p.sakuramobile.jp", "Sakura_Mobile"), ("japan-bullettrain.com", "Japan_Bullet_Train"), ("klook.tpo.lu", "Klook")):
+for _dom, _nm in (("p.sakuramobile.jp", "Sakura_Mobile"), ("japan-bullettrain.com", "Japan_Bullet_Train"), ("klook.tpo.lu", "Klook"),
+                  ("radicalstorage.tpo.lu", "Radical_Storage")):
     if "'%s'" % _dom not in page:
         page = page.replace("'klook.tpx.li': 'Klook',", "'%s': '%s',\n        'klook.tpx.li': 'Klook'," % (_dom, _nm), 1)
     if "'%s'" % _dom not in page:
@@ -980,6 +1001,15 @@ for _dom, _nm in (("p.sakuramobile.jp", "Sakura_Mobile"), ("japan-bullettrain.co
 for _bad in ("Sapporo", "sapporo-pocket", "Odori", "spr"):
     if re.search(r"\b%s\b" % _bad, re.sub(r"<script[^>]*>.*?</script>", "", page, flags=re.S)):
         die("leftover Sapporo text in the Miyajima article: %r" % _bad)
+
+# every partner link on the page sends the referrer and is labelled sponsored (w72 checks this too)
+for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:getyourguide\.com|[a-z.]*airalo|[a-z.]*tpx\.li|[a-z.]*tpo\.lu)[^"]*"[^>]*>', page):
+    _rel = re.search(r'rel="([^"]*)"', _a)
+    if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
+        die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
+for _pid in ("gyg-hiroshima-to-miyajima", "gyg-hiroshima-to-miyajima-picks", "airalo-hiroshima-to-miyajima", "miyajima-luggage"):
+    if page.count('data-ps-placement="%s"' % _pid) != 1:
+        die("placement %s not on the page exactly once" % _pid)
 
 # ---- Miyajima Pocket Guide: standalone page + service worker + manifest (works offline once visited)
 POCKET_PATH = "/miyajima-pocket"
