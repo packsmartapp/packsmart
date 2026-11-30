@@ -36,9 +36,15 @@ const LIVE = 'https://www.packsmartapp.com';
 // Links in the email go to the live site, except for an email sent from a Vercel preview of this project: those link back
 // to that preview, so a change can be tested end to end (the "Continue" link, Pocket Guide, guides) before it goes live.
 const PREVIEW = /^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$/;
+// D59 (owner, 30 Nov 2026): no outbound links except our own pages and affiliate partners, in the email too; any other
+// link in an answer (an official "Source:") is shown as its plain name. Same partner list as public/packy.js.
+const LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com)(\/|$)/i;
+const OWN = /^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i;
 function md(t, SITE) {   // the same small Markdown Packy uses: **bold**, [links](url), "- " lists
-  let h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (m, x, u) =>
-    '<a href="' + (u.startsWith('/') ? SITE + u : u) + '" style="color:#0a8f78;font-weight:bold;">' + x + '</a>');
+  let h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (m, x, u) => {
+    if (!(u.startsWith('/') || OWN.test(u) || LINK_PARTNER.test(u))) return x;
+    return '<a href="' + (u.startsWith('/') ? SITE + u : u) + '"' + (LINK_PARTNER.test(u) ? ' rel="nofollow noopener sponsored"' : '') + ' style="color:#0a8f78;font-weight:bold;">' + x + '</a>';
+  });
   let out = '', list = false;
   for (const l of h.split(/\n+/)) {
     const m = l.match(/^\s*[-*•]\s+(.*)/);
