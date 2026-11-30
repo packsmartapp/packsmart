@@ -49,7 +49,7 @@ SUB = ("Find the ATMs, trains, buses, toilets, lockers, exits, emergency phone n
 Q1 = "Where do you land in Japan?"
 Q2 = "Where are you going after that?"
 EMPTY = "Your guides show up here as soon as you pick where you land and where you are headed."
-FOOT = ("<b>Save each in three taps:</b> open it, then on Android tap Install, "
+FOOT = ("<b>Save each in three taps:</b> open it, then on Android choose Add to Home screen, "
         "or on iPhone tap Share and then Add to Home Screen.")
 
 # slug: dict(tag, title, anchor, pre = cities ticked already, exclude = guide keys left out, arrivals = airports offered)
@@ -242,12 +242,15 @@ for slug, cfg in PAGES.items():
         die("missing article " + os.path.relpath(path, ROOT))
     s = open(path, encoding="utf-8").read()
     if MARK in s:
-        # wording kept in step on blocks built earlier (26 Nov): no "free", and no "install" next to "no app"
-        fixed = s
-        for a_, b_ in (('<span class="pga-kick">Free offline pocket guides</span>', '<span class="pga-kick">Pocket guides that work offline</span>'),
-                       ('Install and it works even offline.', 'Add it to your Home Screen and it works even offline.')):
-            fixed = fixed.replace(a_, b_)
-        plans.append((path, fixed if fixed != s else None, slug))
+        # rebuild the picker in place (30 Nov 2026), so a guide added to tools/pocket_guides.json (Miyajima, with the new
+        # "Hiroshima" stop) reaches every article that already has the picker
+        a = s.find('<style id="pga-css">')
+        e = s.find("</aside>", a)
+        j = s.find("</script>\n", e)
+        if a < 0 or e < 0 or j < 0 or s.count('<style id="pga-css">') != 1:
+            die("%s: the trip picker (css + aside + script) was not found in one piece" % slug)
+        new = s[:a] + css + block(slug, cfg) + JS + s[j + len("</script>\n"):]
+        plans.append((path, new if new != s else None, slug))
         continue
     a = s.find('<style id="pga-css">')
     e = s.find("</aside>")

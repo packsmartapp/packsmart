@@ -120,6 +120,15 @@ for g in G:
     s = open(pp, encoding="utf-8").read()
     sw = open(sp, encoding="utf-8").read()
     if MARK in s:
+        # refresh the "More pocket guides" list (30 Nov 2026), so a new guide (Miyajima) shows in the older guides too
+        others = [x for x in ORDER if x != g]
+        rows = "".join(link(x, g, "nxl first" if n == 0 else "nxl", "list") for n, x in enumerate(others))
+        lst = '<div class="card slim" id="allGuides"><h2>More pocket guides</h2>%s</div>' % rows
+        new = re.sub(r'<div class="card slim" id="allGuides">.*?</div>(?=\n<div class="card slim install" id="install">)', lambda m: lst, s, count=1, flags=re.S)
+        if 'id="allGuides"' not in s or new.count('id="allGuides"') != 1:
+            die("%s: More pocket guides list not found" % g)
+        if new != s:
+            plan[g] = (pp, new, sp, sw)
         continue
     if "install-v2" not in s:
         die("%s: run w44 first (install-v2 marker missing)" % g)
