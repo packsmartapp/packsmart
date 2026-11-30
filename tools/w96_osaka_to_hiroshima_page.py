@@ -731,6 +731,7 @@ BODY = "\n\n".join([
     DAYTRIP,
     GYG_BOX,
     GYG_PICKS_ROW,
+    __import__('arigato_row').row('arigato-osaka-to-hiroshima'),   # Hiroshima food and sake tours (tools/arigato_row.py)
     ARRIVING,
     airalo,
     COSTS,

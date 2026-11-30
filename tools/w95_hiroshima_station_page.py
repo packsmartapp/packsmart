@@ -927,6 +927,7 @@ BODY = "\n\n".join([
     MUSEUM,
     GYG_BOX,
     GYG_PICKS_ROW,
+    __import__('arigato_row').row('arigato-hiroshima-station'),   # Hiroshima food and sake tours (tools/arigato_row.py)
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown. '
     'Heading on by Shinkansen? See our <a href="/blog/osaka-station-guide">Shin-Osaka and Osaka Station guide</a> and <a href="/blog/kyoto-station-guide">Kyoto Station guide</a>.\n</div>',

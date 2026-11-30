@@ -722,6 +722,7 @@ BODY = "\n\n".join([
     AUG6,
     GYG_BOX,
     GYG_PICKS_ROW,
+    __import__('arigato_row').row('arigato-hiroshima-peace-park'),   # Hiroshima food and sake tours (tools/arigato_row.py)
     ORIZURU,
     GETTING,
     airalo,
