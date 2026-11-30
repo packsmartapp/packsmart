@@ -19,7 +19,8 @@ PAGES = ["japan.html"] + ["blog/%s.html" % s for s in (
     "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
     "sapporo-station-guide", "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide",
     "new-chitose-airport-guide", "kyoto-travel-guide", "osaka-travel-guide", "japan-travel-packing-guide",
-    "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget")]
+    "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget",
+    "hiroshima-station-guide", "hiroshima-to-miyajima", "osaka-to-hiroshima")]
 BLOCK = re.compile(r"<!-- ps-budget-float -->.*?<!-- /ps-budget-float -->\n", re.S)
 
 FLOAT = r"""<!-- ps-budget-float -->

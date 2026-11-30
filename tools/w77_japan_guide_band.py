@@ -48,16 +48,22 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "japan-travel-packing-guide": ("日本", "Japan", "trip"),
     "japan-travel-packing-guide-from-india": ("日本", "Japan", "trip"),
     "japan-7-day-itinerary-budget": ("日本・7日間", "Japan in 7 days", "itinerary"),
+    # beyond the Golden Route (30 Nov 2026): the Hiroshima cluster
+    "hiroshima-station-guide": ("広島駅", "Hiroshima Station", "station"),
+    "hiroshima-to-miyajima": ("宮島", "Miyajima", "beyond"),
+    "osaka-to-hiroshima": ("大阪から広島へ", "Osaka to Hiroshima", "beyond"),
 }
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "airport": ("空港", "Airport guide", "Airports", "/japan#arriving"),
         "city": ("観光", "City guide", "Plan your trip", "/japan#plan"),
         "trip": ("旅の準備", "Travel guide", "Plan your trip", "/japan#plan"),
-        "itinerary": ("旅程", "Itinerary", "Plan your trip", "/japan#plan")}
+        "itinerary": ("旅程", "Itinerary", "Plan your trip", "/japan#plan"),
+        "beyond": ("西へ", "Route guide", "Beyond the Golden Route", "/japan#beyond")}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"
-OLD_TINTS = (OLD_TINT, "linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7))")
+OLD_TINTS = (OLD_TINT, "linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7))",
+             "linear-gradient(rgba(15,15,35,0.55), rgba(26,26,62,0.7))")  # w94 Miyajima hero
 NEW_TINT = "linear-gradient(rgba(15,15,35,0.14) 0%, rgba(15,15,35,0.32) 45%, rgba(15,15,35,0.66) 100%)"
 BG = re.compile(r'<!-- jp-guide-bg -->.*?<!-- /jp-guide-bg -->\n', re.S)
 _hub = open(os.path.join(ROOT, "public", "japan.html"), encoding="utf-8").read()
