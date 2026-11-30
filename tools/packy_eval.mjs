@@ -148,6 +148,16 @@ const CASES = [
   ['Can I stop at Hiroshima on the way from Osaka to Fukuoka?', 'fukuoka', /stop at Hiroshima on the way/i],
   ['What is the last Shinkansen from Shin-Osaka to Hakata?', '', /Nozomi 59, Shin-Osaka 21:23|21:23/],
   ['How long is the flight from Osaka to Fukuoka?', '', /1 hour 20 minutes|one hour and 15 minutes/],
+  // 30 Nov 2026: Beppu Hells (w100, docs/research/beppu-sources.md); the article's opening questions first
+  ['How much is the ticket for the Beppu hells?', 'fukuoka', /2,400 yen/],
+  ['How do I get from Beppu Station to the hells?', 'fukuoka', /west exit|Kannawa/],
+  ['How long is the train from Hakata to Beppu?', 'fukuoka', /Sonic|1 h 54/],
+  ['What are the opening hours of the Beppu hells?', '', /8:00 to 17:00/],
+  ['When does the Tatsumaki geyser erupt?', '', /30 to 40 minutes|longer waiting/],
+  ['Is there a bus day pass in Beppu?', '', /My Beppu Free|1,100 yen/],
+  ['How do I get from Oita Airport to Beppu?', '', /Airliner|1,600 yen/],
+  ['Is there a bus from Fukuoka to Beppu?', '', /Toyonokuni|3,250 yen/],
+  ['How much is Takegawara Onsen?', '', /300 yen/],
   ['How much is the Nozomi ticket from Shin-Osaka to Hakata with a JR Pass?', '', /4,960/],
 ];
 const verbose = process.argv.includes('-v');

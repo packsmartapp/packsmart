@@ -108,6 +108,9 @@ ARTICLES = {
     # 30 Nov 2026 (w99): Osaka to Fukuoka; the card sits after the quick answer, before the trains
     "osaka-to-fukuoka": ("osaka-fukuoka", ["hakata", "hiroshima"], "Going to Fukuoka? Get the guides on your phone.", SUB_NEXT,
                          "before", '<h2 id="trains">'),
+    # 30 Nov 2026 (w100): Beppu Hells; the card sits after the hells, before the tickets (Hakata is where the Sonic starts)
+    "beppu-hells": ("beppu-hells", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
+                    "before", '<h2 id="tickets">'),
 }
 
 CSS = """<style id="pga-css">

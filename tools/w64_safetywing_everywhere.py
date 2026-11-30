@@ -30,6 +30,7 @@ TARGETS = [
     "new-chitose-airport-guide", "sapporo-station-guide", "hiroshima-to-miyajima", "hiroshima-station-guide", "hakata-station-guide",
     "osaka-to-hiroshima",   # 30 Nov 2026 (w96)
     "osaka-to-fukuoka",   # 30 Nov 2026 (w99)
+    "beppu-hells",   # 30 Nov 2026 (w100)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]

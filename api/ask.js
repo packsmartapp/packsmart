@@ -29,7 +29,9 @@ const GUIDES = [
   // 30 Nov 2026 (w95): after Miyajima, so "Hiroshima to Miyajima" questions keep the Miyajima guide; no bare 'tram', 'museum' or 'bus'
   ['Hiroshima Station guide', '/blog/hiroshima-station-guide', 'hiroshima hiroden genbaku peace memorial minamoa limousine'],
   // 30 Nov 2026 (w98): place words only (no bare 'stall', 'subway', 'airport' or 'cash'), so other cities' questions keep their own guide
-  ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka yatai tenjin chikushi hayakaken nakasu nagahama nishitetsu kyushu kumamoto kagoshima nagasaki beppu'],
+  ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka yatai tenjin chikushi hayakaken nakasu nagahama nishitetsu kyushu kumamoto kagoshima nagasaki'],
+  // 30 Nov 2026 (w100): Beppu, before the eSIM entry; place words only
+  ['Beppu Hells guide', '/blog/beppu-hells', 'beppu jigoku hells kannawa chinoike tatsumaki takegawara oita sonic'],
   ['travel eSIM comparison', '/blog/best-esim-international-travel-comparison', 'esim sim data roaming internet wifi wi-fi'],
   ['Japan 7-day itinerary on a budget', '/blog/japan-7-day-itinerary-budget', 'itinerary budget costs'],
   ['Japan travel guide', '/blog/japan-travel-packing-guide', 'visa season packing jr pass budget weather cherry blossom tipping etiquette money cash plug onsen tattoo tattoos alcohol passport smoking'],
@@ -57,6 +59,8 @@ DOCS.forEach(set => set.forEach(w => DF.set(w, (DF.get(w) || 0) + 1)));
 // health and safety: readers say doctor or sick; the official note says ambulance, illness, hotline (26 Nov)
 const CARE = ['ambulance', 'emergency', 'illness', 'hotline'];
 const ALIAS = { tourist: ['centre', 'center'], doctor: CARE, hospital: CARE, clinic: CARE, sick: CARE, ill: CARE, illness: CARE, injured: CARE, injury: CARE, medical: CARE, pharmacy: CARE, ambulance: CARE, unwell: CARE, emergency: ['ambulance', 'hotline', 'police'], insurance: ['medical', 'hospital', 'illness'], stolen: ['police', 'lost'], pass: ['rail', 'japan'], rent: ['rental'], hire: ['rental'], car: ['rental'], kansai: ['osaka', 'kyoto', 'kix'], kix: ['kansai'], kanto: ['tokyo'], hakata: ['fukuoka'], fukuoka: ['hakata'], chitose: ['new-chitose', 'cts'], cts: ['chitose'], kasai: ['kansai', 'osaka', 'kyoto'], shinkansen: ['bullet'], bullet: ['shinkansen'], suitcase: ['baggage', 'luggage'], luggage: ['baggage'], bag: ['baggage'], bags: ['baggage'], big: ['oversized'], large: ['oversized'], alcohol: ['alcoholic'], cigarette: ['cigarettes', 'tobacco'], phone: ['sim', 'wi-fi'], sim: ['esim'], money: ['cash', 'atm'], weather: ['season'], rain: ['rainy'], recharge: ['charge', 'add money', 'top'], topup: ['charge'], top: ['charge'], suica: ['ic', 'pasmo', 'icoca'], pasmo: ['suica', 'ic'], icoca: ['ic', 'suica'], airport: ['international'], osaka: ['kansai', 'itami'], kyoto: ['kansai'] };
+// places the official price sheet does not cover: their own note answers cost questions (30 Nov 2026: Beppu's hells ticket)
+const NOSHEET = /beppu/;
 function search(q, n, topicWords) {
   const qLow = q.toLowerCase();
   const base = words(q);
@@ -77,7 +81,8 @@ function search(q, n, topicWords) {
       if (DOCS[i].has(w)) s += Math.log(1 + KB.length / (DF.get(w) || 1));
       else if (w.length >= 5 && LOW[i].includes(w)) s += Math.log(1 + KB.length / 8);   // word start, e.g. alcohol -> alcoholic
     }
-    if (priceQ(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;   // cost questions: prefer the official price sheet
+    if (priceQ(qLow) && !NOSHEET.test(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;   // cost questions: prefer the official price sheet
+    if (NOSHEET.test(qLow) && KB[i].t.startsWith('beppu >') && s > 0) s += 4;   // 30 Nov 2026: a Beppu question gets the Beppu note first
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
     const low = LOW[i];
@@ -89,7 +94,7 @@ function search(q, n, topicWords) {
   }).filter(x => x[0] > 0).map(([s, i]) => [s / (0.75 + 0.25 * LEN[i] / AVG_LEN), i]).sort((a, b) => b[0] - a[0]);   // long notes no longer win by length alone
   // cost questions: the best few pieces from the official price sheet come first
   let list = scored;
-  if (priceQ(qLow) || budget.length) {
+  if ((priceQ(qLow) || budget.length) && !NOSHEET.test(qLow)) {
     // a whole-trip budget always gets the costs every trip has: city transport (with taxis) and the departure tax
     const must = budget.length ? scored.filter(x => /> (?:City transport|Taxes and fees)$/.test(KB[x[1]].t)) : [];
     const prices = must.concat(scored.filter(x => KB[x[1]].t.startsWith('japan prices') && !must.includes(x)).slice(0, budget.length ? 3 : 3));

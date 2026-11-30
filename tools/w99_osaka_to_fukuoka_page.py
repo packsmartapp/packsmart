@@ -514,7 +514,7 @@ FIRSTLAST = """<h2 id="first-last">First and last trains, both ways</h2>
 <ul>
 <li><strong>Into Hakata in the evening:</strong> a Mizuho at about 19:54 from Shin-Osaka arrives about 22:18; a Nozomi at about 20:41 arrives about 23:09.</li>
 <li><strong>Arriving late:</strong> the subway from Hakata towards Tenjin runs until about 0:40, and towards the airport until about 0:38 (timetables from 1 April 2026), so even the last Shinkansen connects.</li>
-<li><strong>Going on from Hakata?</strong> Our <a href="/blog/hakata-station-guide#shinkansen">Hakata Station guide</a> has the trains to Kumamoto, Kagoshima, Nagasaki and Beppu.</li>
+<li><strong>Going on from Hakata?</strong> Our <a href="/blog/hakata-station-guide#shinkansen">Hakata Station guide</a> has the trains to Kumamoto, Kagoshima, Nagasaki and Beppu; for Beppu itself, see our <a href="/blog/beppu-hells">Beppu Hells guide</a>.</li>
 </ul>
 """ + sources(["jrc", "jrk", "subtt"], "Times were read from timetable images and one weekday&rsquo;s timetable: check the official timetable for your train.")
 
@@ -869,7 +869,7 @@ for _pid in ("jw-shinkansen-osaka-to-fukuoka", "gyg-osaka-to-fukuoka", "gyg-osak
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")
-for _p in ("hakata-pocket.html", "hiroshima-pocket.html", "blog/hakata-station-guide.html", "blog/osaka-to-hiroshima.html", "blog/hiroshima-station-guide.html", "blog/hiroshima-to-miyajima.html", "blog/osaka-station-guide.html", "blog/osaka-travel-guide.html", "japan-budget.html"):
+for _p in ("hakata-pocket.html", "hiroshima-pocket.html", "blog/hakata-station-guide.html", "blog/osaka-to-hiroshima.html", "blog/hiroshima-station-guide.html", "blog/hiroshima-to-miyajima.html", "blog/osaka-station-guide.html", "blog/osaka-travel-guide.html", "blog/beppu-hells.html", "japan-budget.html"):
     if not os.path.isfile(os.path.join(PUB, _p)):
         die("linked page missing: public/" + _p)
 

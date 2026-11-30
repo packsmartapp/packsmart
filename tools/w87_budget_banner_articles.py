@@ -31,6 +31,7 @@ JAPAN = {  # the w77 pages
     "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget",
     "hiroshima-station-guide", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide",
     "osaka-to-fukuoka",
+    "beppu-hells",
 }
 BLOCK = re.compile(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->\n", re.S)
 CSSBLOCK = re.compile(r'<style id="ps-bud-css">.*?</style>\n', re.S)
