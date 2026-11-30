@@ -367,7 +367,7 @@ const ML_GROUPS = { japan: '205198435303818809' };   // "Japan · trip tips": jo
 // Packy's questions become a few topic tags here; the questions themselves are never stored or sent anywhere.
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],
-  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i], ['nagasaki', /nagasaki|gunkanjima|hashima/i],
+  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i], ['nagasaki', /nagasaki|gunkanjima|hashima/i], ['beppu', /beppu|jigoku|yufuin/i],
   ['tokyo', /tokyo|shinjuku|ueno|shibuya/i], ['kyoto', /kyoto/i], ['osaka', /osaka|umeda|namba/i],
   ['kids', /\bkids?\b|child|children|family|disney|stroller|baby/i], ['ic_card', /suica|pasmo|icoca|ic card/i],
   ['luggage', /luggage|locker|baggage|suitcase/i], ['connectivity', /esim|\bsim\b|wi-?fi|data plan/i], ['money', /\batm\b|cash|yen|money|card payment/i]];
