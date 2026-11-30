@@ -821,6 +821,8 @@ def stations_html():
     out = []
     for slug in STATIONS:
         key = slug.replace("-station-guide", "")
+        if key in BEYOND_ST:   # shown under Beyond the Golden Route instead
+            continue
         g = pk[key]
         short = g["name"].replace(" Station", "").replace(" and Umeda", "")
         out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">乗車券</span> · Station ticket</span></div>'
@@ -835,27 +837,51 @@ def stations_html():
             + STEPS_ST + '</div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div></section>')
 
-# Beyond the Golden Route (owner, 30 Nov 2026): places past Tokyo, Kyoto and Osaka, starting with Miyajima, the first
-# guide built from the Keyword Planner research. Same station-ticket card as above; a line under it adds the day trip
-# to the trip cost calculator.
-BEYOND = [("miyajima", "宮島", "Near Hiroshima", "hiroshima-to-miyajima", "Hiroshima to Miyajima", "How do I get from Hiroshima to Miyajima?")]
+# Beyond the Golden Route (owner, 30 Nov 2026): places past Tokyo, Kyoto and Osaka, going west. Miyajima first (the first
+# guide built from the Keyword Planner research); later the same day (owner) Hiroshima and Hakata moved here from the
+# stations section, and Beppu (w100, an article without a Pocket Guide) was added. Same ticket card as the stations; a
+# line under it adds Miyajima or Fukuoka nights to the trip cost calculator.
+BEYOND_ST = {"hiroshima", "hakata"}
+# (kind, key, kanji, serves, article slug, article label, Packy question)
+BEYOND = [("station", "hiroshima", "広島", "", "hiroshima-station-guide", "Hiroshima Station", "How do I get from Hiroshima Station to the Atomic Bomb Dome?"),
+          ("ferry", "miyajima", "宮島", "Near Hiroshima", "hiroshima-to-miyajima", "Hiroshima to Miyajima", "How do I get from Hiroshima to Miyajima?"),
+          ("station", "hakata", "博多", "", "hakata-station-guide", "Hakata Station", "How do I get from Fukuoka Airport to Hakata Station?"),
+          ("onsen", "beppu", "別府", "From Hakata, about 2 hours by train", "beppu-hells", "Beppu Hells", "How do I get from Beppu Station to the hells?")]
+BEPPU_CARD = {"name": "Beppu Hells", "blurb": "Seven hot springs too hot to bathe in, one ticket for all of them, and the buses from Beppu Station.",
+              "checked": "30 NOV<br>2026"}   # the article's facts were checked on 30 Nov 2026 (w100); no Pocket Guide to read a date from
 def beyond_html():
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
     out = []
-    for key, kanji, near, slug, guide, q in BEYOND:
+    for kind, key, kanji, near, slug, guide, q in BEYOND:
+        if not os.path.isfile(os.path.join(ROOT, "public", "blog", slug + ".html")):
+            die("Beyond: article missing: " + slug)
+        if kind == "onsen":
+            g = BEPPU_CARD
+            out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">入場券</span> · Entry ticket</span></div>'
+                       '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
+                       '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about Beppu</button></div>'
+                       '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
+                       '<div class="jp-pass-stub"><small><span lang="ja">温泉</span> · ONSEN</small><a href="/blog/%s?src=hub_beyond" data-pass="%s" aria-label="Read the Beppu Hells guide">📖 Read the guide</a><span class="jp-stub-note">Tickets, buses<br>Train from Hakata</span></div></article>'
+                       % (kanji, g["name"], near, g["blurb"], q, g["checked"], slug, key))
+            continue
         g = pk[key]
-        out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">乗船券</span> · Ferry ticket</span></div>'
+        if kind == "station":
+            top, stub, serves, short = "乗車券</span> · Station ticket", "改札</span> · GATE", "In " + g["stop"], g["name"].replace(" Station", "")
+            label = short
+        else:
+            top, stub, serves, label = "乗船券</span> · Ferry ticket", "桟橋</span> · PIER", near, g["name"]
+        out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">%s</span></div>'
                    '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
                    '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button>'
                    '<a class="jp-pass-read" href="/blog/%s">Full %s guide&nbsp;&rarr;</a></div>'
                    '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
-                   '<div class="jp-pass-stub"><small><span lang="ja">桟橋</span> · PIER</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
-                   % (kanji, g["name"], near, g["blurb"], q, g["name"], slug, guide, stamp_of(key), key, key, g["name"]))
+                   '<div class="jp-pass-stub"><small><span lang="ja">%s</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
+                   % (top, kanji, g["name"], serves, g["blurb"], q, label, slug, guide, stamp_of(key), stub, key, key, g["name"]))
     return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
             '<h2 id="jpByT">Beyond the Golden Route</h2>'
-            '<p>Past Tokyo, Kyoto and Osaka, with the same offline Pocket Guides. Miyajima first, more to come.</p></div>'
+            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima, Miyajima, Fukuoka and Beppu, with the same offline Pocket Guides.</p></div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
-            '<p class="jp-esim-line">🧾 Going to Miyajima? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add the day trip to your trip cost &rarr;</a></p></section>')
+            '<p class="jp-esim-line">🧾 Going west? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add a Miyajima day trip or Fukuoka nights to your trip cost &rarr;</a></p></section>')
 
 LOWER_CSS = """
 .jp-sec{margin:0 0 2.4rem}.jp-sec-h{text-align:center;margin:0 0 1.1rem}
@@ -881,7 +907,6 @@ LOWER_CSS += """
 .jp-tk .jp-pass-stub{background:linear-gradient(135deg,#0f0f23,#26335c)}
 .jp-tk .jp-pass-stub a{background:#00C9A7;color:#0f0f23}
 @media (min-width:1500px){.jp-tks{grid-template-columns:repeat(3,1fr)}}
-#beyond .jp-passes{grid-template-columns:minmax(0,560px);justify-content:center}
 """
 HERO_CSS += LOWER_CSS
 
