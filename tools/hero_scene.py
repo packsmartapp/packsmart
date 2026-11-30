@@ -3,7 +3,8 @@ Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the pla
 next to the photo heroes). Used by w95 (Hiroshima Station: a tram), w96 (Osaka to Hiroshima: a Shinkansen), w94 (Miyajima: the Great Torii
 in the bay with a ferry; its photo moved into the article's torii section) and w98 (Hakata Station, 30 Nov 2026: a yatai
 food stall by the river at night, with lanterns, the moon and the lights of the city in the water) and w99 (Osaka to Fukuoka:
-the w96 Shinkansen under the moon, kind "shinkansen-night").
+the w96 Shinkansen under the moon, kind "shinkansen-night") and w100 (Beppu, 30 Nov 2026: steam rising from the town's
+roofs and a blue hot pool in front, kind "onsen").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -122,9 +123,39 @@ def _shinkansen_night():
     return MOON + _shinkansen()[len(SUN):]
 
 
+def _onsen():
+    # w100 (Beppu, 30 Nov 2026): Beppu's steam (yukemuri) rising from the roofs along the hill, and a cobalt-blue hot
+    # pool in front with rocks and its own steam. The roofs run far past both edges; the pool stays centred.
+    def plume(x, y, s, o):
+        # soft steam: puffs that grow, drift and fade as they rise
+        out = []
+        for i, (dx, r, f) in enumerate(((0, 5, 1), (-4, 7, .8), (3, 9, .6), (-2, 11, .42), (5, 13, .28))):
+            out.append('<circle cx="%d" cy="%d" r="%s" fill="#f4f5fb" opacity="%.2f"/>' % (x + dx * s, y - i * 9 * s, r * s, float(o) * f))
+        return "".join(out)
+    roofs, steam, x, k = [], [], -620, 0
+    while x < 1640:
+        w, h = (54, 40, 66, 46, 58)[k % 5], (26, 20, 32, 22, 28)[k % 5]
+        y = 146 - h
+        roofs.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#262a5c"/>' % (x, y, w, h)
+                     + '<path d="M%d %d L%d %d H%d L%d %dZ" fill="#2f3468"/>' % (x - 4, y, x + 8, y - 9, x + w - 8, x + w + 4, y))
+        if k % 2 == 0 and not 300 < x < 700:
+            steam.append(plume(x + w // 2, y - 4, 1.2, ".35"))
+        x += w + 10
+        k += 1
+    rocks = ('<g fill="#3a3f72"><ellipse cx="318" cy="168" rx="34" ry="14"/><ellipse cx="682" cy="166" rx="38" ry="15"/>'
+             '<ellipse cx="360" cy="182" rx="26" ry="10"/><ellipse cx="640" cy="184" rx="30" ry="10"/></g>')
+    pool = ('<ellipse cx="500" cy="170" rx="200" ry="26" fill="#1e7fd6"/>'
+            '<ellipse cx="500" cy="166" rx="170" ry="17" fill="#3ec6e8"/>'
+            '<ellipse cx="470" cy="162" rx="70" ry="5" fill="#b8f0ff" opacity=".55"/>')
+    return (SUN + "".join(roofs) + "".join(steam)
+            + '<rect x="-600" y="146" width="2400" height="60" fill="#1d2150"/>'
+            + pool + rocks
+            + plume(440, 156, 1.6, ".5") + plume(505, 152, 2, ".55") + plume(575, 158, 1.6, ".45"))
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
-          "yatai": _yatai}[kind]()
+          "yatai": _yatai, "onsen": _onsen}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
