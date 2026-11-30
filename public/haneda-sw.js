@@ -1,7 +1,7 @@
 /* Haneda Pocket Guide service worker. Bump V when the page changes shape. */
-var V='haneda-pocket-v7';
+var V='haneda-pocket-v8';
 var PAGE='/haneda-pocket';
-var SHELL=[PAGE,'/haneda-pocket.webmanifest','/favicon-32.png','/images/haneda-icon-v2-192.png','/images/haneda-icon-v2-512.png','/images/haneda-icon-v2-maskable-512.png'];
+var SHELL=[PAGE,'/haneda-pocket.webmanifest','/favicon-32.png','/images/haneda-icon-v2-192.png','/images/haneda-icon-v2-512.png','/images/haneda-icon-v2-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

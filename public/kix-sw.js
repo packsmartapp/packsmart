@@ -1,7 +1,7 @@
 /* Kansai Airport Pocket Guide service worker. Bump V when the page changes shape. */
-var V='kix-pocket-v4';
+var V='kix-pocket-v5';
 var PAGE='/kix-pocket';
-var SHELL=[PAGE,'/kix-pocket.webmanifest','/favicon-32.png','/images/kix-icon-192.png','/images/kix-icon-512.png','/images/kix-icon-maskable-512.png'];
+var SHELL=[PAGE,'/kix-pocket.webmanifest','/favicon-32.png','/images/kix-icon-192.png','/images/kix-icon-512.png','/images/kix-icon-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

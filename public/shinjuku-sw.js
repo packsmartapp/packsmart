@@ -1,7 +1,7 @@
 /* Shinjuku Station Pocket Guide service worker. Bump V when the page changes shape. */
-var V='shinjuku-pocket-v4';
+var V='shinjuku-pocket-v5';
 var PAGE='/shinjuku-pocket';
-var SHELL=[PAGE,'/shinjuku-pocket.webmanifest','/favicon-32.png','/images/shinjuku-icon-192.png','/images/shinjuku-icon-512.png','/images/shinjuku-icon-maskable-512.png'];
+var SHELL=[PAGE,'/shinjuku-pocket.webmanifest','/favicon-32.png','/images/shinjuku-icon-192.png','/images/shinjuku-icon-512.png','/images/shinjuku-icon-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

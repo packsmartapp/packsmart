@@ -1,7 +1,7 @@
 /* Ueno Station Pocket Guide service worker. Bump V when the page changes shape. */
-var V='ueno-pocket-v4';
+var V='ueno-pocket-v5';
 var PAGE='/ueno-pocket';
-var SHELL=[PAGE,'/ueno-pocket.webmanifest','/favicon-32.png','/images/ueno-icon-192.png','/images/ueno-icon-512.png','/images/ueno-icon-maskable-512.png'];
+var SHELL=[PAGE,'/ueno-pocket.webmanifest','/favicon-32.png','/images/ueno-icon-192.png','/images/ueno-icon-512.png','/images/ueno-icon-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

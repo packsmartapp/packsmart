@@ -1,7 +1,7 @@
 /* New Chitose Airport Pocket Guide service worker. Bump V when the page changes shape. */
-var V='new-chitose-pocket-v4';
+var V='new-chitose-pocket-v5';
 var PAGE='/new-chitose-pocket';
-var SHELL=[PAGE,'/new-chitose-pocket.webmanifest','/favicon-32.png','/images/new-chitose-icon-192.png','/images/new-chitose-icon-512.png','/images/new-chitose-icon-maskable-512.png'];
+var SHELL=[PAGE,'/new-chitose-pocket.webmanifest','/favicon-32.png','/images/new-chitose-icon-192.png','/images/new-chitose-icon-512.png','/images/new-chitose-icon-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

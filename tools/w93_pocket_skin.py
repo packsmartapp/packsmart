@@ -13,8 +13,8 @@ What it adds to each guide in ROLLOUT (public/<key>-pocket.html), all between ma
     so tiles drawn later by the guide's own script are swapped too. An emoji with no drawing stays as it is.
   * A "Plan the rest of your trip" card at the end of the Find tab, after the on-the-spot help and any partner offer
     (D51: utility first): /japan-budget?src=pk_<key>, GA4 pg_planner (from = the guide key).
-  * The two fonts in the guide's service worker shell, and its cache name moved on by one (v7 -> v8) so phones that
-    saved the guide pick up the new look and keep the fonts offline.
+  * The two fonts in the guide's service worker shell, and its cache name moved on by one (once, when the fonts are
+    first added) so phones that saved the guide pick up the new look and keep the fonts offline.
 
 Run after the whole pocket chain (w44-w49, w55, w56, w57, w83):  python3 tools/w93_pocket_skin.py
 Stops without writing if a guide is missing or a marker it needs is not found exactly once.
@@ -24,8 +24,7 @@ import os, re, sys, json
 
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
-ROLLOUT = ["narita"]          # first guide; the other nine follow once the owner has seen Narita on the preview
-SW_FROM, SW_TO = "-pocket-v7'", "-pocket-v8'"
+ROLLOUT = [g["key"] for g in __import__("json").load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]]  # all guides (owner, 30 Nov, after Narita)
 FONTS = ["/fonts/fredoka-latin.woff2", "/fonts/nunito-latin.woff2"]
 
 O = 'stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
@@ -66,6 +65,27 @@ ICONS = {
     "\U0001F697": CAR,  # car
     "\U0001F9FE": RECEIPT_ICON,  # receipt
     "\u23F0": svg('<circle cx="32" cy="35" r="20" fill="#fff" %s/><path d="M32 24v12l8 5" fill="none" %s/><path d="M14 16l7-5M50 16l-7-5" fill="none" %s/>' % (O, O, O)),  # clock
+    "\U0001F6AA": svg('<rect x="16" y="8" width="32" height="48" rx="3" fill="#b8e8d6" %s/><circle cx="40" cy="33" r="2.6" fill="#1f2937"/><path d="M10 56h44" fill="none" %s/>' % (O, O)),  # exit / door
+    "\U0001F3AB": _PI["ticket"],  # ticket
+    "\U0001F689": svg('<rect x="16" y="6" width="32" height="34" rx="8" fill="#7cc4f5" %s/><rect x="21" y="12" width="22" height="10" rx="2" fill="#fff" %s/><circle cx="24" cy="31" r="2.6" fill="#ffd166" %s/><circle cx="40" cy="31" r="2.6" fill="#ffd166" %s/><path d="M8 50h48M8 57h48M22 40l-6 10M42 40l6 10" fill="none" %s/>' % (O, O, O, O, O)),  # station
+    "\U0001F9ED": svg('<circle cx="32" cy="32" r="22" fill="#fff" %s/><path d="M32 14l6 18-6 18-6-18z" fill="#ff8fa3" %s/><path d="M32 32l6 0" fill="none"/><circle cx="32" cy="32" r="2.4" fill="#1f2937"/>' % (O, O)),  # compass: which side
+    "\U0001F685": svg('<path d="M6 40c0-10 10-18 26-18h10c10 0 16 6 16 12v6z" fill="#fff" %s/><path d="M6 40h52v4a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#7cc4f5" %s/><path d="M30 28h14" fill="none" %s/><path d="M8 56h48" fill="none" %s/>' % (O, O, O, O)),  # bullet train
+    "\u2708\uFE0F": _PI["plane"],
+    "\U0001F684": None,  # set below to the bullet train
+    "\u23F1\uFE0F": svg('<circle cx="32" cy="36" r="20" fill="#fff" %s/><path d="M32 26v10l7 5M26 8h12M32 8v8" fill="none" %s/>' % (O, O)),  # times
+    "\U0001F552": svg('<circle cx="32" cy="32" r="22" fill="#fff" %s/><path d="M32 20v12h10" fill="none" %s/>' % (O, O)),  # hours
+    "\U0001F687": svg('<rect x="14" y="8" width="36" height="38" rx="9" fill="#ffd1dc" %s/><rect x="20" y="15" width="24" height="12" rx="3" fill="#fff" %s/><path d="M24 40V32l8 6 8-6v8" fill="none" %s/><path d="M22 46l-6 10M42 46l6 10" fill="none" %s/>' % (O, O, O, O)),  # metro
+    "\U0001F6B6": svg('<circle cx="34" cy="11" r="5" fill="#ffd166" %s/><path d="M32 20l-6 16 8 6v14M32 20l10 12 8 2M28 30l-10 6M26 40l-6 16" fill="none" %s/>' % (O, O)),  # walk
+    "\U0001F6C4": _PI["bag"],  # baggage claim
+    "\u2668\uFE0F": svg('<path d="M10 44c0 6 10 10 22 10s22-4 22-10" fill="#7cc4f5" %s/><path d="M22 36c-4-5 4-9 0-15M32 36c-4-5 4-9 0-15M42 36c-4-5 4-9 0-15" fill="none" stroke="#ff8fa3" stroke-width="3.4" stroke-linecap="round"/>' % O),  # hot spring
+    "\u2744\uFE0F": svg('<path d="M32 8v48M11 20l42 24M11 44l42-24M26 12l6 6 6-6M26 52l6-6 6 6" fill="none" stroke="#3f8fd1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'),  # snow
+    "\U0001F338": svg('<g fill="#ffd1dc" %s><circle cx="32" cy="16" r="9"/><circle cx="47" cy="27" r="9"/><circle cx="41" cy="45" r="9"/><circle cx="23" cy="45" r="9"/><circle cx="17" cy="27" r="9"/></g><circle cx="32" cy="32" r="5" fill="#ffd166" %s/>' % (O, O)),  # cherry blossom
+    "\u26A0\uFE0F": svg('<path d="M32 8l25 44H7z" fill="#ffd166" %s/><path d="M32 24v14" fill="none" %s/><circle cx="32" cy="45" r="2.6" fill="#1f2937"/>' % (O, O)),  # warning
+    "\U0001F4B3": svg('<rect x="8" y="16" width="48" height="32" rx="6" fill="#7cc4f5" %s/><path d="M8 26h48" fill="none" %s stroke-width="5"/><path d="M16 38h12" fill="none" %s/>' % (O, O.replace('stroke-width="3" ', ''), O)),  # card
+    "\U0001F695": _PI["taxi"],
+    "\U0001F3D4\uFE0F": _PI["mount"],
+    "\U0001F3E8": _PI["hotel"],
+    "\u26F7\uFE0F": svg('<path d="M8 50l44-24M14 56l44-24" fill="none" %s/><circle cx="40" cy="14" r="5" fill="#ffd166" %s/><path d="M38 20l-8 12 8 6M30 32l-6 6" fill="none" %s/>' % (O, O, O)),  # ski
     # tab bar
     "\U0001F50D": svg('<circle cx="27" cy="27" r="15" fill="#dff7f0" %s/><path d="M38 38l14 14" fill="none" %s stroke-width="5"/>' % (O, O.replace('stroke-width="3" ', ''))),
     "\U0001F5FA️": svg('<path d="M8 16l15-6 18 6 15-6v38l-15 6-18-6-15 6z" fill="#b8e8d6" %s/><path d="M23 10v38M41 16v38" fill="none" %s/>' % (O, O)),
@@ -154,6 +174,7 @@ def plan_card(key):
 import json
 _src = open(os.path.join(ROOT, "tools", "w86_japan_budget.py"), encoding="utf-8").read()
 RECEIPT = json.loads(re.search(r"var ICON=window\.__ICON=(\{.*?\});\n", _src).group(1))["receipt"]
+ICONS["\U0001F684"] = ICONS["\U0001F685"]
 MAPJS = json.dumps(ICONS, ensure_ascii=False).replace("</", "<\\/")
 
 BLOCKS = [re.compile(r"<!-- ps-pg-skin -->.*?<!-- /ps-pg-skin -->\n", re.S),
@@ -176,15 +197,13 @@ for key in ROLLOUT:
     s = s.replace(anchor, anchor + plan_card(key).replace("%RECEIPT%", RECEIPT), 1)
     s = s.replace("</body>", ICON_JS.replace("%%MAP%%", MAPJS) + "</body>", 1)
     w0 = w = open(sw, encoding="utf-8").read()
-    if SW_FROM in w:
-        w = w.replace(SW_FROM, SW_TO, 1)
-    elif SW_TO not in w:
-        problems.append(key + " (service worker version)"); continue
     m = re.search(r"var SHELL=\[(.*?)\];", w)
-    if not m:
-        problems.append(key + " (service worker shell)"); continue
-    if FONTS[0] not in m.group(1):
+    v = re.search(r"var V='" + re.escape(key) + r"-pocket-v(\d+)';", w)
+    if not m or not v:
+        problems.append(key + " (service worker shell or version)"); continue
+    if FONTS[0] not in m.group(1):   # first run on this guide: add the fonts and move the cache on by one
         w = w.replace(m.group(0), "var SHELL=[" + m.group(1) + "," + ",".join("'%s'" % f for f in FONTS) + "];", 1)
+        w = w.replace(v.group(0), "var V='%s-pocket-v%d';" % (key, int(v.group(1)) + 1), 1)
     if s != s0: plans[page] = s
     if w != w0: plans[sw] = w
 if problems:

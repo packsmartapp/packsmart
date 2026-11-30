@@ -1,7 +1,7 @@
 /* Tokyo Station Pocket Guide service worker. Bump V when the page changes shape. */
-var V='tokyo-pocket-v4';
+var V='tokyo-pocket-v5';
 var PAGE='/tokyo-pocket';
-var SHELL=[PAGE,'/tokyo-pocket.webmanifest','/favicon-32.png','/images/tokyo-icon-192.png','/images/tokyo-icon-512.png','/images/tokyo-icon-maskable-512.png'];
+var SHELL=[PAGE,'/tokyo-pocket.webmanifest','/favicon-32.png','/images/tokyo-icon-192.png','/images/tokyo-icon-512.png','/images/tokyo-icon-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

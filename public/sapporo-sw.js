@@ -1,7 +1,7 @@
 /* Sapporo Station Pocket Guide service worker. Bump V when the page changes shape. */
-var V='sapporo-pocket-v4';
+var V='sapporo-pocket-v5';
 var PAGE='/sapporo-pocket';
-var SHELL=[PAGE,'/sapporo-pocket.webmanifest','/favicon-32.png','/images/sapporo-icon-192.png','/images/sapporo-icon-512.png','/images/sapporo-icon-maskable-512.png'];
+var SHELL=[PAGE,'/sapporo-pocket.webmanifest','/favicon-32.png','/images/sapporo-icon-192.png','/images/sapporo-icon-512.png','/images/sapporo-icon-maskable-512.png','/fonts/fredoka-latin.woff2','/fonts/nunito-latin.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
