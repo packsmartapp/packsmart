@@ -32,6 +32,7 @@ TARGETS = [
     "osaka-to-fukuoka",   # 30 Nov 2026 (w99)
     "beppu-hells",   # 30 Nov 2026 (w100)
     "nagasaki-day-trip",   # 30 Nov 2026 (w101)
+    "hiroshima-peace-park",   # 30 Nov 2026 (w102)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]

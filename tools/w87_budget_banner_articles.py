@@ -33,6 +33,7 @@ JAPAN = {  # the w77 pages
     "osaka-to-fukuoka",
     "beppu-hells",
     "nagasaki-day-trip",
+    "hiroshima-peace-park",
 }
 BLOCK = re.compile(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->\n", re.S)
 CSSBLOCK = re.compile(r'<style id="ps-bud-css">.*?</style>\n', re.S)

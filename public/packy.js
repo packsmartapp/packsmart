@@ -42,6 +42,7 @@
         fukuoka: ['How do I get from Fukuoka Airport to Hakata Station?', 'Do yatai in Fukuoka take cards?', 'How long is the Shinkansen from Hakata to Hiroshima?'],
         beppu: ['How much is the ticket for the Beppu hells?', 'How do I get from Beppu Station to the hells?', 'How long is the train from Hakata to Beppu?'],
         nagasaki: ['How do I get from Fukuoka to Nagasaki?', 'Is there a day pass for the Nagasaki tram?', 'How do I visit Gunkanjima?'],
+        peacepark: ['How much is the Hiroshima Peace Memorial Museum?', 'Do I need a WEB ticket for the Peace Memorial Museum?', 'Can you go inside the Atomic Bomb Dome?'],
         'osaka-city': ['Is Nara a good day trip from Osaka?', 'Is there a day pass for the Osaka subway?', 'How do I get from Osaka to Kyoto?'],
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }

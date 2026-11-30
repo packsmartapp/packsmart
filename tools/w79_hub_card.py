@@ -34,6 +34,7 @@ JAPAN = {  # the w77 pages
     "osaka-to-fukuoka",
     "beppu-hells",
     "nagasaki-day-trip",
+    "hiroshima-peace-park",
 }
 WAVE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' "
         "stroke='%2300C9A7' stroke-opacity='.16'%3E%3Cpath d='M0 20a10 10 0 0 1 20 0M5 20a5 5 0 0 1 10 0M20 20a10 10 0 0 1 20 0M25 20a5 5 0 0 1 10 0"

@@ -674,6 +674,7 @@ MUSEUM = """<h2 id="museum">The Peace Memorial Museum: hours and tickets</h2>
 <li><strong>Admission:</strong> adults 200 yen (groups of 30 or more 160 yen), high school students 100 yen, junior high school students and younger free (__PMTOP__, checked 30 Nov 2026).</li>
 <li><strong>WEB tickets:</strong> in the early and late slots only visitors with a WEB ticket can enter, and WEB tickets can sell out. Buy them on the museum&rsquo;s own site.</li>
 <li><strong>Crowds:</strong> the museum may limit entry when it is busy, so you may have to wait even with a WEB ticket. Its &ldquo;State of Congestion&rdquo; page has live camera views of the entrance.</li>
+<li><strong>Planning the visit?</strong> Our <a href="/blog/hiroshima-peace-park">Peace Memorial Park guide</a> has the memorials, a walking order, the audio guide, lockers and the free guided walks.</li>
 <li><strong>Short on time?</strong> The museum offers a visitor guide to see the main building in about 30 minutes (PDF on its top page).</li>
 <li>Address: 1-2 Nakajima-cho, Naka-ku, Hiroshima. Tel. <a href="tel:+81822414004">082-241-4004</a>.</li>
 </ul>

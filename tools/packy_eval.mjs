@@ -169,6 +169,15 @@ const CASES = [
   ['How do I get to the Mt Inasa night view?', '', /Ropeway/],
   ['Is there a bus from Fukuoka to Nagasaki?', '', /Kyushu-go|2,900 yen/],
   ['How do I get from Nagasaki Airport to Nagasaki Station?', '', /1,400 yen|limousine/i],
+  // 30 Nov 2026: Hiroshima Peace Memorial Park (w102, docs/research/hiroshima-peace-sources.md); the article's opening questions first
+  ['How much is the Hiroshima Peace Memorial Museum?', 'hiroshima', /200 yen|¥200/],
+  ['Do I need a WEB ticket for the Peace Memorial Museum?', 'hiroshima', /WEB ticket/],
+  ['Can you go inside the Atomic Bomb Dome?', 'hiroshima', /fence|entrance was prohibited/i],
+  ['Is there an audio guide at the Hiroshima Peace Memorial Museum?', '', /audio guide|500 per unit/i],
+  ['Can I take photos in the Hiroshima Peace Memorial Museum?', '', /without flash/i],
+  ['Are there free guided tours of the Hiroshima Peace Park?', '', /Peace Volunteers|10:45/],
+  ['How do I offer paper cranes at the Children\'s Peace Monument?', '', /paper cranes/i],
+  ['Is the Hiroshima National Peace Memorial Hall free?', '', /Admission Fees Free|Free/],
   ['How much is the Nozomi ticket from Shin-Osaka to Hakata with a JR Pass?', '', /4,960/],
 ];
 const verbose = process.argv.includes('-v');

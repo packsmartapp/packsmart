@@ -27,7 +27,9 @@ const GUIDES = [
   // (Miyajima tax questions name Miyajima; 'floating' catches the floating torii)
   ['Hiroshima to Miyajima guide', '/blog/hiroshima-to-miyajima', 'miyajima miyajimaguchi itsukushima floating ferry ferries hatsukaichi ropeway misen'],
   // 30 Nov 2026 (w95): after Miyajima, so "Hiroshima to Miyajima" questions keep the Miyajima guide; no bare 'tram', 'museum' or 'bus'
-  ['Hiroshima Station guide', '/blog/hiroshima-station-guide', 'hiroshima hiroden genbaku peace memorial minamoa limousine'],
+  // 30 Nov 2026 (w102): the Peace Park guide before the station guide, so museum and park questions get it
+  ['Hiroshima Peace Memorial Park guide', '/blog/hiroshima-peace-park', 'peace memorial park museum genbaku dome cenotaph cranes sadako orizuru'],
+  ['Hiroshima Station guide', '/blog/hiroshima-station-guide', 'hiroshima hiroden minamoa limousine'],
   // 30 Nov 2026 (w98): place words only (no bare 'stall', 'subway', 'airport' or 'cash'), so other cities' questions keep their own guide
   ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka yatai tenjin chikushi hayakaken nakasu nagahama nishitetsu kyushu kumamoto kagoshima'],
   // 30 Nov 2026 (w100): Beppu, before the eSIM entry; place words only
@@ -61,7 +63,7 @@ DOCS.forEach(set => set.forEach(w => DF.set(w, (DF.get(w) || 0) + 1)));
 const CARE = ['ambulance', 'emergency', 'illness', 'hotline'];
 const ALIAS = { tourist: ['centre', 'center'], stopover: ['break', 'stop'], doctor: CARE, hospital: CARE, clinic: CARE, sick: CARE, ill: CARE, illness: CARE, injured: CARE, injury: CARE, medical: CARE, pharmacy: CARE, ambulance: CARE, unwell: CARE, emergency: ['ambulance', 'hotline', 'police'], insurance: ['medical', 'hospital', 'illness'], stolen: ['police', 'lost'], pass: ['rail', 'japan'], rent: ['rental'], hire: ['rental'], car: ['rental'], kansai: ['osaka', 'kyoto', 'kix'], kix: ['kansai'], kanto: ['tokyo'], hakata: ['fukuoka'], fukuoka: ['hakata'], chitose: ['new-chitose', 'cts'], cts: ['chitose'], kasai: ['kansai', 'osaka', 'kyoto'], shinkansen: ['bullet'], bullet: ['shinkansen'], suitcase: ['baggage', 'luggage'], luggage: ['baggage'], bag: ['baggage'], bags: ['baggage'], big: ['oversized'], large: ['oversized'], alcohol: ['alcoholic'], cigarette: ['cigarettes', 'tobacco'], phone: ['sim', 'wi-fi'], sim: ['esim'], money: ['cash', 'atm'], weather: ['season'], rain: ['rainy'], recharge: ['charge', 'add money', 'top'], topup: ['charge'], top: ['charge'], suica: ['ic', 'pasmo', 'icoca'], pasmo: ['suica', 'ic'], icoca: ['ic', 'suica'], airport: ['international'], osaka: ['kansai', 'itami'], kyoto: ['kansai'] };
 // places the official price sheet does not cover: their own note answers cost questions (30 Nov 2026: Beppu's hells ticket)
-const NOSHEET = /beppu|nagasaki|gunkanjima|hashima|glover|dejima|inasa/;
+const NOSHEET = /beppu|nagasaki|gunkanjima|hashima|glover|dejima|inasa|peace memorial|atomic bomb dome|orizuru/;
 function search(q, n, topicWords) {
   const qLow = q.toLowerCase();
   const base = words(q);
@@ -84,8 +86,8 @@ function search(q, n, topicWords) {
       else if (w.length >= 5 && LOW[i].includes(w)) s += Math.log(1 + KB.length / 8);   // word start, e.g. alcohol -> alcoholic
     }
     if (priceQ(qLow) && !NOSHEET.test(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;   // cost questions: prefer the official price sheet
-    if (NOSHEET.test(qLow) && /^(beppu|nagasaki) >/.test(KB[i].t) && s > 0) s += 4;   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
-    if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
+    if (NOSHEET.test(qLow) && /^(beppu|nagasaki|hiroshima|hiroshima peace) >/.test(KB[i].t) && s > 0) s += 4;   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
+    if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
     const low = LOW[i];
@@ -114,7 +116,7 @@ function search(q, n, topicWords) {
   // Hiroshima Station (30 Nov 2026): its note lists Shinkansen times to Shin-Osaka and the tram day passes, which had
   // pushed Osaka and Nara pass questions out of the top 5. Same rule as Hokkaido: none when the question names another
   // place, at most 2 when it names none, unless the question or the page is about Hiroshima.
-  const HIRQ = /hiroshima|miyajima|itsukushima|hiroden|genbaku|atomic bomb|peace memorial|peace park/;
+  const HIRQ = /hiroshima|miyajima|itsukushima|hiroden|genbaku|atomic bomb|peace memorial|peace park|peace monument|paper cranes?|sadako|cenotaph|orizuru/;
   const hirOk = HIRQ.test(qLow) || (topicWords || []).some(w => HIRQ.test(w));
   const elsewhereH = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|fukuoka|okinawa/.test(qLow) || HOKQ.test(qLow);
   const hirMax = hirOk ? 99 : (elsewhereH ? 0 : 2);
@@ -132,13 +134,16 @@ function search(q, n, topicWords) {
   const bepOk = BEPQ.test(qLow), nagOk = NAGQ.test(qLow);
   const named = elsewhereF || FUKQ.test(qLow) || HIRQ.test(qLow);
   const bepMax = bepOk ? 99 : (named ? 0 : 1), nagMax = nagOk ? 99 : (named ? 0 : 1);
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0;
+  // The Peace Park note (30 Nov 2026, w102): none unless the question or page is about Hiroshima, and none for a station,
+  // airport, train or locker question either (its tram-stop and Dome pieces had pushed out the station note's answers).
+  const peaceMax = hirOk ? (/station|airport|shinkansen|tourist information|locker/.test(qLow) ? 0 : 99) : 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isFuk = f === 'fukuoka', isBep = f === 'beppu', isNag = f === 'nagasaki';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isBep = f === 'beppu', isNag = f === 'nagasaki';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
