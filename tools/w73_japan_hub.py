@@ -847,11 +847,14 @@ BEYOND = [("station", "hiroshima", "広島", "", "hiroshima-station-guide", "Hir
           ("article", "peace", "平和記念公園", "In Hiroshima, by tram from the station", "hiroshima-peace-park", "Peace Memorial Park", "How much is the Hiroshima Peace Memorial Museum?"),
           ("ferry", "miyajima", "宮島", "Near Hiroshima", "hiroshima-to-miyajima", "Hiroshima to Miyajima", "How do I get from Hiroshima to Miyajima?"),
           ("station", "hakata", "博多", "", "hakata-station-guide", "Hakata Station", "How do I get from Fukuoka Airport to Hakata Station?"),
+          ("article", "yatai", "屋台", "In Fukuoka, by subway from Hakata", "fukuoka-yatai", "Fukuoka yatai", "How do I know which yatai are open tonight?"),
           ("article", "nagasaki", "長崎", "From Hakata, about 1 h 25 by train", "nagasaki-day-trip", "Nagasaki Day Trip", "How do I get from Fukuoka to Nagasaki?"),
           ("onsen", "beppu", "別府", "From Hakata, about 2 hours by train", "beppu-hells", "Beppu Hells", "How do I get from Beppu Station to the hells?")]
 # articles without a Pocket Guide: no checked date to read from a guide, so the article's own check date
 ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum and its WEB-ticket hours, the Atomic Bomb Dome, the memorials and the free guided walks.",
                            "checked": "30 NOV<br>2026", "top": "入場券</span> · Museum ticket", "stub": "平和</span> · PEACE", "note": "Museum, Dome<br>Memorials, walks", "ask": "the park"},
+                 "yatai": {"name": "Fukuoka yatai", "blurb": "The food stalls: where they are, when they open, what to order and how to sit, order and pay.",
+                           "checked": "30 NOV<br>2026", "top": "食券</span> · Meal ticket", "stub": "屋台</span> · STALLS", "note": "Areas, hours<br>Order, pay", "ask": "yatai"},
                  "beppu": {"name": "Beppu Hells", "blurb": "Seven hot springs too hot to bathe in, one ticket for all of them, and the buses from Beppu Station.",
                            "checked": "30 NOV<br>2026", "top": "入場券</span> · Entry ticket", "stub": "温泉</span> · ONSEN", "note": "Tickets, buses<br>Train from Hakata", "ask": "Beppu"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
@@ -886,7 +889,7 @@ def beyond_html():
                    % (top, kanji, g["name"], serves, g["blurb"], q, label, slug, guide, stamp_of(key), stub, key, key, g["name"]))
     return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
             '<h2 id="jpByT">Beyond the Golden Route</h2>'
-            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
+            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
             '<p class="jp-esim-line">🧾 Going west? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
 
