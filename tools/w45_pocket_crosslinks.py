@@ -39,8 +39,10 @@ G = {
     "miyajima": ("Miyajima", "\u26E9\uFE0F", "Ferries side by side, visitor tax, the floating torii, last boats back", "isl"),
     # 30 Nov 2026 (w95): Hiroshima Station ("trn"): its next-stop card goes at the end of the Trains tab
     "hiroshima": ("Hiroshima Station", "\U0001F689", "Trams to the Peace Park, Shinkansen, airport bus, lockers", "trn"),
+    # 30 Nov 2026 (w98): Hakata Station ("trn" too): its next-stop card goes at the end of the Trains tab
+    "hakata": ("Hakata Station", "\U0001F3EE", "Airport subway, Shinkansen, lockers, yatai rules", "trn"),
 }
-ORDER = ["haneda", "narita", "kix", "new-chitose", "tokyo", "shinjuku", "ueno", "kyoto", "osaka", "sapporo", "hiroshima", "miyajima"]
+ORDER = ["haneda", "narita", "kix", "new-chitose", "tokyo", "shinjuku", "ueno", "kyoto", "osaka", "sapporo", "hiroshima", "hakata", "miyajima"]
 NEXT = {
     "narita": ["tokyo", "shinjuku", "ueno"], "haneda": ["tokyo", "shinjuku"], "kix": ["osaka", "kyoto"],
     "tokyo": ["kyoto", "osaka"], "kyoto": ["osaka", "kix"], "osaka": ["kyoto", "kix"],
@@ -49,7 +51,8 @@ NEXT = {
     "new-chitose": ["sapporo"],
     "sapporo": ["new-chitose"],
     "miyajima": ["osaka", "kyoto"],
-    "hiroshima": ["miyajima", "osaka", "kyoto"],
+    "hiroshima": ["miyajima", "hakata", "osaka", "kyoto"],
+    "hakata": ["hiroshima", "miyajima", "osaka"],
 }
 HEAD = {
     "narita": ("Heading into Tokyo?", "Your next pocket guides."),
@@ -64,6 +67,7 @@ HEAD = {
     "sapporo": ("Flying out?", "Your airport pocket guide."),
     "miyajima": ("Heading on by Shinkansen?", "Your next pocket guides."),
     "hiroshima": ("Heading on?", "Your next pocket guides."),
+    "hakata": ("Heading east?", "Your next pocket guides."),
 }
 SAVE_LINE = " Open it while you have signal, then add it to your home screen."
 

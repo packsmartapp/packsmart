@@ -118,6 +118,15 @@
       "stop": "Hiroshima"
     },
     {
+      "key": "hakata",
+      "name": "Hakata Station",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "hakata-icon-v2-192.png",
+      "blurb": "Airport subway, Shinkansen, lockers, yatai rules",
+      "stop": "Fukuoka"
+    },
+    {
       "key": "miyajima",
       "name": "Miyajima",
       "country": "Japan",
@@ -134,6 +143,7 @@
       "Kyoto",
       "Osaka",
       "Hiroshima",
+      "Fukuoka",
       "Sapporo"
     ]
   }

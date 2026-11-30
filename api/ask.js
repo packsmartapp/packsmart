@@ -28,6 +28,8 @@ const GUIDES = [
   ['Hiroshima to Miyajima guide', '/blog/hiroshima-to-miyajima', 'miyajima miyajimaguchi itsukushima floating ferry ferries hatsukaichi ropeway misen'],
   // 30 Nov 2026 (w95): after Miyajima, so "Hiroshima to Miyajima" questions keep the Miyajima guide; no bare 'tram', 'museum' or 'bus'
   ['Hiroshima Station guide', '/blog/hiroshima-station-guide', 'hiroshima hiroden genbaku peace memorial minamoa limousine'],
+  // 30 Nov 2026 (w98): place words only (no bare 'stall', 'subway', 'airport' or 'cash'), so other cities' questions keep their own guide
+  ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka yatai tenjin chikushi hayakaken nakasu nagahama nishitetsu kyushu kumamoto kagoshima nagasaki beppu'],
   ['travel eSIM comparison', '/blog/best-esim-international-travel-comparison', 'esim sim data roaming internet wifi wi-fi'],
   ['Japan 7-day itinerary on a budget', '/blog/japan-7-day-itinerary-budget', 'itinerary budget costs'],
   ['Japan travel guide', '/blog/japan-travel-packing-guide', 'visa season packing jr pass budget weather cherry blossom tipping etiquette money cash plug onsen tattoo tattoos alcohol passport smoking'],
@@ -54,7 +56,7 @@ DOCS.forEach(set => set.forEach(w => DF.set(w, (DF.get(w) || 0) + 1)));
 // a few place names travellers use for the same thing
 // health and safety: readers say doctor or sick; the official note says ambulance, illness, hotline (26 Nov)
 const CARE = ['ambulance', 'emergency', 'illness', 'hotline'];
-const ALIAS = { doctor: CARE, hospital: CARE, clinic: CARE, sick: CARE, ill: CARE, illness: CARE, injured: CARE, injury: CARE, medical: CARE, pharmacy: CARE, ambulance: CARE, unwell: CARE, emergency: ['ambulance', 'hotline', 'police'], insurance: ['medical', 'hospital', 'illness'], stolen: ['police', 'lost'], pass: ['rail', 'japan'], rent: ['rental'], hire: ['rental'], car: ['rental'], kansai: ['osaka', 'kyoto', 'kix'], kix: ['kansai'], kanto: ['tokyo'], hakata: ['fukuoka'], fukuoka: ['hakata'], chitose: ['new-chitose', 'cts'], cts: ['chitose'], kasai: ['kansai', 'osaka', 'kyoto'], shinkansen: ['bullet'], bullet: ['shinkansen'], suitcase: ['baggage', 'luggage'], luggage: ['baggage'], bag: ['baggage'], bags: ['baggage'], big: ['oversized'], large: ['oversized'], alcohol: ['alcoholic'], cigarette: ['cigarettes', 'tobacco'], phone: ['sim', 'wi-fi'], sim: ['esim'], money: ['cash', 'atm'], weather: ['season'], rain: ['rainy'], recharge: ['charge', 'add money', 'top'], topup: ['charge'], top: ['charge'], suica: ['ic', 'pasmo', 'icoca'], pasmo: ['suica', 'ic'], icoca: ['ic', 'suica'], airport: ['international'], osaka: ['kansai', 'itami'], kyoto: ['kansai'] };
+const ALIAS = { tourist: ['centre', 'center'], doctor: CARE, hospital: CARE, clinic: CARE, sick: CARE, ill: CARE, illness: CARE, injured: CARE, injury: CARE, medical: CARE, pharmacy: CARE, ambulance: CARE, unwell: CARE, emergency: ['ambulance', 'hotline', 'police'], insurance: ['medical', 'hospital', 'illness'], stolen: ['police', 'lost'], pass: ['rail', 'japan'], rent: ['rental'], hire: ['rental'], car: ['rental'], kansai: ['osaka', 'kyoto', 'kix'], kix: ['kansai'], kanto: ['tokyo'], hakata: ['fukuoka'], fukuoka: ['hakata'], chitose: ['new-chitose', 'cts'], cts: ['chitose'], kasai: ['kansai', 'osaka', 'kyoto'], shinkansen: ['bullet'], bullet: ['shinkansen'], suitcase: ['baggage', 'luggage'], luggage: ['baggage'], bag: ['baggage'], bags: ['baggage'], big: ['oversized'], large: ['oversized'], alcohol: ['alcoholic'], cigarette: ['cigarettes', 'tobacco'], phone: ['sim', 'wi-fi'], sim: ['esim'], money: ['cash', 'atm'], weather: ['season'], rain: ['rainy'], recharge: ['charge', 'add money', 'top'], topup: ['charge'], top: ['charge'], suica: ['ic', 'pasmo', 'icoca'], pasmo: ['suica', 'ic'], icoca: ['ic', 'suica'], airport: ['international'], osaka: ['kansai', 'itami'], kyoto: ['kansai'] };
 function search(q, n, topicWords) {
   const qLow = q.toLowerCase();
   const base = words(q);
@@ -65,7 +67,9 @@ function search(q, n, topicWords) {
   const itin = ITINQ.test(qLow) && !/\bpass\b|ticket|visa/.test(qLow) ? ['kyoto', 'osaka', 'shinkansen', 'tokai', 'kansai', 'destinations'] : [];
   // whole-trip budget questions: bring in the costs every trip has (city transport, taxis, airport to city, departure tax)
   const budget = BUDGETQ.test(qLow) ? ['subway', 'ticket', 'taxi', 'departure', 'tax', 'child', 'airport'] : [];
-  const qs = [...new Set(base.concat(...base.map(w => ALIAS[w] || []), careCost, itin, budget).map(stem))];
+  // a city "day pass" or subway pass is not the Japan Rail Pass (30 Nov 2026: Fukuoka's subway 1 Day Pass had been pushed out by JR Pass notes)
+  const cityPass = /day pass|subway|metro|\btram|\bbus pass/.test(qLow);
+  const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   const routeWords = base.concat(...base.map(w => ALIAS[w] || []));
   const scored = KB.map((p, i) => {
     let s = 0;
@@ -79,6 +83,8 @@ function search(q, n, topicWords) {
     const low = LOW[i];
     // (30 Nov 2026: also "from Hiroshima: to Tokyo", the way timetable notes list last trains)
     for (const a of routeWords) for (const b of routeWords) if (a !== b && (low.includes(a + ' to ' + b) || low.includes(a + '\u2013' + b) || low.includes(a + '-' + b) || low.includes(a + ': to ' + b))) s += 6;
+    // (30 Nov 2026: and a departures note "from Hakata" with a "- To Hiroshima, ..." list)
+    for (const a of routeWords) for (const b of routeWords) if (a !== b && low.includes('from ' + a) && low.includes('- to ' + b)) s += 6;
     return [s, i];
   }).filter(x => x[0] > 0).map(([s, i]) => [s / (0.75 + 0.25 * LEN[i] / AVG_LEN), i]).sort((a, b) => b[0] - a[0]);   // long notes no longer win by length alone
   // cost questions: the best few pieces from the official price sheet come first
@@ -104,20 +110,26 @@ function search(q, n, topicWords) {
   const hirOk = HIRQ.test(qLow) || (topicWords || []).some(w => HIRQ.test(w));
   const elsewhereH = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|fukuoka|okinawa/.test(qLow) || HOKQ.test(qLow);
   const hirMax = hirOk ? 99 : (elsewhereH ? 0 : 2);
-  const per = new Map(), out = []; let hok = 0, hir = 0;
+  // Fukuoka (30 Nov 2026, w98): the same rule for the Hakata and Fukuoka note, which had taken a top-5 place from an Osaka
+  // subway pass question and a Hiroshima tourist-office question.
+  const FUKQ = /fukuoka|hakata|yatai|tenjin|chikushi|hayakaken|nakasu|nagahama|nishitetsu|kyushu|kumamoto|kagoshima|nagasaki|beppu|takeo|mizuho|kamome|sonic/;
+  const fukOk = FUKQ.test(qLow) || (topicWords || []).some(w => FUKQ.test(w));
+  const elsewhereF = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|okinawa/.test(qLow) || HOKQ.test(qLow);
+  const fukMax = fukOk ? 99 : (elsewhereF ? 0 : 2);
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isFuk = f === 'fukuoka';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
 const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chitose Airport guide', ueno: 'Ueno Station guide', shinjuku: 'Shinjuku Station guide',
   tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide',
-  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide' };
-const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'] };
+  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide' };
+const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');

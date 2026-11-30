@@ -11,7 +11,8 @@ Pocket Guide shell (flex column, .panels, bottom .tabs, .sheet via openInfo, sto
 Run from the repo root:  python3 tools/w95_hiroshima_station_page.py
 Then, as for the other guides: w44, w45, w46, w47, w48, w49, w55, w56, w59 (Travel Essentials card), w64, w65, w66,
 w67, w69, w73 (the hub's stations), w75, w76, w83, w93 and w72 (see CLAUDE.md for the order).
-30 Nov 2026: its Shinkansen section links the Osaka to Hiroshima article (w96); run w96 after this script.
+30 Nov 2026: its Shinkansen section links the Osaka to Hiroshima article (w96) and the Hakata Station guide (w98); run w96
+and w98 after this script.
 
 Facts: ONLY from docs/research/hiroshima-sources.md (JR West, JR Central, the Japan Rail Pass site, Hiroden, Hiroshima
 City, the Hiroshima Peace Memorial Museum and Dive! Hiroshima; checked 30 November 2026), plus the Miyajima note for the
@@ -568,6 +569,7 @@ SHINKANSEN = """<h2 id="shinkansen">The Shinkansen: times, last trains, the JR P
 <li><strong>Last trains into Hiroshima:</strong> the last Nozomi from Tokyo leaves about 20:00 and reaches Hiroshima about 23:54 (Shin-Osaka about 22:29).</li>
 <li><strong>Busy periods:</strong> &ldquo;All seats on Nozomi trains on the Tokaido and Sanyo Shinkansen are reserved seats during the major peak periods&rdquo; (JR Central).</li>
 <li><strong>Coming from Osaka?</strong> Our <a href="/blog/osaka-to-hiroshima">Osaka to Hiroshima guide</a> compares the trains, the passes and the last trains back, and plans a day trip with Miyajima.</li>
+<li><strong>Going on to Kyushu?</strong> Our <a href="/blog/hakata-station-guide">Hakata Station guide</a> has Fukuoka Airport, the subway, the Shinkansen to Kumamoto and Kagoshima, lockers and the yatai rules.</li>
 </ul>
 
 <h3>The Japan Rail Pass on Nozomi and Mizuho</h3>

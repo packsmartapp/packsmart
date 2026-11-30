@@ -1,7 +1,8 @@
 """
 Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare
-next to the photo heroes). Used by w95 (Hiroshima Station: a tram), w96 (Osaka to Hiroshima: a Shinkansen) and w94 (Miyajima: the Great Torii
-in the bay with a ferry; its photo moved into the article's torii section).
+next to the photo heroes). Used by w95 (Hiroshima Station: a tram), w96 (Osaka to Hiroshima: a Shinkansen), w94 (Miyajima: the Great Torii
+in the bay with a ferry; its photo moved into the article's torii section) and w98 (Hakata Station, 30 Nov 2026: a yatai
+food stall by the river at night, with lanterns, the moon and the lights of the city in the water).
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -62,8 +63,61 @@ def _torii():
             '<rect x="380" y="158" width="8" height="20"/><rect x="512" y="158" width="8" height="20"/></g>'
             '<g stroke="#9aa3d8" stroke-width="2" opacity=".5" stroke-linecap="round"><path d="M360 162h40M500 168h50M300 176h30M560 180h40"/></g>')
 
+MOON = ('<circle cx="880" cy="40" r="40" fill="#f6e7b0" opacity=".1"/><circle cx="880" cy="40" r="22" fill="#f6e7b0"/>'
+        '<circle cx="871" cy="34" r="4" fill="#e6d49a"/><circle cx="887" cy="47" r="3" fill="#e6d49a"/>')
+
+
+def _yatai():
+    # a riverside yatai at night (Nakasu, Fukuoka): the city behind, the stall on the bank, its lanterns in the water.
+    # The city, the bank and the river run far past both edges, so they fill any width; the stall stays centred.
+    stars = "".join('<circle cx="%d" cy="%d" r="%s" fill="#fff" opacity=".7"/>' % (x, y, r) for x, y, r in (
+        (-420, 30, "1.6"), (-260, 14, "1.2"), (-90, 40, "1.4"), (60, 18, "1.2"), (210, 34, "1.6"), (340, 10, "1.2"),
+        (620, 22, "1.4"), (930, 30, "1.2"), (1080, 12, "1.6"), (1240, 36, "1.2"), (1400, 20, "1.4")))
+    city, lit, x, k = [], [], -620, 0
+    while x < 1640:
+        w, h = (46, 62, 38, 54, 70, 42)[k % 6], (58, 84, 46, 70, 96, 64)[k % 6]
+        if 200 < x < 790:   # lower behind the stall, so the roof and lanterns stand clear of the skyline
+            h = h * 2 // 5
+        city.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#262a5c"/>' % (x, 146 - h, w, h))
+        for wy in range(146 - h + 8, 140, 14):
+            for wx in range(x + 7, x + w - 8, 13):
+                if (wx * 7 + wy * 3 + k) % 5 == 0:
+                    lit.append('<rect x="%d" y="%d" width="5" height="6" fill="#ffd166" opacity=".55"/>' % (wx, wy))
+        x += w + 6
+        k += 1
+    lantern = lambda cx, cy, s: ('<circle cx="%d" cy="%d" r="%d" fill="#ffb347" opacity=".22"/>' % (cx, cy, 15 * s)
+                                 + '<path d="M%d %d v%d" stroke="#14163a" stroke-width="2"/>' % (cx, cy - 11 * s, -5 * s)
+                                 + '<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#E94560"/>' % (cx, cy, 7 * s, 9 * s)
+                                 + '<path d="M%d %d h%d M%d %d h%d" stroke="#14163a" stroke-width="1.6"/>' % (cx - 6 * s, cy - 3 * s, 12 * s, cx - 6 * s, cy + 3 * s, 12 * s)
+                                 + '<rect x="%d" y="%d" width="%d" height="3" fill="#14163a"/>' % (cx - 4 * s, cy - 11 * s, 8 * s))
+    noren = "".join('<rect x="%d" y="90" width="26" height="22" fill="%s"/>' % (x, "#E94560" if i % 2 == 0 else "#f4f5fb")
+                    for i, x in enumerate(range(396, 604, 26)))
+    return (MOON + stars + "".join(city) + "".join(lit)
+            # the bank and the river
+            + '<rect x="-600" y="146" width="2400" height="8" fill="#14163a"/>'
+            + '<rect x="-600" y="154" width="2400" height="60" fill="#1d2150"/>'
+            # the stall: roof, noren curtain, posts, counter, wheels, stools, a steaming pot; drawn small, then scaled up
+            # around its base, so it reads on a phone
+            + '<g transform="translate(500 148) scale(1.6) translate(-500 -148)">'
+            + '<path d="M372 90 L392 70 H608 L628 90Z" fill="#E94560"/><path d="M372 90 H628" stroke="#14163a" stroke-width="3"/>'
+            + noren
+            + '<rect x="398" y="112" width="6" height="22" fill="#c9d3e8"/><rect x="596" y="112" width="6" height="22" fill="#c9d3e8"/>'
+            + '<rect x="404" y="112" width="192" height="14" fill="#ffcf7a" opacity=".35"/>'
+            + '<path d="M486 120 q14 8 28 0" fill="#f4f5fb"/><path d="M494 114 q-4 -6 0 -11 M506 114 q-4 -6 0 -11" fill="none" stroke="#f4f5fb" stroke-width="2" stroke-linecap="round" opacity=".8"/>'
+            + '<rect x="384" y="124" width="232" height="7" rx="2" fill="#ffd166"/>'
+            + '<rect x="392" y="131" width="216" height="11" fill="#a86a3c"/>'
+            + '<g fill="#14163a"><circle cx="420" cy="143" r="6"/><circle cx="580" cy="143" r="6"/></g>'
+            + '<g fill="#5e6ab0"><rect x="430" y="134" width="14" height="4" rx="1"/><rect x="493" y="134" width="14" height="4" rx="1"/><rect x="556" y="134" width="14" height="4" rx="1"/></g>'
+            + lantern(374, 104, 1) + lantern(626, 104, 1) + '</g>'
+            # their light in the river
+            + '<g opacity=".4"><rect x="290" y="158" width="16" height="34" rx="8" fill="#E94560"/><rect x="694" y="158" width="16" height="34" rx="8" fill="#E94560"/>'
+            + '<rect x="370" y="158" width="260" height="9" rx="4.5" fill="#ffd166"/><rect x="400" y="173" width="200" height="6" rx="3" fill="#ffd166"/>'
+            + '<rect x="440" y="186" width="120" height="4" rx="2" fill="#ffd166"/></g>'
+            + '<g stroke="#9aa3d8" stroke-width="2" opacity=".45" stroke-linecap="round"><path d="M-300 170h60M-60 184h40M140 166h70M300 186h50M680 170h60M840 184h70M1080 168h50M1260 182h60"/></g>')
+
+
 def scene(kind):
-    fg = {"shinkansen": _shinkansen, "tram": _tram, "torii": _torii}[kind]()
+    fg = {"shinkansen": _shinkansen, "tram": _tram, "torii": _torii, "yatai": _yatai}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

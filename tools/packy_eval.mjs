@@ -129,6 +129,19 @@ const CASES = [
   ['How much is the Nozomi ticket from Shin-Osaka to Hiroshima with a JR Pass?', '', /4,170/],
   ['Does the Kansai-Hiroshima Area Pass cover the Shinkansen?', '', /Kansai-Hiroshima Area Pass/],
   ['What is the last train from Hiroshima to Osaka with a JR Pass?', '', /Hikari 682|21:59/],
+  // 30 Nov 2026: Fukuoka and Hakata Station (docs/research/fukuoka-sources.md, w98); the article's opening questions first
+  ['How do I get from Fukuoka Airport to Hakata Station?', '', /5 minutes|airport line|K11/i],
+  ['Do yatai in Fukuoka take cards?', '', /cash/i],
+  ['How long is the Shinkansen from Hakata to Hiroshima?', '', /Nozomi 20|1 h 2 min/],
+  ['How do I get from the international terminal to Hakata by bus?', '', /Chikushi/],
+  ['Can I pay cash on the airport bus to Hakata Station?', 'fukuoka', /cashless/i],
+  ['Is there a subway day pass in Fukuoka?', '', /1 Day Pass|640/],
+  ['Can I use the JR Pass on the Mizuho from Hakata?', '', /NOZOMI MIZUHO|MIZUHO/],
+  ['What are the rules at Fukuoka yatai?', '', /yatai/i],
+  ['Where are the coin lockers at Hakata Station?', 'fukuoka', /coin lockers?/i],
+  ['How do I get from Hakata to Nagasaki?', '', /Relay Kamome|Takeo-Onsen/],
+  ['What time is the last Shinkansen from Hakata to Tokyo?', '', /Nozomi 64|19:00/],
+  ['Where is the tourist information at Hakata Station?', '', /General Information Center/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

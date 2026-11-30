@@ -3,7 +3,8 @@
 after the last card of its section: Shinjuku (22 Nov 2026) and Ueno (23 Nov 2026) in Stations; New Chitose Airport
 (24 Nov 2026) in Airports and Sapporo (24 Nov 2026) in Stations; Miyajima (30 Nov 2026, the Hiroshima to Miyajima
 article) at the end of Stations, tagged Island Guide; Hiroshima Station (30 Nov 2026, w95) after it, with a plain
-dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no photo).
+dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no photo); Hakata Station (30 Nov 2026,
+w98) after it, with its title card public/images/hakata-station-card-680.webp (made by w98).
 Run from the repo root:  python3 tools/w59_shinjuku_station_card.py   (after w58, w68, w70 and w71 have built the articles)
 Idempotent: a card whose link is already on the page is skipped.
 Needs public/images/shinjuku-station-card-680.webp (crop of the PAKUTASO photo of the Shinjuku Ogado bridge) and
@@ -48,6 +49,11 @@ CARDS = [
      "Hiroshima Station Guide 2026: Shinkansen, Trams to the Peace Park, Airport Bus &amp; Lockers",
      "The tram inside the station to the Atomic Bomb Dome, Shinkansen times and the JR Pass, the airport bus from the Shinkansen side, luggage and the Peace Memorial Museum.",
      "November 30, 2026 &middot; 15 min read", "Hiroshima Station"),
+    ("hakata-station-guide", "hakata-station-card-680.webp",
+     "PackSmart title card: Hakata Station, with a yatai food stall",
+     "Hakata Station Guide 2026: Fukuoka Airport, Subway, Shinkansen, Lockers &amp; Yatai",
+     "Which gate, the subway and the cashless bus to Fukuoka Airport, Shinkansen times and the JR Pass, lockers by floor and the city's yatai rules.",
+     "November 30, 2026 &middot; 15 min read", "Hakata Station"),
 ]
 if not os.path.exists(PAGE):
     sys.exit("run this from the repo root (cannot find " + PAGE + ")")

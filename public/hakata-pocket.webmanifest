@@ -1,0 +1,31 @@
+{
+  "name": "Hakata Station Pocket Guide",
+  "short_name": "Hakata",
+  "description": "A simple Hakata Station helper that works offline: which gate, the subway to Fukuoka Airport, the Shinkansen, lockers and the yatai rules.",
+  "start_url": "/hakata-pocket",
+  "scope": "/hakata-pocket",
+  "display": "standalone",
+  "background_color": "#a33a2c",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/hakata-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/hakata-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/hakata-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
