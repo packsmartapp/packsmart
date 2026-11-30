@@ -47,6 +47,7 @@ It does NOT touch public/travel-essentials.html (the card comes from w59) or pub
 blog card; they are listed on Travel Essentials and the Japan hub).
 Aborts without writing anything if an expected anchor is missing.
 """
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import os, re, sys, json, html
 from urllib.parse import quote
 
@@ -921,7 +922,8 @@ head = "\n".join([
     "<body>",
     "\n".join(t[NAV0:NAV1 + 1]),
     "",
-    '    <div class="hero-blog" style="position:relative; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);">',   # no photo (as w70)
+    '    <div class="hero-blog has-scene" style="position:relative; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);">',   # no photo: a drawn scene (tools/hero_scene.py, 30 Nov 2026)
+    __import__("hero_scene").scene("tram"),
     "        <h1>%s</h1>" % esc(H1),
     '        <div class="meta">Station Guide • Japan · Published 30 Nov 2026 · __READ__ min read</div>',
     HERO_CTA,

@@ -113,7 +113,7 @@ class _Hero:
 
 
 def find_hero(page):
-    i = page.find('<div class="hero-blog"')
+    i = page.find('<div class="hero-blog')   # also "hero-blog has-scene", the drawn hero (30 Nov 2026)
     if i < 0:
         return None
     depth, pos = 0, i

@@ -43,6 +43,7 @@ What it does (idempotent):
   5. Adds the page to public/sitemap.xml (and moves the Japan guide's lastmod forward, never back).
 Aborts without writing anything if an expected anchor is missing.
 """
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import os, re, sys, json, html
 from urllib.parse import quote
 
@@ -798,7 +799,8 @@ head = "\n".join([
     "<body>",
     "\n".join(t[NAV0:NAV1 + 1]),
     "",
-    '    <div class="hero-blog" style="position:relative; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);">',   # no photo (as w70)
+    '    <div class="hero-blog has-scene" style="position:relative; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);">',   # no photo: a drawn scene (tools/hero_scene.py, 30 Nov 2026)
+    __import__("hero_scene").scene("shinkansen"),
     "        <h1>%s</h1>" % esc(H1),
     '        <div class="meta">Destination Guide • Japan · Published 30 Nov 2026 · __READ__ min read</div>',
     HERO_CTA,

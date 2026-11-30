@@ -147,6 +147,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w95_hiroshima_station_page.py` | w95: new page /blog/hiroshima-station-guide + offline /hiroshima-pocket (30 Nov 2026). The second guide beyond the |
 | `w96_osaka_to_hiroshima_page.py` | w96: new page /blog/osaka-to-hiroshima (30 Nov 2026). A route article for the searches "osaka to hiroshima" and |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
+| `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
