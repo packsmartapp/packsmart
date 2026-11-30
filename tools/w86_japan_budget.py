@@ -84,6 +84,13 @@ DATA = {
     "usj": {"a": 8400, "src": "Universal Studios Japan 1 Day Studio Pass: adult from 8,400 yen incl. tax; prices vary by date", "url": "https://www.usj.co.jp/web/en/us", "checked": "28 Nov 2026"},
     "shibuyasky": {"lo": 2700, "hi": 3400, "c": 1200, "src": "Shibuya Sky: 12 and over 2,700 yen before 15:00, 3,400 yen from 15:00 (web); children 1,200 yen at the counter on the day; under 6 free", "url": "https://www.shibuya-scramble-square.com/sky/", "checked": "28 Nov 2026"},
     "skytree": {"alo": 1800, "ahi": 3000, "clo": 900, "chi": 1500, "src": "Tokyo Skytree: 15 and over from 1,800 yen (Tembo Deck) to from 3,000 yen (both decks); 6 to 14 from 900 to 1,500 yen; 5 and under free", "url": "https://www.tokyo-skytree.jp/en/", "checked": "28 Nov 2026"},
+    # Miyajima day trip from Hiroshima (docs/research/miyajima-sources.md, all official, checked 30 Nov 2026): Hiroden
+    # tram line 2 both ways (flat 240 / 120 yen), the ferry both ways (JR or Matsudai, 200 / 100 yen each way), the
+    # visitor tax on the way in (100 yen, preschool children exempt), Itsukushima Shrine (300 / 200 high school /
+    # 100 yen), and the Miyajima Ropeway round trip as the optional top of the range (2,000 yen from 12, 1,000 yen).
+    "miyajima": {"tram": [240, 120], "ferry": [200, 100], "tax": 100, "shrine": [300, 200, 100], "rope": [2000, 1000],
+                 "src": "Hiroden tram line 2 240 yen (child 120) each way; ferry 200 yen (child 100) each way; Miyajima visitor tax 100 yen on the way in (preschool children exempt); Itsukushima Shrine 300 yen (high school 200, younger pupils 100); top of the range adds the Miyajima Ropeway round trip, 2,000 yen (12 and over) or 1,000 yen. The JR train from Hiroshima is faster (about 30 min) but its fare is not priced here",
+                 "url": "https://jr-miyajimaferry.co.jp/en/", "checked": "30 Nov 2026"},
     "ghibli": {"a": 1000, "t": 700, "c": 400, "i": 100, "src": "Ghibli Museum, Mitaka: 19 and over 1,000 yen, 13 to 18 700 yen, 7 to 12 400 yen, 4 to 6 100 yen, 3 and under free; advance reservation only", "url": "https://www.ghibli-museum.jp/en/", "checked": "28 Nov 2026"},
     # Toyota Rent a Car English price list (owner's screenshots, 28 Nov 2026; in JPY, 10% tax included; the special-period, holiday and season rows shown).
     # Compact C1 (Yaris, Vitz, Roomy): up to 24 hours 13,200-14,410, each extra 24 hours 11,660-12,650. C2 (Corolla, Aqua, Yaris): 16,500-17,930, extra 13,970-15,180.
@@ -668,7 +675,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 <script>
 (function(){
 var D=%%DATA%%,LK=%%LINKS%%,CH='%%CHECKED%%';
-var S={se:0,rm:2,ad:2,tn:0,ch:2,in:0,nt:9,nk:0,no:0,nh:0,tx:0,dn:0,ds:0,cr:0,cv:0,es:1,ins:1,tl:0,bl:0,hp:0,kn:0,fh:0,pv:0,su:0,sm:0,wf:0,lg:0,ic:0,us:0,sk:0,tr:0,gh:0,np:0,fi:0};var MAX={se:3,rm:10,ad:12,tn:10,ch:10,in:6,nt:30,nk:30,no:30,nh:30,tx:40,dn:10,ds:10,cr:30,cv:4,es:1,ins:1,tl:1,bl:1,hp:1,kn:1,fh:1,pv:1,su:1,sm:1,wf:1,lg:1,ic:1,us:5,sk:1,tr:1,gh:1,np:1,fi:1};
+var S={se:0,rm:2,ad:2,tn:0,ch:2,in:0,nt:9,nk:0,no:0,nh:0,tx:0,dn:0,ds:0,cr:0,cv:0,es:1,ins:1,tl:0,bl:0,hp:0,kn:0,fh:0,pv:0,su:0,sm:0,wf:0,lg:0,ic:0,us:0,sk:0,tr:0,gh:0,np:0,fi:0,mj:0};var MAX={se:3,rm:10,ad:12,tn:10,ch:10,in:6,nt:30,nk:30,no:30,nh:30,tx:40,dn:10,ds:10,cr:30,cv:4,es:1,ins:1,tl:1,bl:1,hp:1,kn:1,fh:1,pv:1,su:1,sm:1,wf:1,lg:1,ic:1,us:5,sk:1,tr:1,gh:1,np:1,fi:1,mj:1};
 var CUR='JPY',CURS={JPY:['¥',1,1],USD:['$',D.usdJpy,1],INR:['₹',D.inrJpy,10]};
 function y(n){var c=CURS[CUR],v=n/c[1];v=Math.round(v/c[2])*c[2];return c[0]+Math.round(v).toLocaleString('en-US');}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -753,7 +760,7 @@ arr.addEventListener('change',function(){if(FARE||fareKey)fareUI();});
 function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
 var SRC=[];function reg(o){if(o&&o.url&&!SRC.some(function(x){return x[1]===o.url;}))SRC.push([o.src||'',o.url]);return '';}
 function src(name,url){reg({src:name,url:url});return '<small>'+esc(name)+', checked '+CH+'</small>';}
-var LICON=[[/Luggage/,'bag','#e6faf5'],[/ICOCA/,'ticket','#e6efff'],[/teamLab/,'dots','#efe9ff'],[/Universal/,'globe','#e6efff'],[/Shibuya Sky/,'sky','#efe9ff'],[/Skytree/,'tower','#e6efff'],[/Ghibli/,'leaf','#e6faf5'],[/Nara/,'deer','#fff3c4'],[/Fushimi/,'torii','#ffe3e3'],[/Disney|theme park|Theme park/,'castle','#fff3c4'],[/Sanrio/,'bow','#ffe3ea'],[/Zoo/,'panda','#e6f6ea'],[/^Flights/,'plane','#e6efff'],[/^Hotel/,'bag','#fff3c4'],[/^Food/,'coffee','#fff3c4'],
+var LICON=[[/Miyajima/,'torii','#ffe3ea'],[/Luggage/,'bag','#e6faf5'],[/ICOCA/,'ticket','#e6efff'],[/teamLab/,'dots','#efe9ff'],[/Universal/,'globe','#e6efff'],[/Shibuya Sky/,'sky','#efe9ff'],[/Skytree/,'tower','#e6efff'],[/Ghibli/,'leaf','#e6faf5'],[/Nara/,'deer','#fff3c4'],[/Fushimi/,'torii','#ffe3e3'],[/Disney|theme park|Theme park/,'castle','#fff3c4'],[/Sanrio/,'bow','#ffe3ea'],[/Zoo/,'panda','#e6f6ea'],[/^Flights/,'plane','#e6efff'],[/^Hotel/,'bag','#fff3c4'],[/^Food/,'coffee','#fff3c4'],
  [/Shinkansen|Rail Pass/,'train','#e6efff'],[/Private car/,'van','#ffe3e3'],[/taxi × 2|Fixed-fare/,'taxi','#fff3c4'],[/Limousine|bus/i,'bus','#e6faf5'],[/Airport|subway|Keikyu|Children/,'train','#e6efff'],
  [/Taxi/,'taxi','#fff3c4'],[/Rental car/,'car','#ffe3e3'],[/Departure tax/,'receipt','#f4faf8'],[/eSIM/,'phone','#e6efff'],[/insurance/,'health','#e6faf5'],[/Hokkaido/,'mount','#e6efff']];
 function line(label,v,note){var links='',m=note&&note.match(/<a class="bkl"[\s\S]*?<\/a>/g);if(m)m.forEach(function(a){note=note.replace(a,'');links+=a;});
@@ -807,6 +814,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(S.sk){var k2=D.shibuyasky,sl2=k2.lo*ad+k2.c*ch,sh2=k2.hi*ad+k2.c*ch;lo+=sl2;hi+=sh2;G.exp+=line('Shibuya Sky: '+ad+' × '+y(k2.lo)+'–'+y(k2.hi)+(ch?', '+ch+' × '+y(k2.c):''),y(sl2)+'–'+y(sh2),'<small>'+esc(k2.src)+', checked '+k2.checked+reg(k2)+'</small>'+gyg('shibuya sky','shibuyasky'));}
  if(S.tr){var t2=D.skytree,tl2=t2.alo*ad+t2.clo*ch,th2=t2.ahi*ad+t2.chi*ch;lo+=tl2;hi+=th2;G.exp+=line('Tokyo Skytree: '+ad+' adult'+(ad>1?'s':'')+(ch?' + '+ch+' child'+(ch>1?'ren':''):''),y(tl2)+'–'+y(th2),'<small>'+esc(t2.src)+', checked '+t2.checked+'; teens 12 to 14 pay the child price'+reg(t2)+'</small>'+gyg('tokyo skytree','skytree'));}
  if(S.gh){var g2=D.ghibli,gl2=g2.a*S.ad+g2.t*tn+g2.c*ch,gh2=gl2+g2.i*inf;lo+=gl2;hi+=gh2;G.exp+=line('Ghibli Museum, Mitaka',y(gl2)+(gh2>gl2?'–'+y(gh2):''),'<small>'+esc(g2.src)+', checked '+g2.checked+reg(g2)+'</small>');}
+ if(S.mj){var mq=D.miyajima,mlo=S.ad*(2*mq.tram[0]+2*mq.ferry[0]+mq.tax+mq.shrine[0])+tn*(2*mq.tram[0]+2*mq.ferry[0]+mq.tax+mq.shrine[1])+ch*(2*mq.tram[1]+2*mq.ferry[1]+mq.tax+mq.shrine[2]),mhi=mlo+(S.ad+tn)*mq.rope[0]+ch*mq.rope[1];lo+=mlo;hi+=mhi;G.exp+=line('Miyajima day trip from Hiroshima (tram, ferry, visitor tax, shrine; ropeway optional)',y(mlo)+'–'+y(mhi),'<small>'+esc(mq.src)+', checked '+mq.checked+'</small> <a class="bkl" href="/miyajima-pocket?src=budget">Miyajima Pocket Guide →</a>');}
  if(S.np)G.exp+=line('Nara Park and its deer','Free','<small>the park is free; deer crackers are sold in the park</small>');
  if(S.fi)G.exp+=line('Fushimi Inari Taisha, Kyoto','Free','<small>the shrine and its gates are free to walk</small>');
  if(document.getElementById('zoo').value==='1'){var z=D.uenozoo,v=z.a*ad;sum+=v;G.exp+=line('Ueno Zoo: '+ad+' × '+y(z.a)+(ch||inf?' (children up to 6th grade free)':''),y(v),'<small>'+esc(z.src)+', checked '+z.checked+''+reg(z)+'</small>');}
@@ -1010,6 +1018,7 @@ var CARDS=[
  ['fun','fh','mount','#e6efff','Mt Fuji & Hakone day tour','A guided day from Tokyo, about 10 hours; Hakone ropeway ticket included',['Tokyo','Guided'],['kid','nocar'],'tours'],
  ['fun','pv','van','#fff3c4','Private car: Mt Fuji, Hakone or Nikko','Tokyo pick-up and an English-speaking driver for 5 or 10 hours; you plan the route',['Tokyo','Your route'],['kid'],'tours'],
  ['fun','kn','torii','#ffe3e3','Kyoto, Nara & Fushimi Inari day tour','A guided day from Osaka or Kyoto, about 11 hours',['Kyoto','Guided'],['kid','nocar'],'tours'],
+ ['fun','mj','torii','#ffe3ea','Miyajima day trip from Hiroshima','The floating torii: tram, ferry, the 100-yen visitor tax and the shrine; ropeway optional',['Hiroshima','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
  ['flight','flight','plane','#e6efff','Flights','Economy, return, for everyone',['Round trip'],[]],
  ['food','f:budget','onigiri','#f4faf8','Konbini & casual eats','Convenience stores, bakeries, ramen and gyudon',['Budget pick'],['budget','kid']],
  ['food','f:mid','coffee','#fff3c4','Cafés & family izakaya','A café lunch and an izakaya or family restaurant dinner',['Kid fav'],['kid']],
@@ -1059,6 +1068,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='tl'){var tn2=g.ad+g.ch;return {n:S.tl,label:'Group, rough guide',pr:[D.teamlab.lo*tn2,D.teamlab.hi*tn2]};}
  if(k==='sk')return {n:S.sk,label:'Group, web tickets',pr:[D.shibuyasky.lo*g.ad+D.shibuyasky.c*g.ch,D.shibuyasky.hi*g.ad+D.shibuyasky.c*g.ch]};
  if(k==='tr')return {n:S.tr,label:'Group, one deck or both',pr:[D.skytree.alo*g.ad+D.skytree.clo*g.ch,D.skytree.ahi*g.ad+D.skytree.chi*g.ch]};
+ if(k==='mj'){var mq=D.miyajima,ml=S.ad*(2*mq.tram[0]+2*mq.ferry[0]+mq.tax+mq.shrine[0])+g.tn*(2*mq.tram[0]+2*mq.ferry[0]+mq.tax+mq.shrine[1])+g.ch*(2*mq.tram[1]+2*mq.ferry[1]+mq.tax+mq.shrine[2]);return {n:S.mj,label:'Group, day trip',pr:[ml,ml+(S.ad+g.tn)*mq.rope[0]+g.ch*mq.rope[1]]};}
  if(k==='gh'){var gg=D.ghibli.a*S.ad+D.ghibli.t*g.tn+D.ghibli.c*g.ch;return {n:S.gh,label:'Group entry',pr:[gg,gg+D.ghibli.i*g.inf]};}
  if(k==='np'||k==='fi')return {n:S[k],label:'Entry',pr:null,note:'Free'};
  if(k==='zoo')return {n:$('zoo').value==='1'?1:0,label:'Group entry',pr:[D.uenozoo.a*g.ad,D.uenozoo.a*g.ad]};
@@ -1089,7 +1099,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
   flight:fr0&&fr0!=='own'?cityName(fr0)+' · economy return':'Choose your city',food:(FSN[$('fstyle').value]||'')+' · '+(nn0+1)+' days',fun:'Kid-friendly parks',
   car:S.cr?carCls()[1].replace(/ \(.*/,'')+' · '+S.cr+' day'+(S.cr>1?'s':''):'No car yet',move:'Arrival: '+(D.airport[arr.value]||{name:''}).name.replace(/ \(.*\)/,'')+' · '+({train:'Train',bus:'Bus',taxi:'Taxi',private:'Private car'}[KIND]||''),pre:'Before you fly',review:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent),book:'Estimate '+($('barv').getAttribute('data-full')||$('barv').textContent)}[TAB]||'';
  if($('psel'))$('psel').textContent=fr0&&fr0!=='own'?'Selected: '+cityName(fr0):'';
- var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips & tours','with a guide or a driver'],cars:['car','Pick your car','tap one, then set the days on it; up to 4 people a car, 6 a van']},lastG='';
+ var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips & tours','with a guide or a driver'],beyond:['torii','Beyond the Golden Route','further west, at your own pace'],cars:['car','Pick your car','tap one, then set the days on it; up to 4 people a car, 6 a van']},lastG='';
  var hok=TAB==='cities'&&S.nh&&!S.cr?'<div class="hokcar"><span aria-hidden="true">🚗</span><div><b>Exploring Hokkaido?</b><small>Lakes, ski towns and open country are far from the train lines; most visitors drive.</small></div><button type="button" data-hokcar="1">+ Add a rental car</button></div>':'';
  if(TAB==='flight')list=[];
  $('items').innerHTML=hok+(TAB==='flight'?flyCards():list.length?list.map(function(c){var st=state(c),k=c[1],on=st.n>0,gh='';if(c[8]&&c[8]!==lastG){lastG=c[8];var gn=GRPN[c[8]];gh='<h3 class="cgrp">'+ico(gn[0],'gi')+' '+gn[1]+' <small>'+gn[2]+'</small>'+(c[8]==='cars'&&LK.cars?'<a class="cgl" href="'+esc(LK.cars[1])+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-cars-pick" data-go="cars">Compare live prices (partner link) →</a>':'')+'</h3>';}
@@ -1149,7 +1159,7 @@ document.querySelector('.planner').addEventListener('click',function(e){var sb=e
 function rrows(){var g=ppl0(),out=[];CARDS.forEach(function(c){var st=state(c);if(!st.n||st.off||st.ppl||st.city)return;var k=c[1],per='';
   if(st.q&&st.pr&&st.n>1)per='('+rng(st.pr[0]/st.n,st.pr[1]/st.n)+' a '+st.unit+')';
   var right=st.q?'<div class="rq"><button type="button" data-act="'+(st.n>1?'dec':'rm')+'" data-k="'+k+'" aria-label="'+(st.n>1?'Fewer':'Remove')+'">'+(st.n>1?'−':'🗑')+'</button><b>'+st.n+'</b><button type="button" class="p" data-act="inc" data-k="'+k+'" aria-label="More">+</button></div>'
-   :(['sanrio','zoo','jr','es','ins','tl','bl','hp','kn','fh','pv','su','sm','wf','lg','ic','sk','tr','gh','np','fi'].indexOf(k)>=0)?'<div class="rq"><button type="button" data-act="rm" data-k="'+k+'" aria-label="Remove">🗑</button><b>1</b></div>'
+   :(['sanrio','zoo','jr','es','ins','tl','bl','hp','kn','fh','pv','su','sm','wf','lg','ic','sk','tr','gh','np','fi','mj'].indexOf(k)>=0)?'<div class="rq"><button type="button" data-act="rm" data-k="'+k+'" aria-label="Remove">🗑</button><b>1</b></div>'
    :st.fixed?'':'<button type="button" class="rch" data-tabgo="'+c[0]+'">Change</button>';
   out.push('<div class="rrow"><span class="ri" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</span><div class="rt"><h3>'+esc(c[4])+'</h3><div class="rp">'+(st.pr?rng(st.pr[0],st.pr[1]):'<small style="margin:0">'+esc(st.note||'not priced yet')+'</small>')+(per?'<small>'+per+'</small>':'')+'</div><div class="rs">'+esc(st.label||'')+'</div></div>'+right+'</div>');});
  $('rlist').innerHTML=out.join('');

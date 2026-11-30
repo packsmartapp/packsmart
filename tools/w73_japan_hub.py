@@ -832,6 +832,28 @@ def stations_html():
             + STEPS_ST + '</div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div></section>')
 
+# Beyond the Golden Route (owner, 30 Nov 2026): places past Tokyo, Kyoto and Osaka, starting with Miyajima, the first
+# guide built from the Keyword Planner research. Same station-ticket card as above; a line under it adds the day trip
+# to the trip cost calculator.
+BEYOND = [("miyajima", "宮島", "Near Hiroshima", "hiroshima-to-miyajima", "Hiroshima to Miyajima", "How do I get from Hiroshima to Miyajima?")]
+def beyond_html():
+    pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
+    out = []
+    for key, kanji, near, slug, guide, q in BEYOND:
+        g = pk[key]
+        out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">乗船券</span> · Ferry ticket</span></div>'
+                   '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
+                   '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button>'
+                   '<a class="jp-pass-read" href="/blog/%s">Full %s guide&nbsp;&rarr;</a></div>'
+                   '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
+                   '<div class="jp-pass-stub"><small><span lang="ja">桟橋</span> · PIER</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
+                   % (kanji, g["name"], near, g["blurb"], q, g["name"], slug, guide, stamp_of(key), key, key, g["name"]))
+    return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
+            '<h2 id="jpByT">Beyond the Golden Route</h2>'
+            '<p>Past Tokyo, Kyoto and Osaka, with the same offline Pocket Guides. Miyajima first, more to come.</p></div>'
+            '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
+            '<p class="jp-esim-line">🧾 Going to Miyajima? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add the day trip to your trip cost &rarr;</a></p></section>')
+
 LOWER_CSS = """
 .jp-sec{margin:0 0 2.4rem}.jp-sec-h{text-align:center;margin:0 0 1.1rem}
 .jp-sec-h h2{font-family:var(--font-display);font-size:2.2rem;margin:0;line-height:1.1}.jp-sec-h p{color:#5a6378;margin:.35rem auto 0;max-width:620px}
@@ -856,6 +878,7 @@ LOWER_CSS += """
 .jp-tk .jp-pass-stub{background:linear-gradient(135deg,#0f0f23,#26335c)}
 .jp-tk .jp-pass-stub a{background:#00C9A7;color:#0f0f23}
 @media (min-width:1500px){.jp-tks{grid-template-columns:repeat(3,1fr)}}
+#beyond .jp-passes{grid-template-columns:minmax(0,560px);justify-content:center}
 """
 HERO_CSS += LOWER_CSS
 
@@ -881,6 +904,7 @@ body = """<div class="page-wrapper">
     """ + plan_html() + """
     """ + passes_html() + """
     """ + stations_html() + """
+    """ + beyond_html() + """
 """ + "    " + pocket + """
     <div class="jp-two">
         """ + HOKKAIDO + """
