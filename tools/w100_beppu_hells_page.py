@@ -731,7 +731,7 @@ BODY = "\n\n".join([
     COSTS,
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown, '
-    'and our <a href="/blog/osaka-to-fukuoka">Osaka to Fukuoka guide</a> has the Shinkansen to Hakata.\n</div>',
+    'our <a href="/blog/osaka-to-fukuoka">Osaka to Fukuoka guide</a> has the Shinkansen to Hakata, and our <a href="/blog/nagasaki-day-trip">Nagasaki day trip guide</a> the other way from Hakata.\n</div>',
     share,
     faq_html(),
     CTA,
@@ -868,7 +868,7 @@ for _pid in ("gyg-beppu-hells", "gyg-beppu-hells-picks", "airalo-beppu-hells"):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")
-for _p in ("hakata-pocket.html", "blog/hakata-station-guide.html", "blog/osaka-to-fukuoka.html", "blog/japan-travel-packing-guide.html", "japan-budget.html"):
+for _p in ("hakata-pocket.html", "blog/hakata-station-guide.html", "blog/osaka-to-fukuoka.html", "blog/japan-travel-packing-guide.html", "blog/nagasaki-day-trip.html", "japan-budget.html"):
     if not os.path.isfile(os.path.join(PUB, _p)):
         die("linked page missing: public/" + _p)
 

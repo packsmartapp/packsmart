@@ -111,6 +111,9 @@ ARTICLES = {
     # 30 Nov 2026 (w100): Beppu Hells; the card sits after the hells, before the tickets (Hakata is where the Sonic starts)
     "beppu-hells": ("beppu-hells", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
                     "before", '<h2 id="tickets">'),
+    # 30 Nov 2026 (w101): Nagasaki day trip; the card sits after the train, before the passes
+    "nagasaki-day-trip": ("nagasaki-day-trip", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
+                          "before", '<h2 id="passes">'),
 }
 
 CSS = """<style id="pga-css">

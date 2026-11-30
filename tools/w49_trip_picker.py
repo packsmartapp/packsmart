@@ -99,6 +99,9 @@ PAGES = {
     # 30 Nov 2026 (w100): Beppu Hells, Fukuoka ticked (the Sonic starts at Hakata)
     "beppu-hells": dict(tag="beppu-hells", pre=["Fukuoka"],
                         title="Going to Beppu? Get the guides on your phone."),
+    # 30 Nov 2026 (w101): Nagasaki day trip, Fukuoka ticked (the train starts at Hakata)
+    "nagasaki-day-trip": dict(tag="nagasaki-day-trip", pre=["Fukuoka"],
+                              title="Going to Nagasaki? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

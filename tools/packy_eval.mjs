@@ -158,6 +158,17 @@ const CASES = [
   ['How do I get from Oita Airport to Beppu?', '', /Airliner|1,600 yen/],
   ['Is there a bus from Fukuoka to Beppu?', '', /Toyonokuni|3,250 yen/],
   ['How much is Takegawara Onsen?', '', /300 yen/],
+  // 30 Nov 2026: Nagasaki day trip (w101, docs/research/nagasaki-sources.md); the article's opening questions first
+  ['How do I get from Fukuoka to Nagasaki?', 'fukuoka', /Relay Kamome|Takeo-Onsen/],
+  ['Is there a day pass for the Nagasaki tram?', 'fukuoka', /600 yen|1-day ticket/],
+  ['How do I visit Gunkanjima?', 'fukuoka', /landing tour/i],
+  ['How much is the Nagasaki Atomic Bomb Museum?', '', /200 yen/],
+  ['Does the JR Pass cover the Kamome to Nagasaki?', '', /Nishi Kyushu Shinkansen|KAMOME/],
+  ['What is the last train from Nagasaki to Hakata?', '', /22:10|Kamome 66/],
+  ['How much is Glover Garden?', '', /1,300 yen/],
+  ['How do I get to the Mt Inasa night view?', '', /Ropeway/],
+  ['Is there a bus from Fukuoka to Nagasaki?', '', /Kyushu-go|2,900 yen/],
+  ['How do I get from Nagasaki Airport to Nagasaki Station?', '', /1,400 yen|limousine/i],
   ['How much is the Nozomi ticket from Shin-Osaka to Hakata with a JR Pass?', '', /4,960/],
 ];
 const verbose = process.argv.includes('-v');

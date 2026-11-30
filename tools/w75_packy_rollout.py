@@ -55,6 +55,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     # 30 Nov 2026: Osaka to Fukuoka (w99), the Fukuoka topic and its opening questions
     "blog/osaka-to-fukuoka.html": ("japan", "fukuoka", ' data-starters="fukuoka"'),
     "blog/beppu-hells.html": ("japan", "fukuoka", ' data-starters="beppu"'),   # 30 Nov 2026 (w100)
+    "blog/nagasaki-day-trip.html": ("japan", "fukuoka", ' data-starters="nagasaki"'),   # 30 Nov 2026 (w101)
 }
 
 import glob, re
