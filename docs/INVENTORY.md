@@ -153,6 +153,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w101_nagasaki_day_trip_page.py` | w101: new page /blog/nagasaki-day-trip (30 Nov 2026). An article for the searches "nagasaki day trip", "fukuoka to |
 | `w102_hiroshima_peace_park_page.py` | w102: new page /blog/hiroshima-peace-park (30 Nov 2026). An article for the search "hiroshima peace park" (owner's |
 | `w103_fukuoka_yatai_page.py` | w103: new page /blog/fukuoka-yatai (30 Nov 2026). An article for the search "fukuoka yatai" (owner's Keyword Planner |
+| `w104_gyg_placement_test.py` | w104: a placement test for the tours and tickets links on three Japan pages (owner, 30 Nov 2026: do links and boxes |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |

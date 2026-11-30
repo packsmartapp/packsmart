@@ -960,6 +960,57 @@ if(now>=Date.parse(ph[i][0]+Z)&&now<=Date.parse(ph[i][1]+E)){chip.textContent=ph
     <strong>Important:</strong> Japan's public buildings often have minimal heating in winter and aggressive air conditioning in summer. Always carry a cardigan or jacket indoors to stay comfortable in extreme temperature swings.
 </div>
 
+<div class="ps-gyg" data-ps-placement="gyg-japan">
+<style>
+.ps-gyg{margin:28px 0;font-family:"DM Sans",sans-serif}
+.ps-gyg-h{display:block;text-align:center;font-size:1.05rem;font-weight:700;color:#0f0f23;margin:0 0 4px}
+.ps-gyg-s{text-align:center;font-size:.85rem;color:#3f7f70;margin:0 0 14px}
+.ps-gyg-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}
+.ps-gyg-pills button{font:inherit;font-size:.85rem;font-weight:600;color:#0f0f23;background:#fff;border:1px solid #cdeee5;border-radius:999px;padding:7px 15px;cursor:pointer}
+.ps-gyg-pills button[aria-pressed="true"]{background:#e8faf6;border-color:#00c9a7}
+.ps-gyg-w{min-height:495px;margin-bottom:-30px}
+@media(max-width:600px){.ps-gyg-pills{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ps-gyg-pills::-webkit-scrollbar{display:none}.ps-gyg-pills button{flex:0 0 auto}.ps-gyg-w{min-height:772px;margin-bottom:0}}
+</style>
+<strong class="ps-gyg-h">Things to do in Japan</strong>
+<p class="ps-gyg-s ps-gyg-blurb">Temples, food walks and the night skyline.</p>
+<div class="ps-gyg-pills" role="group" aria-label="Choose a place in Japan"></div>
+<div class="ps-gyg-w"><div class="ps-gyg-slot" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-number-of-items="3" data-gyg-partner-id="D7IXONS"></div></div>
+<script>
+(function(){
+var root=document.currentScript.parentNode;
+var cities=[
+['Tokyo','695420,654876,1325373','Temples, food walks and the night skyline.'],
+['Kyoto','543724,659135,551173','Fushimi Inari, Gion at night and a tea ceremony.'],
+['Osaka','315237,1038691,1323946','Street food, the castle and a Dotonbori cruise.'],
+['Nara','744498,851858,899680','Free-roaming deer and easy day trips from Kyoto or Osaka.'],
+['Hiroshima','177477,614054,1056373','Peace Memorial Park and Miyajima\u2019s floating torii.'],
+['Mt Fuji','792363,668266,1226194','Lake Kawaguchi, Oishi Park and Hakone.']];
+var pills=root.querySelector('.ps-gyg-pills'),slot=root.querySelector('.ps-gyg-slot'),blurb=root.querySelector('.ps-gyg-blurb');
+var phone=window.matchMedia('(max-width:600px)'),cur=0,started=false;
+cities.forEach(function(c,i){
+var b=document.createElement('button');b.type='button';b.textContent=c[0];b.setAttribute('aria-pressed',i===0?'true':'false');
+b.addEventListener('click',function(){pick(i,true)});pills.appendChild(b);});
+function render(){
+var c=cities[cur],ids=c[1].split(',');
+slot.setAttribute('data-gyg-widget','activities');
+slot.setAttribute('data-gyg-number-of-items',phone.matches?'2':'3');
+slot.setAttribute('data-gyg-tour-ids',(phone.matches?ids.slice(0,2):ids).join(','));
+slot.setAttribute('data-gyg-cmp','packsmart-japan-'+c[0].toLowerCase().replace(/\s+/g,'-'));
+var t=0;(function go(){if(window.GYG&&window.GYG.refresh){window.GYG.refresh()}else if(t++<50){setTimeout(go,200)}})();}
+function label(){blurb.textContent=cities[cur][2]}
+label();
+function pick(i,user){
+cur=i;label();
+Array.prototype.forEach.call(pills.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+if(started)render();
+if(user&&window.gtag){gtag('event','gyg_city_select',{placement:'gyg-japan',city:cities[i][0]})}}
+function start(){if(started)return;started=true;render();var n=0;(function watch(){if(slot.querySelector('iframe'))return;if(++n>15){root.style.display='none';return}setTimeout(watch,1000)})()}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'400px 0px'});io.observe(root)}else{start()}
+if(phone.addEventListener){phone.addEventListener('change',function(){if(started)render()})}
+})();
+</script>
+</div>
+
 <h2 id="visa-entry">Visa and Entry: What Every Traveller Needs</h2>
 <p>Japan's entry rules depend on your passport, and they change, so check the official pages before you book. Checked 24 November 2026:</p>
 <ul>
@@ -1273,56 +1324,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <p class="ps-kd-f">Prices checked 14-18 Nov and they change by date. We may earn a commission, at no extra cost to you.</p>
 </div>
 
-<div class="ps-gyg" data-ps-placement="gyg-japan">
-<style>
-.ps-gyg{margin:28px 0;font-family:"DM Sans",sans-serif}
-.ps-gyg-h{display:block;text-align:center;font-size:1.05rem;font-weight:700;color:#0f0f23;margin:0 0 4px}
-.ps-gyg-s{text-align:center;font-size:.85rem;color:#3f7f70;margin:0 0 14px}
-.ps-gyg-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}
-.ps-gyg-pills button{font:inherit;font-size:.85rem;font-weight:600;color:#0f0f23;background:#fff;border:1px solid #cdeee5;border-radius:999px;padding:7px 15px;cursor:pointer}
-.ps-gyg-pills button[aria-pressed="true"]{background:#e8faf6;border-color:#00c9a7}
-.ps-gyg-w{min-height:495px;margin-bottom:-30px}
-@media(max-width:600px){.ps-gyg-pills{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ps-gyg-pills::-webkit-scrollbar{display:none}.ps-gyg-pills button{flex:0 0 auto}.ps-gyg-w{min-height:772px;margin-bottom:0}}
-</style>
-<strong class="ps-gyg-h">Things to do in Japan</strong>
-<p class="ps-gyg-s ps-gyg-blurb">Temples, food walks and the night skyline.</p>
-<div class="ps-gyg-pills" role="group" aria-label="Choose a place in Japan"></div>
-<div class="ps-gyg-w"><div class="ps-gyg-slot" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-number-of-items="3" data-gyg-partner-id="D7IXONS"></div></div>
-<script>
-(function(){
-var root=document.currentScript.parentNode;
-var cities=[
-['Tokyo','695420,654876,1325373','Temples, food walks and the night skyline.'],
-['Kyoto','543724,659135,551173','Fushimi Inari, Gion at night and a tea ceremony.'],
-['Osaka','315237,1038691,1323946','Street food, the castle and a Dotonbori cruise.'],
-['Nara','744498,851858,899680','Free-roaming deer and easy day trips from Kyoto or Osaka.'],
-['Hiroshima','177477,614054,1056373','Peace Memorial Park and Miyajima\u2019s floating torii.'],
-['Mt Fuji','792363,668266,1226194','Lake Kawaguchi, Oishi Park and Hakone.']];
-var pills=root.querySelector('.ps-gyg-pills'),slot=root.querySelector('.ps-gyg-slot'),blurb=root.querySelector('.ps-gyg-blurb');
-var phone=window.matchMedia('(max-width:600px)'),cur=0,started=false;
-cities.forEach(function(c,i){
-var b=document.createElement('button');b.type='button';b.textContent=c[0];b.setAttribute('aria-pressed',i===0?'true':'false');
-b.addEventListener('click',function(){pick(i,true)});pills.appendChild(b);});
-function render(){
-var c=cities[cur],ids=c[1].split(',');
-slot.setAttribute('data-gyg-widget','activities');
-slot.setAttribute('data-gyg-number-of-items',phone.matches?'2':'3');
-slot.setAttribute('data-gyg-tour-ids',(phone.matches?ids.slice(0,2):ids).join(','));
-slot.setAttribute('data-gyg-cmp','packsmart-japan-'+c[0].toLowerCase().replace(/\s+/g,'-'));
-var t=0;(function go(){if(window.GYG&&window.GYG.refresh){window.GYG.refresh()}else if(t++<50){setTimeout(go,200)}})();}
-function label(){blurb.textContent=cities[cur][2]}
-label();
-function pick(i,user){
-cur=i;label();
-Array.prototype.forEach.call(pills.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
-if(started)render();
-if(user&&window.gtag){gtag('event','gyg_city_select',{placement:'gyg-japan',city:cities[i][0]})}}
-function start(){if(started)return;started=true;render();var n=0;(function watch(){if(slot.querySelector('iframe'))return;if(++n>15){root.style.display='none';return}setTimeout(watch,1000)})()}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'400px 0px'});io.observe(root)}else{start()}
-if(phone.addEventListener){phone.addEventListener('change',function(){if(started)render()})}
-})();
-</script>
-</div>
+
 
 
 <h2 id="cultural-etiquette">Cultural Etiquette & Customs</h2>
@@ -1550,6 +1552,7 @@ if(phone.addEventListener){phone.addEventListener('change',function(){if(started
 
 <h2 id="food-guide">Food Guide: Local Dining Experiences in Japan</h2>
 <p>Japanese food culture is integral to your travel experience. Understanding restaurant types, ordering customs, and local specialties enhances every meal.</p>
+<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="gyg-japan-guide-test" style="text-align:left;font-size:.92rem;margin:14px 0 20px;background:#f0faf7;border-left:3px solid #00C9A7;padding:10px 14px;border-radius:0 8px 8px 0;font-family:'DM Sans',sans-serif;"><strong style="color:#0f0f23;">Eat with a local guide</strong> (partner link): <a href="https://www.getyourguide.com/s/?q=tokyo%20food%20tour&amp;partner_id=D7IXONS&amp;cmp=ps-test-japan-guide-1" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">Tokyo food tours</a> &middot; <a href="https://www.getyourguide.com/s/?q=osaka%20street%20food%20tour&amp;partner_id=D7IXONS&amp;cmp=ps-test-japan-guide-2" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">Osaka street food tours</a> &middot; <a href="https://www.getyourguide.com/s/?q=kyoto%20tea%20ceremony&amp;partner_id=D7IXONS&amp;cmp=ps-test-japan-guide-3" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">Kyoto tea ceremonies</a></p>
 
 <figure style="margin:28px 0;text-align:center;">
 <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&h=450&fit=crop&auto=format&q=75" alt="Japanese sushi and ramen spread" style="width:100%;border-radius:12px;object-fit:cover;" loading="lazy">
