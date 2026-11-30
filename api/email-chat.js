@@ -289,13 +289,13 @@ async function sendBudget(req, res, b, email, country, origin) {
   const yen = v => '¥' + v.toLocaleString('en-US');
   const total = yen(lo) + (hi > lo ? '–' + yen(hi).slice(1) : '');
   const ad = n('ad') + n('tn'), ch = n('ch'), inf = n('in'), ppl = ad + ch + inf;
-  const areas = [['nt', 'Tokyo'], ['nk', 'Kyoto'], ['no', 'Osaka'], ['nh', 'Hokkaido']].filter(a => n(a[0])).map(a => n(a[0]) + ' in ' + a[1]);
-  const nights = ['nt', 'nk', 'no', 'nh'].reduce((t, k) => t + n(k), 0);
+  const areas = [['nt', 'Tokyo'], ['nk', 'Kyoto'], ['no', 'Osaka'], ['nh', 'Hokkaido'], ['nf', 'Fukuoka']].filter(a => n(a[0])).map(a => n(a[0]) + ' in ' + a[1]);
+  const nights = ['nt', 'nk', 'no', 'nh', 'nf'].reduce((t, k) => t + n(k), 0);
   const who = [ad + ' adult' + (ad > 1 ? 's' : ''), ch ? ch + ' child' + (ch > 1 ? 'ren' : '') : '', inf ? inf + ' under 6' : ''].filter(Boolean).join(', ');
   const trip = who + ' · ' + nights + ' night' + (nights > 1 ? 's' : '') + (areas.length ? ' (' + areas.join(', ') + ')' : '');
   const kan = n('nk') + n('no'), jr = P.jr === '1';
-  const hk = ['nt', 'nk', 'no', 'nh'].filter(k => n(k)).map(k => 'hotels_' + k);
-  const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], n('nt') && kan && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
+  const hk = [...new Set(['nt', 'nk', 'no', 'nh', 'nf'].filter(k => n(k)).map(k => k === 'nf' ? 'hotels' : 'hotels_' + k))];   // no Fukuoka hotel link yet
+  const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], (n('nt') && kan || n('nf') && (n('nt') || kan)) && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
   const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map(l =>
     '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(l[1]) + '</div>' +
     '<a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a>' +
@@ -366,7 +366,7 @@ const ML_GROUPS = { japan: '205198435303818809' };   // "Japan · trip tips": jo
 // Packy's questions become a few topic tags here; the questions themselves are never stored or sent anywhere.
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],
-  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i],
+  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i],
   ['tokyo', /tokyo|shinjuku|ueno|shibuya/i], ['kyoto', /kyoto/i], ['osaka', /osaka|umeda|namba/i],
   ['kids', /\bkids?\b|child|children|family|disney|stroller|baby/i], ['ic_card', /suica|pasmo|icoca|ic card/i],
   ['luggage', /luggage|locker|baggage|suitcase/i], ['connectivity', /esim|\bsim\b|wi-?fi|data plan/i], ['money', /\batm\b|cash|yen|money|card payment/i]];
