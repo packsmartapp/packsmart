@@ -711,7 +711,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 <script>
 (function(){
 var D=%%DATA%%,LK=%%LINKS%%,CH='%%CHECKED%%';
-var S={se:0,rm:2,ad:2,tn:0,ch:2,in:0,nt:9,nk:0,no:0,nh:0,nf:0,tx:0,dn:0,ds:0,cr:0,cv:0,es:1,ins:1,tl:0,bl:0,hp:0,kn:0,fh:0,pv:0,su:0,sm:0,wf:0,lg:0,ic:0,us:0,sk:0,tr:0,gh:0,np:0,fi:0,mj:0,ns:0,bp:0,pk:0};var MAX={se:3,rm:10,ad:12,tn:10,ch:10,in:6,nt:30,nk:30,no:30,nh:30,nf:30,tx:40,dn:10,ds:10,cr:30,cv:4,es:1,ins:1,tl:1,bl:1,hp:1,kn:1,fh:1,pv:1,su:1,sm:1,wf:1,lg:1,ic:1,us:5,sk:1,tr:1,gh:1,np:1,fi:1,mj:1,ns:1,bp:1,pk:1};
+var S={se:0,rm:2,ad:2,tn:0,ch:2,in:0,nt:9,nk:0,no:0,nh:0,nf:0,tx:0,dn:0,ds:0,cr:0,cv:0,es:1,ins:1,tl:0,bl:0,hp:0,kn:0,fh:0,pv:0,su:0,sm:0,wf:0,lg:0,ic:0,us:0,sk:0,tr:0,gh:0,np:0,fi:0,mj:0,ns:0,bp:0,pk:0,yt:0};var MAX={se:3,rm:10,ad:12,tn:10,ch:10,in:6,nt:30,nk:30,no:30,nh:30,nf:30,tx:40,dn:10,ds:10,cr:30,cv:4,es:1,ins:1,tl:1,bl:1,hp:1,kn:1,fh:1,pv:1,su:1,sm:1,wf:1,lg:1,ic:1,us:5,sk:1,tr:1,gh:1,np:1,fi:1,mj:1,ns:1,bp:1,pk:1,yt:1};
 var CUR='JPY',CURS={JPY:['¥',1,1],USD:['$',D.usdJpy,1],INR:['₹',D.inrJpy,10]};
 function y(n){var c=CURS[CUR],v=n/c[1];v=Math.round(v/c[2])*c[2];return c[0]+Math.round(v).toLocaleString('en-US');}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -798,7 +798,7 @@ var SRC=[];function reg(o){if(o&&o.url&&!SRC.some(function(x){return x[1]===o.ur
 function src(name,url){reg({src:name,url:url});return '<small>'+esc(name)+', checked '+CH+'</small>';}
 var LICON=[[/Miyajima/,'torii','#ffe3ea'],[/Luggage/,'bag','#e6faf5'],[/ICOCA/,'ticket','#e6efff'],[/teamLab/,'dots','#efe9ff'],[/Universal/,'globe','#e6efff'],[/Shibuya Sky/,'sky','#efe9ff'],[/Skytree/,'tower','#e6efff'],[/Ghibli/,'leaf','#e6faf5'],[/Nara/,'deer','#fff3c4'],[/Fushimi/,'torii','#ffe3e3'],[/Disney|theme park|Theme park/,'castle','#fff3c4'],[/Sanrio/,'bow','#ffe3ea'],[/Zoo/,'panda','#e6f6ea'],[/^Flights/,'plane','#e6efff'],[/^Hotel/,'bag','#fff3c4'],[/^Food/,'coffee','#fff3c4'],
  [/Shinkansen|Rail Pass/,'train','#e6efff'],[/Private car/,'van','#ffe3e3'],[/taxi × 2|Fixed-fare/,'taxi','#fff3c4'],[/Limousine|bus/i,'bus','#e6faf5'],[/Airport|subway|Keikyu|Children/,'train','#e6efff'],
- [/Taxi/,'taxi','#fff3c4'],[/Rental car/,'car','#ffe3e3'],[/Departure tax/,'receipt','#f4faf8'],[/eSIM/,'phone','#e6efff'],[/insurance/,'health','#e6faf5'],[/Hokkaido/,'mount','#e6efff'],[/Fukuoka/,'lantern','#ffe3e3'],[/Nagasaki/,'train','#e6efff'],[/Beppu/,'onsen','#e6faf5'],[/Peace Memorial/,'crane','#e6efff']];
+ [/Taxi/,'taxi','#fff3c4'],[/Rental car/,'car','#ffe3e3'],[/Departure tax/,'receipt','#f4faf8'],[/eSIM/,'phone','#e6efff'],[/insurance/,'health','#e6faf5'],[/Hokkaido/,'mount','#e6efff'],[/Fukuoka/,'lantern','#ffe3e3'],[/Nagasaki/,'train','#e6efff'],[/Beppu/,'onsen','#e6faf5'],[/Peace Memorial/,'crane','#e6efff'],[/yatai/,'lantern','#ffe3e3']];
 function line(label,v,note){var links='',m=note&&note.match(/<a class="bkl"[\s\S]*?<\/a>/g);if(m)m.forEach(function(a){note=note.replace(a,'');links+=a;});
  var t=String(label).replace(/<[^>]+>/g,''),ic=LICON.filter(function(x){return x[0].test(t);})[0]||['receipt','receipt','#f4faf8'];
  return '<div class="ln"><span class="li" style="background:'+ic[2]+'" aria-hidden="true">'+((window.__ICON||{})[ic[1]]||'')+'</span><div class="l"><b class="lt">'+label+'</b><div class="lp">'+v+'</div>'+(note||'')+'</div>'+(links?'<div class="lk">'+links+'</div>':'')+'</div>';}
@@ -855,6 +855,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(S.ns){var nq=D.nagasaki,nlo=S.ad*nq.base[0]+tn*nq.base[1]+ch*nq.base[2],nhi=nlo+S.ad*nq.extra[0]+tn*nq.extra[1]+ch*nq.extra[2];lo+=nlo;hi+=nhi;G.exp+=line('Nagasaki day trip from Fukuoka (tram day ticket, Atomic Bomb Museum, Glover Garden; Dejima, Oura and the ropeway optional)',y(nlo)+'–'+y(nhi),'<small>'+esc(nq.src)+', checked '+nq.checked+'</small> <a class="bkl" href="/blog/nagasaki-day-trip?src=budget">Nagasaki day trip guide →</a>');}
  if(S.bp){var bq=D.beppu,blo=S.ad*bq.base[0]+tn*bq.base[1]+ch*bq.base[2],bhi=blo+S.ad*bq.extra[0]+tn*bq.extra[1]+ch*bq.extra[2];lo+=blo;hi+=bhi;G.exp+=line('Beppu day trip from Fukuoka (the seven hells, a day bus pass; Takegawara sand bath optional)',y(blo)+'–'+y(bhi),'<small>'+esc(bq.src)+', checked '+bq.checked+'</small> <a class="bkl" href="/blog/beppu-hells?src=budget">Beppu Hells guide →</a>');}
  if(S.pk){var pq=D.peacepark,plo=S.ad*pq.base[0]+tn*pq.base[1]+ch*pq.base[2],phi=plo+S.ad*pq.extra[0]+tn*pq.extra[1]+ch*pq.extra[2];lo+=plo;hi+=phi;G.exp+=line('Hiroshima Peace Memorial Park (tram there and back, the museum; audio guide and Orizuru Tower optional)',y(plo)+'–'+y(phi),'<small>'+esc(pq.src)+', checked '+pq.checked+'</small> <a class="bkl" href="/blog/hiroshima-peace-park?src=budget">Peace Memorial Park guide →</a>');}
+ if(S.yt)G.exp+=line('Fukuoka yatai night','In your food budget','<small>no official typical spend: each stall shows its prices on the menu (a city rule); bring cash, as some stalls take no cards; order a drink and a dish each</small> <a class="bkl" href="/blog/fukuoka-yatai?src=budget">Fukuoka yatai guide →</a>');
  if(S.np)G.exp+=line('Nara Park and its deer','Free','<small>the park is free; deer crackers are sold in the park</small>');
  if(S.fi)G.exp+=line('Fushimi Inari Taisha, Kyoto','Free','<small>the shrine and its gates are free to walk</small>');
  if(document.getElementById('zoo').value==='1'){var z=D.uenozoo,v=z.a*ad;sum+=v;G.exp+=line('Ueno Zoo: '+ad+' × '+y(z.a)+(ch||inf?' (children up to 6th grade free)':''),y(v),'<small>'+esc(z.src)+', checked '+z.checked+''+reg(z)+'</small>');}
@@ -927,7 +928,7 @@ document.getElementById('keep').addEventListener('click',function(e){var b=e.tar
  if(k==='pdf'){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true;});window.print();}
  if(k==='email'){em.hidden=!em.hidden;if(!em.hidden){try{var m=localStorage.getItem('packyEmail');if(m)document.getElementById('emaddr').value=m;}catch(x){}document.getElementById('emaddr').focus();}}});
 function post(body){return fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
-function topics(){var t=[];if(S.nt)t.push('tokyo');if(S.nk)t.push('kyoto');if(S.no)t.push('osaka');if(S.nh)t.push('hokkaido');if(S.nf)t.push('fukuoka');if(S.ns)t.push('nagasaki');if(S.bp)t.push('beppu');if(S.pk)t.push('hiroshima');if(S.ch||S.in||S.dn||S.ds)t.push('kids');if(document.getElementById('jr').value==='1')t.push('rail_pass');
+function topics(){var t=[];if(S.nt)t.push('tokyo');if(S.nk)t.push('kyoto');if(S.no)t.push('osaka');if(S.nh)t.push('hokkaido');if(S.nf)t.push('fukuoka');if(S.ns)t.push('nagasaki');if(S.bp)t.push('beppu');if(S.pk)t.push('hiroshima');if(S.yt)t.push('fukuoka');if(S.ch||S.in||S.dn||S.ds)t.push('kids');if(document.getElementById('jr').value==='1')t.push('rail_pass');
  if(S.nt&&(S.nk||S.no))t.push('shinkansen');t.push(document.getElementById('arr').value);return t;}
 emf.addEventListener('submit',function(e){e.preventDefault();var addr=document.getElementById('emaddr').value.trim(),btn=emf.querySelector('.send');emerr.hidden=true;btn.disabled=true;btn.textContent='Sending…';
  post({kind:'budget',country:'japan',email:addr,q:qs(),lo:TOT&&TOT.lo,hi:TOT&&TOT.hi}).then(function(j){btn.disabled=false;btn.textContent='Send';
@@ -1065,6 +1066,7 @@ var CARDS=[
  ['fun','kn','torii','#ffe3e3','Kyoto, Nara & Fushimi Inari day tour','A guided day from Osaka or Kyoto, about 11 hours',['Kyoto','Guided'],['kid','nocar'],'tours'],
  ['fun','pk','crane','#e6efff','Hiroshima Peace Memorial Park','The Peace Memorial Museum and the Atomic Bomb Dome, by tram from the station; the park and the Memorial Hall are free',['Hiroshima','Museum','Official prices'],['kid','nocar','budget'],'beyond'],
  ['fun','mj','torii','#ffe3ea','Miyajima day trip from Hiroshima','The floating torii: tram, ferry, the 100-yen visitor tax and the shrine; ropeway optional',['Hiroshima','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
+ ['fun','yt','lantern','#ffe3e3','Fukuoka yatai night','The food stalls by the river and in Tenjin, from about 18:30; paid from your food budget, cash',['Fukuoka','Evening','Food'],['nocar','budget'],'beyond'],
  ['fun','ns','train','#e6efff','Nagasaki day trip from Fukuoka','About 1 h 25 by train: tram day ticket, the Atomic Bomb Museum and Glover Garden; Dejima, Oura Cathedral and the night-view ropeway optional',['Fukuoka','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
  ['fun','bp','onsen','#e6faf5','Beppu day trip from Fukuoka','About 2 h by train: the seven hells on one ticket and a day bus pass; Takegawara Onsen\'s sand bath optional',['Fukuoka','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
  ['flight','flight','plane','#e6efff','Flights','Economy, return, for everyone',['Round trip'],[]],
@@ -1122,6 +1124,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='mj'){var mq=D.miyajima,ml=S.ad*(2*mq.tram[0]+2*mq.ferry[0]+mq.tax+mq.shrine[0])+g.tn*(2*mq.tram[0]+2*mq.ferry[0]+mq.tax+mq.shrine[1])+g.ch*(2*mq.tram[1]+2*mq.ferry[1]+mq.tax+mq.shrine[2]);return {n:S.mj,label:'Group, day trip',pr:[ml,ml+(S.ad+g.tn)*mq.rope[0]+g.ch*mq.rope[1]]};}
  if(k==='gh'){var gg=D.ghibli.a*S.ad+D.ghibli.t*g.tn+D.ghibli.c*g.ch;return {n:S.gh,label:'Group entry',pr:[gg,gg+D.ghibli.i*g.inf]};}
  if(k==='np'||k==='fi')return {n:S[k],label:'Entry',pr:null,note:'Free'};
+ if(k==='yt')return {n:S.yt,label:'An evening',pr:null,note:'In your food budget'};
  if(k==='zoo')return {n:$('zoo').value==='1'?1:0,label:'Group entry',pr:[D.uenozoo.a*g.ad,D.uenozoo.a*g.ad]};
  if(k==='jr'){var j=D.jrpass,v=j.a*g.ad+j.c*g.ch;return {n:$('jr').value==='1'?1:0,label:'7 days, group',pr:[v,v]};}
  if(k==='tx'){var t=Math.max(1,S.tx);return {n:S.tx,q:1,unit:'ride',label:S.tx?S.tx+' ride'+(S.tx>1?'s':''):'Per ride',pr:[D.taxi.lo*g.cars*t,D.taxi.hi*g.cars*t]};}
@@ -1210,7 +1213,7 @@ document.querySelector('.planner').addEventListener('click',function(e){var sb=e
 function rrows(){var g=ppl0(),out=[];CARDS.forEach(function(c){var st=state(c);if(!st.n||st.off||st.ppl||st.city)return;var k=c[1],per='';
   if(st.q&&st.pr&&st.n>1)per='('+rng(st.pr[0]/st.n,st.pr[1]/st.n)+' a '+st.unit+')';
   var right=st.q?'<div class="rq"><button type="button" data-act="'+(st.n>1?'dec':'rm')+'" data-k="'+k+'" aria-label="'+(st.n>1?'Fewer':'Remove')+'">'+(st.n>1?'−':'🗑')+'</button><b>'+st.n+'</b><button type="button" class="p" data-act="inc" data-k="'+k+'" aria-label="More">+</button></div>'
-   :(['sanrio','zoo','jr','es','ins','tl','bl','hp','kn','fh','pv','su','sm','wf','lg','ic','sk','tr','gh','np','fi','mj','ns','bp','pk'].indexOf(k)>=0)?'<div class="rq"><button type="button" data-act="rm" data-k="'+k+'" aria-label="Remove">🗑</button><b>1</b></div>'
+   :(['sanrio','zoo','jr','es','ins','tl','bl','hp','kn','fh','pv','su','sm','wf','lg','ic','sk','tr','gh','np','fi','mj','ns','bp','pk','yt'].indexOf(k)>=0)?'<div class="rq"><button type="button" data-act="rm" data-k="'+k+'" aria-label="Remove">🗑</button><b>1</b></div>'
    :st.fixed?'':'<button type="button" class="rch" data-tabgo="'+c[0]+'">Change</button>';
   out.push('<div class="rrow"><span class="ri" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</span><div class="rt"><h3>'+esc(c[4])+'</h3><div class="rp">'+(st.pr?rng(st.pr[0],st.pr[1]):'<small style="margin:0">'+esc(st.note||'not priced yet')+'</small>')+(per?'<small>'+per+'</small>':'')+'</div><div class="rs">'+esc(st.label||'')+'</div></div>'+right+'</div>');});
  $('rlist').innerHTML=out.join('');
