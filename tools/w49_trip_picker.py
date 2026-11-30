@@ -105,6 +105,9 @@ PAGES = {
     # 30 Nov 2026 (w102): Peace Memorial Park, Hiroshima ticked
     "hiroshima-peace-park": dict(tag="hiroshima-peace-park", pre=["Hiroshima"],
                                  title="Visiting Hiroshima? Get the guides on your phone."),
+    # 30 Nov 2026 (w103): Fukuoka yatai, Fukuoka ticked
+    "fukuoka-yatai": dict(tag="fukuoka-yatai", pre=["Fukuoka"],
+                          title="In Fukuoka? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

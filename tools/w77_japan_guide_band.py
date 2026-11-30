@@ -57,6 +57,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "beppu-hells": ("別府地獄めぐり", "Beppu Hells", "beyond"),   # 30 Nov 2026 (w100)
     "nagasaki-day-trip": ("長崎日帰り", "Nagasaki Day Trip", "beyond"),   # 30 Nov 2026 (w101)
     "hiroshima-peace-park": ("平和記念公園", "Peace Memorial Park", "beyond"),   # 30 Nov 2026 (w102)
+    "fukuoka-yatai": ("福岡の屋台", "Fukuoka Yatai", "beyond"),   # 30 Nov 2026 (w103)
 }
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),

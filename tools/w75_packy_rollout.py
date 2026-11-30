@@ -57,6 +57,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/beppu-hells.html": ("japan", "fukuoka", ' data-starters="beppu"'),   # 30 Nov 2026 (w100)
     "blog/nagasaki-day-trip.html": ("japan", "fukuoka", ' data-starters="nagasaki"'),   # 30 Nov 2026 (w101)
     "blog/hiroshima-peace-park.html": ("japan", "hiroshima", ' data-starters="peacepark"'),   # 30 Nov 2026 (w102)
+    "blog/fukuoka-yatai.html": ("japan", "fukuoka", ' data-starters="yatai"'),   # 30 Nov 2026 (w103)
 }
 
 import glob, re

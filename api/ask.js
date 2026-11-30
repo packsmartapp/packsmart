@@ -31,7 +31,9 @@ const GUIDES = [
   ['Hiroshima Peace Memorial Park guide', '/blog/hiroshima-peace-park', 'peace memorial park museum genbaku dome cenotaph cranes sadako orizuru'],
   ['Hiroshima Station guide', '/blog/hiroshima-station-guide', 'hiroshima hiroden minamoa limousine'],
   // 30 Nov 2026 (w98): place words only (no bare 'stall', 'subway', 'airport' or 'cash'), so other cities' questions keep their own guide
-  ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka yatai tenjin chikushi hayakaken nakasu nagahama nishitetsu kyushu kumamoto kagoshima'],
+  // 30 Nov 2026 (w103): the yatai guide before the station guide, so food stall questions get it
+  ['Fukuoka yatai guide', '/blog/fukuoka-yatai', 'yatai stall stalls nakasu nagahama oden yakiramen'],
+  ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka tenjin chikushi hayakaken nishitetsu kyushu kumamoto kagoshima'],
   // 30 Nov 2026 (w100): Beppu, before the eSIM entry; place words only
   ['Beppu Hells guide', '/blog/beppu-hells', 'beppu jigoku hells kannawa chinoike tatsumaki takegawara oita sonic'],
   ['Nagasaki day trip guide', '/blog/nagasaki-day-trip', 'nagasaki gunkanjima hashima glover oura dejima inasa kamome takeo'],
@@ -137,13 +139,16 @@ function search(q, n, topicWords) {
   // The Peace Park note (30 Nov 2026, w102): none unless the question or page is about Hiroshima, and none for a station,
   // airport, train or locker question either (its tram-stop and Dome pieces had pushed out the station note's answers).
   const peaceMax = hirOk ? (/station|airport|shinkansen|tourist information|locker/.test(qLow) ? 0 : 99) : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0;
+  // The yatai note (30 Nov 2026, w103): only when the question or page is about Fukuoka or yatai (it mentions drinks and
+  // parks, which had pulled it into general questions).
+  const yatMax = fukOk ? 99 : 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isBep = f === 'beppu', isNag = f === 'nagasaki';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }

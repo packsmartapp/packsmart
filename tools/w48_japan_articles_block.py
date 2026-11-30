@@ -117,6 +117,9 @@ ARTICLES = {
     # 30 Nov 2026 (w102): Peace Memorial Park; the card sits after the museum, before inside the museum
     "hiroshima-peace-park": ("hiroshima-peace-park", ["hiroshima", "miyajima"], "Visiting Hiroshima? Get the guides on your phone.", SUB_NEXT,
                              "before", '<h2 id="memorials">'),
+    # 30 Nov 2026 (w103): Fukuoka yatai; the card sits after the subway, before what to order
+    "fukuoka-yatai": ("fukuoka-yatai", ["hakata", "hiroshima"], "In Fukuoka? Get the guides on your phone.", SUB_NEXT,
+                      "before", '<h2 id="what-to-eat">'),
 }
 
 CSS = """<style id="pga-css">

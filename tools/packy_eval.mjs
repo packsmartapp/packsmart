@@ -178,6 +178,15 @@ const CASES = [
   ['Are there free guided tours of the Hiroshima Peace Park?', '', /Peace Volunteers|10:45/],
   ['How do I offer paper cranes at the Children\'s Peace Monument?', '', /paper cranes/i],
   ['Is the Hiroshima National Peace Memorial Hall free?', '', /Admission Fees Free|Free/],
+  // 30 Nov 2026: Fukuoka yatai (w103, docs/research/fukuoka-yatai-sources.md); the article's opening questions first
+  ['What time do the yatai in Fukuoka open?', 'fukuoka', /6:30 p\.m\.|18:30|6:00 p\.m\./],
+  ['How do I know which yatai are open tonight?', 'fukuoka', /LINE|FUKUOKA GUIDE/],
+  ['Do yatai take credit cards?', 'fukuoka', /cash/i],
+  ['What should I order at a yatai?', '', /oden|yakiramen|ramen/i],
+  ['Where are the yatai in Tenjin?', '', /Watanabe-dori|Showa-dori/],
+  ['How do I get to the Nagahama yatai?', '', /Akasaka/],
+  ['Can I bring children to a yatai?', '', /children/i],
+  ['Is there a toilet at a yatai?', '', /toilet|restroom/i],
   ['How much is the Nozomi ticket from Shin-Osaka to Hakata with a JR Pass?', '', /4,960/],
 ];
 const verbose = process.argv.includes('-v');

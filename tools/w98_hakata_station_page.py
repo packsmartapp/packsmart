@@ -693,6 +693,7 @@ SHINKANSEN = """<h2 id="shinkansen">The Shinkansen and limited expresses</h2>
 """ + sources(["jrktt", "jrproute", "jrpveh", "jrpnozomi", "jrwoneway", "jrwkh", "jrmap", "gfto"], "Times were read for one weekday: check the timetable for your train.")
 
 YATAI = """<h2 id="yatai">Yatai: Fukuoka&rsquo;s food stalls</h2>
+<p>The full step-by-step, what to order and the subway to each area are in our <a href="/blog/fukuoka-yatai">Fukuoka yatai guide</a>; the short version for the station is below.</p>
 <p>Fukuoka City counts about 100 yatai, open-air food stalls on roads and in parks, and says Fukuoka has the most of any city in Japan. The city sets rules for them, and some of those rules help you as a guest.</p>
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Area</th><th>What to expect</th></tr></thead>
