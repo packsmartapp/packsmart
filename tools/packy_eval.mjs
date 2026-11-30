@@ -121,6 +121,14 @@ const CASES = [
   ['How much is the tram in Hiroshima?', '', /240 yen/],
   ['Where is the tourist information office at Hiroshima Station?', '', /261-1877/],
   ['What time is the last Shinkansen from Hiroshima to Tokyo?', '', /20:02/],
+  // 30 Nov 2026: Osaka to Hiroshima (w96, the "Osaka to Hiroshima by Shinkansen" section of hiroshima-sources.md); the article uses the hiroshima topic
+  ['How long is the Shinkansen from Osaka to Hiroshima?', 'hiroshima', /1 hour 30 minutes|1 h 26 min/],
+  ['Can I use the JR Pass on the Nozomi to Hiroshima?', 'hiroshima', /NOZOMI MIZUHO Ticket/],
+  ['What is the last train from Hiroshima to Osaka?', 'hiroshima', /22:12|21:59/],
+  ['Can I do Hiroshima as a day trip from Osaka?', 'hiroshima', /Shin-Osaka/],
+  ['How much is the Nozomi ticket from Shin-Osaka to Hiroshima with a JR Pass?', '', /4,170/],
+  ['Does the Kansai-Hiroshima Area Pass cover the Shinkansen?', '', /Kansai-Hiroshima Area Pass/],
+  ['What is the last train from Hiroshima to Osaka with a JR Pass?', '', /Hikari 682|21:59/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

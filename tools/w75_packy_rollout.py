@@ -48,6 +48,8 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/hiroshima-to-miyajima.html": ("japan", "miyajima", ' data-starters="miyajima"'),
     # 30 Nov 2026: the Hiroshima Station guide (w95); its opening questions come from its topic
     "blog/hiroshima-station-guide.html": ("japan", "hiroshima", ""),
+    # 30 Nov 2026: Osaka to Hiroshima (w96), the Hiroshima topic and its opening questions
+    "blog/osaka-to-hiroshima.html": ("japan", "hiroshima", ' data-starters="hiroshima"'),
 }
 
 import glob, re

@@ -324,7 +324,7 @@ export default [
 },
 {
 "t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Shinkansen from Hiroshima (JR Central timetable, Japan Rail Pass, JR West, read 30 Nov 2026)",
-"x": "- That ticket: \"Please purchase an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket each time you use a 'NOZOMI' or\n  'MIZUHO' train.\" Tokyo - Hiroshima 6,500 yen, Shin-Osaka - Hakata 4,960 yen (\"Tax included\"); sold \"From one month\n  prior to the day of boarding the train to the day of boarding the train\" at \"Reserved seat ticket machines at JR\n  stations, JR ticket offices (Midori-no-madoguchi), Travel Centers and some travel agencies\". \"There are limits to\n  the number of reserved seats ... Tickets may not be available even when there are open seats.\" \"The valid period\n  will be one day.\"",
+"x": "- That ticket: \"Please purchase an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket each time you use a 'NOZOMI' or\n  'MIZUHO' train.\" Tokyo - Hiroshima 6,500 yen, Shin-Osaka - Hakata 4,960 yen (\"Tax included\"); Shin-Osaka - Hiroshima\n  4,170 yen (from the all-sections table, added 30 Nov 2026: see \"Osaka to Hiroshima\" below); sold \"From one month\n  prior to the day of boarding the train to the day of boarding the train\" at \"Reserved seat ticket machines at JR\n  stations, JR ticket offices (Midori-no-madoguchi), Travel Centers and some travel agencies\". \"There are limits to\n  the number of reserved seats ... Tickets may not be available even when there are open seats.\" \"The valid period\n  will be one day.\"",
 "u": []
 },
 {
@@ -401,6 +401,43 @@ export default [
 {
 "t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Lost property and help (Hiroden, JR West, Hiroshima Peace Memorial Museum, read 30 Nov 2026)",
 "x": "- Tourist information phone: South Exit centre +81-(0)82-261-1877 (9:00 to 17:30).",
+"u": []
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
+"x": "Sources: https://japanrailpass.net/en/use/special-ticket/ and its \"Prices for all sections\" table,\nhttps://japanrailpass.net/assets/pdf/special-ticket/en/price_for_all_sections_new.pdf ; JR Central \"Shinkansen Timetable\n2026.3.14-\" east bound, https://global.jr-central.co.jp/en/info/timetable/ (PDF\nhttps://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_east_bound2603.pdf , page 8, read from the image);\nhttps://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/ ;\nhttps://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/ ;\nhttps://osaka-info.jp/en/information/to-osaka/ (added for the Osaka to Hiroshima article, w96)",
+"u": [
+"https://japanrailpass.net/en/use/special-ticket/",
+"https://japanrailpass.net/assets/pdf/special-ticket/en/price_for_all_sections_new.pdf",
+"https://global.jr-central.co.jp/en/info/timetable/",
+"https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_east_bound2603.pdf",
+"https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/",
+"https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/"
+]
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
+"x": "- Time: Osaka's tourism bureau gives Hiroshima to Shin-Osaka \"Shinkansen (1 hour 30 minutes)\". JR Central's timetable\n  examples (Shinkansen section above): Nozomi 101, Shin-Osaka 7:11 to Hiroshima 8:37 (1 h 26 min.); Mizuho 601 6:00 to\n  7:26; Sakura 741 6:25 to 7:58; Hikari 731 7:34 to 9:05.\n- Shin-Osaka and Osaka Station (Osaka bureau): \"If you use the Shinkansen, the terminal is Shin-Osaka. Osaka Station is\n  the key station for accessing the city, and JR and Osaka Metro run frequently between Shin-Osaka Station and Osaka\n  Station every 5 to 10 minutes.\"\n- Nozomi ticket price from Shin-Osaka to Hiroshima with a JR Pass: the [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO\n  Ticket, Shin-Osaka - Hiroshima, costs adult 4,170 yen, child 2,080 yen (the \"Prices for all sections\" table;\n  Shin-Osaka column, Hiroshima row).",
+"u": []
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
+"x": "- NOZOMI MIZUHO Ticket rules (same page and table): \"Tax included. The same prices apply to Green Car tickets, reserved seat tickets in an ordinary car and non-reserved seat tickets in an ordinary car.\n  ※This ticket cannot be used on sections where the \"Nozomi\" or \"Mizuho\" train does not stop.\" The page: \"When the user\n  gets off the train at a station that is before the destination, the ticket will become invalid for the remaining\n  section.\" \"When purchasing a ticket for a non-reserved seat in an Ordinary car, be sure to confirm if the train has any\n  non-reserved seats.\" \"Tickets for children are also available for purchase.\" \"Tickets for Green cars and reserved\n  seats in standard cars may be changed once only to the same type of car/seat before the reserved train leaves the\n  departure station.\" Refund before travel: the price minus 340 yen (Green and reserved) or 220 yen (non-reserved);\n  \"After the start of travel ... No refund will be granted.\" \"All seats on the \"NOZOMI\" trains will be reserved seats\n  during peak periods.\"",
+"u": []
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
+"x": "- Last trains from Hiroshima back to Osaka (Shin-Osaka), including the last train with a JR Pass (east bound timetable,\n  page 8, the last page): Sakura 772, Hiroshima 21:25, Shin-Osaka 22:53; Hikari 682, Hiroshima 21:59, Okayama 22:41,\n  Shin-Kobe 23:19, Shin-Osaka 23:32 (the last train to Osaka that the Japan Rail Pass (JR Pass) covers without the extra\n  ticket); Mizuho 614, Hiroshima 22:12, Shin-Osaka 23:37 (the last train of all). Kodama 972 leaves Hiroshima 21:42\n  but terminates at Okayama (22:44). No \"Days of running\" note is printed for these trains; JR Central: \"this is a basic timetable and not all trains are listed\".\n- The same page shows the Kodama as the slowest: Kodama 972 takes 62 minutes from Hiroshima to Okayama, Hikari 682\n  42 minutes. JNTO: on the Tokaido-Sanyo line \"The Nozomi ... stops at fewer stations\" (basics note).",
+"u": []
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
+"x": "- Kansai-Hiroshima Area Pass (re-read 30 Nov 2026): \"Get unlimited rides from Kansai to Hiroshima! It also includes the\n  use of JR West Miyajima Ferry for Miyajima Island!\" 5-day 17,000 yen adult, 8,500 yen child, \"* Prices are subject to\n  change.\" and \"Displayed information (including prices) is current as of August 1, 2024\". Valid trains: \"Reserved seats\n  on Bullet Train \"SANYO SHINKANSEN\" (Shin-Osaka⇔Hiroshima)\"; its table marks ordinary reserved (*2) and non-reserved (*3)\n  seats on the Sanyo Shinkansen between Shin-Osaka and Hiroshima as valid, and Green cars as \"Additional separate tickets\n  are required\" (*1). \"*2 When using reserved seating, make sure to reserve seats in advance before boarding.\" \"*3\n  Non-reserved seating is not available on trains with exclusively reserved seats.\" The page does not name Nozomi,\n  Mizuho, Sakura, Hikari or Kodama. Bought from a travel agency outside Japan (exchange order), through JR-WEST ONLINE\n  TRAIN RESERVATION (credit card; \"Reservations are accepted ... from one month before boarding\") or from a travel\n  agency in Japan; \"A passport with an IC chip is required to receive a pass from a ticket vending machine.\" \"A rail\n  pass is valid for consecutive days.\" Also valid: JR West conventional lines in the area, the HARUKA limited express\n  and the \"JR West Miyajima Ferry (Miyajimaguchi⇔Miyajima)\" (the 100-yen visitor tax is paid separately).",
+"u": []
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
+"x": "- JR West SANYO-SHINKANSEN One-way Ticket (discounted, foreign visitors with \"Temporary Visitor\" status): Osaka City to\n  Hiroshima City 7,900 yen adult, 3,950 yen child; ordinary car, reserved or non-reserved. Bought only as an E-TICKET\n  from \"select overseas travel agencies\": \"The \"Discounted One-way Ticket\" is not available for purchase within Japan.\"",
 "u": []
 },
 {

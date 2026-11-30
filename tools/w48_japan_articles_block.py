@@ -99,6 +99,9 @@ ARTICLES = {
     # 30 Nov 2026 (w95): the Hiroshima Station guide; the card sits after the quick answer, before the station layout
     "hiroshima-station-guide": ("hiroshima-station", ["miyajima", "osaka"], "Heading on from Hiroshima? Get the next guides on your phone.", SUB_NEXT,
                                 "before", '<h2 id="layout">', ["hiroshima"]),
+    # 30 Nov 2026 (w96): Osaka to Hiroshima; the card sits after the quick answer, before the trains
+    "osaka-to-hiroshima": ("osaka-hiroshima", ["hiroshima", "miyajima"], "Going to Hiroshima? Get the guides on your phone.", SUB_NEXT,
+                           "before", '<h2 id="trains">'),
 }
 
 CSS = """<style id="pga-css">

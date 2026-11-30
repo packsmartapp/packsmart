@@ -87,6 +87,9 @@ PAGES = {
                                   title="Heading on from Hiroshima? Get the next guides on your phone."),
     "hiroshima-station-guide": dict(tag="hiroshima-station", pre=["Hiroshima", "Osaka"], exclude=["hiroshima"],
                                     title="Heading on from Hiroshima? Get the next guides on your phone."),
+    # 30 Nov 2026 (w96): Osaka to Hiroshima, both ends ticked
+    "osaka-to-hiroshima": dict(tag="osaka-hiroshima", pre=["Osaka", "Hiroshima"],
+                               title="Going from Osaka to Hiroshima? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

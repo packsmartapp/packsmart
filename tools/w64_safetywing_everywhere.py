@@ -28,6 +28,7 @@ TARGETS = [
     "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide",
     "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
     "new-chitose-airport-guide", "sapporo-station-guide", "hiroshima-to-miyajima", "hiroshima-station-guide",
+    "osaka-to-hiroshima",   # 30 Nov 2026 (w96)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]
