@@ -130,9 +130,15 @@
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // no outbound links except our own pages and affiliate partners (owner, 30 Nov 2026; tools/w97_no_outbound_links.py):
+  // an answer's link to an official source shows as its name, in plain text
+  var LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com)(\/|$)/i;
+  function linkable(u) { return /^\/(?!\/)/.test(u) ? 'own' : /^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i.test(u) ? 'own' : LINK_PARTNER.test(u) ? 'partner' : ''; }
   function fmt(t) {
     var h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, function (m, x, u) {
-      return '<a href="' + u + '"' + (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + x + '</a>';
+      var k = linkable(u);
+      if (!k) return x;
+      return '<a href="' + u + '"' + (k === 'partner' ? ' target="_blank" rel="nofollow noopener sponsored"' : '') + '>' + x + '</a>';
     });
     var out = '', list = false;
     h.split(/\n+/).forEach(function (l) {
@@ -187,7 +193,7 @@
       // SafetyWing's reward code under its button (tools/w88_safetywing_reward_code.py, api/_offers.js SW_REWARD)
       (/safetywing\.com/.test(o.url) ? '<p class="pk-swcode">🎁 Code <b>PACKSMART26</b>: 8 weeks of electronics theft cover free with a new Essential plan. Enter it via a pink camera on the Nomad Insurance page before signing up. New members only; it then renews as a paid add-on.</p>' : '');
   }
-  // order under an answer: the booking button, then the official sources, small and last (they open in a new tab)
+  // order under an answer: the booking button, then the official sources, small and last (named, not linked)
   function splitSrc(a) { var m = String(a || '').match(/\n?[ \t]*\**Sources?:\**[ \t]*(.+)\s*$/i); return m ? [a.slice(0, m.index).trim(), m[1]] : [a, '']; }
   function answerHtml(a, guide, offer) {
     var p = splitSrc(a);

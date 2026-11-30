@@ -267,8 +267,11 @@ ASK = """<!-- ask-japan-slot -->
 (function(){
 var f=document.getElementById('askForm'),q=document.getElementById('askQ'),b=document.getElementById('askBtn'),out=document.getElementById('askOut');
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+// no outbound links except our own pages and affiliate partners (owner, 30 Nov 2026; tools/w97_no_outbound_links.py)
+var LINK_PARTNER=/^https:\\/\\/(([a-z0-9-]+\\.)?tpx\\.li|([a-z0-9-]+\\.)?tpo\\.lu|tp\\.media|(www\\.)?getyourguide\\.com|([a-z0-9-]+\\.)?safetywing\\.com|(www\\.)?japan-bullettrain\\.com|p\\.sakuramobile\\.jp|(www\\.)?trip\\.com|(www\\.)?welcomepickups\\.com|(www\\.)?tourradar\\.com)(\\/|$)/i;
+function linkable(u){return /^\\/(?!\\/)/.test(u)?'own':/^https:\\/\\/((www|book)\\.)?packsmartapp\\.com(\\/|$)/i.test(u)?'own':LINK_PARTNER.test(u)?'partner':'';}
 function fmt(t){
-  var h=esc(t).replace(/\\*\\*([^*]+)\\*\\*/g,'<b>$1</b>').replace(/\\[([^\\]]+)\\]\\(((?:https?:\\/\\/|\\/)[^\\s)]+)\\)/g,function(m,x,u){var ext=/^https?:/.test(u);return '<a href="'+u+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+x+'</a>';});
+  var h=esc(t).replace(/\\*\\*([^*]+)\\*\\*/g,'<b>$1</b>').replace(/\\[([^\\]]+)\\]\\(((?:https?:\\/\\/|\\/)[^\\s)]+)\\)/g,function(m,x,u){var k=linkable(u);if(!k)return x;return '<a href="'+u+'"'+(k==='partner'?' target="_blank" rel="nofollow noopener sponsored"':'')+'>'+x+'</a>';});
   var lines=h.split(/\\n+/),html='',inList=false;
   lines.forEach(function(l){var m=l.match(/^\\s*[-*\\u2022]\\s+(.*)/);if(m){if(!inList){html+='<ul>';inList=true;}html+='<li>'+m[1]+'</li>';}else{if(inList){html+='</ul>';inList=false;}if(l.trim())html+='<p>'+l+'</p>';}});
   return html+(inList?'</ul>':'');

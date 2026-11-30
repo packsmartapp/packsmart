@@ -539,7 +539,6 @@ a.num .ni svg{width:34px;height:34px;display:block}
   var GUIDE='https://www.packsmartapp.com/blog/hiroshima-station-guide';
   function more(a){ return '<p class="sm"><a href="'+GUIDE+a+'">More in the full guide</a> (needs internet)</p>'; }
   function src(t){ return '<p class="sm">Source: '+t+', checked 30 November 2026.</p>'; }
-  var JRC='https://global.jr-central.co.jp/en/info/timetable/', JRMAP='https://www.westjr.co.jp/global/en/timetable/pdf/station_hiroshima.pdf', PMWEB='https://hpmmuseum.jp/modules/news/index.php?action=PageView&page_id=601&lang=eng';
   /* Trams tab */
   function domeHTML(){
     return '<p class="n2">Tram <b>line 2</b> (towards Hiroden-miyajima-guchi) or <b>line 6</b> (towards Eba) to <b>Genbaku Dome-mae</b>: about 15 to 20 min. 240 yen.</p>'
@@ -586,7 +585,7 @@ a.num .ni svg{width:34px;height:34px;display:block}
       +'<li><b>Closed</b> 30 and 31 Dec, and 15 to 20 Feb 2027.</li>'
       +'<li>Entry may be held back when it is crowded, even with a WEB ticket.</li>'
       +'<li>Tel. <a href="tel:+81822414004">082-241-4004</a>.</li></ul>'
-      +'<p><a class="tidebtn" href="'+PMWEB+'" target="_blank" rel="noopener">The museum&rsquo;s WEB ticket times (needs internet)</a></p>'
+      +'<p class="sm">WEB ticket times are on the museum&rsquo;s own site.</p>'
       +src('the Hiroshima Peace Memorial Museum')+more('#museum');
   }
   /* Trains tab */
@@ -596,7 +595,6 @@ a.num .ni svg{width:34px;height:34px;display:block}
       +'<li><b>To Hakata:</b> first 6:05 (Kodama, about 7:33), first Mizuho 7:26. Last 22:45 (about 23:51).</li>'
       +'<li><b>Into Hiroshima:</b> the last Nozomi from Tokyo leaves about 20:00 and arrives about 23:54.</li>'
       +'<li>Read from JR Central&rsquo;s basic timetable, which does not list every train. Check before you rely on a time.</li></ul>'
-      +'<p><a class="tidebtn" href="'+JRC+'" target="_blank" rel="noopener">The official timetable (needs internet)</a></p>'
       +src('JR Central')+more('#shinkansen');
   }
   function jrpHTML(){
@@ -617,7 +615,6 @@ a.num .ni svg{width:34px;height:34px;display:block}
       +'<li><b>1F:</b> local JR tracks 1 to 9, the North gate; on the north side the airport bus and the tour bus.</li>'
       +'<li><b>B1F:</b> underground walkways, the South gate (IC cards only).</li>'
       +'<li>The station is being rebuilt: JR&rsquo;s map (as of 5 June 2026) warns the layout has changed a lot. Follow the signs.</li></ul>'
-      +'<p><a class="tidebtn" href="'+JRMAP+'" target="_blank" rel="noopener">JR&rsquo;s station map, PDF (needs internet)</a></p>'
       +src('JR West')+more('#layout');
   }
   function miyaHTML(){

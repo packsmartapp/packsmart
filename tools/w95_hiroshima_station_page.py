@@ -469,7 +469,7 @@ QUICK = """<div class="ps-card" id="quick">
 
 LAYOUT = """<h2 id="layout">The station: which floor, which side</h2>
 <div class="ps-warn"><strong class="h">The station is being rebuilt</strong>
-<p>JR West&rsquo;s station map is dated &ldquo;As of June 5 2026&rdquo; and warns: &ldquo;Some parts of the station layout have significantly changed as we are currently undergoing renovations.&rdquo; Several areas are marked &ldquo;Under construction&rdquo;. Hiroshima City expects the south side to be finished in spring 2029. Follow the signs on the day, and open __JRMAP__ before you go.</p></div>
+<p>JR West&rsquo;s station map is dated &ldquo;As of June 5 2026&rdquo; and warns: &ldquo;Some parts of the station layout have significantly changed as we are currently undergoing renovations.&rdquo; Several areas are marked &ldquo;Under construction&rdquo;. Hiroshima City expects the south side to be finished in spring 2029. Follow the signs on the day, and check __JRMAP__ before you go.</p></div>
 <p>Hiroshima Station has two sides. The <strong>Shinkansen side</strong> is the north side (the Shinkansen Exit, <em>Shinkansen-guchi</em>): the airport bus and the sightseeing loop bus leave from here. The <strong>city side</strong> is the south side, towards the city centre and the Peace Park: the South Exit, the new station building <strong>minamoa</strong> and, since 2025, the tram on the 2nd floor.</p>
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Floor</th><th>What is there</th></tr></thead>
@@ -484,7 +484,7 @@ LAYOUT = """<h2 id="layout">The station: which floor, which side</h2>
 <li><strong>On JR&rsquo;s map:</strong> the JR ticket office (Midori-no-madoguchi), ticket machines, the fare adjustment office, Information, Lost &amp; Found, the baggage room, coin lockers, toilets and wheelchair-accessible toilets, lifts, escalators, AEDs and free Wi-Fi points. The map shows where they are, but no hours, sizes or prices.</li>
 <li><strong>Still to come</strong> (Hiroshima City): a 2F square on the south side from spring 2028, and the 1F south bus and taxi plaza in full in spring 2029.</li>
 </ul>
-""".replace("__JRMAP__", ext("jrmap", "JR&rsquo;s station map (PDF)")) + sources(["jrmap", "jrtt", "city25a", "city25b"], "The layout is changing, so follow the signs on the day.")
+""".replace("__JRMAP__", ext("jrmap", "JR West&rsquo;s station map")) + sources(["jrmap", "jrtt", "city25a", "city25b"], "The layout is changing, so follow the signs on the day.")
 
 TRAMS = """<h2 id="trams">Trams to the Peace Park and the Atomic Bomb Dome</h2>
 <p>Since <strong>3 August 2025</strong> the Hiroden trams run on a new route over the Ekimae Ohashi bridge straight into the <strong>2nd floor of the station building</strong>. Hiroshima City: &ldquo;JR Hiroshima Station&rsquo;s Central gate and the new stop will be on the same floor, shortening the transfer time between tram and JR.&rdquo; The city says it is the first time in Japan that a tram runs on an elevated track into the 2nd floor of a JR station building, and that the new route is about 4 minutes quicker to the Kamiya-cho and Hatchobori area.</p>
@@ -655,13 +655,13 @@ MUSEUM = """<h2 id="museum">The Peace Memorial Museum: hours and tickets</h2>
 <li><strong>Last entry</strong> is 30 minutes before closing.</li>
 <li><strong>Closed:</strong> 30 and 31 December, and in the middle of February; the next closure, to change the exhibition, is 15 to 20 February 2027.</li>
 <li><strong>Admission:</strong> adults 200 yen (groups of 30 or more 160 yen), high school students 100 yen, junior high school students and younger free (__PMTOP__, checked 30 Nov 2026).</li>
-<li><strong>WEB tickets:</strong> in the early and late slots only visitors with a WEB ticket can enter, and WEB tickets can sell out. Buy them on the museum&rsquo;s own site (__PMWEB__).</li>
+<li><strong>WEB tickets:</strong> in the early and late slots only visitors with a WEB ticket can enter, and WEB tickets can sell out. Buy them on the museum&rsquo;s own site.</li>
 <li><strong>Crowds:</strong> the museum may limit entry when it is busy, so you may have to wait even with a WEB ticket. Its &ldquo;State of Congestion&rdquo; page has live camera views of the entrance.</li>
 <li><strong>Short on time?</strong> The museum offers a visitor guide to see the main building in about 30 minutes (PDF on its top page).</li>
 <li>Address: 1-2 Nakajima-cho, Naka-ku, Hiroshima. Tel. <a href="tel:+81822414004">082-241-4004</a>.</li>
 </ul>
 """ + sources(["pmtop", "pmweb", "pmcrowd", "pmaccess"], "Hours change, so check the museum.")
-MUSEUM = MUSEUM.replace("__PMTOP__", ext("pmtop", "the museum")).replace("__PMWEB__", ext("pmweb", "WEB ticket times"))
+MUSEUM = MUSEUM.replace("__PMTOP__", ext("pmtop", "the museum"))
 
 SAVE_BOX = """<div class="ps-about" id="save-offline">
 <h3 style="margin:0 0 6px;">The Hiroshima Station Pocket Guide: no app, works offline</h3>
@@ -1561,7 +1561,6 @@ POCKET_HTML = """<!DOCTYPE html>
   var GUIDE='__GUIDE_URL__';
   function more(a){ return '<p class="sm"><a href="'+GUIDE+a+'">More in the full guide</a> (needs internet)</p>'; }
   function src(t){ return '<p class="sm">Source: '+t+', checked 30 November 2026.</p>'; }
-  var JRC='__JRC__', JRMAP='__JRMAP__', PMWEB='__PMWEB__';
   /* Trams tab */
   function domeHTML(){
     return '<p class="n2">Tram <b>line 2</b> (towards Hiroden-miyajima-guchi) or <b>line 6</b> (towards Eba) to <b>Genbaku Dome-mae</b>: about 15 to 20 min. 240 yen.</p>'
@@ -1608,7 +1607,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li><b>Closed</b> 30 and 31 Dec, and 15 to 20 Feb 2027.</li>'
       +'<li>Entry may be held back when it is crowded, even with a WEB ticket.</li>'
       +'<li>Tel. <a href="tel:+81822414004">082-241-4004</a>.</li></ul>'
-      +'<p><a class="tidebtn" href="'+PMWEB+'" target="_blank" rel="noopener">The museum&rsquo;s WEB ticket times (needs internet)</a></p>'
+      +'<p class="sm">WEB ticket times are on the museum&rsquo;s own site.</p>'
       +src('the Hiroshima Peace Memorial Museum')+more('#museum');
   }
   /* Trains tab */
@@ -1618,7 +1617,6 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li><b>To Hakata:</b> first 6:05 (Kodama, about 7:33), first Mizuho 7:26. Last 22:45 (about 23:51).</li>'
       +'<li><b>Into Hiroshima:</b> the last Nozomi from Tokyo leaves about 20:00 and arrives about 23:54.</li>'
       +'<li>Read from JR Central&rsquo;s basic timetable, which does not list every train. Check before you rely on a time.</li></ul>'
-      +'<p><a class="tidebtn" href="'+JRC+'" target="_blank" rel="noopener">The official timetable (needs internet)</a></p>'
       +src('JR Central')+more('#shinkansen');
   }
   function jrpHTML(){
@@ -1639,7 +1637,6 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li><b>1F:</b> local JR tracks 1 to 9, the North gate; on the north side the airport bus and the tour bus.</li>'
       +'<li><b>B1F:</b> underground walkways, the South gate (IC cards only).</li>'
       +'<li>The station is being rebuilt: JR&rsquo;s map (as of 5 June 2026) warns the layout has changed a lot. Follow the signs.</li></ul>'
-      +'<p><a class="tidebtn" href="'+JRMAP+'" target="_blank" rel="noopener">JR&rsquo;s station map, PDF (needs internet)</a></p>'
       +src('JR West')+more('#layout');
   }
   function miyaHTML(){
@@ -1930,7 +1927,7 @@ POCKET_HTML = """<!DOCTYPE html>
 _GYG_POCKET = "https://www.getyourguide.com/s/?q=hiroshima&partner_id=%s&cmp=ps-hiroshima-pocket" % GYG_PARTNER
 POCKET_HTML = (POCKET_HTML.replace("__CSS__", POCKET_CSS).replace("__FINDER_JSON__", json.dumps(FINDER_DATA, ensure_ascii=False)).replace("__KLP_JSON__", json.dumps({k: v for k, v in KLK.items() if v}))
                .replace("__PG_BOOT__", PG_BOOT).replace("/*__PG_HOOKS__*/", PG_HOOKS).replace("__GUIDE_URL__", URL)
-               .replace("__JRC__", SRC["jrc"][0]).replace("__JRMAP__", SRC["jrmap"][0]).replace("__PMWEB__", SRC["pmweb"][0]).replace("__GYG_POCKET__", html.escape(_GYG_POCKET)))
+               .replace("__GYG_POCKET__", html.escape(_GYG_POCKET)))
 if re.search(r"\b(India|Indian|INR|Rs\.?|rupee|lakh|Aadhaar|UPI|VFS|BLS)\b|₹", re.sub(r"<script[^>]*>.*?</script>", "", POCKET_HTML, flags=re.S)):
     die("neutral-rule violation in the pocket guide")
 for _bad in ("sapporo", "Sapporo", "myjTerm", "myjInstalled", "myjIntro", "myjAskCat", "miyajima-sw", "miyajima-pocket-v", "Odori", "Chitose", "pier", "Pier", "ferry tickets"):

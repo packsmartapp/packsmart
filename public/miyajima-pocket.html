@@ -388,7 +388,7 @@ a.num .ni svg{width:34px;height:34px;display:block}
 <p class="hint">Tap one for the details. Times change, so check the timetable at the pier.</p>
 </section>
 <section class="panel" id="p-island" role="tabpanel" aria-labelledby="t-island" hidden>
-<div class="card" id="tideCard"><h2>Walk to the torii: low tide only</h2><p>The Tourist Association&rsquo;s tide page gives a &ldquo;Walk to Torii Gate&rdquo; window and a &ldquo;Floating Shrine&rdquo; window for each date. The times change every day, so check today&rsquo;s before you walk out, while you still have signal.</p><a class="tidebtn" href="https://www.miyajima.or.jp/english/sio/sio.php" target="_blank" rel="noopener">Today&rsquo;s tide windows (needs internet)</a></div>
+<div class="card" id="tideCard"><h2>Walk to the torii: low tide only</h2><p>The Tourist Association&rsquo;s tide page gives a &ldquo;Walk to Torii Gate&rdquo; window and a &ldquo;Floating Shrine&rdquo; window for each date. The times change every day, so check today&rsquo;s before you walk out, while you still have signal.</p></div>
 <div class="tiles" id="islandTiles"></div>
 <p class="hint">Do not feed the deer. Ask at the tourist information office beside the pier.</p>
 </section>
@@ -540,7 +540,6 @@ a.num .ni svg{width:34px;height:34px;display:block}
   var GUIDE='https://www.packsmartapp.com/blog/hiroshima-to-miyajima';
   function more(a){ return '<p class="sm"><a href="'+GUIDE+a+'">More in the full guide</a> (needs internet)</p>'; }
   function src(t){ return '<p class="sm">Source: '+t+', checked 30 November 2026.</p>'; }
-  var TIDE='https://www.miyajima.or.jp/english/sio/sio.php';
   /* Ferry tab */
   function taxHTML(){
     return '<p class="n2"><b>100 yen</b> per person per visit, paid with the ferry fare on the way to Miyajima. Nothing on the way back.</p>'
@@ -601,7 +600,7 @@ a.num .ni svg{width:34px;height:34px;display:block}
       +'<ul class="pl"><li>The Tourist Association&rsquo;s Tide Info page gives a <b>&ldquo;Walk to Torii Gate&rdquo;</b> and a <b>&ldquo;Watch Floating Shrine&rdquo;</b> window for each date.</li>'
       +'<li>Example, 30 Nov 2026: walk 5:30 to 9:15; floating 0:00 to 2:00 and 12:00 to 16:45.</li>'
       +'<li>No signal on the island? Look up your date before you go.</li></ul>'
-      +'<p><a class="tidebtn" href="'+TIDE+'" target="_blank" rel="noopener">Today&rsquo;s tide windows (needs internet)</a></p>'
+      +'<p class="sm">Check today&rsquo;s tide windows on the Tourist Association&rsquo;s Tide Info page while you still have signal.</p>'
       +src('Miyajima Tourist Association')+more('#torii');
   }
   function ropeHTML(){

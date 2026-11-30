@@ -16,6 +16,8 @@ Sources (checked 20 Nov 2026):
 - JAL same-day delivery: JAL page, Haneda T3, 4,500 yen per suitcase, 4:00-18:00.
 """
 import re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from w97_no_outbound_links import strip_outbound   # w97 (30 Nov 2026) turns official links into plain text
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 BLOG = ROOT / "blog"
@@ -28,7 +30,7 @@ def apply(path, pairs):
         count = opt[0] if opt else 1
         n = s.count(old)
         if n == 0:
-            if new in s:
+            if new in s or strip_outbound(new) in s:
                 report.append(f"  already  {p.name}: {label}")
                 continue
             sys.exit(f"MISSING {p.name}: {label}")

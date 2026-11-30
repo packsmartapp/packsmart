@@ -531,7 +531,7 @@ FERRIES = """<h2 id="ferries">The two ferries compared: JR or Matsudai?</h2>
 <tr><td><strong>Daytime</strong></td><td>Every 15 min from 8:10 to 18:25 (from Miyajimaguchi)</td><td>Every 15 min for most of the day</td></tr>
 <tr><td><strong>Great Torii route</strong></td><td>Yes: sailings from Miyajimaguchi between 9:10 and 16:10</td><td>Not mentioned</td></tr>
 </tbody></table></div>
-<p class="ps-note">Regular timetables and fares from the operators (__JFTT__, __JFFARE__, __MKSCHED__, __MKPRICE__), checked 30 November 2026. JR&rsquo;s English fare page still shows an older picture with 180 and 90 yen; its Japanese fare page and the Tourist Association&rsquo;s July 2026 list both say 200 and 100 yen.</p>
+<p class="ps-note">Regular timetables and fares from the two operators&rsquo; own sites (JR Miyajima Ferry and Miyajima Matsudai Kisen), checked 30 November 2026. JR&rsquo;s English fare page still shows an older picture with 180 and 90 yen; its Japanese fare page and the Tourist Association&rsquo;s July 2026 list both say 200 and 100 yen.</p>
 
 <h3>Busy days and New Year</h3>
 <ul>
@@ -575,14 +575,13 @@ TORII = """<h2 id="torii">Seeing the floating torii, and walking out to it</h2>
 <li><strong>&ldquo;Watch Floating Shrine&rdquo;:</strong> when &ldquo;the shrine looks as if floating on the sea&rdquo;.</li>
 <li>The hourly tide levels, and the high and low tides.</li>
 </ul>
-<p>For example, on 30 November 2026 the walk window was 5:30 to 9:15, and the shrine looked as if it floated from 0:00 to 2:00 and from 12:00 to 16:45 (low tide 7:27, high tide 14:13). The times change every day, so check your own date before you go:</p>
-<p><a class="ps-btn2" href="__TIDEURL__" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;">Check the tide windows for your date</a></p>
+<p>For example, on 30 November 2026 the walk window was 5:30 to 9:15, and the shrine looked as if it floated from 0:00 to 2:00 and from 12:00 to 16:45 (low tide 7:27, high tide 14:13). The times change every day, so check the tide windows for your own date on the Tourist Association&rsquo;s Tide Info page before you go.</p>
 <ul>
 <li><strong>After dark:</strong> the Great Torii, the shrine buildings, the five-storey pagoda and the Tahoto are lit up every evening from 30 minutes after sunset until 11 pm; the Tourist Association says it is cancelled once or twice a year for rituals or events.</li>
 <li><strong>From the ferry:</strong> take a JR ferry between 9:10 and 16:10 for the Great Torii route, and stand on the right side, facing forward.</li>
 </ul>
 """ + sources(["mtatide", "mtatorii", "shworks", "mtafaq", "jfroute"], "Tide windows change every day.")
-TORII = TORII.replace("__TIDEURL__", SRC["mtatide"][0]).replace("@@CREDIT@@", HERO_CREDIT.replace(' style="color:inherit;"', ""))
+TORII = TORII.replace("@@CREDIT@@", HERO_CREDIT.replace(' style="color:inherit;"', ""))
 
 ISLAND = """<h2 id="island">On the island: shrine, ropeway, deer, cash and help</h2>
 
@@ -1413,7 +1412,7 @@ POCKET_HTML = """<!DOCTYPE html>
 <p class="hint">Tap one for the details. Times change, so check the timetable at the pier.</p>
 </section>
 <section class="panel" id="p-island" role="tabpanel" aria-labelledby="t-island" hidden>
-<div class="card" id="tideCard"><h2>Walk to the torii: low tide only</h2><p>The Tourist Association&rsquo;s tide page gives a &ldquo;Walk to Torii Gate&rdquo; window and a &ldquo;Floating Shrine&rdquo; window for each date. The times change every day, so check today&rsquo;s before you walk out, while you still have signal.</p><a class="tidebtn" href="__TIDE__" target="_blank" rel="noopener">Today&rsquo;s tide windows (needs internet)</a></div>
+<div class="card" id="tideCard"><h2>Walk to the torii: low tide only</h2><p>The Tourist Association&rsquo;s tide page gives a &ldquo;Walk to Torii Gate&rdquo; window and a &ldquo;Floating Shrine&rdquo; window for each date. The times change every day, so check today&rsquo;s before you walk out, while you still have signal.</p></div>
 <div class="tiles" id="islandTiles"></div>
 <p class="hint">Do not feed the deer. Ask at the tourist information office beside the pier.</p>
 </section>
@@ -1562,7 +1561,6 @@ POCKET_HTML = """<!DOCTYPE html>
   var GUIDE='__GUIDE_URL__';
   function more(a){ return '<p class="sm"><a href="'+GUIDE+a+'">More in the full guide</a> (needs internet)</p>'; }
   function src(t){ return '<p class="sm">Source: '+t+', checked 30 November 2026.</p>'; }
-  var TIDE='__TIDE__';
   /* Ferry tab */
   function taxHTML(){
     return '<p class="n2"><b>100 yen</b> per person per visit, paid with the ferry fare on the way to Miyajima. Nothing on the way back.</p>'
@@ -1623,7 +1621,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<ul class="pl"><li>The Tourist Association&rsquo;s Tide Info page gives a <b>&ldquo;Walk to Torii Gate&rdquo;</b> and a <b>&ldquo;Watch Floating Shrine&rdquo;</b> window for each date.</li>'
       +'<li>Example, 30 Nov 2026: walk 5:30 to 9:15; floating 0:00 to 2:00 and 12:00 to 16:45.</li>'
       +'<li>No signal on the island? Look up your date before you go.</li></ul>'
-      +'<p><a class="tidebtn" href="'+TIDE+'" target="_blank" rel="noopener">Today&rsquo;s tide windows (needs internet)</a></p>'
+      +'<p class="sm">Check today&rsquo;s tide windows on the Tourist Association&rsquo;s Tide Info page while you still have signal.</p>'
       +src('Miyajima Tourist Association')+more('#torii');
   }
   function ropeHTML(){

@@ -766,10 +766,10 @@ var LICON=[[/Miyajima/,'torii','#ffe3ea'],[/Luggage/,'bag','#e6faf5'],[/ICOCA/,'
 function line(label,v,note){var links='',m=note&&note.match(/<a class="bkl"[\s\S]*?<\/a>/g);if(m)m.forEach(function(a){note=note.replace(a,'');links+=a;});
  var t=String(label).replace(/<[^>]+>/g,''),ic=LICON.filter(function(x){return x[0].test(t);})[0]||['receipt','receipt','#f4faf8'];
  return '<div class="ln"><span class="li" style="background:'+ic[2]+'" aria-hidden="true">'+((window.__ICON||{})[ic[1]]||'')+'</span><div class="l"><b class="lt">'+label+'</b><div class="lp">'+v+'</div>'+(note||'')+'</div>'+(links?'<div class="lk">'+links+'</div>':'')+'</div>';}
-function bk(k,t){var l=LK[k];if(!l)return '';var off=l[2]==='official';return '<a class="bkl" href="'+esc(l[1])+'" target="_blank" rel="'+(off?'noopener':'nofollow noopener sponsored')+'"'+(off?'':' data-ps-placement="budget-'+k+'"')+' data-go="'+k+'">'+esc(t||'Check final price')+' →</a>';}
+function bk(k,t){var l=LK[k];if(!l)return '';var off=l[2]==='official';if(off)return '';return '<a class="bkl" href="'+esc(l[1])+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+k+'" data-go="'+k+'">'+esc(t||'Check final price')+' →</a>';}
 function kl(u,tag,t){return '<a class="bkl" href="'+u+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-klook-'+tag+'" data-go="'+tag+'">'+esc(t||'Check final price')+' →</a>';}
 function gyg(q,tag,t){return '<a class="bkl" href="https://www.getyourguide.com/s/?q='+encodeURIComponent(q)+'&partner_id=D7IXONS&cmp=ps-budget-'+tag+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+tag+'" data-go="'+tag+'">'+esc(t||'Check final price')+' →</a>';}
-function go(k){var l=LK[k],off=l[2]==='official';return '<a class="go" href="'+esc(l[1])+'"'+(off?' target="_blank" rel="noopener"':l[2]?' target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+k+'"':'')+' data-go="'+k+'">'+esc(l[0])+'<small>'+(off?'official site ↗':l[2]?'partner link ↗':'→')+'</small></a>';}
+function go(k){var l=LK[k],off=l[2]==='official';if(off)return '';return '<a class="go" href="'+esc(l[1])+'"'+(l[2]?' target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+k+'"':'')+' data-go="'+k+'">'+esc(l[0])+'<small>'+(l[2]?'partner link ↗':'→')+'</small></a>';}
 var INSUI=0;
 function calc(){
  if((TAB==='stays'||TAB==='food')&&!INSUI){INSUI=1;try{styleUI();}finally{INSUI=0;}}
@@ -857,7 +857,8 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   if(%%TOURS%%)h+='<div class="grp">Prefer one booking?</div><div class="two"><div><span>A guided multi-day tour: hotels, trains and a guide arranged by the tour company. Flights are usually separate. Compare its price with your budget above.</span>'+go(ch||inf?'tours_family':'tours')+'</div></div>';
   document.getElementById('res').innerHTML=h;
   var cc=CURS[CUR];function k(n){n=n/cc[1];return n>=995000?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1000)+'K':Math.round(n).toLocaleString('en-US');}var tmid=Math.round((tlo+thi)/2/1000)*1000;document.getElementById('barv').textContent=(thi>tlo?'≈ ':'')+cc[0]+k(tmid);document.getElementById('barr').textContent=thi>tlo?cc[0]+k(tlo)+'–'+k(thi):'';document.getElementById('barv').setAttribute('data-full',tv);document.getElementById('barfull').textContent=(thi>tlo?'About ':'')+y(tmid);document.getElementById('tpp').textContent=ppl+' people · '+nights+' nights';document.getElementById('tper').textContent='about '+y(Math.round(tmid/Math.max(1,ppl)/100)*100)+' / person';
-  document.getElementById('srclist').innerHTML=SRC.map(function(x){return '<li><a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0]||x[1])+'</a></li>';}).join('');
+  // the sources are named, not linked: no outbound links except partner links (owner, 30 Nov 2026; tools/w97_no_outbound_links.py)
+  document.getElementById('srclist').innerHTML=SRC.filter(function(x,i){return x[0]&&!SRC.slice(0,i).some(function(y){return y[0]===x[0];});}).map(function(x){return '<li>'+esc(x[0])+'</li>';}).join('');
   sync();items();kidsUI();if(TAB==='review')rrows();var bb=document.getElementById('bar');if(bb.getAttribute('data-v')!==tv){bb.setAttribute('data-v',tv);bb.classList.remove('tick');void bb.offsetWidth;bb.classList.add('tick');}
  
  saveUrl();

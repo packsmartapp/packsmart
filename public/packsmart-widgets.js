@@ -602,12 +602,12 @@
             '</div></div>';
         } else {
           document.getElementById('ps-weather-content').innerHTML =
-            '<div style="color:#888;">Weather unavailable. <a href="https://www.google.com/search?q=weather+' + encodeURIComponent(dest) + '" target="_blank" style="color:#3b82f6;text-decoration:none;font-weight:600;">Check on Google →</a></div>';
+            '<div style="color:#888;">Weather unavailable right now. Please try again later.</div>';   // no outbound links except partners (D59)
         }
       })
       .catch(function () {
         document.getElementById('ps-weather-content').innerHTML =
-          '<div style="color:#888;">Weather unavailable. <a href="https://www.google.com/search?q=weather+' + encodeURIComponent(dest) + '" target="_blank" style="color:#3b82f6;text-decoration:none;font-weight:600;">Check on Google →</a></div>';
+          '<div style="color:#888;">Weather unavailable right now. Please try again later.</div>';   // no outbound links except partners (D59)
       });
   }
 
