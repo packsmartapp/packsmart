@@ -141,7 +141,14 @@ const CASES = [
   ['Where are the coin lockers at Hakata Station?', 'fukuoka', /coin lockers?/i],
   ['How do I get from Hakata to Nagasaki?', '', /Relay Kamome|Takeo-Onsen/],
   ['What time is the last Shinkansen from Hakata to Tokyo?', '', /Nozomi 64|19:00/],
-  ['Where is the tourist information at Hakata Station?', '', /General Information Center/],
+  ['Where is the tourist information at Hakata Station?', '', /General Information Center/],  // 30 Nov 2026: Osaka to Fukuoka (w99, the "Osaka to Fukuoka by Shinkansen" section of fukuoka-sources.md); the article uses the fukuoka topic
+  ['How long is the Shinkansen from Osaka to Fukuoka?', 'fukuoka', /2 hours 30 minutes|2 h 28 min|two hours and 20/],
+  ['Can I use the JR Pass on the Mizuho to Hakata?', 'fukuoka', /NOZOMI MIZUHO/],
+  ['What is the last train from Hakata to Shin-Osaka?', 'fukuoka', /Mizuho 614|21:09/],
+  ['Can I stop at Hiroshima on the way from Osaka to Fukuoka?', 'fukuoka', /stop at Hiroshima on the way/i],
+  ['What is the last Shinkansen from Shin-Osaka to Hakata?', '', /Nozomi 59, Shin-Osaka 21:23|21:23/],
+  ['How long is the flight from Osaka to Fukuoka?', '', /1 hour 20 minutes|one hour and 15 minutes/],
+  ['How much is the Nozomi ticket from Shin-Osaka to Hakata with a JR Pass?', '', /4,960/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

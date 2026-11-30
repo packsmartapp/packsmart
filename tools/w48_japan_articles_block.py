@@ -105,6 +105,9 @@ ARTICLES = {
     # 30 Nov 2026 (w98): the Hakata Station guide; the card sits after the quick answer, before the station layout
     "hakata-station-guide": ("hakata-station", ["hiroshima", "miyajima"], "Heading east from Hakata? Get the next guides on your phone.", SUB_NEXT,
                              "before", '<h2 id="layout">', ["hakata"]),
+    # 30 Nov 2026 (w99): Osaka to Fukuoka; the card sits after the quick answer, before the trains
+    "osaka-to-fukuoka": ("osaka-fukuoka", ["hakata", "hiroshima"], "Going to Fukuoka? Get the guides on your phone.", SUB_NEXT,
+                         "before", '<h2 id="trains">'),
 }
 
 CSS = """<style id="pga-css">

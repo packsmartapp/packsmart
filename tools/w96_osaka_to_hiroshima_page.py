@@ -536,6 +536,7 @@ FIRSTLAST = """<h2 id="first-last">First and last trains, both ways</h2>
 <ul>
 <li>The Sakura at about 21:25 from Hiroshima reaches Shin-Osaka about 22:53, if you want an earlier train the pass covers.</li>
 <li>Going on to Kyoto? The last Nozomi from Hiroshima that runs through to Kyoto leaves about 21:03 (Kyoto about 22:46); our <a href="/blog/hiroshima-station-guide#shinkansen">Hiroshima Station guide</a> has the Tokyo and Hakata trains too.</li>
+<li>Going on to Fukuoka? Our <a href="/blog/osaka-to-fukuoka">Osaka to Fukuoka guide</a> has the trains from Shin-Osaka to Hakata, the JR Pass and how to break the trip in Hiroshima.</li>
 </ul>
 """ + sources(["jrc"], "Times were read from timetable images: check the official timetable for your train.")
 FIRSTLAST = FIRSTLAST.replace("__JRC__", ext("jrc", "JR Central&rsquo;s timetable"))

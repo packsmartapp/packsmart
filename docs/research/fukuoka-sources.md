@@ -356,6 +356,48 @@ https://www.beppu-jigoku.com/access/index.html (Japanese)
   Japan Rail Pass: covered (Kamome on the pass's list of covered trains; DX Green extra).
 - Tram day pass: not read (operator site not reachable; Gaps).
 
+## Osaka to Fukuoka by Shinkansen (JR Central west bound timetable, Osaka Convention & Tourism Bureau, read 30 Nov 2026)
+Sources: JR Central "Shinkansen Timetable 2026.3.14-" west bound (Tokyo → Shin-Osaka → Hakata → Kagoshima-Chuo),
+https://global.jr-central.co.jp/en/info/timetable/ (PDF
+https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf , pages 1, 6 and 7, read from the
+images); https://osaka-info.jp/en/information/to-osaka/ (added for the Osaka to Fukuoka article, w99). The other way
+(Hakata to Shin-Osaka) is in the JR Kyushu timetable section above; the Japan Rail Pass rules and the NOZOMI MIZUHO
+ticket prices are in "Japan Rail Pass and other tickets" above and in the Hiroshima note.
+- JR Central (on the timetable): "Please note that this is a basic timetable and not all trains are listed." The
+  west bound sheet is dated "2026/3/14～" and notes (translated) "Train formations, times and track numbers may change
+  without notice" and that trains running only between Hakata and Kokura are not listed.
+- Osaka bureau, "Shinkansen (2 hours 30 minutes)" Shin-Osaka to Hakata. JNTO gives "around two hours and 20 minutes"
+  (basics note). The timetable's fastest trains take 2 h 28 min.
+- Shin-Osaka to Hakata, morning (page 1): Mizuho 601, Shin-Osaka 6:00, Hiroshima 7:26, Kokura 8:13, Hakata 8:28
+  (2 h 28 min.; the first westbound train from Shin-Osaka on the sheet); Hikari 681, Shin-Osaka 6:06, Okayama 7:02,
+  Hiroshima 8:00, Kokura 9:03, Hakata 9:19 (stops at most stations; the first train the Japan Rail Pass covers);
+  Sakura 741, Shin-Osaka 6:25, Hiroshima 7:58, Kokura 8:49, Hakata 9:04 (2 h 39 min.; Japan Rail Pass); Nozomi 101,
+  Shin-Osaka 7:11, Hiroshima 8:37, Kokura 9:24, Hakata 9:39 (2 h 28 min.); Hikari 731, Shin-Osaka 7:34, Hiroshima
+  9:05, Hakata 10:11.
+- Shin-Osaka to Hakata, evening (pages 6 and 7): Sakura 771, Shin-Osaka 19:20, Hakata 21:59; Mizuho 615, Shin-Osaka
+  19:54, Hiroshima 21:16, Hakata 22:18; Nozomi 55, Shin-Osaka 20:02, Hiroshima 21:28, Hakata 22:30; Sakura 773,
+  Shin-Osaka 20:20, Hiroshima 21:52, Hakata 22:59 (continues to Kumamoto 23:49; the last train to Hakata the Japan Rail
+  Pass covers without the extra ticket); Nozomi 57, Shin-Osaka 20:41, Hiroshima 22:03, Hakata 23:09; Nozomi 59,
+  Shin-Osaka 21:23, Hiroshima 22:45, Kokura 23:36, Hakata 23:51 (the last train from Shin-Osaka to Hakata). Later
+  departures from Shin-Osaka end at Hiroshima or Okayama (for example Nozomi 81, 21:02, Hiroshima 22:30).
+- Hakata to Shin-Osaka (JR Kyushu timetable for 30 Nov 2026, section above): first Nozomi 2 at 6:00 (Shin-Osaka 8:28);
+  first Sakura 740 at 6:59 (Shin-Osaka 9:37); last Mizuho 614 at 21:09 (Shin-Osaka 23:37); last with the Japan Rail
+  Pass alone Hikari 682 at 20:52 (Shin-Osaka 23:32).
+
+### Stop at Hiroshima on the way from Osaka to Fukuoka (break the journey)
+- A stop at Hiroshima on the way (Osaka to Hiroshima, then Hiroshima to Fukuoka): the Japan Rail Pass covers each
+  Hikari or Sakura ride. The NOZOMI MIZUHO ticket: "When the user gets off the train at a station that is before the
+  destination, the ticket will become invalid for the remaining section" (Hiroshima note), so a stop needs two tickets,
+  Shin-Osaka - Hiroshima 4,170 yen and Hiroshima - Hakata 3,400 yen (adult), against 4,960 yen in one ride. Regular and
+  discounted one-way tickets: a stop is not confirmed (Gaps).
+
+### Osaka to Fukuoka by plane, bus or ferry
+- Other ways, Osaka bureau ("Access to Osaka" tables): "Plane (1 hour 20 minutes)" Fukuoka Airport to Osaka
+  International Airport (Itami), and the same to Kansai International Airport; "Bus (approximately 9-10 hours)" Osaka
+  to Fukuoka; "Ferry (12 hours 30 minutes)" Osaka South Port to "Fukuoka Shinmoji Port"; "Car (approx. 7 hours 20
+  minutes)". JNTO: "Flights from Osaka's Itami Airport to Fukuoka Airport take one hour and 15 minutes" (basics note).
+  Fukuoka Airport to Hakata by subway: see the airport section above. Airlines, flight times and fares not read.
+
 ## Gaps (not confirmed)
 - Blocked or unreadable hosts (to allow if wanted): www.jrkyushu.co.jp (JR Kyushu's main site, which holds the JR
   Kyushu Rail Pass, Hakata station pages, lost property and lockers; every page answered "403 Forbidden" and a second
@@ -399,3 +441,7 @@ https://www.beppu-jigoku.com/access/index.html (Japanese)
 - JR coin lockers inside the station (as opposed to the building) are on JR Kyushu's "Locker Concierge", not read.
 - Beppu: Kamenoi Bus fares and passes, and the hells' last entry time, not read. Nagasaki: tram day pass price and
   rules not read.
+- Osaka to Fukuoka (w99): the regular Shinkansen fare Shin-Osaka - Hakata; whether a regular ticket or JR West's
+  discounted one-way ticket lets you break the journey at Hiroshima; which airlines fly Itami or Kansai to Fukuoka, how
+  often and at what fares; the highway bus and ferry operators, times and fares; the JR Kyushu Rail Pass. None was on
+  a page read on 30 Nov 2026.

@@ -2,7 +2,8 @@
 Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare
 next to the photo heroes). Used by w95 (Hiroshima Station: a tram), w96 (Osaka to Hiroshima: a Shinkansen), w94 (Miyajima: the Great Torii
 in the bay with a ferry; its photo moved into the article's torii section) and w98 (Hakata Station, 30 Nov 2026: a yatai
-food stall by the river at night, with lanterns, the moon and the lights of the city in the water).
+food stall by the river at night, with lanterns, the moon and the lights of the city in the water) and w99 (Osaka to Fukuoka:
+the w96 Shinkansen under the moon, kind "shinkansen-night").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -116,8 +117,14 @@ def _yatai():
             + '<g stroke="#9aa3d8" stroke-width="2" opacity=".45" stroke-linecap="round"><path d="M-300 170h60M-60 184h40M140 166h70M300 186h50M680 170h60M840 184h70M1080 168h50M1260 182h60"/></g>')
 
 
+def _shinkansen_night():
+    # w99 (Osaka to Fukuoka, 30 Nov 2026): the same train and viaduct as "shinkansen", under the moon instead of the sun
+    return MOON + _shinkansen()[len(SUN):]
+
+
 def scene(kind):
-    fg = {"shinkansen": _shinkansen, "tram": _tram, "torii": _torii, "yatai": _yatai}[kind]()
+    fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
+          "yatai": _yatai}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

@@ -93,6 +93,9 @@ PAGES = {
     # 30 Nov 2026 (w98): Hakata Station; Fukuoka ticked, Hiroshima next
     "hakata-station-guide": dict(tag="hakata-station", pre=["Fukuoka", "Hiroshima"], exclude=["hakata"],
                                  title="Heading on from Hakata? Get the next guides on your phone."),
+    # 30 Nov 2026 (w99): Osaka to Fukuoka, both ends ticked
+    "osaka-to-fukuoka": dict(tag="osaka-fukuoka", pre=["Osaka", "Fukuoka"],
+                             title="Going from Osaka to Fukuoka? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">
