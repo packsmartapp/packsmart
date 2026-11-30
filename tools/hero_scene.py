@@ -4,7 +4,8 @@ next to the photo heroes). Used by w95 (Hiroshima Station: a tram), w96 (Osaka t
 in the bay with a ferry; its photo moved into the article's torii section) and w98 (Hakata Station, 30 Nov 2026: a yatai
 food stall by the river at night, with lanterns, the moon and the lights of the city in the water) and w99 (Osaka to Fukuoka:
 the w96 Shinkansen under the moon, kind "shinkansen-night") and w100 (Beppu, 30 Nov 2026: steam rising from the town's
-roofs and a blue hot pool in front, kind "onsen").
+roofs and a blue hot pool in front, kind "onsen") and w101 (Nagasaki, 30 Nov 2026: the city's lights on the hills round
+the harbour at night, a cable bridge and a boat, kind "harbour-night").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -153,9 +154,43 @@ def _onsen():
             + plume(440, 156, 1.6, ".5") + plume(505, 152, 2, ".55") + plume(575, 158, 1.6, ".45"))
 
 
+def _harbour_night():
+    # w101 (Nagasaki, 30 Nov 2026): the night view from Mt Inasa, the lights climbing the hills round the harbour, a
+    # cable-stayed bridge across the harbour mouth and a boat. The hills and lights run past both edges.
+    import random
+    rnd = random.Random(7)   # fixed seed: the same lights on every run (idempotent output)
+    hills = ('<path d="M-620 150 L-620 92 Q-480 46 -330 84 Q-190 118 -60 70 Q80 26 240 78 Q330 106 420 120 L580 120 '
+             'Q660 104 760 62 Q900 18 1040 72 Q1180 112 1320 60 Q1480 22 1640 88 L1640 150Z" fill="#262a5c"/>')
+    lights = []
+    for _ in range(620):
+        x = rnd.randint(-600, 1620)
+        if 400 < x < 600:
+            continue
+        y = rnd.randint(64, 146)
+        # keep the lights under the drawn hill line: lower towards the harbour mouth in the middle
+        floor = 64 + max(0, 46 - abs(x - 500) // 6) if -100 < x < 1100 else 64
+        if y < floor + rnd.randint(0, 22):
+            continue
+        c = "#ffd166" if rnd.random() < .72 else "#f4f5fb"
+        lights.append('<circle cx="%d" cy="%d" r="%s" fill="%s" opacity="%.2f"/>' % (x, y, rnd.choice(("1.6", "2", "2.4")), c, rnd.uniform(.6, 1)))
+    bridge = ('<g stroke="#c9d3f5" stroke-width="2.6" fill="none">'
+              '<path d="M380 128 H620" stroke-width="4"/><path d="M450 128 V80 M550 128 V80" stroke-width="4"/>'
+              + "".join('<path d="M450 86 L%d 128 M550 86 L%d 128"/>' % (450 - 12 * k, 550 + 12 * k) for k in range(1, 6))
+              + "".join('<path d="M450 86 L%d 128 M550 86 L%d 128"/>' % (450 + 9 * k, 550 - 9 * k) for k in range(1, 6))
+              + '</g>')
+    boat = ('<path d="M690 166 h70 l-10 10 h-52z" fill="#f4f5fb"/><rect x="706" y="156" width="30" height="10" rx="2" fill="#f4f5fb"/>'
+            '<circle cx="714" cy="161" r="1.6" fill="#ffd166"/><circle cx="722" cy="161" r="1.6" fill="#ffd166"/><circle cx="730" cy="161" r="1.6" fill="#ffd166"/>')
+    refl = ('<g opacity=".35">' + "".join('<rect x="%d" y="%d" width="%d" height="3" rx="1.5" fill="#ffd166"/>' % (x, y, w)
+            for x, y, w in ((-420, 160, 60), (-200, 170, 40), (60, 158, 70), (230, 176, 40), (820, 162, 60), (1000, 174, 50), (1240, 160, 70), (1420, 178, 40)))
+            + '</g>')
+    return (MOON + hills + "".join(lights)
+            + '<rect x="-600" y="146" width="2400" height="60" fill="#1d2150"/>' + refl + bridge + boat
+            + '<g stroke="#9aa3d8" stroke-width="2" opacity=".4" stroke-linecap="round"><path d="M-300 186h60M100 190h50M380 184h70M880 188h60M1180 186h50"/></g>')
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
-          "yatai": _yatai, "onsen": _onsen}[kind]()
+          "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
