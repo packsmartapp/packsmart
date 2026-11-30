@@ -265,6 +265,7 @@ const BUDGET_LINKS = [
   ['hotels_nk', 'Hotels in Kyoto (book early)', 'Compare hotel prices in Kyoto', 'https://www.trip.com/t/4JsycAMsLX2'],
   ['hotels_no', 'Hotels in Osaka (book early)', 'Compare hotel prices in Osaka', 'https://www.trip.com/t/1OsGXPLsLX2'],
   ['hotels_nh', 'Hotels in Sapporo (book early)', 'Compare hotel prices in Sapporo', 'https://www.trip.com/t/Fs5qalMsLX2'],
+  ['hotels_nf', 'Hotels in Fukuoka (book early)', 'Compare hotel prices in Fukuoka', 'https://www.trip.com/t/3hasj7GSNX2'],
   ['hotels', 'Hotels (book early)', 'Compare hotel prices', 'https://www.trip.com/t/EcsTc1Ml6U2'],
   ['jrpass', 'Japan Rail Pass', 'Check today\'s price and book', 'https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass'],
   ['shinkansen', 'Shinkansen tickets', 'Book Shinkansen tickets online', 'https://www.japan-bullettrain.com/?via=packsmart'],
@@ -294,7 +295,7 @@ async function sendBudget(req, res, b, email, country, origin) {
   const who = [ad + ' adult' + (ad > 1 ? 's' : ''), ch ? ch + ' child' + (ch > 1 ? 'ren' : '') : '', inf ? inf + ' under 6' : ''].filter(Boolean).join(', ');
   const trip = who + ' · ' + nights + ' night' + (nights > 1 ? 's' : '') + (areas.length ? ' (' + areas.join(', ') + ')' : '');
   const kan = n('nk') + n('no'), jr = P.jr === '1';
-  const hk = [...new Set(['nt', 'nk', 'no', 'nh', 'nf'].filter(k => n(k)).map(k => k === 'nf' ? 'hotels' : 'hotels_' + k))];   // no Fukuoka hotel link yet
+  const hk = ['nt', 'nk', 'no', 'nh', 'nf'].filter(k => n(k)).map(k => 'hotels_' + k);
   const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], (n('nt') && kan || n('nf') && (n('nt') || kan)) && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
   const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map(l =>
     '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(l[1]) + '</div>' +
