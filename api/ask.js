@@ -210,6 +210,7 @@ function budgetParams(text) {
     parts.forEach((k, i) => p.push(k + '=' + (i === 0 ? nights - each * (parts.length - 1) : each)));
     if (!tok) p.push('nt=0');
   }
+  if (/nagasaki|gunkanjima/.test(t)) p.push('ns=1');   // 30 Nov 2026: the Nagasaki day trip card
   if (/disney/.test(t)) { const sea = /disney ?sea/.test(t), land = /disney ?land/.test(t); p.push(sea && !land ? 'ds=1' : 'dn=1'); if (sea && land) p.push('ds=1'); }
   return p.length ? '&' + p.join('&') : '';
 }

@@ -277,7 +277,7 @@ const BUDGET_LINKS = [
   ['transfer', 'Airport to town (a private car; trains are sold at the airport)', 'Book a private airport transfer', 'https://tpo.lu/hPV4u7AE']];
 async function sendBudget(req, res, b, email, country, origin) {
   const q = String(b.q || '');
-  if (!/^[a-z]{1,3}=[A-Za-z0-9_-]{1,12}(&[a-z]{1,3}=[A-Za-z0-9_-]{1,12}){0,45}$/.test(q)) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
+  if (!/^[a-z]{1,3}=[A-Za-z0-9_-]{1,12}(&[a-z]{1,3}=[A-Za-z0-9_-]{1,12}){0,60}$/.test(q)) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
   const P = Object.fromEntries(q.split('&').map(x => x.split('=')));
   const n = k => Math.max(0, Math.min(40, parseInt(P[k], 10) || 0));
   const lo = Math.round(Number(b.lo)), hi = Math.round(Number(b.hi));
@@ -367,7 +367,7 @@ const ML_GROUPS = { japan: '205198435303818809' };   // "Japan · trip tips": jo
 // Packy's questions become a few topic tags here; the questions themselves are never stored or sent anywhere.
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],
-  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i],
+  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i], ['nagasaki', /nagasaki|gunkanjima|hashima/i],
   ['tokyo', /tokyo|shinjuku|ueno|shibuya/i], ['kyoto', /kyoto/i], ['osaka', /osaka|umeda|namba/i],
   ['kids', /\bkids?\b|child|children|family|disney|stroller|baby/i], ['ic_card', /suica|pasmo|icoca|ic card/i],
   ['luggage', /luggage|locker|baggage|suitcase/i], ['connectivity', /esim|\bsim\b|wi-?fi|data plan/i], ['money', /\batm\b|cash|yen|money|card payment/i]];
