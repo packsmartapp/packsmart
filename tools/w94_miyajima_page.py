@@ -469,7 +469,7 @@ QUICK = """<div class="ps-card" id="quick">
 
 GETTING = """<h2 id="getting-there">From Hiroshima to Miyajima: train, tram or boat</h2>
 <p>Miyajima is an island, so every route ends on a boat. Most people take the JR train to Miyajimaguchi and a 10-minute ferry from there.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Route</th><th>Time</th><th>Fare (checked 30 Nov 2026)</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td><strong>JR train + ferry</strong></td><td>About 28 to 30 min on the train, about 5 min on foot, about 10 min on the ferry</td><td>Train: check at the station. Ferry: 200 yen, plus 100 yen visitor tax</td><td>Platform 1 at Hiroshima Station. The quickest way</td></tr>
@@ -515,7 +515,7 @@ GETTING = (GETTING.replace("__DIVE__", ext("diveacc", "Dive! Hiroshima")).replac
 
 FERRIES = """<h2 id="ferries">The two ferries compared: JR or Matsudai?</h2>
 <p>Two companies sail from Miyajimaguchi to Miyajima: <strong>JR West Miyajima Ferry</strong> (the JR ferry) and <strong>Miyajima Matsudai Kisen</strong> (the Matsudai ferry). Both take about 10 minutes and charge the same. The main differences are the last sailing, rail passes and the Great Torii route.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th></th><th>JR ferry</th><th>Matsudai ferry</th></tr></thead>
 <tbody>
 <tr><td><strong>Crossing</strong></td><td>About 10 min</td><td>About 10 min</td></tr>
@@ -593,7 +593,7 @@ ISLAND = """<h2 id="island">On the island: shrine, ropeway, deer, cash and help<
 </ul>
 
 <h3>Itsukushima Shrine</h3>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Dates</th><th>Open</th></tr></thead>
 <tbody>
 <tr><td>1 January</td><td>0:00 to 18:30</td></tr>
@@ -655,7 +655,7 @@ CONNECTED = """<h2 id="connected">Getting online</h2>
 """
 
 BACK = """<h2 id="back">Getting back: last ferries, trams and boats</h2>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Last departure</th><th>From</th><th>Time</th></tr></thead>
 <tbody>
 <tr><td><strong>High-speed boat</strong> to Hiroshima Port</td><td>Miyajima port</td><td>17:00 (via the Prince Hotel pier, at Hiroshima Port 17:29)</td></tr>

@@ -471,7 +471,7 @@ LAYOUT = """<h2 id="layout">The station: which floor, which side</h2>
 <div class="ps-warn"><strong class="h">The station is being rebuilt</strong>
 <p>JR West&rsquo;s station map is dated &ldquo;As of June 5 2026&rdquo; and warns: &ldquo;Some parts of the station layout have significantly changed as we are currently undergoing renovations.&rdquo; Several areas are marked &ldquo;Under construction&rdquo;. Hiroshima City expects the south side to be finished in spring 2029. Follow the signs on the day, and open __JRMAP__ before you go.</p></div>
 <p>Hiroshima Station has two sides. The <strong>Shinkansen side</strong> is the north side (the Shinkansen Exit, <em>Shinkansen-guchi</em>): the airport bus and the sightseeing loop bus leave from here. The <strong>city side</strong> is the south side, towards the city centre and the Peace Park: the South Exit, the new station building <strong>minamoa</strong> and, since 2025, the tram on the 2nd floor.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Floor</th><th>What is there</th></tr></thead>
 <tbody>
 <tr><td><strong>3F</strong></td><td>Shinkansen tracks 11 to 14 (for Hakata, and for Shin-Osaka and Tokyo), with waiting rooms</td></tr>
@@ -488,13 +488,13 @@ LAYOUT = """<h2 id="layout">The station: which floor, which side</h2>
 
 TRAMS = """<h2 id="trams">Trams to the Peace Park and the Atomic Bomb Dome</h2>
 <p>Since <strong>3 August 2025</strong> the Hiroden trams run on a new route over the Ekimae Ohashi bridge straight into the <strong>2nd floor of the station building</strong>. Hiroshima City: &ldquo;JR Hiroshima Station&rsquo;s Central gate and the new stop will be on the same floor, shortening the transfer time between tram and JR.&rdquo; The city says it is the first time in Japan that a tram runs on an elevated track into the 2nd floor of a JR station building, and that the new route is about 4 minutes quicker to the Kamiya-cho and Hatchobori area.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Line</th><th>Goes to</th><th>How often</th><th>For</th></tr></thead>
 <tbody>
-<tr><td><strong>Line 2</strong></td><td>Hiroden-miyajima-guchi, via Kamiya-cho</td><td>About every 10 min</td><td>Genbaku Dome-mae (the Atomic Bomb Dome); also Miyajima, slowly</td></tr>
-<tr><td><strong>Line 6</strong></td><td>Eba, via Kamiya-cho</td><td>About every 15 min</td><td>Genbaku Dome-mae (the Atomic Bomb Dome)</td></tr>
-<tr><td><strong>Line 1</strong></td><td>Hiroshima Port, via Kamiya-cho-higashi</td><td>About every 12 min</td><td>Hondori (Peace Memorial Park East) and Fukuro-machi, for the museum</td></tr>
-<tr><td><strong>Line 5</strong></td><td>Hiroshima Port, via Hijiyama-shita</td><td>About every 12 min</td><td>Not via the city centre</td></tr>
+<tr><td><strong>Line&nbsp;2</strong></td><td>Hiroden-miyajima-guchi, via Kamiya-cho</td><td>About every 10 min</td><td>Genbaku Dome-mae (the Atomic Bomb Dome); also Miyajima, slowly</td></tr>
+<tr><td><strong>Line&nbsp;6</strong></td><td>Eba, via Kamiya-cho</td><td>About every 15 min</td><td>Genbaku Dome-mae (the Atomic Bomb Dome)</td></tr>
+<tr><td><strong>Line&nbsp;1</strong></td><td>Hiroshima Port, via Kamiya-cho-higashi</td><td>About every 12 min</td><td>Hondori (Peace Memorial Park East) and Fukuro-machi, for the museum</td></tr>
+<tr><td><strong>Line&nbsp;5</strong></td><td>Hiroshima Port, via Hijiyama-shita</td><td>About every 12 min</td><td>Not via the city centre</td></tr>
 </tbody></table></div>
 
 <h3>To the Atomic Bomb Dome</h3>
@@ -506,7 +506,7 @@ TRAMS = """<h2 id="trams">Trams to the Peace Park and the Atomic Bomb Dome</h2>
 
 <h3>To the Peace Memorial Park and Museum</h3>
 <ul>
-<li><strong>Line 1</strong> (towards Hiroshima Port) to <strong>Hondori</strong> or <strong>Fukuro-machi</strong>, then walk west about 400 metres. Since 28 March 2026 the Hondori stop also carries the name <strong>Peace Memorial Park East</strong> (&ldquo;本通（平和記念公園東）&rdquo;), so visitors find it more easily (__HDREL2__).</li>
+<li><strong>Line&nbsp;1</strong> (towards Hiroshima Port) to <strong>Hondori</strong> or <strong>Fukuro-machi</strong>, then walk west about 400 metres. Since 28 March 2026 the Hondori stop also carries the name <strong>Peace Memorial Park East</strong> (&ldquo;本通（平和記念公園東）&rdquo;), so visitors find it more easily (__HDREL2__).</li>
 <li>Or lines 2 and 6 to Genbaku Dome-mae and walk through the park. The museum gives about 25 minutes by tram.</li>
 <li><strong>Taxi:</strong> about 15 minutes (the museum). There is no public parking at the park or the museum, except for visitors with disabilities.</li>
 <li><strong>Wheelchairs:</strong> the tourist information centre in the park&rsquo;s Rest House lends wheelchairs for the Dome and the park; no advance booking.</li>
@@ -521,13 +521,13 @@ TRAMS = """<h2 id="trams">Trams to the Peace Park and the Atomic Bomb Dome</h2>
 </ul>
 
 <h3>First and last trams</h3>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>From Hiroshima Station</th><th>First</th><th>Last</th></tr></thead>
 <tbody>
-<tr><td><strong>Line 1</strong> to Hiroshima Port</td><td>6:01</td><td>22:01 (22:40 to Hiroden-honsha-mae)</td></tr>
-<tr><td><strong>Line 2</strong> to Hiroden-miyajima-guchi</td><td>6:44</td><td>22:31 (23:09 to Hiroden-hatsukaichi)</td></tr>
-<tr><td><strong>Line 5</strong> to Hiroshima Port</td><td>5:56</td><td>22:05 (22:25 to Ujina nichome)</td></tr>
-<tr><td><strong>Line 6</strong> to Eba</td><td>6:21</td><td>22:33</td></tr>
+<tr><td><strong>Line&nbsp;1</strong> to Hiroshima Port</td><td>6:01</td><td>22:01 (22:40 to Hiroden-honsha-mae)</td></tr>
+<tr><td><strong>Line&nbsp;2</strong> to Hiroden-miyajima-guchi</td><td>6:44</td><td>22:31 (23:09 to Hiroden-hatsukaichi)</td></tr>
+<tr><td><strong>Line&nbsp;5</strong> to Hiroshima Port</td><td>5:56</td><td>22:05 (22:25 to Ujina nichome)</td></tr>
+<tr><td><strong>Line&nbsp;6</strong> to Eba</td><td>6:21</td><td>22:33</td></tr>
 </tbody></table></div>
 <p><strong>Back to the station at night:</strong> the last trams from Kamiya-cho, the stop before Genbaku Dome-mae, are line 2 at 22:49 (Kamiya-cho-nishi) or 22:50 (Kamiya-cho-higashi), line 1 at 22:20 (Kamiya-cho-higashi) and line 6 at 22:13 (Kamiya-cho-nishi) (__HDSCHED__).</p>
 
@@ -543,7 +543,7 @@ TRAMS = (TRAMS.replace("__HDFARE__", ext("hdfare", "Hiroden fares")).replace("__
 
 SHINKANSEN = """<h2 id="shinkansen">The Shinkansen: times, last trains, the JR Pass</h2>
 <p>The Shinkansen leaves from <strong>tracks 11 to 14 on the 3rd floor</strong>; the Shinkansen concourse and ticket gate are on 2F. The times below were read from JR Central&rsquo;s timetable, which is published as images: they are <strong>approximate</strong>. JR Central calls it &ldquo;a basic timetable and not all trains are listed&rdquo;, and extra trains run on busy days. Check __JRC__ for your train.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>From Hiroshima to</th><th>Fastest, about</th><th>First train, about</th><th>Last train, about</th></tr></thead>
 <tbody>
 <tr><td><strong>Shin-Osaka</strong></td><td>1 h 25 min</td><td>6:00 (Nozomi, at Shin-Osaka about 7:28)</td><td>22:12 (Mizuho, at Shin-Osaka about 23:37)</td></tr>
@@ -577,7 +577,7 @@ MIYAJIMA = """<h2 id="miyajima">To Miyajima</h2>
 
 AIRPORT = """<h2 id="airport">Hiroshima Airport: the limousine bus</h2>
 <p>There is no railway to Hiroshima Airport. The airport limousine bus runs between the <strong>Shinkansen Exit</strong> (north side) and the airport via the Hiroshima East interchange, run jointly by five bus companies.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th></th><th>Station to airport</th><th>Airport to station</th></tr></thead>
 <tbody>
 <tr><td><strong>Where</strong></td><td>Stop 5, Shinkansen Exit</td><td>Set down at the Shinkansen Exit</td></tr>
@@ -644,7 +644,7 @@ STATION2 = """
 """ + sources(["divetic", "divelug", "jrmap", "jrwwifi", "divewifi", "sevenbank", "jpbank", "hdlost", "jrwhelp"], "Hours change, so check on the day.")
 
 MUSEUM = """<h2 id="museum">The Peace Memorial Museum: hours and tickets</h2>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Months</th><th>Open</th><th>WEB ticket only</th><th>Ticket counter</th></tr></thead>
 <tbody>
 <tr><td><strong>December to February</strong></td><td>7:30 to 18:00</td><td>7:30 to 8:30 and 16:30 to 18:00</td><td>8:30 to 16:30</td></tr>

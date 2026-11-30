@@ -469,7 +469,7 @@ QUICK = """<div class="ps-card" id="quick">
 
 TRAINS = """<h2 id="trains">The trains: Nozomi, Mizuho, Sakura, Hikari, Kodama</h2>
 <p>Osaka to Hiroshima is one stretch of the <strong>Sanyo Shinkansen</strong>, which runs from Shin-Osaka to Hakata. There is no change of train. Osaka&rsquo;s tourism bureau puts the trip at about 1 hour 30 minutes; the faster trains take a little less. The times below are examples read from JR Central&rsquo;s timetable, which is published as images, so they are <strong>approximate</strong>. Check __JRC__ for your train.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Train</th><th>Shin-Osaka to Hiroshima, example</th><th>Japan Rail Pass</th></tr></thead>
 <tbody>
 <tr><td><strong>Nozomi</strong></td><td>About 7:11 to 8:37 (about 1 h 26 min)</td><td>Not valid on its own: buy the NOZOMI MIZUHO ticket</td></tr>
@@ -525,7 +525,7 @@ LUGGAGE = LUGGAGE.replace("__JRPBAG__", ext("jrpbag", "Japan Rail Pass site"))
 
 FIRSTLAST = """<h2 id="first-last">First and last trains, both ways</h2>
 <p>From JR Central&rsquo;s basic timetable from 14 March 2026, read from images, so <strong>about</strong>. Extra trains run on busy days and not every train is listed: check __JRC__ for your date.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Direction</th><th>First train, about</th><th>Last train, about</th><th>Last with the Japan Rail Pass alone</th></tr></thead>
 <tbody>
 <tr><td><strong>Shin-Osaka to Hiroshima</strong></td><td>6:00, Mizuho (Hiroshima 7:26). First Sakura 6:25 (Hiroshima 7:58)</td><td>22:29, Nozomi (Hiroshima 23:54)</td><td>Not confirmed: check the timetable</td></tr>
@@ -542,7 +542,7 @@ DAYTRIP = """<h2 id="day-trip">Day trip or overnight? A sample day</h2>
 <p>A day trip from Osaka works if you start early: the Shinkansen takes about 1 hour 25 minutes each way, and trains run back to Shin-Osaka until about 22:12. The <strong>Peace Memorial Park and museum</strong> fit easily into a day. <strong>Miyajima as well</strong> is possible, but rushed: the island&rsquo;s tourist association says most visitors spend 2 to 3 hours there, on top of the train and ferry each way.</p>
 
 <h3>A sample day with both (December to February hours)</h3>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>About</th><th>What</th><th>Why this time</th></tr></thead>
 <tbody>
 <tr><td><strong>6:25 or 7:11</strong></td><td>Shinkansen from Shin-Osaka: a Sakura (Japan Rail Pass) arriving about 7:58, or a Nozomi arriving about 8:37</td><td>Gives you the morning in the Peace Park</td></tr>
