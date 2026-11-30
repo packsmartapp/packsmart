@@ -5,7 +5,8 @@ in the bay with a ferry; its photo moved into the article's torii section) and w
 food stall by the river at night, with lanterns, the moon and the lights of the city in the water) and w99 (Osaka to Fukuoka:
 the w96 Shinkansen under the moon, kind "shinkansen-night") and w100 (Beppu, 30 Nov 2026: steam rising from the town's
 roofs and a blue hot pool in front, kind "onsen") and w101 (Nagasaki, 30 Nov 2026: the city's lights on the hills round
-the harbour at night, a cable bridge and a boat, kind "harbour-night").
+the harbour at night, a cable bridge and a boat, kind "harbour-night") and w102 (Hiroshima Peace Memorial Park, 30 Nov 2026: the Atomic Bomb Dome
+by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -188,9 +189,38 @@ def _harbour_night():
             + '<g stroke="#9aa3d8" stroke-width="2" opacity=".4" stroke-linecap="round"><path d="M-300 186h60M100 190h50M380 184h70M880 188h60M1180 186h50"/></g>')
 
 
+def _dome_dawn():
+    # w102 (Peace Memorial Park, 30 Nov 2026): the Atomic Bomb Dome by the Motoyasu River at dawn. Quiet on purpose:
+    # a pale sun (not the red one), muted blues, the dome's steel frame as a silhouette, trees along the bank and the
+    # dome's reflection in the water. The bank and the river run past both edges; the dome stays centred.
+    sun = '<circle cx="780" cy="64" r="28" fill="#f6e7b0" opacity=".7"/><circle cx="760" cy="70" r="50" fill="#f6e7b0" opacity=".08"/>'
+    trees = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#23264f"/>' % (x, 138 - h // 2, w, h)
+                    for x, w, h in ((-480, 40, 34), (-380, 30, 28), (-260, 46, 38), (-140, 34, 30), (-40, 42, 36), (120, 30, 26),
+                                    (210, 40, 34), (800, 38, 32), (900, 30, 26), (1000, 46, 38), (1120, 34, 30), (1240, 42, 36), (1380, 30, 26), (1480, 44, 36)))
+    # the dome: the three-storey wings, the taller centre tower and the bare steel frame of the cupola; drawn small, then
+    # scaled up around its base so it reads on a phone
+    W = "#3a4180"   # walls, a little lighter than the hills so the shape reads
+    base = ('<rect x="436" y="108" width="128" height="34" fill="%s"/>' % W
+            + '<rect x="478" y="86" width="44" height="56" fill="%s"/>' % W
+            + "".join('<rect x="%d" y="114" width="7" height="10" fill="#1a1d42"/>' % x for x in range(442, 476, 11))
+            + "".join('<rect x="%d" y="114" width="7" height="10" fill="#1a1d42"/>' % x for x in range(526, 556, 11))
+            + "".join('<rect x="%d" y="%d" width="6" height="10" fill="#1a1d42"/>' % (x, y) for x in (486, 497, 508) for y in (94, 112))
+            + '<rect x="484" y="80" width="32" height="7" fill="%s"/>' % W)
+    ribs = ('<g fill="none" stroke="#9aa3d8" stroke-width="2.2" stroke-linecap="round">'
+            '<path d="M484 80 Q500 46 516 80"/><path d="M489 80 Q500 52 511 80"/><path d="M495 80 Q500 58 505 80"/>'
+            '<path d="M500 80 V54"/><path d="M487 70 H513"/><path d="M491 61 H509"/></g>')
+    refl = ('<g opacity=".16"><rect x="436" y="150" width="128" height="16" fill="#9aa3d8"/><rect x="478" y="150" width="44" height="28" fill="#9aa3d8"/></g>')
+    dome = '<g transform="translate(500 142) scale(1.45) translate(-500 -142)">' + base + ribs + '</g>'
+    return (sun + trees
+            + '<rect x="-600" y="138" width="2400" height="10" fill="#14163a"/>'
+            + dome
+            + '<rect x="-600" y="146" width="2400" height="60" fill="#1d2150"/>' + refl
+            + '<g stroke="#9aa3d8" stroke-width="2" opacity=".4" stroke-linecap="round"><path d="M-300 168h60M60 180h50M300 166h60M640 178h70M900 170h60M1180 182h50"/></g>')
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
-          "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night}[kind]()
+          "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
