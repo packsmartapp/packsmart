@@ -107,6 +107,16 @@
       "icon": "sapporo-icon-192.png",
       "blurb": "West and East gates, subway to Odori, Snow Festival, lockers",
       "stop": "Sapporo"
+    },
+    {
+      "key": "miyajima",
+      "name": "Miyajima",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "miyajima-icon-v2-192.png",
+      "blurb": "Ferries side by side, visitor tax, the floating torii, last boats back",
+      "stop": "Hiroshima",
+      "label": "Miyajima"
     }
   ],
   "stop_order": {
@@ -114,6 +124,7 @@
       "Tokyo",
       "Kyoto",
       "Osaka",
+      "Hiroshima",
       "Sapporo"
     ]
   }

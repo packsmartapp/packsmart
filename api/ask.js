@@ -23,6 +23,9 @@ const GUIDES = [
   ['Narita Airport guide', '/blog/narita-airport-guide', 'narita airport'],
   ['Haneda Airport guide', '/blog/haneda-airport-guide', 'haneda airport'],
   ['Kansai Airport guide', '/blog/kansai-airport-guide', 'kansai kix airport haruka'],
+  // 30 Nov 2026: no bare 'tax', 'visitor' or 'torii' here, so departure-tax, Visitor Hotline and Fushimi Inari questions keep their own guide
+  // (Miyajima tax questions name Miyajima; 'floating' catches the floating torii)
+  ['Hiroshima to Miyajima guide', '/blog/hiroshima-to-miyajima', 'miyajima miyajimaguchi itsukushima floating ferry ferries hatsukaichi ropeway misen'],
   ['travel eSIM comparison', '/blog/best-esim-international-travel-comparison', 'esim sim data roaming internet wifi wi-fi'],
   ['Japan 7-day itinerary on a budget', '/blog/japan-7-day-itinerary-budget', 'itinerary budget costs'],
   ['Japan travel guide', '/blog/japan-travel-packing-guide', 'visa season packing jr pass budget weather cherry blossom tipping etiquette money cash plug onsen tattoo tattoos alcohol passport smoking'],
@@ -89,7 +92,7 @@ function search(q, n, topicWords) {
   // Japan ("mostly in Tokyo"). This applies to cost questions too (a Tokyo family budget had been given Asahiyama Zoo).
   const HOKQ = /hokkaido|sapporo|chitose|\bcts\b|otaru|niseko|rusutsu|furano|biei|asahikawa|asahiyama|noboribetsu|hakodate|kushiro|obihiro/;
   const hokOk = HOKQ.test(qLow) || (topicWords || []).some(w => HOKQ.test(w));
-  const elsewhere = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|fukuoka|okinawa/.test(qLow);
+  const elsewhere = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|itsukushima|fukuoka|okinawa/.test(qLow);
   const hokMax = hokOk ? 99 : (elsewhere ? 0 : 2);
   const per = new Map(), out = []; let hok = 0;
   for (const x of list) {
@@ -101,8 +104,9 @@ function search(q, n, topicWords) {
   return out.map(x => KB[x[1]]);
 }
 const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chitose Airport guide', ueno: 'Ueno Station guide', shinjuku: 'Shinjuku Station guide',
-  tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide' };
-const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'] };
+  tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide',
+  miyajima: 'Hiroshima to Miyajima guide' };
+const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');

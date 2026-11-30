@@ -44,6 +44,8 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/japan-travel-medical-insurance.html": ("japan", "health", ' data-offers="safetywing"'),
     # 27 Nov: Fuku's Phrasebook (w81), for any Japan question next to the phrases (needs internet; the page works offline)
     "japan-phrasebook.html": ("japan", "japan", ""),
+    # 30 Nov 2026: the Miyajima guide (w94), its own topic and opening questions
+    "blog/hiroshima-to-miyajima.html": ("japan", "miyajima", ' data-starters="miyajima"'),
 }
 
 import glob, re

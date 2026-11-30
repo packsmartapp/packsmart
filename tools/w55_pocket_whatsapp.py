@@ -16,7 +16,7 @@ import pathlib, re, sys
 from urllib.parse import quote
 
 PUB = pathlib.Path(__file__).resolve().parent.parent / "public"
-PAGES = ["narita", "haneda", "kix", "kyoto", "osaka", "tokyo", "shinjuku", "ueno", "new-chitose", "sapporo"]
+PAGES = ["narita", "haneda", "kix", "kyoto", "osaka", "tokyo", "shinjuku", "ueno", "new-chitose", "sapporo", "miyajima"]
 
 ICON = ('<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">'
         '<path d="M12 2.6a9.4 9.4 0 0 0-8 14.3L2.8 21.4l4.6-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>'
@@ -48,7 +48,8 @@ for key in PAGES:
     if not m: sys.exit(f"no header in {p.name}")
     title = m.group(1)
     url = f"https://www.packsmartapp.com/{key}-pocket?src=wa"
-    text = f"{title}: free, and it works with no internet once you open it. {url}"
+    # 30 Nov 2026: no "free" (owner, 26 Nov: readers suspect a catch). Guides added before then keep their older message.
+    text = f"{title}: no app, and it works with no internet once you open it. {url}"
     link = (f'<a class="wa" id="waShare" href="https://wa.me/?text={quote(text, safe="")}" target="_blank" rel="noopener" '
             f'aria-label="Share this guide on WhatsApp">{ICON}<span>Share this</span></a>\n')
     nav = '<nav class="tabs"'

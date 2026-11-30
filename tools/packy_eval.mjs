@@ -101,6 +101,15 @@ const CASES = [
   ['Can you give me the total cost, for a family of 4, from Singapore, for 10 days, 4 star hotels, and mostly in Tokyo, theme park, zoos, temple visits, taxi etc all included... what is the likely total cost? Planning in Feb 2027.', '', /tokyo subway ticket|departure tax|taxi in tokyo/i, /^sapporo|new chitose|hokkaido/i],
   ['How much budget do we need for a week in Tokyo?', '', /tokyo subway ticket|departure tax|taxi in tokyo/i, /^sapporo|new chitose|hokkaido/i],
   ['What will our Kyoto and Osaka trip cost?', '', /kyoto|osaka|kansai|departure tax/i, /^sapporo|new chitose|hokkaido/i],
+  // 30 Nov 2026: Miyajima (docs/research/miyajima-sources.md, w94); the article's opening questions come first
+  ['How do I get from Hiroshima to Miyajima?', '', /miyajimaguchi/i],
+  ['Is the Miyajima ferry covered by the JR Pass?', 'miyajima', /rail-pass|only jr west miyajima ferry is valid/i],
+  ['When can I walk to the floating torii?', 'miyajima', /walk to torii gate/i],
+  ['How much is the Miyajima visitor tax?', '', /> Miyajima Visitor Tax/],
+  ['What time is the last ferry from Miyajima?', '', /22:14/],
+  ['Can I feed the deer on Miyajima?', 'miyajima', /feeding is prohibited/i],
+  ['What time does the Miyajima ropeway close?', 'miyajima', /16:30/],
+  ['Can I take the tram from Hiroshima Station to Miyajima?', '', /line 2/i],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

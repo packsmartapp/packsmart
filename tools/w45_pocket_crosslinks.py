@@ -35,8 +35,10 @@ G = {
     "ueno": ("Ueno Station", "\U0001F689", "Ueno Park gates, Skyliner to Narita, platforms by floor, lockers", "stn"),
     "new-chitose": ("New Chitose Airport", "✈️", "Terminals, train and buses to Sapporo, ski buses, winter", "air"),
     "sapporo": ("Sapporo Station", "\U0001F689", "West and East gates, subway to Odori, Snow Festival, lockers", "stn"),
+    # 30 Nov 2026 (w94): Miyajima, an island guide ("isl"): its next-stop card goes at the end of the Back tab
+    "miyajima": ("Miyajima", "\u26E9\uFE0F", "Ferries side by side, visitor tax, the floating torii, last boats back", "isl"),
 }
-ORDER = ["haneda", "narita", "kix", "new-chitose", "tokyo", "shinjuku", "ueno", "kyoto", "osaka", "sapporo"]
+ORDER = ["haneda", "narita", "kix", "new-chitose", "tokyo", "shinjuku", "ueno", "kyoto", "osaka", "sapporo", "miyajima"]
 NEXT = {
     "narita": ["tokyo", "shinjuku", "ueno"], "haneda": ["tokyo", "shinjuku"], "kix": ["osaka", "kyoto"],
     "tokyo": ["kyoto", "osaka"], "kyoto": ["osaka", "kix"], "osaka": ["kyoto", "kix"],
@@ -44,6 +46,7 @@ NEXT = {
     "ueno": ["narita", "haneda"],
     "new-chitose": ["sapporo"],
     "sapporo": ["new-chitose"],
+    "miyajima": ["osaka", "kyoto"],
 }
 HEAD = {
     "narita": ("Heading into Tokyo?", "Your next pocket guides."),
@@ -56,6 +59,7 @@ HEAD = {
     "ueno": ("Flying out?", "Your airport pocket guides."),
     "new-chitose": ("Heading into Sapporo?", "Your next pocket guide."),
     "sapporo": ("Flying out?", "Your airport pocket guide."),
+    "miyajima": ("Heading on by Shinkansen?", "Your next pocket guides."),
 }
 SAVE_LINE = " Open it while you have signal, then add it to your home screen."
 
@@ -119,7 +123,8 @@ for g in G:
         continue
     if "install-v2" not in s:
         die("%s: run w44 first (install-v2 marker missing)" % g)
-    for need in ('id="p-arrive"', 'id="p-depart"', '<div class="card slim install" id="install">', "</style>",
+    tabs = ('id="p-back"',) if G[g][3] == "isl" else ('id="p-arrive"', 'id="p-depart"')
+    for need in tabs + ('<div class="card slim install" id="install">', "</style>",
                  "if(/^mailto:/i.test(h)) return;", "var AUTO_INSTALL_SHEET=true;"):
         if s.count(need) != 1:
             die("%s: anchor not found exactly once: %s" % (g, need))
@@ -136,7 +141,11 @@ for g in G:
     h, sub = HEAD[g]
     card = ('<div class="card nx" id="nextCard"><h2>%s</h2><p class="small">%s%s</p>%s</div>'
             % (h, sub, SAVE_LINE, "".join(link(x, g, "nxa", "card") for x in NEXT[g])))
-    if G[g][3] == "air":
+    if G[g][3] == "isl":
+        i = s.index('id="p-back"')
+        j = s.index("</section>", i)
+        s = s[:j] + card + "\n" + s[j:]
+    elif G[g][3] == "air":
         i = s.index('id="p-arrive"')
         j = s.index("</section>", i)
         s = s[:j] + card + "\n" + s[j:]

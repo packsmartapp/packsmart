@@ -1073,6 +1073,9 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <!-- sapporo-station-guide link -->
 <p>Staying in Sapporo? Our <a href="/blog/sapporo-station-guide">Sapporo Station guide</a> explains the West and East gates while the station is rebuilt for the Shinkansen, the subway to Odori and Susukino, the lockers, the Snow Festival dates and the Airport Train.</p>
 
+<!-- hiroshima-to-miyajima link -->
+<p>Going to Hiroshima? Our <a href="/blog/hiroshima-to-miyajima">Hiroshima to Miyajima guide</a> covers the train or tram to Miyajimaguchi, the two ferries and which one the Japan Rail Pass covers, the 100-yen visitor tax, when you can walk out to the floating torii, and the last boats back.</p>
+
 <div style="background: linear-gradient(135deg, #f0fef9 0%, #e0f7f0 100%); border: 1px solid #00C9A7; border-radius: 8px; padding: 20px; margin: 24px 0;">
     <p style="margin:0 0 10px 0; font-weight:600; color:#0f0f23;">✈️ Don't fly to Japan without travel insurance</p>
     <p style="margin:0 0 14px 0; color:#333; font-size:0.95rem;">Medical care in Japan is world-class but expensive for foreigners — a single hospital visit can cost $2,000+. SafetyWing's Nomad Insurance Essential covers medical emergencies and some travel disruption from around $2 a day for travelers under 40 (roughly $56-63 per 4 weeks; it rises with age). Check the current price and cover on its site.</p>
@@ -1991,7 +1994,6 @@ document.addEventListener('click', function(e) {
   window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME')eng(a.closest('[data-ps-placement]'));},0);});
 })();
 </script>
-<script src="/packy.js?v=9c74718425" data-country="japan" data-topic="japan" data-starters="guide" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
@@ -2021,5 +2023,6 @@ var t=document.querySelector('.jp-bud');if(t&&'IntersectionObserver' in window){
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
+<script src="/packy.js?v=6aa8399611" data-country="japan" data-topic="japan" data-starters="guide" defer></script>
 </body>
 </html>

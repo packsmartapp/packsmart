@@ -86,6 +86,14 @@ ICONS = {
     "\U0001F3D4\uFE0F": _PI["mount"],
     "\U0001F3E8": _PI["hotel"],
     "\u26F7\uFE0F": svg('<path d="M8 50l44-24M14 56l44-24" fill="none" %s/><circle cx="40" cy="14" r="5" fill="#ffd166" %s/><path d="M38 20l-8 12 8 6M30 32l-6 6" fill="none" %s/>' % (O, O, O)),  # ski
+    # Miyajima (w94, 30 Nov 2026): ferry, torii, night, deer, tide, ropeway, high-speed boat
+    "\u26F4\uFE0F": svg('<path d="M8 38h48l-6 12H14z" fill="#7cc4f5" %s/><rect x="18" y="24" width="26" height="14" rx="3" fill="#fff" %s/><path d="M25 24v-8h12v8" fill="#ffd166" %s/><path d="M24 31h4M34 31h4" fill="none" %s/><path d="M6 57q6-4 12 0t12 0 12 0 12 0" fill="none" %s/>' % (O, O, O, O, O)),  # ferry
+    "\u26E9\uFE0F": svg('<path d="M5 11q27 9 54 0l-2 8q-25 7-50 0z" fill="#ff7a59" %s/><rect x="12" y="25" width="40" height="6" rx="2" fill="#ff7a59" %s/><rect x="17" y="19" width="8" height="38" rx="2" fill="#ff7a59" %s/><rect x="39" y="19" width="8" height="38" rx="2" fill="#ff7a59" %s/>' % (O, O, O, O)),  # torii
+    "\U0001F319": svg('<path d="M38 8a24 24 0 1 0 18 38A20 20 0 0 1 38 8z" fill="#ffd166" %s/><circle cx="50" cy="14" r="2.4" fill="#1f2937"/>' % O),  # night: last boats, light-up
+    "\U0001F98C": svg('<path d="M24 20l-4-10M22 14l-7-1M40 20l4-10M42 14l7-1" fill="none" %s/><path d="M20 28c0-6 6-8 12-8s12 2 12 8c0 10-6 26-12 26s-12-16-12-26z" fill="#f4d7a6" %s/><path d="M20 27l-9-3 5 8M44 27l9-3-5 8" fill="#f4d7a6" %s/><circle cx="27" cy="33" r="2.4" fill="#1f2937"/><circle cx="37" cy="33" r="2.4" fill="#1f2937"/><ellipse cx="32" cy="48" rx="3.6" ry="2.6" fill="#1f2937"/>' % (O, O, O)),  # deer
+    "\U0001F30A": svg('<path d="M6 42c8-16 20-22 32-19-8 4-10 12-4 16 6 4 14 0 18-6 4 8 2 15-4 21H6z" fill="#7cc4f5" %s/><path d="M6 56h52" fill="none" %s/>' % (O, O)),  # tide
+    "\U0001F6A1": svg('<path d="M4 10l56 10" fill="none" %s/><path d="M32 15v10" fill="none" %s/><rect x="16" y="25" width="32" height="29" rx="7" fill="#ffd1dc" %s/><rect x="21" y="31" width="22" height="11" rx="2" fill="#fff" %s/>' % (O, O, O, O)),  # ropeway
+    "\U0001F6A4": svg('<path d="M6 38h52l-8 12H16z" fill="#fff" %s/><path d="M20 38l7-11h14l5 11" fill="#7cc4f5" %s/><path d="M6 57q6-4 12 0t12 0 12 0 12 0" fill="none" %s/>' % (O, O, O)),  # high-speed boat
     # tab bar
     "\U0001F50D": svg('<circle cx="27" cy="27" r="15" fill="#dff7f0" %s/><path d="M38 38l14 14" fill="none" %s stroke-width="5"/>' % (O, O.replace('stroke-width="3" ', ''))),
     "\U0001F5FA️": svg('<path d="M8 16l15-6 18 6 15-6v38l-15 6-18-6-15 6z" fill="#b8e8d6" %s/><path d="M23 10v38M41 16v38" fill="none" %s/>' % (O, O)),
@@ -204,6 +212,12 @@ for key in ROLLOUT:
     if FONTS[0] not in m.group(1):   # first run on this guide: add the fonts and move the cache on by one
         w = w.replace(m.group(0), "var SHELL=[" + m.group(1) + "," + ",".join("'%s'" % f for f in FONTS) + "];", 1)
         w = w.replace(v.group(0), "var V='%s-pocket-v%d';" % (key, int(v.group(1)) + 1), 1)
+    # the page asks the cache for the same name as the service worker, or the pill never says "Ready offline" (fixed 30 Nov 2026:
+    # the first runs moved only the service worker on, so every guide checked for an older cache name)
+    vnow = re.search(r"var V='" + re.escape(key) + r"-pocket-v(\d+)';", w).group(1)
+    s, nfix = re.subn(r"caches\.has\('" + re.escape(key) + r"-pocket-v\d+'\)", "caches.has('%s-pocket-v%s')" % (key, vnow), s)
+    if not nfix:
+        problems.append(key + " (cache check in the page)"); continue
     if s != s0: plans[page] = s
     if w != w0: plans[sw] = w
 if problems:

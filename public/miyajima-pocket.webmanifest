@@ -1,0 +1,31 @@
+{
+  "name": "Miyajima Pocket Guide",
+  "short_name": "Miyajima",
+  "description": "A simple Miyajima helper that works offline: ferries, the visitor tax, the floating torii and the last boats back.",
+  "start_url": "/miyajima-pocket",
+  "scope": "/miyajima-pocket",
+  "display": "standalone",
+  "background_color": "#0e4f7a",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/miyajima-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/miyajima-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/miyajima-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
