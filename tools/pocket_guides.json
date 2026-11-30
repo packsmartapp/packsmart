@@ -109,6 +109,15 @@
       "stop": "Sapporo"
     },
     {
+      "key": "hiroshima",
+      "name": "Hiroshima Station",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "hiroshima-icon-v2-192.png",
+      "blurb": "Trams to the Peace Park, Shinkansen, airport bus, lockers",
+      "stop": "Hiroshima"
+    },
+    {
       "key": "miyajima",
       "name": "Miyajima",
       "country": "Japan",

@@ -46,6 +46,8 @@ PAGES = {  # page: (country, topic, extra attributes)
     "japan-phrasebook.html": ("japan", "japan", ""),
     # 30 Nov 2026: the Miyajima guide (w94), its own topic and opening questions
     "blog/hiroshima-to-miyajima.html": ("japan", "miyajima", ' data-starters="miyajima"'),
+    # 30 Nov 2026: the Hiroshima Station guide (w95); its opening questions come from its topic
+    "blog/hiroshima-station-guide.html": ("japan", "hiroshima", ""),
 }
 
 import glob, re

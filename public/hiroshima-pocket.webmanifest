@@ -1,0 +1,31 @@
+{
+  "name": "Hiroshima Station Pocket Guide",
+  "short_name": "Hiroshima",
+  "description": "A simple Hiroshima Station helper that works offline: which side, the tram to the Peace Park, the Shinkansen, the airport bus and luggage.",
+  "start_url": "/hiroshima-pocket",
+  "scope": "/hiroshima-pocket",
+  "display": "standalone",
+  "background_color": "#0b5d57",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/hiroshima-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/hiroshima-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/hiroshima-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

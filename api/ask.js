@@ -26,6 +26,8 @@ const GUIDES = [
   // 30 Nov 2026: no bare 'tax', 'visitor' or 'torii' here, so departure-tax, Visitor Hotline and Fushimi Inari questions keep their own guide
   // (Miyajima tax questions name Miyajima; 'floating' catches the floating torii)
   ['Hiroshima to Miyajima guide', '/blog/hiroshima-to-miyajima', 'miyajima miyajimaguchi itsukushima floating ferry ferries hatsukaichi ropeway misen'],
+  // 30 Nov 2026 (w95): after Miyajima, so "Hiroshima to Miyajima" questions keep the Miyajima guide; no bare 'tram', 'museum' or 'bus'
+  ['Hiroshima Station guide', '/blog/hiroshima-station-guide', 'hiroshima hiroden genbaku peace memorial minamoa limousine'],
   ['travel eSIM comparison', '/blog/best-esim-international-travel-comparison', 'esim sim data roaming internet wifi wi-fi'],
   ['Japan 7-day itinerary on a budget', '/blog/japan-7-day-itinerary-budget', 'itinerary budget costs'],
   ['Japan travel guide', '/blog/japan-travel-packing-guide', 'visa season packing jr pass budget weather cherry blossom tipping etiquette money cash plug onsen tattoo tattoos alcohol passport smoking'],
@@ -75,7 +77,8 @@ function search(q, n, topicWords) {
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
     const low = LOW[i];
-    for (const a of routeWords) for (const b of routeWords) if (a !== b && (low.includes(a + ' to ' + b) || low.includes(a + '\u2013' + b) || low.includes(a + '-' + b))) s += 6;
+    // (30 Nov 2026: also "from Hiroshima: to Tokyo", the way timetable notes list last trains)
+    for (const a of routeWords) for (const b of routeWords) if (a !== b && (low.includes(a + ' to ' + b) || low.includes(a + '\u2013' + b) || low.includes(a + '-' + b) || low.includes(a + ': to ' + b))) s += 6;
     return [s, i];
   }).filter(x => x[0] > 0).map(([s, i]) => [s / (0.75 + 0.25 * LEN[i] / AVG_LEN), i]).sort((a, b) => b[0] - a[0]);   // long notes no longer win by length alone
   // cost questions: the best few pieces from the official price sheet come first
@@ -94,19 +97,27 @@ function search(q, n, topicWords) {
   const hokOk = HOKQ.test(qLow) || (topicWords || []).some(w => HOKQ.test(w));
   const elsewhere = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|itsukushima|fukuoka|okinawa/.test(qLow);
   const hokMax = hokOk ? 99 : (elsewhere ? 0 : 2);
-  const per = new Map(), out = []; let hok = 0;
+  // Hiroshima Station (30 Nov 2026): its note lists Shinkansen times to Shin-Osaka and the tram day passes, which had
+  // pushed Osaka and Nara pass questions out of the top 5. Same rule as Hokkaido: none when the question names another
+  // place, at most 2 when it names none, unless the question or the page is about Hiroshima.
+  const HIRQ = /hiroshima|miyajima|itsukushima|hiroden|genbaku|atomic bomb|peace memorial|peace park/;
+  const hirOk = HIRQ.test(qLow) || (topicWords || []).some(w => HIRQ.test(w));
+  const elsewhereH = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|fukuoka|okinawa/.test(qLow) || HOKQ.test(qLow);
+  const hirMax = hirOk ? 99 : (elsewhereH ? 0 : 2);
+  const per = new Map(), out = []; let hok = 0, hir = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
 const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chitose Airport guide', ueno: 'Ueno Station guide', shinjuku: 'Shinjuku Station guide',
   tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide',
-  miyajima: 'Hiroshima to Miyajima guide' };
-const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'] };
+  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide' };
+const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');

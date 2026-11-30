@@ -85,6 +85,8 @@ PAGES = {
                                   title="Heading on? Get the next guides on your phone."),
     "hiroshima-to-miyajima": dict(tag="miyajima", pre=["Osaka", "Kyoto"], exclude=["miyajima"],
                                   title="Heading on from Hiroshima? Get the next guides on your phone."),
+    "hiroshima-station-guide": dict(tag="hiroshima-station", pre=["Hiroshima", "Osaka"], exclude=["hiroshima"],
+                                    title="Heading on from Hiroshima? Get the next guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

@@ -144,6 +144,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w92_budget_float.py` | w92: a floating "My Japan trip planner" bar, styled as the banner's ticket, for the trip cost calculator (29 Nov 2026, owner: the calculator |
 | `w93_pocket_skin.py` | w93: the Pocket Guides in the trip planner's look (owner, 29 Nov 2026: "the planner design has gone to another level; |
 | `w94_miyajima_page.py` | w94: new page /blog/hiroshima-to-miyajima + offline /miyajima-pocket (30 Nov 2026). The first guide beyond the Golden |
+| `w95_hiroshima_station_page.py` | w95: new page /blog/hiroshima-station-guide + offline /hiroshima-pocket (30 Nov 2026). The second guide beyond the |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `packy_eval.mjs` | data file read by the scripts above |
@@ -154,14 +155,14 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 **Top-level pages (15):** `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`
 
-**Pocket Guides (11):** `haneda-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shinjuku-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
+**Pocket Guides (12):** `haneda-pocket.html`, `hiroshima-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shinjuku-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
-**Blog and guides (`public/blog/`, 74 pages).** Japan-related (12): `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
+**Blog and guides (`public/blog/`, 75 pages).** Japan-related (12): `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 192 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 197 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

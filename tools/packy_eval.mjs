@@ -110,6 +110,17 @@ const CASES = [
   ['Can I feed the deer on Miyajima?', 'miyajima', /feeding is prohibited/i],
   ['What time does the Miyajima ropeway close?', 'miyajima', /16:30/],
   ['Can I take the tram from Hiroshima Station to Miyajima?', '', /line 2/i],
+  // 30 Nov 2026: Hiroshima Station (docs/research/hiroshima-sources.md, w95); the article's opening questions come first
+  ['How do I get from Hiroshima Station to the Atomic Bomb Dome?', '', /genbaku dome-mae/i],
+  ['How long is the Shinkansen from Hiroshima to Osaka?', '', /shin-osaka/i],
+  ['How do I get from Hiroshima Station to the airport?', '', /limousine|airport bus/i],
+  ['Can I use the JR Pass on the Nozomi to Hiroshima?', '', /NOZOMI MIZUHO Ticket/],
+  ['What are the opening hours of the Hiroshima Peace Memorial Museum?', '', /7:30/],
+  ['Where are the coin lockers at Hiroshima Station?', 'hiroshima', /coin lockers|baggage room|crosta/i],
+  ['Where is the tram stop at Hiroshima Station?', 'hiroshima', /2nd floor|2F/],
+  ['How much is the tram in Hiroshima?', '', /240 yen/],
+  ['Where is the tourist information office at Hiroshima Station?', '', /261-1877/],
+  ['What time is the last Shinkansen from Hiroshima to Tokyo?', '', /20:02/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

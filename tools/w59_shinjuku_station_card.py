@@ -2,7 +2,8 @@
 """w59: Travel Essentials hub: add the airport- and station-guide cards that are not built by an earlier script, each
 after the last card of its section: Shinjuku (22 Nov 2026) and Ueno (23 Nov 2026) in Stations; New Chitose Airport
 (24 Nov 2026) in Airports and Sapporo (24 Nov 2026) in Stations; Miyajima (30 Nov 2026, the Hiroshima to Miyajima
-article) at the end of Stations, tagged Island Guide.
+article) at the end of Stations, tagged Island Guide; Hiroshima Station (30 Nov 2026, w95) after it, with a plain
+dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no photo).
 Run from the repo root:  python3 tools/w59_shinjuku_station_card.py   (after w58, w68, w70 and w71 have built the articles)
 Idempotent: a card whose link is already on the page is skipped.
 Needs public/images/shinjuku-station-card-680.webp (crop of the PAKUTASO photo of the Shinjuku Ogado bridge) and
@@ -42,6 +43,11 @@ CARDS = [
      "Hiroshima to Miyajima 2026: Trains, Ferries, the Visitor Tax &amp; the Floating Torii",
      "JR or tram to Miyajimaguchi, the two ferries side by side, the 100-yen visitor tax, walking to the torii at low tide, and the last boats back.",
      "November 30, 2026 &middot; 22 min read", "Miyajima", "stations", "Island Guide"),
+    ("hiroshima-station-guide", "hiroshima-station-card-680.webp",
+     "PackSmart title card: Hiroshima Station, with a tram",
+     "Hiroshima Station Guide 2026: Shinkansen, Trams to the Peace Park, Airport Bus &amp; Lockers",
+     "The tram inside the station to the Atomic Bomb Dome, Shinkansen times and the JR Pass, the airport bus from the Shinkansen side, luggage and the Peace Memorial Museum.",
+     "November 30, 2026 &middot; 15 min read", "Hiroshima Station"),
 ]
 if not os.path.exists(PAGE):
     sys.exit("run this from the repo root (cannot find " + PAGE + ")")
