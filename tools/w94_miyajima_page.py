@@ -43,6 +43,7 @@ What it does (idempotent):
 It does NOT touch public/travel-essentials.html.
 Aborts without writing anything if an expected anchor is missing.
 """
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import os, re, sys, json, html
 from urllib.parse import quote
 
@@ -566,6 +567,7 @@ TAX = """<h2 id="visitor-tax">The Miyajima visitor tax</h2>
 TAX = TAX.replace("__TAXCITY__", ext("taxcity", "Hatsukaichi City, Japanese")).replace("__TAXYEAR__", ext("taxyear", "Hatsukaichi City"))
 
 TORII = """<h2 id="torii">Seeing the floating torii, and walking out to it</h2>
+<figure style="margin:20px 0 24px;text-align:center;"><img src="/images/miyajima-great-torii-1600.jpg" alt="The Great Torii of Itsukushima Shrine standing in the sea at high tide, with the mainland behind" width="1600" height="1067" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#777;margin-top:8px;">The Great Torii at high tide. @@CREDIT@@</figcaption></figure>
 <p>The Great Torii (O-torii) of Itsukushima Shrine stands in the sea about 16.8 metres tall, held up by its own weight, about 212.7 metres from the shrine&rsquo;s main worship hall. The current gate, the ninth, dates from 1875 (Miyajima Tourist Association). Its repairs were completed in December 2022, says the shrine, so ignore older pages that still call it under restoration.</p>
 <p><strong>Floating or walkable depends on the tide.</strong> The Miyajima Tourist Association&rsquo;s <strong>Tide Info</strong> page gives, for any date you pick:</p>
 <ul>
@@ -580,7 +582,7 @@ TORII = """<h2 id="torii">Seeing the floating torii, and walking out to it</h2>
 <li><strong>From the ferry:</strong> take a JR ferry between 9:10 and 16:10 for the Great Torii route, and stand on the right side, facing forward.</li>
 </ul>
 """ + sources(["mtatide", "mtatorii", "shworks", "mtafaq", "jfroute"], "Tide windows change every day.")
-TORII = TORII.replace("__TIDEURL__", SRC["mtatide"][0])
+TORII = TORII.replace("__TIDEURL__", SRC["mtatide"][0]).replace("@@CREDIT@@", HERO_CREDIT.replace(' style="color:inherit;"', ""))
 
 ISLAND = """<h2 id="island">On the island: shrine, ropeway, deer, cash and help</h2>
 
@@ -930,11 +932,11 @@ head = "\n".join([
     "<body>",
     "\n".join(t[NAV0:NAV1 + 1]),
     "",
-    '    <div class="hero-blog" style="position:relative; background: linear-gradient(rgba(15,15,35,0.55), rgba(26,26,62,0.7)), url(\'%s\'); background-size: cover; background-position: center 35%%;">' % HERO_URL,
+    '    <div class="hero-blog has-scene" style="position:relative; background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);">',   # drawn scene (owner, 30 Nov 2026); the photo is in the torii section
+    __import__("hero_scene").scene("torii"),
     "        <h1>%s</h1>" % esc(H1),
     '        <div class="meta">Destination Guide • Japan · Published 30 Nov 2026 · __READ__ min read</div>',
     HERO_CTA,
-    '        <div style="position:absolute;left:12px;right:12px;bottom:8px;font-size:0.7rem;opacity:0.75;text-align:center;">The Great Torii of Itsukushima Shrine at high tide. %s</div>' % HERO_CREDIT,
     "</div>",
     "",
     '    <div class="content">',

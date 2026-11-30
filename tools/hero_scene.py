@@ -1,6 +1,7 @@
 """
 Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare
-next to the photo heroes). Used by w95 (Hiroshima Station: a tram) and w96 (Osaka to Hiroshima: a Shinkansen).
+next to the photo heroes). Used by w95 (Hiroshima Station: a tram), w96 (Osaka to Hiroshima: a Shinkansen) and w94 (Miyajima: the Great Torii
+in the bay with a ferry; its photo moved into the article's torii section).
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -43,8 +44,26 @@ def _tram():
             '<rect x="498" y="102" width="4" height="62" fill="#c9d3e8"/>'
             '<g fill="#14163a"><circle cx="375" cy="168" r="8"/><circle cx="430" cy="168" r="8"/><circle cx="570" cy="168" r="8"/><circle cx="625" cy="168" r="8"/></g>')
 
+def _torii():
+    # the Great Torii standing in the bay, its reflection, and a ferry crossing behind it
+    return (SUN + '<path d="M-600 150 H1800 V200 H-600Z" fill="#1d2150"/>'
+            '<path d="M640 128 h110 l6 6 h-122z" fill="#f4f5fb"/><rect x="652" y="118" width="70" height="10" rx="2" fill="#f4f5fb"/>'
+            '<g fill="#2b3970"><rect x="660" y="121" width="9" height="5"/><rect x="674" y="121" width="9" height="5"/><rect x="688" y="121" width="9" height="5"/><rect x="702" y="121" width="9" height="5"/></g>'
+            '<path d="M630 136 h132" stroke="#5e6ab0" stroke-width="2"/>'
+            '<g fill="#E94560">'
+            '<path d="M372 58 Q450 48 528 58 L534 50 Q450 38 366 50Z"/>'
+            '<rect x="378" y="58" width="144" height="9" rx="2"/>'
+            '<rect x="384" y="78" width="132" height="8" rx="2"/>'
+            '<rect x="398" y="62" width="12" height="96"/><rect x="490" y="62" width="12" height="96"/>'
+            '<rect x="380" y="96" width="8" height="62"/><rect x="512" y="96" width="8" height="62"/>'
+            '<rect x="444" y="67" width="12" height="11" fill="#14163a"/></g>'
+            '<path d="M366 50 Q450 38 534 50" fill="none" stroke="#14163a" stroke-width="3"/>'
+            '<g fill="#E94560" opacity=".28"><rect x="398" y="158" width="12" height="30"/><rect x="490" y="158" width="12" height="30"/>'
+            '<rect x="380" y="158" width="8" height="20"/><rect x="512" y="158" width="8" height="20"/></g>'
+            '<g stroke="#9aa3d8" stroke-width="2" opacity=".5" stroke-linecap="round"><path d="M360 162h40M500 168h50M300 176h30M560 180h40"/></g>')
+
 def scene(kind):
-    fg = _shinkansen() if kind == "shinkansen" else _tram()
+    fg = {"shinkansen": _shinkansen, "tram": _tram, "torii": _torii}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
