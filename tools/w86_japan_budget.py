@@ -1109,8 +1109,8 @@ var CARDS=[
  ['pre','sm','sim','#ffe9f3','Travel SIM card','Data only, no phone number; pick it up at the airport. Instead of an eSIM',['For one traveller','Airport pickup'],[]],
  ['pre','wf','wifi','#e6efff','Pocket Wi-Fi','One device for every phone in your group; pick it up at the airport',['Families & groups','Airport pickup'],['kid']],
  ['pre','tax','receipt','#f4faf8','Departure tax','Japan\'s international tourist tax, usually added to your flight ticket',['Always included'],['budget']]];
-// photos on cards (owner, 1 Dec 2026): from the tour partner's promo kit, food only, no faces, with a credit
-var PH={fhi:['/images/budget-hiroshima-okonomiyaki.webp','Hiroshima-style okonomiyaki with noodles and egg on the hotplate','the tour company']};
+// photos on cards: none (owner, 1 Dec 2026: a photo looked odd among the drawn icons); the format is {key:[src,alt,credit]}
+var PH={};
 var FT={ftk:['Tokyo food tour (with a local guide)',[['Tsukiji breakfast tour','tsukiji-breakfast-tour'],['Old Town Tokyo, Yanaka (daytime)','yanaka-food-tour'],['Shinjuku and Golden Gai (evening)','shinjuku-golden-gai-tour']]],
  fky:['Kyoto food tour (with a local guide)',[['Gion and kaiseki (evening)','kyoto-gion-night-tour'],['Pontocho food tour (evening)','kyoto-pontocho-tour'],['Sake brewery tour','kyoto-sake-brewery'],['Matcha green tea tour','kyoto-matcha-tour']]],
  fos:['Osaka food tour (with a local guide)',[['Dotonbori food tour (daytime)','osaka-dontonbori-day-tour'],['Shinsekai street food (evening)','osaka-shinsekai-evening'],['Craft beer in Umeda (evening)','umeda-craft-beer-tour']]],

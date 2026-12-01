@@ -902,6 +902,13 @@ share = re.sub(r"text=[^&\"']*?(?=(%20https|&url|\"))", "text=" + enc_title, sha
 share = re.sub(r"media=[^&\"']*", "media=" + quote(SITE + "/og-default.png", safe=""), share)
 share = re.sub(r"description=[^\"']*", "description=" + enc_title, share)
 
+# The food tour partner's photo (owner chose it from the partner's promo kit, 1 Dec 2026): food only, no faces, credited.
+TASTE = """<h3 id="taste">Taste Hiroshima</h3>
+<figure style="margin:20px 0 12px;text-align:center;">
+    <img src="/images/hiroshima-okonomiyaki-800.webp" alt="Hiroshima-style okonomiyaki: noodles, cabbage and egg on a hotplate, topped with sauce and green aonori" width="800" height="450" style="width:100%;height:auto;border-radius:12px;object-fit:cover;" loading="lazy">
+    <figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Hiroshima-style okonomiyaki, layered with noodles and cooked on the hotplate. Photo: the tour company.</figcaption>
+</figure>"""
+
 BODY = "\n\n".join([
     '<p style="font-size:0.85rem;color:#666;margin:0 0 0.6rem;">Published November 30, 2026 · Last updated November 2026 · Facts checked 30 Nov 2026</p>',
     AFFILIATE_P,
@@ -927,7 +934,8 @@ BODY = "\n\n".join([
     MUSEUM,
     GYG_BOX,
     GYG_PICKS_ROW,
-    __import__('arigato_row').row('arigato-hiroshima-station'),   # Hiroshima food and sake tours (tools/arigato_row.py)
+    TASTE,
+    __import__('arigato_row').row('arigato-hiroshima-station', 'Food and sake tours'),   # Hiroshima food and sake tours (tools/arigato_row.py)
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown. '
     'Heading on by Shinkansen? See our <a href="/blog/osaka-station-guide">Shin-Osaka and Osaka Station guide</a> and <a href="/blog/kyoto-station-guide">Kyoto Station guide</a>.\n</div>',
