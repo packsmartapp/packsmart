@@ -74,7 +74,7 @@ ALLOWED = [  # visible text that may keep a name (D47 exceptions)
     r"Sakura Mobile counter", r"Sakura Mobile lists pick-up", r"Sakura Mobile&rsquo;s own counters", r"Sakura Mobile's own counters",
     r"corrected the Sakura Mobile pick-up place", r"Sakura Mobile.{0,40}counter",
     r"Get a Quote from SafetyWing",
-    r"Photos: Arigato Travel",   # the photo credit the partner asked for (1 Dec 2026)
+    r"Photos?: Arigato Travel",   # the photo credit the partner asked for (1 Dec 2026), on a box or one photo
 ]
 
 

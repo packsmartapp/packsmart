@@ -434,6 +434,10 @@ GOLDEN = """<h2 id="golden-gai">Golden Gai: around 280 bars in six alleys</h2>
 
 OMOIDE = """<h2 id="omoide-yokocho">Omoide Yokocho: grilled skewers by the West Exit</h2>
 <p>&ldquo;Located by the West Exit (Shinjuku Nishiguchi) of Shinjuku Station in Tokyo, Omoide Yokocho is a bar district reminiscent of the good old days, still retaining a nostalgic atmosphere,&rdquo; says the alley&rsquo;s official site.</p>
+<figure style="margin:24px 0;text-align:center;">
+    <img src="/images/omoide-yokocho-alley-800.webp" alt="A narrow lane in Omoide Yokocho, Shinjuku, with red and yellow paper lanterns and yakitori shop signs" width="800" height="533" style="width:100%;height:auto;border-radius:12px;object-fit:cover;" loading="lazy">
+    <figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">A lane in Omoide Yokocho, lined with yakitori counters and paper lanterns. Photo: Arigato Travel.</figcaption>
+</figure>
 <ul>
 <li><strong>What&rsquo;s there:</strong> &ldquo;approximately 80 premises, including ticket shops and some 60 bars and restaurants, mostly motsuyakiya (broiled offal restaurants) and yakitoriya (chicken skewer restaurants)&rdquo;, in about 2,000 m&sup2;.</li>
 <li><strong>Tight:</strong> &ldquo;This tiny alley barely fits two people across,&rdquo; with &ldquo;each eatery seating only five or six patrons&rdquo; (GO TOKYO). Look for &ldquo;smoky stalls, and red lanterns&rdquo;.</li>
@@ -486,6 +490,10 @@ RULES = """<h2 id="rules">House rules, charges and cash</h2>
 <li><strong>Smoking:</strong> &ldquo;smoking is prohibited on the street&rdquo;, and inside only where a shop allows it: &ldquo;Omoide Yokocho is very sensitive about fire.&rdquo;</li>
 <li><strong>Toilets:</strong> the shops on Naka-dori have none of their own and share one communal toilet.</li>
 </ul>
+<figure style="margin:24px 0;text-align:center;">
+    <img src="/images/omoide-yokocho-yakitori-800.webp" alt="Yakitori skewers of chicken, leek and green pepper on a white plate" width="800" height="450" style="width:100%;height:auto;border-radius:12px;object-fit:cover;" loading="lazy">
+    <figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Yakitori, the chicken skewers most of Omoide Yokocho&rsquo;s counters serve. Photo: Arigato Travel.</figcaption>
+</figure>
 <p>Across Shinjuku City, smoking while walking or standing on the street is banned, except in designated places.</p>
 """ + sources(["ggassoc", "sanko", "omoide", "city"])
 
