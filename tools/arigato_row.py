@@ -73,6 +73,19 @@ UENO_CARDS = [("yanaka-food-tour", "/images/tokyo-yanaka-ginza-800.webp",
                "Senso-ji's five-storey pagoda lit up at night, with Tokyo Skytree behind",
                "Asakusa twilight food tour", "Evening, with a local guide: Asakusa and Senso-ji after dark, a short subway ride from Ueno")]
 
+SHINJUKU_CARDS = [("shinjuku-golden-gai-tour", "/images/tokyo-omoide-yokocho-800.webp",
+                   "A red paper lantern in a narrow lane of Omoide Yokocho, Shinjuku, at night",
+                   "Shinjuku and Golden Gai food tour", "Evening, with a local guide: Omoide Yokocho, Kabukicho and Golden Gai"),
+                  ("shibuya-street-food", "/images/tokyo-shibuya-okonomiyaki-800.webp",
+                   "Okonomiyaki with noodles, cut open on a hotplate",
+                   "Best of Shibuya food tour", "Evening, with a local guide: Shibuya's food, a few minutes from Shinjuku on the Yamanote line")]
+TOKYO_ST_CARDS = [("tsukiji-breakfast-tour", "/images/tokyo-tsukiji-kaisendon-800.webp",
+                   "A bowl of tuna sashimi and salmon roe on rice from Tsukiji",
+                   "Tsukiji breakfast tour", "Morning, with a local guide: breakfast at Tsukiji's outer market"),
+                  ("shinbashi-tour", "/images/tokyo-shinbashi-yakitori-800.webp",
+                   "Yakitori skewers over a charcoal grill",
+                   "Hidden gem food tour, Shinbashi", "Evening, with a local guide: Shinbashi's izakaya, one stop from Tokyo Station")]
+
 
 def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
     cards = "".join(
