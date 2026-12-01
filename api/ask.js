@@ -255,8 +255,10 @@ function budgetParams(text) {
   if (ad) p.push('ad=' + ad); if (ch || ad) p.push('ch=' + ch);
   let nights = n(/(\d{1,2}) nights?/) || Math.max(0, n(/(\d{1,2}) days?/) - 1) || (n(/(\d{1,2}) weeks?/) * 7);
   if (nights) {
-    const kyo = /kyoto|kansai/.test(t), osa = /osaka/.test(t), hok = /hokkaido|sapporo/.test(t), fuk = /fukuoka|hakata/.test(t), hir = /hiroshima|miyajima/.test(t), tok = /tokyo/.test(t) || (!kyo && !osa && !hok && !fuk && !hir);
-    const parts = [tok && 'nt', kyo && 'nk', osa && 'no', hok && 'nh', hir && 'nhr', fuk && 'nf'].filter(Boolean), each = Math.floor(nights / parts.length);
+    const kyo = /kyoto|kansai/.test(t), osa = /osaka/.test(t), hok = /hokkaido|sapporo/.test(t), fuk = /fukuoka|hakata/.test(t), hir = /hiroshima|miyajima/.test(t),
+      kaz = /kanazawa|kenrokuen/.test(t), tak = /takayama|hida no sato|hida folk/.test(t), hak = /hakuba/.test(t),   // 1 Dec 2026: Central Japan
+      tok = /tokyo/.test(t) || (!kyo && !osa && !hok && !fuk && !hir && !kaz && !tak && !hak);
+    const parts = [tok && 'nt', kaz && 'nkz', tak && 'nty', hak && 'nhk', kyo && 'nk', osa && 'no', hok && 'nh', hir && 'nhr', fuk && 'nf'].filter(Boolean), each = Math.floor(nights / parts.length);
     parts.forEach((k, i) => p.push(k + '=' + (i === 0 ? nights - each * (parts.length - 1) : each)));
     if (!tok) p.push('nt=0');
   }
@@ -264,6 +266,11 @@ function budgetParams(text) {
   if (/beppu/.test(t)) p.push('bp=1');   // 30 Nov 2026: the Beppu day trip card
   if (/peace (memorial )?park|peace memorial museum|atomic bomb dome/.test(t)) p.push('pk=1');   // 30 Nov 2026: the Peace Park card
   if (/yatai/.test(t)) p.push('yt=1');   // 30 Nov 2026: the yatai card
+  if (/shirakawa/.test(t)) p.push('sg=1');   // 1 Dec 2026: the Central Japan cards
+  if (/kenrokuen/.test(t)) p.push('kr=1');
+  if (/jinya/.test(t)) p.push('jy=1');
+  if (/hida no sato|hida folk/.test(t)) p.push('hn=1');
+  if (/hakuba/.test(t) && /\bski|snowboard|lift/.test(t)) { const ld = n(/(\d{1,2})[- ]days? (?:of )?(?:ski|snowboard|lift)/); p.push('hb=' + Math.min(10, ld || 3)); }
   if (/disney/.test(t)) { const sea = /disney ?sea/.test(t), land = /disney ?land/.test(t); p.push(sea && !land ? 'ds=1' : 'dn=1'); if (sea && land) p.push('ds=1'); }
   return p.length ? '&' + p.join('&') : '';
 }

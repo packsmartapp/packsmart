@@ -242,6 +242,9 @@ const CASES = [
   ['Can I ski the backcountry in Hakuba?', '', /Backcountry gates are set up/],
   ['Is there a bus from Narita Airport to Hakuba?', '', /現在運行はございません|Nagano Snow Shuttle/],
   ['Where can I see a doctor for a ski injury in Hakuba?', '', /しんたに|Shintani/],
+  // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
+  ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
+  ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;
