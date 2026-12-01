@@ -192,6 +192,12 @@ const CASES = [
   ['Can I take money out of an ATM on New Year in Japan?', '', /21:00|7:00|18,000/],
   ['Is the Nozomi all reserved over New Year?', '', /25 Dec|2026年１２月２５日|１２月２５日/],
   ['Is Meiji Jingu open on New Year\'s Eve?', '', /all night/i],
+  // 1 Dec 2026: Golden Gai and Omoide Yokocho (w107, docs/research/golden-gai-sources.md)
+  ['What time does Golden Gai open?', 'shinjuku', /20:00|7 p\.m\.|PM 7/],
+  ['Is there a cover charge in Golden Gai?', 'shinjuku', /admission fee|ot[oō]shi/i],
+  ['Can I take photos in Omoide Yokocho?', 'shinjuku', /permission/i],
+  ['Do Omoide Yokocho bars take cards?', '', /cash/i],
+  ['Is Golden Gai safe? What about touts in Kabukicho?', '', /tout/i],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

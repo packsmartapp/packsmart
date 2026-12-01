@@ -6,7 +6,8 @@ food stall by the river at night, with lanterns, the moon and the lights of the 
 the w96 Shinkansen under the moon, kind "shinkansen-night") and w100 (Beppu, 30 Nov 2026: steam rising from the town's
 roofs and a blue hot pool in front, kind "onsen") and w101 (Nagasaki, 30 Nov 2026: the city's lights on the hills round
 the harbour at night, a cable bridge and a boat, kind "harbour-night") and w102 (Hiroshima Peace Memorial Park, 30 Nov 2026: the Atomic Bomb Dome
-by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn").
+by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn") and w107 (Golden Gai and Omoide Yokocho, 1 Dec 2026:
+a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind "alley-night").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -218,9 +219,64 @@ def _dome_dawn():
             + '<g stroke="#9aa3d8" stroke-width="2" opacity=".4" stroke-linecap="round"><path d="M-300 168h60M60 180h50M300 166h60M640 178h70M900 170h60M1180 182h50"/></g>')
 
 
+def _alley_night():
+    # Shinjuku's old alleys at night (w107, Golden Gai and Omoide Yokocho, 1 Dec 2026), seen from the end of the lane: two
+    # rows of low bars close in towards the far end, red lanterns under the eaves, lit doors and signs, a strip of sky with
+    # Shinjuku's towers and the moon between the roofs. The side masses run past both edges; the lane stays centred.
+    def lerp(a, b, t):
+        return a + (b - a) * t
+    stars = "".join('<circle cx="%d" cy="%d" r="%s" fill="#fff" opacity=".6"/>' % (x, y, r) for x, y, r in (
+        (430, 14, "1.2"), (470, 40, "1.4"), (545, 22, "1.2"), (575, 52, "1.2")))
+    towers = "".join('<rect x="%d" y="%d" width="%d" height="%d" fill="#23275a"/>' % (x, y, w, 150 - y)
+                     for x, y, w in ((452, 66, 16), (470, 48, 20), (492, 74, 12), (507, 56, 18), (527, 70, 14)))
+    tlit = "".join('<rect x="%d" y="%d" width="3" height="4" fill="#9fb4ff" opacity=".5"/>' % (x, y)
+                   for x, y in ((474, 58), (480, 70), (511, 66), (517, 80), (456, 78), (530, 82), (474, 90), (511, 96)))
+    moon = '<circle cx="556" cy="34" r="16" fill="#f6e7b0" opacity=".12"/><circle cx="556" cy="34" r="9" fill="#f6e7b0"/>'
+    out = []
+    # outer masses beyond the near corners
+    for x0, x1 in ((-600, 302), (698, 1600)):
+        out.append('<rect x="%d" y="28" width="%d" height="172" fill="#2b1f30"/>' % (x0, x1 - x0))
+        for k, wx in enumerate(range(x0 + 20, x1 - 20, 46)):
+            if k % 3 != 1:
+                out.append('<rect x="%d" y="%d" width="14" height="18" fill="#ffcf7a" opacity="%s"/>' % (wx, 60 + (k % 4) * 22, (".35", ".2")[k % 2]))
+    cuts = (0, .17, .32, .45, .56, .66, .74, .81, .87, .92)
+    for side in (-1, 1):
+        xn, xf = 500 + side * 200, 500 + side * 16       # near and far edge of the facade
+        top = lambda t: lerp(28, 112, t)
+        bot = lambda t: lerp(200, 150, t)
+        X = lambda t: lerp(xn, xf, t)
+        for n in range(len(cuts) - 1):
+            t0, t1 = cuts[n], cuts[n + 1]
+            pts = (X(t0), top(t0), X(t1), top(t1), X(t1), bot(t1), X(t0), bot(t0))
+            out.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1fZ" fill="%s"/>' % (pts + (("#4a3346", "#3c2a3c")[n % 2],)))
+            h0, h1 = bot(t0) - top(t0), bot(t1) - top(t1)
+            # a lit door in the lower half
+            a, b = lerp(t0, t1, .2), lerp(t0, t1, .8)
+            out.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1fZ" fill="#ffcf7a" opacity=".35"/>' % (
+                X(a), bot(a) - (bot(a) - top(a)) * .42, X(b), bot(b) - (bot(b) - top(b)) * .42, X(b), bot(b), X(a), bot(a)))
+            # a sign on every other front
+            if n % 2 == 0:
+                out.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1fZ" fill="#ffd166" opacity=".75"/>' % (
+                    X(a), top(a) + h0 * .2, X(b), top(b) + h1 * .2, X(b), top(b) + h1 * .3, X(a), top(a) + h0 * .3))
+            # a red lantern under the eaves
+            tm = (t0 + t1) / 2
+            sc = (bot(tm) - top(tm)) / 172
+            cx, cy = X(tm), top(tm) + (bot(tm) - top(tm)) * .14
+            out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#ffb347" opacity=".25"/>' % (cx, cy, 20 * sc))
+            out.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#E94560"/>' % (cx, cy, 8 * sc, 11 * sc))
+        # the eave line
+        out.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="#1d1424" stroke-width="5"/>' % (xn, 28, xf, 112))
+    lane = ('<path d="M300 200 L484 150 H516 L700 200Z" fill="#2a2333"/>'
+            '<path d="M330 200 L486 152 M670 200 L514 152" stroke="#3d3349" stroke-width="2"/>'
+            '<g opacity=".35"><path d="M430 186 h140" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M460 172 h80" stroke="#E94560" stroke-width="3" stroke-linecap="round"/></g>')
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#191838"/>' + moon + stars + towers + tlit
+            + '<rect x="-600" y="148" width="2400" height="60" fill="#1a1d42"/>' + lane + "".join(out))
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
-          "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn}[kind]()
+          "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
+          "alley-night": _alley_night}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

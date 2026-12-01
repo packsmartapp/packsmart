@@ -33,6 +33,7 @@ const GUIDES = [
   // 30 Nov 2026 (w98): place words only (no bare 'stall', 'subway', 'airport' or 'cash'), so other cities' questions keep their own guide
   // 30 Nov 2026 (w103): the yatai guide before the station guide, so food stall questions get it
   ['Fukuoka yatai guide', '/blog/fukuoka-yatai', 'yatai stall stalls nakasu nagahama oden yakiramen'],
+  ['Golden Gai and Omoide Yokocho guide', '/blog/golden-gai-omoide-yokocho', 'golden gai omoide yokocho memory lane alley alleys kabukicho tout touts'],
   ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka tenjin chikushi hayakaken nishitetsu kyushu kumamoto kagoshima'],
   // 30 Nov 2026 (w100): Beppu, before the eSIM entry; place words only
   ['Beppu Hells guide', '/blog/beppu-hells', 'beppu jigoku hells kannawa chinoike tatsumaki takegawara oita sonic'],
@@ -88,7 +89,8 @@ function search(q, n, topicWords) {
       else if (w.length >= 5 && LOW[i].includes(w)) s += Math.log(1 + KB.length / 8);   // word start, e.g. alcohol -> alcoholic
     }
     if (priceQ(qLow) && !NOSHEET.test(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;   // cost questions: prefer the official price sheet
-    if (NOSHEET.test(qLow) && /^(beppu|nagasaki|hiroshima|hiroshima peace) >/.test(KB[i].t) && s > 0) s += 4;   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
+    if (NOSHEET.test(qLow) && /^(beppu|nagasaki|hiroshima|hiroshima peace) >/.test(KB[i].t) && s > 0) s += 4;
+    if (/cover charge|seat charge|table charge|otoshi|entry fee/.test(qLow) && /admission fee|otōshi|table charge|seat fee/.test(KB[i].x) && s > 0) s += 3;   // 1 Dec 2026: bar charges (Golden Gai, Omoide Yokocho)   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
     if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
@@ -143,14 +145,16 @@ function search(q, n, topicWords) {
   // parks, which had pulled it into general questions).
   const yatMax = fukOk ? 99 : 0;
   // the New Year note (1 Dec 2026) only for questions about the year-end holidays
+  // the Golden Gai note (1 Dec 2026) only for questions about Shinjuku's alleys, nightlife and touts
+  const ggMax = /golden gai|omoide|yokocho|memory lane|kabukicho|shinjuku|tout|bar hopping|nightlife/.test(qLow) ? 99 : 0;
   const nyMax = /new year|year[- ]end|hatsumode|shogatsu|countdown|fukubukuro|lucky bag|31 dec|dec(ember)? 3[01]|1 jan|jan(uary)? [1-3]\b|christmas|holiday season/.test(qLow) ? 99 : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }

@@ -769,6 +769,245 @@ export default [
 "u": []
 },
 {
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources",
+"x": "Started 1 Dec 2026 for the article \"Golden Gai and Omoide Yokocho: a guide to Shinjuku's old alleys\". Facts come from\nGO TOKYO (gotokyo.org, Tokyo Convention & Visitors Bureau; English, Japanese and Italian versions of the same spot\nAssociation, golden-gai.tokyo; Shinjuku Sanko Shopping District Promotion Association, goldengai.jp), the official\nOmoide Yokocho site run by the Shinjuku Nishiguchi Shopping District Promotion Association (en.shinjuku-omoide.com and\nthe Japanese shinjuku-omoide.com), the Shinjuku Convention & Visitors Bureau (kanko-shinjuku.jp, the city's tourism\nassociation), Shinjuku City (city.shinjuku.lg.jp), the Tokyo Metropolitan Police Department (keishicho.metro.tokyo.lg.jp,\nincl. Shinjuku Police Station) and one JNTO (japan.travel) blog post. Japanese pages are translated faithfully and marked\n\"(translated)\". Where official sources disagree, all are given. Everything was read on 1 Dec 2026.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources",
+"x": "Station exits and walking routes inside Shinjuku Station are in `shinjuku-sources.md` (JR East map screenshots of Nov\n2026); this note does not repeat them. JR East, Tokyo Metro and Toei still answer the cloud session with \"Access Denied\"\n(403), so no new station page could be read (Gaps).\n\nGolden Gai is run by **two** shop associations plus a landowners' association, and each has its own site. Their pages\nare partly older (COVID-19 notices still on the home pages); the 2026 news posts show both are live. The Golden Gai\nassociation's history page reads like an encyclopedia text; it is on the association's own site, so it is used, but\nquote it sparingly.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "Sources: https://www.gotokyo.org/en/spot/62/index.html (updated 27 Nov 2025; also /jp/spot/62/ and /it/spot/62/),\nhttps://golden-gai.tokyo/en/ , https://golden-gai.tokyo/ , https://golden-gai.tokyo/history/ (Japanese),\nhttps://goldengai.jp/about.php (Japanese), https://www.kanko-shinjuku.jp/spot/-/article_673.html (Japanese),\nhttps://www.city.shinjuku.lg.jp/kusei/keikan01_002148.html (Japanese, updated 27 Mar 2026)\n- Name: 新宿ゴールデン街 (Shinjuku Golden Gai). Address on GO TOKYO: \"Shinjuku Sanko Shopping District Promotion\n  Association 1-1-6 Kabukicho, Shinjuku City, Tokyo\" (both associations also give 1-1-6 Kabukicho; the Golden Gai\n  association's contact address is 1-1-9 Kabukicho). So: Kabukicho 1-chome, not \"Shinjuku 1-chome\".",
+"u": [
+"https://www.gotokyo.org/en/spot/62/index.html",
+"https://golden-gai.tokyo/en/",
+"https://golden-gai.tokyo/",
+"https://golden-gai.tokyo/history/",
+"https://goldengai.jp/about.php",
+"https://www.kanko-shinjuku.jp/spot/-/article_673.html"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- GO TOKYO: \"Shabby alleys crammed with tiny bars dating back to the early 1950s\". \"Around 280 bars fit into a tight\n  six-row block of alleys situated in the middle of the otherwise ultra-modern neighborhood of Shinjuku. This is Golden\n  Gai, a must-visit destination for those looking to experience Japan's intimate drinking culture when the formalities\n  of everyday life no longer apply. Many bars are specifically themed and cater to a specific type of clientele, seating\n  only five or six patrons at a time.\" \"Note that some bars are for members only, while others are open to everyone.\"\n  (The Italian version says \"quattro o cinque\", four or five seats; the English says five or six.)",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- GO TOKYO history line: \"Formerly a red-light district directly after World War II, the present Golden Gai retains the\n  same atmosphere as it did in the early 1950s, before Japan's rapid modernization.\" \"Golden Gai has remained resilient,\n  retaining its old-school charms.\"\n- Golden Gai association (English home page): \"The Shinjuku Golden Gai is not a tourist destination, but a collection\n  of approximately 280 bars and pubs in which a unique 'pub culture' has come about.\" \"This area started out after the\n  Second World War in 1947 as a black market and an illegal red light district\". \"Some bars have been around for over 50\n  years, some have just started. For everyone however, the following applies: every bar has its unique rules and\n  ambience.\"",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- **Number of bars, official figures differ**: GO TOKYO \"Around 280\"; Golden Gai association \"approximately 280\" and\n  \"Over 280\"; Sanko association \"小さな飲み屋が290店舗ほど\" (\"around 290 small drinking places\", translated); Shinjuku\n  tourism \"200軒以上の小さな飲食店\" (\"more than 200 small eateries and bars\", translated). Safest wording: \"around 280\n  tiny bars, by the associations' and GO TOKYO's count\". The 2026 summer festival had \"全163軒の参加店\" (163 taking\n  part), not a total.\n- Size and build (association history page, translated): \"a narrow block of about 2,000 tsubo, lined with low wooden\n  row houses, with more than 280 small bars and eateries packed together\". Same \"about 2,000 tsubo\" on the Shinjuku\n  tourism page.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- Where exactly (association history page, translated): the block is bounded \"on the east by Hanazono Koban-dori, on the\n  west by the former Toden tram spur (now the Shiki no Michi promenade), on the south by TEPCO's Tsunohazu substation\n  and on the north by the inn street (now Thermae-yu)\". Alley names: \"G1-dori\", \"G2-dori\", \"Akarui Hanazono 1-bangai\",\n  \"3-bangai\", \"5-bangai\", \"8-bangai\" and \"Maneki-dori\". \"Originally only G1-dori and G2-dori were called Shinjuku Golden\n  Gai, but as the name became famous across Japan the whole block is now called Shinjuku Golden Gai.\" Shinjuku City:\n  \"located in the south-east of Kabukicho\" (translated).",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- History (association history page, translated, in short): it began in the black markets after the war; when the\n  station-front markets were cleared in the late 1940s, the Wada-gumi market stalls by the station and the stalls around\n  the red-light area of Shinjuku 2-chome moved to Sanko-cho (now Kabukicho 1-1), \"which is why there are two\n  associations\": the southern Golden Gai association grew from the Shinjuku 2-chome stalls, the northern Sanko\n  association from the Wada-gumi market. Many places ran unlicensed as \"aosen\" until the 1958 Anti-Prostitution Law, after\n  which it became a district of bars. In the 1960s and 70s it was known for literary bars; in 1976 two regulars won the\n  Akutagawa and Naoki prizes. In the late-1980s bubble it faced heavy land-sharking (\"jiage\"), owners formed a group to\n  resist, and \"In 1986 there were suspicious fires\". After the bubble it was half empty \"like a ghost town\"; from the\n  2000s young owners opened new bars. \"It is now visited by many tourists from Europe and America\" and is listed in the\n  Michelin Green Guide.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- Sanko association (translated): founded \"in 1969 (Showa 44)\" from the Sanko business cooperative; \"the town, built by\n  people living resolutely after the war, has been passed on to the present without being redeveloped\"; \"recently it has\n  become busier as a popular spot for foreign tourists\". Its office is \"on the ground floor of Maneki-dori\".",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- Fire and the future: on 12 April 2016 a fire in part of Maneki-dori burned \"three buildings, about 300 square metres\";\n  all were repaired as they were (association, translated). Shinjuku City (translated): \"dense wooden buildings and narrow\n  roads\" are \"a disaster-prevention problem\"; a town-planning council of the city and the local associations has worked\n  since January 2017 towards \"a town that keeps its character and is safer from disasters\", and is studying rebuilding\n  rules. The four local associations adopted their own \"fire prevention rules\" in force since 1 July 2021.\n- Private land: \"The Golden Gai is located on private property, which is administered by two associations\" (Golden Gai\n  association, English). Japanese photo page (translated): run by the two shop associations \"and the landowners'\n  association that manages the land\" (\"all the land in Golden Gai is private\").",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Golden Gai is (GO TOKYO, the two associations, Shinjuku tourism, Shinjuku City, read 1 Dec 2026)",
+"x": "- JNTO blog (2020, older, a staff blog post, not a spot page): \"a delightfully fun hodgepodge of little bars and\n  izakayas\", \"many of the bars in Golden Gai are themed\". Its line \"Graffiti lines the walls\" conflicts with the\n  association's ban on graffiti; do not use it.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Omoide Yokocho is (official site, GO TOKYO, JNTO, read 1 Dec 2026)",
+"x": "Sources: https://en.shinjuku-omoide.com/ , https://en.shinjuku-omoide.com/history ,\nhttps://en.shinjuku-omoide.com/featured/feature01 (\"For first-time visitors\", by the association's president, dated 1\nApril 2021), https://en.shinjuku-omoide.com/about , https://www.gotokyo.org/en/spot/63/index.html (updated 27 Nov 2025;\nalso /jp/spot/63/), https://www.japan.travel/en/us/blog/4-tokyo-yokocho-where-you-can-experience-the-1950s/ (19 Mar 2020)\n- Official name: 新宿西口 思い出横丁 (Shinjuku Nishiguchi Omoide Yokocho). Run by the Shinjuku Nishiguchi Shopping\n  District Promotion Association (office: 202 Corporasu Tokiya, 7-13-12 Nishishinjuku; tel. 03-3364-3235). GO TOKYO\n  address: \"1 Nishi Shinjuku, Shinjuku City, Tokyo\".",
+"u": [
+"https://en.shinjuku-omoide.com/",
+"https://en.shinjuku-omoide.com/history",
+"https://en.shinjuku-omoide.com/featured/feature01",
+"https://en.shinjuku-omoide.com/about",
+"https://www.gotokyo.org/en/spot/63/index.html",
+"https://www.japan.travel/en/us/blog/4-tokyo-yokocho-where-you-can-experience-the-1950s/"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Omoide Yokocho is (official site, GO TOKYO, JNTO, read 1 Dec 2026)",
+"x": "- Official site: \"Located by the West Exit (Shinjuku Nishiguchi) of Shinjuku Station in Tokyo, Omoide Yokocho is a bar\n  district reminiscent of the good old days, still retaining a nostalgic atmosphere. It has its roots in the open-air\n  market that formed in the burnt-out ruins of Tokyo in the immediate aftermath of the Second World War.\"",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Omoide Yokocho is (official site, GO TOKYO, JNTO, read 1 Dec 2026)",
+"x": "- **Number of shops**: \"Today, approximately 80 premises, including ticket shops and some 60 bars and restaurants, mostly\n  motsuyakiya (broiled offal restaurants) and yakitoriya (chicken skewer restaurants) crowd together in about 2,000 m2 of\n  land, giving the district its bustling atmosphere and creating a spot that is popular with overseas tourists as well as\n  locals.\" History page: \"of the 60 or so restaurants, more than half are yakitoriya ... or motsuyakiya\". (JNTO 2020:\n  \"over fifty pubs and restaurants\"; use the official site's figure.) Non-food premises include ticket and voucher\n  shops, a tobacco shop, an iPhone repair shop and currency exchange (shop list and 2021 map).",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Omoide Yokocho is (official site, GO TOKYO, JNTO, read 1 Dec 2026)",
+"x": "- GO TOKYO: \"A tiny alley overflowing with grilled chicken and cold beer\". \"This tiny alley barely fits two people across\n  and is discretely snuggled between two other storefronts. Look for the dimly lit green sign, smoky stalls, and red\n  lanterns. Duck inside to find an abundance of yakitori joints offering traditional chicken skewers and beer, with each\n  eatery seating only five or six patrons.\"",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Omoide Yokocho is (official site, GO TOKYO, JNTO, read 1 Dec 2026)",
+"x": "- History (official): \"Around 1946\" the black-market \"'Lucky Street', a market of street vendors separated from each\n  other by single door boards, grew up. This was the origin of Omoide Yokocho.\" Around 1947, with flour controlled, stalls\n  turned to \"the beef and pork entrails supplied by the occupation forces\"; \"many of the stalls began to sell roast\n  giblets\". \"Even today, many shops are built adjoining, with a shared wall.\" \"Around 1959\" about \"three hundred shops and\n  stalls\" were evicted for redevelopment; \"The shops from the present-day Palette Building (Shinjuku Nishiguchi Kaikan) to\n  the Ome Highway remained.\" (Revised \"as of April 2021\".)\n- First-timers page: \"many of the buildings are the barracks that was built after the World War II\"; \"in Omoide Yokocho,\n  Horaiya was the first to offer 'motsuyaki' in 1947\".",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > What Omoide Yokocho is (official site, GO TOKYO, JNTO, read 1 Dec 2026)",
+"x": "- Fire: \"a fire accident that occurred on the 24th November, 1999. While there were no human casualties from that fire,\n  about a third of Omoide Yokocho burned down.\" 24 November is now \"Omoide Yokocho Day\", with a daytime disaster drill.\n- Lanes named on the official site (Japanese news, 20 Nov 2026): 表通り (Omote-dori), 仲通り (Naka-dori), 柳通り\n  (Yanagi-dori), plus the Shinjuku Palette Building.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Getting there (GO TOKYO, Shinjuku tourism, official Omoide site, read 1 Dec 2026)",
+"x": "Sources: GO TOKYO spot pages 62 and 63 (above), https://www.kanko-shinjuku.jp/spot/-/article_673.html ,\nhttps://en.shinjuku-omoide.com/access , https://shinjuku-omoide.com/access ; station layout in `shinjuku-sources.md`\n- **Golden Gai**: GO TOKYO: \"Golden Gai is conveniently located a few minutes from Shinjuku Station's east exit and is\n  adjacent to the busy area of Kabukicho.\" How to get there: Shinjuku Station (JR Line, Oedo Line, Toei Shinjuku Line,\n  Seibu Shinjuku Line, Keio Line, Odakyu Line), \"5 min on foot\".\n- Shinjuku tourism (translated): \"JR Shinjuku Station, 5 minutes on foot\"; \"Tokyo Metro Fukutoshin Line Shinjuku-sanchome\n  Station, 5 minutes on foot\"; \"Toei Shinjuku Line Shinjuku-sanchome Station, 5 minutes on foot\". (Its website link,\n  goldengai.net, did not answer; the live association sites are golden-gai.tokyo and goldengai.jp.)",
+"u": [
+"https://www.kanko-shinjuku.jp/spot/-/article_673.html",
+"https://en.shinjuku-omoide.com/access",
+"https://shinjuku-omoide.com/access"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Getting there (GO TOKYO, Shinjuku tourism, official Omoide site, read 1 Dec 2026)",
+"x": "- Landmarks to find it (from the association's boundary description above, not a route): the Shiki no Michi promenade on\n  the west side, Hanazono Koban-dori on the east, Thermae-yu to the north. GO TOKYO's \"Around Shinjuku Station\" map (Oct\n  2025, https://www.gotokyo.org/book/wp-content/uploads/2025/10/2510_sinjukueki_EN_low.pdf) marks \"Shinjuku Golden Gai\"\n  next to Hanazono-jinja Shrine, but gives no walking time for it.",
+"u": [
+"https://www.gotokyo.org/book/wp-content/uploads/2025/10/2510_sinjukueki_EN_low.pdf"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Getting there (GO TOKYO, Shinjuku tourism, official Omoide site, read 1 Dec 2026)",
+"x": "- **Omoide Yokocho**: GO TOKYO: Shinjuku Station (JR Line, Odakyu Line, Keio Line, Tokyo Metro Marunouchi Line), \"2 min on\n  foot\". Official site: \"Located by the West Exit (Shinjuku Nishiguchi) of Shinjuku Station\". Its Access page lists\n  nearest stations only, no route or times: \"JR Shinjuku Station\", \"Odakyu Line Shinjuku Station\", \"Keio Line Shinjuku\n  Station\", \"Seibu-Shinjuku Line Seibu-Shinjuku Station\", \"Tokyo Metro Marunouchi Line Shinjuku Station\", \"Toei O-Edo Line\n  Shinjuku Nishiguchi Station\".\n- Between the two: no official page gives a walking route or time from Omoide Yokocho to Golden Gai (Gaps). The police\n  flyer map (Safety section) shows both, Omoide Yokocho on the west side of the JR tracks and Golden Gai at the east edge\n  of Kabukicho.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Opening hours and when it is lively (official pages, read 1 Dec 2026)",
+"x": "Sources: GO TOKYO spot pages 62 and 63, https://goldengai.jp/application.php , https://golden-gai.tokyo/ ,\nhttps://goldengai.jp/ , https://shinjuku-omoide.com/news/info/6564 , https://shinjuku-omoide.com/news/event/6548 ,\nhttps://en.shinjuku-omoide.com/shooting\n- **Golden Gai**: GO TOKYO: \"Note that most bars in Golden Gai open relatively late in the evening, typically around\n  20:00.\" Hours table: \"*Varies by floor, store, and/or facility\". \"For updated information on opening hours, closings,\n  prices, and more, please check the official website or ask the facility directly.\" Sanko association's filming rules\n  (translated) call the business hours \"PM 7:00 to around AM 5:00\" (営業時間帯（ＰＭ7：00～ＡＭ5：00 頃）). No official\n  closed days for the area.",
+"u": [
+"https://goldengai.jp/application.php",
+"https://golden-gai.tokyo/",
+"https://goldengai.jp/",
+"https://shinjuku-omoide.com/news/info/6564",
+"https://shinjuku-omoide.com/news/event/6548",
+"https://en.shinjuku-omoide.com/shooting"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Opening hours and when it is lively (official pages, read 1 Dec 2026)",
+"x": "- **Omoide Yokocho**: no area hours on GO TOKYO (\"check the official website or ask the facility directly\") or the\n  official site; each shop sets its own (the official 2021 map lists per-shop hours and closed days, very different from\n  shop to shop, some open in the afternoon, at least one \"Open 24 hours\"). No area closed day. Filming is allowed only\n  \"from 10:00 to 17:00 on weekdays\", which hints at the busy hours but is not an hours statement.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Opening hours and when it is lively (official pages, read 1 Dec 2026)",
+"x": "- **Events worth knowing** (official posts):\n  - Golden Gai summer festival \"納涼感謝祭\" on 30 Aug 2026, 15:00 to 22:00, 163 bars taking part, \"no charge, drinks\n    from 500 yen\" (チャージなし１杯５００円～) and a bar-hopping stamp rally (translated). Spring \"Sakura matsuri\" on 20\n    Apr 2025, 15:00 to 22:00, \"no charge, one drink 500 yen\" at participating bars (Sanko). Autumn festival on 10 Nov 2024\n    (\"charge free at all participating bars\"). The 2027 dates are not announced yet.\n  - Omoide Yokocho: LED illuminations on Omote-dori, Naka-dori, Yanagi-dori and the Palette Building since 20 Nov 2026,\n    \"planned for about three months\" (translated), so through the winter of 2026/27. \"Omoide Yokocho Day\" every 24 Nov.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Golden Gai house rules",
+"x": "- **Golden Gai rules** (association, English, verbatim):\n  \"1) Smoking is prohibited on the pathway. (This town is made up of wooden row houses. Fire safety precautions are\n  taken seriously)\" / \"2) Drinking while walking or taking drinks from the bars onto the pathway or streets is\n  prohibited.\" / \"3) Proper approval must be obtained for photos or video recordings.\" / \"4) Please do not hang around,\n  sit around or make noise in the pathway and alleys.\" / \"5) There are public toilets nearby. Please do not urinate in\n  the back alleys of the Golden Gai.\" / \"6) Do not damage signs or bars, vandalism and graffiti is strictly prohibited.\"\n  GO TOKYO repeats three: \"Do not smoke in the street\", \"Do not drink in the street\", \"Photography is not allowed without\n  permission\". Sanko association (translated): \"Smoking, eating and drinking on the street are prohibited.\"",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Golden Gai cover charge (seat charge, otōshi), members-only bars and groups",
+"x": "- **Cover charge** (association, English): \"In the Golden Gai, most pubs charge an admission fee or otōshi-dai (otōshi\n  is a small dish/snack that is served as soon as the guest sits down) which is separate from the drink charge. This fee\n  varies from 500 to 1,500 yen and differs from pub to pub. Lately there have been an increasing number of bars that\n  waive charges for tourists or foreigners, but there are also pubs that do not even carry a menu. It is advised to\n  clarify the prices beforehand\". The Japanese original says the same: \"500円〜1500円が相場\" (\"500 to 1,500 yen is\n  the usual range\", translated); it says \"ノーチャージの店も増えました\" for foreigners (\"more no-charge bars\", translated).\n  This is the association's own range, not a price list. Body copy carries no prices (CLAUDE.md), so the article should\n  say \"most bars add a seat or snack charge on top of drinks; ask first\", and leave the yen range to Packy (D57).",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Golden Gai cover charge (seat charge, otōshi), members-only bars and groups",
+"x": "- Bottle keep: \"many bars offer the option of keeping your own bottle ... The next time you visit only the seat fee is\n  charged\".\n- **Members-only bars**: \"some pubs in the Golden Gai are also exclusively reserved for regular customers and you will not\n  be able to enter unless you are introduced by an existing patron.\" (GO TOKYO: \"some bars are for members only, while\n  others are open to everyone.\")",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Golden Gai cover charge (seat charge, otōshi), members-only bars and groups",
+"x": "- **Group size**: \"Avoid entering bars in large groups\". \"some bars may reject large groups, so when visiting, please come\n  in small groups (2-3 people) and receive confirmation before entering. There are also a few bars which have a surface\n  area of two pubs, offering space for 10-20 guests.\" \"In some pubs, people stand while drinking.\" (The Japanese original\n  says only \"小人数\" (small groups), no \"2-3\".)\n  \"If a pub is offended with the behavior of a guest, a house ban can be issued.\" \"As soon as the bar fills up and gets\n  crowded, it is therefore considered as courteous in the Golden Gai to give up your seat to new guests.\" \"it's worth\n  asking the owners for recommendations on where to go next.\" \"Recently there are many pubs where women on their own can\n  feel safe and comfortable.\" Some bars offer food and karaoke.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Filming and snapshots in Golden Gai",
+"x": "- **Photography in Golden Gai**: GO TOKYO: \"Photography is not allowed without permission\". Golden Gai association\n  (translated): \"Filming and photography in this town require 'permission' and are 'paid'\"; \"Even close-ups of the street\n  scenery or of signs alone need permission\"; inside a bar, ask that bar. Sanko association (translated): \"All of the area\n  of the Shinjuku Sanko association (Hanazono-gai) is private road; street photography there, and any photography of which\n  the area is the subject, large or small, needs permission (filming inside individual bars is not included).\" \"For\n  unauthorised photography we will charge the photography fee. If someone ignores a warning and keeps photographing\n  without permission, we will call the police.\" Fees are by the hour for media, students and \"individual circles\"\n  (e.g. stills, students and private groups ¥10,000 an hour until 18:00, plus tax); applications on weekdays, by email.\n  Neither page says in words whether a tourist's quick phone snapshot counts; the plain reading of \"street photography ...\n  needs permission\" and GO TOKYO's line is that it does. Article wording: \"Photos in the alleys need the associations'\n  permission; inside a bar, ask the bar.\"",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Omoide Yokocho rules, cash, table charges and toilets",
+"x": "- **Omoide Yokocho rules** (official first-timers page, by the association president, April 2021):\n  - Cash: \"some sixty percent of shops still accept only cash payment\" (April 2021); \"please bring cash when you visit\n    Omoide Yokocho\"; \"have cash, not plastic, to hand\". GO TOKYO lists the price as \"Cash\". (The 60% is a 2021 figure.)\n  - Charges and shop rules: \"there are shops that have a table charge, shops that require each customer to order one drink\n    and one food item as they enter, shops that set a time limit of 90 minutes on each group of customers. Be sure to check\n    before you go in.\" One famous eel shop serves a set course and allows \"only three alcoholic drinks\" per customer.\n  - Smoking: \"smoking is prohibited on the street. Within Omoide Yokocho, smoking is prohibited except inside those shops\n    where smoking is allowed. Omoide Yokocho is very sensitive about fire.\"\n  - Toilets: \"the shops on Nakadori Street do not have their own toilets. Customers and staff all happily use the same\n    communal toilet.\" Remodelled \"at the end of March 2021\", \"with an additional ladies-only toilet and a men's urinal\";\n    \"I would recommend you not hang on till you have to go\".",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Filming in Omoide Yokocho",
+"x": "- **Photography in Omoide Yokocho** (official, English): \"Prior application, consultation and permission is required for\n  street photography within the area covered by the Shinjuku Nishiguchi Shopping District Promotion Association (Omoide\n  Yokocho).\" Applications \"at least 10 days prior\"; \"(Use of camera tripods, flash photography etc., is prohibited.)\";\n  \"The filming fee is ¥30,000 (consumption tax not included) per 30 minutes\"; \"Even when filming is to be done only inside\n  a shop, please be sure to submit an application\"; \"In the case of unauthorised filming, a filming fee will be charged\n  on the spot. Should warnings be ignored and unauthorised filming continue, the police will be notified.\" Purpose: \"As a\n  courtesy to the customers patronising the shops\". Same caveat as Golden Gai: tourist snapshots are not named.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > House rules, charges, cash and filming (the associations' own pages, GO TOKYO, read 1 Dec 2026) > Filming in Omoide Yokocho",
+"x": "- Foreign visitors: no separate rules for foreigners on either official site. Golden Gai association notes bars that\n  waive the charge for foreigners (above); Omoide's site exists because visitors asked \"What does it cost?\" and \"Do the\n  shops have special rules?\" (About page).",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Safety, touts and overcharging (Metropolitan Police, Shinjuku City, read 1 Dec 2026)",
+"x": "- Shinjuku Police Station flyer \"Tips for Safe Drinking in Shinjuku\" (English, verbatim): \"The number of cases where\n  customers follow street touts and are overcharged in bars has been increasing in the Kabukicho area lately although\n  touting on the street is prohibited by the law in Shinjuku.\" \"Beware and do not follow touts to prevent yourself from\n  being overcharged.\" \"When you go for an all-you-can-drink plan, do not forget to check whether or not the drink you would\n  like to order is included in the menu before ordering.\" \"Check reviews of bars online in advance.\" \"If you get in\n  trouble, call 110 (the emergency number, available in English) or the Shinjuku Police Station (03-3346-0110) for help.\"\n  \"If you are not able to call, go to the nearby police box.\"",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Safety, touts and overcharging (Metropolitan Police, Shinjuku City, read 1 Dec 2026)",
+"x": "- MPD page for tourists (English, verbatim): \"Street touts and rip-offs targeting foreigners are on the rise. Some of them\n  lure you to their partner bars, and while you are drunk, charge excessive fees or use your credit card without your\n  knowledge. Do not follow street touts under any circumstance.\" \"If it's not an emergency, you can consult with the police\n  by dialing #9110. English is available.\" Police boxes (koban): \"They can handle all kinds of issues.\" Also: \"It's not\n  Japanese custom to hug or kiss in public. When you are drunk, avoid hugging people without their consent.\" \"make sure\n  not to be too loud on trains, buses or on the street.\" Carry your passport.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Safety, touts and overcharging (Metropolitan Police, Shinjuku City, read 1 Dec 2026)",
+"x": "- MPD flyer \"Scammers are targeting tourists in Kabukicho\" (image PDF, read by eye): \"Ignore touts!\" \"Don't follow touts\n  into bars or clubs — you'll get ripped off!\" Its photo is the Shinjuku Golden Gai gate sign, and its map marks\n  \"Street-Hawkers\" and \"Scouts\" streets across Kabukicho, with \"Golden Gai\" and \"Omoide Yokocho\" labelled at the edges. (The\n  flyer does not say Golden Gai bars are the problem; it shows the area.)",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Safety, touts and overcharging (Metropolitan Police, Shinjuku City, read 1 Dec 2026)",
+"x": "- MPD (Japanese, translated): some touts \"take you to a shop they are in league with, make you drink high-alcohol drinks\n  until you are confused, and then demand a large bill you do not remember, or make large credit-card payments without\n  your consent\"; touts posing as \"staff of a well-known shop\" tell people with a booking that it is \"full right now. We\n  will take you to our sister shop\" and take them to a rip-off bar; women met on the street or on social media can lead\n  to the same. \"Never follow a tout.\" Also warns about drug dealers who \"target foreign travellers\".",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Safety, touts and overcharging (Metropolitan Police, Shinjuku City, read 1 Dec 2026)",
+"x": "- Shinjuku City (translated): the \"Shinjuku City ordinance on preventing touting in public places\" (in force September\n  2013, strengthened April 2016, penalties from 1 June 2016) bans touting for \"izakaya, karaoke shops, cabaret clubs, host\n  clubs, fashion health\" and the like, street scouting, and loitering to wait for customers; offenders who ignore\n  guidance face publication of their names and a non-penal fine, and so do their employers. Special anti-touting\n  districts: \"currently Kabukicho 1-chome and 2-chome, Shinjuku 2-chome and 3-chome, and Nishi-Shinjuku 1-chome\" (this\n  covers both Golden Gai, Kabukicho 1, and Omoide Yokocho, Nishi-Shinjuku 1). Handing out tissues or flyers, or calling\n  \"irasshai\" in front of one's own shop, is not banned.",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Safety, touts and overcharging (Metropolitan Police, Shinjuku City, read 1 Dec 2026)",
+"x": "- Shinjuku City street smoking (translated): smoking cigarettes or heated tobacco \"on roads while walking (including\n  standing in one place) or riding a bicycle\" is banned across the city, except in designated places. Both alleys add\n  their own bans (above).",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Tourist information near Shinjuku Station (GO TOKYO, Shinjuku tourism, read 1 Dec 2026)",
+"x": "Sources: https://www.kanko-shinjuku.jp/areainfo/-/office.html (Japanese), https://www.kanko-shinjuku.jp/en/ ,\nhttps://www.gotokyo.org/en/plan/tourist-info-center/index.html (updated 1 Sep 2026)\n- **Shinjuku Tourist Information Center** (新宿観光案内所, run by the Shinjuku Convention & Visitors Bureau): \"〒160-0022\n  新宿区新宿3丁目37番2号\" (3-37-2 Shinjuku); hours \"10:00～19:00\"; closed days \"none (except 29 December to 3 January)\"\n  (translated). \"JNTO-accredited foreign visitor information centre (Category 3)\" and a Tokyo tourist information desk.\n  Services listed: tourist information, maps and leaflets, information search, \"Free Wi-Fi\", \"ATM・外貨両替\" (ATM and\n  currency exchange), \"コインロッカー\" (coin lockers), tickets. The page does not say which station exit it is nearest\n  (Gaps; do not guess).",
+"u": [
+"https://www.kanko-shinjuku.jp/areainfo/-/office.html",
+"https://www.kanko-shinjuku.jp/en/",
+"https://www.gotokyo.org/en/plan/tourist-info-center/index.html"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Tourist information near Shinjuku Station (GO TOKYO, Shinjuku tourism, read 1 Dec 2026)",
+"x": "- **Tokyo Tourist Information Center, Busta Shinjuku** (GO TOKYO): \"Shinjuku Expressway Bus Terminal, 3F\", \"6:30 a.m. to\n  9:00 p.m., seven days a week\"; luggage storage, delivery, currency exchange and tickets \"only at Busta Shinjuku\";\n  wheelchairs and strollers. (Already in `shinjuku-sources.md`.)\n- **Tokyo Tourist Information Center, Tokyo Metropolitan Government** (GO TOKYO): \"Main Building No.1, 1F\", \"2-8-1\n  Nishi-Shinjuku\", \"9:30 a.m. to 6:30 p.m., seven days a week (Except the year-end through New Year holidays)\". This one is\n  on the west side, the Omoide Yokocho side; none of the three is open late, when the alleys are busy.\n- Police boxes: the Shinjuku Police Station site links pages for \"新宿駅東口交番\" (Shinjuku Station East Exit koban) and\n  \"新宿駅西口交番\" (West Exit koban); their pages were not opened (Gaps for exact spots).",
+"u": []
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Accessibility (what the official pages imply; no official accessibility statement)",
+"x": "Sources: GO TOKYO spot 63, https://goldengai.jp/pdf/map.pdf (Sanko and Golden Gai shop map, dated 1 Feb 2026, read by\neye), https://golden-gai.tokyo/ (festival post, 29 Aug 2026), Shinjuku City page above, Golden Gai \"Drinking Lessons\"\n- Omoide Yokocho: GO TOKYO: \"This tiny alley barely fits two people across\".\n- Golden Gai: many bars are upstairs. The association's festival post counts stamps differently for \"1階のお店\" (ground\n  floor bars) and \"2～4階・地下1階のお店\" (bars on the 2nd to 4th floor or basement) (translated); the official shop map\n  marks many bars \"2F\" and some \"3F\" and \"4F\". Shinjuku City: \"dense wooden buildings\" and \"narrow roads\" (translated).\n  \"In some pubs, people stand while drinking.\" Bars seat about five or six (GO TOKYO).",
+"u": [
+"https://goldengai.jp/pdf/map.pdf",
+"https://golden-gai.tokyo/"
+]
+},
+{
+"t": "golden gai > Golden Gai and Omoide Yokocho: official sources > Accessibility (what the official pages imply; no official accessibility statement)",
+"x": "- No official page says anything about wheelchair access, steps or stair steepness, or accessible toilets in either\n  alley (Gaps). Article wording should stay factual: \"many bars are up steep narrow stairs\" would be our claim, not an\n  official one; prefer \"many bars are on upper floors, reached by stairs, and the alleys are narrow\".",
+"u": []
+},
+{
 "t": "haneda > Haneda Airport: sources and facts (research for Packy, B54)",
 "x": "English pages; the rest were read from the official pages themselves on 25 Nov 2026 (the airport site, Keikyu's Haneda\nguide and Tokyo Monorail are reachable from the cloud session since that day). The airport's interactive map\n(platinumaps.jp) refuses automated visitors, so nothing here comes from it.",
 "u": []

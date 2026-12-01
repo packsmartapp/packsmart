@@ -108,6 +108,9 @@ PAGES = {
     # 30 Nov 2026 (w103): Fukuoka yatai, Fukuoka ticked
     "fukuoka-yatai": dict(tag="fukuoka-yatai", pre=["Fukuoka"],
                           title="In Fukuoka? Get the guides on your phone."),
+    # 1 Dec 2026 (w107): Golden Gai and Omoide Yokocho, Tokyo ticked
+    "golden-gai-omoide-yokocho": dict(tag="golden-gai", pre=["Tokyo"],
+                                      title="In Shinjuku? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

@@ -58,6 +58,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "nagasaki-day-trip": ("長崎日帰り", "Nagasaki Day Trip", "beyond"),   # 30 Nov 2026 (w101)
     "hiroshima-peace-park": ("平和記念公園", "Peace Memorial Park", "beyond"),   # 30 Nov 2026 (w102)
     "fukuoka-yatai": ("福岡の屋台", "Fukuoka Yatai", "beyond"),   # 30 Nov 2026 (w103)
+    "golden-gai-omoide-yokocho": ("ゴールデン街・思い出横丁", "Golden Gai and Omoide Yokocho", "city"),   # 1 Dec 2026 (w107)
 }
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
@@ -83,7 +84,7 @@ SAKURA_BG = ("<!-- jp-guide-bg -->\n" + _hub[_i:_j] + "\n"
     "window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});window.addEventListener('load',f);document.addEventListener('DOMContentLoaded',f);})();</script>\n"
     "<!-- /jp-guide-bg -->\n")
 ASK = re.compile(r"<!-- jp-ask-guide -->.*?<!-- /jp-ask-guide -->\n", re.S)
-TOPIC = re.compile(r'<script src="/packy\.js[^"]*" data-country="japan" data-topic="([a-z-]+)"')
+TOPIC = re.compile(r'<script src="/packy\.js[^"]*" data-country="japan" data-topic="([a-z-]+)"(?: data-starters="([a-z-]+)")?')   # the page's own starters win (1 Dec 2026)
 PACKY = open(os.path.join(ROOT, "public", "packy.js"), encoding="utf-8").read()
 FACE = "".join(re.findall(r"'([^']*)'", re.search(r"var FACE = ((?:'[^']*'\s*\+?\s*)+);", PACKY).group(1)))
 
@@ -416,7 +417,7 @@ for slug, (ja, en, kind) in GUIDES.items():
         if bar < 0:
             problems.append(slug + " (no section bar)")
             continue
-        new = new[:bar + 1] + ask_box(en, tm.group(1)) + new[bar + 1:]
+        new = new[:bar + 1] + ask_box(en, tm.group(2) or tm.group(1)) + new[bar + 1:]
     if 'id="jp-guide-css"' in new:
         new = re.sub(r'<style id="jp-guide-css">.*?</style>\n', lambda m: CSS, new, count=1, flags=re.S)
     else:
