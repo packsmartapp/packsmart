@@ -690,7 +690,7 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-osaka-to-hiroshima").replace("__HEAD
 # ---- one targeted tour search under the tours box (owner-approved, 30 Nov 2026): our own words, no partner name,
 #      outside the box so it stays if the widget does not load.
 GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="gyg-osaka-to-hiroshima-picks" style="margin:4px 0 24px;">'
-                 '<strong style="color:#0f0f23;">Popular from Osaka</strong> (partner link): '
+                 '<strong style="color:#0f0f23;">Sightseeing tours</strong> (partner link): '
                  '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">Hiroshima and Miyajima day trips from Osaka</a></p>'
                  % html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-osaka-to-hiroshima-1" % (quote("hiroshima miyajima day trip from osaka"), GYG_PARTNER)))
 
@@ -731,7 +731,9 @@ BODY = "\n\n".join([
     LUGGAGE,
     FIRSTLAST,
     DAYTRIP,
-    __import__('arigato_row').box('arigato-osaka-to-hiroshima'),   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
+    __import__('arigato_row').box('arigato-osaka-to-hiroshima'),
+    __import__('arigato_row').row('arigato-osaka-to-hiroshima-osaka', 'Starting in Osaka? Food tours', [('Dotonbori food tour (daytime)', 'osaka-dontonbori-day-tour'), ('Shinsekai street food (evening)', 'osaka-shinsekai-evening')]),   # the Osaka end of the trip (owner, 1 Dec 2026)
+    GYG_PICKS_ROW,   # sightseeing the food tour partner does not sell   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
     ARRIVING,
     airalo,
     COSTS,
@@ -867,7 +869,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-osaka-to-hiroshima", "arigato-osaka-to-hiroshima", "airalo-osaka-to-hiroshima"):
+for _pid in ("jw-shinkansen-osaka-to-hiroshima", "arigato-osaka-to-hiroshima", "arigato-osaka-to-hiroshima-osaka", "gyg-osaka-to-hiroshima-picks", "airalo-osaka-to-hiroshima"):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")

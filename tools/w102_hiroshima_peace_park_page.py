@@ -676,7 +676,7 @@ GYG_PICKS_PID = "gyg-hiroshima-peace-park-picks"
 GYG_PICKS = [("Hiroshima peace walking tours", "hiroshima peace memorial park walking tour"),
              ("Hiroshima and Miyajima day trips", "hiroshima and miyajima day trip")]
 GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
-                 '<strong style="color:#0f0f23;">Popular on this trip</strong> (partner link): %s</p>') % (
+                 '<strong style="color:#0f0f23;">Sightseeing tours</strong> (partner link): %s</p>') % (
     GYG_PICKS_PID, " &middot; ".join(
         '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
             html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-hiroshima-peace-park-%d" % (quote(q), GYG_PARTNER, n)), lab)
@@ -722,7 +722,8 @@ BODY = "\n\n".join([
     GUIDES,
     CRANES,
     AUG6,
-    __import__('arigato_row').box('arigato-hiroshima-peace-park'),   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
+    __import__('arigato_row').box('arigato-hiroshima-peace-park'),
+    GYG_PICKS_ROW,   # sightseeing the food tour partner does not sell (owner, 1 Dec 2026)   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
     ORIZURU,
     GETTING,
     airalo,
@@ -861,7 +862,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("arigato-hiroshima-peace-park", "airalo-hiroshima-peace-park", "peace-park-luggage"):
+for _pid in ("arigato-hiroshima-peace-park", "gyg-hiroshima-peace-park-picks", "airalo-hiroshima-peace-park", "peace-park-luggage"):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")

@@ -830,7 +830,7 @@ GYG_PICKS_PID = "gyg-hiroshima-station-picks"
 GYG_PICKS = [("Hiroshima Peace Park guided tours", "hiroshima peace memorial park tour"),
              ("Miyajima day trips from Hiroshima", "miyajima day trip from hiroshima")]
 GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
-                 '<strong style="color:#0f0f23;">Popular from Hiroshima</strong> (partner link): %s</p>') % (
+                 '<strong style="color:#0f0f23;">Sightseeing tours</strong> (partner link): %s</p>') % (
     GYG_PICKS_PID, " &middot; ".join(
         '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
             html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-hiroshima-station-%d" % (quote(q), GYG_PARTNER, n)), lab)
@@ -927,7 +927,8 @@ BODY = "\n\n".join([
     airalo,
     STATION2,
     MUSEUM,
-    __import__('arigato_row').box('arigato-hiroshima-station'),   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
+    __import__('arigato_row').box('arigato-hiroshima-station'),
+    GYG_PICKS_ROW,   # sightseeing the food tour partner does not sell (owner, 1 Dec 2026)   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown. '
     'Heading on by Shinkansen? See our <a href="/blog/osaka-station-guide">Shin-Osaka and Osaka Station guide</a> and <a href="/blog/kyoto-station-guide">Kyoto Station guide</a>.\n</div>',
@@ -1060,7 +1061,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-hiroshima-station", "pickups-hiroshima-station", "arigato-hiroshima-station",
+for _pid in ("jw-shinkansen-hiroshima-station", "pickups-hiroshima-station", "arigato-hiroshima-station", "gyg-hiroshima-station-picks",
              "airalo-hiroshima-station", "hiroshima-station-luggage"):
     if len(re.findall(r'(?<!\[)data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # not the box's own querySelector
         die("placement %s not on the page exactly once" % _pid)
@@ -1481,6 +1482,7 @@ POCKET_HTML = """<!DOCTYPE html>
 <p class="seg-h" style="margin-top:14px">What do you need? <span class="small">Tap one.</span></p>
 <div class="pager" id="pager"><div class="track" id="track"><div class="tiles pane" id="tiles"></div><div class="tiles pane off" id="tiles2" aria-hidden="true"></div></div></div>
 <p class="hint">Not sure? Ask at a tourist information office: South Exit 1F or the Shinkansen Exit concourse 2F.</p>
+<p class="offer" id="foodOffer">Food and sake tours with a local guide (partner link, needs internet): <a href="__AR_FOOD__" target="_blank" rel="nofollow noopener sponsored">evening food tour</a> &middot; <a href="__AR_SAKE__" target="_blank" rel="nofollow noopener sponsored">Saijo sake town tour</a></p>
 <p class="offer" id="toursOffer">Tours and tickets in Hiroshima (partner link, needs internet): <a href="__GYG_POCKET__" target="_blank" rel="nofollow noopener sponsored">see what is on</a></p>
 <div id="sponsor" hidden></div>
 <noscript><p class="card">This guide needs JavaScript. Please turn it on, or ask at a tourist information office in the station.</p></noscript>
@@ -2022,7 +2024,9 @@ POCKET_HTML = """<!DOCTYPE html>
 _GYG_POCKET = "https://www.getyourguide.com/s/?q=hiroshima&partner_id=%s&cmp=ps-hiroshima-pocket" % GYG_PARTNER
 POCKET_HTML = (POCKET_HTML.replace("__CSS__", POCKET_CSS).replace("__FINDER_JSON__", json.dumps(FINDER_DATA, ensure_ascii=False)).replace("__KLP_JSON__", json.dumps({k: v for k, v in KLK.items() if v}))
                .replace("__PG_BOOT__", PG_BOOT).replace("/*__PG_HOOKS__*/", PG_HOOKS).replace("__GUIDE_URL__", URL)
-               .replace("__GYG_POCKET__", html.escape(_GYG_POCKET)))
+               .replace("__GYG_POCKET__", html.escape(_GYG_POCKET))
+               .replace("__AR_FOOD__", html.escape(__import__("arigato_row").url("best-of-hiroshima-tour")))
+               .replace("__AR_SAKE__", html.escape(__import__("arigato_row").url("hiroshima-sake-town-day"))))
 if re.search(r"\b(India|Indian|INR|Rs\.?|rupee|lakh|Aadhaar|UPI|VFS|BLS)\b|₹", re.sub(r"<script[^>]*>.*?</script>", "", POCKET_HTML, flags=re.S)):
     die("neutral-rule violation in the pocket guide")
 for _bad in ("sapporo", "Sapporo", "myjTerm", "myjInstalled", "myjIntro", "myjAskCat", "miyajima-sw", "miyajima-pocket-v", "Odori", "Chitose", "pier", "Pier", "ferry tickets"):

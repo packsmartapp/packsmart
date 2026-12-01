@@ -17,6 +17,10 @@ TOURS = [("Hiroshima food tour (evening)", "https://tours.arigatojapan.co.jp/tou
 BASE = "https://tours.arigatojapan.co.jp/tour/"   # the address the owner's portal produced for a tour page (30 Nov 2026)
 
 
+def url(slug):
+    return "%s%s?rfsn=%s" % (BASE, slug, RFSN)
+
+
 def row(pid, title="Taste Hiroshima", tours=None):
     """One row of tour links. tours: [(label, url or slug)]; a bare slug is a tour page under BASE."""
     tours = tours or TOURS
