@@ -287,7 +287,7 @@ const BUDGET_LINKS = [
   ['fhi-0', 'Hiroshima food tour (with a local guide)', 'Hiroshima food tour (evening)', 'https://tours.arigatojapan.co.jp/tour/best-of-hiroshima-tour?rfsn=9424402.1c37c6&subid=budget-email'],
   ['fhi-1', 'Hiroshima food tour (with a local guide)', 'Saijo sake brewery tour', 'https://tours.arigatojapan.co.jp/tour/hiroshima-sake-town-day?rfsn=9424402.1c37c6&subid=budget-email'],
   ['esim', 'eSIM data', 'See eSIM data plans for Japan', 'https://airalo.tpo.lu/u2N5qgJl'],
-  ['insurance', 'Travel medical insurance', 'Get a travel medical insurance quote', 'https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador'],
+  ['insurance', 'Travel medical insurance', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---newsletter---budget-email---dec-2026&utm_campaign=ari---newsletter---budget-email---dec-2026&utm_source=26492686&utm_medium=Ambassador'],
   ['transfer', 'Airport to town (a private car; trains are sold at the airport)', 'Book a private airport transfer', 'https://tpo.lu/hPV4u7AE']];
 async function sendBudget(req, res, b, email, country, origin) {
   const q = String(b.q || '');
