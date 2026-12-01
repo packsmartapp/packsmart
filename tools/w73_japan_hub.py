@@ -42,7 +42,10 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                               "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?")],
                   # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
                   "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
-                                              "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?")]}
+                                              "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?")],
+                  # Hakuba (w112, 1 Dec 2026): a ski valley in Central Japan, reached from Tokyo via Nagano; after the Takayama card
+                  "takayama-station-guide": [("hakuba", "白馬", "From Tokyo, from 2 h 50 via Nagano", "hakuba",
+                                              "Hakuba", "How do I get from Tokyo to Hakuba?")]}
 STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide",
             "osaka-station-guide", "kanazawa-station-guide", "takayama-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]   # Kanazawa (w109, 1 Dec 2026): Central Japan, so with the stations, not Beyond
 
@@ -873,6 +876,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                               "checked": "1 DEC<br>2026", "top": "夜</span> · Night out", "stub": "横丁</span> · ALLEYS", "note": "Bars, skewers<br>Rules, cash", "ask": "Golden Gai"},
                  "shirakawago": {"name": "Shirakawa-go", "blurb": "The thatched gassho village: the buses from Kanazawa and Takayama (book ahead), the village's rules, what to see and the 2027 light-up.",
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
+                 "hakuba": {"name": "Hakuba", "blurb": "The ski valley in the Northern Alps: the Shinkansen and bus from Tokyo, the shuttle buses, the All-Mountain Pass and the official snow safety rules.",
+                            "checked": "1 DEC<br>2026", "top": "リフト券</span> · Lift ticket", "stub": "雪山</span> · SNOW", "note": "Buses, passes<br>Snow safety", "ask": "Hakuba"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
                               "checked": "30 NOV<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "路面電車</span> · TRAM", "note": "Train, tram<br>Sights, Gunkanjima", "ask": "Nagasaki"}}
 # New Year in Japan 2026/27 (owner, 1 Dec 2026): facts only from docs/research/new-year-sources.md (official sources,

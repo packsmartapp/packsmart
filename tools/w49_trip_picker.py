@@ -120,6 +120,9 @@ PAGES = {
     # 1 Dec 2026 (w110): Shirakawa-go, Kanazawa ticked (most visitors take the bus from Kanazawa Station); Takayama too since w111
     "shirakawa-go": dict(tag="shirakawa-go", pre=["Kanazawa", "Takayama"],
                          title="Going to Shirakawa-go? Get the guides on your phone."),
+    # 1 Dec 2026 (w112): Hakuba, Tokyo ticked (the Shinkansen from Tokyo Station, the bus or the Azusa from Shinjuku); Narita and Haneda
+    "hakuba": dict(tag="hakuba", pre=["Tokyo"], arrivals=["narita", "haneda"],
+                   title="Going to Hakuba? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

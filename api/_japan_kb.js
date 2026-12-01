@@ -1008,6 +1008,548 @@ export default [
 "u": []
 },
 {
+"t": "hakuba > Hakuba: official sources",
+"x": "How this note was made: written 1 Dec 2026 for a Hakuba winter article (getting there and getting around for a ski or\nsnow trip, readers from abroad, many from Australia). Every fact below was read on 1 Dec 2026 from an official or\nprimary source: the Hakuba Valley Promotion Board (hakubavalley.com, the ten resorts' joint site: pass, shuttle buses,\nsafety tips), Alpico (alpico.co.jp, Japanese timetables and fare tables, and its English site visit-nagano.alpico.co.jp),\nJR East's timetable site (timetables.jreast.co.jp, the December 2026 \"2612\" timetables), the Japan Rail Pass site of the\nJR Group, Hakuba Village (vill.hakuba.lg.jp, and its own multicultural site welcomehakuba.com, \"© 2020 Hakuba Village\nOffice\"), Hakuba Happo-one Snow Resort (happo-one.jp), the Nagano Prefectural Police (pref.nagano.lg.jp/police), Nagano\nPrefecture's 2026 winter mountain \"Safety Book\", the Japan Meteorological Agency (climate normals for its Hakuba station)\nand JNTO. Japanese pages are translated faithfully. Where two official sources disagree, both are given. The village\ntourism bureau sites, Hakuba Cortina's own site, Seven Bank and Japan Post ATM finders and the Nagano mountain safety\nordinance page could not be read; see the last section. National basics (Japan Visitor Hotline, Seven Bank and Japan\nPost Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-health-sources.md` and\n`station-atm-exits-sources.md` and are only pointed to here.",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > What Hakuba is (Hakuba Valley Promotion Board, JNTO, JMA)",
+"x": "- \"“Hakuba Valley” is the collective name for the Hakuba area, located at the foot of the Northern Alps in northern\n  Nagano Prefecture (encompassing Omachi City, Hakuba Village, and Otari Village). It is one of Japan’s largest\n  international mountain resorts, comprising 10 distinct ski areas across these three municipalities.\" \"During the\n  winter season, Hakuba Valley has become a premier global destination, with international visitor numbers exceeding\n  700,000.\" The All-Mountain Pass covers all 10 resorts, \"offering everything from world-class powder snow to\n  breathtaking long-distance cruises of up to 8,000 meters\". (Source: Hakuba Valley Promotion Board, About Hakuba\n  Valley, https://www.hakubavalley.com/en/about_hakubavalley_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/about_hakubavalley_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > What Hakuba is (Hakuba Valley Promotion Board, JNTO, JMA)",
+"x": "- The ten resorts named on the pass page: Jigatake Snow Resort, Kashimayari Ski Resort Family Park, White Resort HAKUBA\n  SANOSAKA, ABLE Hakuba GORYU, Hakuba47 Mountain Resort, Hakuba Happo-One Snow Resort, Hakuba Iwatake Snow Field,\n  Tsugaike Mountain Resort, Hakuba Norikura Onsen Snow Resort, Hakuba Cortina Snow Resort. (Source: Hakuba Valley\n  Promotion Board, Day Pass, https://www.hakubavalley.com/en/ticket_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ticket_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > What Hakuba is (Hakuba Valley Promotion Board, JNTO, JMA)",
+"x": "- Resort figures as listed by the Promotion Board (longest run / highest point / lowest point): Happo-One 8,000 m /\n  1,831 m / 760 m (course area 220 ha); Tsugaike 5,000 m / 1,704 m / 800 m; ABLE Hakuba GORYU 5,000 m / 1,676 m / 750 m;\n  Hakuba47 6,400 m / 1,614 m / 820 m; Norikura 2,500 m / 1,598 m / 800 m; Cortina 3,500 m / 1,402 m / 872 m; Iwatake\n  3,300 m / 1,289 m / 750 m; Kashimayari 4,100 m / 1,320 m / 830 m; Sanosaka 2,600 m / 1,200 m / 740 m; Jigatake\n  1,500 m / 1,200 m / 940 m. (Source: Hakuba Valley Promotion Board, Ski Resort Info,\n  https://www.hakubavalley.com/en/ski_resort_info_en/ , read 1 Dec 2026)\n- The same page on Goryu: \"Hakuba's largest night skiing area ... has expanded to cover both the Toomi and part of the\n  Iimori slopes!\" and Alps-daira \"is open until the end of Golden Week\". (Source: as above, read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ski_resort_info_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > What Hakuba is (Hakuba Valley Promotion Board, JNTO, JMA)",
+"x": "- JNTO: \"This world-class resort in Nagano's Northern Alps welcomes powder enthusiasts from around the globe during the\n  winter\". \"The area enjoys around 11 meters of annual snowfall ... Enjoy 10 resorts, 106 lifts, and over 200 runs\".\n  \"Hakuba began developing in the 1950s, but the 1998 Winter Olympics really brought it to the international stage.\"\n  Happo area: \"Just a short walk from the slopes\"; Echoland: \"Staying in the adjacent Echoland area requires taking a\n  shuttle to the slopes\". \"Its 800-meter elevation offers a refreshing respite from the heat of the cities.\" (Source:\n  JNTO, Hakuba, https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > What Hakuba is (Hakuba Valley Promotion Board, JNTO, JMA)",
+"x": "- JMA's Hakuba weather station (AMeDAS 白馬, block 0396) stands at 703 m. (Source: Japan Meteorological Agency, Nagano\n  station list,\n  https://www.data.jma.go.jp/stats/etrn/select/prefecture.php?prec_no=48&block_no=&year=&month=&day=&view= , read\n  1 Dec 2026)\n- Hakuba Village's manners flyer: \"Hakuba Village lies at the foot of the majestic Hakuba Range of the Northern Alps, a\n  mountain village blessed with beautiful natural scenery throughout the four seasons.\" (Source: Hakuba Village, manners\n  ordinance flyer (image PDF, read visually),\n  https://welcomehakuba.com/wp-content/uploads/2025/12/マナー条例チラシ.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.data.jma.go.jp/stats/etrn/select/prefecture.php?prec_no=48&block_no=&year=&month=&day=&view=",
+"https://welcomehakuba.com/wp-content/uploads/2025/12/マナー条例チラシ.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Promotion Board, fastest times \"in as little as\": from Tokyo \"by Hokuriku Shinkansen Line and express bus\" 2 hours 50\n  minutes; from Shinjuku \"by the limited express Azusa\" 3 hours 40 minutes; from Osaka \"by Tokai Shinkansen, the limited\n  express Shinano and the limited express Azusa\" 4 hours 50 minutes; from Nagoya \"by the limited express Shinano\" 3\n  hours 30 minutes; from Kanazawa \"by Hokuriku Shinkansen and JR Oito Line\" 2 hours 40 minutes. (Source: Hakuba Valley\n  Promotion Board, Access, https://www.hakubavalley.com/en/access_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/access_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- JNTO: \"The area's major transport hub is Nagano Station, and the closest international airports are Haneda and\n  Narita. From Tokyo, the fastest and simplest option is the Shinkansen from Tokyo Station to Nagano, then transferring\n  to a bus at Nagano Station.\" (Source: JNTO, https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/ ,\n  read 1 Dec 2026)\n- Tokyo to Nagano, JR East December 2026 timetable (weekday page). Codes on the page: \"か=かがやき\" (Kagayaki), \"あ=\n  あさま\" (Asama, terminates at Nagano), \"は=はくたか\" (Hakutaka); \"◆=運転日注意\" (check running days). (Source: JR\n  East, Tokyo Station Hokuriku Shinkansen weekdays,\n  https://timetables.jreast.co.jp/2612/timetable/tt1039/1039060.html , read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/",
+"https://timetables.jreast.co.jp/2612/timetable/tt1039/1039060.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Kagayaki 501: Tokyo 06:16, Nagano arr. 07:36 (1 h 20 min); continues to Kanazawa arr. 08:43. (Source: JR East,\n    https://timetables.jreast.co.jp/2612/train/095/098471.html , read 1 Dec 2026)\n- Hakutaka 551: Tokyo 06:28, Nagano arr. 08:03 (1 h 35 min); \"普通車一部指定席\" (ordinary cars partly reserved).\n    (Source: JR East, https://timetables.jreast.co.jp/2612/train/035/038631.html , read 1 Dec 2026)\n- Asama 601: Tokyo 06:52, Nagano arr. 08:35; ordinary cars partly reserved. (Source: JR East,\n    https://timetables.jreast.co.jp/2612/train/035/038741.html , read 1 Dec 2026)\n- Last daily train: Asama 633, Tokyo 22:08, Nagano arr. 23:50. (Source: JR East,\n    https://timetables.jreast.co.jp/2612/train/050/052401.html , read 1 Dec 2026). Note: the last bus to Hakuba\n    leaves Nagano at 20:30 (below).",
+"u": [
+"https://timetables.jreast.co.jp/2612/train/095/098471.html",
+"https://timetables.jreast.co.jp/2612/train/035/038631.html",
+"https://timetables.jreast.co.jp/2612/train/035/038741.html",
+"https://timetables.jreast.co.jp/2612/train/050/052401.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Alpico Limited Express Bus Nagano – Hakuba (特急バス 長野－白馬線), winter timetable 12 Dec 2026 (Sat) to 26 Mar 2027\n  (Fri) (\"冬ダイヤ\"); the spring-summer-autumn timetable runs 1 Apr to 11 Dec 2026. (Source: Alpico,\n  https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Two kinds of bus in winter: \"This winter, we are operating both non-reserved and reserved bus services.\" Non-reserved:\n    \"Most non-reserved buses operate directly between Happo Bus Terminal and Nagano Station without stopping at other\n    bus stops. Multiple buses depart at the same time from both Happo Bus Terminal and Nagano Station. Same-day ticket\n    only.\" Reserved: \"Only one bus is available for each scheduled trip, and there will be no additional buses. If\n    there are available seats on the day, you can pay the fare directly to the driver and board the bus.\" \"If reserved\n    buses are fully booked, you can use a shuttle bus within Hakuba Village to reach Happo Bus Terminal and then board a\n    non-reserved bus.\" (Source: Alpico, Nagano ⇆ Hakuba winter,\n    https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter?hsLang=en , read 1 Dec 2026)",
+"u": [
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Non-reserved tickets: \"You cannot reserve a seat or buy a ticket in advance, even one day prior. Boarding is on a\n    first-come, first-served basis ... Non-reserved bus tickets can be used to board any non-reserved bus on the same\n    day of purchase.\" \"For non-reserved service, we add more buses during busy times.\" (Source: as above)\n- Reserved buses are booked on Highway Bus.com (highwaybus.com, lineId=248); sales open \"乗車日同日2ヶ月前4:00より\"\n    (from 04:00 two months before the travel date); \"予約制の便については始発時刻30分前までにWEBからご予約ください\"\n    (book online up to 30 minutes before the first stop's departure). Timetable legend: \"予約制：ご予約を承っており\n    ます。予約の無い場合にはご乗車できない場合がございます。\" (reservation buses: without a booking you may not be able\n    to board). (Source: Alpico, https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Winter timetable, Nagano Station East Exit (長野駅東口) departures: 07:55, 08:05, 08:15, 08:25, 09:00, 09:10, 09:30,\n    09:40, 09:50, 10:20, 10:30, 11:20, 11:30, 12:30, 13:00, 13:10, 13:30, 14:00, 14:10, 14:30, 15:10, 15:20, 17:00,\n    17:10, 18:20, 20:30, 20:30 (some to Happo, some to Iwatake, Tsugaike or Cortina). Examples: 07:55 → Hakuba Goryu\n    09:00, Hakuba Sta. 09:05, Happo Bus Terminal 09:10; the blue-printed direct services run \"長野駅東口～白馬八方間を\n    直通運行\" (non-stop between Nagano East Exit and Hakuba Happo), e.g. 08:15 → Happo 09:25, 17:10 → Happo 18:25.\n    Last: 20:30 → Hakuba Sta. 21:37, Snow Peak Land Station 21:38 (bus 24821), and a direct 20:30 → Happo 21:40.\n    (Source: Alpico, winter timetable PDF dated \"2026年10月31日版\",\n    https://www.alpico.co.jp/traffic/datas/files/2026/11/12/d735030155c6b582e23e0982f7cfb11d135e4de1.pdf , read\n    1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/datas/files/2026/11/12/d735030155c6b582e23e0982f7cfb11d135e4de1.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Winter timetable, Hakuba Happo Bus Terminal to Nagano Station East Exit: 06:30 (◆, arr. 07:50), 08:10, 09:10,\n    10:10, 10:40, 11:10, 11:40, 13:40, 14:40, 15:30, 15:30, 16:20, 16:50, 17:10, 17:55 (arr. 19:10). \"◆印：特定日運行\n    12/12～3/22の土日祝、及び12/29～1/3の間の毎日運行\" (◆ runs Sat, Sun and holidays 12 Dec to 22 Mar and daily 29 Dec\n    to 3 Jan). \"上記以外に平日に限り（12/29～1/3除く）、白馬八方6：30発～長野県庁・長野バスターミナル行きの運行がござい\n    ます\" (also on weekdays only, except 29 Dec to 3 Jan, a 06:30 from Hakuba Happo to Nagano Prefectural Office and\n    Nagano Bus Terminal). (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Journey time and distance (operator's statutory notice): \"所要時間 1時間10分～2時間5分\", \"実車距離 43.5km～59.9km\".\n    \"（冬期）白馬五竜～白馬コルチナ相互間の乗降はできません。白馬村内のシャトルバスをご利用ください。\" (In winter you\n    cannot ride this bus between stops from Hakuba Goryu to Hakuba Cortina; use the village shuttle buses.) \"途中休憩は\n    ございません\" (no rest stop); \"こちらの路線は、車内トイレの設置はございません\" (no toilet on board). (Source: Alpico,\n    https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Fares, adult one way, winter: Nagano Station to Goryu Escal Plaza, Hakuba Goryu, Hakuba Station, Snow Peak Land\n    Station, Happo Bus Terminal, Hakuba Iwatake Mountain Resort or Kirikubo 3,500 yen; to Ochikura, Tsugaike Kogen,\n    Hakuba Norikura or Hakuba Cortina 3,800 yen (green season 2,500 yen). \"Only one-way tickets are available; there is\n    no round-trip fare. Tickets are valid only on the day of purchase.\" Child fares: \"Age 1-12: Child fare (half of adult\n    price)\". (Source: Alpico, https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter?hsLang=en , read 1 Dec\n    2026). The Japanese winter fare table PDF (linked as the 2026/27 winter table) gives the same 3,500 and 3,800 yen but\n    is headed \"2025年12月13日改正\" (revised 13 Dec 2025). (Source: Alpico, PDF\n    https://www.alpico.co.jp/traffic/datas/files/2026/11/12/89b93bedcc9c552023565774d2c5f783fdf495ce.pdf , read 1 Dec\n    2026)",
+"u": [
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter?hsLang=en",
+"https://www.alpico.co.jp/traffic/datas/files/2026/11/12/89b93bedcc9c552023565774d2c5f783fdf495ce.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Paying: on the bus, \"Visa Contactless credit/debit card or Cash\"; at Nagano, \"Nagano station JR Ticket Office\n    (Vending Machine) ... Cash and Credit Cards. Non-reserved bus tickets only.\" (Source: Alpico English winter page,\n    above). Japanese page: the machine is \"JR長野駅２階 みどりの窓口内券売機\", \"6：00～20：00（みどりの窓口営業時間に\n    準ずる）\", \"現金・クレジットカード・交通系IC各種対応可\" (2nd floor, inside the JR ticket office; 06:00–20:00; cash,\n    credit cards and transport IC cards). Alpico's Nagano Station counter (長野駅前ウェストプラザビル1階): 6:20–19:00,\n    open every day. (Source: Alpico, https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/nagano_hakuba/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Luggage: \"This bus has a luggage compartment where you can stow your suitcases. There are no restrictions on the\n    number or size of items. Please make sure to use dedicated covers or bags for your skis, snowboard, and snowshoes.\"\n    Child seats: \"Our buses are equipped with two-point setbelts, which are not suitable for securing child seats ... If\n    you require your child to be seated in a child seat, we recommend using a taxi instead.\" (Source: Alpico English\n    winter page, above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: Shinkansen to Nagano, then the Alpico express bus",
+"x": "- Which exit at Nagano Station: the bus stop is East Exit stop No. 26. \"The distance between the train station's ticket\n  gate and the bus stop is within a 10-minute walking distance. However, depending on train delays or if you have a lot\n  of luggage, there is a possibility that you may not make it in time.\" (Source: Alpico English winter page, above).\n  Alpico's Nagano Station stop page: \"東口25～26番のりば: JR長野駅東口から下り階段（エスカレーター、エレベーターあり）、\n  徒歩約7分\" (East Exit stops 25–26: down the stairs from the JR East Exit, escalator and lift, about 7 minutes on foot)\n  and \"特急バス 長野ー白馬線では冬期ダイヤ運行期間中に一部便が25番のりばより発車いたします\" (in the winter timetable\n  some Nagano–Hakuba buses leave from stop 25). (Source: Alpico, https://www.alpico.co.jp/traffic/station/nagano_sta/ ,\n  read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/station/nagano_sta/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: direct highway bus from Shinjuku",
+"x": "- Alpico and Keio Bus, Busta Shinjuku – Hakuba, winter timetable 5 Dec 2026 (Sat) to 31 Mar 2027 (Wed). To Hakuba\n  (Busta Shinjuku dep. → Hakuba Happo Bus Terminal arr.): 5503 07:35 → 12:48 (runs 12/19–3/31); 5505 09:35 → 14:57\n  (12/5–3/7); 5507 10:25 → 15:38 (12/5–3/30); 5509 15:05 → 20:27 (12/12–3/19); 5511 17:05 → 22:18 (12/19–3/7); 5517\n  23:05 → 05:50 (12/4–3/30, night bus). Stops in Hakuba: Goryu Escal Plaza (some buses), Hakuba Goryu, 白馬町 (Hakubacho),\n  Snow Peak Land Station Hakuba, Happo Bus Terminal. \"（※）…五竜エスカルプラザ夜間営業期間2026年12月19日（土）～2027年\n  3月19日（金）の間、停車します\" (bus 5509 stops at Goryu Escal Plaza during its night-operation period, 19 Dec 2026 to 19\n  Mar 2027). (Source: Alpico, https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: direct highway bus from Shinjuku",
+"x": "- To Shinjuku (Happo Bus Terminal dep. → Busta Shinjuku arr.): 5502 07:00 → 12:13 (12/6–3/7); 5504 09:00 → 14:22\n  (12/19–3/31); 5508 10:40 → 16:02 (daily); 5514 15:00 → 20:13 (12/12–3/7); 5518 16:40 → 22:02 (daily); 5522 18:00 →\n  23:13 (12/19–3/19). \"続行便（2号車以降）などで「新宿西口」着になる場合があります\" (extra buses may arrive at Shinjuku\n  West Exit instead). Distance 282 km; \"昼行便5時間13分、夜行便7時間23分\" (day buses 5 h 13 min, night bus 7 h 23 min).\n  (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: direct highway bus from Shinjuku",
+"x": "- Fares, winter, Shinjuku – Hakuba area: Alpico English page \"6,400～7,800 yen\" (\"Only one-way tickets are available;\n  there is no round-trip fare\"). Japanese table from 5 Dec 2026: variable web fare \"6,600円～\"; fixed fares Mon–Thu 6,400\n  yen, Fri and days before holidays 6,800 yen, Sat/Sun/holidays 7,200 yen, busy days 7,800 yen; busy days \"2026年：12月\n  25日～2027年1月3日\", \"2027年：2月11日～14日、2月20日～23日\". Night bus 5517: extra \"夜行割増運賃2,000円\" (2,000 yen,\n  adults and children alike). Child fare half. (Source: Alpico,\n  https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/ and\n  https://visit-nagano.alpico.co.jp/timetable/hakuba-shinjuku-winter?hsLang=en , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/",
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-shinjuku-winter?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: direct highway bus from Shinjuku",
+"x": "- Booking: \"This bus can be reserved 1 month prior to the travel date. Please purchase your ticket online. We do not\n  accept reservation via phone or email. If seats are available on the day of travel, you may purchase a ticket from the\n  ticket counter.\" Busta Shinjuku counter \"Opening Hours：5:50〜23:55 Credit cards accepted.\" Busta Shinjuku is \"JR\n  「新宿駅」新南改札直結 2分\" (2 min from JR Shinjuku Station's New South Gate). (Source: Alpico English winter page and\n  Japanese page, above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there from Tokyo: direct highway bus from Shinjuku",
+"x": "- Luggage: Alpico day buses: \"There are no specific size or number restrictions for suitcases, but we strongly recommend\n  bringing up to two items in total ... 1 suitcase + 1 pair of skis\" or \"2 suitcases\". Alpico overnight bus: \"Skis,\n  snowboards, and bicycles are not allowed, even in the trunk.\" Keio Bus: \"Each passenger can check one suitcase or one\n  pair of skis (or one snowboard) ... Skis and snowboards must be placed in a cover bag.\" Restroom: \"This bus typically\n  has a restroom onboard.\" (Source: Alpico, https://visit-nagano.alpico.co.jp/timetable/hakuba-shinjuku-winter?hsLang=en ,\n  read 1 Dec 2026)",
+"u": [
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-shinjuku-winter?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there: Narita and Haneda airport buses (conflicting operator pages)",
+"x": "- Alpico's Japanese route pages for Hakuba – Narita and Hakuba – Haneda both say \"現在運行はございません\" (no service at\n  present). Their statutory notices give 364 km and \"【成田発】6時間30分\" for Narita, and 307 km and \"【羽田発】5時間35\n  分\" for Haneda. (Source: Alpico, https://www.alpico.co.jp/traffic/express/hakuba_narita/ and\n  https://www.alpico.co.jp/traffic/express/hakuba_haneda/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/hakuba_narita/",
+"https://www.alpico.co.jp/traffic/express/hakuba_haneda/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there: Narita and Haneda airport buses (conflicting operator pages)",
+"x": "- Alpico's English pages: \"Bookings for the direct bus service between Narita Airport and Hakuba for the 2026–2027 winter\n  season are now available on the Nagano Snow Shuttle website\" (same wording for Haneda); the rest of those pages still\n  describes earlier seasons (timetable \"December 23, 2023 to March 9, 2024\", \"There will be no bus service during the\n  2025–2026 winter season\") with an old fare \"Narita Airport ～ Hakuba (One-way) Adult 13,000 yen\". The Nagano Snow\n  Shuttle site is not the operator's own page and was not used; flag the 2026/27 airport buses as unconfirmed. (Source:\n  Alpico, https://visit-nagano.alpico.co.jp/timetable/hakuba-narita-airport?hsLang=en and\n  https://visit-nagano.alpico.co.jp/timetable/hakuba-haneda-airport?hsLang=en , read 1 Dec 2026)",
+"u": [
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-narita-airport?hsLang=en",
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-haneda-airport?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there: Narita and Haneda airport buses (conflicting operator pages)",
+"x": "- Alpico on airport buses: \"Even if your flight arrival is delayed, the bus operates according to the schedule. We cannot\n  wait for delayed flights\". (Source: Alpico Narita page, above; earlier-season page)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there by JR: Azusa to Hakuba, Matsumoto and the Oito Line",
+"x": "- Limited Express Azusa 5 (特急あずさ 5号（新宿－白馬）): Shinjuku 08:00, Matsumoto 10:37/10:41, Shinano-Omachi 11:14,\n  Hakuba arr. 11:40 (3 h 40 min); runs on weekdays (weekday page) and on weekends and holidays (weekend page) in December\n  2026 to February 2027; \"普通車全車指定席\" (all ordinary seats reserved). (Source: JR East,\n  https://timetables.jreast.co.jp/2612/train/110/111491.html and\n  https://timetables.jreast.co.jp/2612/train/110/111501.html , read 1 Dec 2026)\n- Azusa 83 \"白馬エクスプレス\" (Hakuba Express): Shinjuku 10:02, Matsumoto 13:01, Hakuba arr. 14:10; runs on set days\n  only, e.g. 19, 20, 26, 27, 30, 31 Dec 2026, 1, 9, 10, 11, 16, 17 Jan 2027 and weekends in late January and February.\n  All ordinary seats reserved. (Source: JR East, https://timetables.jreast.co.jp/2612/train/180/183901.html , read 1 Dec\n  2026)",
+"u": [
+"https://timetables.jreast.co.jp/2612/train/110/111491.html",
+"https://timetables.jreast.co.jp/2612/train/110/111501.html",
+"https://timetables.jreast.co.jp/2612/train/180/183901.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there by JR: Azusa to Hakuba, Matsumoto and the Oito Line",
+"x": "- Back to Tokyo: Azusa 38 (白馬－新宿), Hakuba 13:43, Matsumoto 14:47, Hachioji 16:49, Tachikawa 16:58, Shinjuku arr.\n  17:26; on both the weekday and weekend Hakuba pages. All ordinary seats reserved. (Source: JR East,\n  https://timetables.jreast.co.jp/2612/train/110/111551.html ; Hakuba Station timetables\n  https://timetables.jreast.co.jp/2612/timetable/tt1216/1216020.html and .../1216021.html , read 1 Dec 2026)\n- Limited Express \"Hakuba\" (特急はくば): No. 1 Matsumoto 13:41 → Hakuba 14:46 (only 5, 6, 12, 13 Dec 2026 and 2, 3 Jan\n  2027 in the months shown); No. 2 Hakuba 15:21 → Matsumoto 16:21 (weekends and holidays, e.g. December 5, 6, 12, 13,\n  19, 20, 26, 27, 30, 31). All ordinary seats reserved. (Source: JR East,\n  https://timetables.jreast.co.jp/2612/train/110/112901.html and https://timetables.jreast.co.jp/2612/train/110/112911.html ,\n  read 1 Dec 2026)",
+"u": [
+"https://timetables.jreast.co.jp/2612/train/110/111551.html",
+"https://timetables.jreast.co.jp/2612/timetable/tt1216/1216020.html",
+"https://timetables.jreast.co.jp/2612/train/110/112901.html",
+"https://timetables.jreast.co.jp/2612/train/110/112911.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there by JR: Azusa to Hakuba, Matsumoto and the Oito Line",
+"x": "- JNTO says the daily Azusa runs \"to Minami-Otari, which stops at Hakuba station\"; JR East's December 2026 pages show\n  Azusa 5 ending at Hakuba (\"新宿－白馬\"). Use JR East. (Source: JNTO,\n  https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/ , read 1 Dec 2026)\n- Oito Line from Matsumoto (down, weekday): mostly local trains to Shinano-Omachi; through trains to Hakuba (\"白\") or\n  Minami-Otari (\"南\") are few, e.g. 09:20 (to Minami-Otari), 10:41 Azusa (to Hakuba), 11:09 (to Minami-Otari). (Source:\n  JR East, Matsumoto Station Oito Line weekdays, https://timetables.jreast.co.jp/2612/timetable/tt1444/1444010.html , read\n  1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/",
+"https://timetables.jreast.co.jp/2612/timetable/tt1444/1444010.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there by JR: Azusa to Hakuba, Matsumoto and the Oito Line",
+"x": "- Hakuba Station departures toward Shinano-Omachi and Matsumoto (weekday): 06:10, 07:07, 07:45, 10:35, 12:46 (to\n  Matsumoto), 13:43 (Azusa to Shinjuku), 14:47◆ (Resort View Furusato, to Nagano), 15:57, 17:10, 18:57, 20:20, 21:41\n  (rapid). Mostly to Shinano-Omachi (no mark = 信濃大町). (Source: JR East,\n  https://timetables.jreast.co.jp/2612/timetable/tt1216/1216020.html , read 1 Dec 2026)",
+"u": [
+"https://timetables.jreast.co.jp/2612/timetable/tt1216/1216020.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting there by JR: Azusa to Hakuba, Matsumoto and the Oito Line",
+"x": "- Matsumoto – Hakuba by Alpico bus (winter only), 12 Dec 2026 (Sat) to 7 Mar 2027 (Sun): Hotel Buena Vista 07:00,\n  Matsumoto Bus Terminal 07:10 → Hakuba Goryu 09:00, Hakuba Sta. 09:05, Happo Bus Terminal 09:10, Iwatake 09:15. Back:\n  Iwatake 15:45, Happo 15:55, Hakuba Sta. 16:00, Goryu 16:05 → Matsumoto Bus Terminal 17:55. \"所要時間 2時間20分\".\n  Fare (English page) \"Adult 3,500 yen Child 1,750 yen\"; \"This bus can be reserved 2 months prior to the travel date\";\n  the Japanese page says payment online is \"クレジットカード決済のみ\" (credit card only). (Source: Alpico,\n  https://www.alpico.co.jp/traffic/express/matsumoto_hakuba/ and\n  https://visit-nagano.alpico.co.jp/timetable/hakuba-matsumoto?hsLang=en , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/matsumoto_hakuba/",
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-matsumoto?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Rail passes",
+"x": "- Japan Rail Pass: valid on \"All JR Group Railways-Shinkansen\"bullet trains\"(「except any reserved or non-reserved seat on\n  “NOZOMI” and “MIZUHO” trains) limited express trains, express trains, and rapid or local trains\", and on \"Local lines of\n  JR Bus\". \"When using a private railway, the fare and fee for the section used must be paid.\" \"Also, when using a Gran\n  Class car on the Tokaido, Hokkaido, Joetsu or Hokuriku Shinkansen Lines, the limited express fee and Gran Class fee\n  must be additionally paid.\" (Source: Japan Rail Pass (JR Group), Scope of validity,\n  https://japanrailpass.net/en/about_jrp/route/ , read 1 Dec 2026). Our reading: the Hokuriku Shinkansen, Azusa and the\n  JR Oito Line are JR; Alpico's buses are not JR buses and are not on the list. The pass site does not name Alpico.\n- JR East's own pass page (Nagano, Niigata area) returned 403. (see last section)",
+"u": [
+"https://japanrailpass.net/en/about_jrp/route/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > From Kanazawa (link idea)",
+"x": "- Kagayaki 501 calls at Nagano 07:36/07:38 and Kanazawa 08:43, so the Kanazawa – Nagano leg is about 1 h 5 min on a\n  Kagayaki (all seats reserved). (Source: JR East, https://timetables.jreast.co.jp/2612/train/095/098471.html , read\n  1 Dec 2026). The Promotion Board's \"from Kanazawa by Hokuriku Shinkansen and JR Oito Line in as little as 2 hours 40\n  minutes\" is quoted above. Link idea: the Kanazawa Station guide and `kanazawa-sources.md`.",
+"u": [
+"https://timetables.jreast.co.jp/2612/train/095/098471.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > From Kanazawa (link idea)",
+"x": "- Oito Line north of Hakuba: Hakuba Village says JR West and local councils run extra buses (\"大糸線臨時増便バス\")\n  between Itoigawa Station and Hakuba Station, \"運行期間 令和8年8月、10月、12月～令和9年3月\", \"6本/日(3往復/日)\", stops\n  \"糸魚川駅・根知駅・北小谷駅・南小谷駅・白馬八方バスターミナル・白馬駅\"; \"運賃は大糸線と同額\" (same fare as the Oito\n  Line, train tickets valid), \"ご予約等は不要\" (no booking), \"増便バスと列車の接続はしません\" (no guaranteed connection\n  with trains). (Source: Hakuba Village, https://www.vill.hakuba.lg.jp/gyosei/keikan_kankyo_kanko/kanko/10754.html ,\n  updated 13 Nov 2026, read 1 Dec 2026). JR East's Hakuba down timetable shows these as \"バ=バス\" to Itoigawa, e.g. 09:05,\n  10:50, 17:00, marked ◆ (check running days). (Source: JR East,\n  https://timetables.jreast.co.jp/2612/timetable/tt1216/1216010.html , read 1 Dec 2026)",
+"u": [
+"https://www.vill.hakuba.lg.jp/gyosei/keikan_kankyo_kanko/kanko/10754.html",
+"https://timetables.jreast.co.jp/2612/timetable/tt1216/1216010.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Arriving: Hakuba Happo Bus Terminal and the Happo Information Center",
+"x": "- \"The Happo information center is located at the entrance of Hakuba Happo-one, where bus tickets and goods are also\n  sold.\" \"Other useful facilities such as automatic currency exchange, locker and toilets are also available\".\n  Telephone +81-261-72-3066. \"Open hours 8:00am ～ 5:00pm\", \"Open everyday\". \"Language English\". \"Facilities Free wi-fi,\n  multipurpose toilet, currency exchange machine and more\". (Source: Hakuba Happo-one Snow Resort, General Information,\n  https://www.happo-one.jp/en/info/ , read 1 Dec 2026)",
+"u": [
+"https://www.happo-one.jp/en/info/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Arriving: Hakuba Happo Bus Terminal and the Happo Information Center",
+"x": "- Lockers and luggage: \"Coin lockers 200yen – 1,000yen (Business hours) small and large lockers are available depending\n  on luggage size\". \"Luggage pick-up isn't available at Happo Information Center. Please send your luggage directly to\n  your hotel. Please put your luggage in a locker (maximum size W520mm x D560mm x H1,160mm) if you need storing them\n  temporarily.\" \"Change room Free (8:00 〜 17:00)\". (Source: as above)\n- Bus tickets there: \"We sell bus tickets below from Hakuba Happo bus terminal. (8:00 〜 17:00)\" (Shinjuku, Nagano,\n  Kyoto/Osaka routes). Alpico: \"For non-reserved buses, please buy your ticket from the vending machine (cash only)\" and\n  \"Please note that the Hakuba Happo Bus Terminal is NOT operated by Alpico.\" (Sources: Happo-one, above; Alpico,\n  https://visit-nagano.alpico.co.jp/timetable/hakuba-shinjuku-winter?hsLang=en , read 1 Dec 2026)",
+"u": [
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-shinjuku-winter?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Arriving: Hakuba Happo Bus Terminal and the Happo Information Center",
+"x": "- Alpico Kotsu Hakuba Office (by the 白馬町 stop): \"Opening Hours：6:30〜18:00 Cash only.\" Phone 0261-72-3155.\n  (Source: Alpico, as above and https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)\n- Lost property: \"Lost and Found at the Ski Resort : +81-261-72-2258\"; \"Lost and found on the Happo shuttle buses :\n  +81-261-72-3066\". (Source: Happo-one, https://www.happo-one.jp/en/info/ , read 1 Dec 2026)\n- Hakuba Valley Promotion Board office: 5723 Hokujo, Hakuba; \"Weekdays：9:00a.m.～5:00p.m. (JST)\", info@hakubavalley.com.\n  (Source: https://www.hakubavalley.com/en/access_en/ , read 1 Dec 2026)\n- Wi-Fi on Alpico buses: \"「ALPICO FREE Wi-Fi」は、NTTBPによる、インターネット接続の無料サービスです\" (free), \"1回あたり\n  の接続時間は180分間です\" (180 minutes per connection). (Source: Alpico,\n  https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/nagano_hakuba/",
+"https://www.happo-one.jp/en/info/",
+"https://www.hakubavalley.com/en/access_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Arriving: Hakuba Happo Bus Terminal and the Happo Information Center",
+"x": "- Hakuba Station itself (staffing, lockers, tourist desk): no official page was reached. (see last section)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting around in winter: Hakuba Valley shuttle buses",
+"x": "- Promotion Board notes: \"Depending on snowfall conditions, services may be extremely crowded. Please note that Hakuba\n  Valley Shuttle buses cannot be boarded once they reach full capacity.\" \"Buses in the late afternoon, especially the\n  final service of the day, are expected to be crowded. We recommend arriving at the bus stop early.\" \"The timetable and\n  route are subject to change without notice.\" Downloads: \"26-27 New Timetable\" and \"26-27 New Route Map\". (Source:\n  Hakuba Valley Promotion Board, Shuttlebus, https://www.hakubavalley.com/en/access_en/shuttlebus_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting around in winter: Hakuba Valley shuttle buses",
+"x": "- 2026/27 timetable PDF (A2 sheet, created 25 Nov 2026, read visually): \"Holders of a Hakuba Valley All-Mountain Season\n  Pass or All-Mountain Lift Pass can use the shuttle bus free of charge. When boarding, please tap your season pass or\n  lift pass on the reader installed on the bus or on the device carried by a staff member. Please note that free shuttle\n  bus access with a Hakuba Valley All-Mountain Lift Pass is available only on days when you use the ski resorts. Even if\n  you use only the shuttle bus without skiing, one day will still be deducted from your lift pass.\" \"You can check the\n  real-time location of shuttle buses by scanning the Hakuba Valley QR code.\" (Source: Hakuba Valley Promotion Board,\n  PDF https://www.hakubavalley.com/cms/wp-content/uploads/2026/12/26-27-New-Timetable_v2.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/cms/wp-content/uploads/2026/12/26-27-New-Timetable_v2.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting around in winter: Hakuba Valley shuttle buses",
+"x": "- Line-V \"Bound for all ski resorts\": \"Adults ¥1,000/Children ¥500\", \"Pay online or tap to pay for smooth boarding! No\n  cash accepted on the bus.\" Phone 0261-72-3155 \"(Japanese support only)\". V1 Happo ↔ Jigatake: operation period\n  2026/12/26 – 2027/3/14. V2 Cortina ↔ Hakuba GORYU (via Norikura, Tsugaike, Iwatake, Happo Bus Terminal, JR Hakuba Sta.,\n  Happo Nakiyama, Echoland, Hakuba47): all services 2026/12/23 – 2027/3/8; only some services 14–22 Dec 2026 and 9–20 or\n  9–26 Mar 2027 (two notes on the sheet). (Source: as above). The shuttle web page still shows \"Fare Adult 800 yen Child\n  400 yen ... Online ticket only (No cash payment)\" and 2025/26 timetables; it says \"Our website is currently undergoing\n  updates for the 2026–27 season\". Use the 2026/27 PDF. (Source: https://www.hakubavalley.com/en/access_en/shuttlebus_en/ ,\n  read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting around in winter: Hakuba Valley shuttle buses",
+"x": "- \"Free shuttle bus to the ski resort\" (resort lines N, T, I, E, H, R and others): \"Basically, the service can only be\n  used between the ski resort and the accommodation you are staying at, and transfers are not allowed. Some bus stops\n  are for boarding only, while others are for alighting only.\" Operation periods: Line-N (Norikura) 2026/12/26 –\n  2027/2/28; Line-T (Tsugaike) 2026/12/18 – 2027/3/28; Line-I (Iwatake) 2026/12/18 – 2027/3/28; Line-E (Iwatake &\n  Happo) 2026/12/18 – 2027/3/28; Line-H (Happo loop) 2026/12/19 – 2027/3/28; Line-R (Sanosaka & Kashimayari, scheduled)\n  2026/12/19 – 2027/3/22. (Source: 2026/27 timetable PDF, above)\n- Omachi-Hakuba Community Ski Shuttle Bus, Line-GO \"Omachi ↔ Hakuba Gurutto Bus\" (JR Shinano-Omachi Sta., Omachi\n  Onsenkyo, Sanosaka, Goryu, Happo Nakiyama, Iwatake): scheduled 2026/12/26 – 2027/2/21, phone 0261-22-0190. (Source:\n  as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting around in winter: Hakuba Valley shuttle buses",
+"x": "- Night buses: Line-KN \"Otari ↔ Hakuba “Konayuki” Night Bus\" (Happo Bus Terminal, Ochikura, Tsugaike, Norikura, Cortina,\n  JR Minami-Otari Sta.): \"Adults ¥500/Children ¥250\", scheduled 2026/12/19 – 2027/2/21, phone 0261-85-4150. Line-HAS\n  \"Hakuba Après-ski Shuttle\" between Hakuba Happo Bus Terminal and Echoland (SPICY): \"Adult/Children ¥500 each\",\n  2026/12/18 – 2027/2/28, \"Operation Hours 16:00 23:00\", \"Runs every 10 mins.(scheduled)\", phone 0261-75-7898 \"(No\n  English support, available only 9:00 AM–6:00 PM)\". The pass page: the Day Pass is \"Not valid for night skiing or the\n  night shuttle bus.\" (Sources: 2026/27 timetable PDF, above; https://www.hakubavalley.com/en/ticket_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ticket_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Getting around in winter: Hakuba Valley shuttle buses",
+"x": "- Taxis listed on the sheet: Alpico Taxi (Omachi) 0261-23-2323; Alpico Taxi (Hakuba) 0261-72-2236; Alps Daiichi Kotsu\n  (Hakuba Valley) 0261-22-2121; JAMJAM Taxi (Hakuba Valley) 0261-85-2899; Otari Kanko Taxi (Otari) 0261-82-2045\n  \"(Japanese support only)\"; plus a QR code for the \"Uber Taxi App\". (Source: 2026/27 timetable PDF, above)\n- Local Alpico line bus Hakuba Station – Happo – Tsugaike: \"For winter timetable, please see HAKUBAVALLEY shuttle bus.\"\n  Green-season fares Happo Bus Terminal – Hakuba Station 180 yen. (Source: Alpico,\n  https://visit-nagano.alpico.co.jp/timetable/hakuba-station-tsugaike?hsLang=en , read 1 Dec 2026)",
+"u": [
+"https://visit-nagano.alpico.co.jp/timetable/hakuba-station-tsugaike?hsLang=en"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets: the Hakuba Valley All-Mountain Pass",
+"x": "- \"Ski and ride all the resorts of the valley on just 1 pass!\" 2026–27 season prices, adult / child: 1 day 11,100 /\n  6,400 yen (\"Valid only on the day of use\"); 2 days 21,800 / 12,500 (\"Valid for 4 days from the first day of use\"); 3\n  days 32,200 / 18,100 (6 days); 4 days 42,800 / 23,900 (8 days); 5 days 53,400 / 29,700 (10 days); 6 days 63,900 /\n  35,900 (11 days); 7 days 74,500 / 41,700 (12 days); 8 days 85,100 / 47,600 (13 days); 9 days 95,500 / 52,900 (14\n  days); 10 days 106,100 / 58,800 (16 days). \"All rates are in ￥JPY and inclusive of consumption tax.\" \"Adult: Ages 13+\",\n  \"Child: Ages 6 to 12\", \"Free entry: Under age 6 (Under age 3 at Jigatake Snow Resort and Kashimayari Snow Resort Family\n  Park)\". (Source: Hakuba Valley Promotion Board, Day Pass, https://www.hakubavalley.com/en/ticket_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ticket_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets: the Hakuba Valley All-Mountain Pass",
+"x": "- \"Valid at all Hakuba Valley snow resorts. Can be used at multiple resorts on the same day.\" \"The validity period for\n  each lift ticket begins upon your first ride on a lift or the HAKUBAVALLEY Shuttle Bus\". \"Any unused days remaining\n  after the validity period expires will become null and void\". (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets: the Hakuba Valley All-Mountain Pass",
+"x": "- Buying online: \"After purchasing your ticket online you will receive a QR code and pickup code. Upon arrival, present\n  these codes to the ticket window staff or scan your QR code at a SKIOSK vending machine to redeem your lift pass.\"\n  Payment \"[Credit Card / PayPay / au PAY / Paidy]\" via an asoview! account (Day Pass page); the \"Buy Online\" page says\n  \"The Hakuba Valley Web Site only accepts credit card (Visa and Mastercard) payments\" and \"Once purchased, tickets cannot\n  be cancelled or refunded\", \"it takes about 30 minutes for relevant locations such as lift gates and ticket offices to\n  register your information\". Both say reloading an existing card needs \"the 23-digit code\". (Sources:\n  https://www.hakubavalley.com/en/ticket_en/ and https://www.hakubavalley.com/en/ticket_en/onlinewebshop_en/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ticket_en/",
+"https://www.hakubavalley.com/en/ticket_en/onlinewebshop_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets: the Hakuba Valley All-Mountain Pass",
+"x": "- IC card and deposit: \"Deposits are not required for the Hakuba Valley Day Pass, however, passes for ABLE Hakuba Goryu,\n  Hakuba 47, and Kashimayari require a 500-yen deposit. This deposit will be refunded when you return your ticket.\"\n  (Day Pass page). The FAQ lists Cortina too: \"In the following snow resorts, 500yen is necessary as a deposit ... ABLE\n  Hakuba Goryu ... Hakuba 47 ... Hakuba Cortina ... Kashimayari\". \"Caution! Lost tickets cannot be reissued.\" (Sources:\n  https://www.hakubavalley.com/en/ticket_en/ and https://www.hakubavalley.com/en/about_hakubavalley_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ticket_en/",
+"https://www.hakubavalley.com/en/about_hakubavalley_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets: the Hakuba Valley All-Mountain Pass",
+"x": "- Gates: \"A common gate system has been installed at 9 of our 10 snow resorts!\" \"Ticket exchange is required at\n  Jigatake.\" \"Place your RFID lift pass in the left side pocket of your jacket ... Do not put two or more RFID lift\n  passes together in the pocket nor with tobacco, mobile phone, wallet, metals such as aluminum foil and coins\". (Source:\n  https://www.hakubavalley.com/en/about_hakubavalley_en/ , read 1 Dec 2026)\n- Epic Pass: \"Epic Pass holders will receive five consecutive complimentary days with no blackout dates at Hakuba\n  Valley’s ten ski resorts\" (alliance with \"Epic Pass, Epic Local Pass and Epic Australia Pass\", since 2018-2019).\n  (Source: as above)",
+"u": [
+"https://www.hakubavalley.com/en/about_hakubavalley_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets: the Hakuba Valley All-Mountain Pass",
+"x": "- Redemption points listed per resort, e.g. Happo-one: Nakiyama Ticket Office 2, Happo Gondola Lift Ticket Office,\n  Kokusai Ticket Office 1, Snow Plaza Sakka, Happo One Information Center; Goryu: Escal Plaza 2nd Floor Ticket Center and\n  IIMORI; Tsugaike: Village Tsugaike 1F and Tsugaike Park. (Source:\n  https://www.hakubavalley.com/en/ticket_en/onlinewebshop_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/en/ticket_en/onlinewebshop_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets and hours at the resorts",
+"x": "- Happo-one 2026-2027 ticket periods: \"Early Season Tue, Dec 1, 2026～Fri, Dec 18, 2026\"; \"Peak Season Sat, Dec 19, 2026～\n  Mon, Mar 22, 2027\"; \"Spring Season Tue, Mar 23, 2027～Wed, May 5, 2027\". Window prices, adult (18–64) / child (6–17):\n  early 1-day 6,400 / 3,200 yen; peak 1-day 9,800 / 4,900 yen, 2-day 19,600 / 9,800 yen, half-day AM/PM 8,100 / 4,050\n  yen (\"Morning Ticket：Open ~ 12:00PM\", \"Afternoon Ticket：12:00PM ~ Close\"). \"Preschool children (5 years and under)\n  are lift ticket free.\" \"Lift tickets cannot be purchased for lifts that are not in operation due to snow or weather\n  conditions.\" (Source: Hakuba Happo-one, Tickets, https://www.happo-one.jp/en/ticket/ , read 1 Dec 2026). Ticket periods\n  are price periods, not a promise that terrain is open.",
+"u": [
+"https://www.happo-one.jp/en/ticket/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets and hours at the resorts",
+"x": "- Gondola hours (Nagano Prefecture winter Safety Book 2026, 後立山連峰 page): Hakuba Goryu gondola up 8:00–15:45, last\n  down 16:00 (0261-75-2101); Happo-one gondola up 8:30–15:30, last down 16:00 (0261-72-3280); Tsugaike Kogen gondola up\n  8:00–16:10, last down 16:40 (050-1809-2606); \"（天候による最終時間変更や積雪状況による運行中止の場合あり）\" (last times\n  can change with weather; service can stop with snow conditions). (Source: Nagano Prefecture, 令和８年長野県登山Safety\n  Book(冬山情報), PDF https://www.pref.nagano.lg.jp/police/sangaku/documents/r8fuyuyama-safetybook.pdf , read 1 Dec\n  2026). Happo-one's live lift page on 1 Dec 2026 (early season) showed the Adam Gondola 8:00 with \"上り線最終14：00 下り線\n  最終16:00\" (last up 14:00, last down 16:00). (Source: https://www.happo-one.jp/en/gelande/lift-report/ , read 1 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/police/sangaku/documents/r8fuyuyama-safetybook.pdf",
+"https://www.happo-one.jp/en/gelande/lift-report/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Lift tickets and hours at the resorts",
+"x": "- Night skiing: Goryu \"Hakuba's largest night skiing area\" (Promotion Board, above); Alpico gives Goryu Escal Plaza's\n  \"夜間営業期間2026年12月19日（土）～2027年3月19日（金）\" (night-operation period 19 Dec 2026 to 19 Mar 2027). (Source:\n  Alpico, https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/ , read 1 Dec 2026). Night hours and other resorts'\n  night skiing: not found on a reachable operator page.\n- Season opening and closing dates for each resort's 2026/27 season were not on the operator pages read; see the last",
+"u": [
+"https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Boundaries: \"The poles painted with yellow and black on the upper side are “boundary” signs while others painted with\n  yellow are “closed area” signs of ski resorts in Hakuba Valley.\" \"Observance of signs, ropes, and boundaries are\n  prescribed by “Safety Standards for Snow Sports” which is a rule common throughout all ski resorts in Japan.\" (Source:\n  Hakuba Valley Promotion Board, Safety Tips, https://www.hakubavalley.com/en/safetytips_en/ , read 1 Dec 2026)\n  for any costs\". \"Wearing a helmet is highly recommended.\" \"Do not enter deep powder areas alone. Death caused by\n  suffocation happens in areas of deep snow every year.\" \"Ski resorts are off-limits outside operating hours.\" \"Skiers\n  and snowboarders who violate rules will immediately have their lift tickets suspended and be asked to leave the\n  resort.\" (Source: as above)",
+"u": [
+"https://www.hakubavalley.com/en/safetytips_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Backcountry gates: \"Backcountry gates are set up at ABLE Hakuba Goryu, Happo-one, Tsugaike, Hakuba Norikura, and Hakuba\n  Cortina. You must access the backcountry through these designated gates. Backcountry access via Jigatake, Kashimayari,\n  Sanosaka, Hakuba47, and Iwatake is prohibited as these resorts do not have designated gates.\" \"Even areas as close as\n  1metre outside of the resort boundaries are not controlled by ski patrol ... Hakuba Valley snow resorts accept no\n  liability for accidents that occur in the backcountry.\" \"Due to the risk of severe accidents, some areas adjacent to\n  snow resorts are closed ... based on agreements with local administrative and associated organizations.\" (Source: as\n  above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Equipment and registration: \"you will need not only an avalanche safety kit (an avalanche transceiver, a probe, and a\n  shovel), but also any essential items\". \"Be sure to submit a Mountain-Climbing Registration Form at a designated ticket\n  window in advance to go outside of the ski resort boundaries ... Online submissions are also accepted. The\n  Mountain-Climbing Registration Form must be submitted before purchasing tickets\". (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Avalanche and mountain information sources named by the Promotion Board: \"“Mountain Information” by the Nagano\n  Prefectural Police and “Shinshu Mountain Information” by the Nagano Prefecture Association for the Prevention of\n  Mountain Accidents. “Avalanche Information” by the Japan Avalanche Network is updated daily\". \"Once the Avalanche Danger\n  Scale rises to Level 3, inexperienced backcountry skiers and snowboarders are recommended to stay within the resort’s\n  boundaries.\" \"Never go backcountry alone.\" Guides: \"make sure that your guide is certified by a national guide\n  organization recognized by the International Federation of Mountain Guides Association (IFMGA). In Japan, the “Japan\n  Mountain Guides Association” is a member of IFMGA.\" (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Rescue and insurance, in the Promotion Board's words: \"If a private rescue team is dispatched due to the accident\n  location or rescue situation, search and rescue expenses shall be borne by the person being rescued. Guests are\n  encouraged to enroll in travel insurance that covers accidents and gear loss or breakage.\" \"Call the police (110) or\n  the fire department (119) immediately in case of an emergency ... Use the GPS on your smartphone or other devices to\n  advise responders of your current location.\" (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Nagano Prefecture winter Safety Book 2026, 後立山連峰 (the Hakuba range): usual New Year snow depth \"八方池山荘 1.0～1.5\n  m\", \"白馬岳 1.0～2.0 m\", \"栂池ｽｷｰ場 栂の森 1.0～2.0 m\"; \"例年、山スキー等によるバックカントリー（スキー場管理区域外\n  含む）滑走による雪崩、道迷い、技量不足等による遭難が多発\" (every year many accidents from backcountry skiing, including\n  outside resort-managed areas: avalanches, getting lost, lack of skill); \"この山域は、冬型の気圧配置となった場合には吹雪\n  など大荒れとなり、悪天候が長期間続くことがあります\" (in a winter pressure pattern this area gets blizzards and bad\n  weather can last for a long time). Mountain consultation desks \"（12月28日～31日）\" at the Goryu Toomi gondola station,\n  near the Hakuba Happo gondola station and near the Tsugaike Kogen gondola station. (Source: Nagano Prefecture, PDF\n  https://www.pref.nagano.lg.jp/police/sangaku/documents/r8fuyuyama-safetybook.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/police/sangaku/documents/r8fuyuyama-safetybook.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Same book, \"バックカントリーで遭難しないために\": carry \"雪崩対策装備（ビーコン・プローブ・ショベル）\" and hike-up gear;\n  \"登山計画を立て、入山前に提出しましょう\" (make a climbing plan and submit it before entering the mountains); \"単独での入山\n  は避け\" (avoid going alone); \"規制ロープや注意看板が設置してある理由は、雪崩の防止や一般利用のスキーヤー・スノーボーダ\n  ーが誤ってスキー場外に立ち入らないようにするためです\" (ropes and signs are there to prevent avalanches and to stop skiers\n  straying outside the resort). (Source: as above)",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Nagano Prefectural Police English leaflet \"BEYOND THE ROPE\" (\"safety message for riders\"): \"“Uncontrolled powder\n  slopes” means: Closed areas “beyond the rope” inside a ski resort. Backcountry “beyond the rope” – outside a ski resort\n  boundary.\" \"Your safety depend on YOUR decision making.\" \"Powder snow is 90% air, but we can still suffocate in deep\n  snow.\" \"20 people, 20 hours vs. 1 person, 5 minutes\" (finding a buried person with a probe versus a beacon). (Source:\n  Nagano Prefectural Police, PDF https://www.pref.nagano.lg.jp/police/sangaku/documents/2412ropenomukougawa.pdf (file\n  name dated 2412, i.e. December 2024), read 1 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/police/sangaku/documents/2412ropenomukougawa.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Snow and mountain safety (Hakuba Valley rules, Nagano Prefecture, Prefectural Police)",
+"x": "- Police mountain page contact: \"長野県警察本部地域部山岳安全対策課 電話：026-233-0110(代表)\"; weekly mountain accident\n  reports (latest \"令和8年11月24日から11月29日まで\"). (Source: Nagano Prefectural Police, 山岳情報,\n  https://www.pref.nagano.lg.jp/police/sangaku/index.html and https://www.pref.nagano.lg.jp/police/sangaku/english.html ,\n  read 1 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/police/sangaku/index.html",
+"https://www.pref.nagano.lg.jp/police/sangaku/english.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Winter conditions: temperatures, snow, roads and warnings",
+"x": "- JMA climate normals for Hakuba station (703 m), 1991–2020: mean temperature December -0.1 °C, January -2.8 °C,\n  February -2.4 °C, March 1.2 °C; mean daily maximum Dec 4.5, Jan 1.4, Feb 2.6, Mar 7.0 °C; mean daily minimum Dec -4.0,\n  Jan -7.2, Feb -7.3, Mar -3.6 °C. Total snowfall (降雪の深さ合計) Dec 130 cm, Jan 216 cm, Feb 174 cm, Mar 110 cm, year 655\n  cm; mean deepest snow (最深積雪) Dec 46 cm, Jan 82 cm, Feb 97 cm, Mar 70 cm, year 100 cm. Precipitation year 1,889.2 mm.\n  (Source: Japan Meteorological Agency, 白馬 平年値,\n  https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=48&block_no=0396&year=&month=&day=&view= , read 1 Dec\n  2026). Note: this is the valley floor; JNTO's \"around 11 meters of annual snowfall\" refers to the resort area, and the\n  two figures measure different things.",
+"u": [
+"https://www.data.jma.go.jp/stats/etrn/view/nml_amd_ym.php?prec_no=48&block_no=0396&year=&month=&day=&view="
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Winter conditions: temperatures, snow, roads and warnings",
+"x": "- Live snow on 1 Dec 2026 (for context only, changes daily): Happo-one reported snow depth 160 cm at Kurobishi (1,680 m)\n  and 113 cm at Usagidaira (1,400 m). (Source: https://www.happo-one.jp/en/ , read 1 Dec 2026)\n- JMA warnings: JMA publishes weather warnings and the \"Heavy Rain/Heavy Snow\" map on its bosai pages; \"“Snow Analysis\n  and Forecasts” across Japan are now available in 15 languages. (12 November 2026)\". (Source: Japan Meteorological\n  Agency, https://www.jma.go.jp/jma/indexe.html and https://www.jma.go.jp/jma/kokusai/multi.html , read 1 Dec 2026)",
+"u": [
+"https://www.happo-one.jp/en/",
+"https://www.jma.go.jp/jma/indexe.html",
+"https://www.jma.go.jp/jma/kokusai/multi.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Winter conditions: temperatures, snow, roads and warnings",
+"x": "- Buses and weather: \"天候及び道路状況により、時刻表通りの運行ができない場合がございます\" (weather and roads may stop buses\n  running to time); \"バス停にはお早めにお越しください。満席の場合は次の便をご利用ください\" (come early; if full, take the\n  next bus). Alpico also posts \"現在の運行状況\" (current operating status). (Source: Alpico winter timetable PDF and\n  https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026). Lifts: Happo-one posted \"Service\n  suspension due to strong winds\" (29 Nov 2026) and \"Happo Gondola Lift “Adam” suspended due to strong winds\" (28 Nov\n  2026). (Source: https://www.happo-one.jp/en/ , read 1 Dec 2026)",
+"u": [
+"https://www.alpico.co.jp/traffic/express/nagano_hakuba/",
+"https://www.happo-one.jp/en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Winter conditions: temperatures, snow, roads and warnings",
+"x": "- Driving: Hakuba Village manners ordinance, \"Winter Vehicle Rules\": \"Remove snow covering your vehicle before setting\n  off. Use studless winter tires when driving. Reduce your speed when roads are icy.\" The village rules page:\n  \"冬季は冬用タイヤかタイヤチェーンのどちらかを必ず装備しましょう\" (in winter always fit winter tyres or chains). (Sources:\n  Hakuba Village flyer, above; https://welcomehakuba.com/manner , updated 23 Dec 2025, read 1 Dec 2026). Nagano Police:\n  \"If you have the studless tires, all 4 tires have to be studless tires. Having only 2 studless tires is not only\n  breaking the law, but also dangerous.\" (Source: Nagano Prefectural Police,\n  https://www.pref.nagano.lg.jp/police/english/winter-road/act.html , read 1 Dec 2026)\n- What to wear: no official clothing advice was found for Hakuba itself; the Safety Tips (helmet \"highly recommended\",\n  avalanche kit for backcountry) are above.",
+"u": [
+"https://welcomehakuba.com/manner",
+"https://www.pref.nagano.lg.jp/police/english/winter-road/act.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Village life: manners ordinance, rubbish, onsen",
+"x": "- Hakuba Village Manners Ordinance (flyer, English side): \"No Graffiti or Stickers\"; \"No Excessive Noise ... Keep the\n  volume of audio equipment, musical instruments, and conversations low, especially late at night.\"; \"No Skiing on the\n  Road ... Do not ski or snowboard on the road.\"; \"Prohibited Acts While Walking ... Do not walk while drinking or\n  smoking. Do not obstruct the road by walking in a way that blocks the road.\"; \"Use of Fireworks ... Do not use\n  fireworks in public places after 10 p.m.\"; \"Serving Alcohol ... Establishments that serve alcohol may not operate\n  between 2 a.m. and 6 a.m.\"; \"Prohibited Parking ... Parking on private property without permission is prohibited.\"\n  \"These rules are already in effect. Effective July 1, 2026, penalties including fines will be enforced.\" (Source: Hakuba\n  Village, flyer PDF (image, read visually), https://welcomehakuba.com/wp-content/uploads/2025/12/マナー条例チラシ.pdf ,\n  read 1 Dec 2026). The fine amounts are not on the flyer.",
+"u": [
+"https://welcomehakuba.com/wp-content/uploads/2025/12/マナー条例チラシ.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Village life: manners ordinance, rubbish, onsen",
+"x": "- Clean and Comfortable Environment Ordinance (same flyer): \"No Littering. Dispose of all trash in designated bins or take\n  it home. Do not litter.\" \"Pick Up after Your Pet\". (Source: as above)\n- The village rules page adds: \"他人の家や庭に許可無く入ること、酒を飲んで運転することも禁止されています\" (entering other\n  people's houses or gardens without permission, and drink-driving, are also prohibited); \"歩くときは・・・右側を歩き、\n  信号を守りましょう。冬期も、車道でなく歩道を歩きましょう\" (walk on the right, obey signals; in winter too, walk on the\n  pavement, not the road). (Source: Hakuba Village, https://welcomehakuba.com/manner , read 1 Dec 2026)",
+"u": [
+"https://welcomehakuba.com/manner"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Village life: manners ordinance, rubbish, onsen",
+"x": "- Rubbish: the village's rubbish pages are for residents (sorting app \"さんあ〜る\", recycling centre calendar). On illegal\n  dumping and open burning: \"不法投棄と野外焼却は法律で禁止されています\" with penalties \"5年以下の懲役、1,000万円以下の罰金、\n  またはその両方\" (up to 5 years' imprisonment, a fine up to 10 million yen, or both). (Source: Hakuba Village,\n  https://welcomehakuba.com/garbage and https://welcomehakuba.com/garbage_rule (page dated 8 Jan 2021), read 1 Dec 2026)\n- Smoke-free: Happo-one links a \"Smoke-Free Ski Resort\" page (not read in detail). (Source: https://www.happo-one.jp/en/info/ ,\n  read 1 Dec 2026)",
+"u": [
+"https://welcomehakuba.com/garbage",
+"https://welcomehakuba.com/garbage_rule",
+"https://www.happo-one.jp/en/info/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Village life: manners ordinance, rubbish, onsen",
+"x": "- Onsen: the Promotion Board: \"Hakuba is unique in that it contains six spring sources in a single area ... While out and\n  about, try one of the warm water foot baths around the village.\" No official onsen manners or tattoo rules were found.\n  (Source: Hakuba Valley Promotion Board, Hot Springs, https://www.hakubavalley.com/greenseason_en/onsen_en/ , read 1 Dec\n  2026)\n- Restaurant reservations: no official written advice found (the village's January 2025 visitor guide is a video, not\n  read).",
+"u": [
+"https://www.hakubavalley.com/greenseason_en/onsen_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Help: emergencies, clinics, police",
+"x": "- 110 police, 119 fire and ambulance (Promotion Board Safety Tips, above). National basics in `japan-basics-sources.md`.\n- Ambulance requests from guests: \"Please do not request for the ambulance service for minor injury and illness or it\n  of the hotel or Inn where you are staying at.\" (Source: Hakuba Village, holiday on-duty clinics,\n  https://www.vill.hakuba.lg.jp/gyosei/soshikikarasagasu/kenkofukushika/kenkozukurikakari/kenketu/iryou/845.html , read\n  1 Dec 2026)",
+"u": [
+"https://www.vill.hakuba.lg.jp/gyosei/soshikikarasagasu/kenkofukushika/kenkozukurikakari/kenketu/iryou/845.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Help: emergencies, clinics, police",
+"x": "- Winter ski injury clinic: \"令和8年12月19日（土曜日）～令和9年3月28日（日曜日）までの土曜日、日曜日、祝日及び年末年始\n  （12月29日～1月3日）\" (Saturdays, Sundays, holidays and 29 Dec to 3 Jan, 19 Dec 2026 to 28 Mar 2027) at \"しんたに\n  クリニック\" (Shintani Clinic), 白馬村神城24195-56（飯森）, phone 0261-75-4177, \"診療時間：13：00～17：00\". During the\n  period the clinic is closed on Mondays and Thursdays. (Source: Hakuba Village,\n  https://www.vill.hakuba.lg.jp/gyosei/soshikikarasagasu/kenkofukushika/kenkozukurikakari/kenketu/iryou/849.html , read\n  1 Dec 2026)",
+"u": [
+"https://www.vill.hakuba.lg.jp/gyosei/soshikikarasagasu/kenkofukushika/kenkozukurikakari/kenketu/iryou/849.html"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Help: emergencies, clinics, police",
+"x": "- Holiday on-duty clinics, October to December 2026 (English PDF): \"Opening Hours: 9 A.M. ～ 5 P.M.\", \"Reception Hours:\n  9A.M. ～ 11A.M. (Please call before coming over)\". Northern district (Hakuba, Otari) clinics on duty, e.g. Sun 6 Dec\n  Kurita Clinic, Sun 13 Dec Kamishiro Clinic, Sun 20 Dec Hakuba Clinic, Sun 27 Dec Shintani Clinic. Clinic phones (area\n  code 0261): Hakuba Clinic 75-4123, Kamishiro Clinic 75-7050, Shintani Clinic 75-4177, Hakuba International Clinic\n  85-2264, Kurita Clinic 72-2428, Yokosawa Clinic 72-2008, Otarimura Clinic 82-2044. \"For emergency cases of pediatrics\n  and internal diseases on weekday nights, please go to \"North Alps Weekday Night Emergency Center for Pediatrics &\n  Internal Medicine\". (TEL: 0261-26-6199)\". \"If you do not have a family doctor, or if you are not sure where to go on\n  weekends, holidays, or at night, please contact the Consultation Center.(TEL:0120-924-444 24Hrs)\". The January to March\n  2027 rota is not yet posted. (Source: Hakuba Village, PDF\n  https://www.vill.hakuba.lg.jp/material/files/group/5/2026-10-12toubanniEng.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.vill.hakuba.lg.jp/material/files/group/5/2026-10-12toubanniEng.pdf"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Help: emergencies, clinics, police",
+"x": "- Police: Hakuba is covered by Omachi Police Station (大町警察署), 大町市大町2895, 0261-22-0110. \"白馬村交番\" (Hakuba Village\n  police box), 北安曇郡白馬村大字北城5854, 0261-72-2009. (Source: Nagano Prefectural Police,\n  https://www.pref.nagano.lg.jp/police/keisatsusho/oomachi.html , read 1 Dec 2026)\n- Hakuba Village Office: 7025 Hokujo, Tel 0261-72-5000, \"Business Hours 8:30 ～ 17:15 (Except Sat, Sun, Public holidays\n  and Dec 29－Jan 3)\". (Source: Hakuba Village, https://www.vill.hakuba.lg.jp/English/index.html , read 1 Dec 2026)\n- Multilingual help in the village: the village's multicultural site lists \"多文化共生支援員\" (multicultural support staff),\n  e.g. Hakuba Assist +81 50 1124 6005; aimed at residents. No dedicated multilingual visitor line was found; use the\n  national Japan Visitor Hotline in `japan-basics-sources.md`. (Source: Hakuba Village, https://welcomehakuba.com/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/police/keisatsusho/oomachi.html",
+"https://www.vill.hakuba.lg.jp/English/index.html",
+"https://welcomehakuba.com/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Summer (green season), briefly",
+"x": "- \"During the green season from spring to autumn, you can truly enjoy the great outdoors. From mountain climbing and hot\n  springs to historical sights and local specialties, you'll need more than a day to fit everything in!\" \"Hakuba Valley\n  offers an abundance of outdoor activities ... Enjoy mountain biking, outdoor adventures facilities, river and sky\n  activities, and more!\" \"With well-maintained wooden paths and access via lifts, it's easy to immerse yourself in\n  magnificent nature.\" (Source: Hakuba Valley Promotion Board, Green Season,\n  https://www.hakubavalley.com/greenseason_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.hakubavalley.com/greenseason_en/"
+]
+},
+{
+"t": "hakuba > Hakuba: official sources > Summer (green season), briefly",
+"x": "- JNTO: \"The mountains of Hakuba are part of the Northern Chubu-Sangaku National Park ... Mountain trekking fans often use\n  Hakuba as a base and many of the lifts operate in summer and autumn for easier access.\" (Source: JNTO,\n  https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/ , read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/nagano/hakuba/"
+]
+},
+{
 "t": "haneda > Haneda Airport: sources and facts (research for Packy, B54)",
 "x": "English pages; the rest were read from the official pages themselves on 25 Nov 2026 (the airport site, Keikyu's Haneda\nguide and Tokyo Monorail are reachable from the cloud session since that day). The airport's interactive map\n(platinumaps.jp) refuses automated visitors, so nothing here comes from it.",
 "u": []

@@ -14,6 +14,8 @@ Park; Higashi Chaya and gold leaf; Omicho Market; the Komatsu Airport bus; winte
 Built from the Hakata Station generator (w98): same template, partner-block helpers, Sources list and Pocket Guide shell
 (flex column, .panels, bottom .tabs, .sheet via openInfo, storage prefix "knz" as w44 expects).
 
+Since w112 (1 Dec 2026) the Tokyo trains section has a "Going on to Hakuba?" line linking our Hakuba guide (/blog/hakuba).
+
 Run from the repo root:  python3 tools/w109_kanazawa_station_page.py   (in the chain right after w108)
 Then, as for the other guides: w44, w45, w46, w47, w48, w49, w55, w56, w59 (Travel Essentials card), w64, w65, w66,
 w67, w69, w73 (the hub's stations), w75, w76, w77, w79, w83, w87, w92, w93, w97 and w72 (see CLAUDE.md for the order).
@@ -669,6 +671,7 @@ THERE = """<h2 id="getting-there">Getting to Kanazawa: Tokyo, Kyoto, Osaka, the 
 <ul>
 <li><strong>Reserve a seat on the Kagayaki:</strong> JR West lists it, the Thunderbird and the Shirasagi among trains with all seats reserved: &ldquo;ensure you book your seats before boarding the train.&rdquo; The Hakutaka has some non-reserved cars.</li>
 <li>The Kagayaki stops at Ueno, Omiya, Nagano and Toyama between Tokyo and Kanazawa; some go on to Tsuruga. Asama trains end at Nagano and do not reach Kanazawa.</li>
+<li><strong>Going on to Hakuba?</strong> Change at Nagano for the bus to the ski resorts: our <a href="/blog/hakuba?src=art_kanazawa">Hakuba guide</a> has the bus, the shuttles and the lift passes.</li>
 <li><strong>Coming from the airports:</strong> Narita to Tokyo Station 50 minutes to 1 hour, Haneda to Tokyo Station about 30 minutes (tourism association). Our <a href="/blog/tokyo-station-guide">Tokyo Station guide</a> has the station.</li>
 </ul>
 

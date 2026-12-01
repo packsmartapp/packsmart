@@ -233,6 +233,15 @@ const CASES = [
   ['How do I get to Hida no Sato from Takayama Station?', '', /Sarubobo/],
   ['How much is the Takayama festival floats hall?', '', /大人 1,000円/],
   ['What number do I call for an ambulance in Takayama?', '', /\b119\b/],
+  // 1 Dec 2026: Hakuba (w112, docs/research/hakuba-sources.md); the article's opening questions first (topic japan, starters hakuba)
+  ['How do I get from Tokyo to Hakuba?', 'japan', /Hokuriku Shinkansen Line and express bus|fastest and simplest option/],
+  ['Do I need to book the bus from Nagano to Hakuba?', 'japan', /non-reserved|予約制/],
+  ['How much is the Hakuba Valley lift pass?', 'japan', /11,100/],
+  ['Is the Hakuba shuttle bus free with the lift pass?', '', /free of charge/],
+  ['Where does the bus to Hakuba leave from at Nagano Station?', '', /No\. 26|25～26/],
+  ['Can I ski the backcountry in Hakuba?', '', /Backcountry gates are set up/],
+  ['Is there a bus from Narita Airport to Hakuba?', '', /現在運行はございません|Nagano Snow Shuttle/],
+  ['Where can I see a doctor for a ski injury in Hakuba?', '', /しんたに|Shintani/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

@@ -132,6 +132,9 @@ ARTICLES = {
     # 1 Dec 2026 (w110): Shirakawa-go; the card sits after the bus from Kanazawa, before the bus from Takayama
     "shirakawa-go": ("shirakawa-go", ["kanazawa", "kyoto"], "Going to Shirakawa-go? Get the guides on your phone.", SUB_NEXT,
                      "before", '<h2 id="from-takayama">'),
+    # 1 Dec 2026 (w112): Hakuba; the card sits after getting there from Tokyo (the trip starts at Tokyo or Shinjuku Station)
+    "hakuba": ("hakuba", ["tokyo", "shinjuku"], "Going to Hakuba? Get the guides on your phone.", SUB_NEXT,
+               "before", '<h2 id="from-elsewhere">'),
 }
 
 CSS = """<style id="pga-css">

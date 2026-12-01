@@ -63,6 +63,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "golden-gai-omoide-yokocho": ("ゴールデン街・思い出横丁", "Golden Gai and Omoide Yokocho", "city"),   # 1 Dec 2026 (w107)
     "cost-of-living-japan": ("日本の生活費", "Cost of living in Japan", "living"),   # 1 Dec 2026 (w108)
     "shirakawa-go": ("白川郷", "Shirakawa-go", "central"),   # 1 Dec 2026 (w110): on the hub with the Kanazawa card, under Stations
+    "hakuba": ("白馬", "Hakuba", "central"),   # 1 Dec 2026 (w112): on the hub after the Takayama card, under Stations
 }
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),

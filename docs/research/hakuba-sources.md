@@ -63,19 +63,19 @@ Post Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-heal
   あさま" (Asama, terminates at Nagano), "は=はくたか" (Hakutaka); "◆=運転日注意" (check running days). (Source: JR
   East, Tokyo Station Hokuriku Shinkansen weekdays,
   https://timetables.jreast.co.jp/2612/timetable/tt1039/1039060.html , read 1 Dec 2026)
-  - Kagayaki 501: Tokyo 06:16, Nagano arr. 07:36 (1 h 20 min); continues to Kanazawa arr. 08:43. (Source: JR East,
+- Kagayaki 501: Tokyo 06:16, Nagano arr. 07:36 (1 h 20 min); continues to Kanazawa arr. 08:43. (Source: JR East,
     https://timetables.jreast.co.jp/2612/train/095/098471.html , read 1 Dec 2026)
-  - Hakutaka 551: Tokyo 06:28, Nagano arr. 08:03 (1 h 35 min); "普通車一部指定席" (ordinary cars partly reserved).
+- Hakutaka 551: Tokyo 06:28, Nagano arr. 08:03 (1 h 35 min); "普通車一部指定席" (ordinary cars partly reserved).
     (Source: JR East, https://timetables.jreast.co.jp/2612/train/035/038631.html , read 1 Dec 2026)
-  - Asama 601: Tokyo 06:52, Nagano arr. 08:35; ordinary cars partly reserved. (Source: JR East,
+- Asama 601: Tokyo 06:52, Nagano arr. 08:35; ordinary cars partly reserved. (Source: JR East,
     https://timetables.jreast.co.jp/2612/train/035/038741.html , read 1 Dec 2026)
-  - Last daily train: Asama 633, Tokyo 22:08, Nagano arr. 23:50. (Source: JR East,
+- Last daily train: Asama 633, Tokyo 22:08, Nagano arr. 23:50. (Source: JR East,
     https://timetables.jreast.co.jp/2612/train/050/052401.html , read 1 Dec 2026). Note: the last bus to Hakuba
     leaves Nagano at 20:30 (below).
 - Alpico Limited Express Bus Nagano – Hakuba (特急バス 長野－白馬線), winter timetable 12 Dec 2026 (Sat) to 26 Mar 2027
   (Fri) ("冬ダイヤ"); the spring-summer-autumn timetable runs 1 Apr to 11 Dec 2026. (Source: Alpico,
   https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)
-  - Two kinds of bus in winter: "This winter, we are operating both non-reserved and reserved bus services." Non-reserved:
+- Two kinds of bus in winter: "This winter, we are operating both non-reserved and reserved bus services." Non-reserved:
     "Most non-reserved buses operate directly between Happo Bus Terminal and Nagano Station without stopping at other
     bus stops. Multiple buses depart at the same time from both Happo Bus Terminal and Nagano Station. Same-day ticket
     only." Reserved: "Only one bus is available for each scheduled trip, and there will be no additional buses. If
@@ -83,15 +83,15 @@ Post Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-heal
     buses are fully booked, you can use a shuttle bus within Hakuba Village to reach Happo Bus Terminal and then board a
     non-reserved bus." (Source: Alpico, Nagano ⇆ Hakuba winter,
     https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter?hsLang=en , read 1 Dec 2026)
-  - Non-reserved tickets: "You cannot reserve a seat or buy a ticket in advance, even one day prior. Boarding is on a
+- Non-reserved tickets: "You cannot reserve a seat or buy a ticket in advance, even one day prior. Boarding is on a
     first-come, first-served basis ... Non-reserved bus tickets can be used to board any non-reserved bus on the same
     day of purchase." "For non-reserved service, we add more buses during busy times." (Source: as above)
-  - Reserved buses are booked on Highway Bus.com (highwaybus.com, lineId=248); sales open "乗車日同日2ヶ月前4:00より"
+- Reserved buses are booked on Highway Bus.com (highwaybus.com, lineId=248); sales open "乗車日同日2ヶ月前4:00より"
     (from 04:00 two months before the travel date); "予約制の便については始発時刻30分前までにWEBからご予約ください"
     (book online up to 30 minutes before the first stop's departure). Timetable legend: "予約制：ご予約を承っており
     ます。予約の無い場合にはご乗車できない場合がございます。" (reservation buses: without a booking you may not be able
     to board). (Source: Alpico, https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)
-  - Winter timetable, Nagano Station East Exit (長野駅東口) departures: 07:55, 08:05, 08:15, 08:25, 09:00, 09:10, 09:30,
+- Winter timetable, Nagano Station East Exit (長野駅東口) departures: 07:55, 08:05, 08:15, 08:25, 09:00, 09:10, 09:30,
     09:40, 09:50, 10:20, 10:30, 11:20, 11:30, 12:30, 13:00, 13:10, 13:30, 14:00, 14:10, 14:30, 15:10, 15:20, 17:00,
     17:10, 18:20, 20:30, 20:30 (some to Happo, some to Iwatake, Tsugaike or Cortina). Examples: 07:55 → Hakuba Goryu
     09:00, Hakuba Sta. 09:05, Happo Bus Terminal 09:10; the blue-printed direct services run "長野駅東口～白馬八方間を
@@ -100,18 +100,18 @@ Post Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-heal
     (Source: Alpico, winter timetable PDF dated "2026年10月31日版",
     https://www.alpico.co.jp/traffic/datas/files/2026/11/12/d735030155c6b582e23e0982f7cfb11d135e4de1.pdf , read
     1 Dec 2026)
-  - Winter timetable, Hakuba Happo Bus Terminal to Nagano Station East Exit: 06:30 (◆, arr. 07:50), 08:10, 09:10,
+- Winter timetable, Hakuba Happo Bus Terminal to Nagano Station East Exit: 06:30 (◆, arr. 07:50), 08:10, 09:10,
     10:10, 10:40, 11:10, 11:40, 13:40, 14:40, 15:30, 15:30, 16:20, 16:50, 17:10, 17:55 (arr. 19:10). "◆印：特定日運行
     12/12～3/22の土日祝、及び12/29～1/3の間の毎日運行" (◆ runs Sat, Sun and holidays 12 Dec to 22 Mar and daily 29 Dec
     to 3 Jan). "上記以外に平日に限り（12/29～1/3除く）、白馬八方6：30発～長野県庁・長野バスターミナル行きの運行がござい
     ます" (also on weekdays only, except 29 Dec to 3 Jan, a 06:30 from Hakuba Happo to Nagano Prefectural Office and
     Nagano Bus Terminal). (Source: as above)
-  - Journey time and distance (operator's statutory notice): "所要時間 1時間10分～2時間5分", "実車距離 43.5km～59.9km".
+- Journey time and distance (operator's statutory notice): "所要時間 1時間10分～2時間5分", "実車距離 43.5km～59.9km".
     "（冬期）白馬五竜～白馬コルチナ相互間の乗降はできません。白馬村内のシャトルバスをご利用ください。" (In winter you
     cannot ride this bus between stops from Hakuba Goryu to Hakuba Cortina; use the village shuttle buses.) "途中休憩は
     ございません" (no rest stop); "こちらの路線は、車内トイレの設置はございません" (no toilet on board). (Source: Alpico,
     https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)
-  - Fares, adult one way, winter: Nagano Station to Goryu Escal Plaza, Hakuba Goryu, Hakuba Station, Snow Peak Land
+- Fares, adult one way, winter: Nagano Station to Goryu Escal Plaza, Hakuba Goryu, Hakuba Station, Snow Peak Land
     Station, Happo Bus Terminal, Hakuba Iwatake Mountain Resort or Kirikubo 3,500 yen; to Ochikura, Tsugaike Kogen,
     Hakuba Norikura or Hakuba Cortina 3,800 yen (green season 2,500 yen). "Only one-way tickets are available; there is
     no round-trip fare. Tickets are valid only on the day of purchase." Child fares: "Age 1-12: Child fare (half of adult
@@ -120,13 +120,13 @@ Post Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-heal
     is headed "2025年12月13日改正" (revised 13 Dec 2025). (Source: Alpico, PDF
     https://www.alpico.co.jp/traffic/datas/files/2026/11/12/89b93bedcc9c552023565774d2c5f783fdf495ce.pdf , read 1 Dec
     2026)
-  - Paying: on the bus, "Visa Contactless credit/debit card or Cash"; at Nagano, "Nagano station JR Ticket Office
+- Paying: on the bus, "Visa Contactless credit/debit card or Cash"; at Nagano, "Nagano station JR Ticket Office
     (Vending Machine) ... Cash and Credit Cards. Non-reserved bus tickets only." (Source: Alpico English winter page,
     above). Japanese page: the machine is "JR長野駅２階 みどりの窓口内券売機", "6：00～20：00（みどりの窓口営業時間に
     準ずる）", "現金・クレジットカード・交通系IC各種対応可" (2nd floor, inside the JR ticket office; 06:00–20:00; cash,
     credit cards and transport IC cards). Alpico's Nagano Station counter (長野駅前ウェストプラザビル1階): 6:20–19:00,
     open every day. (Source: Alpico, https://www.alpico.co.jp/traffic/express/nagano_hakuba/ , read 1 Dec 2026)
-  - Luggage: "This bus has a luggage compartment where you can stow your suitcases. There are no restrictions on the
+- Luggage: "This bus has a luggage compartment where you can stow your suitcases. There are no restrictions on the
     number or size of items. Please make sure to use dedicated covers or bags for your skis, snowboard, and snowshoes."
     Child seats: "Our buses are equipped with two-point setbelts, which are not suitable for securing child seats ... If
     you require your child to be seated in a child seat, we recommend using a taxi instead." (Source: Alpico English
