@@ -272,12 +272,25 @@ const BUDGET_LINKS = [
   ['subway', 'Tokyo Subway Ticket', 'Check today\'s price and book', 'https://www.getyourguide.com/s/?q=tokyo%20subway%20ticket&partner_id=D7IXONS&cmp=ps-budget-subway'],
   ['parks', 'Tokyo Disney tickets', 'Compare Tokyo Disney and theme park tickets', 'https://www.getyourguide.com/s/?q=tokyo%20disney%20tickets&partner_id=D7IXONS&cmp=ps-budget-disney'],
   ['sanrio', 'Sanrio Puroland tickets', 'Check today\'s price and book', 'https://www.getyourguide.com/s/?q=sanrio%20puroland&partner_id=D7IXONS&cmp=ps-budget-sanrio'],
+  // the planner's food tours (w86 FT): one row per tour page, under the tour's heading
+  ['ftk-0', 'Tokyo food tour (with a local guide)', 'Tsukiji breakfast tour', 'https://tours.arigatojapan.co.jp/tour/tsukiji-breakfast-tour?rfsn=9424402.1c37c6'],
+  ['ftk-1', 'Tokyo food tour (with a local guide)', 'Old Town Tokyo, Yanaka (daytime)', 'https://tours.arigatojapan.co.jp/tour/yanaka-food-tour?rfsn=9424402.1c37c6'],
+  ['ftk-2', 'Tokyo food tour (with a local guide)', 'Shinjuku and Golden Gai (evening)', 'https://tours.arigatojapan.co.jp/tour/shinjuku-golden-gai-tour?rfsn=9424402.1c37c6'],
+  ['fky-0', 'Kyoto food tour (with a local guide)', 'Gion and kaiseki (evening)', 'https://tours.arigatojapan.co.jp/tour/kyoto-gion-night-tour?rfsn=9424402.1c37c6'],
+  ['fky-1', 'Kyoto food tour (with a local guide)', 'Pontocho food tour (evening)', 'https://tours.arigatojapan.co.jp/tour/kyoto-pontocho-tour?rfsn=9424402.1c37c6'],
+  ['fky-2', 'Kyoto food tour (with a local guide)', 'Sake brewery tour', 'https://tours.arigatojapan.co.jp/tour/kyoto-sake-brewery?rfsn=9424402.1c37c6'],
+  ['fky-3', 'Kyoto food tour (with a local guide)', 'Matcha green tea tour', 'https://tours.arigatojapan.co.jp/tour/kyoto-matcha-tour?rfsn=9424402.1c37c6'],
+  ['fos-0', 'Osaka food tour (with a local guide)', 'Dotonbori food tour (daytime)', 'https://tours.arigatojapan.co.jp/tour/osaka-dontonbori-day-tour?rfsn=9424402.1c37c6'],
+  ['fos-1', 'Osaka food tour (with a local guide)', 'Shinsekai street food (evening)', 'https://tours.arigatojapan.co.jp/tour/osaka-shinsekai-evening?rfsn=9424402.1c37c6'],
+  ['fos-2', 'Osaka food tour (with a local guide)', 'Craft beer in Umeda (evening)', 'https://tours.arigatojapan.co.jp/tour/umeda-craft-beer-tour?rfsn=9424402.1c37c6'],
+  ['fhi-0', 'Hiroshima food tour (with a local guide)', 'Hiroshima food tour (evening)', 'https://tours.arigatojapan.co.jp/tour/best-of-hiroshima-tour?rfsn=9424402.1c37c6'],
+  ['fhi-1', 'Hiroshima food tour (with a local guide)', 'Saijo sake brewery tour', 'https://tours.arigatojapan.co.jp/tour/hiroshima-sake-town-day?rfsn=9424402.1c37c6'],
   ['esim', 'eSIM data', 'See eSIM data plans for Japan', 'https://airalo.tpo.lu/u2N5qgJl'],
   ['insurance', 'Travel medical insurance', 'Get a travel medical insurance quote', 'https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador'],
   ['transfer', 'Airport to town (a private car; trains are sold at the airport)', 'Book a private airport transfer', 'https://tpo.lu/hPV4u7AE']];
 async function sendBudget(req, res, b, email, country, origin) {
   const q = String(b.q || '');
-  if (!/^[a-z]{1,3}=[A-Za-z0-9_-]{1,12}(&[a-z]{1,3}=[A-Za-z0-9_-]{1,12}){0,60}$/.test(q)) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
+  if (!/^[a-z]{1,3}=[A-Za-z0-9_-]{1,12}(&[a-z]{1,3}=[A-Za-z0-9_-]{1,12}){0,80}$/.test(q)) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
   const P = Object.fromEntries(q.split('&').map(x => x.split('=')));
   const n = k => Math.max(0, Math.min(40, parseInt(P[k], 10) || 0));
   const lo = Math.round(Number(b.lo)), hi = Math.round(Number(b.hi));
@@ -296,8 +309,9 @@ async function sendBudget(req, res, b, email, country, origin) {
   const trip = who + ' · ' + nights + ' night' + (nights > 1 ? 's' : '') + (areas.length ? ' (' + areas.join(', ') + ')' : '');
   const kan = n('nk') + n('no'), jr = P.jr === '1';
   const hk = ['nt', 'nk', 'no', 'nh', 'nf'].filter(k => n(k)).map(k => 'hotels_' + k);
-  const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], (n('nt') && kan || n('nf') && (n('nt') || kan)) && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], ['esim', 'insurance', 'transfer']);
-  const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map(l =>
+  const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], (n('nt') && kan || n('nf') && (n('nt') || kan)) && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], BUDGET_LINKS.map(l => l[0]).filter(k => /^f[a-z]{2}-\d$/.test(k) && n(k.slice(0, 3))), ['esim', 'insurance', 'transfer']);
+  const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map((l, i, a) => (i && a[i - 1][1] === l[1]) ?
+    '<tr><td style="padding:0 14px 12px;"><a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a></td></tr>' :
     '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(l[1]) + '</div>' +
     '<a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a>' +
     (l[0] === 'insurance' ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('');
@@ -319,7 +333,7 @@ async function sendBudget(req, res, b, email, country, origin) {
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = 'Your Japan trip budget\n' + trip + '\n\nYour estimated budget: ' + total + '\n\nOpen your budget: ' + open + '\n\nTo book:\n' +
-    (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + l[1] + ': ' + l[3]).join('\n');
+    (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + (l[0].includes('-') ? l[2] : l[1]) + ': ' + l[3]).join('\n');
   let step = 'connect';
   try {
     const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
@@ -367,10 +381,10 @@ const ML_GROUPS = { japan: '205198435303818809' };   // "Japan · trip tips": jo
 // Packy's questions become a few topic tags here; the questions themselves are never stored or sent anywhere.
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],
-  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i], ['nagasaki', /nagasaki|gunkanjima|hashima/i], ['beppu', /beppu|jigoku|yufuin/i],
+  ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i], ['hiroshima', /hiroshima|miyajima|peace park|peace memorial|itsukushima/i], ['nagasaki', /nagasaki|gunkanjima|hashima/i], ['beppu', /beppu|jigoku|yufuin/i],
   ['tokyo', /tokyo|shinjuku|ueno|shibuya/i], ['kyoto', /kyoto/i], ['osaka', /osaka|umeda|namba/i],
   ['kids', /\bkids?\b|child|children|family|disney|stroller|baby/i], ['ic_card', /suica|pasmo|icoca|ic card/i],
-  ['luggage', /luggage|locker|baggage|suitcase/i], ['connectivity', /esim|\bsim\b|wi-?fi|data plan/i], ['money', /\batm\b|cash|yen|money|card payment/i]];
+  ['luggage', /luggage|locker|baggage|suitcase/i], ['connectivity', /esim|\bsim\b|wi-?fi|data plan/i], ['money', /\batm\b|cash|yen|money|card payment/i], ['food_tours', /food tour|sake (brewery|tour)|tour with a (local )?guide|kaiseki|izakaya/i]];
 function topicsOf(qs) {
   const text = (Array.isArray(qs) ? qs : []).slice(-10).map(q => String(q || '').slice(0, 300)).join(' \n ');
   return TOPIC_TAGS.filter(([, rx]) => rx.test(text)).map(([tag]) => tag);
