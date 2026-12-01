@@ -25,3 +25,37 @@ def row(pid, title="Taste Hiroshima", tours=None):
             html.escape("%s?rfsn=%s" % (url if url.startswith("https://") else BASE + url, RFSN)), lab) for lab, url in tours)
     return ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
             '<strong style="color:#0f0f23;">%s</strong> (partner link): %s</p>') % (pid, title, links)
+
+
+# The Hiroshima tours box (owner, 1 Dec 2026: on the Hiroshima pages it replaces the tours and tickets box and its
+# "Popular" row). Two cards, one per tour the partner runs in Hiroshima (its tour sheet lists exactly these two), each
+# with a food-only photo from the partner's promo kit (no faces), credited. Our own words, "(partner links)" (D47).
+CARDS = [("best-of-hiroshima-tour", "/images/hiroshima-okonomiyaki-800.webp",
+          "Hiroshima-style okonomiyaki: noodles, cabbage and egg on a hotplate, topped with sauce and green aonori",
+          "Hiroshima food tour", "Evening, with a local guide: Hiroshima-style okonomiyaki and more"),
+         ("hiroshima-sake-town-day", "/images/saijo-sake-barrels-800.webp",
+          "Sake barrels stacked outside a brewery in Saijo, Hiroshima",
+          "Saijo sake town tour", "Daytime, with a local guide: the brewery town of Saijo")]
+
+
+def box(pid, heading="Food and sake tours in Hiroshima"):
+    cards = "".join(
+        '<a class="ar-c" href="%s" target="_blank" rel="nofollow noopener sponsored">'
+        '<img src="%s" alt="%s" width="800" height="450" loading="lazy">'
+        '<span class="ar-t">%s</span><span class="ar-d">%s</span><span class="ar-go">See the tour &rarr;</span></a>' % (
+            html.escape("%s%s?rfsn=%s" % (BASE, slug, RFSN)), src, html.escape(alt), html.escape(t), html.escape(d))
+        for slug, src, alt, t, d in CARDS)
+    return ('<div class="ar-box" data-ps-placement="%s">\n'
+            '<style>.ar-box{margin:28px 0;font-family:"DM Sans",sans-serif}'
+            '.ar-box h3{text-align:center;margin:0 0 4px;font-size:1.15rem;color:#0f0f23}'
+            '.ar-box .ar-s{text-align:center;font-size:.85rem;color:#3f7f70;margin:0 0 14px}'
+            '.ar-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}'
+            '.ar-c{display:flex;flex-direction:column;background:#fff;border:1px solid #e6ece9;border-radius:12px;overflow:hidden;text-decoration:none;color:#333;box-shadow:0 2px 10px rgba(15,15,35,.05)}'
+            '.ar-c img{width:100%%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}'
+            '.ar-t{font-weight:700;color:#0a8f78;text-decoration:underline;margin:10px 12px 2px;font-size:1rem}'
+            '.ar-d{font-size:.88rem;margin:0 12px 8px;line-height:1.45}'
+            '.ar-go{margin:auto 12px 12px;font-weight:700;font-size:.88rem;color:#0f0f23}'
+            '.ar-box .ar-cr{text-align:center;font-size:.78rem;color:#999;font-style:italic;margin:10px 0 0}'
+            '@media(max-width:600px){.ar-g{grid-template-columns:1fr}}</style>\n'
+            '<h3>%s</h3>\n<p class="ar-s">(partner links) Check what is included, and the meeting point, before you book.</p>\n'
+            '<div class="ar-g">%s</div>\n<p class="ar-cr">Photos: the tour company.</p>\n</div>') % (pid, heading, cards)

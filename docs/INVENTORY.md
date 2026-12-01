@@ -144,14 +144,14 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w92_budget_float.py` | w92: a floating "My Japan trip planner" bar, styled as the banner's ticket, for the trip cost calculator (29 Nov 2026, owner: the calculator |
 | `w93_pocket_skin.py` | w93: the Pocket Guides in the trip planner's look (owner, 29 Nov 2026: "the planner design has gone to another level; |
 | `w94_miyajima_page.py` | w94: new page /blog/hiroshima-to-miyajima + offline /miyajima-pocket (30 Nov 2026). The first guide beyond the Golden |
-| `w95_hiroshima_station_page.py` | w95: new page /blog/hiroshima-station-guide + offline /hiroshima-pocket (30 Nov 2026). The second guide beyond the |
-| `w96_osaka_to_hiroshima_page.py` | w96: new page /blog/osaka-to-hiroshima (30 Nov 2026). A route article for the searches "osaka to hiroshima" and |
+| `w95_hiroshima_station_page.py` | Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page; |
+| `w96_osaka_to_hiroshima_page.py` | Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page; |
 | `w97_no_outbound_links.py` | w97: no outbound links except our affiliate partners (owner decision, 30 Nov 2026, D59). |
 | `w98_hakata_station_page.py` | w98: new page /blog/hakata-station-guide + offline /hakata-pocket (30 Nov 2026). The third guide beyond the Golden |
 | `w99_osaka_to_fukuoka_page.py` | w99: new page /blog/osaka-to-fukuoka (30 Nov 2026). A route article for the search "osaka to fukuoka": the fastest |
 | `w100_beppu_hells_page.py` | w100: new page /blog/beppu-hells (30 Nov 2026). An article for the searches "beppu hells" and "fukuoka to beppu" |
 | `w101_nagasaki_day_trip_page.py` | w101: new page /blog/nagasaki-day-trip (30 Nov 2026). An article for the searches "nagasaki day trip", "fukuoka to |
-| `w102_hiroshima_peace_park_page.py` | w102: new page /blog/hiroshima-peace-park (30 Nov 2026). An article for the search "hiroshima peace park" (owner's |
+| `w102_hiroshima_peace_park_page.py` | Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page; |
 | `w103_fukuoka_yatai_page.py` | w103: new page /blog/fukuoka-yatai (30 Nov 2026). An article for the search "fukuoka yatai" (owner's Keyword Planner |
 | `w104_gyg_placement_test.py` | w104: a placement test for the tours and tickets links on three Japan pages (owner, 30 Nov 2026: do links and boxes |
 | `w105_arigato_food_tours.py` | w105: food and drink tour links on seven Golden Route pages (owner, 30 Nov 2026: the Arigato tours, which tools/ |
@@ -174,7 +174,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 209 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 210 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

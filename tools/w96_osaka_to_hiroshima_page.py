@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page;
+in their place the Hiroshima food and sake tours box (tools/arigato_row.py box(), two photo cards, placement arigato-<page>).
 w96: new page /blog/osaka-to-hiroshima (30 Nov 2026). A route article for the searches "osaka to hiroshima" and
 "hiroshima day trip from osaka" (Keyword Planner, US/UK/CA/AU): the fastest train and its time, the trains the Japan
 Rail Pass covers and the Nozomi rule, the passes (Japan Rail Pass with the NOZOMI MIZUHO ticket, JR West's
@@ -729,9 +731,7 @@ BODY = "\n\n".join([
     LUGGAGE,
     FIRSTLAST,
     DAYTRIP,
-    GYG_BOX,
-    GYG_PICKS_ROW,
-    __import__('arigato_row').row('arigato-osaka-to-hiroshima'),   # Hiroshima food and sake tours (tools/arigato_row.py)
+    __import__('arigato_row').box('arigato-osaka-to-hiroshima'),   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
     ARRIVING,
     airalo,
     COSTS,
@@ -804,8 +804,7 @@ head = "\n".join([
     ld(ld_crumbs),
     "\n".join(t[84:454]),
     line(462),
-    GYG_HEAD,
-    GYG_CSS,
+    # (no tours and tickets widget here since 1 Dec 2026: the Hiroshima tours box needs no script)
     ld(ld_faq),
     "</head>",
     "<body>",
@@ -868,7 +867,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-osaka-to-hiroshima", "gyg-osaka-to-hiroshima", "gyg-osaka-to-hiroshima-picks", "airalo-osaka-to-hiroshima"):
+for _pid in ("jw-shinkansen-osaka-to-hiroshima", "arigato-osaka-to-hiroshima", "airalo-osaka-to-hiroshima"):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")

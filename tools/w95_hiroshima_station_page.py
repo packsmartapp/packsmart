@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page;
+in their place the Hiroshima food and sake tours box (tools/arigato_row.py box(), two photo cards, placement arigato-<page>).
 w95: new page /blog/hiroshima-station-guide + offline /hiroshima-pocket (30 Nov 2026). The second guide beyond the
 Golden Route, next to Miyajima (w94): Hiroshima Station's floors and two sides (the station is being rebuilt), the tram
 that runs into the 2nd floor of the new station building since 3 August 2025 and on to the Peace Memorial Park and the
@@ -902,13 +904,6 @@ share = re.sub(r"text=[^&\"']*?(?=(%20https|&url|\"))", "text=" + enc_title, sha
 share = re.sub(r"media=[^&\"']*", "media=" + quote(SITE + "/og-default.png", safe=""), share)
 share = re.sub(r"description=[^\"']*", "description=" + enc_title, share)
 
-# The food tour partner's photo (owner chose it from the partner's promo kit, 1 Dec 2026): food only, no faces, credited.
-TASTE = """<h3 id="taste">Taste Hiroshima</h3>
-<figure style="margin:20px 0 12px;text-align:center;">
-    <img src="/images/hiroshima-okonomiyaki-800.webp" alt="Hiroshima-style okonomiyaki: noodles, cabbage and egg on a hotplate, topped with sauce and green aonori" width="800" height="450" style="width:100%;height:auto;border-radius:12px;object-fit:cover;" loading="lazy">
-    <figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Hiroshima-style okonomiyaki, layered with noodles and cooked on the hotplate. Photo: the tour company.</figcaption>
-</figure>"""
-
 BODY = "\n\n".join([
     '<p style="font-size:0.85rem;color:#666;margin:0 0 0.6rem;">Published November 30, 2026 · Last updated November 2026 · Facts checked 30 Nov 2026</p>',
     AFFILIATE_P,
@@ -932,10 +927,7 @@ BODY = "\n\n".join([
     airalo,
     STATION2,
     MUSEUM,
-    GYG_BOX,
-    GYG_PICKS_ROW,
-    TASTE,
-    __import__('arigato_row').row('arigato-hiroshima-station', 'Food and sake tours'),   # Hiroshima food and sake tours (tools/arigato_row.py)
+    __import__('arigato_row').box('arigato-hiroshima-station'),   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Japan?</strong> Our <a href="/blog/japan-travel-packing-guide">Japan travel and packing guide</a> covers what to pack, rail passes, etiquette and a budget breakdown. '
     'Heading on by Shinkansen? See our <a href="/blog/osaka-station-guide">Shin-Osaka and Osaka Station guide</a> and <a href="/blog/kyoto-station-guide">Kyoto Station guide</a>.\n</div>',
@@ -1006,8 +998,7 @@ head = "\n".join([
     ld(ld_crumbs),
     "\n".join(t[84:454]),
     line(462),
-    GYG_HEAD,
-    GYG_CSS,
+    # (no tours and tickets widget here since 1 Dec 2026: the Hiroshima tours box needs no script)
     ld(ld_faq),
     "</head>",
     "<body>",
@@ -1069,8 +1060,8 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-hiroshima-station", "pickups-hiroshima-station", "gyg-hiroshima-station",
-             "gyg-hiroshima-station-picks", "airalo-hiroshima-station", "hiroshima-station-luggage"):
+for _pid in ("jw-shinkansen-hiroshima-station", "pickups-hiroshima-station", "arigato-hiroshima-station",
+             "airalo-hiroshima-station", "hiroshima-station-luggage"):
     if len(re.findall(r'(?<!\[)data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # not the box's own querySelector
         die("placement %s not on the page exactly once" % _pid)
 if page.count("var LOCAL=['Hiroshima']") != 1 or "Typical fares" in page:
