@@ -32,7 +32,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from arigato_row import row, box, url, KYOTO_CARDS, OSAKA_CARDS, UMEDA_CARDS  # noqa: E402
+from arigato_row import row, box, url, KYOTO_CARDS, OSAKA_CARDS, UMEDA_CARDS, UENO_CARDS  # noqa: E402
 
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
@@ -42,8 +42,7 @@ PUB = os.path.join(ROOT, "public")
 PAGES = [
     ("shinjuku-station-guide", "Car rental for trips outside Tokyo", "Food and drink tours from Shinjuku",
      [("Omoide Yokocho, Kabukicho and Golden Gai food tour (evening)", "shinjuku-golden-gai-tour")], None),
-    ("ueno-station-guide", "Getting online: eSIM", "A food walk next door",
-     [("Old Town Tokyo food tour in Yanaka (daytime)", "yanaka-food-tour")], None),
+    ("ueno-station-guide", "Getting online: eSIM", "Food tours near Ueno", [], UENO_CARDS),
     ("tokyo-station-guide", "Find it fast", "Food tours near Tokyo Station",
      [("Tsukiji breakfast tour", "tsukiji-breakfast-tour"), ("Hidden gem food tour in Shinbashi (evening)", "shinbashi-tour")], None),
     ("kyoto-station-guide", "Leaving Kyoto by train or bus", "Kyoto food tours", [], KYOTO_CARDS),
