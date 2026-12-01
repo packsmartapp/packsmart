@@ -871,7 +871,8 @@ NEWYEAR = [
      "Japan Post Bank (24 November 2026 notice); Seven Bank"),
     ("🚄", "Nozomi: reserved seats only, 25 Dec to 5 Jan",
      "Every seat on Nozomi trains between Tokyo and Hakata is reserved from 25 December 2026 to 5 January 2027; Hikari, Kodama, Sakura and Mizuho keep non-reserved cars. Reserved seats go on sale at 10:00 one month before the day. Book early.",
-     "JR Central and JR West"),
+     "JR Central and JR West",
+     '<a class="jp-ny-go" href="https://www.japan-bullettrain.com/?via=packsmart" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="hub-newyear-shinkansen">Book Shinkansen seats online</a> (partner link)'),
     ("🌙", "New Year's Eve trains",
      "Tokyo: JR East runs extra trains on several lines after the last train. Osaka: no all-night service; JR West runs the Osaka Loop and Yumesaki lines until about 3:00, and Osaka Metro does not run through the night.",
      "JR East; JR West; Osaka Metro"),
@@ -894,8 +895,8 @@ def newyear_html():
     import datetime
     if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
         return ""
-    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><div><b>%s</b><p>%s <small>Source: %s.</small></p></div></li>'
-                    % (i, html.escape(t), html.escape(d), html.escape(src)) for i, t, d, src in NEWYEAR)
+    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><div><b>%s</b><p>%s%s <small>Source: %s.</small></p></div></li>'
+                    % (n[0], html.escape(n[1]), html.escape(n[2]), (" " + n[4]) if len(n) > 4 else "", html.escape(n[3])) for n in NEWYEAR)
     return ('<section class="jp-sec" id="newyear" aria-labelledby="jpNyT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">正月</span> · New Year</span>'
             '<h2 id="jpNyT">New Year in Japan 2026/27</h2>'
             '<p>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits. Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p></div>'
@@ -941,7 +942,7 @@ LOWER_CSS = """
 .jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
 .jp-ny li{display:flex;gap:12px;background:#fff;border:1px solid #E1F2EE;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
 .jp-ny-i{font-size:1.5rem;line-height:1}.jp-ny b{display:block;color:#0f0f23;margin-bottom:3px}.jp-ny p{margin:0;font-size:.92rem;line-height:1.5;color:#3d4659}
-.jp-ny small{display:block;color:#8a93a6;font-size:.78rem;margin-top:4px}
+.jp-ny-go{color:#0a8f78;font-weight:700;text-decoration:underline}.jp-ny small{display:block;color:#8a93a6;font-size:.78rem;margin-top:4px}
 @media (max-width:640px){.jp-ny{grid-template-columns:1fr}}
 .jp-sec{margin:0 0 2.4rem}.jp-sec-h{text-align:center;margin:0 0 1.1rem}
 .jp-sec-h h2{font-family:var(--font-display);font-size:2.2rem;margin:0;line-height:1.1}.jp-sec-h p{color:#5a6378;margin:.35rem auto 0;max-width:620px}
