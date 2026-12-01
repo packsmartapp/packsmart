@@ -684,7 +684,7 @@ BODY = "\n\n".join([
     airalo,
     COSTS,
     SAVE_BOX,
-    '<div class="tip-box">\n    <strong>Planning more of Kyushu?</strong> Our <a href="/blog/nagasaki-day-trip">Nagasaki day trip guide</a> and <a href="/blog/beppu-hells">Beppu Hells guide</a> are both about two hours from Hakata.\n</div>',
+    '<div class="tip-box">\n    <strong>Planning more of Kyushu?</strong> Our <a href="/blog/nagasaki-day-trip">Nagasaki day trip guide</a> and <a href="/blog/beppu-hells">Beppu Hells guide</a> are both about two hours from Hakata. Closer in, <a href="/blog/dazaifu">Dazaifu</a> and its shrine are about 30 minutes from Tenjin by Nishitetsu train.\n</div>',
     share,
     faq_html(),
     CTA,

@@ -863,6 +863,7 @@ BEYOND = [("station", "hiroshima", "広島", "", "hiroshima-station-guide", "Hir
           ("ferry", "miyajima", "宮島", "Near Hiroshima", "hiroshima-to-miyajima", "Hiroshima to Miyajima", "How do I get from Hiroshima to Miyajima?"),
           ("station", "hakata", "博多", "", "hakata-station-guide", "Hakata Station", "How do I get from Fukuoka Airport to Hakata Station?"),
           ("article", "yatai", "屋台", "In Fukuoka, by subway from Hakata", "fukuoka-yatai", "Fukuoka yatai", "How do I know which yatai are open tonight?"),
+          ("article", "dazaifu", "太宰府", "From Hakata, about 40 min by bus", "dazaifu", "Dazaifu Day Trip", "How do I get from Hakata to Dazaifu?"),
           ("article", "nagasaki", "長崎", "From Hakata, about 1 h 25 by train", "nagasaki-day-trip", "Nagasaki Day Trip", "How do I get from Fukuoka to Nagasaki?"),
           ("onsen", "beppu", "別府", "From Hakata, about 2 hours by train", "beppu-hells", "Beppu Hells", "How do I get from Beppu Station to the hells?")]
 # articles without a Pocket Guide: no checked date to read from a guide, so the article's own check date
@@ -878,6 +879,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
                  "hakuba": {"name": "Hakuba", "blurb": "The ski valley in the Northern Alps: the Shinkansen and bus from Tokyo, the shuttle buses, the All-Mountain Pass and the official snow safety rules.",
                             "checked": "1 DEC<br>2026", "top": "リフト券</span> · Lift ticket", "stub": "雪山</span> · SNOW", "note": "Buses, passes<br>Snow safety", "ask": "Hakuba"},
+                 "dazaifu": {"name": "Dazaifu", "blurb": "Dazaifu Tenmangu by train from Tenjin or the Tabito bus from Hakata: fares, last trains back, the museums and New Year 2026/27.",
+                             "checked": "1 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "天満宮</span> · SHRINE", "note": "Train, bus<br>Shrine, New Year", "ask": "Dazaifu"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
                               "checked": "30 NOV<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "路面電車</span> · TRAM", "note": "Train, tram<br>Sights, Gunkanjima", "ask": "Nagasaki"}}
 # New Year in Japan 2026/27 (owner, 1 Dec 2026): facts only from docs/research/new-year-sources.md (official sources,
@@ -898,8 +901,8 @@ NEWYEAR = [
      "Tokyo: JR East runs extra trains on several lines after the last train. Osaka: no all-night service; JR West runs the Osaka Loop and Yumesaki lines until about 3:00, and Osaka Metro does not run through the night.",
      "JR East; JR West; Osaka Metro"),
     ("⛩️", "The first shrine visit (hatsumode)",
-     "Meiji Jingu is open all night on 31 December. JR West adds trains to Inari, for Fushimi Inari, on 1 to 3 January. Expect big crowds at the famous shrines.",
-     "GO TOKYO (Tokyo's official guide); JR West"),
+     "Meiji Jingu is open all night on 31 December. JR West adds trains to Inari, for Fushimi Inari, on 1 to 3 January. Near Fukuoka, Dazaifu Tenmangu's gates stay open from 6:30 on 31 December to 21:00 on 4 January, and the police ask visitors to come by train. Expect big crowds at the famous shrines.",
+     "GO TOKYO (Tokyo's official guide); JR West; Dazaifu Tenmangu"),   # the Dazaifu line: docs/research/dazaifu-sources.md (New Year 2026/27, w113)
     ("🏛️", "Closed days to plan around",
      "Hiroshima Peace Memorial Museum: closed 30 and 31 December. Tokyo National Museum: closed 26 to 31 December, open 1 January 12:00 to 20:00. Ghibli Museum: closed 27 December to 2 January (January tickets go on sale 10 December). teamLab Planets: open 8:00 to 20:30 from 31 December to 2 January.",
      "each museum's own site"),
@@ -960,7 +963,7 @@ def beyond_html():
                    % (top, kanji, g["name"], serves, g["blurb"], q, label, slug, guide, stamp_of(key), stub, key, key, g["name"]))
     return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
             '<h2 id="jpByT">Beyond the Golden Route</h2>'
-            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
+            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
             '<p class="jp-esim-line">🧾 Going west? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
 

@@ -242,6 +242,17 @@ const CASES = [
   ['Can I ski the backcountry in Hakuba?', '', /Backcountry gates are set up/],
   ['Is there a bus from Narita Airport to Hakuba?', '', /現在運行はございません|Nagano Snow Shuttle/],
   ['Where can I see a doctor for a ski injury in Hakuba?', '', /しんたに|Shintani/],
+  // 1 Dec 2026: Dazaifu (w113, docs/research/dazaifu-sources.md); the article's opening questions first (topic fukuoka, starters dazaifu)
+  ['How do I get from Hakata to Dazaifu?', 'fukuoka', /Hakata Bus Terminal 1F, stop 11|direct bus service departing\s+from Hakata Bus Terminal/],
+  ['Is the Dazaifu Tenmangu open on New Year\'s Eve?', 'fukuoka', /From 6:30 on 31 December to 21:00 on 4 January/],
+  ['Does the Tabito bus take cash?', 'fukuoka', /fully cashless bus|If you only have cash/],
+  ['How much is the train from Tenjin to Dazaifu?', '', /480 yen/],
+  ['What time is the last train from Dazaifu back to Tenjin?', '', /leave Dazaifu by about 23:00|23:24 \(express\)/],
+  ['Does the Fukuoka Tourist City Pass cover the Tabito bus?', '', /not\s+available for Dazaifu Liner Bus/],
+  ['Are there coin lockers at Dazaifu Station?', '', /coin-operated lockers at Dazaifu\s+Station/],
+  ['What are the opening hours of the Kyushu National Museum?', '', /09:30-17:00/],
+  ['What are Komyozenji\'s opening hours?', '', /Komyozenji|Kōmyōzenji/],
+  ['How do I get to Kamado Shrine from Dazaifu Station?', '', /Uchiyama \(Kamado Shrine\)|Mahoroba/],
   // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
   ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
   ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],

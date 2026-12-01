@@ -257,6 +257,464 @@ export default [
 "u": []
 },
 {
+"t": "dazaifu > Dazaifu: official sources",
+"x": "How this note was made: research for the \"Dazaifu day trip from Fukuoka\" article, read on 1 Dec 2026. Facts come only\nfrom Dazaifu Tenmangu's own site (www.dazaifutenmangu.or.jp, English and Japanese pages, its news posts and its two\nNew Year traffic maps, PDFs rendered and read), Nishitetsu (Nishi-Nippon Railroad: www.nishitetsu.jp, its timetable\nsite jik.nishitetsu.jp, its Tabito train site inf.nishitetsu.jp and its ticket site www.ensen24.jp, all run by\nNishitetsu), the Dazaifu Tourism Association (一般社団法人 太宰府観光協会, dazaifu.org, which runs the city tourist\ninformation centre at the station), Dazaifu City (www.city.dazaifu.lg.jp), the Kyushu National Museum\n(www.kyuhaku.jp), the JR Kyushu station timetable site (www.jrkyushu-timetable.jp), Fukuoka City's official guide\n(gofukuoka.jp) and JNTO. Japanese pages are translated faithfully and marked \"(translated)\". Where two official\nsources disagree, both are given. Times are from the timetables valid on 1 Dec 2026 (Nishitetsu trains: timetable\nof 14 March 2026; Nishitetsu fares: revised 1 April 2026). Hakata Station itself (layout, lockers, the subway, IC\ncards, the Fukuoka Tourist City Pass in full) is in `fukuoka-sources.md` and is not repeated here; national basics\n(Japan Visitor Hotline, cash and ATMs) are in `japan-basics-sources.md`.",
+"u": []
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)",
+"x": "- Route (shrine's English page): \"Ride the Nishitetsu-Tenjin-Omuta Line bound for Omuta or Nishitetsu-Ogori and\n  change at Nishitetsu-Futsukaichi Station to the Nishitetsu-Dazaifu Line for Dazaifu Station. The total trip takes\n  around 30 minutes.\" The shrine's Japanese access page gives \"約35分\" (about 35 min.) from Fukuoka (Tenjin) with the\n  change at Futsukaichi, and Futsukaichi to Dazaifu \"約6分\". (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/ and https://www.dazaifutenmangu.or.jp/access,\n  read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/",
+"https://www.dazaifutenmangu.or.jp/access"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)",
+"x": "- Fare (Nishitetsu train detail page, 1 Dec 2026): Fukuoka (Tenjin) to Dazaifu 480 yen adult, one way; Fukuoka (Tenjin)\n  to Nishitetsu Futsukaichi 420 yen; Dazaifu to Futsukaichi 180 yen. Nishitetsu raised its rail fares on 1 April 2026\n  (translated: \"the minimum fare goes from 170 yen to 180 yen\"), its first general fare rise since 1997, so older\n  figures are out of date. (Source: Nishitetsu timetable,\n  http://jik.nishitetsu.jp/trainroute?f=trainbin&jigyosha_cd=0002&use_st_date=2026/03/14&keito_cd=11L091&yobi_cd=1&bin_no=093&forder_cd=001&list_type=0&sdate=2026/12/01\n  and Nishitetsu, https://www.nishitetsu.jp/train/2026_unchin-kaitei-ninka/, read 1 Dec 2026)",
+"u": [
+"http://jik.nishitetsu.jp/trainroute?f=trainbin&jigyosha_cd=0002&use_st_date=2026/03/14&keito_cd=11L091&yobi_cd=1&bin_no=093&forder_cd=001&list_type=0&sdate=2026/12/01",
+"https://www.nishitetsu.jp/train/2026_unchin-kaitei-ninka/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)",
+"x": "- Direct morning trains (no change): the Tenjin departure board marks \"急宰\" (express to Dazaifu) at 9:18, 9:48, 10:18,\n  10:48, 11:18 and 11:48, on weekdays and on weekends and holidays alike. Example, 9:18 express: Fukuoka (Tenjin) 9:18,\n  Futsukaichi 9:34 / 9:40, Nishitetsu Gojo 9:43, Dazaifu 9:47 (29 min.). Every other train needs the change at\n  Futsukaichi. (Source: Nishitetsu timetable, Fukuoka (Tenjin) station,\n  http://jik.nishitetsu.jp/trainroute?f=traintimetable&list=0002,0010&yobi_cd=1 and &yobi_cd=2, read 1 Dec 2026)",
+"u": [
+"http://jik.nishitetsu.jp/trainroute?f=traintimetable&list=0002"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)",
+"x": "- The Tabito sightseeing train (太宰府観光列車「旅人」): translated, \"No reservation and no extra charge; runs between\n  Futsukaichi and Dazaifu. Some trains also run direct from Fukuoka (Tenjin) Station to Dazaifu.\" English page:\n  \"Tabito combines an exterior featuring various sightseeing destinations and seasonal flowers from Dazaifu with an\n  interior design that incorporates five good-luck patterns\"; free \"Good-luck cards\" on board. Its own timetable\n  (dated 2026.3.14) shows it on the 9:48 and 11:48 direct expresses from Fukuoka (Tenjin) (Dazaifu 10:17 and 12:17),\n  then shuttling Futsukaichi - Dazaifu through the afternoon, every day type; translated note: \"From Dazaifu towards\n  Fukuoka (Tenjin) or Kurume and Omuta you must change at Futsukaichi.\" December 2026 schedule: not running on 8, 18\n  and 28 Dec (\"other trains run instead\"); 29, 30 and 31 Dec on the weekend and holiday timetable. \"The schedule is\n  updated around the 20th of the month before.\" (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/access;\n  Nishitetsu, http://inf.nishitetsu.jp/train/tabito/index_en.html ,\n  https://www.nnr.co.jp/train/tabito/tabito_diagram.pdf and https://www.nnr.co.jp/train/tabito/tabito_schedule.pdf,\n  read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/access",
+"http://inf.nishitetsu.jp/train/tabito/index_en.html",
+"https://www.nnr.co.jp/train/tabito/tabito_diagram.pdf",
+"https://www.nnr.co.jp/train/tabito/tabito_schedule.pdf"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)",
+"x": "- Paying: touch payment works at \"all Nishitetsu stations (Tenjin Omuta, Dazaifu, Amagi and Kaizuka lines)\" with Visa,\n  JCB, American Express, Diners Club, Discover, UnionPay and Mastercard cards, phones and wearables, tapped at entry and\n  exit (translated); \"one adult fare only\"; no breaking the journey. Dazaifu Station's east gate (太宰府駅東口) has no\n  touch-payment reader; the central gate (中央口) does. IC cards: Nishitetsu links to nimoca for train use; Hayakaken\n  and other IC-mark cards are covered in `fukuoka-sources.md`. (Source: Nishitetsu,\n  https://www.nishitetsu.jp/train/kippu/tattikessai/ and https://www.nishitetsu.jp/train/kippu/, read 1 Dec 2026)",
+"u": [
+"https://www.nishitetsu.jp/train/kippu/tattikessai/",
+"https://www.nishitetsu.jp/train/kippu/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)",
+"x": "- From Hakata by subway and train: shrine, \"Take the Kuko subway line to Tenjin, then walk to Nishitetsu Fukuoka\n  (Tenjin) Station\"; \"around 50 minutes, including transfers\" (Japanese page: 約50分). The tourism association says\n  about 45 min. by subway and Nishitetsu. Subway details: see `fukuoka-sources.md`. (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/ ; Dazaifu Tourism Association,\n  https://dazaifu.org/access/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/",
+"https://dazaifu.org/access/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > First and last trains (Nishitetsu timetables for 1 Dec 2026)",
+"x": "- Dazaifu to Futsukaichi: first 5:26 (every day type); last 23:53. Weekdays roughly every 10 to 18 minutes; some late\n  morning trains (marked 小) run through to Ogori. Dazaifu 23:05 reaches Futsukaichi 23:12. (Source: Nishitetsu\n  timetable, Dazaifu station, http://jik.nishitetsu.jp/trainroute?f=traintimetable&list=0002,0500 (&yobi_cd=2 for\n  weekends) and train detail page for the 23:05, read 1 Dec 2026)",
+"u": [
+"http://jik.nishitetsu.jp/trainroute?f=traintimetable&list=0002"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > First and last trains (Nishitetsu timetables for 1 Dec 2026)",
+"x": "- Futsukaichi towards Fukuoka (Tenjin): last departures 23:24 (express) and 23:26, weekdays and weekends. Taken\n  together, the 23:05 from Dazaifu is the last train on these two timetables that reaches Futsukaichi before them; the\n  next, 23:21, arrives after 23:26. Say \"leave Dazaifu by about 23:00 to get back to Tenjin\" and check the day's\n  timetable. (Source: Nishitetsu timetable, Futsukaichi station,\n  http://jik.nishitetsu.jp/trainroute?f=traintimetable&list=0002,0120 (&yobi_cd=2), read 1 Dec 2026)\n- Towards Dazaifu: the last Dazaifu-bound train leaves Futsukaichi at 23:40 (weekdays and weekends; first 5:14 on\n  weekdays). From Tenjin, the 23:30 express reaches Futsukaichi at 23:46, after it. (Source: Nishitetsu timetable,\n  Futsukaichi station, as above, and train detail page for the 23:30 from Fukuoka (Tenjin), read 1 Dec 2026)",
+"u": [
+"http://jik.nishitetsu.jp/trainroute?f=traintimetable&list=0002"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By the Tabito liner bus from Hakata Bus Terminal (太宰府ライナーバス「旅人」)",
+"x": "- Where it leaves: \"Hakata Bus Terminal 1F, stop 11\" (博多バスターミナル 1階11番のりば); arrivals from Dazaifu set down at\n  \"Hakata Bus Terminal 2F drop-off\". Route: Hakata Bus Terminal - (Fukuoka Airport international terminal) - Dazaifu\n  Seicho ruins (Sakamoto Hachimangu entrance) - Dazaifu City Hall - Dazaifu; from Hakata the airport is not a stop to\n  get off at. \"No reservation needed. If the bus is full you may not be able to board.\" Journey \"40 minutes, Hakata Bus\n  Terminal - Dazaifu; 25 minutes, Fukuoka Airport international terminal - Dazaifu\" (\"standard times; delays depend on\n  the roads\"). (Source: Nishitetsu, https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/, read 1 Dec 2026)\n- Number of buses: Hakata Bus Terminal to Dazaifu 28 on weekdays, 36 on Saturdays, Sundays and holidays; Dazaifu to\n  Hakata 28 and 37. (Same source)",
+"u": [
+"https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By the Tabito liner bus from Hakata Bus Terminal (太宰府ライナーバス「旅人」)",
+"x": "- Times (Nishitetsu timetable, week of 1 Dec 2026). Hakata Bus Terminal to Dazaifu: weekdays 8:00 to 16:40 (8:00, 8:30,\n  9:00, 9:15, 9:25, 9:45, then every 15 min. to 11:45, every 20 min. to 14:40, 15:00, 15:20, 15:40, 16:10, 16:40);\n  weekends and holidays 8:00 to 17:10, every 12 to 20 min. The 8:00 and every bus from 14:00 are shown \"直行 途中\n  停まりません\" (non-stop), 33 min.; the others take 40 min. (weekdays) or 42 min. (weekends). Dazaifu to Hakata Bus\n  Terminal: weekdays 9:00 to 17:45 (last arrives 18:18); weekends and holidays 9:15 to 18:40 (last arrives 19:13);\n  33 to 40 min. (Source: Nishitetsu timetable,\n  http://jik.nishitetsu.jp/busroute?f=busroute&jkn_slope=0&f_list=0001,990121,11&t_list=0001,770080,01&stime_h=08&stime_m=00\n  and the reverse f_list=0001,770080,01&t_list=0001,990211,28, with kdate=1&yobi=1/2/3, read 1 Dec 2026)",
+"u": [
+"http://jik.nishitetsu.jp/busroute?f=busroute&jkn_slope=0&f_list=0001"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By the Tabito liner bus from Hakata Bus Terminal (太宰府ライナーバス「旅人」)",
+"x": "- Fare: Hakata Bus Terminal - Dazaifu 800 yen (780 yen paid by IC card or contactless card); Fukuoka Airport\n  international terminal - Dazaifu 700 yen (680); airport - Dazaifu Seicho ruins or City Hall 650 yen (630). \"Fukuoka\n  Airport - Hakata Bus Terminal: not available.\" IC cards: \"Suica, nimoca and the other 10 cards usable nationwide\",\n  also mobile Suica; credit cards \"touch payment only\". (Source: Nishitetsu,\n  https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/ and https://www.nishitetsu.jp/userfiles/page_contents/646eacba22c5318ca811572458de9f38.pdf,\n  read 1 Dec 2026)",
+"u": [
+"https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/",
+"https://www.nishitetsu.jp/userfiles/page_contents/646eacba22c5318ca811572458de9f38.pdf"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By the Tabito liner bus from Hakata Bus Terminal (太宰府ライナーバス「旅人」)",
+"x": "- Cashless: the Tabito liner is a \"fully cashless bus\" trial route (国土交通省 programme) \"from 1 October 2025\". Accepted:\n  IC cards (nimoca, SUGOCA, Hayakaken, Suica, ICOCA, etc.), touch payment (Visa, JCB, Mastercard, American Express,\n  etc.), passes such as the Fukuoka City + Tabito 1-day ticket and the SUNQ Pass, and tickets from the machines at\n  Hakata Bus Terminal and Fukuoka Airport. Translated FAQ: \"If you only have cash: in principle please buy an IC card or\n  ticket in advance; if unavoidable, tell the driver and pay in cash.\" nimoca is sold at Hakata Bus Terminal and the\n  airport bus terminals. (Source: Nishitetsu, https://www.nishitetsu.jp/bus/norikata/cashlessbus/, read 1 Dec 2026)",
+"u": [
+"https://www.nishitetsu.jp/bus/norikata/cashlessbus/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By the Tabito liner bus from Hakata Bus Terminal (太宰府ライナーバス「旅人」)",
+"x": "- Bus fare change ahead: on 27 Feb 2027 Nishitetsu raises \"Fukuoka-area ordinary route bus\" fares by 30 yen and gives a\n  30-yen cashless discount (\"current cashless users pay effectively the same\"); approval applied for on 27 Nov 2026.\n  Excluded: highway buses and community buses. The page does not say whether the Tabito liner is included (see the\n  final section). (Source: Nishitetsu, https://www.nishitetsu.jp/bus/unchinkaitei_2027/, read 1 Dec 2026)\n- From Hakata the shrine recommends this bus: \"From the area around Hakata Station, the direct bus service departing\n  from Hakata Bus Terminal is most convenient\"; \"will drop you off outside Dazaifu Station in 45 minutes\". (Source:\n  Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)",
+"u": [
+"https://www.nishitetsu.jp/bus/unchinkaitei_2027/",
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By JR to Futsukaichi",
+"x": "- The shrine: \"there are two stations in Futsukaichi, so be careful not to confuse Nishitetsu-Futsukaichi Station with\n  JR Futsukaichi Station. The two stations are not adjacent, but can be reached on foot from one another in under 15\n  minutes.\" Japanese access page: from JR Futsukaichi, walk about 10 min. to Nishitetsu Futsukaichi, then the Dazaifu\n  Line, about 20 min. in all; \"bus or taxi also possible (about 15 min.)\". Tourism association: JR Futsukaichi to the\n  shrine \"about 15 min.\" by car or taxi. (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/ and https://www.dazaifutenmangu.or.jp/access ;\n  Dazaifu Tourism Association, https://dazaifu.org/access/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/",
+"https://www.dazaifutenmangu.or.jp/access",
+"https://dazaifu.org/access/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > By JR to Futsukaichi",
+"x": "- JR Hakata to Futsukaichi (Kagoshima Line, JR Kyushu timetable for 2 Dec 2026): 120 trains a day stop at Futsukaichi\n  heading south, from 5:13 (arr. 5:38) to 23:46 (arr. 0:07). Locals take about 21 to 29 min.; rapid and section-rapid\n  trains about 15 to 19 min. (e.g. 9:24 to 9:40); some limited expresses also stop (about 11 to 16 min., e.g. 11:37 to\n  11:48; a limited express needs a limited express ticket). The fare was not read (JR Kyushu's main site is blocked;\n  see the final section). Trains back to Hakata were not counted (the Hakata board lists departures only). (Source:\n  JR Kyushu timetable, Hakata, https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283 and its train\n  detail pages, e.g. https://www.jrkyushu-timetable.jp/jr-k_time/2612/0034/00349501.html?c=28283&ym=202612&d=02, read\n  1 Dec 2026)",
+"u": [
+"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283",
+"https://www.jrkyushu-timetable.jp/jr-k_time/2612/0034/00349501.html?c=28283&ym=202612&d=02"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > Passes",
+"x": "- Dazaifu-Yanagawa Sightseeing Ticket (太宰府・柳川観光きっぷ, Nishitetsu): train Fukuoka (Tenjin) or Yakuin → Dazaifu →\n  Yanagawa → back (either order) plus a Yanagawa river punt ticket (Yanagawa Kanko Kaihatsu's Shogetsu landing only)\n  and coupons. Adult 3,620 yen digital, 3,730 yen paper; child 1,810 / 1,870 yen. Digital via the browser \"Paymul\" (no\n  app; \"no restriction on country of registration\") or the \"my route\" app (registration: \"Japan, Korea, Thailand,\n  Taiwan (as of June 2023)\"); paper only at Fukuoka (Tenjin) and Yakuin. Valid 2 days from first use; get off only at\n  Dazaifu and Nishitetsu Yanagawa; going back to the starting station in between voids it. Punt \"last reception 15:00\";\n  \"1 Dec to about end Feb, kotatsu boats except in rain or snow\". Show it at the staffed gate; automatic gates not\n  usable. Coupons: Dazaifu Tenmangu Treasure Hall and Kanko Historical Museum at group fares (the Kanko one \"paper\n  ticket only\"). (Source: Nishitetsu, https://www.ensen24.jp/kippu/1 , https://www.nishitetsu.jp/train/qrkippu/ and\n  https://www.nishitetsu.jp/train/digitalkippu/, read 1 Dec 2026)",
+"u": [
+"https://www.ensen24.jp/kippu/1",
+"https://www.nishitetsu.jp/train/qrkippu/",
+"https://www.nishitetsu.jp/train/digitalkippu/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > Passes",
+"x": "- Dazaifu Sansaku Ticket (太宰府散策きっぷ, Nishitetsu): return train Fukuoka (Tenjin) ⇔ Dazaifu plus one umegae mochi\n  voucher (at 16 named shops on the approach). Paper 1,040 yen adult, 600 child (sold at Fukuoka (Tenjin) only);\n  digital 1,000 / 580 yen in the \"my route\" app. Valid 2 days; stops allowed only at Tofuro-mae, Futsukaichi and\n  Gojo. Coupons include the shrine's two museums and the Kanzeonji treasure house at group fares. (Our arithmetic:\n  two single fares are 960 yen.) (Source: Nishitetsu, https://www.ensen24.jp/kippu/2, read 1 Dec 2026)\n- FUKUOKA 1DAY PASS (Nishitetsu train and bus): 2,980 yen adult, 1,490 child; Nishitetsu trains Fukuoka (Tenjin) -\n  Yanagawa plus the Dazaifu and Amagi lines, and Nishitetsu local buses in the Fukuoka, Kurume, Saga and Chikuho areas;\n  scratch card, staffed gate only. (Source: Nishitetsu, https://www.ensen24.jp/kippu/32, read 1 Dec 2026)",
+"u": [
+"https://www.ensen24.jp/kippu/2",
+"https://www.ensen24.jp/kippu/32"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > Passes",
+"x": "- Fukuoka City + Tabito liner 1-day ticket (福岡市内＋太宰府ライナーバス「旅人」1日フリー乗車券): adult 2,100 yen, child\n  1,050; Fukuoka city buses plus the Tabito liner \"(Hakata Station / Fukuoka Airport - Dazaifu area)\"; scratch card,\n  not sold on buses; sold at Hakata Bus Terminal, the Tenjin and airport bus terminals and others; 100 yen off Dazaifu\n  Station bicycle rental. (Source: Nishitetsu, https://www.nishitetsu.jp/bus/jyousha/cityfree_tabito/, read 1 Dec 2026)",
+"u": [
+"https://www.nishitetsu.jp/bus/jyousha/cityfree_tabito/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 1. Getting there from Tenjin, Hakata and the JR line > Passes",
+"x": "- Fukuoka Tourist City Pass, \"Fukuoka City and Dazaifu\" version: \"Adult 2,800 yen, Child 1,400 yen\"; \"*This pass is not\n  available for Dazaifu Liner Bus \"Tabito.\"\" \"*Valid only for one day.\" Only for \"overseas tourists staying in Japan on\n  a short-stay visa\", passport shown. Dazaifu benefits: group fares at the shrine's Treasure Hall and Kanko History\n  Museum and the Kanzeonji treasure house, 100 yen off Dazaifu Amusement Park. Full details in `fukuoka-sources.md`.\n  (Source: Fukuoka City official guide, https://www.gofukuoka.jp/citypass.html, read 1 Dec 2026)\n- The tourism association (translated): the special tickets are \"not sold in Dazaifu City; buy them at transport\n  counters in Fukuoka city before you come\". (Source: Dazaifu Tourism Association, https://dazaifu.org/faq/, read 1 Dec\n  2026)",
+"u": [
+"https://www.gofukuoka.jp/citypass.html",
+"https://dazaifu.org/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 2. Nishitetsu Dazaifu Station: help, luggage, toilets, cash, bicycles",
+"x": "- Dazaifu City Tourist Information Center (太宰府市観光案内所), run by the tourism association, \"inside Nishitetsu\n  Dazaifu Station\" (2-5-1 Saifu). Translated: \"designated by JNTO as a Visit Japan category 1 information centre for\n  foreign visitors; English-speaking staff are always on duty.\" Hours \"9:00-17:00, open every day\". Tel. 092-925-1880.\n  Free wheelchair loan; pushchairs 100 yen an hour (9:00-16:30; \"children up to 48 months and 18 kg\"). The shrine:\n  \"Can I exchange money near the shrine? Yes. Please inquire at the tourist information center at Dazaifu Station.\"\n  (Source: Dazaifu Tourism Association, https://dazaifu.org/about/ and https://dazaifu.org/english/faq/ ; Dazaifu\n  Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)",
+"u": [
+"https://dazaifu.org/about/",
+"https://dazaifu.org/english/faq/",
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 2. Nishitetsu Dazaifu Station: help, luggage, toilets, cash, bicycles",
+"x": "- Coin lockers: \"There is nowhere to store luggage at Dazaifu Tenmangu, but there are coin-operated lockers at Dazaifu\n  Station. They take 100 yen coins and vary in size.\" Tourism association (translated): \"limited in number, so they may\n  be full\"; small lockers also at Dazaifu-kan. (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/ ;\n  Dazaifu Tourism Association, https://dazaifu.org/faq/, read 1 Dec 2026)\n- Luggage storage at Dazaifu-kan (太宰府館): 10:30-17:00 (last 16:00), 800 yen per item, cash, closed Wednesdays (next\n  weekday if a holiday). Suspended while Dazaifu-kan is closed for air-conditioning work, 1 Oct to 22 Dec 2026. (Source:\n  Dazaifu Tourism Association, https://dazaifu.org/faq/ and https://dazaifu.org/news/news5439/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/",
+"https://dazaifu.org/faq/",
+"https://dazaifu.org/news/news5439/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 2. Nishitetsu Dazaifu Station: help, luggage, toilets, cash, bicycles",
+"x": "- Toilets (tourism association, translated): accessible toilets \"inside the ticket gates at Nishitetsu Dazaifu\n  Station\", behind the shrine's information centre, at the shrine's rest house, the shrine car park, Dazaifu-kan (closed\n  to 22 Dec 2026) and the Kyushu National Museum; nursing rooms inside the station gates too. Nishitetsu lists 2\n  accessible toilets, 8 automatic gates and 4 ticket machines at Dazaifu Station. (Source: Dazaifu Tourism Association,\n  https://dazaifu.org/faq/ ; Nishitetsu, https://www.nishitetsu.jp/train/service/shisetu/, read 1 Dec 2026)",
+"u": [
+"https://dazaifu.org/faq/",
+"https://www.nishitetsu.jp/train/service/shisetu/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 2. Nishitetsu Dazaifu Station: help, luggage, toilets, cash, bicycles",
+"x": "- Cash and cards (shrine): \"Credit cards are accepted at Dazaifu Tenmangu Museum and at Dazaifu Tenmangu Information\n  Center, at the entrance to the grounds. At amulet counters and other locations, only cash is accepted. If you need to\n  withdraw cash on your visit, there are ATMs at convenience stores and banks nearby.\" No official page names an ATM\n  at the station. (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 2. Nishitetsu Dazaifu Station: help, luggage, toilets, cash, bicycles",
+"x": "- Rental bicycles (Nishitetsu, translated): at Nishitetsu Dazaifu Station; return at Dazaifu or Tofuro-mae; 9:00-20:00;\n  660 yen a day, electric 1,100 yen (insurance included); \"suspended in the busy year-end and New Year period\"; run by\n  Bike is Life, tel. 080-7017-0067. The tourism association agrees (\"from 660 yen per day\", 9:00 AM to 8:00 PM); the\n  Tabito liner page still says \"500 yen a day\". (Source: Nishitetsu, https://www.nishitetsu.jp/train/service/bicycle/\n  and https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/ ; Dazaifu Tourism Association, https://dazaifu.org/english/faq/,\n  read 1 Dec 2026)\n- Free Wi-Fi at the shrine: \"Connect to the Dazaifu City Wi-Fi network and register with your email address.\" (Source:\n  Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)",
+"u": [
+"https://www.nishitetsu.jp/train/service/bicycle/",
+"https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/",
+"https://dazaifu.org/english/faq/",
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- What it is (shrine's own words): \"Enshrining Sugawara Michizane, or Tenjin, the deity of learning, culture, and the\n  arts, Dazaifu Tenmangu welcomes more than 10 million visitors a year. It is one of Japan's most important Shinto\n  shrines, the head of 12,000 Tenjin shrines nationwide\". \"The shrine's main sanctuary enshrines and is built over the\n  burial site of Sugawara Michizane.\" (The shrine's Japanese festival page says \"about 10,000\" Tenmangu shrines, and the\n  Tabito train page \"about 8 million pilgrims every year\"; use the shrine's English figures.) (Source: Dazaifu\n  Tenmangu, https://www.dazaifutenmangu.or.jp/en/ and https://www.dazaifutenmangu.or.jp/en/plan/first-time-visitors/,\n  read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/",
+"https://www.dazaifutenmangu.or.jp/en/plan/first-time-visitors/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Address: 4-7-1 Saifu, Dazaifu, Fukuoka 818-0195; tel. 092-922-8225. \"The shrine grounds are an easy 5-minute walk from\n  Dazaifu Station.\" \"There is no car-parking at Dazaifu Tenmangu ... we recommend visiting by public transport.\"\n  (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/access and\n  https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/access",
+"https://www.dazaifutenmangu.or.jp/en/plan/getting-to-dazaifu-tenmangu/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Gate times (translated, Japanese home page): opens 6:00 from the spring equinox, 6:30 from the autumn equinox; closes\n  19:00 in April-May and September-November, 19:30 in June-August, 18:30 in December-March. \"There is currently no\n  notice of special hours.\" English FAQ: \"opens by 6:30 a.m. (6 a.m. at the earliest times of year)\", \"closes at 6:30\n  p.m. in winter (December to March), 7:30 p.m. in summer (June to August), and at 7 p.m. at all other times of year.\n  Last admission for the on-site museums is at 4 p.m.\" Morning prayers (朝拝) \"every morning from 8:30, anyone may\n  attend\". (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/ , https://www.dazaifutenmangu.or.jp/en/plan/faq/\n  and https://www.dazaifutenmangu.or.jp/omairi, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/",
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/",
+"https://www.dazaifutenmangu.or.jp/omairi"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Entry: \"There is no entrance fee at Dazaifu Tenmangu. You can visit the main sanctuary and stroll the grounds free of\n  charge.\" (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Treasure Hall (宝物殿, the \"Dazaifu Tenmangu Museum\"): 9:00-16:30 (entry by 16:00); closed Mondays (open on holidays;\n  may close for exhibition changes). Adults 500 yen, university and high school 200, junior high and primary 100 (groups\n  of 30+: 400 / 100 / 50). It holds \"about 10,000\" cultural properties including Michizane's sword and the national\n  treasure \"Kan'en\" (the tourism association says about 50,000). Current exhibition (tourism association listing): bird-\n  and-flower paintings, 7 Aug to 13 Dec 2026. (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/keidaiannai/houmotsuden ; Dazaifu Tourism Association,\n  https://dazaifu.org/dazaifu-tenmangu/ and https://dazaifu.org/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/keidaiannai/houmotsuden",
+"https://dazaifu.org/dazaifu-tenmangu/",
+"https://dazaifu.org/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Kanko Historical Museum (菅公歴史館): Michizane's life told with costumed Hakata-doll dioramas; 9:00-16:30 (entry by\n  16:00); closed Tuesdays and Wednesdays; adults 200 yen, university and high school 150, junior high and primary 100.\n  (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/keidaiannai/rekishikan, read 1 Dec 2026)\n- Combination ticket (sold by the museum): Treasure Hall + Kanko Historical Museum + Kyushu National Museum collection\n  gallery for 1,000 yen (\"normally 500 yen, 200 yen, and 700 yen\"); sold at the Treasure Hall, the Kanko museum and the\n  Kyushu National Museum's 1F counter. (Source: Kyushu National Museum,\n  https://www.kyuhaku.jp/en/visit/visit_top.html, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/keidaiannai/rekishikan",
+"https://www.kyuhaku.jp/en/visit/visit_top.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Main hall: the honden was built in 1591 and is an Important Cultural Property. It has been under its \"first major\n  restoration in 124 years\" for the 1,125th anniversary grand festival in 2027 (令和9年, held every 25 years). Translated\n  notice of 19 Sep 2026: \"From today, worship in front of the main hall has resumed after about three and a half years.\n  Since spring 2023 we had asked visitors not to worship at the front because of the Reiwa restoration.\" The temporary\n  hall by architect Sou Fujimoto (with trees on its roof) is now listed as \"仮殿（解体中）\" (being dismantled), to be\n  taken down after the deity returns to the main hall; its roof trees are to be replanted in the shrine forest.\n  Prayer ceremonies since 17 May 2026: in the Seishinkan Gishikiden, 9:00-16:30, no booking for individuals. (Source:\n  Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/archives/1980 , https://www.dazaifutenmangu.or.jp/keidaiannai/kariden ,\n  https://www.dazaifutenmangu.or.jp/keidaiannai/gohonden , https://www.dazaifutenmangu.or.jp/shikinen-taisai and\n  https://www.dazaifutenmangu.or.jp/archives/1866, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/archives/1980",
+"https://www.dazaifutenmangu.or.jp/keidaiannai/kariden",
+"https://www.dazaifutenmangu.or.jp/keidaiannai/gohonden",
+"https://www.dazaifutenmangu.or.jp/shikinen-taisai",
+"https://www.dazaifutenmangu.or.jp/archives/1866"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Plum blossoms: \"The plum trees usually begin to bloom in late January and continue through into early March, but each\n  year is slightly different\". Japanese FAQ (translated): \"usually best from February to early March. About 6,000 white\n  and red plum trees of about 200 varieties, early, mid and late blooming.\" The Tobiume (飛梅) sacred plum is to the right\n  of the main hall. Cherry blossoms late March to mid April (about 500 trees); irises late May to early June\n  (55 varieties, 30,000 plants); chrysanthemum show about 1-20 November. (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/plan/faq/ and https://www.dazaifutenmangu.or.jp/faq, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/",
+"https://www.dazaifutenmangu.or.jp/faq"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Main events (English events page): 7 Jan Onisube and Usokae festivals; 3 Feb Setsubun; 25 Feb Plum Blossom Ceremony;\n  first Sunday in March, Poetry Composition Ceremony (曲水の宴); 30 Jun and 31 Dec Great Purification; 24-25 Jul Summer\n  Tenjin Festival; 21-25 Sep Jinkoshiki, \"Dazaifu Tenmangu's most important annual event dating to 1101\"; 1-31 Oct\n  special prayers for exams. Usokae (translated): 7 Jan from 18:00 at Tenjin Hiroba, wooden bullfinch 2,000 yen from\n  about 16:00, \"limited to 1,000 participants, first come\"; Onisube from about 19:00 with \"viewing restrictions at the\n  fire site for safety\". (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/art-and-events/events/ and\n  https://www.dazaifutenmangu.or.jp/faq, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/art-and-events/events/",
+"https://www.dazaifutenmangu.or.jp/faq"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Manners: \"Dazaifu Tenmangu is a place of worship.\" Purify at the font; \"Bow twice and then clap twice. Silently offer\n  your prayer and, when ready, give a final bow.\" Translated: \"the centre of the approach is the path of the deity;\n  please avoid walking in the middle.\" Pets (except guide, hearing and service dogs) may not enter the romon gate and\n  cloister area (since 1 April 2024). Smoking only at the smoking areas near the escalator entrance to the Kyushu\n  National Museum and at the rest house. (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/visit/ ,\n  https://www.dazaifutenmangu.or.jp/omairi , https://www.dazaifutenmangu.or.jp/archives/1490 and\n  https://www.dazaifutenmangu.or.jp/faq, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/visit/",
+"https://www.dazaifutenmangu.or.jp/omairi",
+"https://www.dazaifutenmangu.or.jp/archives/1490",
+"https://www.dazaifutenmangu.or.jp/faq"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- Filming and drones (FAQ, translated): personal snapshots are \"not strictly restricted\", but inside the romon gate\n  take care to keep the dignity of the place and not bother others. Not allowed: \"photography inside the main hall\";\n  \"long shoots in one place using tripods\"; \"small unmanned aircraft (drones etc.)\"; \"live streaming or similar video\n  filming\"; \"commercial filming (including monetised posting)\". Professional photographers only for children's shrine\n  visits, through the shrine's photographers' union; \"location, promotional and model shoots are all declined\".\n  (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/faq and https://www.dazaifutenmangu.or.jp/archives/1656,\n  read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/faq",
+"https://www.dazaifutenmangu.or.jp/archives/1656"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu",
+"x": "- On-site help: Dazaifu Tenmangu Information Center (案内所) \"at the right, at the end of the approach\", 9:00-17:00:\n  grounds maps, wheelchair loan, and \"free guides by volunteers who completed a one-year training\"; \"English is also\n  supported\". Rest house and nursing room 9:00-16:30; five toilets in the grounds, all wheelchair accessible. (Source:\n  Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/keidaiannai/annaijyo and\n  https://www.dazaifutenmangu.or.jp/keidaiannai/toilet, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/keidaiannai/annaijyo",
+"https://www.dazaifutenmangu.or.jp/keidaiannai/toilet"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu > New Year 2026/27 (hatsumode): official notices published 1 Dec 2026",
+"x": "- Gate times (translated, notice \"正月の参拝について\", 1 Dec 2026): \"From 6:30 on 31 December to 21:00 on 4 January the\n  gates stay open day and night.\" 31 Dec opens 6:30; 1-3 Jan open 24 hours; 4 Jan closes 21:00; from 5 Jan, January\n  hours 6:30-18:30. Amulets, prayers and goshuin are offered while the gates are open. Not allowed: pets inside the romon\n  and cloister (except assistance dogs); \"live streaming or similar video filming without permission, and flying drones\";\n  smoking outside the smoking areas. (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/archives/2005, read 1\n  Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/archives/2005"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu > New Year 2026/27 (hatsumode): official notices published 1 Dec 2026",
+"x": "- Traffic (notice \"令和9年正月初詣交通規制のご案内\", 1 Dec 2026, with two maps by Fukuoka Prefectural Chikushino Police\n  Station, translated): \"To keep traffic safe and smooth during the New Year visits to Dazaifu Tenmangu, temporary\n  traffic restrictions apply. Roads will be congested, so please use Nishitetsu trains and JR as far as possible.\"\n  Restriction times: 31 Dec 2026 23:00 to 1 Jan 2027 18:00, and 2 and 3 Jan 2027 9:00-18:00 (\"times may change with\n  traffic\"). Pedestrian-only roads shown in green close to vehicles from 22:00 on 31 Dec. \"At peak times, Dazaifu IC to\n  the shrine can take more than 2 hours.\" One-way walking routes are marked around the shrine (\"please follow the\n  one-way flow\"; \"be considerate of those around you while queuing\"). Park-and-ride and temporary car parks open 1-3 Jan\n  9:00-18:00. During the restrictions a free bus runs between the Tenkai Inari-shita car park and the Kamado Shrine car\n  park, \"night of 31 Dec to 3 Jan\", \"may not run depending on conditions\". Also on the map: \"Light-up in Reiwa no Miyako\n  Dazaifu\" at Kanzeonji and Kaidan-in, 31 Dec 17:00 to 3:00 (Kaidan-in to 1:00), enquiries Dazaifu City tourism\n  section 092-921-2121. (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/archives/1996 ,\n  https://www.dazaifutenmangu.or.jp/wp/wp-content/uploads/2026/11/d29786f19a3afdb0d78fc0de8794172b.pdf and\n  https://www.dazaifutenmangu.or.jp/wp/wp-content/uploads/2026/11/e888842e151c08620fbef1b3d8f55de0.pdf, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/archives/1996",
+"https://www.dazaifutenmangu.or.jp/wp/wp-content/uploads/2026/11/d29786f19a3afdb0d78fc0de8794172b.pdf",
+"https://www.dazaifutenmangu.or.jp/wp/wp-content/uploads/2026/11/e888842e151c08620fbef1b3d8f55de0.pdf"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 3. Dazaifu Tenmangu > New Year 2026/27 (hatsumode): official notices published 1 Dec 2026",
+"x": "- Other New Year facts: the shrine's FAQ (still partly last year's text, naming 令和8年) says companies' first-workday\n  prayers make 4, 5 and 6 January busy, mostly in the mornings; the Great Purification (年越の大祓) is on 31 Dec (register\n  by 16:00). The Tabito train runs the weekend timetable on 29-31 Dec. Dazaifu's community bus Mahoroba runs the weekend\n  timetable on 29-31 Dec and \"all routes and all buses are cancelled on 1, 2 and 3 January because of congestion\".\n  Rental bicycles pause in the year-end and New Year busy period. No Nishitetsu notice of extra New Year trains or\n  Tabito liner changes was found on 1 Dec 2026. (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/faq ;\n  Nishitetsu, https://www.nnr.co.jp/train/tabito/tabito_schedule.pdf and\n  https://www.nishitetsu.jp/train/service/bicycle/ ; Dazaifu City,\n  https://www.city.dazaifu.lg.jp/site/communitybus/16575.html, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/faq",
+"https://www.nnr.co.jp/train/tabito/tabito_schedule.pdf",
+"https://www.nishitetsu.jp/train/service/bicycle/",
+"https://www.city.dazaifu.lg.jp/site/communitybus/16575.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 4. The approach street (sando, Dazaifu Monzenmachi)",
+"x": "- Shrine: \"The approach to Dazaifu Tenmangu is along the pedestrian street that leads east from Dazaifu Station. Shops\n  and eateries line the approach, and many of them sell umegaemochi, a traditional sweet with close ties to Dazaifu\n  Tenmangu. After walking a couple of hundred meters and passing under the first few torii gates, you enter the shrine\n  grounds.\" \"Monzenmachi is the street running from Dazaifu Station to Dazaifu Tenmangu Shrine. It is the main approach\n  to the shrine and a parade route for the shrine's festivals.\" The museum's route guide: \"Walk straight up this path\n  for about 300 meters\"; \"a total of three torii gates on this path\". (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/visit/ and\n  https://www.dazaifutenmangu.or.jp/en/plan/dazaifu-sightseeing/ ; Kyushu National Museum,\n  https://www.kyuhaku.jp/en/visit/visit_map-dazaifu.html, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/visit/",
+"https://www.dazaifutenmangu.or.jp/en/plan/dazaifu-sightseeing/",
+"https://www.kyuhaku.jp/en/visit/visit_map-dazaifu.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 4. The approach street (sando, Dazaifu Monzenmachi)",
+"x": "- Umegae mochi, in the shrine's words: \"a traditional sweet that commemorates the kindness shown Sugawara Michizane by an\n  elderly local woman during his exile from Kyoto. She made him rice cakes to ensure he did not starve. Umegaemochi rice\n  cakes are toasted on a metal plate for a crispy outside and are stuffed with warm, sweet, azuki bean paste. The\n  umegaemochi are stamped with the distinctive plum blossom crest that is the symbol of Dazaifu Tenmangu. Enjoy one at a\n  cafe along the approach to the shrine or at a teahouse in the shrine grounds.\" (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 4. The approach street (sando, Dazaifu Monzenmachi)",
+"x": "- Opening hours of the shops: English page, \"Most of the stores and cafes keep similar hours to the shrine, closing\n  around dusk\"; Japanese FAQ (translated), \"Usually most shops close around 17:00.\" (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/ and https://www.dazaifutenmangu.or.jp/faq,\n  read 1 Dec 2026)\n- The shrine's own page names a coffee shop on the approach designed by architect Kengo Kuma (\"the modern Starbucks\n  Coffee by architect Kuma Kengo\"); if used, describe it as \"a coffee shop designed by Kengo Kuma\". (Source: Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/plan/dazaifu-sightseeing/, read 1 Dec 2026)\n- No official page read states a rule on eating while walking on the approach (see the final section).",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/discover-dazaifu-tenmangu/experiences/",
+"https://www.dazaifutenmangu.or.jp/faq",
+"https://www.dazaifutenmangu.or.jp/en/plan/dazaifu-sightseeing/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 5. Kyushu National Museum",
+"x": "- Hours: \"09:30-17:00 (last entry at 16:30)\"; during Special Exhibitions, Saturdays (\"Kyuhaku After Five\") 09:30-19:00\n  (last entry 18:30). \"The museum is closed on Mondays. If a public holiday or substitute holiday falls on a Monday, the\n  Museum will be open that day and closed on the following working day. The museum is also closed at the end of the\n  year.\" Address 4-7-2 Ishizaka, Dazaifu; tel. 092-918-2807 (\"only in Japanese\"). (Source: Kyushu National Museum,\n  https://www.kyuhaku.jp/en/visit/visit_top.html and https://www.kyuhaku.jp/en/visit/visit_qanda.html, read 1 Dec 2026)",
+"u": [
+"https://www.kyuhaku.jp/en/visit/visit_top.html",
+"https://www.kyuhaku.jp/en/visit/visit_qanda.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 5. Kyushu National Museum",
+"x": "- Year-end and New Year 2026/27: closed \"from Thursday 24 December to Thursday 31 December\" (the Japanese top page\n  prints the weekdays as 水, a slip); open on Monday 11 January. The shrine's New Year map (museum box): open from 1 Jan,\n  9:30-17:00 (entry by 16:30); 2 Jan (Sat) and 9 Jan (Sat) to 19:00 (entry by 18:30); closed 4 Jan (Mon). New Year\n  displays 1-31 Jan 2027 (the Tokugawa Art Museum's national treasure \"Hatsune\" trousseau, and a \"year of the sheep\"\n  tour). (Source: Kyushu National Museum, https://www.kyuhaku.jp/en/exhibition/exhibition_s78.html and\n  https://www.kyuhaku.jp/ ; Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/wp/wp-content/uploads/2026/11/e888842e151c08620fbef1b3d8f55de0.pdf,\n  read 1 Dec 2026)",
+"u": [
+"https://www.kyuhaku.jp/en/exhibition/exhibition_s78.html",
+"https://www.kyuhaku.jp/",
+"https://www.dazaifutenmangu.or.jp/wp/wp-content/uploads/2026/11/e888842e151c08620fbef1b3d8f55de0.pdf"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 5. Kyushu National Museum",
+"x": "- Admission, Cultural Exchange Exhibition Hall (the collection, 4F): adults 700 yen, university students 350 yen;\n  \"High school students and younger, or visitors under 18: Free\"; \"Visitors over 70: Free\". Special Exhibition tickets\n  include the collection gallery. Current special exhibition \"Himiko and Her Mirrors\", 31 Oct 2026 to 11 Jan 2027,\n  adults 2,000 yen. (Source: Kyushu National Museum, https://www.kyuhaku.jp/en/visit/visit_top.html and\n  https://www.kyuhaku.jp/en/exhibition/exhibition_s78.html, read 1 Dec 2026)",
+"u": [
+"https://www.kyuhaku.jp/en/visit/visit_top.html",
+"https://www.kyuhaku.jp/en/exhibition/exhibition_s78.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 5. Kyushu National Museum",
+"x": "- From the shrine (museum's photo guide): after the third bridge \"turn right before the torii gate\", pass the Dazaifu\n  Tenmangu Museum, \"find the access tunnel on your right\"; \"Enter the tunnel and make use of the escalators or stairs to\n  head up to the museum\"; \"Visitors with wheelchairs or baby strollers can make use of the platform lift\"; \"Rainbow\n  tunnel: There are two travelators in this tunnel\"; \"Your walk here should have taken about ten minutes\" (from the\n  station). The shrine: \"From the main sanctuary, it takes about 5 minutes.\" (Source: Kyushu National Museum,\n  https://www.kyuhaku.jp/en/visit/visit_map-dazaifu.html ; Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/,\n  read 1 Dec 2026)",
+"u": [
+"https://www.kyuhaku.jp/en/visit/visit_map-dazaifu.html",
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 5. Kyushu National Museum",
+"x": "- Photos and food: \"you may take photos in the Cultural Exchange Exhibition Hall (4F), and in Ajippa ... (1F)\"; special\n  exhibitions vary. \"No eating is allowed within the museum.\" Museum ticket stubs give half price at Dazaifu Amusement\n  Park next door. (Source: Kyushu National Museum, https://www.kyuhaku.jp/en/visit/visit_qanda.html and\n  https://www.kyuhaku.jp/en/visit/visit_top.html, read 1 Dec 2026)",
+"u": [
+"https://www.kyuhaku.jp/en/visit/visit_qanda.html",
+"https://www.kyuhaku.jp/en/visit/visit_top.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 6. Komyozenji temple",
+"x": "- Only one official mention was found: the Kyushu National Museum names a \"Kōmyōzenji Temple path to the west of the\n  museum (Kokuhaku Road)\" with a staffed platform lift. No official page with Komyozenji's hours, fee or photo rules was\n  found (not on the shrine's, tourism association's or city's sites). Do not publish hours or a fee. (Source: Kyushu\n  National Museum, https://www.kyuhaku.jp/en/visit/visit_qanda.html, read 1 Dec 2026)",
+"u": [
+"https://www.kyuhaku.jp/en/visit/visit_qanda.html"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 7. Other official sights",
+"x": "- Dazaifu Government Office ruins (大宰府政庁跡) and the Dazaifu Exhibition Hall (大宰府展示館), translated: the office\n  that \"governed Kyushu through the Nara and Heian periods, Japan's western defence and window for dealings with other\n  countries\", now a park and a Special Historic Site. Exhibition Hall: 9:00-16:30; closed Mondays (next weekday if a\n  holiday) and 28 Dec - 4 Jan; adults 400 yen, high school and university 200, primary and junior high free; tel.\n  092-922-7811. Access: Tabito liner stop \"Dazaifu Seicho ruins\", or 15 min. walk from Nishitetsu Tofuro-mae; from\n  Dazaifu Station \"about 5 min. by Tabito liner, about 30 min. on foot\". (Source: Dazaifu Tourism Association,\n  https://dazaifu.org/dazaifu-seicho-ato/ and https://dazaifu.org/faq/, read 1 Dec 2026)",
+"u": [
+"https://dazaifu.org/dazaifu-seicho-ato/",
+"https://dazaifu.org/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 7. Other official sights",
+"x": "- Kanzeonji (観世音寺) treasure house: Mon-Thu 9:00-16:30 (entry by 16:00), Fri-Sun 9:00-17:00 (entry by 16:30); adults\n  600 yen, high school and university 400, primary and junior high 150; 16 Buddhist statues, all Important Cultural\n  Properties; about 20 min. walk from Dazaifu Station. (Source: Dazaifu Tourism Association,\n  https://dazaifu.org/kanzeon-ji/, read 1 Dec 2026)",
+"u": [
+"https://dazaifu.org/kanzeon-ji/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 7. Other official sights",
+"x": "- Kamado Shrine (宝満宮竈門神社): translated, \"loved as a deity of matchmaking\"; at the foot of Mt Homan (829 m), 883\n  Uchiyama, tel. 092-922-4106; about 40 min. on foot from Dazaifu Station or by community bus \"Mahoroba\" to \"Uchiyama\n  (Kamado Shrine)\". Shrine (Tenmangu): \"Kamado Shrine is 10 minutes from Dazaifu Tenmangu by bus\"; taxi from the\n  station \"around 1,000 yen\". Autumn leaves festival and light-up 21 Nov to 6 Dec 2026. (Source: Dazaifu Tourism\n  Association, https://dazaifu.org/homan-kiamado/ and https://dazaifu.org/ ; Dazaifu Tenmangu,\n  https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)",
+"u": [
+"https://dazaifu.org/homan-kiamado/",
+"https://dazaifu.org/",
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 7. Other official sights",
+"x": "- Mahoroba community bus, Uchiyama line (timetable revised 1 April 2026): 100 yen any distance (pay on getting off;\n  cash or nimoca and other IC cards, touching on and off); 1-day ticket 300 yen. Nishitetsu Dazaifu Station to Uchiyama\n  (Kamado Shrine) 8 min.; from the station 7:22 to 18:48 on weekdays and 7:22 to 18:48 on weekends and holidays,\n  roughly every 30 min. with some longer gaps (e.g. weekdays 9:22, 10:12, 10:52). Last bus back from Kamado Shrine 18:30 (station 18:38) every day.\n  Runs every day, but not on 1-3 January. (Source: Dazaifu City,\n  https://www.city.dazaifu.lg.jp/site/communitybus/16575.html ,\n  https://www.city.dazaifu.lg.jp/uploaded/attachment/28097.pdf , 28098.pdf and 28099.pdf ; Dazaifu Tourism Association,\n  https://dazaifu.org/access/, read 1 Dec 2026)",
+"u": [
+"https://www.city.dazaifu.lg.jp/site/communitybus/16575.html",
+"https://www.city.dazaifu.lg.jp/uploaded/attachment/28097.pdf",
+"https://dazaifu.org/access/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 7. Other official sights",
+"x": "- Tenkai Inari (天開稲荷社): \"located behind the main sanctuary. It takes about 10 minutes on foot.\" (Source: Dazaifu\n  Tenmangu, https://www.dazaifutenmangu.or.jp/en/plan/faq/, read 1 Dec 2026)\n- Spelling note (tourism association, translated): \"大宰府\" for the historic government office and its ruins, \"太宰府\"\n  for the city and the shrine. (Source: Dazaifu Tourism Association, https://dazaifu.org/faq/, read 1 Dec 2026)",
+"u": [
+"https://www.dazaifutenmangu.or.jp/en/plan/faq/",
+"https://dazaifu.org/faq/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 8. Help",
+"x": "- Emergency: \"Police 110\"; \"Fire/Ambulance 119\". Japan Visitor Hotline 050-3816-2787 (from overseas\n  +81-50-3816-2787), \"24 hours a day, 365 days a year\", \"English, Chinese, Korean\", for \"emergencies (accident, illness\n  etc.) or natural disasters, general tourist information\". (Source: JNTO, https://www.japan.travel/en/plan/hotline/,\n  read 1 Dec 2026)\n- In Dazaifu: Dazaifu City Tourist Information Center (in the station, English-speaking staff, 9:00-17:00 daily)\n  092-925-1880; Dazaifu Tenmangu 092-922-8225; Dazaifu City Hall 092-921-2121. (Source: Dazaifu Tourism Association,\n  https://dazaifu.org/about/ ; Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/access ; Dazaifu City,\n  https://www.city.dazaifu.lg.jp/, read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/hotline/",
+"https://dazaifu.org/about/",
+"https://www.dazaifutenmangu.or.jp/access",
+"https://www.city.dazaifu.lg.jp/"
+]
+},
+{
+"t": "dazaifu > Dazaifu: official sources > 8. Help",
+"x": "- Trains and buses: Nishitetsu Customer Center 050-3616-2150 (\"If you cannot dial this phone number, please call\n  0570-00-1010\"). (Source: Nishitetsu, http://inf.nishitetsu.jp/train/tabito/index_en.html, read 1 Dec 2026)\n- Languages: the shrine's site is in English, Korean, Traditional and Simplified Chinese, French and Thai; the city site\n  offers machine translation of the whole site. (Source: Dazaifu Tenmangu, https://www.dazaifutenmangu.or.jp/en/ ;\n  Dazaifu City, https://www.city.dazaifu.lg.jp/site/userguide/11402.html, read 1 Dec 2026)",
+"u": [
+"http://inf.nishitetsu.jp/train/tabito/index_en.html",
+"https://www.dazaifutenmangu.or.jp/en/",
+"https://www.city.dazaifu.lg.jp/site/userguide/11402.html"
+]
+},
+{
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles)",
 "x": "Started 30 Nov 2026. Facts come from JR West (its English Hakata station map), JR Kyushu's station timetable site, the\nJapan Rail Pass site of the JR Group, Fukuoka City Subway (Fukuoka City Transportation Bureau), Fukuoka City (its yatai\npages and rules), Fukuoka City's official tourist guide (gofukuoka.jp), Fukuoka Airport (Fukuoka International Airport\nCo.), Nishitetsu (Nishi-Nippon Railroad, the bus operator) and JR Hakata City (the station building company). For the\nnext phase, Beppu facts come from the Beppu Jigoku association's own site. Japanese pages were read where the English\npage lacked a fact, and are translated faithfully. Where two official sources disagree, both are given. JR Kyushu's own\nsite (rail passes, station pages), the city's Japanese tourism site Yokanavi, the HEARTS airport bus and Nagasaki's tram\noperator could not be read; see Gaps. Japan Visitor Hotline, Seven Bank card rules and other national basics are in the\nbasics and station ATM notes and are not repeated here.",
 "u": []
@@ -4288,6 +4746,499 @@ export default [
 "x": "Source: https://osaka-info.jp/en/spot/tourist-information-namba/\n- Tourist Information Namba is \"on the first floor of Nankai Namba Station, which is easily accessible from Kansai\n  International Airport\": in front of the north exit on 1F of Nankai Namba Station, 2 minutes from Exit 4 of Namba\n  Station on the Osaka Metro Midosuji and Sennichimae lines. Open 9:00-20:00 every day of the year; English, Chinese\n  and Korean.\n- The same bureau also runs Tourist Information SHIN-OSAKA (JR Shin-Osaka Station, 3F) and Tourist Information OSAKA\n  (JR Osaka Station, 1F).",
 "u": [
 "https://osaka-info.jp/en/spot/tourist-information-namba/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources",
+"x": "How this note was made: research for the article \"Kumamoto day trip from Fukuoka\" (Kumamoto Castle, the city, Mount\nAso), written 1 Dec 2026. Every fact was fetched on 1 Dec 2026 (UTC; it was already 2 Dec in Japan, so the JR Kyushu\ntimetable pages showed Wednesday 2 December 2026) from official or primary sources: JR Kyushu's station timetable site\n(www.jrkyushu-timetable.jp), the Japan Rail Pass site of the JR Group, Kumamoto Castle's official site\n(castle.kumamoto-guide.jp, run by Kumamoto City), Kumamoto City's tourism portal (kumamoto-guide.jp, \"managed and\noperated by Kumamoto City\"), Kumamoto City (www.city.kumamoto.jp), the Kumamoto City Transportation Bureau's own tram\nleaflet, Sakuranobaba Josaien (www.sakuranobaba-johsaien.jp), Suizenji Jojuen (www.suizenji.or.jp), Kumamoto Prefecture\n(www.pref.kumamoto.jp and its tourism site kumamoto.guide), Kumamon Square (run by the prefecture's Kumamon division),\nthe Japan Meteorological Agency (www.data.jma.go.jp), the Aso Volcano Disaster Prevention Council's crater site\n(www.aso-volcano.jp), Kyushu Sanko Bus (www.sankobus.jp, www.kyusanko.co.jp), the Shiromegurin loop bus site\n(shiromegurin.com), the Aso Volcano Museum (asomuse.jp), Aso Kumamoto Airport (www.kumamoto-airport.co.jp), the Kumamoto\nInternational Foundation and JNTO. Japanese pages are translated faithfully and marked \"(translated)\". Where two\nofficial sources disagree, both are given. Facts about Hakata Station itself are in `fukuoka-sources.md` and are not\nrepeated here.",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources",
+"x": "Important context for the whole note: a large earthquake, the \"令和8年熊本地震\" (Reiwa 8 [2026] Kumamoto Earthquake),\nstruck on 28 July 2026 (details under \"Help\" below). Some facilities closed after it and are only now reopening. Treat\nevery opening and transport fact below as true on the read date only.",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- Three train types run Hakata to Kumamoto on the Kyushu Shinkansen: みずほ Mizuho, さくら Sakura and つばめ Tsubame. On\n  Wednesday 2 Dec 2026 the Hakata board lists 51 departures that stop at Kumamoto: 8 Mizuho, 23 Sakura, 20 Tsubame.\n  Departures from Hakata (Kumamoto direction, 九州新幹線 熊本・鹿児島中央方面): 6:10, 6:42, 7:24, 7:58, 8:10, 8:30, 8:40, 8:51,\n  9:06, 9:28, 9:36, 9:53, 10:20, 10:38, 10:47, 11:28, 11:36, 12:01, 12:24, 12:47, 13:01, 13:36, 14:01, 14:36, 15:01,\n  15:12, 15:36, 16:01, 16:12, 16:36, 17:01, 17:06, 17:36, 18:01, 18:06, 18:24, 18:36, 19:01, 19:24, 19:36, 20:01, 20:06,\n  20:25, 20:39, 21:01, 21:24, 21:45, 22:01, 22:20, 22:39, 23:01. Two to four an hour; only two an hour between 13:00\n  and 15:00. JR Kyushu (translated): the timetable \"changes date at 4 a.m.\" and times may differ on weekends, holidays\n  and some dates. (Source: JR Kyushu station timetable, Hakata, https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283 , read 1 Dec 2026)",
+"u": [
+"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- Journey times Hakata to Kumamoto, from each train's detail page (2 Dec 2026):\n  - Mizuho (fewest stops): 32 to 36 min. Mizuho 601, Hakata 8:30, Kumamoto 9:02; Mizuho 605, 10:20 to 10:52; Mizuho\n    603, 9:53 to 10:28; Mizuho 607, 12:24 to 12:59; Mizuho 615, 22:20 to 22:52.\n  - Sakura: about 38 to 41 min. Sakura 401, 7:58 to 8:36; Sakura 403, 8:40 to 9:18; Sakura 741, 9:06 to 9:44; Sakura\n    743, 9:28 to 10:06; Sakura 763, 19:01 to 19:42. (Sakura 773, the last, 23:01 to 23:49, takes 48 min.)\n  - Tsubame (stops at every station): 48 to 50 min. Tsubame 307, 6:10 to 7:00; Tsubame 313, 8:10 to 8:59; Tsubame 317,\n    9:36 to 10:24.\n  - First train: Tsubame 307, Hakata 6:10, Kumamoto 7:00. Last: Sakura 773, Hakata 23:01, Kumamoto 23:49.\n  - Platforms at Hakata on the detail pages: 11, 14, 15 and 16 (most Sakura and Mizuho from 15; trains that start at\n    Hakata mostly from 11). At Kumamoto most arrive on 13 or 14.\n  (Source: JR Kyushu train detail pages linked from the Hakata board, e.g. Mizuho 601\n  https://www.jrkyushu-timetable.jp/jr-k_time/2612/0009/00090901.html?c=28283&ym=202612&d=02 , read 1 Dec 2026)",
+"u": [
+"https://www.jrkyushu-timetable.jp/jr-k_time/2612/0009/00090901.html?c=28283&ym=202612&d=02"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- Kumamoto to Hakata (board 九州新幹線 博多方面, 2 Dec 2026): 51 trains (8 Mizuho, 22 Sakura, 21 Tsubame), from 6:08 to\n  22:34. Examples: Mizuho 600, 7:19 to 7:51 (32 min.); Mizuho 604, 9:16 to 9:51; Sakura 752, 11:42 to 12:21; Sakura 760,\n  15:04 to 15:43; Sakura 762, 15:42 to 16:21; Sakura 764, 16:04 to 16:43; Sakura 766, 16:42 to 17:21; Sakura 768, 17:04\n  to 17:43; Mizuho 608, 17:47 to 18:20; Sakura 770, 18:04 to 18:43; Mizuho 610, 18:41 to 19:13; Sakura 406, 19:02 to\n  19:40; Mizuho 612, 19:13 to 19:46.\n  - Last trains back to Hakata: Mizuho 614, Kumamoto 20:35, Hakata 21:07 (last Mizuho); Sakura 408, 21:11 to 21:50 (last\n    Sakura); Tsubame 338, 21:56 to 22:45; Tsubame 340, Kumamoto 22:34, Hakata 23:23 (the last train of the day; a\n    Tsubame, so a Japan Rail Pass covers it without the extra ticket).\n  (Source: JR Kyushu station timetable, Kumamoto (station code 28626),\n  https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28626 , and each train's detail page, read 1 Dec 2026)",
+"u": [
+"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28626"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- Changes after 20 November: several detail pages carry notes such as \"熊本～鹿児島中央間１１月２０日からは運休\"\n  (translated: \"From 20 November, does not run between Kumamoto and Kagoshima-Chuo\") on Sakura 769, 771 and Mizuho 613\n  (they now end at Kumamoto), and \"１１月２０日から運転\" (runs from 20 November) on Sakura 420 and Tsubame 302. JR Kyushu\n  gives no reason on these pages; the Hakata to Kumamoto section is not affected. (Source: JR Kyushu train detail\n  pages as above, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- Seats and cars (detail pages): N700 trains \"Ｎ７００系（８両編成）\" (8 cars) have \"グリーン車指定席\" (reserved Green\n  Car) and \"普通車一部指定席\" (ordinary cars, partly reserved: some reserved, some non-reserved); 800-series trains\n  \"６両編成グリーン車指定席なし\" (6 cars, no Green Car) and ordinary cars partly reserved; all \"全車禁煙\" (no smoking).\n  Mizuho run as N700 8-car trains; Tsubame mostly as 800-series. (Source: JR Kyushu train detail pages, read 1 Dec 2026)\n- Kumamoto City's own times: \"Hakata Station Approx. 33 min. Kumamoto Station\" (Shinkansen). Highway bus \"Hinokuni-go\":\n  Hakata Station \"Approx. 2 hr. 20 min.\", Tenjin Bus Center \"Approx. 2 hr. 1 min.\" to Kumamoto Sakuramachi Bus\n  Terminal. (Source: Kumamoto City tourism, \"From within Kyushu\", https://kumamoto-guide.jp/en/access/kyushu.html , read\n  1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/access/kyushu.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- Japan Rail Pass: \"The JAPAN RAIL PASS is not valid for any seats, reserved or non-reserved, on \"NOZOMI\" and \"MIZUHO\"\n  trains on the Tokaido, Sanyo and Kyushu Shinkansen lines. Please use \"HIKARI,\" \"SAKURA,\" \"KODAMA\" and \"TSUBAME\"\n  trains. Only when an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket is purchased separately before boarding the\n  train and used together with a valid JAPAN RAIL PASS, a \"NOZOMI\" or \"MIZUHO\" train can be used for the section and\n  facility indicated on the purchased ticket.\" \"There are no Green Cars ... on some \"SAKURA\" and \"TSUBAME\" Series 800\n  trains on the Kyushu Shinkansen line.\" (Source: Japan Rail Pass, routes and vehicles,\n  https://japanrailpass.net/en/about_jrp/route/ and https://japanrailpass.net/en/about_jrp/vehicle/ , read 1 Dec 2026)",
+"u": [
+"https://japanrailpass.net/en/about_jrp/route/",
+"https://japanrailpass.net/en/about_jrp/vehicle/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- That extra ticket, Hakata - Kumamoto: 2,890 yen adult, 1,440 yen child (the JR Group's price table for all sections).\n  (Source: Japan Rail Pass, \"[ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket\" prices,\n  https://japanrailpass.net/assets/pdf/special-ticket/en/price_for_all_sections_new.pdf , read 1 Dec 2026)\n- The Japan Rail Pass covers JR \"limited express trains, express trains, and rapid or local trains\", so the JR Hohi\n  Line to Aso (below) is in scope; DX Green seats need a separate charge. (Source: Japan Rail Pass routes and vehicles\n  pages above, read 1 Dec 2026)",
+"u": [
+"https://japanrailpass.net/assets/pdf/special-ticket/en/price_for_all_sections_new.pdf"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
+"x": "- JR Kyushu Rail Pass: JR Kyushu's own site (www.jrkyushu.co.jp) refused every request on 1 Dec 2026 (\"403 Forbidden\"),\n  so nothing was re-read. `nagasaki-sources.md` (read 30 Nov 2026 from JR Kyushu's pass page) says the Northern Kyushu\n  pass covers \"northern Kyushu including Fukuoka, Oita, Kumamoto, Nagasaki, Saga\" (3 days 15,000 yen, 5 days 17,000\n  yen adult) and the All Kyushu pass all of Kyushu; whether Aso and the Hohi Line fall inside the Northern Kyushu area\n  was not read. Recheck before publishing. (Source: JR Kyushu Rail Pass page as recorded in nagasaki-sources.md,\n  https://www.jrkyushu.co.jp/english/railpass/railpass.html , read 30 Nov 2026; blocked 1 Dec 2026)\n- The regular fare plus Shinkansen charge Hakata - Kumamoto was not on any page read (see the final section).",
+"u": [
+"https://www.jrkyushu.co.jp/english/railpass/railpass.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Station",
+"x": "- Exits: Kumamoto City names two, the \"Bullet train Exit (West Exit)\" and the \"Shirakawa Exit (East Exit)\"; both have a\n  taxi stand. (Source: Kumamoto City tourism FAQ, https://kumamoto-guide.jp/en/faq/ , read 1 Dec 2026)\n- Tourist information: \"Kumamoto Station Tourist Information Center\", \"(Within JR Kumamoto Station building) 3-15-30\n  Kasuga, Nishi Ward\"; \"Hours: 9:00～17:30\"; \"Close: Open all year\"; \"English speaking staff on site, Ride pass for sale\n  (1-day ride pass)\"; \"Batteries for charging phones in case of emergency are available\". The Japanese page adds\n  \"筆談対応可、車いす等対応カウンターあり\" (communication in writing possible; a counter for wheelchair users). No phone\n  number is given on either page. (Source: Kumamoto City tourism, Tourist Information Center,\n  https://kumamoto-guide.jp/en/tourist-information/ and https://kumamoto-guide.jp/tourist-information/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/faq/",
+"https://kumamoto-guide.jp/en/tourist-information/",
+"https://kumamoto-guide.jp/tourist-information/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Station",
+"x": "- Coin lockers at Kumamoto Station, \"Shirakawa Exit (East Exit)\" and \"Shinkansen Exit (West Exit)\": \"(Large) 700\n  yen/day, (Medium) 600 yen/day, (Small) 400 yen/day\", \"24 hours\". Also \"Inside Higo Yokamon Market\", same prices,\n  \"8:00 - 23:00\". \"Please be prepared to use 100-yen coins.\" (Source: Kumamoto City tourism, Baggage,\n  https://kumamoto-guide.jp/en/baggages/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/baggages/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Station",
+"x": "- ATMs and money: the city lists no ATM at the station. It says: currency\n  exchange and ATMs are \"Available at Sakura-no-Baba Josaien and convenience stores\"; \"Seven Bank ATMs at 7-Eleven\n  stores in Japan offer 24-hour access to cash with foreign cards\". The Josaien machine (\"ATM of Josaien\", 1-1-3\n  Ninomaru) is listed with \"Hours 9:00-21:00 (all year round)\" and \"Currencies dealt with: US Dollar, Euro, South Korea\n  Won, New Taiwanese Dollar, Hong Kong Dollar, Chinese Yuan, Singapore Dollar, Thai Baht\". \"Banks and post offices are\n  closed on weekends and public holidays (ATMs are in service).\" (Source: Kumamoto City tourism, FAQ and Currency\n  Exchange, https://kumamoto-guide.jp/en/faq/ and https://kumamoto-guide.jp/en/exchange/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/faq/",
+"https://kumamoto-guide.jp/en/exchange/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Station",
+"x": "- Tram stop: \"Kumamoto Station\" (熊本駅前), stop 3 on the tram's A Route, drawn next to \"JR Kumamoto Station\" on the\n  operator's map; the B Route does not serve it. Which station exit leads to it is not stated. (Source: Kumamoto City\n  Transportation Bureau, tram route map and boarding guide (English leaflet, file dated May 2025),\n  https://www.kotsu-kumamoto.jp/common/UploadFileDsp.aspx?c_id=9&id=2&set_doc=1 , read 1 Dec 2026)\n- Shiromegurin loop bus boards at \"熊本駅前（2番のりばより乗車）\" (Kumamoto Ekimae, from stop 2). The Aso Sanjo bus\n  leaves from \"熊本駅前【7番のりば】\" (stop 7). (Source: Shiromegurin official site, https://shiromegurin.com/ ; Kyushu\n  Sanko Bus, Aso Sanjo line timetable, https://www.sankobus.jp/bus/asosanjo/jikoku/ , read 1 Dec 2026)",
+"u": [
+"https://www.kotsu-kumamoto.jp/common/UploadFileDsp.aspx?c_id=9&id=2&set_doc=1",
+"https://shiromegurin.com/",
+"https://www.sankobus.jp/bus/asosanjo/jikoku/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- The tram (Kumamoto City Tram, run by the Kumamoto City Transportation Bureau) has a flat fare: \"Flat Fare No Matter\n  Where You Get On or Off\"; \"Adult Junior High School and Older (12+) 200 yen\"; \"Child 6 years old to 6th grade 100\n  yen\"; under 1 free; fare \"Paid When Getting Off\". (Source: tram boarding guide leaflet, URL above, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- Getting on and off (operator): board through the middle or rear door (\"Board from either door on ultra-low floor\n  trams\"); \"IC Card Payment: Tap your card on\" the reader when boarding and again when getting off; cash: \"Please insert\n  the exact fare\"; \"Change will not come out. Please exchange money using\" the changer; \"Exchange bills with (1000 yen\n  bills only)\". Transfers between the A and B Routes at Karashimacho: \"Please transfer within 20 minutes\" (IC card: tap\n  on and off both trams; cash: take a transfer ticket). (Source: tram boarding guide leaflet, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- Cards the tram accepts (logos on the operator's map): SUGOCA, Hayakaken, nimoca, Kitaca, Suica, PASMO, manaca, TOICA,\n  ICOCA, PiTaPa, the local \"くまモンのIC CARD\" and \"でんでん nimoca\"; touch payment with Visa, Mastercard, JCB, American\n  Express, Diners Club, Discover, UnionPay; several QR payments. (Source: tram route map leaflet, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- Tram passes (operator leaflet): \"1-Day Pass\" paper scratch card, \"Adult Ticket 700 yen, Child Ticket 350 yen\"\n  (\"Please scratch the boarding 「Year」「Month」「Day」 with a coin and present it to the driver when getting off\");\n  \"1-Day Pass Mobile Edition Adult 500yen Child 250yen\"; \"Mobile 24-Hour Pass Adult 600yen Child 300yen\". The city\n  tourism transport page gives the same four prices. The city's FAQ page instead says \"KUMAMOTO CITY TRAM 1 DAY PASS\n  Fare Adult: 500 yen Child: 250 yen\", sold at the Kumamoto Station Tourist Information Center and Sakuramachi Bus\n  Terminal. Use the operator's figures (paper 700 yen, mobile 500 yen) and check before quoting. (Source: tram leaflet\n  above; Kumamoto City tourism, Inner City Transportation, https://kumamoto-guide.jp/en/access/city.html , and FAQ,\n  https://kumamoto-guide.jp/en/faq/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/access/city.html",
+"https://kumamoto-guide.jp/en/faq/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- \"Free WiFi is available in the tram.\" (Source: Kumamoto City tourism, Inner City Transportation, read 1 Dec 2026)\n- Tram stops for the sights (operator leaflet, \"Tourist Destination Directions\"): Kumamoto Castle \"10-min walk from\n  Hanabatacho or Kumamoto Castle/Shiyakusho-mae\"; Suizenji Jojuen \"Approx. 4-min walk from Suizenji Park\". (Source:\n  tram route map leaflet, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- Kumamoto Station to the castle, city tourism: \"From the city tram \"Kumamoto Ekimae\", take the tram bound for\n  Kenguncho, get off at \"Kumamoto Castle City Hall\" (about 20 minutes), and then go through Sakura Babajo Saien (about\n  15 minutes on foot).\" Josaien's own page: \"From the Kumamoto Station stop to the Kumamoto Castle・City Hall stop\n  (Travel time: Approximately 15 minutes plus 7 minutes on foot)\" (to Josaien). (Source: Kumamoto City tourism, How to\n  Get to Major Tourist Spots, https://kumamoto-guide.jp/en/access/mainspots.html ; Sakuranobaba Josaien, English,\n  https://www.sakuranobaba-johsaien.jp/english/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/access/mainspots.html",
+"https://www.sakuranobaba-johsaien.jp/english/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- Shiromegurin (熊本城周遊バス, Kumamoto Castle loop bus): city tourism (Japanese, translated): it \"links Kumamoto Ekimae\n  with Kumamoto Castle and the sights around it. Runs every day from 9 a.m. to 5 p.m. Flat fare.\" English page: \"operate\n  every 20 to 30 minutes from 9 a.m. to 5 p.m.\" Fares on the bus's own site: single ride adult 200 yen, child 100 yen;\n  \"熊本城周遊バス1日乗車券 1DAY PASS\" adult 500 yen, child 250 yen, \"発売当日に限り乗り降り自由\" (unlimited rides on the\n  day of purchase). Pay when getting off; board at the rear door. Stops in order: Kumamoto Ekimae (stop 2), Gionbashi,\n  Meihachibashi, Shinmachi, Urusanmachi, Fujisakidai-shita, Sakuramachi Bus Terminal stop 5, Sakura-no-baba Josaien,\n  Kumamoto Castle Ninomaru Parking, Kodomo Bunka Kaikan-mae, Museum / former Hosokawa Gyobu residence, KKR Hotel,\n  Prefectural Museum of Art annex, Kumamoto Hotel Castle, Shiyakusho-mae (City Hall), Sakura-no-baba Josaien,\n  Sakuramachi Bus Terminal stop 4, Shoko Kaigisho-mae, ANA Crowne Plaza Hotel Kumamoto New Sky, Kumamoto Ekimae (drop-off\n  only). Josaien: Kumamoto Station to Josaien by Shiromegurin \"Approximately 23 minutes\". (Source: Kumamoto City tourism,\n  https://kumamoto-guide.jp/access/city.html and https://kumamoto-guide.jp/en/access/city.html ; Shiromegurin official\n  site, https://shiromegurin.com/ ; Josaien English page, read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/access/city.html",
+"https://kumamoto-guide.jp/en/access/city.html",
+"https://shiromegurin.com/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- IC cards on the Shiromegurin: accepted are contactless credit cards, the local くまモンのICカード and おでかけICカード,\n  わくわく1dayパス and SUNQパス. \"【注】Suica・nimoca等の全国交通系ICカードは、モバイル含めご利用になれません。\" (translated:\n  \"Note: nationwide transport IC cards such as Suica and nimoca, including mobile versions, cannot be used.\") So Suica\n  works on the tram but not on this bus. The bus operator changed on 1 April 2026. (Source: Shiromegurin official site,\n  read 1 Dec 2026)\n- Free shuttle at the castle: \"Sakurano-Baba Josaien ⇔ South Gate ⇔ Ninomaru Parking Lot\", \"9 am－5 pm *Last departure\n  from Ninomaru\", \"every 10 to 15 minutes\". (Source: Kumamoto Castle official, Access & Parking,\n  https://castle.kumamoto-guide.jp/en/access/ , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/en/access/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Getting around: trams, the Shiromegurin loop bus, walking",
+"x": "- Other city passes named by the city (no prices checked beyond these words): \"WAKUWAKU 1-day PASS\", \"three types of\n  tickets: 700 yen, 900 yen, and 2,000 yen\", for Sanko, Dentetsu and city buses and trams, \"Not available for Kumamoto\n  buses\". (Source: Kumamoto City tourism FAQ, read 1 Dec 2026)\n- Free Wi-Fi: \"Kumamoto Free Wi-Fi\" (SSID kumamoto-free-wifi, one-time registration) at Josaien, the tourist\n  information centres and parts of the castle, including inside the keep. (Source: Kumamoto Castle official, Visitor\n  Information, https://castle.kumamoto-guide.jp/en/info/ and https://castle.kumamoto-guide.jp/info/ , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/en/info/",
+"https://castle.kumamoto-guide.jp/info/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Opening hours (English page): \"9:00 am to 5:00 pm（Last admission 4:00 pm）\"; \"The final admission to the main castle\n  tower is at 4:30 pm.\" The Japanese page adds summer hours: \"7～ 8月：9:00~19:00（最終入園18:00）※天守閣最終登閣は18:30まで\"\n  (July and August 9:00 to 19:00, last entry 18:00, last entry to the keep 18:30) and \"二の丸券売所での入園券販売は、通年\n  16:00までです\" (the Ninomaru ticket office sells tickets until 16:00 all year). \"Weekday access is limited to the South\n  Gate only. On weekend and national holidays, access is available through both the North and South Gates.\"\n  \"Closing Day December 29th\"; \"May be closed due to severe weather.\" (Source: Kumamoto Castle official, Visitor\n  Information, https://castle.kumamoto-guide.jp/en/info/ and https://castle.kumamoto-guide.jp/info/ , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/en/info/",
+"https://castle.kumamoto-guide.jp/info/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Ticket offices: Ninomaru 8:45 am to 4:00 pm; Wakuwakuza 8:45 am to 3:45 pm; South Gate 9:00 am to 4:00 pm; North Gate\n  8:45 am to 4:00 pm (Japanese page: North Gate \"土・日・祝のみ利用可\", weekends and holidays only). (Source: same pages,\n  read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Admission: \"High School Students and older 800 yen (640 yen)\"; \"Elementary/Junior High School Students 300 yen（240\n  yen）\"; \"Children under 6 years old Free\"; brackets = groups of 30 or more. Combo tickets: \"Two-Facility Pass (Kumamoto\n  Castle・Wakuwaku-za)\" 850 yen / 300 yen; \"Three-Facility Pass (Kumamoto Castle・Wakuwaku-za・ Kumamoto City Museum)\"\n  1,100 yen / 400 yen. Payment: cash, credit cards (Visa, Mastercard, JCB, UnionPay, Diners, Amex, Discover; UnionPay and\n  Discover not at the ticket machines), \"Transportation IC cards\", QR payments. Web tickets (e-ticket, QR code) can be\n  bought in advance: \"ご購入後のキャンセルや日時の変更・払い戻しはできません\" (no cancellation, change or refund).\n  (Source: Kumamoto Castle official, Visitor Information, English and Japanese, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Combo tickets were off sale after the 2026 earthquake: notice of 24 Nov 2026 (translated): \"With Kumamoto Castle\n  Museum Wakuwakuza, closed because of the Reiwa 8 Kumamoto Earthquake, reopening on 1 December, sales of the\n  two-facility and three-facility combined tickets resume the same day.\" (Source: Kumamoto Castle official, news\n  1493, https://castle.kumamoto-guide.jp/news/detail/1493 , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/news/detail/1493"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Free admission on 19 and 20 Dec 2026: notice of 27 Nov 2026 (translated): \"On Saturday 19 and Sunday 20 December 2026\n  Kumamoto Castle will be open free of charge for the 'Reiwa 8 Kumamoto Earthquake heart recovery project'.\" Kumamoto\n  City: 14 city facilities free on those days, \"居住地を問わず、すべての来場者\" (all visitors, wherever they live).\n  (Source: Kumamoto Castle official, news 1495, https://castle.kumamoto-guide.jp/news/detail/1495 ; Kumamoto City,\n  https://www.city.kumamoto.jp/kiji00373712/index.html , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/news/detail/1495",
+"https://www.city.kumamoto.jp/kiji00373712/index.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Other 2026 notices: a one-way traffic restriction around Kato Shrine, put in place because of the 2026 earthquake, was\n  lifted at 15:00 on 18 Nov 2026 after emergency works. The castle site's news list shows no current closure of the\n  castle itself. (Source: Kumamoto Castle official, news 1491 and news list, https://castle.kumamoto-guide.jp/news/detail/1491\n  and https://castle.kumamoto-guide.jp/news?year=2026 , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/news/detail/1491",
+"https://castle.kumamoto-guide.jp/news?year=2026"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- The keep (Tenshukaku): \"With the complete restoration of the entire Tenshukaku, Kumamoto Castle is exhibiting its\n  overall renewal from June 28, 2021. Now, visitors can enjoy top-floor views from this castle tower.\" Floors: the\n  basement shows an Edo-era kitchen; floors 1 to 4 cover the Kato era, the Hosokawa era, the modern era (including the\n  fire in the Satsuma Rebellion of 1877 and the 1960 rebuilding) and the present day (the 2016 earthquake and repairs);\n  \"The 6th Floor ... overlooks the reconstruction taking place in Kumamoto Castle and the surrounding city.\" An official\n  app gives audio guidance in \"Japanese, English, Mandarin, Cantonese, and Korean\". (Source: Kumamoto Castle official,\n  Grand Unveiling, https://castle.kumamoto-guide.jp/grand-unveiling/en/ , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/grand-unveiling/en/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- History in the castle's own words: completed \"in 1607 by Kato Kiyomasa\"; \"In 1877, Kumamoto Castle became the\n  battleground for the Satsuma Rebellion ... Just before that war broke out, the castle towers and the entire\n  Honmaru-Goten palace burned to the ground.\" \"In 1960, the exteriors of the large and small castle towers were\n  reconstructed of steel-reinforced concrete.\" (Source: Kumamoto Castle official, English home,\n  https://castle.kumamoto-guide.jp/en/ , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/en/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Restoration after the 2016 earthquakes (Japanese page, translated): \"The 2016 Kumamoto Earthquake caused severe\n  damage to Kumamoto Castle, with stone walls collapsing and buildings falling. While restoration works continue, the\n  Kumamoto Castle special opening began in 2019, letting visitors see the damage and the restoration works.\" Status\n  \"as of December 2025\" (復旧状況, 2025年12月時点): keep restoration completed 2021; long wall (Nagabei) completed 2021;\n  Kenmotsu turret completed 2023; Uto turret (宇土櫓) dismantled for storage from 2022, stone-wall dismantling from\n  2024; Inui turret, Hira turret, the north and east 18-ken turrets, the South and West Ote gates, the Iidamaru\n  five-storey turret, the former Hosokawa Gyobu residence and the Honmaru Palace great hall all still under restoration\n  or \"設計中\" (being designed). (Source: Kumamoto Castle official, Visitor Information (Japanese) and Recovery Status,\n  https://castle.kumamoto-guide.jp/info/ and https://castle.kumamoto-guide.jp/map/ , read 1 Dec 2026)",
+"u": [
+"https://castle.kumamoto-guide.jp/info/",
+"https://castle.kumamoto-guide.jp/map/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- The walkway: \"特別見学通路\" (special viewing walkway), \"平成31年（2019年）～令和2年（2020年）・特別見学通路の設置\n  ※復旧完了後に撤去する仮設通路\" (built 2019 to 2020; a temporary walkway to be removed when restoration is finished).\n  (Source: Kumamoto Castle official, Recovery Status, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Rules for visitors: \"There are no luggage lockers for storing large luggage within the ticketed area ... wheeled\n  luggage is not allowed inside the main castle tower. Please use the paid luggage lockers located in front of the\n  Ninomaru Rest Area or in front of the Tourist Information Center at Josaien.\" \"Photography and video recording are\n  permitted for personal use only ... Posting or streaming photos/videos on social media is not allowed.\" (Japanese:\n  \"SNS等での配信はご遠慮ください\".) No tripods or selfie sticks when crowded (Japanese: banned inside the keep). \"The\n  pathways are slippery when it rains.\" \"Guided tours or explanations by guides or tour conductors are not permitted\n  inside the main castle tower.\" Three elevators in the keep are for wheelchair and stroller users and people who find\n  stairs difficult; free wheelchairs at the ticket offices. (Source: Kumamoto Castle official, Visitor Information,\n  read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Time needed: the castle's model routes (Japanese page) are \"約2時間（目安）わくわくコース\", \"約3時間30分～4時間（目安）\n  もっと知る！コース\" and \"約4～5時間（目安）熊本城でごゆっくり～コース\" (about 2 h; 3 h 30 min to 4 h; 4 to 5 h, the\n  longer ones including nearby facilities). (Source: Kumamoto Castle official, Visitor Information (Japanese), read\n  1 Dec 2026)\n- A free view of the castle: \"Kumamoto City Hall 14th Floor Observatory Lobby ... You can see the Tenshukaku main\n  castle tower and the Honmaru Goten Palace from here.\" \"Weekdays: 8 am to 10 pm. Weekends and Holidays: 9 am to 10 pm\";\n  \"Closed for the New Year Holidays\". (Source: Kumamoto Castle official, Visitor Information, read 1 Dec 2026)\n- Inquiries: \"Kumamoto Castle Administration Management Center ... Desk Hours 9:00 am to 5:00 pm TEL：096-223-5011\".\n  (Source: Kumamoto Castle official, footer, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Castle",
+"x": "- Sakura-no-baba Josaien (at the foot of the castle): Wakuwakuza \"Hours： 9：00~17：30 (last admission is 17：00)\",\n  \"Closed： End of year\", admission \"Adults 300 yen ／ Children (ages 6 through 15) 100 yen\"; Tourist Information Center\n  \"9：00~17：30\", \"Open year-round\", English spoken, maps in four languages, coin lockers; Sakuranokouji \"23 shops\",\n  souvenir shops 9:00 to 18:00, restaurants 11:00 to 18:00. Josaien Tourist Information Center phone 096-322-5060 (city\n  tourism). Josaien coin lockers: \"(Large) 500 yen/day, (Medium) 400 yen/day, (Small) 200 yen/day\", \"8:00-22:30\".\n  (Source: Sakuranobaba Josaien, English, https://www.sakuranobaba-johsaien.jp/english/ ; Kumamoto City tourism,\n  castle model course, https://kumamoto-guide.jp/en/modelcourse/kumamotocastle.html , and Baggage page, read 1 Dec 2026)",
+"u": [
+"https://www.sakuranobaba-johsaien.jp/english/",
+"https://kumamoto-guide.jp/en/modelcourse/kumamotocastle.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Suizenji Jojuen garden",
+"x": "- \"開園日 年中無休\" (open every day of the year); \"開園時間 8:30 〜 17:00（最終入園 16:30）\" (last entry 16:30); \"イベント時は\n  異なる場合がございます\" (may differ during events). English page: \"8:30 AM – 5:00 PM (Last admission at 4:30 PM) Open\n  daily, year-round\". (Source: Suizenji Jojuen official, https://www.suizenji.or.jp/guide/ and\n  https://www.suizenji.or.jp/en/ , read 1 Dec 2026)\n- Admission (individual): \"大人（16歳以上） 500円\", \"小人（6歳～15歳）200円\"; English \"Adults: ¥500 / Children: ¥200\". A\n  notice \"Admission Fee Revision (Effective April 1, 2026)\" is on the English page. Payment by credit card, QR code and\n  \"交通系電子マネー\" (transport IC cards). (Source: same pages, read 1 Dec 2026)",
+"u": [
+"https://www.suizenji.or.jp/guide/",
+"https://www.suizenji.or.jp/en/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Suizenji Jojuen garden",
+"x": "- \"園内は30分～40分程度で散策できます\" (the garden can be walked in about 30 to 40 minutes). Use the main gate or north\n  gate (the east, south and Soseki gates are normally closed). Coin lockers by the main-gate ticket office; free Wi-Fi at\n  the rest house; no smoking, no pets except assistance dogs; no parking of its own. Guided walks in Japanese or English\n  on Mondays, Tuesdays, Thursdays and Fridays, 1,000 yen per person, contact in advance (Yusuitei, 096-285-8893).\n  Garden phone 096-383-0074. (Source: Suizenji Jojuen official, guide page, read 1 Dec 2026)\n- Description (translated): \"a strolling garden built in the early Edo period by Lord Hosokawa Tadatoshi\", with a hill\n  symbolising Mount Fuji and scenery modelled on the 53 stations of the Tokaido, a spring-fed pond, a Noh stage and\n  Izumi Shrine. (Source: Suizenji Jojuen official, home, https://www.suizenji.or.jp/ , read 1 Dec 2026)",
+"u": [
+"https://www.suizenji.or.jp/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Suizenji Jojuen garden",
+"x": "- Access: \"Approx. 4-minute walk from \"Suizenji Park\" tram stop\" (garden); city tourism: from Kumamoto Ekimae by tram\n  \"get off at \"Suizenji Park\" (about 34 minutes), and walk about 4 minutes\", or \"Take the JR Hohi Main Line towards Higo\n  Ozu, get off at \"Shin-Suizenji Station\" (about 7 minutes), and walk for about 10 minutes\". (Source: Suizenji Jojuen\n  English page; Kumamoto City tourism, mainspots page, read 1 Dec 2026)\n- Light-up now: \"Lux Night KUMAMOTO 2026\", 6 Nov to 6 Dec 2026, 18:00 to 21:00 (last entry 20:30), 2,000 yen general\n  (1,800 yen online). (Source: Suizenji Jojuen official, https://www.suizenji.or.jp/event/luxnight-kumamoto-2026/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.suizenji.or.jp/event/luxnight-kumamoto-2026/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "Current status as read on 1 Dec 2026 (re-check on the day of publishing and tell readers to check on the day they go):",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- JMA: \"阿蘇山の活動状況 火口周辺警報（噴火警戒レベル２、火口周辺規制）\" (Aso: near-crater warning, eruption alert level\n  2, \"near-crater restrictions\"). Latest commentary, 27 Nov 2026 16:00, Fukuoka Regional Headquarters (translated):\n  \"The near-crater warning (level 2) continues.\" \"Within about 1 km of Nakadake first crater, be on alert for large\n  volcanic blocks thrown on ballistic paths and for pyroclastic flows. Downwind, small volcanic blocks as well as ash may\n  be carried far by the wind ... Also be careful of volcanic gas. Follow the instructions of local authorities and do\n  not enter dangerous areas.\" Sulphur dioxide on 24 Nov: \"900 tonnes a day\", down from 1,800 tonnes on 12 Nov. Level 2\n  has applied since 1 Sep 2026 16:00, when JMA lowered it from level 3 (\"入山規制\", entry restricted). Municipalities\n  named: Aso City and Minamiaso Village. (Source: Japan Meteorological Agency, Aso activity page,\n  https://www.data.jma.go.jp/vois/data/tokyo/STOCK/activity_info/503.html , read 1 Dec 2026)",
+"u": [
+"https://www.data.jma.go.jp/vois/data/tokyo/STOCK/activity_info/503.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- 2026 sequence on the crater site (translated): 21 Jun 2026, level 2 (\"cannot enter within about 1 km of Nakadake\n  crater and cannot view the crater\"); 14 Aug 2026 15:45, level 3 (\"cannot enter within about 2 km\"); 1 Sep 2026 16:00,\n  lowered to level 2, and \"after checking the safety of the summit square area, from 9:00 on 2 September we move to\n  first-stage restrictions (entry restricted within about 1 km of the crater) and the road to the summit square\n  (山上広場) can be used\". Current banner: \"1次規制 火口周辺警報（噴火警戒レベル2）発表中のため火口から概ね1kmの範囲内の\n  立ち入りは禁止です。\" and in English \"Level 2 Eruption Warning. The area within 1km from the crater is off-limits.\"\n  (Source: Aso Volcano Disaster Prevention Council, Aso volcano crater restriction information,\n  https://www.aso-volcano.jp/ and https://www.aso-volcano.jp/info/ (page time stamp \"2026年12月02日(水) 00:47現在\"), read\n  1 Dec 2026)",
+"u": [
+"https://www.aso-volcano.jp/",
+"https://www.aso-volcano.jp/info/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- So on the read date: the crater cannot be viewed; the summit square area and Kusasenri (outside the 1 km zone) can\n  be reached. The crater shuttle bus does not run: \"阿蘇山公園道路が閉鎖中のため、現在運休しております。\" (suspended\n  because the Aso-san Park Road is closed; updated 2026.09.02). (Source: Kyushu Sanko Bus, Aso crater shuttle,\n  https://www.sankobus.jp/site/aso/ , read 1 Dec 2026)\n\nHow restrictions work and are announced:",
+"u": [
+"https://www.sankobus.jp/site/aso/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Alert levels for Aso (JMA leaflet, translated): Level 5 \"避難\" (evacuate); Level 4 \"高齢者等避難\" (evacuation of\n  elderly and others); Level 3 \"入山規制\": \"火口から概ね２km以内立入禁止\" (no entry within about 2 km of the crater; may be\n  widened towards about 4 km) and trails to Nakadake and Takadake closed; Level 2 \"火口周辺規制\": \"火口から概ね１km以内\n  立入禁止\" and \"阿蘇山公園道路は利用できません\" (the Aso-san Park Road cannot be used); Level 1 \"活火山であることに留意\":\n  \"火口内等常時立入禁止\" (the crater interior etc. always off-limits). Restriction details are set by Aso City, Takamori\n  Town and Minamiaso Village. (Source: JMA, Aso eruption alert level leaflet,\n  https://www.data.jma.go.jp/vois/data/filing/level/PDF/level_503.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.data.jma.go.jp/vois/data/filing/level/PDF/level_503.pdf"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Gas closures even at level 1 (Council, translated): \"Depending on volcanic gas conditions, the zones you may enter\n  can be restricted. Pay attention to announcements about volcanic gas and follow the crater wardens in an\n  emergency.\" The Council keeps \"ガス自動測定装置を６ヶ所\" (automatic gas monitors at six points) and closes access \"when\n  gas concentration above a set level is detected\". Kyushu Sanko Bus: the Council's restriction information \"is\n  announced just before opening time, so whether the shuttle can run cannot be decided until then; if restrictions are\n  issued during the day it stops until they are lifted.\" (Source: Aso Volcano Disaster Prevention Council,\n  https://www.aso-volcano.jp/html/attention.html and https://www.aso-volcano.jp/html/conference.html ; Kyushu Sanko Bus,\n  Aso crater shuttle page, read 1 Dec 2026)",
+"u": [
+"https://www.aso-volcano.jp/html/attention.html",
+"https://www.aso-volcano.jp/html/conference.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Who must not go near the crater (Council, translated): \"Toxic volcanic gas flows near the crater. People with the\n  respiratory conditions below may die from the gas, so climbing is always prohibited for them: people with asthma;\n  people with bronchial disease; people with heart disease; people feeling unwell.\" \"If you feel unwell after breathing\n  volcanic gas, come down immediately.\" The Council records gas deaths at Nakadake in 1994 (a woman of 68) and 1997\n  (men of 51 and 62). Kyushu Sanko Bus: \"ぜん息、気管支疾患、心臓疾患、体調不良の方は生命に関わりますので、火口周辺は\n  立入禁止です。\" (Source: Aso Volcano Disaster Prevention Council, attention and council pages; Kyushu Sanko Bus,\n  Aso crater shuttle page, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Aso-san Park Road hours (Japanese): summer 20 Mar to 31 Oct 8:30 to 18:00 (gate closes 17:30); autumn 1 to 30 Nov 8:30\n  to 17:30 (gate 17:00); \"冬季期間（12月1日～3月19日）AM9:00～PM5:00 ※ゲート閉門PM4:30\" (winter, 1 Dec to 19 Mar, 9:00 to\n  17:00, gate closes 16:30). \"夜間（ゲート閉門中）は、全面立入禁止です\" (no entry at night); times \"may change with crater\n  (volcanic gas) conditions or weather\". The English page gives \"December 1 – March 19 / 9:00 a.m. to 4:30 p.m. / Closed\n  at 5:00 p.m.\" (it swaps the two times). Under level 2 the road is closed anyway. (Source: Aso Volcano Disaster\n  Prevention Council, https://www.aso-volcano.jp/html/hours.html and https://www.aso-volcano.jp/eng/index.html , read\n  1 Dec 2026)\n- Crater restriction inquiries: \"0967-22-3111(阿蘇市役所)\" (Aso City Hall). (Source: Kyushu Sanko Bus, Aso crater\n  shuttle page, read 1 Dec 2026)",
+"u": [
+"https://www.aso-volcano.jp/html/hours.html",
+"https://www.aso-volcano.jp/eng/index.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Drones: the Council bans flights within 1 km of the crater, in off-limits areas and over all of Sunasenri-ga-hama.\n  (Source: https://www.aso-volcano.jp/ , read 1 Dec 2026)\n\nGetting there from Kumamoto:",
+"u": [
+"https://www.aso-volcano.jp/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- JR Hohi Line (豊肥本線) from Kumamoto towards Higo-Ozu, Miyaji and Oita, 2 Dec 2026. Direct trains to Aso Station:\n  - Limited express \"九州横断特急\" (Kyushu Odan Tokkyu) 1, Kumamoto 8:25 (platform 2), Aso 9:54; No. 3, 11:51, Aso 13:16;\n    No. 5, 15:23, Aso 16:45 (\"普通車一部指定席\", ordinary cars partly reserved).\n  - Limited express \"あそぼーい！\" (Aso Boy) 1, Kumamoto 9:57 (platform 3), Shin-Suizenji 10:03, Higo-Ozu 10:25, Tateno\n    10:51, Aso 11:22, Miyaji 11:32; No. 3, 13:36, Aso 15:03. \"普通車全車指定席\" (all seats reserved). Not running \"１１月\n    ２４～２７日・１月２５～２８日・２月１５～１９日\" (24 to 27 Nov, 25 to 28 Jan, 15 to 19 Feb); the calendar shows it\n    running every day in December 2026.\n  - One local train runs through to Miyaji: Kumamoto 13:48, Aso 15:41. All other locals end at Higo-Ozu.\n  - Aso to Kumamoto: Kyushu Odan 2, Aso 10:08, Kumamoto 11:21; Aso Boy 2, 12:12 to 13:20; Kyushu Odan 4, 13:57 to 15:05;\n    Aso Boy 4, 15:56 to 17:08; Kyushu Odan 6, 17:25 to 18:48; last through train, a local, Aso 21:56, Kumamoto 23:23.\n    Other locals from Aso end at Higo-Ozu.\n  (Source: JR Kyushu station timetables, Kumamoto https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28626\n  and Aso https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28588 , with each train's detail page, read\n  1 Dec 2026)",
+"u": [
+"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28626",
+"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28588"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- City tourism round figures: \"Train Aso Station 1h30min. Kumamoto Station\"; \"Highway Bus Aso Station Yamabiko-go\n  1h53min. Kumamoto Kotsu Center\"; by car \"1h15min.\" (Source: Kumamoto City tourism, From within Kumamoto Pref.,\n  https://kumamoto-guide.jp/en/access/kumamoto.html , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/access/kumamoto.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Bus, Aso Station to Kusasenri and the summit (阿蘇登山線, Kyushu Sanko Bus, timetable \"2026年5月11日改正\", same every\n  day): from Aso Ekimae 9:40, 10:25, 11:50, 12:45, 13:25, 14:10, 14:35; Kusasenri Aso Volcano Museum about 26 min later\n  (e.g. 9:40 to 10:06), Aso-sanjo Terminal about 35 min later (9:40 to 10:15). Back from Aso-sanjo Terminal: 11:05,\n  11:55, 12:40, 13:15, 13:50, 14:25, 14:50, 15:40, 16:30 (last), reaching Aso Ekimae 33 min later (16:30 to 17:03); from\n  Kusasenri 3 min after the terminal time. \"混雑状況によってはご希望の時間にご乗車になれない場合がございます\" (you may not\n  get on the bus you want when crowded); \"他交通との乗り継ぎについて確約はいたしかねます\" (connections with other\n  transport are not guaranteed). Fares (2025-10-01): Aso Ekimae to Kusasenri, Heliport-mae or Aso-sanjo Terminal 1,000\n  yen; Kusasenri to Aso-sanjo Terminal 330 yen. (Source: Kyushu Sanko Bus, https://www.sankobus.jp/bus/asosen/jikoku/ ,\n  timetable PDF https://www.sankobus.jp/busportal/wp-content/uploads/tt-asotozansen-20260511.pdf and fare PDF\n  https://www.sankobus.jp/busportal/wp-content/uploads/tariff-asotozansen-20251001.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.sankobus.jp/bus/asosen/jikoku/",
+"https://www.sankobus.jp/busportal/wp-content/uploads/tt-asotozansen-20260511.pdf",
+"https://www.sankobus.jp/busportal/wp-content/uploads/tariff-asotozansen-20251001.pdf"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Direct bus Kumamoto to Aso-sanjo Terminal (阿蘇山上線): \"平土日祝：1往復2便\" (one round trip a day), \"一部予約制 ※要予約：\n  熊本駅～阿蘇山上ターミナル\" (reservation required between Kumamoto Station and the terminal), \"熊本駅～阿蘇山上ターミナル\n  約2時間\". Timetable \"2023年4月1日改正\": Kumamoto Ekimae (stop 7) 9:33, Sakuramachi Bus Terminal (stop 6) 9:45, Aso\n  Kumamoto Airport (stop 3) 10:29, Kusasenri Aso Volcano Museum 11:32, Aso-sanjo Terminal 11:39; back from Aso-sanjo\n  Terminal 16:00, Kusasenri 16:07, airport 17:10, Sakuramachi 17:47, Kumamoto Ekimae 17:59. Fares (2026-08-01): Kumamoto\n  Ekimae or Sakuramachi to Kusasenri 2,000 yen, to Aso-sanjo Terminal 2,200 yen; airport to Kusasenri 1,700 yen.\n  Reservations: Kumamoto Highway Bus Reservation Center 0570-09-3533 (9:00 to 17:00). (Source: Kyushu Sanko Bus,\n  https://www.sankobus.jp/bus/asosanjo/ , https://www.sankobus.jp/bus/asosanjo/jikoku/ and fare PDF\n  https://www.sankobus.jp/busportal/wp-content/uploads/tariff-asosanjo-20260801.pdf , read 1 Dec 2026)",
+"u": [
+"https://www.sankobus.jp/bus/asosanjo/",
+"https://www.sankobus.jp/bus/asosanjo/jikoku/",
+"https://www.sankobus.jp/busportal/wp-content/uploads/tariff-asosanjo-20260801.pdf"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Neither Sanko bus page carried a suspension notice on 1 Dec 2026 (\"現在、お知らせはございません\"); only the crater\n  shuttle is marked suspended. (Source: Kyushu Sanko Bus pages above, read 1 Dec 2026)\n\nKusasenri and the summit:\n- Aso Volcano Museum (at Kusasenri; 1930-1 Akamizu, Aso City): \"営業時間 9:00～17:00（最終入館 16:30）\"; admission adult\n  (junior high and older) 1,300 yen, child (primary) 650 yen, 65 and over 1,100 yen, ages 4 to school age 350 yen. It\n  runs live crater cameras and a \"火口のリアルタイムプロジェクションマッピング\" (real-time projection of the crater). Phone\n  0967-34-2111. (Source: Aso Volcano Museum, https://asomuse.jp/ and https://asomuse.jp/guide/ , read 1 Dec 2026)",
+"u": [
+"https://asomuse.jp/",
+"https://asomuse.jp/guide/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Mount Aso",
+"x": "- Prefecture tourism (archived English page, Jan 2020): Nakadake is where \"you find the active crater where smoke still\n  billows out ... When Mt. Aso is calm, you can climb to the top\"; \"the Aso caldera which stretches 25 km from north to\n  south and 18 km from east to west\". The museum: \"東西18km・南北25km、周囲約100km\" caldera. (Source: Kumamoto\n  Prefecture tourism, \"Welcome to Aso!\", https://kumamoto.guide/en/aso/detail/95 (marked \"This is an archive page\");\n  Aso Volcano Museum home, read 1 Dec 2026)\n- Aso ropeway: no official page could be reached (see the final section); nothing is stated here.",
+"u": [
+"https://kumamoto.guide/en/aso/detail/95"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamon and the city",
+"x": "- Kumamoto Prefecture's own description (translated): \"熊本県の営業部長兼しあわせ部長、くまモンの活動拠点「くまモンスクエア」\"\n  (\"Kumamon Square, the base of Kumamon, Kumamoto Prefecture's Sales Manager and Happiness Manager\"). Kumamon Square:\n  \"熊本市中央区手取本町8番2号テトリアくまもとビル 1階\" (Tetoria Kumamoto Building 1F, 8-2 Tetori-honcho), \"営業時間 10時から\n  19時\" (10:00 to 19:00), phone 096-327-9066. Site run by \"熊本県知事公室国際・くまモン局くまモン課\". (Source: Kumamon\n  Square, https://kumamon-land.jp/squares/ (redirect from https://www.kumamon-sq.jp/en/index.html), read 1 Dec 2026)",
+"u": [
+"https://kumamon-land.jp/squares/",
+"https://www.kumamon-sq.jp/en/index.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamon and the city",
+"x": "- Stage times on the December 2026 calendar: most weekdays 14:00 to 14:30; Saturdays 11:30 to 12:00 and 16:30 to\n  17:00; Sundays 11:30 to 12:00 and 14:00 to 14:30; no stage shown on Tuesdays 1, 8, 15 and 22 Dec; 25 to 29 Dec two\n  stages a day. The page says Kumamon appears \"ほとんど毎日\" (almost every day); the city's FAQ: \"Weekdays: from 2p.m.\n  Weekends and holidays: from 11:30 a.m. / from 2p.m. There will be a special stage performance on Saturdays at 4:30\n  p.m.\" (Source: Kumamon Square page above; Kumamoto City tourism FAQ, https://kumamoto-guide.jp/en/faq/ , read\n  1 Dec 2026)\n- The city's own mascot is a different character: Josaien has \"shows featuring Kumamoto City's mascot character,\n  Higomaru, as well as a troupe of samurai performers called Kumamotojou Omotenashi Bushotai\". (Source: Kumamoto Castle\n  official, Visitor Information, read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/faq/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamon and the city",
+"x": "- Water: \"Kumamoto City—the prefecture's most populous city—uses 100% natural groundwater for its tap water.\"\n  (Source: Kumamoto Prefecture tourism, English home, https://kumamoto.guide/english/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto.guide/english/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Food (official tourism wording only)",
+"x": "- Horse meat (basashi), prefecture (translated): \"火の国くまもとの郷土料理代表\" (the representative local dish of Kumamoto,\n  \"land of fire\"). \"The standard 'basashi' (馬刺し) has many cuts you can eat. Horse fat has a low melting point, so even\n  the marbled parts melt in the mouth and taste light.\" Also served in hot pots, sushi, grills, hamburg steak and curry;\n  \"馬肉は新鮮なほど美味\" (the fresher, the better). (Source: Kumamoto Prefecture tourism, 馬肉,\n  https://kumamoto.guide/brand/foods/foods_10.html , read 1 Dec 2026)",
+"u": [
+"https://kumamoto.guide/brand/foods/foods_10.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Food (official tourism wording only)",
+"x": "- City: \"Kumamoto Prefecture is the largest producer of horse meat in Japan! It is said that \"horse meat culture\"\n  started when Kiyomasa Kato, the lord of Kumamoto Castle, started eating it. Horse meat, also known as \"sakura-niku\"\n  (cherry blossom meat) ...\" \"Not only specialty restaurants, but also most izakaya (Japanese pubs) have it on their\n  menu.\" (Source: Kumamoto City tourism, Gourmet, https://kumamoto-guide.jp/en/foods/ , read 1 Dec 2026)",
+"u": [
+"https://kumamoto-guide.jp/en/foods/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Food (official tourism wording only)",
+"x": "- Kumamoto ramen, prefecture (translated): \"a gentle tonkotsu soup blending pork skull and chicken bones, medium-thick\n  noodles that go down smoothly, topped with garlic chips burnt or fried and 'mayu' (garlic-fried oil) ... Kikurage (wood\n  ear mushroom) is always among the toppings.\" City: \"Kumamoto Ramen has a mouth-watering smell of roasted garlic ... It\n  is a must-eat dish in Kumamoto!\" (Source: Kumamoto Prefecture tourism, https://kumamoto.guide/brand/foods/foods_01.html ;\n  Kumamoto City tourism, Gourmet, read 1 Dec 2026)",
+"u": [
+"https://kumamoto.guide/brand/foods/foods_01.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Food (official tourism wording only)",
+"x": "- Karashi renkon, prefecture (translated): \"A traditional dish of lotus root whose holes are filled with miso mixed with\n  mustard, coated in flour batter with egg yolk and deep-fried. It is said to have been devised in the Edo period for\n  the sickly third lord, Hosokawa Tadatoshi.\" City: \"boiled lotus root stuffed with spicy mustard and miso, fried in\n  yellow batter.\" (Source: Kumamoto Prefecture tourism, https://kumamoto.guide/brand/foods/foods_04.html ; Kumamoto City\n  tourism, Gourmet, read 1 Dec 2026)",
+"u": [
+"https://kumamoto.guide/brand/foods/foods_04.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Food (official tourism wording only)",
+"x": "- Also named by the city: Taipiien (\"a Chinese dish that can only be found in Kumamoto\"), dagojiru (\"a special winter\n  dish\"), ikinari dango (sweet potato and red bean paste in steamed dough), the Aso \"Red Wagyu\" (akaushi) donburi,\n  hitomoji guruguru; the prefecture adds Kuma shochu. (Source: Kumamoto City tourism, Gourmet; Kumamoto Prefecture\n  tourism, English home, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Airport to the city",
+"x": "- Airport limousine bus (Kyushu Sanko Bus and Sanko Bus): \"予約 不要（座席定員制、先着順乗車）\" (no reservation; seats\n  first come, first served). Daily departures: via Seibu Shako 38, via Kumamoto Station 41, \"空港特別快速便\" (airport\n  special rapid) 31. Times: airport to Kumamoto Sakuramachi Bus Terminal about 50 min (special rapid about 45 min),\n  airport to Kumamoto Ekimae about 60 min. (Source: Kyushu Sanko Bus, airport limousine,\n  https://www.sankobus.jp/bus/ap-limousine/ , read 1 Dec 2026)",
+"u": [
+"https://www.sankobus.jp/bus/ap-limousine/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Airport to the city",
+"x": "- Fares and platforms (airport, adult): to Kumamoto Sakuramachi Bus Terminal 1,400 yen (special rapid 45 min, platform\n  3; regular 55 min, platform 4); to Kumamoto Station 1,400 yen, 65 min, platform 4; Suizenji Koen-mae 1,000 yen, 35 min.\n  Fares rose on 1 Aug 2026 and the schedule changed on 1 Nov 2026 (airport notices); the airport's table and the\n  Japanese page show the same 1,400 yen. The airport's English pages are marked \"(自動翻訳)\" (machine translated).\n  (Source: Aso Kumamoto Airport, Access, https://www.kumamoto-airport.co.jp/en/access/ and\n  https://www.kumamoto-airport.co.jp/access/ , and notices of 24 Jul and 21 Oct 2026, read 1 Dec 2026)",
+"u": [
+"https://www.kumamoto-airport.co.jp/en/access/",
+"https://www.kumamoto-airport.co.jp/access/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Kumamoto Airport to the city",
+"x": "- \"Airport Liner\" to JR Higo-Ozu Station (for the Hohi Line to Kumamoto or Aso): 15 min, 200 yen, platform 6. Direct\n  buses from the airport: Aso-sanjo Terminal (Aso Sanjo Line) 1 h 10 min, 1,800 yen, platform 3; Aso Station\n  (Yamabiko-go, Kyushu Odan Bus) 1 h, 1,500 yen. (Source: Aso Kumamoto Airport, Access, read 1 Dec 2026)\n- Sanko also lists \"阿蘇くまもと空港⇒熊本駅前 平土日祝：2便（朝のみ）約60分\" (two direct morning buses to Kumamoto Station).\n  (Source: Kyushu Sanko Bus, https://www.sankobus.jp/bus/direct_kumasta/ , read 1 Dec 2026)",
+"u": [
+"https://www.sankobus.jp/bus/direct_kumasta/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Help",
+"x": "- Emergency numbers: \"Police 110\", \"Fire/Ambulance 119\". Japan Visitor Hotline (JNTO): \"050-3816-2787\", \"24 hours a\n  day, 365 days a year\", \"Support is available in English, Chinese and Korean\" (the city's page adds Japanese) for\n  \"tourist information or assistance in the case of accidents and emergencies\". (Source: JNTO, Japan Visitor Hotline,\n  https://www.japan.travel/en/plan/hotline/ ; Kumamoto City tourism, In Case of Emergency,\n  https://kumamoto-guide.jp/en/emergency/ , read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/hotline/",
+"https://kumamoto-guide.jp/en/emergency/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Help",
+"x": "- Disaster help for visitors (city): \"Emergency Response & Evacuation Facility for Foreign Visitors (Kumamoto City\n  International Center)\": \"In the event of a natural disaster, information updates from public organizations and the\n  city will be provided in multiple languages at the Kumamoto International Center. Furthermore, the facility can be\n  used as an evacuation shelter during a disaster. Those staying in Kumamoto for a short period of time can register\n  their email address here to receive evacuation warnings and other disaster-related information by email.\" \"Address:\n  4-18 Hanabatacho, Chuo-ku\"; \"Phone Number: 096-359-2121\". The city recommends the \"Safety tips\" app (\"Available in 5\n  languages\") and the \"Japan Official Travel App\" for earthquake early warnings, and says \"Please refer directly to\n  national, prefectural, and municipal administrations for accurate information.\" (Source: Kumamoto City tourism, In\n  Case of Emergency, read 1 Dec 2026; Kumamoto International Foundation, https://www.kumamoto-if.or.jp/ , address and\n  phone match, read 1 Dec 2026)",
+"u": [
+"https://www.kumamoto-if.or.jp/"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Help",
+"x": "- City call centre (Japanese): \"熊本市コールセンター（ひごまるコール）096-334-1500 年中無休（8時から20時）\" (open every day\n  8:00 to 20:00). (Source: Kumamoto City, footer of https://www.city.kumamoto.jp/kiji00373712/index.html , read 1 Dec 2026)",
+"u": [
+"https://www.city.kumamoto.jp/kiji00373712/index.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Help",
+"x": "- The 2026 earthquake (for context, not for scaring readers): Kumamoto Local Meteorological Observatory (translated):\n  \"At about 16:27 on 28 July 2026 an earthquake of magnitude 7.1 (preliminary) occurred in the Kumamoto region of\n  Kumamoto Prefecture\"; seismic intensity 7 observed in Uki City and Hikawa Town. Prefecture damage report of 25 Nov 2026\n  14:00: 43 deaths, 94,930 houses damaged (3,049 destroyed), 769 people still in 17 evacuation shelters in 5\n  municipalities; in Kumamoto City 25,942 houses damaged; in Aso City 7. \"気象庁において、11月19日2時22分に発生した地震は\n  「令和８年熊本地震」の一連の活動であると発表されている\" (JMA has said the earthquake at 2:22 on 19 Nov is part of the same\n  sequence). (Source: Kumamoto Prefecture, disaster HQ meeting 1, observatory briefing PDF\n  https://www.pref.kumamoto.jp/uploaded/attachment/315385.pdf (from https://www.pref.kumamoto.jp/soshiki/222/274487.html);\n  damage report no. 73, https://www.pref.kumamoto.jp/uploaded/life/285205_919586_misc.pdf (from\n  https://www.pref.kumamoto.jp/soshiki/222/276831.html), read 1 Dec 2026)",
+"u": [
+"https://www.pref.kumamoto.jp/uploaded/attachment/315385.pdf",
+"https://www.pref.kumamoto.jp/soshiki/222/274487.html",
+"https://www.pref.kumamoto.jp/uploaded/life/285205_919586_misc.pdf",
+"https://www.pref.kumamoto.jp/soshiki/222/276831.html"
+]
+},
+{
+"t": "kumamoto > Kumamoto: official sources > Help",
+"x": "- Kumamoto City's free opening of 14 facilities on 19 and 20 Dec 2026 (castle, Wakuwakuza, zoo and botanical garden,\n  city museum's permanent exhibits and others) is part of its post-earthquake \"heart recovery\" programme. (Source:\n  Kumamoto City, https://www.city.kumamoto.jp/kiji00373712/index.html , read 1 Dec 2026)\n- Prefecture's easy-Japanese safety advice after the quake (translated): stay away from block walls and buildings that\n  might fall; to call an ambulance or fire engine, dial 119, \"24 hours, free of charge\". (Source: Kumamoto Prefecture,\n  https://www.pref.kumamoto.jp/soshiki/39/243329.html , read 1 Dec 2026)",
+"u": [
+"https://www.city.kumamoto.jp/kiji00373712/index.html",
+"https://www.pref.kumamoto.jp/soshiki/39/243329.html"
 ]
 },
 {

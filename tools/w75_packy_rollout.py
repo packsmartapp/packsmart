@@ -64,6 +64,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/shirakawa-go.html": ("japan", "kanazawa", ' data-starters="shirakawago"'),   # 1 Dec 2026 (w110)
     "blog/takayama-station-guide.html": ("japan", "takayama", ""),   # 1 Dec 2026 (w111), its own topic and opening questions
     "blog/hakuba.html": ("japan", "japan", ' data-starters="hakuba"'),   # 1 Dec 2026 (w112): no Pocket Guide of its own, so the Japan topic
+    "blog/dazaifu.html": ("japan", "fukuoka", ' data-starters="dazaifu"'),   # 1 Dec 2026 (w113)
 }
 
 import glob, re

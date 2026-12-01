@@ -38,6 +38,7 @@ TARGETS = [
     "cost-of-living-japan",   # 1 Dec 2026 (w108)
     "shirakawa-go",   # 1 Dec 2026 (w110)
     "hakuba",   # 1 Dec 2026 (w112)
+    "dazaifu",   # 1 Dec 2026 (w113)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]

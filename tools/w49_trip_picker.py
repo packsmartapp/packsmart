@@ -123,6 +123,9 @@ PAGES = {
     # 1 Dec 2026 (w112): Hakuba, Tokyo ticked (the Shinkansen from Tokyo Station, the bus or the Azusa from Shinjuku); Narita and Haneda
     "hakuba": dict(tag="hakuba", pre=["Tokyo"], arrivals=["narita", "haneda"],
                    title="Going to Hakuba? Get the guides on your phone."),
+    # 1 Dec 2026 (w113): Dazaifu day trip, Fukuoka ticked (the train from Tenjin, the bus from Hakata)
+    "dazaifu": dict(tag="dazaifu", pre=["Fukuoka"],
+                    title="Going to Dazaifu? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

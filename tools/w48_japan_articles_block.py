@@ -135,6 +135,9 @@ ARTICLES = {
     # 1 Dec 2026 (w112): Hakuba; the card sits after getting there from Tokyo (the trip starts at Tokyo or Shinjuku Station)
     "hakuba": ("hakuba", ["tokyo", "shinjuku"], "Going to Hakuba? Get the guides on your phone.", SUB_NEXT,
                "before", '<h2 id="from-elsewhere">'),
+    # 1 Dec 2026 (w113): Dazaifu day trip; the card sits after getting there, before arriving at Dazaifu Station
+    "dazaifu": ("dazaifu", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
+                "before", '<h2 id="arriving">'),
 }
 
 CSS = """<style id="pga-css">
