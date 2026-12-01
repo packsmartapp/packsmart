@@ -266,6 +266,7 @@ const BUDGET_LINKS = [
   ['hotels_no', 'Hotels in Osaka (book early)', 'Compare hotel prices in Osaka', 'https://www.trip.com/t/1OsGXPLsLX2'],
   ['hotels_nh', 'Hotels in Sapporo (book early)', 'Compare hotel prices in Sapporo', 'https://www.trip.com/t/Fs5qalMsLX2'],
   ['hotels_nf', 'Hotels in Fukuoka (book early)', 'Compare hotel prices in Fukuoka', 'https://www.trip.com/t/3hasj7GSNX2'],
+  ['hotels_nhr', 'Hotels in Hiroshima (book early)', 'Compare hotel prices in Hiroshima', 'https://www.trip.com/t/fTed7Og2OX2'],
   ['hotels', 'Hotels (book early)', 'Compare hotel prices', 'https://www.trip.com/t/EcsTc1Ml6U2'],
   ['jrpass', 'Japan Rail Pass', 'Check today\'s price and book', 'https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass'],
   ['shinkansen', 'Shinkansen tickets', 'Book Shinkansen tickets online', 'https://www.japan-bullettrain.com/?via=packsmart'],

@@ -181,7 +181,8 @@ LINKS = {
     "hotels_nt": ["Hotels in Tokyo", "https://www.trip.com/t/e4IyfbKsLX2", True],   # trip_sub1 budget-hotels-tokyo (owner, 28 Nov 2026)
     "hotels_nk": ["Hotels in Kyoto", "https://www.trip.com/t/4JsycAMsLX2", True],   # trip_sub1 budget-hotels-kyoto (owner, 28 Nov 2026)
     "hotels_no": ["Hotels in Osaka", "https://www.trip.com/t/1OsGXPLsLX2", True],   # trip_sub1 budget-hotels-osaka (owner, 28 Nov 2026)
-    "hotels_nf": ["Hotels in Fukuoka", "https://www.trip.com/t/3hasj7GSNX2", True],   # trip.com tracked link for Fukuoka (owner, 30 Nov 2026)
+    "hotels_nf": ["Hotels in Fukuoka", "https://www.trip.com/t/3hasj7GSNX2", True],
+    "hotels_nhr": ["Hotels in Hiroshima", "https://www.trip.com/t/fTed7Og2OX2", True],   # trip_sub1 budget-hotels-hiroshima (owner, 1 Dec 2026)   # trip.com tracked link for Fukuoka (owner, 30 Nov 2026)
     "hotels_nh": ["Hotels in Sapporo", "https://www.trip.com/t/Fs5qalMsLX2", True],   # trip_sub1 budget-hotels-sapporo (owner, 28 Nov 2026)   # Aviasales, Sub ID budget-flights (28 Nov 2026)
     "jrpass": ["Japan Rail Pass", "https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass", True],
     "insurance": ["Get a travel medical insurance quote", "https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador", True],
