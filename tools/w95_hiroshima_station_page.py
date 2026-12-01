@@ -1482,8 +1482,8 @@ POCKET_HTML = """<!DOCTYPE html>
 <p class="seg-h" style="margin-top:14px">What do you need? <span class="small">Tap one.</span></p>
 <div class="pager" id="pager"><div class="track" id="track"><div class="tiles pane" id="tiles"></div><div class="tiles pane off" id="tiles2" aria-hidden="true"></div></div></div>
 <p class="hint">Not sure? Ask at a tourist information office: South Exit 1F or the Shinkansen Exit concourse 2F.</p>
-<p class="offer" id="foodOffer">Food and sake tours with a local guide (partner link, needs internet): <a href="__AR_FOOD__" target="_blank" rel="nofollow noopener sponsored">evening food tour</a> &middot; <a href="__AR_SAKE__" target="_blank" rel="nofollow noopener sponsored">Saijo sake town tour</a></p>
-<p class="offer" id="toursOffer">Tours and tickets in Hiroshima (partner link, needs internet): <a href="__GYG_POCKET__" target="_blank" rel="nofollow noopener sponsored">see what is on</a></p>
+<p class="offer" id="foodOffer">Food and sake tours (partner link): <a href="__AR_FOOD__" target="_blank" rel="nofollow noopener sponsored">evening food tour</a> &middot; <a href="__AR_SAKE__" target="_blank" rel="nofollow noopener sponsored">Saijo sake tour</a></p>
+<p class="offer" id="toursOffer">Tours and tickets (partner link): <a href="__GYG_POCKET__" target="_blank" rel="nofollow noopener sponsored">see what is on</a></p>
 <div id="sponsor" hidden></div>
 <noscript><p class="card">This guide needs JavaScript. Please turn it on, or ask at a tourist information office in the station.</p></noscript>
 </section>
