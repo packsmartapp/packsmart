@@ -10,7 +10,8 @@ by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn") and w1
 a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind "alley-night") and w108 (cost of living,
 1 Dec 2026: an evening street of low apartment blocks with lit windows, a corner shop and utility wires, kind "town-evening") and w109 (Kanazawa Station, 1 Dec 2026: the Tsuzumi-mon gate in
 front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk") and w110 (Shirakawa-go, 1 Dec 2026: thatched gassho
-farmhouses under snow with lit windows, kind "gassho-snow").
+farmhouses under snow with lit windows, kind "gassho-snow") and w111 (Takayama, 1 Dec 2026: the old town's dark-wood
+merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, kind "old-town-dusk").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -362,10 +363,31 @@ def _gassho_snow():
     moon = '<circle cx="820" cy="34" r="16" fill="#f6e7b0" opacity=".14"/><circle cx="820" cy="34" r="9" fill="#f6e7b0"/>'
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#202655"/>' + moon + hills + ground + village + flakes)
 
+def _old_town_dusk():
+    # Takayama's old town at dusk (w111, Takayama Station guide, 1 Dec 2026): a row of low dark-wood merchant houses with
+    # deep eaves and lattice fronts, a cedar ball (sugidama) hanging at a sake brewery, and the red Nakabashi bridge over
+    # the river in front. The bridge and the houses stay centred; the river and hills run past both edges.
+    hills = '<path d="M-600 96 Q-200 52 200 84 T900 74 T1800 88 V200 H-600Z" fill="#2c2f5e"/>'
+    houses = []
+    for k, x in enumerate(range(150, 860, 88)):
+        h = 54 + (k % 3) * 8
+        top = 140 - h
+        houses.append('<rect x="%d" y="%d" width="84" height="%d" fill="#3b2a22"/>' % (x, top, h))
+        houses.append('<path d="M%d %d L%d %d L%d %d L%d %d Z" fill="#2a1d17"/>' % (x - 8, top + 4, x + 6, top - 8, x + 78, top - 8, x + 92, top + 4))   # roof
+        houses.append('<path d="M%d %d H%d" stroke="#2a1d17" stroke-width="5"/>' % (x - 6, top + h // 2, x + 90))   # the eave between the floors
+        houses.append("".join('<rect x="%d" y="%d" width="3" height="%d" fill="#5a4234"/>' % (lx, top + h // 2 + 4, h // 2 - 6) for lx in range(x + 6, x + 80, 7)))   # lattice
+        houses.append('<rect x="%d" y="%d" width="22" height="%d" fill="#ffcf7a" opacity=".55"/>' % (x + 30, top + h // 2 + 6, h // 2 - 10))   # a lit doorway
+    ball = '<path d="M548 76 V84" stroke="#2a1d17" stroke-width="2"/><circle cx="548" cy="92" r="9" fill="#5f7d3a"/>'   # sugidama
+    river = '<rect x="-600" y="140" width="2400" height="60" fill="#1c2150"/><path d="M-600 160 H1800 M-600 178 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".35" stroke-dasharray="40 30"/>'
+    bridge = ('<path d="M300 192 Q500 150 700 192" fill="none" stroke="#c8343f" stroke-width="10"/>'
+              '<path d="M300 176 Q500 134 700 176" fill="none" stroke="#e0505a" stroke-width="5"/>'
+              + "".join('<rect x="%d" y="%d" width="4" height="16" fill="#e0505a"/>' % (x, int(176 - 42 * (1 - ((x - 500) / 200) ** 2))) for x in range(312, 700, 24)))
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#1f2252"/>' + hills + "".join(houses) + ball + river + bridge)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
