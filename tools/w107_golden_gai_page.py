@@ -31,6 +31,7 @@ What it does (idempotent):
   2. Makes public/images/golden-gai-card-680.webp (680x340 title card) for the /blog card.
   3. Adds a card to public/blog.html, after the Fukuoka yatai card.
   4. Adds the page to public/sitemap.xml.
+  6. Adds a "Night out" card with the short rules to the Shinjuku Pocket Guide's Find tab (marker id="ggNight").
   5. Adds a link to this page in the Shinjuku Station guide, just before its "Car rental" section (marker ps-gg-link).
 Aborts without writing anything if an expected anchor is missing.
 """
@@ -552,7 +553,11 @@ CTA = """<div class="cta-box">
 
 # the food tour partner's Shinjuku tours (owner, 1 Dec 2026: the partner's evening tour covers Omoide Yokocho, Kabukicho
 # and Golden Gai), the same two photo cards as the Shinjuku Station guide (tools/arigato_row.py)
-TOURS_BOX = __import__("arigato_row").box("arigato-" + SLUG, "Food and drink tours in Shinjuku", __import__("arigato_row").SHINJUKU_CARDS)
+TOURS_BOX = (__import__("arigato_row").box("arigato-" + SLUG, "Food and drink tours in Shinjuku", __import__("arigato_row").SHINJUKU_CARDS) + "\n"
+             # more evening tours from the partner's tour sheet (owner, 1 Dec 2026): one quiet row, its own Sub ID
+             + __import__("arigato_row").row("arigato-" + SLUG + "-more", "More evening tours",
+                                             [("Sake, cocktail and whisky tour (evening)", "tokyo-luxury-whiskey-cocktail"),
+                                              ("Golden Gai tour in Spanish", "golden-gai-spanish")]))
 
 
 def _card(title, text, slug, tag):
@@ -742,7 +747,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("arigato-" + SLUG, "airalo-" + SLUG):
+for _pid in ("arigato-" + SLUG, "arigato-" + SLUG + "-more", "airalo-" + SLUG):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 PUB = os.path.join(ROOT, "public")
@@ -840,6 +845,28 @@ if "ps-gg-link" not in sj:
              'covers the two old alleys, the house rules and seat charges, and the touts to avoid.</p>\n\n') % SLUG
     sj_new = sj[:_h[0].start()] + _link + sj[_h[0].start():]
 
+# ---- a "Night out" card in the Shinjuku Pocket Guide's Find tab, before the trip planner card (owner, 1 Dec 2026):
+#      the short rules offline, from the same official sources; a <details> card, so it needs no script
+#      (marker id="ggNight")
+PK = os.path.join(PUB, "shinjuku-pocket.html")
+pk = open(PK, encoding="utf-8").read()
+pk_new = pk
+if 'id="ggNight"' not in pk:
+    if pk.count("<!-- ps-pg-plan -->") != 1:
+        die("Shinjuku Pocket Guide: the planner card anchor was not found once")
+    _night = ('<details class="card" id="ggNight" style="margin:14px 0 4px"><summary style="cursor:pointer;font-weight:800;font-size:1.02rem">'
+              '&#127982; Night out: Golden Gai and Omoide Yokocho</summary>'
+              '<ul style="margin:10px 0 0 1.1rem;padding:0;font-size:.95rem;line-height:1.5">'
+              '<li><b>Golden Gai:</b> about 5 min on foot from the East Exit side, in Kabukicho 1-chome. Most bars open around 20:00.</li>'
+              '<li><b>Omoide Yokocho:</b> by the West Exit, about 2 min on foot.</li>'
+              '<li><b>Ask first:</b> most Golden Gai bars add a seat or snack charge on top of drinks; some Omoide Yokocho shops have a table charge, a one-drink-one-dish rule or a time limit.</li>'
+              '<li><b>Bring cash</b>, go in a small group, and ask before you sit down.</li>'
+              '<li><b>No smoking or drinking in the alleys.</b> Photos there need the associations&rsquo; permission.</li>'
+              '<li><b>Never follow a street tout.</b> In trouble: <a href="tel:110">110</a> (English available); not an emergency: <a href="tel:%239110">#9110</a>.</li>'
+              '</ul><p style="margin:10px 0 0;font-size:.85rem;color:#555">From GO TOKYO, the alleys&rsquo; associations and the Tokyo police, checked 1 Dec 2026. '
+              '<a href="/blog/__SLUG__?src=pk_shinjuku">The full guide</a> (needs internet).</p></details>\n').replace("__SLUG__", SLUG)
+    pk_new = pk.replace("<!-- ps-pg-plan -->", _night + "<!-- ps-pg-plan -->", 1)
+
 # ---- write (all checks passed)
 changed = []
 _n = make_card_img(write=True)
@@ -855,6 +882,9 @@ if bl_new != bl:
 if sj_new != sj:
     open(SJ, "w", encoding="utf-8").write(sj_new)
     changed.append("shinjuku-station-guide.html (link to this page)")
+if pk_new != pk:
+    open(PK, "w", encoding="utf-8").write(pk_new)
+    changed.append("shinjuku-pocket.html (Night out card)")
 if sm != orig:
     open(SITEMAP, "w", encoding="utf-8").write(sm)
     changed.append("sitemap.xml")
