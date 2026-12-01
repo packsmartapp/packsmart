@@ -50,6 +50,12 @@ OSAKA_CARDS = [("osaka-dontonbori-day-tour", "/images/osaka-dotonbori-takoyaki-8
                 "A plate of kushikatsu, fried skewers of prawn, meat and vegetables",
                 "Shinsekai street food tour", "Evening, with a local guide: kushikatsu and more in Shinsekai")]
 
+# Umeda, for the Osaka Station guide (owner, 1 Dec 2026): the beer flight from the partner's kit, no faces, no brand.
+UMEDA_CARDS = [("umeda-craft-beer-tour", "/images/osaka-umeda-beer-flight-800.webp",
+                "A flight of three craft beers with nuts and a small plate, city lights behind",
+                "Umeda craft beer tour", "Evening, with a local guide: craft beer and bars around Umeda"),
+               OSAKA_CARDS[0]]
+
 # Kyoto (owner, 1 Dec 2026): photos from the partner's kit, food only, no faces.
 KYOTO_CARDS = [("kyoto-gion-night-tour", "/images/kyoto-gion-sashimi-800.webp",
                 "Sashimi on a bamboo mat with a shiso leaf and a small yellow chrysanthemum",

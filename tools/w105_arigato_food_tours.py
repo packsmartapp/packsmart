@@ -20,7 +20,7 @@ already there is left as it is) and asserting (aborts without writing if a headi
 Run after the page generators and w93, before w97 and w72:  python3 tools/w105_arigato_food_tours.py
 
 Changed 1 Dec 2026 (owner: the partner's placements everywhere in Kyoto, Osaka and Hiroshima): on the Kyoto Station guide,
-the Kyoto travel guide and the Osaka travel guide the row becomes a photo box (tools/arigato_row.py box(): the Gion and
+the Kyoto travel guide and the Osaka travel guide the row becomes a photo box (tools/arigato_row.py box(); also the Osaka Station guide: Umeda craft beer and Dotonbori; the Gion and
 Pontocho cards, the Dotonbori and Shinsekai cards; a page's other tours stay as a short row under it, placement
 arigato-<page>-more); an older row with the same placement is replaced. New: a row on the Kansai Airport guide, and a
 "Food tours (partner link)" line at the end of the Find tab of the Kyoto, Osaka and Miyajima Pocket Guides, before the
@@ -32,7 +32,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from arigato_row import row, box, url, KYOTO_CARDS, OSAKA_CARDS  # noqa: E402
+from arigato_row import row, box, url, KYOTO_CARDS, OSAKA_CARDS, UMEDA_CARDS  # noqa: E402
 
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
@@ -49,8 +49,7 @@ PAGES = [
     ("kyoto-station-guide", "Leaving Kyoto by train or bus", "Kyoto food tours", [], KYOTO_CARDS),
     ("kyoto-travel-guide", "Getting to and around Kyoto", "Eat and drink with a guide in Kyoto",
      [("Sake brewery tour (daytime)", "kyoto-sake-brewery"), ("Matcha green tea tour (daytime)", "kyoto-matcha-tour")], KYOTO_CARDS),
-    ("osaka-station-guide", "Leaving Osaka by train", "An evening in Umeda",
-     [("Craft beer and bar hopping tour (evening)", "umeda-craft-beer-tour")], None),
+    ("osaka-station-guide", "Leaving Osaka by train", "Food and drink tours from Umeda", [], UMEDA_CARDS),
     ("osaka-travel-guide", "Getting to and around Osaka", "Eat Osaka with a guide",
      [("Absolute Osaka food tour (evening)", "osaka-night-tour")], OSAKA_CARDS),
     ("kansai-airport-guide", "Sending your suitcase to your hotel", "Food tours in Osaka and Kyoto",
