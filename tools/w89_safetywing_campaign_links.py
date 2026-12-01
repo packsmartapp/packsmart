@@ -29,7 +29,7 @@ PAGES = {   # page -> campaign name, as created in the dashboard
 JAPAN_GUIDES = ["japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide",
                 "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
                 "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide", "sapporo-station-guide",
-                "hiroshima-station-guide", "hiroshima-peace-park", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide",
+                "hiroshima-station-guide", "hiroshima-peace-park", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide",
                 "osaka-to-fukuoka", "fukuoka-yatai", "nagasaki-day-trip", "beppu-hells", "golden-gai-omoide-yokocho", "cost-of-living-japan"]
 for _slug in JAPAN_GUIDES:
     PAGES.setdefault(_slug, "ari---blog---japan-guides---dec-2026")

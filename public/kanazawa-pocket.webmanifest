@@ -1,0 +1,31 @@
+{
+  "name": "Kanazawa Station Pocket Guide",
+  "short_name": "Kanazawa",
+  "description": "A simple Kanazawa Station helper that works offline: which exit, lockers, the Loop Bus, Kenrokuen, Higashi Chaya and the trains.",
+  "start_url": "/kanazawa-pocket",
+  "scope": "/kanazawa-pocket",
+  "display": "standalone",
+  "background_color": "#b8862b",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/kanazawa-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/kanazawa-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/kanazawa-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

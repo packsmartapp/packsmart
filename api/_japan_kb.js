@@ -3072,6 +3072,574 @@ export default [
 "u": []
 },
 {
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources",
+"x": "How this note was made: written 1 Dec 2026 for the Kanazawa Station guide article and its Pocket Guide. Every fact\nbelow was read on 1 Dec 2026 from an official or primary source: JR West (passes, tickets, luggage rules, the Tsuruga\ntransfer page), JR East's timetable site (jreast-timetable.jp, the December 2026 timetables), the Japan Rail Pass site of\nthe JR Group, Kanazawa City Tourism Association (visitkanazawa.jp), Ishikawa Prefecture's Kanazawa Castle and Kenrokuen\nGarden Management Office (shiro-niwa.pref.ishikawa.lg.jp), the Kenrokuen Tourism Association (kenrokuen.or.jp),\nKanazawa City (its Yasue Gold Leaf Museum and its emergency clinic pages), Kanazawa Hyakubangai (the station shopping\ncentre company), IR Ishikawa Railway, Komatsu Airport, Nohi Bus, Omicho Market's own site and JNTO. Japanese pages are\ntranslated faithfully. Where two official sources disagree, both are given. Hokuriku Railroad (Hokutetsu, the bus\noperator), JR West's station pages (JR Odekake), JR East's English site and Ishikawa Prefectural Police could not be\nread; see the last section. National basics (Japan Visitor Hotline 050-3816-2787, Seven Bank and Japan Post Bank card\nrules, 110 and 119) are in `japan-basics-sources.md`, `japan-health-sources.md` and `station-atm-exits-sources.md` and\nare only pointed to here.",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa: Hokuriku Shinkansen from Tokyo (JR East timetable for December 2026)",
+"x": "- Down trains from Tokyo Station on the Hokuriku Shinkansen, weekday timetable \"2612\" (December 2026). Train codes on\n  the page: \"か=かがやき\" (Kagayaki), \"は=はくたか\" (Hakutaka), \"あ=あさま\" (Asama, to Nagano only); destination\n  \"無印=金沢\" (no mark = Kanazawa), \"敦=敦賀\" (Tsuruga); \"◆=運転日注意\" (check running days). Counted from the\n  weekday page: Kagayaki that run every day without the ◆ mark: 9 to Tsuruga and 1 to Kanazawa; Hakutaka without ◆: 7\n  to Kanazawa and 5 to Tsuruga; plus 18 Kagayaki and 8 Hakutaka marked ◆ (run on set days only). Asama terminate at\n  Nagano and do not reach Kanazawa. (Source: JR East, Tokyo Station Hokuriku Shinkansen timetable, weekdays,\n  https://www.jreast-timetable.jp/2612/timetable/tt1039/1039060.html , read 1 Dec 2026; weekend/holiday page\n  https://www.jreast-timetable.jp/2612/timetable/tt1039/1039061.html , read 1 Dec 2026)",
+"u": [
+"https://www.jreast-timetable.jp/2612/timetable/tt1039/1039060.html",
+"https://www.jreast-timetable.jp/2612/timetable/tt1039/1039061.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa: Hokuriku Shinkansen from Tokyo (JR East timetable for December 2026)",
+"x": "- Journey times read from JR East's train pages (December 2026 timetable):\n  - Kagayaki 501: Tokyo 06:16 (track 22), Ueno, Omiya, Nagano, Toyama, Kanazawa arr. 08:43 (track 13), then Komatsu,\n    Fukui, Echizen-Takefu, Tsuruga arr. 09:34. That is 2 h 27 min Tokyo to Kanazawa. Equipment line: \"全車指定席\"\n    (all seats reserved), \"普通車全車指定席\" (all ordinary-car seats reserved), Green Car, GranClass. (Source: JR East,\n    https://www.jreast-timetable.jp/2612/train/095/098471.html , read 1 Dec 2026)\n  - Hakutaka 551: Tokyo 06:28, stopping at Ueno, Omiya, Takasaki, Karuizawa, Sakudaira, Ueda, Nagano, Iiyama,\n    Joetsu-Myoko, Itoigawa, Kurobe-Unazukionsen, Toyama, Shin-Takaoka; Kanazawa arr. 09:32 (track 13). That is 3 h 04\n    min. Equipment line: \"普通車一部指定席\" (ordinary cars partly reserved, so non-reserved cars exist). (Source: JR\n    East, https://www.jreast-timetable.jp/2612/train/035/038631.html , read 1 Dec 2026)\n  - Last daily train Tokyo to Kanazawa on the weekday page: Kagayaki 519, Tokyo 21:04 (track 22), Kanazawa arr. 23:30\n    (track 14); all seats reserved. (Source: JR East,\n    https://www.jreast-timetable.jp/2612/train/035/038721.html , read 1 Dec 2026)",
+"u": [
+"https://www.jreast-timetable.jp/2612/train/095/098471.html",
+"https://www.jreast-timetable.jp/2612/train/035/038631.html",
+"https://www.jreast-timetable.jp/2612/train/035/038721.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa: Hokuriku Shinkansen from Tokyo (JR East timetable for December 2026)",
+"x": "- Kanazawa City Tourism Association, \"Getting to Kanazawa\": \"Tokyo Station --- 2 h 30 min (Hokuriku Shinkansen bullet\n  train) --- Kanazawa Station\"; Narita Airport to Tokyo Station \"50 min–1h (Keisei Skyliner Express, Narita Express\n  (NEX) or Express Bus)\"; Haneda Airport to Tokyo Station \"30 min (Train, Monorail, bus)\". By plane: \"Haneda Airport ---\n  1 h (ANA / JAL) --- Komatsu Airport --- 40 min (Airport Express Bus) --- Kanazawa Station\". (Source: Kanazawa City\n  Tourism Association, https://visitkanazawa.jp/en/getting-to-kanazawa , read 1 Dec 2026)\n- The association's Shinkansen page: \"If you are coming from the Tokyo area, you can travel from Tokyo to Kanazawa in\n  just 2 hours 27 minutes.\" (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/kanazawa-101/detail_416.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-to-kanazawa",
+"https://visitkanazawa.jp/en/kanazawa-101/detail_416.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa: Hokuriku Shinkansen from Tokyo (JR East timetable for December 2026)",
+"x": "- All-reserved trains: JR West's table \"Trains with all reserved seats\" lists \"Hokuriku Shinkansen KAGAYAKI Tsuruga -\n  Tokyo\", \"THUNDERBIRD Osaka - Tsuruga\" and \"SHIRASAGI Maibara - Tsuruga\" among trains with all reserved seats: \"For\n  reserved seating, ensure you book your seats before boarding the train.\" (Source: JR West, PDF\n  https://www.westjr.co.jp/global/en/ticket/pass/pdf/Reserved_seats_en.pdf (image PDF, read visually), read 1 Dec 2026)\n- JNTO (already in the basics note): Kagayaki \"don't offer non-reserved seats, so seat reservations are mandatory\".\n  JNTO's Kanazawa page: \"about 2 hours 30 minutes on the Hokuriku Shinkansen from Tokyo Staion [sic], which stops at\n  Nagano and Toyama stations\". (Source: JNTO,\n  https://www.japan.travel/en/destinations/hokuriku-shinetsu/ishikawa/kanazawa-and-around/ , read 1 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/global/en/ticket/pass/pdf/Reserved_seats_en.pdf",
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/ishikawa/kanazawa-and-around/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa from Kyoto, Osaka and Nagoya (change at Tsuruga since 16 March 2024)",
+"x": "- \"From 16 th of March 2024, passengers who go to Kyoto/Osaka from Kanazawa and vice versa, need to change trains at\n  Tsuruga. Kanazawa and Tsuruga: by Hokuriku Shinkansen. Tsuruga - Kyoto/Osaka: Thunderbird Express (reservation\n  necessary) or local train.\" \"From Osaka, the Thunderbird and Hokuriku Shinkansen trains will take you from Osaka to\n  Kanazawa in just 2 hours 09 minutes.\" (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/kanazawa-101/detail_416.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/kanazawa-101/detail_416.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa from Kyoto, Osaka and Nagoya (change at Tsuruga since 16 March 2024)",
+"x": "- Leg times on \"Getting to Kanazawa\": Osaka Station \"1h20min (Limited Express Thunderbird)\" to Tsuruga, then \"40min\n  (Hokuriku Shinkansen)\" to Kanazawa; Kyoto Station \"45min (Thunder-Bird JR Express Train)\" to Tsuruga, then \"1h\n  (Hokuriku Shinkansen)\" to Kanazawa (the page gives 40 min and 1 h for the same Tsuruga - Kanazawa leg; see the last\n  section). Nagoya: \"Nagoya Station --- 30 min (Tokaido-Sanyo Shinkansen) --- Maibara Station --- 2 h (Shirasagi JR\n  Express Train) --- Tsuruga Station --- 40min (Hokuriku Shinkansen) --- Kanazawa Station\". Express bus: Osaka \"6\n  hours\", Kyoto \"4h30min\", Nagoya \"3h50min\". (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/getting-to-kanazawa , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-to-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa from Kyoto, Osaka and Nagoya (change at Tsuruga since 16 March 2024)",
+"x": "- JNTO: \"Take the Thunderbird Limited Express train to Tsuruga, then transfer to the Hokuriku Shinkansen. Total travel\n  time is about 2 hours.\" (Source: JNTO,\n  https://www.japan.travel/en/destinations/hokuriku-shinetsu/ishikawa/kanazawa-and-around/ , read 1 Dec 2026)\n- Changing at Tsuruga (JR West): there is a Shinkansen/limited express transfer gate. \"Paper tickets only: Insert all\n  tickets into the automatic ticket gate at the same time. *See the station staff when using 4 or more tickets.\" \"IC\n  card only (Including mobile passes) *Not available for some sections. Touch to pass through.\" \"Tickets purchased from\n  train crew: Use of the automatic ticket gate is not possible. See the station staff to pass through the gate.\" The\n  page has a station map and a transfer video. (Source: JR West, https://www.westjr.co.jp/global/en/howto/tsuruga_change/\n  , read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/ishikawa/kanazawa-and-around/",
+"https://www.westjr.co.jp/global/en/howto/tsuruga_change/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa from Kyoto, Osaka and Nagoya (change at Tsuruga since 16 March 2024)",
+"x": "- Shirasagi: JR West's all-reserved table gives its main section as \"Maibara - Tsuruga\". The Kenrokuen Tourism\n  Association's access page (translated): \"From the Tokyo area take the Hokuriku Shinkansen, from Kansai the limited\n  express Thunderbird, from the Tokai area the limited express Shirasagi.\" (Sources: JR West PDF above; Kenrokuen\n  Tourism Association, https://kenrokuen.or.jp/access/ , read 1 Dec 2026)",
+"u": [
+"https://kenrokuen.or.jp/access/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Rail passes and tickets for Kanazawa (JR West, Japan Rail Pass, read 1 Dec 2026)",
+"x": "- Japan Rail Pass: covers \"All JR Group Railways-Shinkansen ... (except any reserved or non-reserved seat on \"NOZOMI\"\n  and \"MIZUHO\" trains)\". Kagayaki and Hakutaka are not excluded. \"When using a Gran Class car on the Tokaido, Hokkaido,\n  Joetsu or Hokuriku Shinkansen Lines, the limited express fee and Gran Class fee must be additionally paid.\" IR Ishikawa\n  Railway is covered only \"between Kanazawa and Tsubata ... must encompass the full segment between these two stations.\n  Travel is not covered if you disembark at any station on the IR Ishikawa Railway line, within or outside the segment\n  (excluding Kanazawa or Tsubata).\" Local JR Bus lines are covered (\"excluding some local lines\"); \"The PASS is not\n  valid for travel on express bus routes operated by JR Bus.\" The pass \"cannot be used for \"TRAIN DESK\" cars on the\n  Tōhoku, Hokkaido, Jōetsu, and Hokuriku Shinkansen lines\". Prices are in `japan-prices-sources.md` (7-day ordinary\n  50,000 yen online). (Source: Japan Rail Pass, https://japanrailpass.net/en/about_jrp/route/ and\n  https://japanrailpass.net/en/about_jrp/vehicle/ , read 1 Dec 2026)",
+"u": [
+"https://japanrailpass.net/en/about_jrp/route/",
+"https://japanrailpass.net/en/about_jrp/vehicle/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Rail passes and tickets for Kanazawa (JR West, Japan Rail Pass, read 1 Dec 2026)",
+"x": "- Hokuriku Arch Pass (JR West, \"Other Rail Passes\"): 7-day, adult (12+) 35,000 yen, child (6-11) 17,500 yen. \"Get\n  unlimited rides from Kansai area to Toyama, Ishikawa, and Fukui!\" Valid: \"Reserved seats on HOKURIKU SHINKANSEN\n  (Tsuruga⇔Tokyo)\"; \"Reserved seats on Limited Express Trains. HARUKA, THUNDERBIRD, etc.\"; \"Special Rapid Services,\n  Rapid Services, and Local trains on JR-WEST and JR-EAST JR Lines\"; \"Tokyo Monorail lines\"; IR Ishikawa Kanazawa -\n  Tsubata (full segment only, as above), Ainokaze Toyama Toyama - Takaoka, Hapi-Line Fukui Echizen-Hanandō - Fukui.\n  \"Trains below cannot be used! Bullet Train \"TOKAIDO SHINKANSEN\" (Shin-Osaka⇔Tokyo); Bullet Train \"SANYO SHINKANSEN\"\n  (Shin-Osaka⇔Hakata)\". Green Car and GranClass need separate tickets. Eligibility: a passport \"issued by a foreign\n  government\", entering as \"短期滞在 (Temporary Visitor)\"; Japanese nationals cannot use it. Online purchase via\n  JR-WEST ONLINE TRAIN RESERVATION, \"from one month before boarding (starting at 10:00 am (JST) on the same day of the\n  preceding month)\"; \"Product sales prices are set according to the date of purchase\". (Source: JR West,\n  https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/ , read 1 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Rail passes and tickets for Kanazawa (JR West, Japan Rail Pass, read 1 Dec 2026)",
+"x": "- JR West's bus guide via the tourism association: on JR (West Japan JR) Bus in Kanazawa, \"JR PASS (JAPAN RAIL PASS,\n  JR-WEST RAIL PASS, Kansai-Hokuriku Area Pass)\" are accepted; \"The Hokuriku Arch Pass & Takayama-Hokuriku Area Pass\n  CANNOT be used\". (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/kanazawa-101/detail_643.html , read 1 Dec 2026)\n- Kansai-Hokuriku Area Pass: 7-day 19,000 yen (child 9,500). Reserved seats on the Hokuriku Shinkansen \"Tsuruga⇔\n  Joetsu-Myoko\", the Sanyo Shinkansen \"Shin-Osaka⇔Okayama\" and limited expresses \"HARUKA, THUNDERBIRD, KONOTORI, etc.\";\n  not valid Joetsu-Myoko to Tokyo or on the Tokaido Shinkansen. (Source: JR West,\n  https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hokuriku/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/kanazawa-101/detail_643.html",
+"https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hokuriku/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Rail passes and tickets for Kanazawa (JR West, Japan Rail Pass, read 1 Dec 2026)",
+"x": "- Hokuriku Area Pass: 4-day 7,000 yen (child 3,500), \"unlimited rides only in Toyama, Ishikawa, and Fukui\";\n  \"Non-reserved seats on Bullet Train \"HOKURIKU SHINKANSEN\" (Tsuruga⇔Kurobe-Unazukionsen)\" and non-reserved seats on\n  limited expresses; \"Non-reserved seating is not available on trains with exclusively reserved seats.\" (Source: JR\n  West, https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/hokuriku/ , read 1 Dec 2026)\n- HOKURIKU One-way Ticket (JR West discounted one-way for foreign visitors, Thunderbird plus Hokuriku Shinkansen\n  Tsuruga - Toyama): Osaka City to Kanazawa 8,000 yen (child 4,000); Kyoto City to Kanazawa 6,500 yen (child 3,250).\n  Same eligibility as the passes. (Source: JR West,\n  https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/ , read 1 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/hokuriku/",
+"https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Large luggage on the Shinkansen (JR West, read 1 Dec 2026)",
+"x": "- JR West's luggage page sets the 160 to 250 cm rule for \"Tokaido, Sanyo, Kyushu, and Nishi Kyushu Shinkansen\": \"Baggage\n  with total dimensions (A+B+C) of between 160 and 250 cm requires a reservation\"; over 250 cm \"Not allowed\";\n  \"Passengers traveling with oversized baggage without a reservation will be charged a baggage fee (1,000 yen,\n  including tax).\" The page does not mention the Hokuriku Shinkansen. Do not apply this rule to Kanazawa trains in our\n  copy; see the last section. (Source: JR West,\n  https://www.westjr.co.jp/travel-information/en/train-usage-guide/luggage/ , read 1 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/train-usage-guide/luggage/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station: exits, the drum gate and the platforms (Kanazawa City Tourism Association, JR East, read 1 Dec 2026)",
+"x": "- Exits as named by the tourism association: \"Kenrokuen Exit (East Exit)\" and \"Kanazawa Port Exit (West Exit)\". Taxi\n  stands: East Exit \"Located under a covered roof to the right as you exit. Use this stand for all major historic\n  areas\"; West Exit \"Best for the Ishikawa Prefectural Government Office, Kanazawa Port Cruise Terminal, Ikiiki Fish\n  Market, and the Ono and Kanaiwa districts.\" (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/getting-around-kanazawa , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-around-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station: exits, the drum gate and the platforms (Kanazawa City Tourism Association, JR East, read 1 Dec 2026)",
+"x": "- \"The \"Motenashi Dome\" at the Kenrokuen exit of Kanazawa Station was designed with the concept of \"hospitality,\"\n  symbolizing offering an umbrella to travelers arriving at the station in a region known for its frequent rain and\n  snow.\" The \"Tsuzumi-mon\" Gate is \"inspired by the tsuzumi drums used in Kanazawa's traditional Noh theater. Standing\n  at 13.7 meters tall\". \"From sunset to midnight, the \"Tsuzumi-mon\" Gate is illuminated. Every hour, on the hour, for 2\n  minutes, it lights up in colors representing the five traditional Kaga colors\", a different colour each weekday; \"On\n  weekends and holidays, all five colors are displayed for 2 minutes each.\" Barrier-free: tactile paving, step-free\n  inside, wheelchair-accessible elevator, accessible restroom. Address \"1-1 Kino-shimbo-machi, Kanazawa\". (Source:\n  Kanazawa City Tourism Association, https://visitkanazawa.jp/en/attractions/detail_10050.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10050.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station: exits, the drum gate and the platforms (Kanazawa City Tourism Association, JR East, read 1 Dec 2026)",
+"x": "- Shinkansen tracks seen on JR East's December 2026 train pages for Kanazawa: arrivals from Tokyo on tracks 13 and 14\n  (Kagayaki 501 and Hakutaka 551 track 13, Kagayaki 519 track 14); departures for Tokyo from tracks 11 and 12\n  (Kagayaki 500 track 11, Hakutaka 552, Hakutaka 578 and Kagayaki 518 track 12). Tracks can change; follow the boards.\n  (Source: JR East train pages listed in \"First and last trains\" below, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station: exits, the drum gate and the platforms (Kanazawa City Tourism Association, JR East, read 1 Dec 2026)",
+"x": "- Other lines at the station: IR Ishikawa Railway (the former JR line, towards Komatsu, Kaga-Onsen and Daishoji to\n  the west, and Tsubata, Kurikara to the east), ticket office \"窓口営業時間 7:00 ～ 20:00\"; connecting buses listed by\n  IR Ishikawa: Hokutetsu group buses, Kanazawa Flat Bus (Konohana route), Kaetsuno Bus (to Inami), West Japan JR Bus.\n  Example fares from Kanazawa (adult): Nishi-Kanazawa 220 yen, Komatsu 580 yen, Kaga-Onsen 880 yen (\"2026年3月16日改定\").\n  Enquiries \"金沢駅 TEL：0570-055-521（9：30～17：00）\". (Source: IR Ishikawa Railway,\n  https://www.ishikawa-railway.jp/station/kanazawa/?ctg=info , read 1 Dec 2026)",
+"u": [
+"https://www.ishikawa-railway.jp/station/kanazawa/?ctg=info"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station: exits, the drum gate and the platforms (Kanazawa City Tourism Association, JR East, read 1 Dec 2026)",
+"x": "- The Hokuriku Railroad Asanogawa Line has its \"Hokuriku Railroad Kanazawa Station (Asanogawa Line)\" next to the JR\n  station (on the tourism association's printed map). (Source: Kanazawa City Tourism Association map PDF,\n  https://visitkanazawa.jp/lsc/upfile/pamphlet/0000/0116/116_201_file.pdf , read 1 Dec 2026; labels only)",
+"u": [
+"https://visitkanazawa.jp/lsc/upfile/pamphlet/0000/0116/116_201_file.pdf"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station Tourist Information Center (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- \"The tourist information center located inside JR Kanazawa station provides visitors with a variety of information,\n  mainly on tourist attractions, transportation, shopping, hotels and restaurants in Kanazawa City\", plus how to reach\n  Kaga, Noto, Takayama, Shirakawa-go, Tokyo and Kyoto. \"*While assistance is provided in English, city maps and leaflets\n  are available in various languages.\" It \"arranges a same-day baggage delivery service to accommodation and sells\n  one-day passes for unlimited bus travel\". Address \"1-1 Kino-shimbo-machi, (inside JR Kanazawa Station)\"; hours\n  \"8:30–20:00, KGGN service 8:30–19:00 (Open year around)\"; phone 076-232-6200. (Source: Kanazawa City Tourism\n  Association, https://visitkanazawa.jp/en/tourist-center/detail_10053.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_10053.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station Tourist Information Center (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- The association's etiquette page lists it as \"Kanazawa Station Tourist Information Center (8:30-20:00, open 365\n  days) Tel. 076-232-6200 (English assistance and Wi-Fi available)\" and \"Kanazawa Central Tourist Information Center\n  (10:00–21:00, open 365 days) Tel. 076-254-5020\". (Source: https://visitkanazawa.jp/en/know-before-you-go/detail_278.html\n  , read 1 Dec 2026)\n- Free rubber boots in snow: \"The Kanazawa Tourist Information Center, located inside the station, offers free rubber\n  boot rentals that anyone can use. Men's boots are available in sizes 24.5cm to 29cm and women's in sizes 21.5cm to\n  26cm.\" (Source: Kanazawa City Tourism Association, winter guide,\n  https://visitkanazawa.jp/en/kanazawa-101/detail_80.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/know-before-you-go/detail_278.html",
+"https://visitkanazawa.jp/en/kanazawa-101/detail_80.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Station Tourist Information Center (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Kanazawa Central Tourist Information Center (in town, near Oyama Jinja Shrine): \"4-1 Minami-cho\"; \"10:00–21:00\";\n  \"Open 365 days a year\"; phone 076-254-5020; \"baggage storage and delivery services, the sale of the Kanazawa city ONE\n  DAY PASS (for bus service), and free rental of umbrellas, rain boots, and wheelchairs\"; free Wi-Fi, phone charging,\n  restrooms and nursing facilities; \"About 3 minutes by foot from the Minami-cho・Oyama Jinja Shrine bus stop (No.RL13\n  or LL2)\". (Source: https://visitkanazawa.jp/en/tourist-center/detail_50571.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_50571.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Lockers, left luggage and same-day delivery to your hotel (Kanazawa City Tourism Association, Kanazawa Hyakubangai, read 1 Dec 2026)",
+"x": "- \"A total of 892 coin lockers are available at 5 locations inside Kanazawa Station and the Kanazawa Hyakubangai \"Anto\"\n  and \"Rinto\" shopping areas.\" Locker A (88), 24 hours, \"Anto\" East Entrance next to the left luggage counter; B (369),\n  24 hours, \"Anto\" West Entrance; C (344), 24 hours, south side of Anto (East–West Pedestrian Passage); D (36), 8:30 AM\n  - 10:00 PM, inside \"Anto\" next to Yamato Transport; F (55), 5:30 AM - 10:00 PM, inside \"Rinto\" next to Nippon Travel\n  Agency. \"Fees (per day): Small: 500yen / Medium: 700yen / Large: 1,000yen / Extra Large: 1,100yen\". \"Payment: Cash &\n  major Japanese transportation IC cards such as Suica, ICOCA\". (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/tourist-center/detail_52381.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_52381.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Lockers, left luggage and same-day delivery to your hotel (Kanazawa City Tourism Association, Kanazawa Hyakubangai, read 1 Dec 2026)",
+"x": "- Staffed left luggage counter: \"useful for oversized baggage that does not fit in a coin locker or when the coin\n  lockers are full\"; also bicycles, golf bags, ski equipment, strollers, wheelchairs. \"Hours: 9:30AM–7:00PM\";\n  \"Location: \"Anto\" East Entrance (near the JR Ticket Office)\"; \"Items that fit in a locker: 600yen Oversized items:\n  1,200yen\" per day; \"Reservation: Not available\". (Same source.) Kanazawa Hyakubangai gives the same counter\n  (\"手荷物預かり所\", Anto East Gate) as 9:30～19:30 (see the last section). (Source: Kanazawa Hyakubangai,\n  https://www.100bangai.co.jp/info/ , read 1 Dec 2026)",
+"u": [
+"https://www.100bangai.co.jp/info/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Lockers, left luggage and same-day delivery to your hotel (Kanazawa City Tourism Association, Kanazawa Hyakubangai, read 1 Dec 2026)",
+"x": "- Bookable storage at the station: a luggage-storage booking service at \"Nippon Travel Agency Tis Kanazawa Branch\n  (inside Rinto)\", \"10:00AM–5:00PM (final pickup time: 4:30PM)\", \"Closed: Thursdays\", \"1,000 yen per item\",\n  \"Reservation: Required\", online payment. (Source: https://visitkanazawa.jp/en/tourist-center/detail_52381.html , read\n  1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_52381.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Lockers, left luggage and same-day delivery to your hotel (Kanazawa City Tourism Association, Kanazawa Hyakubangai, read 1 Dec 2026)",
+"x": "- Same-day delivery to your hotel (\"Hands-Free Travel\"): \"send your baggage from Kanazawa Station to hotels and ryokans\n  within Kanazawa City, as well as to selected locations in the surrounding areas, with same-day delivery.\" Delivery\n  areas: \"Kanazawa City, Noto area, hot springs in the Kaga area and hotels and inns in Awara City, Fukui Prefecture\".\n  How: \"(1) Purchase a 'baggage delivery ticket' at the information counter at Kanazawa Station Tourist Information\n  Centre. Credit cards, transport IC cards and electronic money are accepted. (2) Fill in a request form and leave your\n  luggage at the \"Hands-Free Travel counter\" on the left-hand side of the same counter. (3) Receive your baggage at your\n  hotel in the same day.\" \"Unfortunately, delivery times cannot be specified.\" Not deliverable to places \"that do not\n  have a front desk, such as those that rent out an entire house\"; no valuables, fragile items or perishables. Groups\n  should consult \"at least 10 days in advance\". Acceptance cut-off times \"vary depending on the delivery area\" (given\n  in an image on the page, not read). Hours \"8:30-20:00\", \"open all year round\", phone 076-232-6200. \"*Delivery service\n  may be cancelled without notice due to road conditions caused by weather or events.\" The FAQ adds: \"Reservations are\n  not required\". No price is given on the page. (Sources: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/tourist-center/detail_52222.html and https://visitkanazawa.jp/en/faq/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_52222.html",
+"https://visitkanazawa.jp/en/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Cash, ATMs, Wi-Fi, toilets and other station services (Kanazawa Hyakubangai, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- ATMs in the station shopping centre (translated): \"館内3か所にATMコーナーがございます\" (ATM corners in 3 places).\n  In Anto: Seven Bank 7:00～22:00; Japan Post Bank (ゆうちょ銀行) \"金沢駅内郵便局横\" (next to the Kanazawa Station post\n  office) 8:00～21:00; also Hokkoku Bank 7:00～22:00, Kanazawa Shinkin 8:00～21:00, JA Bank 8:00～21:00, Hokuriku Bank\n  7:00～21:00, Hokuriku Rokin 8:00～21:00. In Anto West: Seven Bank inside the 7-Eleven Heart-in, 5:00～25:30. In Rinto:\n  Seven Bank in the souvenir corner (おみやげ処内), 7:00～21:00. (Source: Kanazawa Hyakubangai,\n  https://www.100bangai.co.jp/info/ , read 1 Dec 2026). Which machines take foreign cards: see the Seven Bank and Japan\n  Post Bank notes in `station-atm-exits-sources.md`.",
+"u": [
+"https://www.100bangai.co.jp/info/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Cash, ATMs, Wi-Fi, toilets and other station services (Kanazawa Hyakubangai, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Tourism association, \"Currency exchange\": at Kanazawa Station, \"Travelex: at Nippon Travel Agency Tis Kanazawa\n  (located facing the concourse)\"; \"ATM at Seven Eleven HatoinKanazawaekimae shop: located facing the concourse\"; \"ATM\n  at Japan Post Bank: in the shopping facility \"ANTO\"\". (Source: https://visitkanazawa.jp/en/tourist-center/detail_52384.html\n  , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_52384.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Cash, ATMs, Wi-Fi, toilets and other station services (Kanazawa Hyakubangai, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Information counters (Hyakubangai): Anto information counter 8:30～20:00; Rinto information counter 10:00～20:00;\n  wheelchairs lent at both. Multi-purpose toilets in 3 places: Anto, Anto West 3F, Rinto. Nursing rooms: Anto, Rinto,\n  Anto West 2F (women only). Smoking: none inside; outdoor smoking areas at the West Exit and at the East Exit\n  (\"石川県立音楽堂向かい\", opposite the Ishikawa Ongakudo concert hall). Free Wi-Fi in the building, \"SSID\n  100bangai_Free ※ご利用にはご登録が必要です\" (registration needed). Lost property for the shopping centre (not JR):\n  \"お忘れ物センター TEL：076-260-3710\". A post office (\"金沢駅内郵便局\") and a Yamato parcel counter are in Anto.\n  Shopping centre hours: \"ショッピング／8:30～20:00 お食事／11:00～22:00 ※一部店舗により異なります\" (shopping 8:30-20:00,\n  restaurants 11:00-22:00, some shops differ). (Source: Kanazawa Hyakubangai, https://www.100bangai.co.jp/info/ and\n  https://www.100bangai.co.jp/ , read 1 Dec 2026)",
+"u": [
+"https://www.100bangai.co.jp/info/",
+"https://www.100bangai.co.jp/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Cash, ATMs, Wi-Fi, toilets and other station services (Kanazawa Hyakubangai, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- City Wi-Fi: \"\"Kanazawa-Free Wi-Fi\" is available around the main tourist spots in Kanazawa (registration required)\";\n  the \"Japan Wi-Fi auto-connect\" app connects automatically. (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/tourist-center/detail_52385.html , read 1 Dec 2026)\n- SIM cards near the station (tourism association FAQ): \"Familymart Kanazawa Refare store\", \"Lawson Kanazawa Station\n  Kanazawa Port Exit Store\" and \"Travelex JAPAN Tis Kanazawa\". (Source: https://visitkanazawa.jp/en/faq/ , read 1 Dec\n  2026)",
+"u": [
+"https://visitkanazawa.jp/en/tourist-center/detail_52385.html",
+"https://visitkanazawa.jp/en/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Buses from the station: Loop Bus, one-day pass, IC cards (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Kanazawa Loop Bus: \"Flat rate of 220 yen for adults / 110 yen for children per ride\". Accepted: \"Cash\", \"Nationwide\n  Transportation IC Cards (Suica, PASMO,ICOCA, etc)\", \"Contactless Credit Cards\", \"One Day Pass\". Right Loop (RL):\n  \"Runs every 15 minutes from 8:30AM to 6:00 PM\", Kanazawa Station East Gate → Omicho Market → Higashi Chaya District →\n  Kenrokuen Garden/Kanazawa Castle → 21st Century Museum → Nagamachi Samurai District → Oyama Jinja Shrine → Omicho\n  Market → Kanazawa Station East Gate. Left Loop (LL): \"Runs every 20 minutes from 8:38AM to 5:58PM\", the reverse way\n  round via Katamachi and Nishi Chaya. (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/getting-around-kanazawa , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-around-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Buses from the station: Loop Bus, one-day pass, IC cards (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- The bus how-to page: RL \"Bus Color: Usually Red\", \"approx. from 8:30AM to 6:00PM\", \"Every 15 minutes\"; LL \"Usually\n  Green\", \"approx. from 8:30AM to 6:00PM\", \"Every 20 minutes\". \"Always check the route code (RL or LL) displayed on the\n  front of the bus.\" (Source: https://visitkanazawa.jp/en/kanazawa-101/detail_643.html , read 1 Dec 2026)\n- IC cards (official statement): \"Please note that nationwide IC cards (Suica, PASMO, ICOCA, etc.) CANNOT be used on\n  Hokutetsu Local Buses.\" Hokutetsu buses take \"Cash\", \"Credit Card (Touch)\", \"One-Day Pass\". The Loop Bus does take IC\n  cards (above). JR Bus (\"bright blue body\") takes IC cards, cash and the JR passes listed above; \"Credit Card\n  (Touch-payment) is NOT accepted on JR Buses\". \"When to pay: Pay when getting off the bus.\" \"Tap Twice: Using a credit\n  card (touch-payment)? Tap your card when boarding AND when getting off.\" (Same source.)",
+"u": [
+"https://visitkanazawa.jp/en/kanazawa-101/detail_643.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Buses from the station: Loop Bus, one-day pass, IC cards (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- How to ride: \"All buses are entered from the rear door and exited at the front after paying the fare.\" Cash: take a\n  numbered ticket on boarding, put the exact fare and the ticket in the fare box; \"You can change 1,000 yen bill. 5,000\n  yen bill and 10,000 yen bill cannot be changed on the bus.\" Contactless cards (Visa, Mastercard, JCB, American\n  Express, Diners Club, Discover, UnionPay) on the Loop Bus, Hokutetsu local buses and the Kanazawa Shopping Bus \"(runs\n  on weekends & holidays only)\". (Source: https://visitkanazawa.jp/en/getting-around-kanazawa , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-around-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Buses from the station: Loop Bus, one-day pass, IC cards (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- ONE DAY PASS: \"800 yen for adults / 400 yen for children (Valid only on the day of use)\". Sold at \"Kanazawa Station\n  Tourist Information Center\", \"Hokutetsu Group Information & Service Centers\", \"Major hotels in the city\", \"Hokutetsu\n  Ekimae Center (Kanazawa Station West Exit Bus Terminal)\". \"Tickets are not sold on board the buses\". Also a web\n  ticket on \"Norimasshi Kanazawa\", shown to the driver when getting off. Covers \"Kanazawa Loop Bus\", \"Local route buses\n  within the designated downtown area (operated by Hokuriku Railroad Group and West Japan JR Bus)\", \"Kanazawa Shopping\n  Bus\", \"Kanazawa Flat Bus\" and \"Designated sections of the Hokuriku Railroad Asanogawa Line and Ishikawa Line\".\n  \"Recommended\" if riding \"4 or more times\"; discounted admission at \"27 popular tourist attractions\". (Same source.)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Buses from the station: Loop Bus, one-day pass, IC cards (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Taxi estimates from Kanazawa Station: Omicho Market \"approx.7min. 800yen -\"; Kenrokuen Garden \"approx. 15min. 1,800yen\n  -\"; Higashi Chaya District \"approx. 11min. 1,600yen -\"; \"Late-night and early-morning rides are subject to additional\n  surcharges.\" (Same source.) The prefecture's Kenrokuen access page says \"Kanazawa Station (about 10 min.)\" by taxi.\n- Walking: \"Kanazawa Station ⇄ Omicho Market Approx. 15 minutes\"; \"Omicho Market ⇄ Kanazawa Castle (Otemon Gate)\n  Approx. 9 minutes\"; \"Kenrokuen Garden (Katsurazaka Gate) ⇄ Higashi Chaya District Approx. 20 minutes\". \"almost all\n  major sightseeing spots ... are concentrated within a 2-kilometer (1.2-mile) radius of Kanazawa Castle.\" (Same source.)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Buses from the station: Loop Bus, one-day pass, IC cards (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Bus stands at the East Exit: Omicho Market's own site: \"バスは金沢駅東口から6番〜9番の北鉄バスに乗車。または、まち\n  バスにご乗車ください。「武蔵ヶ辻」が最寄りのバス停です。\" (Take Hokutetsu buses from East Exit stands 6 to 9, or the\n  Machi Bus; the nearest stop is Musashigatsuji.) The Kenrokuen Tourism Association says the Loop Bus leaves from East\n  Exit \"６番のりば\" (stand 6). The Light-up Bus leaves from \"Kanazawa Station East Gate Bus Terminal #7\". (Sources:\n  Omicho Market, https://ohmicho-ichiba.com/ ; Kenrokuen Tourism Association, https://kenrokuen.or.jp/access/ ;\n  Kanazawa City Tourism Association, https://visitkanazawa.jp/en/kanazawa-101/detail_38.html ; all read 1 Dec 2026)\n- Hokutetsu phone line given by the prefecture: \"Hokuriku Tetsudo Telephone Service Center Phone 076-237-5115\n  (8:00～19:00)\". (Source: Ishikawa Prefecture, https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/access.html ,\n  read 1 Dec 2026)",
+"u": [
+"https://ohmicho-ichiba.com/",
+"https://kenrokuen.or.jp/access/",
+"https://visitkanazawa.jp/en/kanazawa-101/detail_38.html",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/access.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Light-up Bus (Saturday evenings) (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- \"Light-up bus operation dates and times (April 2026 - March 2027)\": \"Operates every Saturday *Does not run on January\n  2027\"; extra days \"May 3 (Sun./holiday), May 4 (Mon./holiday), Nov 22 (Sun.)\". \"19:00 (from Kanazawa Station) - 21:40\n  (from Kanazawa Station)\", \"every 20 minutes\"; \"The buses departing from Kanazawa Station after 21:00 stop at Kanazawa\n  Station\"; \"The last bus arrives at Kanazawa Station at 22:25.\" Route: East Gate stand #7, Musashigatsuji/Omicho,\n  Owari-cho, Hashiba-cho, Kenrokuen/Kanazawa Castle (Ishikawa-mon), and on to Korinbo and back. Fare \"Adult: 300 yen per\n  ride, Child: 150 yen\"; unlimited-ride pass \"Adult: 600 yen, Child: 300 yen\", not sold on board; \"The \"Hokutetsu ONE\n  DAY PASS\" is not valid for the Kanazawa Light-up Bus.\" Tsuzumi-mon gate lit \"sunset~24:00\". (Source: Kanazawa City\n  Tourism Association, https://visitkanazawa.jp/en/kanazawa-101/detail_38.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/kanazawa-101/detail_38.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Light-up Bus (Saturday evenings) (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- The Kenrokuen Tourism Association's access page says the Light-up Bus runs \"毎日\" (daily) every 15 minutes from 19:00\n  to 21:45; this conflicts with the tourism association's Saturday-only schedule and looks out of date. Use the\n  Saturday schedule. (Source: https://kenrokuen.or.jp/access/ , read 1 Dec 2026)",
+"u": [
+"https://kenrokuen.or.jp/access/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Opening hours (Japanese page, translated): \"開園日 年中無休\" (open every day); \"3月1日～10月15日 7:00～18:00 （最終\n  入園 17:30）\" (1 Mar to 15 Oct, 7:00-18:00, last entry 17:30); \"10月16日～2月末日 8:00～17:00 （最終入園 16:30）\" (16\n  Oct to end of Feb, 8:00-17:00, last entry 16:30). Night openings in cherry blossom and autumn leaf seasons are\n  announced on the news page. The English page gives the same hours without last entry. (Sources: Ishikawa Prefecture,\n  https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html and\n  https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/info.html , read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/info.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Admission: adults (18+) 320 yen, children (6 to 17) 100 yen; groups of 30+ 250 / 80 yen. Free (Japanese page): aged\n  65+ with an official ID showing age (\"公的機関が発行する運転免許証・保険証等\"; \"コピー可\", a copy is accepted); the\n  English page says \"Senior citizens over 65 years old ... With the presentation of the passport\". Disabled visitors with\n  a certificate and one carer free. \"Kenrokuen+1 Tickets\" (Kenrokuen plus one more cultural facility) 500 yen.\n  Payment: the Japanese page says cash or cards and e-money at the ticket window (JCB, VISA, MasterCard, American\n  Express, Diners, UnionPay; Suica, ICOCA, TOICA, PASMO, Kitaca, manaca, sugoca, nimoca; Edy, QUICPay, iD, WAON, nanaco,\n  PayPay); the English page still says \"※ Cash payments only.\" (see the last section). (Same sources.)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Free-admission days (Japanese page, translated): \"観桜期（３月下旬～４月上旬／７日間程度）\" (cherry blossom season, late\n  March to early April, about 7 days); \"百万石まつり（６月上旬頃／３日間）\" (Hyakumangoku Festival, early June, 3 days);\n  \"旧盆（８月１４～１６日）\" (14-16 Aug); \"文化の日（１１月３日）\" (Culture Day, 3 Nov); \"年末年始（１２月３１日～１月３日\n  ／４日間）\" (New Year, 31 Dec to 3 Jan, 4 days). \"詳細は各々実施期間の1週間程度前に、お知らせにてご案内します\" (details\n  announced about a week before each). Ishikawa residents enter free on Saturdays and Sundays with ID. (Source: Ishikawa\n  Prefecture, https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html , read 1 Dec 2026)\n- Culture Day 2026 notice: free opening on \"１１月３日（火・祝）\", \"午前８時～午後５時\". (Source: Ishikawa Prefecture PDF,\n  https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/10/bab7f76bb02d8a5538708f996af3b4e2.pdf\n  , read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/10/bab7f76bb02d8a5538708f996af3b4e2.pdf"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Early-morning free entry (Japanese page, translated): \"早朝開園（無料）\" (free early opening) at Kanazawa Castle Park\n  and Kenrokuen. At Kenrokuen only the \"蓮池門口・随身坂口\" (Renchi-mon and Zuishinzaka entrances) are open, and\n  visitors must leave 15 minutes before paid opening. 1-31 Mar 5:00-6:45 (last entry 6:30); 1 Apr - 31 Aug 4:00-6:45\n  (6:30); 1 Sep - 15 Oct 5:00-6:45 (6:30); 16-31 Oct 5:00-7:45 (7:30); 1 Nov - end Feb 6:00-7:45 (7:30). (Source:\n  Ishikawa Prefecture, https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html , section \"早朝開園について\",\n  read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Rules (translated): \"園内は禁煙です\" (no smoking); \"園内へのペットの持ち込みはできません\" (no pets); no two-wheelers;\n  \"兼六園の園路は玉砂利舗装で滑りやすいところもあります\" (gravel paths, some slippery). \"公園内での行為（撮影や各種\n  イベントの開催など）は事前に申請、許可が必要です\" (filming, events and similar activities in the park need prior\n  application and permission; this sits under \"use of park facilities\"). The Kenrokuen Tourism Association adds that\n  picnics on mats are not allowed (eat at the tea houses). (Sources: same prefecture page; Kenrokuen Tourism\n  Association FAQ, https://kenrokuen.or.jp/faq/ , read 1 Dec 2026)",
+"u": [
+"https://kenrokuen.or.jp/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Gates and buses (prefecture, English access page): from Kanazawa Station by bus to \"Kenroku-en shita\" for \"Kanazawa\n  Castle Park (Ishikawa-mon gate)/Kenroku-en (Katsurazaka gate)\"; to \"Hirosaka\" for \"Kanazawa Castle Park (Imori-zaka\n  gate)/Kenroku-en (Mayumi-zaka gate)\"; to \"Dewa-machi\" for \"Kenroku-en (Kodatsuno gate)\". Free wheelchairs at the\n  Katsura-zaka, Renchi-mon, Kodatsuno and Zuishinzaka entrances. Phone (management office) 076-234-3800. (Source:\n  Ishikawa Prefecture, https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/access.html and\n  https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/info.html , read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/access.html",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/info.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Tourism association: \"Approx. 3 minutes on foot from \"Kenrokuen Garden・Kanazawa Castle Park\" bus stop on the Kanazawa\n  Loop Bus, Hokutetsu Local-Line Bus, and West JR Bus\". \"The garden has an area of 11.4 hectares\"; the name \"means\n  \"having six factors\" ... spaciousness, tranquility, artifice, antiquity, water sources and magnificent views\". (Source:\n  Kanazawa City Tourism Association, https://visitkanazawa.jp/en/attractions/detail_10106.html , read 1 Dec 2026)\n- Works this month (translated): \"12月1日（火）～25日（金）まで、老朽化した旭桜横の木橋の改修工事を行います\" (repair of\n  the old wooden bridge beside the Asahi-zakura, 1-25 Dec); the bridge is closed 9-21 Dec and a temporary bridge is put\n  up; dates may shift. (Source: Ishikawa Prefecture, https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/news/9717/ ,\n  read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10106.html",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/news/9717/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen: hours, admission, free days, gates (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Shigure-tei tea house in the garden: 9:00-16:30 (last entry 16:00), closed 29 Dec - 3 Jan. (Source: prefecture info\n  pages above, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen in winter: yukitsuri and the February light-up (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- 2026 yukitsuri notice (translated): work started \"１１月１日（日） 午前９時から\" (Sunday 1 Nov, from 9 am) with the\n  \"唐崎松\" (Karasaki pine): \"５本の芯柱が立てられ、総数約８００本の縄で枝を吊ります\" (5 core poles, about 800 ropes).\n  Totals: ringo-zuri (apple-style) 50 trees, trunk supports 59, others about 700 places; about 4,000 kg of straw rope;\n  about 500 worker-days; \"作業終了時期 １２月中旬（予定）\" (work ends mid-December, planned). (Source: Ishikawa\n  Prefecture PDF, https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/10/85d54f50ce0a9a635e48df19219a27f6.pdf\n  , read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/10/85d54f50ce0a9a635e48df19219a27f6.pdf"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kenrokuen in winter: yukitsuri and the February light-up (Ishikawa Prefecture, Kenrokuen Tourism Association, read 1 Dec 2026)",
+"x": "- Tourism association: \"You can usually see yukitsuri from mid-November to early March. If you visit between November 1\n  and mid-December, you may also be able to watch the installation work being done\". Winter guide: \"The ropes remain in\n  place until mid-March of the following year\". (Sources: https://visitkanazawa.jp/en/faq/ and\n  https://visitkanazawa.jp/en/kanazawa-101/detail_80.html , read 1 Dec 2026; the two pages say \"early March\" and\n  \"mid-March\".)\n- Winter light-up 2027 (Kenrokuen Tourism Association, \"2026年度 年間スケジュール\"): \"冬の段 2027年2/6(土)～2/10（水）、\n  2/13(土)、2/20(土)、2/27(土)\" (6-10 Feb, 13, 20 and 27 Feb 2027). \"※スケジュールはあくまでも予定です。予告なく変更される\n  場合がございます\" (schedule is provisional and may change without notice). (Source: Kenrokuen Tourism Association,\n  https://kenrokuen.or.jp/illumination/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/faq/",
+"https://visitkanazawa.jp/en/kanazawa-101/detail_80.html",
+"https://kenrokuen.or.jp/illumination/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Castle Park, next to Kenrokuen (Ishikawa Prefecture, read 1 Dec 2026)",
+"x": "- Park grounds: \"March 1 – Oct 15, 7:00 – 18:00; Oct 16 – Feb end, 8:00 – 17:00\"; \"Admission: Free\"; \"Closed Days: None\".\n  Early opening: \"March 1 – 31, 5:00; Apr 1 – Aug 31, 4:00; Sep 1 – Oct 31, 5:00; Nov 1 – Feb end, 6:00\". (Source:\n  Ishikawa Prefecture, https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/en/info/open.php , read 1 Dec 2026)\n- Paid buildings \"Hishi-yagura, Gojikken-Nagaya etc\": \"Every day, 9:00 – 16:30 (final entry at 16:00)\"; adult 320 yen,\n  child (6-17) 100 yen, infants free; \"Kenrokuen+1 admission ticket Individual/¥500\"; over 65s free with government ID;\n  \"Payment methods: Cash, Digital Money, Credit Card\". Kahoku-mon and Nezumita-mon gates: 9:00-16:30, free. Gyokusen-an\n  rest house: \"9:00 - 12:00, 13:00 - 16:30 (final entry at 16:00)\", closed 29 Dec - 3 Jan. (Source:\n  https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/en/info/fee.php , read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/en/info/open.php",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/en/info/fee.php"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Castle Park, next to Kenrokuen (Ishikawa Prefecture, read 1 Dec 2026)",
+"x": "- Evening openings: Japanese page \"毎週土曜日及び観桜期などの行楽期\" (every Saturday and in peak seasons such as cherry\n  blossom); \"日没～21:00\"; free; entrances Ishikawa-mon, Nezumita-mon, Gyokusen'inmaru. FY2026 leaflet: \"日没～21 時\n  （最終入園 20 時４５分）\" (last entry 20:45); \"公園外周の石垣、石川門、鼠多門・鼠多門橋等のライトアップは、毎日 日没～\n  22 時まで\" (the outer walls, Ishikawa-mon and Nezumita-mon are lit every day from sunset to 22:00). The English page\n  says \"Sundays\" instead of Saturdays (see the last section). The dated calendar in the leaflet is an image and was\n  not read. (Sources: https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/info/night.php ,\n  https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/en/info/night.php , PDF\n  https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/03/0b63f05e6487aa9a06be7337efe05a46.pdf\n  ; all read 1 Dec 2026)",
+"u": [
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/info/night.php",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/en/info/night.php",
+"https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/03/0b63f05e6487aa9a06be7337efe05a46.pdf"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Kanazawa Castle Park, next to Kenrokuen (Ishikawa Prefecture, read 1 Dec 2026)",
+"x": "- Tourism association: \"Ishikawa-mon Gate, which was rebuilt in 1788, and the Sanjikken Nagaya which was rebuilt in\n  1858. Both of them have been designated as important cultural assets\"; Gyokusen'inmaru Garden \"reconstructed in 2015\";\n  \"Approx. 5 minutes on foot from \"Kenrokuen Garden・Kanazawa Castle Park\" bus stop\". (Source:\n  https://visitkanazawa.jp/en/attractions/detail_10060.html , read 1 Dec 2026)\n- Visitor FAQ (Kenrokuen Tourism Association, translated): \"公園内はどなたでも無料で入れます。ただし、菱櫓・五十間長屋・\n  橋爪門続櫓は有料です\" (the park is free for everyone; Hishi-yagura, Gojikken-nagaya and Hashizume-mon Tsuzuki-yagura\n  charge). (Source: https://kenrokuen.or.jp/faq/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10060.html",
+"https://kenrokuen.or.jp/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- What it is: \"Discover one of Kanazawa's largest geisha districts\". \"The central part of Kanazawa was once dotted with\n  a number of geisha houses, but in 1820, these were moved to three specific districts away from the city centre. The\n  largest one of these – and arguably the most famous – is the Higashi Chaya district.\" A geisha house \"is characterised\n  by the beautiful lattice on the outer side of its first floor, called \"kimusuko\", and the Japanese-style guestrooms\n  located on the second floor.\" The page says the district, with Kyoto's Gion and Kanazawa's Kazue-machi, is designated\n  a Japanese cultural asset. \"it takes a mere three minutes on foot to reach the banks of the Asano River\". Duration\n  \"Approx. 60 minutes\". No hours are given for the street; shops keep their own. (Sources: Kanazawa City Tourism\n  Association, https://visitkanazawa.jp/en/attractions/detail_10212.html and\n  https://visitkanazawa.jp/en/getting-around-kanazawa , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10212.html",
+"https://visitkanazawa.jp/en/getting-around-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- Getting there, Kanazawa Station to Higashi Chaya: \"Approx. 5 minutes on foot from \"Hashiba-cho\" bus stop on the\n  Kanazawa Loop Bus, Hokutetsu Local-Line Bus, and West JR Bus\"; \"Approx. 5 minutes on foot from \"Asanogawa Ohashi\n  Bridge\" bus stop on the Kanazawa Flat Bus Zaimoku route.\" Taxi from the station \"approx. 11min. 1,600yen -\". On foot\n  from Kenrokuen: \"Kenrokuen Garden (Katsurazaka Gate) ⇄ Higashi Chaya District Approx. 20 minutes\". (Same sources.)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- Tea house Shima: \"a chaya house built simultaneously with the construction of the Higashi Chaya district in 1820\",\n  \"designated as Japan's important cultural asset\". \"Adult: 500 yen; person of 16 years old and below: 300 yen\" (tea\n  extra). \"9:30–17:30 (Mar.–Nov.), 9:30～17:00 (Dec.–Feb.)\"; \"Open 365 days a year\"; \"About 15 minutes\"; phone\n  076-252-5675. (Source: https://visitkanazawa.jp/en/attractions/detail_10094.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10094.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- Tea house Kaikaro: \"a refurbished chaya house originally existed more than 200 years ago\"; \"Adult: 750 yen, person of\n  7 to 18 years old: 500 yen, under 6 years old: free\" (tea extra); \"10:00–17:00\"; \"Regular Holidays: Irregularly\";\n  phone 076-253-0591. The association's closing-day chart: \"It may be closed on Tue. and some Wed. may be open. Check\n  website for details\". (Sources: https://visitkanazawa.jp/en/attractions/detail_10039.html ; closing-day chart PDF \"As\n  of 2024/10/28\", https://visitkanazawa.jp/lsc/upfile/articleDetail/0000/1794/1794_201_file.pdf ; read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10039.html",
+"https://visitkanazawa.jp/lsc/upfile/articleDetail/0000/1794/1794_201_file.pdf"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- Gold leaf, share of Japan's output: JNTO: \"The name Kanazawa literally means marsh of gold, and today the city supplies\n  99 percent of Japan's gold leaf\". The tourism association: \"Kanazawa produces more than 99% of Japan's gold leaf,\n  beaten evenly to less than 1/10,000 of a millimeter thick\"; \"Gold leaf production, for which Kanazawa produces over\n  99% of Japan's supply\"; \"Kanazawa's gold leaf is used in the restoration of national treasures, including the Yomeimon\n  Gate at Nikko Toshogu Shrine and Kinkakuji Temple (Golden Pavilion).\" JNTO: kinpaku crafts are found \"notably in the\n  Higashi Chaya District, the Kanazawa Yasue Gold Leaf Museum nearby, and at Kanazawa Station's shopping complex\".\n  (Sources: JNTO, https://www.japan.travel/en/destinations/hokuriku-shinetsu/ishikawa/kanazawa-and-around/ ; Kanazawa\n  City Tourism Association, https://visitkanazawa.jp/en/kanazawa-101/detail_518.html and\n  https://visitkanazawa.jp/en/kanazawa-101/detail_638.html ; all read 1 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/ishikawa/kanazawa-and-around/",
+"https://visitkanazawa.jp/en/kanazawa-101/detail_518.html",
+"https://visitkanazawa.jp/en/kanazawa-101/detail_638.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- Kanazawa Yasue Gold Leaf Museum (city museum, 1-3-10 Higashiyama): \"The Higasiyama area was home to Kanazawa's\n  goldbeaters at the end of the Edo period ... and many gold-leaf businesses still operate here.\" Hours \"9:30 a.m.–5:00\n  p.m. (No admission after 4:30 p.m.)\"; closed Tuesdays (next weekday if a holiday), 29 Dec - 3 Jan and exhibit\n  changes (\"December 7,2026 - December 11,2026\", \"March 8, 2027 - March 12, 2027\"); \"Notice of Temporary Closure ...\n  Dec 1,7~11,15,22,29~31; Jan 1~5,12,19,26\". Admission \"¥310\", seniors over 65 ¥210, \"Child/Student (through high\n  school) Free\". Access: \"From Kanazawa station bus terminal (east gate) Stop at \"Hashibacho\" 3-4 minutes walk\". Phone\n  076-251-8950. (Source: Kanazawa City, https://www.kanazawa-museum.jp/kinpaku/english/index.htm , read 1 Dec 2026)",
+"u": [
+"https://www.kanazawa-museum.jp/kinpaku/english/index.htm"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Higashi Chaya district and gold leaf (Kanazawa City Tourism Association, Kanazawa City, JNTO, read 1 Dec 2026)",
+"x": "- Gold leaf shops in or near the district, as the tourism association lists them (for the Pocket Guide only as \"gold\n  leaf shops and workshops\", per D47; names here for checking): one main store at 1-3-27 Higashiyama, \"Store:\n  9:00〜18:00 (may change according to the season)\", workshops \"1,760 yen/person 〜 (reservation required)\", \"Open\n  year-round\", \"About 5 minutes on foot from the \"Hashiba-cho\" bus stop\"; a crafts store at 1-8-3 Higashiyama,\n  \"9:00～18:00 (Experience from 10:00～16:00)\", closed Tuesdays (open if a holiday) and 1 Jan. Workshops elsewhere in\n  town: 1,000 yen up (Shimoshin-cho, near Owari-cho stop). (Sources: https://visitkanazawa.jp/en/attractions/detail_10090.html\n  , https://visitkanazawa.jp/en/attractions/detail_10068.html , https://visitkanazawa.jp/en/attractions/detail_10052.html\n  ; read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10090.html",
+"https://visitkanazawa.jp/en/attractions/detail_10068.html",
+"https://visitkanazawa.jp/en/attractions/detail_10052.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Manners in the chaya districts and around town (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Geisha (FAQ): \"1. Do not take photos without permission. Taking photos of geisha you happen to see on the street\n  without their consent may be a violation of their portrait rights. 2. Please refrain from speaking to geisha on the\n  street. They may be on their way to a performance or engagement ... 3. Take care not to soil the interior of\n  teahouses. Teahouses are historic spaces. Please avoid entering barefoot—wear socks at all times. On rainy days, we\n  recommend bringing an extra pair\". (Source: https://visitkanazawa.jp/en/faq/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Manners in the chaya districts and around town (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Etiquette page \"STROLLING AROUND TOWN\": in shops, \"Simply asking the person at the shop before you start shooting is\n  the smart way to do it.\"; \"It's generally considered bad manners in Japan to eat while walking ... ask the shop clerk\n  where you can eat the food you bought.\"; \"there are only a very few public garbage bins in Japan ... ask a sales staff\n  at the shop to dispose of the garbage for you or have a small bag ready\"; \"When entering a Japanese-style house,\n  avoid going bare feet and wear socks.\" (Source: https://visitkanazawa.jp/en/know-before-you-go/detail_278.html , read\n  1 Dec 2026)\n- Toilets: a city and Kanazawa University pilot shows \"real-time restroom availability on our digital map\" for the\n  Higashi Chaya and Kazuemachi area. (Source: https://visitkanazawa.jp/en/tourist-center/detail_52548.html , read 1 Dec\n  2026)",
+"u": [
+"https://visitkanazawa.jp/en/know-before-you-go/detail_278.html",
+"https://visitkanazawa.jp/en/tourist-center/detail_52548.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Manners in the chaya districts and around town (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- At night: \"gas lamps create a nostalgic and magical atmosphere in the Higashi Chaya District at night.\" (Source:\n  https://visitkanazawa.jp/en/faq/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Omicho Market (Kanazawa City Tourism Association, Omicho Market, read 1 Dec 2026)",
+"x": "- \"Established during the Edo Period, Omicho Market has formed an essential part of Kanazawa's food culture for more than\n  300 years.\" \"more than 170 stores\", seafood \"from the Sea of Japan\", crab, yellowtail and shrimp \"sold around\n  November\". Address \"50-1, Kamiomicho\". \"Business Hours: 9:00–16:00 (Varies from store to store.)\"; \"Regular Holidays:\n  New Year's holidays\"; \"1 minute walk from the \"Musashigatsuji Omicho Market\"\" stop (Loop Bus, Hokutetsu and JR Bus).\n  (Source: Kanazawa City Tourism Association, https://visitkanazawa.jp/en/attractions/detail_10030.html , read 1 Dec 2026)\n- Closing-day chart: \"More stores are closed on Wednesdays than usual.\" Phone (076) 231-1462. (Source: chart PDF \"As of\n  2024/10/28\", https://visitkanazawa.jp/lsc/upfile/articleDetail/0000/1794/1794_201_file.pdf , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/attractions/detail_10030.html",
+"https://visitkanazawa.jp/lsc/upfile/articleDetail/0000/1794/1794_201_file.pdf"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Omicho Market (Kanazawa City Tourism Association, Omicho Market, read 1 Dec 2026)",
+"x": "- Market's own site (translated): about 300 years as \"金沢市民の台所\" (the kitchen of Kanazawa's people); \"約170店\"\n  (about 170 shops); \"金沢駅より徒歩15分\" (15 minutes' walk from Kanazawa Station); buses from East Exit stands 6 to 9 or\n  the Machi Bus to \"武蔵ヶ辻\" (Musashigatsuji); three car parks directly connected; phone 076-231-1462. The site gives no\n  market-wide hours. (Source: Omicho Market, https://ohmicho-ichiba.com/ and https://ohmicho-ichiba.com/meet/ , read 1\n  Dec 2026)",
+"u": [
+"https://ohmicho-ichiba.com/",
+"https://ohmicho-ichiba.com/meet/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Komatsu Airport to Kanazawa (Komatsu Airport, read 1 Dec 2026)",
+"x": "- Limousine bus (Hokutetsu) Komatsu Airport stand 1 to Kanazawa Station West Exit stand 3, continuing to Korinbo on\n  some runs (\"※香林坊発着便は朝・夕運行（一部便を除く）\", Korinbo runs in the morning and evening, with exceptions).\n  Fares from 1 Aug 2026 (image on the page): Komatsu Airport - Kanazawa Station West Exit and Korinbo 1,400 yen (child\n  700). Time: \"小松空港ー金沢駅西口 約40分; 小松空港ー香林坊 約55分\" (about 40 min to the West Exit, about 55 min to\n  Korinbo). \"小松空港リムジンバスは、航空便到着後、約15分後に出発します。（一部航空便除く）\" (leaves about 15 minutes after\n  each flight arrives, except some flights). Towards the airport: \"バス発車時刻は出発便に合わせて設定しています\"\n  (departures are timed to flights; check Hokutetsu's site). \"運賃は、金沢駅西口/小松空港のりば券売機にて乗車券をお買い求め\n  いただくか、降車時に現金でお支払いください\" (buy a ticket from the machine at the West Exit or airport stop, or pay cash\n  when getting off). (Source: Komatsu Airport, https://www.komatsuairport.jp/access/bus.html and fare image\n  https://www.komatsuairport.jp/access/images/busstop_line_kanazawa_260801.png , read 1 Dec 2026)",
+"u": [
+"https://www.komatsuairport.jp/access/bus.html",
+"https://www.komatsuairport.jp/access/images/busstop_line_kanazawa_260801.png"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Komatsu Airport to Kanazawa (Komatsu Airport, read 1 Dec 2026)",
+"x": "- Tourism association: \"Haneda Airport --- 1 h (ANA / JAL) --- Komatsu Airport --- 40 min (Airport Express Bus) ---\n  Kanazawa Station\"; \"Komatsu Airport, the nearest one, has direct flights from Tokyo (Haneda and Narita)\". Komatsu\n  Airport's English site lists routes to Haneda, Sapporo, Fukuoka, Naha, Seoul, Shanghai and Taipei. (Sources:\n  https://visitkanazawa.jp/en/getting-to-kanazawa , https://visitkanazawa.jp/en/faq/ ,\n  https://www.komatsuairport.jp/access/index_en.html ; read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-to-kanazawa",
+"https://visitkanazawa.jp/en/faq/",
+"https://www.komatsuairport.jp/access/index_en.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > First and last trains (JR East timetable for December 2026, read 1 Dec 2026)",
+"x": "- Kanazawa to Tokyo, first: Kagayaki 500, Kanazawa 06:02 (track 11), Toyama, Nagano, Omiya, Ueno, Tokyo arr. 08:29;\n  all seats reserved. First Hakutaka: 552, Kanazawa 06:16 (track 12). (Sources: JR East,\n  https://www.jreast-timetable.jp/2612/train/035/038901.html and https://www.jreast-timetable.jp/2612/train/035/038911.html\n  , read 1 Dec 2026)\n- Kanazawa to Tokyo, last: Hakutaka 578, Kanazawa 20:20 (track 12), Tokyo arr. 23:24 (partly reserved); Kagayaki 518\n  (from Tsuruga 20:11), Kanazawa 21:01 arr. / 21:03 dep. (track 12), Tokyo arr. 23:32, all seats reserved. These are the\n  last Hokuriku trains on JR East's Omiya weekday up timetable. (Sources: JR East,\n  https://www.jreast-timetable.jp/2612/train/035/038991.html , https://www.jreast-timetable.jp/2612/train/095/098641.html\n  , Omiya up timetable https://www.jreast-timetable.jp/2612/timetable/tt0350/0350060.html , read 1 Dec 2026)",
+"u": [
+"https://www.jreast-timetable.jp/2612/train/035/038901.html",
+"https://www.jreast-timetable.jp/2612/train/035/038911.html",
+"https://www.jreast-timetable.jp/2612/train/035/038991.html",
+"https://www.jreast-timetable.jp/2612/train/095/098641.html",
+"https://www.jreast-timetable.jp/2612/timetable/tt0350/0350060.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > First and last trains (JR East timetable for December 2026, read 1 Dec 2026)",
+"x": "- Tokyo to Kanazawa: first Kagayaki 501, Tokyo 06:16, Kanazawa 08:43; last Kagayaki 519, Tokyo 21:04, Kanazawa 23:30\n  (see the Tokyo section). Train pages show running-day calendars; some trains run only on marked days.\n- Thunderbird and Tsuruga connections, IR Ishikawa and Loop Bus first/last runs beyond the hours above were not read.",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Help: phones, emergencies, night clinic (Kanazawa City Tourism Association, Kanazawa City, read 1 Dec 2026)",
+"x": "- Emergency page: \"To call an ambulance or fire engine, dial 119\"; \"In an emergency such as a security incident or\n  accident, dial 110 (police)\"; \"The Japan National Tourism Organization (JNTO) provides telephone support 24 hours a\n  day, 7 days a week in the event of an accident or emergency: 050-3816-2787.\" It points to JNTO's \"Guide for when you\n  are feeling ill\", the city's hazard map and evacuation sites, and operation information for JR West (Hokuriku), IR\n  Ishikawa, Hokuriku Railroad and Komatsu Airport. (Source: Kanazawa City Tourism Association,\n  https://visitkanazawa.jp/en/trip-ideas/detail_361.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/trip-ideas/detail_361.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Help: phones, emergencies, night clinic (Kanazawa City Tourism Association, Kanazawa City, read 1 Dec 2026)",
+"x": "- Tourist help in person: Kanazawa Station Tourist Information Center 076-232-6200 (8:30-20:00, daily) and Kanazawa\n  Central Tourist Information Center 076-254-5020 (10:00-21:00, daily), both with English. If you cannot make a\n  restaurant booking: \"ask a staff member at your accommodation or get in touch with the tourist information center\".\n  (Source: https://visitkanazawa.jp/en/know-before-you-go/detail_278.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/know-before-you-go/detail_278.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Help: phones, emergencies, night clinic (Kanazawa City Tourism Association, Kanazawa City, read 1 Dec 2026)",
+"x": "- Night clinic (Kanazawa City, translated): \"金沢広域急病センター\" (Kanazawa Area Emergency Clinic), \"金沢市西念3丁目4番25号\n  駅西福祉健康センター 1階\" (Ekinishi Welfare Health Centre 1F, Sainen 3-4-25, on the West Exit side), \"小児科・内科\"\n  (paediatrics and internal medicine), \"毎日\" (daily), \"午後7時30分から午後11時まで （受付は午後7時から）\" (19:30-23:00,\n  reception from 19:00); first aid only, usually one day's medicine; \"マイナ保険証や資格確認書をお持ちでない方は全額自費\"\n  (without Japanese health insurance you pay the full cost). A night list covers 23:00-9:00. (Sources: Kanazawa City,\n  https://www4.city.kanazawa.lg.jp/soshikikarasagasu/kenkoseisakuka/gyomuannai/2/1/7272.html and the clinic's site\n  https://www.kanazawa-kouiki.jp/ , read 1 Dec 2026)",
+"u": [
+"https://www4.city.kanazawa.lg.jp/soshikikarasagasu/kenkoseisakuka/gyomuannai/2/1/7272.html",
+"https://www.kanazawa-kouiki.jp/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Help: phones, emergencies, night clinic (Kanazawa City Tourism Association, Kanazawa City, read 1 Dec 2026)",
+"x": "- Wheelchairs: free at the Kanazawa Central Tourist Information Center (\"Reservations can be made\"), and free for use\n  inside Kenrokuen, Kanazawa Castle, Higashi Chaya and Nagamachi. (Source: https://visitkanazawa.jp/en/faq/ , read 1 Dec\n  2026)\n- Kanazawa City's site has a \"Select Language\" page (English, Korean, Chinese, Portuguese, Spanish, German, French);\n  no dedicated multilingual help line for visitors was found on it. (Source: Kanazawa City,\n  https://www4.city.kanazawa.lg.jp/language.html , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/faq/",
+"https://www4.city.kanazawa.lg.jp/language.html"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Weather and what to wear in winter (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- \"Snow usually begins to fall around late December and continues frequently through February. However, even when it\n  does accumulate, it's typically only a few centimeters (though occasionally it can reach several tens of\n  centimeters).\" \"The main roads and sidewalks in downtown Kanazawa are equipped with underground water systems that\n  melt the snow ... the streets can still be wet and slippery, so shoes with good traction and waterproofing, such as\n  snowboots, are recommended.\" December to February: \"winter coats and down jackets, sweaters, scarves, gloves, boots\n  (waterproof)\". Free rubber boots at the station tourist centre (above). \"Kanazawa is famous for its sudden coastal\n  showers.\" (Sources: https://visitkanazawa.jp/en/kanazawa-101/detail_80.html and\n  https://visitkanazawa.jp/en/getting-around-kanazawa , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/kanazawa-101/detail_80.html",
+"https://visitkanazawa.jp/en/getting-around-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Weather and what to wear in winter (Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Autumn leaves \"typically at their best from late November to early December\"; cherry blossoms \"usually start blooming\n  in early to mid-April\". (Source: https://visitkanazawa.jp/en/faq/ , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/faq/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Next stop: Shirakawa-go by bus (Nohi Bus, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Line \"Takayama-Shirakawago-Kanazawa/Toyama/Takaoka\", run jointly (\"N:Nohi Bus/H:Hokuriku Tetsudo/...\"). Reservations:\n  \"R…Reservation required. (Except R are non-reserved)\"; most Kanazawa runs are marked R. Phone booking for the Kanazawa\n  line: \"Hokurikutetsudou Reservation Center (Kanazawa Line) (9:00am～6:00pm) TEL(076)234-0123\"; online via \"Japan Bus\n  Online\" (reserved-seating services, \"5:00–2:00\"). (Source: Nohi Bus,\n  https://www.nouhibus.co.jp/route_bus/shirakawago_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Next stop: Shirakawa-go by bus (Nohi Bus, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Timetable on the page is headed \"【Valid Through Nov 30, 2026】\" (so it may have changed from 1 Dec; check before\n  publishing). On it, Kanazawa Station to Shirakawa-go (Ogimachi) departures: 8:10 (arr. 9:25), 8:40 (10:05), 9:10\n  (10:35), 9:40 (11:05), 11:10 (12:25), 13:00 (14:25), 13:20 (14:35), 14:00 (15:25), 16:00 (17:15): about 1 h 15 min to 1\n  h 25 min. Nohi's highway bus page: Takayama to Kanazawa \"Time required: 2h5m〜2h20m\", \"Reservation Required\n  Partially\". The tourism association: \"Shirakawa-go --- 1 hr 15 min (Highway Bus) --- Kanazawa Station\". (Sources:\n  Nohi Bus, https://www.nouhibus.co.jp/route_bus/shirakawago_en/ and https://www.nouhibus.co.jp/english/highwaybus/ ;\n  https://visitkanazawa.jp/en/getting-to-kanazawa ; read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://www.nouhibus.co.jp/english/highwaybus/",
+"https://visitkanazawa.jp/en/getting-to-kanazawa"
+]
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Next stop: Shirakawa-go by bus (Nohi Bus, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Fare (current table on the page, no date label; an older table \"Valid Through Nov 30, 2026\" is hidden in the page\n  code with 2,800): Shirakawa-go - Kanazawa Sta. 2,900 yen one way; Takayama - Kanazawa 4,400 yen. \"Child under 6 is\n  no-charge. However, if child occupies a seat, a child fare will be charged.\" (Source: Nohi Bus, same page, read 1 Dec\n  2026)\n- Warning on the page: \"Buses may be significantly delayed. Delays of two hours or more can occur due to traffic from\n  waiting for private car parking at Shirakawa-go, heavy snowfall, or expressway closures.\" Shirakawa-go: \"114 thatched\n  roofed gassho style houses\", \"UNESCO World Cultural Heritage Site in 1995\". (Same source.)",
+"u": []
+},
+{
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Next stop: Shirakawa-go by bus (Nohi Bus, Kanazawa City Tourism Association, read 1 Dec 2026)",
+"x": "- Shirakawa-go winter light-up 2027 (Nohi Bus tour page): \"January 11 (Mon)・17 (Sun)・24 (Sun)・31 (Sun), 2027\"; \"There\n  are no fixed-bus services back to Takayama City after the Light-up event\", so Nohi sells a light-up bus tour\n  (from Takayama), \"Exclusively Available for Online Purchase\". (Source: Nohi Bus,\n  https://www.nouhibus.co.jp/shirakawa_lightup_2027en/ , read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/shirakawa_lightup_2027en/"
+]
+},
+{
 "t": "kansai > Kansai Airport (KIX): sources and facts (research for Packy, B54)",
 "x": "Started 25 Nov 2026. The airport's own site (www.kansai-airport.or.jp) refuses automated visitors, even a real browser,",
 "u": []

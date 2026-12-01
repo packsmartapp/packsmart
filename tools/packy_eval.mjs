@@ -203,7 +203,16 @@ const CASES = [
   ['Do foreign residents need National Health Insurance in Japan?', '', /must also enroll in the NHI/i],
   ['What is the minimum wage in Tokyo?', '', /1,280/],
   ['How much is the National Pension a month?', '', /17,920/],
-  ['How much does it cost to live in Japan per month?', '', /314,001|173,042|105,000/],
+  ['How much does it cost to live in Japan per month?', '', /314,001|173,042|105,000/],  // 1 Dec 2026: Kanazawa Station (w109, docs/research/kanazawa-sources.md); the article's opening questions first
+  ['What are Kenrokuen\'s opening hours?', 'kanazawa', /8:00～17:00|16:30|最終入園/],
+  ['How do I get from Kanazawa Station to Higashi Chaya?', 'kanazawa', /Hashiba-cho/],
+  ['Does the Loop Bus take Suica?', 'kanazawa', /Suica, PASMO,ICOCA|Nationwide Transportation IC Cards/],
+  ['Can I use Suica on Hokutetsu buses in Kanazawa?', '', /CANNOT\s+be\s+used\s+on\s+Hokutetsu/],
+  ['Is Kenrokuen free on New Year?', '', /12月31日～1月3日|１２月３１日～１月３日/],
+  ['How long is the Shinkansen from Tokyo to Kanazawa?', '', /2 hours 27 minutes|2 h 27 min|2 h 30 min/],
+  ['How do I get from Kyoto to Kanazawa?', '', /Tsuruga/],
+  ['Where are the coin lockers at Kanazawa Station?', '', /892 coin lockers/],
+  ['How much is the Kanazawa one day bus pass?', '', /800 yen/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

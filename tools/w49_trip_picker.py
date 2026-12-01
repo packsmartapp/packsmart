@@ -111,6 +111,9 @@ PAGES = {
     # 1 Dec 2026 (w107): Golden Gai and Omoide Yokocho, Tokyo ticked
     "golden-gai-omoide-yokocho": dict(tag="golden-gai", pre=["Tokyo"],
                                       title="In Shinjuku? Get the guides on your phone."),
+    # 1 Dec 2026 (w109): Kanazawa Station; Kanazawa ticked, Kyoto next (the Thunderbird from Tsuruga)
+    "kanazawa-station-guide": dict(tag="kanazawa-station", pre=["Kanazawa", "Kyoto"], exclude=["kanazawa"],
+                                   title="Heading on from Kanazawa? Get the next guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

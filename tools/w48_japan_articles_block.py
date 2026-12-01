@@ -123,6 +123,9 @@ ARTICLES = {
     # 1 Dec 2026 (w107): Golden Gai and Omoide Yokocho; the card sits after getting there, before when to go
     "golden-gai-omoide-yokocho": ("golden-gai", ["shinjuku", "tokyo"], "In Shinjuku? Get the guides on your phone.", SUB_NEXT,
                                   "before", '<h2 id="when">'),
+    # 1 Dec 2026 (w109): the Kanazawa Station guide; the card sits after the quick answer, before the station layout
+    "kanazawa-station-guide": ("kanazawa-station", ["kyoto", "osaka"], "Heading on from Kanazawa? Get the next guides on your phone.", SUB_NEXT,
+                               "before", '<h2 id="layout">', ["kanazawa"]),
 }
 
 CSS = """<style id="pga-css">

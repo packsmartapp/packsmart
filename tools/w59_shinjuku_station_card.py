@@ -4,7 +4,8 @@ after the last card of its section: Shinjuku (22 Nov 2026) and Ueno (23 Nov 2026
 (24 Nov 2026) in Airports and Sapporo (24 Nov 2026) in Stations; Miyajima (30 Nov 2026, the Hiroshima to Miyajima
 article) at the end of Stations, tagged Island Guide; Hiroshima Station (30 Nov 2026, w95) after it, with a plain
 dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no photo); Hakata Station (30 Nov 2026,
-w98) after it, with its title card public/images/hakata-station-card-680.webp (made by w98).
+w98) after it, with its title card public/images/hakata-station-card-680.webp (made by w98); Kanazawa Station (1 Dec 2026,
+w109) after it, with its title card public/images/kanazawa-station-card-680.webp (made by w109).
 Run from the repo root:  python3 tools/w59_shinjuku_station_card.py   (after w58, w68, w70 and w71 have built the articles)
 Idempotent: a card whose link is already on the page is skipped.
 Needs public/images/shinjuku-station-card-680.webp (crop of the PAKUTASO photo of the Shinjuku Ogado bridge) and
@@ -54,6 +55,11 @@ CARDS = [
      "Hakata Station Guide 2026: Fukuoka Airport, Subway, Shinkansen, Lockers &amp; Yatai",
      "Which gate, the subway and the cashless bus to Fukuoka Airport, Shinkansen times and the JR Pass, lockers by floor and the city's yatai rules.",
      "November 30, 2026 &middot; 15 min read", "Hakata Station"),
+    ("kanazawa-station-guide", "kanazawa-station-card-680.webp",
+     "PackSmart title card: Kanazawa Station, with the Tsuzumi-mon drum gate",
+     "Kanazawa Station Guide 2026: Kenrokuen, Higashi Chaya, Loop Bus, Shinkansen &amp; Lockers",
+     "Which exit, lockers and same-day bag delivery, the Loop Bus and its day pass, Kenrokuen&rsquo;s hours and free days, Higashi Chaya and the trains from Tokyo, Kyoto and Osaka.",
+     "December 1, 2026 &middot; 15 min read", "Kanazawa Station"),
 ]
 if not os.path.exists(PAGE):
     sys.exit("run this from the repo root (cannot find " + PAGE + ")")

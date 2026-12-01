@@ -127,6 +127,15 @@
       "stop": "Fukuoka"
     },
     {
+      "key": "kanazawa",
+      "name": "Kanazawa Station",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "kanazawa-icon-v2-192.png",
+      "blurb": "East Exit, Loop Bus, Kenrokuen, Higashi Chaya",
+      "stop": "Kanazawa"
+    },
+    {
       "key": "miyajima",
       "name": "Miyajima",
       "country": "Japan",
@@ -142,6 +151,7 @@
       "Tokyo",
       "Kyoto",
       "Osaka",
+      "Kanazawa",
       "Hiroshima",
       "Fukuoka",
       "Sapporo"

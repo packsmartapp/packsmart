@@ -33,7 +33,7 @@ TODAY = datetime.date.today().isoformat()
 
 TITLE = "Japan Travel Guides: Airports, Stations, Pocket Guides &amp; Itineraries | PackSmart"
 DESC = ("Every PackSmart guide for Japan in one place: trip planning, the Narita, Haneda, Kansai and New Chitose airports, "
-        "Tokyo, Kyoto, Osaka, Sapporo, Hiroshima and Hakata stations, and Pocket Guides that work offline.")
+        "Tokyo, Kyoto, Osaka, Kanazawa, Sapporo, Hiroshima and Hakata stations, and Pocket Guides that work offline.")
 
 PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide"]
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
@@ -41,7 +41,7 @@ ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide"
 STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街", "In Shinjuku, 2 to 5 min on foot", "golden-gai-omoide-yokocho",
                                               "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?")]}
 STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide",
-            "osaka-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]
+            "osaka-station-guide", "kanazawa-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]   # Kanazawa (w109, 1 Dec 2026): Central Japan, so with the stations, not Beyond
 
 
 def die(msg):
@@ -820,7 +820,7 @@ def plan_html():
             '<p class="jp-esim-line">🏠 Moving to Japan or staying a few months? <a href="/blog/cost-of-living-japan?src=hub_plan" data-board="living">Cost of living in Japan, from official figures &rarr;</a></p>'
             '</section>')
 
-KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多"}
+KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢"}
 def stations_html():
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
     out = []

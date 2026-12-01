@@ -39,6 +39,7 @@
         'kyoto-city': ['How do I get to Fushimi Inari?', 'How do I get around Kyoto by bus?', 'How do I get from Kyoto to Osaka?'],
         miyajima: ['How do I get from Hiroshima to Miyajima?', 'Is the Miyajima ferry covered by the JR Pass?', 'When can I walk to the floating torii?'],
         hiroshima: ['How do I get from Hiroshima Station to the Atomic Bomb Dome?', 'How long is the Shinkansen from Hiroshima to Osaka?', 'How do I get from Hiroshima Station to the airport?'],
+        kanazawa: ['What are Kenrokuen\'s opening hours?', 'How do I get from Kanazawa Station to Higashi Chaya?', 'Does the Loop Bus take Suica?'],
         fukuoka: ['How do I get from Fukuoka Airport to Hakata Station?', 'Do yatai in Fukuoka take cards?', 'How long is the Shinkansen from Hakata to Hiroshima?'],
         beppu: ['How much is the ticket for the Beppu hells?', 'How do I get from Beppu Station to the hells?', 'How long is the train from Hakata to Beppu?'],
         nagasaki: ['How do I get from Fukuoka to Nagasaki?', 'Is there a day pass for the Nagasaki tram?', 'How do I visit Gunkanjima?'],
@@ -261,9 +262,10 @@
     'ueno-station-guide': ['ueno', 'Ueno Station'], 'shinjuku-station-guide': ['shinjuku', 'Shinjuku Station'], 'tokyo-station-guide': ['tokyo', 'Tokyo Station'],
     'kyoto-station-guide': ['kyoto', 'Kyoto Station'], 'osaka-station-guide': ['osaka', 'Shin-Osaka and Umeda'], 'narita-airport-guide': ['narita', 'Narita Airport'],
     'haneda-airport-guide': ['haneda', 'Haneda Airport'], 'kansai-airport-guide': ['kix', 'Kansai Airport'], 'hiroshima-to-miyajima': ['miyajima', 'Miyajima'],
-    'hiroshima-station-guide': ['hiroshima', 'Hiroshima Station'], 'hakata-station-guide': ['hakata', 'Hakata Station'] };
+    'hiroshima-station-guide': ['hiroshima', 'Hiroshima Station'], 'hakata-station-guide': ['hakata', 'Hakata Station'],
+    'kanazawa-station-guide': ['kanazawa', 'Kanazawa Station'] };
   var TOPIC_POCKET = { sapporo: 'sapporo-station-guide', 'new-chitose': 'new-chitose-airport-guide', ueno: 'ueno-station-guide', shinjuku: 'shinjuku-station-guide',
-    tokyo: 'tokyo-station-guide', kyoto: 'kyoto-station-guide', osaka: 'osaka-station-guide', miyajima: 'hiroshima-to-miyajima', hiroshima: 'hiroshima-station-guide', fukuoka: 'hakata-station-guide' };
+    tokyo: 'tokyo-station-guide', kyoto: 'kyoto-station-guide', osaka: 'osaka-station-guide', miyajima: 'hiroshima-to-miyajima', hiroshima: 'hiroshima-station-guide', fukuoka: 'hakata-station-guide', kanazawa: 'kanazawa-station-guide' };
   // email and chat stay in step: how many answers the last email held (this visit), and the address, remembered on this
   // device only (localStorage), so an updated chat is one tap away. "Use another email" forgets it.
   function sentN() { try { return +sessionStorage.getItem('packy_sent_n') || 0; } catch (e) { return 0; } }

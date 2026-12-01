@@ -394,12 +394,13 @@ are only pointed to here.
   by the beautiful lattice on the outer side of its first floor, called "kimusuko", and the Japanese-style guestrooms
   located on the second floor." The page says the district, with Kyoto's Gion and Kanazawa's Kazue-machi, is designated
   a Japanese cultural asset. "it takes a mere three minutes on foot to reach the banks of the Asano River". Duration
-  "Approx. 60 minutes". Getting there: "Approx. 5 minutes on foot from "Hashiba-cho" bus stop on the Kanazawa Loop Bus,
-  Hokutetsu Local-Line Bus, and West JR Bus"; "Approx. 5 minutes on foot from "Asanogawa Ohashi Bridge" bus stop on the
-  Kanazawa Flat Bus Zaimoku route." Taxi from the station "approx. 11min. 1,600yen -". No hours are given for the
-  street; shops keep their own. (Sources: Kanazawa City Tourism Association,
-  https://visitkanazawa.jp/en/attractions/detail_10212.html and https://visitkanazawa.jp/en/getting-around-kanazawa ,
-  read 1 Dec 2026)
+  "Approx. 60 minutes". No hours are given for the street; shops keep their own. (Sources: Kanazawa City Tourism
+  Association, https://visitkanazawa.jp/en/attractions/detail_10212.html and
+  https://visitkanazawa.jp/en/getting-around-kanazawa , read 1 Dec 2026)
+- Getting there, Kanazawa Station to Higashi Chaya: "Approx. 5 minutes on foot from "Hashiba-cho" bus stop on the
+  Kanazawa Loop Bus, Hokutetsu Local-Line Bus, and West JR Bus"; "Approx. 5 minutes on foot from "Asanogawa Ohashi
+  Bridge" bus stop on the Kanazawa Flat Bus Zaimoku route." Taxi from the station "approx. 11min. 1,600yen -". On foot
+  from Kenrokuen: "Kenrokuen Garden (Katsurazaka Gate) ⇄ Higashi Chaya District Approx. 20 minutes". (Same sources.)
 - Tea house Shima: "a chaya house built simultaneously with the construction of the Higashi Chaya district in 1820",
   "designated as Japan's important cultural asset". "Adult: 500 yen; person of 16 years old and below: 300 yen" (tea
   extra). "9:30–17:30 (Mar.–Nov.), 9:30～17:00 (Dec.–Feb.)"; "Open 365 days a year"; "About 15 minutes"; phone
