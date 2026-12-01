@@ -8,7 +8,8 @@ roofs and a blue hot pool in front, kind "onsen") and w101 (Nagasaki, 30 Nov 202
 the harbour at night, a cable bridge and a boat, kind "harbour-night") and w102 (Hiroshima Peace Memorial Park, 30 Nov 2026: the Atomic Bomb Dome
 by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn") and w107 (Golden Gai and Omoide Yokocho, 1 Dec 2026:
 a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind "alley-night") and w108 (cost of living,
-1 Dec 2026: an evening street of low apartment blocks with lit windows, a corner shop and utility wires, kind "town-evening").
+1 Dec 2026: an evening street of low apartment blocks with lit windows, a corner shop and utility wires, kind "town-evening") and w109 (Kanazawa Station, 1 Dec 2026: the Tsuzumi-mon gate in
+front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -305,10 +306,37 @@ def _town_evening():
             '<path d="M-600 182 H1800" stroke="#f4f5fb" stroke-width="2" stroke-dasharray="26 22" opacity=".35"/>')
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#1b1c45"/>' + moon + "".join(out) + shop + road + poles + wires)
 
+def _tsuzumi_dusk():
+    # Kanazawa Station at dusk (w109, Kanazawa Station guide, 1 Dec 2026): the Tsuzumi-mon gate, two twisted wooden
+    # pillars shaped like hand drums under a flat roof, in front of the glass Motenashi Dome's lattice, with the warm
+    # station lights behind. The dome and the gate stay centred; the low buildings run past both edges.
+    side = "".join('<rect x="%d" y="%d" width="%d" height="%d" fill="#262a5c"/>' % (x, y, w, 170 - y)
+                   for x, y, w in ((-600, 96, 300), (-280, 110, 220), (-40, 88, 230), (800, 92, 240), (1060, 108, 240), (1320, 84, 300)))
+    lit = "".join('<rect x="%d" y="%d" width="12" height="8" fill="#ffd98a" opacity=".45"/>' % (x, y)
+                  for x in range(-580, 1600, 38) for y in (104, 126) if (x // 38 + y) % 3 and not 180 < x < 820)
+    dome = ['<path d="M200 168 C260 20,740 20,800 168Z" fill="#9fb4ff" opacity=".12"/>']
+    for k in range(1, 9):                                # the dome's lattice: horizontal bands and ribs
+        t = k / 9
+        y = 168 - t * 132
+        half = 300 * (1 - t ** 2) ** 0.5
+        dome.append('<path d="M%.1f %.1f Q500 %.1f %.1f %.1f" fill="none" stroke="#c9d3ff" stroke-width="1.2" opacity=".3"/>' % (500 - half, y, y - 10, 500 + half, y))
+    for k in range(-6, 7):
+        dome.append('<path d="M%.1f 168 Q%.1f 60 500 36" fill="none" stroke="#c9d3ff" stroke-width="1" opacity=".25"/>' % (500 + k * 50, 500 + k * 34))
+    glow = '<ellipse cx="500" cy="168" rx="300" ry="34" fill="#ffcf7a" opacity=".14"/>'
+    def pillar(cx):
+        p = ('<path d="M%d 52 C%d 96,%d 124,%d 174 H%d C%d 124,%d 96,%d 52Z" fill="#c8922a"/>'
+             % (cx - 38, cx - 13, cx - 13, cx - 38, cx + 38, cx + 13, cx + 13, cx + 38))
+        p += "".join('<path d="M%d %d L%d %d" stroke="#7a5514" stroke-width="3.5"/>' % (cx - 30 + abs(y - 112) // 5, y, cx + 28 - abs(y - 112) // 5, y + 16) for y in (62, 86, 110, 134, 156))
+        return p
+    gate = ('<rect x="366" y="38" width="268" height="12" rx="3" fill="#7a5514"/><rect x="380" y="50" width="240" height="6" fill="#5e4110"/>'
+            + pillar(424) + pillar(576))
+    ground = '<rect x="-600" y="170" width="2400" height="40" fill="#1a1d42"/><path d="M-600 178 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".4"/>'
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#1d1f4d"/>' + side + lit + "".join(dome) + glow + ground + gate)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
