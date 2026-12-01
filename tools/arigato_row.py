@@ -42,13 +42,22 @@ CARDS = [("best-of-hiroshima-tour", "/images/hiroshima-okonomiyaki-800.webp",
           "Saijo sake town tour", "Daytime, with a local guide: the brewery town of Saijo")]
 
 
-def box(pid, heading="Food and sake tours in Hiroshima"):
+# Osaka, for the Osaka end of a trip to Hiroshima (owner, 1 Dec 2026): photos from the partner's kit, food only, no faces.
+OSAKA_CARDS = [("osaka-dontonbori-day-tour", "/images/osaka-dotonbori-takoyaki-800.webp",
+                "Takoyaki in a paper boat, held up beside the Dotonbori canal in Osaka",
+                "Dotonbori food tour", "Daytime, with a local guide: Osaka street food by the canal"),
+               ("osaka-shinsekai-evening", "/images/osaka-shinsekai-kushikatsu-800.webp",
+                "A plate of kushikatsu, fried skewers of prawn, meat and vegetables",
+                "Shinsekai street food tour", "Evening, with a local guide: kushikatsu and more in Shinsekai")]
+
+
+def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
     cards = "".join(
         '<a class="ar-c" href="%s" target="_blank" rel="nofollow noopener sponsored">'
         '<img src="%s" alt="%s" width="800" height="450" loading="lazy">'
         '<span class="ar-t">%s</span><span class="ar-d">%s</span><span class="ar-go">See the tour &rarr;</span></a>' % (
             html.escape("%s%s?rfsn=%s" % (BASE, slug, RFSN)), src, html.escape(alt), html.escape(t), html.escape(d))
-        for slug, src, alt, t, d in CARDS)
+        for slug, src, alt, t, d in (cards or CARDS))
     return ('<div class="ar-box" data-ps-placement="%s">\n'
             '<style>.ar-box{margin:28px 0;font-family:"DM Sans",sans-serif}'
             '.ar-box h3{text-align:center;margin:0 0 4px;font-size:1.15rem;color:#0f0f23}'

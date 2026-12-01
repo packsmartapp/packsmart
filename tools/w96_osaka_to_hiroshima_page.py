@@ -732,7 +732,7 @@ BODY = "\n\n".join([
     FIRSTLAST,
     DAYTRIP,
     __import__('arigato_row').box('arigato-osaka-to-hiroshima'),
-    __import__('arigato_row').row('arigato-osaka-to-hiroshima-osaka', 'Starting in Osaka? Food tours', [('Dotonbori food tour (daytime)', 'osaka-dontonbori-day-tour'), ('Shinsekai street food (evening)', 'osaka-shinsekai-evening')]),   # the Osaka end of the trip (owner, 1 Dec 2026)
+    __import__('arigato_row').box('arigato-osaka-to-hiroshima-osaka', 'Starting in Osaka? Food tours', __import__('arigato_row').OSAKA_CARDS),   # the Osaka end of the trip (owner, 1 Dec 2026)
     GYG_PICKS_ROW,   # sightseeing the food tour partner does not sell   # the Hiroshima food and sake tours box, in place of the tours and tickets box (owner, 1 Dec 2026)
     ARRIVING,
     airalo,
