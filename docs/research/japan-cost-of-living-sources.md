@@ -4,7 +4,7 @@ How this note was made: every figure below was read on 1 Dec 2026 from an offici
 
 Read this first: the Family Income and Expenditure Survey (FIES) figures are **averages per household per month**, not per person, and they mix renters with home owners. Each bullet says which household type it is: "two-or-more-person households" (average 2.87 people in 2025), "workers' households" (a subset of those: households whose head is employed, average 3.2 people), or "one-person households". JASSO's student figures are per student.
 
-## 1. Average monthly spending (Family Income and Expenditure Survey)
+## 1. Average monthly spending: what it costs to live in Japan per month (Family Income and Expenditure Survey)
 
 - **Two-or-more-person households, all Japan, 2025:** "The yearly average of monthly consumption expenditures per household for 2025 was 314,001 yen, up 4.6% in nominal terms and up 0.9% in real terms from the previous year." (Source: Statistics Bureau of Japan, FIES 2025 Yearly Average, https://www.stat.go.jp/english/data/kakei/156n.html, read 1 Dec 2026)
 - **Workers' households (two-or-more-person), all Japan, 2025:** average monthly income 653,901 yen; disposable income 532,408 yen; monthly consumption expenditures 346,297 yen, "up 6.5% in nominal terms and up 2.7% in real terms". Average propensity to consume 65.0%. (Source: Statistics Bureau of Japan, "Summary Results of the 2025 Family Income and Expenditure Survey", https://www.stat.go.jp/english/data/kakei/pdf/summary.pdf, read 1 Dec 2026)

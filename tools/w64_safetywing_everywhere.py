@@ -35,6 +35,7 @@ TARGETS = [
     "hiroshima-peace-park",   # 30 Nov 2026 (w102)
     "fukuoka-yatai",   # 30 Nov 2026 (w103)
     "golden-gai-omoide-yokocho",   # 1 Dec 2026 (w107)
+    "cost-of-living-japan",   # 1 Dec 2026 (w108)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]

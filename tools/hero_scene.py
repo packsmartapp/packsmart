@@ -7,7 +7,8 @@ the w96 Shinkansen under the moon, kind "shinkansen-night") and w100 (Beppu, 30 
 roofs and a blue hot pool in front, kind "onsen") and w101 (Nagasaki, 30 Nov 2026: the city's lights on the hills round
 the harbour at night, a cable bridge and a boat, kind "harbour-night") and w102 (Hiroshima Peace Memorial Park, 30 Nov 2026: the Atomic Bomb Dome
 by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn") and w107 (Golden Gai and Omoide Yokocho, 1 Dec 2026:
-a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind "alley-night").
+a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind "alley-night") and w108 (cost of living,
+1 Dec 2026: an evening street of low apartment blocks with lit windows, a corner shop and utility wires, kind "town-evening").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -273,10 +274,41 @@ def _alley_night():
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#191838"/>' + moon + stars + towers + tlit
             + '<rect x="-600" y="148" width="2400" height="60" fill="#1a1d42"/>' + lane + "".join(out))
 
+def _town_evening():
+    # an evening street in a Japanese residential area (w108, cost of living, 1 Dec 2026): low apartment blocks with lit
+    # windows and balconies, a small corner shop with a lit sign, utility poles and wires, and a pale moon. The blocks run
+    # past both edges; the shop stays centred.
+    moon = '<circle cx="840" cy="40" r="18" fill="#f6e7b0" opacity=".12"/><circle cx="840" cy="40" r="10" fill="#f6e7b0"/>'
+    out = []
+    blocks = ((-600, 70, 260, "#2e3266"), (-330, 54, 200, "#343a72"), (-120, 82, 150, "#2a2e5e"), (40, 46, 170, "#383f7a"),
+              (220, 76, 120, "#2e3266"), (640, 60, 150, "#343a72"), (800, 88, 120, "#2a2e5e"), (930, 50, 190, "#383f7a"),
+              (1130, 74, 260, "#2e3266"), (1400, 58, 300, "#343a72"))
+    for x, y, w, c in blocks:
+        out.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, y, w, 160 - y, c))
+        k = 0
+        for fy in range(y + 12, 146, 22):
+            out.append('<rect x="%d" y="%d" width="%d" height="3" fill="#20244c"/>' % (x + 6, fy + 13, w - 12))   # balcony rail
+            for wx in range(x + 12, x + w - 22, 30):
+                k += 1
+                if k % 3:
+                    out.append('<rect x="%d" y="%d" width="16" height="11" fill="#ffd98a" opacity="%s"/>' % (wx, fy, (".7", ".4")[k % 2]))
+    shop = ('<rect x="370" y="104" width="250" height="56" fill="#f4f5fb"/>'
+            '<rect x="370" y="104" width="250" height="14" fill="#00C9A7"/><rect x="370" y="118" width="250" height="5" fill="#E94560"/>'
+            '<rect x="384" y="128" width="222" height="32" fill="#fff6d8" opacity=".9"/>'
+            '<g fill="#c7cbe4">' + "".join('<rect x="%d" y="132" width="3" height="28"/>' % x for x in (440, 496, 552)) + '</g>'
+            '<rect x="350" y="160" width="290" height="40" fill="#fff6d8" opacity=".08"/>')
+    poles = "".join('<rect x="%d" y="30" width="6" height="140" fill="#14163a"/><rect x="%d" y="44" width="30" height="4" fill="#14163a"/>' % (x, x - 12)
+                    for x in (-260, 300, 700, 1260))
+    wires = ('<path d="M-600 52 Q-20 70 303 48 Q500 64 703 48 Q980 66 1263 48 Q1500 62 1800 50" fill="none" stroke="#14163a" stroke-width="1.6"/>'
+             '<path d="M-600 60 Q-20 80 303 56 Q500 74 703 56 Q980 76 1263 56 Q1500 70 1800 58" fill="none" stroke="#14163a" stroke-width="1.2"/>')
+    road = ('<rect x="-600" y="160" width="2400" height="40" fill="#1a1d42"/>'
+            '<path d="M-600 182 H1800" stroke="#f4f5fb" stroke-width="2" stroke-dasharray="26 22" opacity=".35"/>')
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#1b1c45"/>' + moon + "".join(out) + shop + road + poles + wires)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

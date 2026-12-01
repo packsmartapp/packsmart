@@ -59,6 +59,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "hiroshima-peace-park": ("平和記念公園", "Peace Memorial Park", "beyond"),   # 30 Nov 2026 (w102)
     "fukuoka-yatai": ("福岡の屋台", "Fukuoka Yatai", "beyond"),   # 30 Nov 2026 (w103)
     "golden-gai-omoide-yokocho": ("ゴールデン街・思い出横丁", "Golden Gai and Omoide Yokocho", "city"),   # 1 Dec 2026 (w107)
+    "cost-of-living-japan": ("日本の生活費", "Cost of living in Japan", "living"),   # 1 Dec 2026 (w108)
 }
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
@@ -66,7 +67,8 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "city": ("観光", "City guide", "Plan your trip", "/japan#plan"),
         "trip": ("旅の準備", "Travel guide", "Plan your trip", "/japan#plan"),
         "itinerary": ("旅程", "Itinerary", "Plan your trip", "/japan#plan"),
-        "beyond": ("西へ", "Route guide", "Beyond the Golden Route", "/japan#beyond")}
+        "beyond": ("西へ", "Route guide", "Beyond the Golden Route", "/japan#beyond"),
+        "living": ("暮らし", "Living in Japan", "Plan your trip", "/japan#plan")}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"
 OLD_TINTS = (OLD_TINT, "linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7))",

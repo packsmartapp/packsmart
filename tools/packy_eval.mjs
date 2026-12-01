@@ -198,6 +198,12 @@ const CASES = [
   ['Can I take photos in Omoide Yokocho?', 'shinjuku', /permission/i],
   ['Do Omoide Yokocho bars take cards?', '', /cash/i],
   ['Is Golden Gai safe? What about touts in Kabukicho?', '', /tout/i],
+  // 1 Dec 2026: cost of living in Japan (w108, docs/research/japan-cost-of-living-sources.md)
+  ['How much is rent in Tokyo?', '', /10,098|60,000 yen would be reasonable/],
+  ['Do foreign residents need National Health Insurance in Japan?', '', /must also enroll in the NHI/i],
+  ['What is the minimum wage in Tokyo?', '', /1,280/],
+  ['How much is the National Pension a month?', '', /17,920/],
+  ['How much does it cost to live in Japan per month?', '', /314,001|173,042|105,000/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

@@ -816,6 +816,8 @@ def plan_html():
                    '<span class="jp-plan-b"><b>%s</b><small>%s</small><i>%s &rarr;</i></span></a>' % (d["url"], d["img"], d["alt"], t, sub, d["read"]))
     return ('<section class="jp-sec" id="plan" aria-labelledby="jpPlanT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">旅の計画</span> · Plan</span><h2 id="jpPlanT">Plan your trip</h2>'
             '<p>Visas, seasons, budget, packing and a 7-day route.</p></div>' + BUDGET_CTA + '<div class="jp-plans">' + "".join(out) + '</div>'
+            # moving or staying long, not visiting (owner, 1 Dec 2026: the cost of living article, w108), one quiet line
+            '<p class="jp-esim-line">🏠 Moving to Japan or staying a few months? <a href="/blog/cost-of-living-japan?src=hub_plan" data-board="living">Cost of living in Japan, from official figures &rarr;</a></p>'
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多"}
