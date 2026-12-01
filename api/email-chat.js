@@ -303,13 +303,13 @@ async function sendBudget(req, res, b, email, country, origin) {
   const yen = v => '¥' + v.toLocaleString('en-US');
   const total = yen(lo) + (hi > lo ? '–' + yen(hi).slice(1) : '');
   const ad = n('ad') + n('tn'), ch = n('ch'), inf = n('in'), ppl = ad + ch + inf;
-  const areas = [['nt', 'Tokyo'], ['nk', 'Kyoto'], ['no', 'Osaka'], ['nh', 'Hokkaido'], ['nf', 'Fukuoka']].filter(a => n(a[0])).map(a => n(a[0]) + ' in ' + a[1]);
-  const nights = ['nt', 'nk', 'no', 'nh', 'nf'].reduce((t, k) => t + n(k), 0);
+  const areas = [['nt', 'Tokyo'], ['nk', 'Kyoto'], ['no', 'Osaka'], ['nhr', 'Hiroshima'], ['nf', 'Fukuoka'], ['nh', 'Hokkaido']].filter(a => n(a[0])).map(a => n(a[0]) + ' in ' + a[1]);
+  const nights = ['nt', 'nk', 'no', 'nhr', 'nf', 'nh'].reduce((t, k) => t + n(k), 0);
   const who = [ad + ' adult' + (ad > 1 ? 's' : ''), ch ? ch + ' child' + (ch > 1 ? 'ren' : '') : '', inf ? inf + ' under 6' : ''].filter(Boolean).join(', ');
   const trip = who + ' · ' + nights + ' night' + (nights > 1 ? 's' : '') + (areas.length ? ' (' + areas.join(', ') + ')' : '');
   const kan = n('nk') + n('no'), jr = P.jr === '1';
-  const hk = ['nt', 'nk', 'no', 'nh', 'nf'].filter(k => n(k)).map(k => 'hotels_' + k);
-  const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], (n('nt') && kan || n('nf') && (n('nt') || kan)) && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], BUDGET_LINKS.map(l => l[0]).filter(k => /^f[a-z]{2}-\d$/.test(k) && n(k.slice(0, 3))), ['esim', 'insurance', 'transfer']);
+  const hk = [...new Set(['nt', 'nk', 'no', 'nhr', 'nf', 'nh'].filter(k => n(k)).map(k => BUDGET_LINKS.some(l => l[0] === 'hotels_' + k) ? 'hotels_' + k : 'hotels'))];
+  const want = ['flights'].concat(hk.length ? hk : ['hotels'], jr ? ['jrpass'] : [], (n('nt') && kan || (n('nf') || n('nhr')) && (n('nt') || kan || n('nf'))) && !jr ? ['shinkansen'] : [], n('nt') ? ['subway'] : [], n('dn') || n('ds') ? ['parks'] : [], P.sa === '1' ? ['sanrio'] : [], BUDGET_LINKS.map(l => l[0]).filter(k => /^f[a-z]{2}-\d$/.test(k) && n(k.slice(0, 3))), ['esim', 'insurance', 'transfer']);
   const rows = BUDGET_LINKS.filter(l => want.includes(l[0])).map((l, i, a) => (i && a[i - 1][1] === l[1]) ?
     '<tr><td style="padding:0 14px 12px;"><a href="' + esc(l[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(l[2]) + '</a></td></tr>' :
     '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(l[1]) + '</div>' +

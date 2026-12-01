@@ -215,8 +215,8 @@ function budgetParams(text) {
   if (ad) p.push('ad=' + ad); if (ch || ad) p.push('ch=' + ch);
   let nights = n(/(\d{1,2}) nights?/) || Math.max(0, n(/(\d{1,2}) days?/) - 1) || (n(/(\d{1,2}) weeks?/) * 7);
   if (nights) {
-    const kyo = /kyoto|kansai/.test(t), osa = /osaka/.test(t), hok = /hokkaido|sapporo/.test(t), fuk = /fukuoka|hakata/.test(t), tok = /tokyo/.test(t) || (!kyo && !osa && !hok && !fuk);
-    const parts = [tok && 'nt', kyo && 'nk', osa && 'no', hok && 'nh', fuk && 'nf'].filter(Boolean), each = Math.floor(nights / parts.length);
+    const kyo = /kyoto|kansai/.test(t), osa = /osaka/.test(t), hok = /hokkaido|sapporo/.test(t), fuk = /fukuoka|hakata/.test(t), hir = /hiroshima|miyajima/.test(t), tok = /tokyo/.test(t) || (!kyo && !osa && !hok && !fuk && !hir);
+    const parts = [tok && 'nt', kyo && 'nk', osa && 'no', hok && 'nh', hir && 'nhr', fuk && 'nf'].filter(Boolean), each = Math.floor(nights / parts.length);
     parts.forEach((k, i) => p.push(k + '=' + (i === 0 ? nights - each * (parts.length - 1) : each)));
     if (!tok) p.push('nt=0');
   }
