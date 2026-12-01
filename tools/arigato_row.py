@@ -50,6 +50,14 @@ OSAKA_CARDS = [("osaka-dontonbori-day-tour", "/images/osaka-dotonbori-takoyaki-8
                 "A plate of kushikatsu, fried skewers of prawn, meat and vegetables",
                 "Shinsekai street food tour", "Evening, with a local guide: kushikatsu and more in Shinsekai")]
 
+# Kyoto (owner, 1 Dec 2026): photos from the partner's kit, food only, no faces.
+KYOTO_CARDS = [("kyoto-gion-night-tour", "/images/kyoto-gion-sashimi-800.webp",
+                "Sashimi on a bamboo mat with a shiso leaf and a small yellow chrysanthemum",
+                "Gion and kaiseki tour", "Evening, with a local guide: Gion and a kaiseki-style dinner"),
+               ("kyoto-pontocho-tour", "/images/kyoto-pontocho-yakitori-800.webp",
+                "A plate of yakitori skewers on a wooden table",
+                "Pontocho food tour", "Evening, with a local guide: casual food along Pontocho")]
+
 
 def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
     cards = "".join(

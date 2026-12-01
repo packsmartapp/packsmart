@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+Changed 1 Dec 2026 (owner): a "Starting in Osaka? Food tours" photo box after the tours box (tools/arigato_row.py box(), placement arigato-osaka-to-fukuoka).
 w99: new page /blog/osaka-to-fukuoka (30 Nov 2026). A route article for the search "osaka to fukuoka": the fastest
 Shinkansen from Shin-Osaka to Hakata and its time, the trains the Japan Rail Pass covers and the Nozomi and Mizuho rule
 (the NOZOMI MIZUHO ticket, 4,960 yen Shin-Osaka to Hakata), the passes in the operators' own words (JR West's discounted
@@ -728,6 +729,7 @@ BODY = "\n\n".join([
     ARRIVING,
     GYG_BOX,
     GYG_PICKS_ROW,
+    __import__('arigato_row').box('arigato-osaka-to-fukuoka', 'Starting in Osaka? Food tours', __import__('arigato_row').OSAKA_CARDS),   # the Osaka end of the trip; the food tour partner has nothing in Fukuoka (owner, 1 Dec 2026)
     airalo,
     COSTS,
     SAVE_BOX,

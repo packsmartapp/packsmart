@@ -148,7 +148,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w96_osaka_to_hiroshima_page.py` | Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page; |
 | `w97_no_outbound_links.py` | w97: no outbound links except our affiliate partners (owner decision, 30 Nov 2026, D59). |
 | `w98_hakata_station_page.py` | w98: new page /blog/hakata-station-guide + offline /hakata-pocket (30 Nov 2026). The third guide beyond the Golden |
-| `w99_osaka_to_fukuoka_page.py` | w99: new page /blog/osaka-to-fukuoka (30 Nov 2026). A route article for the search "osaka to fukuoka": the fastest |
+| `w99_osaka_to_fukuoka_page.py` | Changed 1 Dec 2026 (owner): a "Starting in Osaka? Food tours" photo box after the tours box (tools/arigato_row.py box(), placement arigato-o |
 | `w100_beppu_hells_page.py` | w100: new page /blog/beppu-hells (30 Nov 2026). An article for the searches "beppu hells" and "fukuoka to beppu" |
 | `w101_nagasaki_day_trip_page.py` | w101: new page /blog/nagasaki-day-trip (30 Nov 2026). An article for the searches "nagasaki day trip", "fukuoka to |
 | `w102_hiroshima_peace_park_page.py` | Changed 1 Dec 2026 (owner): the tours and tickets box, its "Popular" row and its widget script are gone from this page; |
@@ -174,7 +174,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 212 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 214 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

@@ -18,34 +18,51 @@ out). Partner-run tours (ramen tours, Underground Tokyo) are excluded from the p
 A row goes right before the heading of the section that follows. Placement ids "arigato-<page>". Idempotent (a row
 already there is left as it is) and asserting (aborts without writing if a heading is missing or not unique).
 Run after the page generators and w93, before w97 and w72:  python3 tools/w105_arigato_food_tours.py
+
+Changed 1 Dec 2026 (owner: the partner's placements everywhere in Kyoto, Osaka and Hiroshima): on the Kyoto Station guide,
+the Kyoto travel guide and the Osaka travel guide the row becomes a photo box (tools/arigato_row.py box(): the Gion and
+Pontocho cards, the Dotonbori and Shinsekai cards; a page's other tours stay as a short row under it, placement
+arigato-<page>-more); an older row with the same placement is replaced. New: a row on the Kansai Airport guide, and a
+"Food tours (partner link)" line at the end of the Find tab of the Kyoto, Osaka and Miyajima Pocket Guides, before the
+trip planner card (id foodOffer; the Hiroshima Pocket Guide has its own from w95).
 """
+import html
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from arigato_row import row  # noqa: E402
+from arigato_row import row, box, url, KYOTO_CARDS, OSAKA_CARDS  # noqa: E402
 
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
+PUB = os.path.join(ROOT, "public")
 
+# page, the heading the block goes before, title, tours (text row), photo cards (box) or None
 PAGES = [
     ("shinjuku-station-guide", "Car rental for trips outside Tokyo", "Food and drink tours from Shinjuku",
-     [("Omoide Yokocho, Kabukicho and Golden Gai food tour (evening)", "shinjuku-golden-gai-tour")]),
+     [("Omoide Yokocho, Kabukicho and Golden Gai food tour (evening)", "shinjuku-golden-gai-tour")], None),
     ("ueno-station-guide", "Getting online: eSIM", "A food walk next door",
-     [("Old Town Tokyo food tour in Yanaka (daytime)", "yanaka-food-tour")]),
+     [("Old Town Tokyo food tour in Yanaka (daytime)", "yanaka-food-tour")], None),
     ("tokyo-station-guide", "Find it fast", "Food tours near Tokyo Station",
-     [("Tsukiji breakfast tour", "tsukiji-breakfast-tour"), ("Hidden gem food tour in Shinbashi (evening)", "shinbashi-tour")]),
-    ("kyoto-station-guide", "Leaving Kyoto by train or bus", "Kyoto food tours",
-     [("Gion and kaiseki tour (evening)", "kyoto-gion-night-tour"), ("Pontocho food tour (evening)", "kyoto-pontocho-tour")]),
-    ("kyoto-travel-guide", "Getting to and around Kyoto", "Eat and drink with a guide",
-     [("Gion and kaiseki (evening)", "kyoto-gion-night-tour"), ("Pontocho food tour (evening)", "kyoto-pontocho-tour"),
-      ("Sake brewery tour", "kyoto-sake-brewery"), ("Matcha green tea tour", "kyoto-matcha-tour")]),
+     [("Tsukiji breakfast tour", "tsukiji-breakfast-tour"), ("Hidden gem food tour in Shinbashi (evening)", "shinbashi-tour")], None),
+    ("kyoto-station-guide", "Leaving Kyoto by train or bus", "Kyoto food tours", [], KYOTO_CARDS),
+    ("kyoto-travel-guide", "Getting to and around Kyoto", "Eat and drink with a guide in Kyoto",
+     [("Sake brewery tour (daytime)", "kyoto-sake-brewery"), ("Matcha green tea tour (daytime)", "kyoto-matcha-tour")], KYOTO_CARDS),
     ("osaka-station-guide", "Leaving Osaka by train", "An evening in Umeda",
-     [("Craft beer and bar hopping tour (evening)", "umeda-craft-beer-tour")]),
+     [("Craft beer and bar hopping tour (evening)", "umeda-craft-beer-tour")], None),
     ("osaka-travel-guide", "Getting to and around Osaka", "Eat Osaka with a guide",
-     [("Shinsekai street food (evening)", "osaka-shinsekai-evening"), ("Dotonbori food tour (daytime)", "osaka-dontonbori-day-tour"),
-      ("Absolute Osaka food tour", "osaka-night-tour")]),
+     [("Absolute Osaka food tour (evening)", "osaka-night-tour")], OSAKA_CARDS),
+    ("kansai-airport-guide", "Sending your suitcase to your hotel", "Food tours in Osaka and Kyoto",
+     [("Dotonbori food tour (daytime)", "osaka-dontonbori-day-tour"), ("Shinsekai street food (evening)", "osaka-shinsekai-evening"),
+      ("Gion and kaiseki, Kyoto (evening)", "kyoto-gion-night-tour")], None),
+]
+
+# Pocket Guides: a line before the trip planner card at the end of the Find tab
+POCKETS = [
+    ("kyoto-pocket", [("Gion and kaiseki", "kyoto-gion-night-tour"), ("Pontocho", "kyoto-pontocho-tour")]),
+    ("osaka-pocket", [("Dotonbori", "osaka-dontonbori-day-tour"), ("Shinsekai", "osaka-shinsekai-evening")]),
+    ("miyajima-pocket", [("Hiroshima evening food tour", "best-of-hiroshima-tour"), ("Saijo sake tour", "hiroshima-sake-town-day")]),
 ]
 
 
@@ -55,21 +72,45 @@ def die(msg):
 
 
 out, changed = {}, []
-for page, next_heading, title, tours in PAGES:
+for page, next_heading, title, tours, cards in PAGES:
     path = os.path.join(BLOG, page + ".html")
     if not os.path.isfile(path):
         die("page missing: " + path)
     s = open(path, encoding="utf-8").read()
     pid = "arigato-" + page
-    if ('data-ps-placement="%s"' % pid) in s:
+    want = ('class="ar-box" data-ps-placement="%s"' % pid) if cards else ('data-ps-placement="%s"' % pid)
+    if want in s:
         continue
+    # an older version of this block (the text row) is replaced
+    s = re.sub(r'<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s"[^>]*>.*?</p>\n*' % re.escape(pid), "", s, flags=re.S)
     hs = list(re.finditer(r'<h2\b[^>]*>\s*%s\s*</h2>' % re.escape(next_heading), s))
     if len(hs) != 1:
         die("heading %r found %d times on %s" % (next_heading, len(hs), page))
+    if cards:
+        block = box(pid, title, cards) + ("\n" + row(pid + "-more", "More tours", tours) if tours else "")
+    else:
+        block = row(pid, title, tours)
     i = hs[0].start()
-    s = s[:i] + row(pid, title, tours) + "\n\n" + s[i:]
+    s = s[:i] + block + "\n\n" + s[i:]
     out[path] = s
     changed.append(page)
+
+for key, tours in POCKETS:
+    path = os.path.join(PUB, key + ".html")
+    if not os.path.isfile(path):
+        die("pocket guide missing: " + path)
+    s = open(path, encoding="utf-8").read()
+    if 'id="foodOffer"' in s:
+        continue
+    if s.count("<!-- ps-pg-plan -->") != 1:
+        die("planner card anchor not found once in " + key)
+    links = " &middot; ".join('<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="font-weight:800;color:#0a8f78;">%s</a>'
+                              % (html.escape(url(slug)), lab) for lab, slug in tours)
+    line = ('<p class="offer" id="foodOffer" style="margin:12px 0 0;font-size:.9rem;color:#3d4659;text-align:center">'
+            'Food tours (partner link): %s</p>\n' % links)
+    s = s.replace("<!-- ps-pg-plan -->", line + "<!-- ps-pg-plan -->", 1)
+    out[path] = s
+    changed.append(key)
 
 for p, s in out.items():
     open(p, "w", encoding="utf-8").write(s)
