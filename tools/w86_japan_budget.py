@@ -629,6 +629,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
  body{background:#fff}.res{background:#fff;color:#0f0f23;border:1px solid #ccc}.res h2,.total h3,.ck .t{color:#0f0f23}.ln .l small,.ck .t small,.peek{color:#555}
  .srcs{border:0;padding:0}.srcs[open] summary,.srcs summary{list-style:none}.printsum{display:block!important}}
 .printsum{display:none;font-size:.9rem;margin:0 0 8px}
+.it .art.ph{padding:0!important;overflow:hidden;background:#f3efe6}.it .art.ph img{width:100%;height:100%;object-fit:cover;display:block}.it .phc{display:block;font-size:.68rem;color:#8a93a6;margin:-2px 0 6px;font-style:italic;text-align:center}
 </style>
 </head>
 <body>
@@ -1108,6 +1109,8 @@ var CARDS=[
  ['pre','sm','sim','#ffe9f3','Travel SIM card','Data only, no phone number; pick it up at the airport. Instead of an eSIM',['For one traveller','Airport pickup'],[]],
  ['pre','wf','wifi','#e6efff','Pocket Wi-Fi','One device for every phone in your group; pick it up at the airport',['Families & groups','Airport pickup'],['kid']],
  ['pre','tax','receipt','#f4faf8','Departure tax','Japan\'s international tourist tax, usually added to your flight ticket',['Always included'],['budget']]];
+// photos on cards (owner, 1 Dec 2026): from the tour partner's promo kit, food only, no faces, with a credit
+var PH={fhi:['/images/budget-hiroshima-okonomiyaki.webp','Hiroshima-style okonomiyaki with noodles and egg on the hotplate','the tour company']};
 var FT={ftk:['Tokyo food tour (with a local guide)',[['Tsukiji breakfast tour','tsukiji-breakfast-tour'],['Old Town Tokyo, Yanaka (daytime)','yanaka-food-tour'],['Shinjuku and Golden Gai (evening)','shinjuku-golden-gai-tour']]],
  fky:['Kyoto food tour (with a local guide)',[['Gion and kaiseki (evening)','kyoto-gion-night-tour'],['Pontocho food tour (evening)','kyoto-pontocho-tour'],['Sake brewery tour','kyoto-sake-brewery'],['Matcha green tea tour','kyoto-matcha-tour']]],
  fos:['Osaka food tour (with a local guide)',[['Dotonbori food tour (daytime)','osaka-dontonbori-day-tour'],['Shinsekai street food (evening)','osaka-shinsekai-evening'],['Craft beer in Umeda (evening)','umeda-craft-beer-tour']]],
@@ -1191,7 +1194,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
   else if(st.radio&&!st.off){tap=on?'':'pick';badge='<span class="tb'+(on?' on':'')+'" aria-hidden="true">'+(on?'✓':'')+'</span>';act='';}
   else if(!st.ppl&&!st.flight&&!st.off&&!(st.q&&on)){tap=on?'rm':'add';badge='<span class="tb'+(on?' on':'')+'" aria-hidden="true">'+(on?'✓':'+')+'</span>';act='';}
   return gh+'<div class="it'+(on&&!st.fixed&&(!st.ppl||st.n>0)?' on':'')+(st.off?' off':'')+(tap||st.radio?' tapc':'')+'"'+(tap?' data-tap="'+tap+'" data-k="'+k+'" role="button" tabindex="0" aria-pressed="'+on+'"':'')+'>'+badge+'<div class="tags">'+c[6].map(function(x,i){return '<span class="t'+(x==='Kid fav'?'f':Math.min(i,2))+'">'+esc(x)+'</span>';}).join('')+'</div>'+
-   '<div class="art" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</div><h3>'+esc(c[4])+'</h3><p>'+esc(c[5])+'</p><div class="foot">'+(st.ppl?'':'<div class="pr"><small>'+esc(st.label||'')+'</small>'+price+'</div>')+act+'</div></div>';}).join('')
+   (PH[k]?'<div class="art ph"><img src="'+PH[k][0]+'" alt="'+esc(PH[k][1])+'" width="96" height="96" loading="lazy"></div>':'<div class="art" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</div>')+'<h3>'+esc(c[4])+'</h3>'+(PH[k]?'<small class="phc">Photo: '+esc(PH[k][2])+'</small>':'')+'<p>'+esc(c[5])+'</p><div class="foot">'+(st.ppl?'':'<div class="pr"><small>'+esc(st.label||'')+'</small>'+price+'</div>')+act+'</div></div>';}).join('')
   :(TAB==='review'||TAB==='book'||TAB==='flight')?'':'<p class="none">Nothing here matches that filter. <button type="button" data-fil="'+FIL+'">Show all</button></p>');
  // the tray
  var cities=['nt','nk','no','nhr','nf','nh'].filter(function(k){return S[k];}).map(function(k){return NIGHTS[k]+' ('+S[k]+'n)';}),pp=g.ad+g.ch+g.inf,nn=S.nt+S.nk+S.no+S.nh+S.nf+S.nhr,cnt=0;
