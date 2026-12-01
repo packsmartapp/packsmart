@@ -12,7 +12,8 @@ a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind
 front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk") and w110 (Shirakawa-go, 1 Dec 2026: thatched gassho
 farmhouses under snow with lit windows, kind "gassho-snow") and w111 (Takayama, 1 Dec 2026: the old town's dark-wood
 merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, kind "old-town-dusk") and w112 (Hakuba, 1 Dec 2026: the snowy Northern Alps at dusk
-with a ski run and lit lift towers, kind "alps-snow").
+with a ski run and lit lift towers, kind "alps-snow") and w113 (Dazaifu, 1 Dec 2026: the shrine's red arched bridge
+over a pond with plum blossom in front, kind "plum-shrine").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -400,10 +401,35 @@ def _alps_snow():
     stars = "".join('<circle cx="%d" cy="%d" r="1.2" fill="#fff" opacity=".6"/>' % (x, y) for x, y in ((80, 20), (180, 36), (610, 18), (840, 30), (930, 54), (230, 60)))
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#232a5c"/>' + stars + peaks + forest + run + towers + lights)
 
+def _plum_shrine():
+    # Dazaifu at dusk (w113, 1 Dec 2026): the shrine's red arched (taiko) bridge over a pond, a curved shrine roof behind
+    # among trees, and plum branches in blossom in front. The bridge and roof stay centred; the pond and trees run past both
+    # edges.
+    trees = '<path d="M-600 120 Q-300 80 0 110 Q200 84 400 100 Q600 82 800 98 Q1100 80 1800 112 V200 H-600Z" fill="#23304f"/>'
+    roof = ('<path d="M350 70 Q500 30 650 70 L630 76 Q500 44 370 76Z" fill="#3a2a2a"/>'
+            '<rect x="400" y="76" width="200" height="40" fill="#5a2b2b"/>'
+            + "".join('<rect x="%d" y="82" width="20" height="28" fill="#ffcf7a" opacity=".4"/>' % x for x in range(412, 590, 30)))
+    pond = '<rect x="-600" y="140" width="2400" height="60" fill="#1c2150"/><path d="M-600 168 H1800" stroke="#5e6ab0" stroke-width="1.4" opacity=".35" stroke-dasharray="36 28"/>'
+    bridge = ('<path d="M360 158 Q500 112 640 158" fill="none" stroke="#c8343f" stroke-width="9"/>'
+              '<path d="M360 146 Q500 100 640 146" fill="none" stroke="#e0505a" stroke-width="4"/>'
+              + "".join('<rect x="%d" y="%d" width="3.5" height="14" fill="#e0505a"/>' % (x, int(146 - 46 * (1 - ((x - 500) / 140) ** 2))) for x in range(372, 640, 20))
+              + '<path d="M360 158 Q500 204 640 158" fill="none" stroke="#c8343f" stroke-width="3" opacity=".25"/>')
+    def branch(x0, y0, x1, y1, cx, cy):
+        b = '<path d="M%d %d Q%d %d %d %d" fill="none" stroke="#2a1d17" stroke-width="4" stroke-linecap="round"/>' % (x0, y0, cx, cy, x1, y1)
+        for k in range(15):
+            t = (k + 1) / 16
+            x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1
+            y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1
+            b += '<circle cx="%.1f" cy="%.1f" r="7" fill="%s"/><circle cx="%.1f" cy="%.1f" r="2" fill="#fff2c9"/>' % (x + (k % 3 - 1) * 7, y - 8 + (k % 2) * 13, ("#f6b6c8", "#fbe3ea", "#f28aa8")[k % 3], x + (k % 3 - 1) * 7, y - 8 + (k % 2) * 13)
+        return b
+    plum = branch(40, 40, 300, 92, 140, 20) + branch(960, 30, 720, 96, 860, 14)
+    moon = '<circle cx="610" cy="30" r="14" fill="#f6e7b0" opacity=".14"/><circle cx="610" cy="30" r="8" fill="#f6e7b0"/>'
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#202655"/>' + moon + trees + roof + pond + bridge + plum)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
