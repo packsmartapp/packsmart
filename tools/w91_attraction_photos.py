@@ -8,7 +8,7 @@ for the attractions in PHOTOS this script puts the photo in that square instead,
 The photos are the owner's own, checked before use: they show what the tile sells (the Harry Potter studio tour
 entrance, teamLab Borderless, the Sanrio Puroland entrance, teamLab Planets, DisneySea's Mediterranean Harbor with the volcano), with no
 identifiable faces; files in public/images/att-*.webp, 640x360. Since 1 Dec 2026 the Disneyland, USJ, aquarium, sumo,
-Shinkansen, Rail Pass and private car tiles use AI-made images the owner supplied, labelled "AI image" (they replaced Wikimedia photos).
+Shinkansen, Rail Pass and private car tiles use AI-made images the owner supplied, with no credit label (they replaced Wikimedia photos).
 
 Idempotent: re-running rewrites each listed tile's picture and label from PHOTOS, so a change here reaches the pages. Run after the scripts
 that write the attraction boxes:  python3 tools/w91_attraction_photos.py
@@ -24,16 +24,16 @@ PHOTOS = {   # data-aid suffix: (file, alt)
     "sanrio": ("att-sanrio", "The rainbow-arched entrance of Sanrio Puroland under a blue sky"),
     "teamlab": ("att-teamlab-planets", "Glowing egg-shaped light sculptures on grass at teamLab Planets in Toyosu"),
     "disneysea": ("att-disneysea", "Tokyo DisneySea's harbour plaza with the volcano behind on a sunny day"),
-    # AI-made images the owner supplied (1 Dec 2026, owner: "You can crop and use these images"), labelled
-    # "AI image" on the tile so no one reads them as our own photos. Cropped to 640x360; the sumo crop shows no faces,
+    # AI-made images the owner supplied (1 Dec 2026, owner: "You can crop and use these images"), shown with
+    # no credit label (owner: no "AI image" tag) and never as "Our photo". Cropped to 640x360; the sumo crop shows no faces,
     # and the invented dates and price on the rail pass ticket are blurred. They replaced the Wikimedia photos.
-    "disneyland": ("att-disneyland", "Illustration of Cinderella Castle at Tokyo Disneyland under a clear evening sky", "AI image"),
-    "shinkansen": ("att-shinkansen", "Illustration of a white and blue Shinkansen bullet train at a station platform", "AI image"),
-    "sumo-practice": ("att-sumo", "Illustration of two sumo wrestlers pushing against each other on a stable's practice ring, shown from the shoulders down", "AI image"),
-    "fuji-hakone": ("att-private-car", "Illustration of a driver in a suit holding the door of a black minivan for a passenger", "AI image"),
-    "usj": ("att-usj", "Illustration of the colourful Super Nintendo World area at Universal Studios Japan", "AI image"),
-    "kaiyukan": ("att-kaiyukan", "Illustration of a whale shark swimming in a huge blue aquarium tank", "AI image"),
-    "jrpass": ("att-jrpass", "Illustration of a hand holding a Japan Rail Pass in front of a Shinkansen", "AI image"),
+    "disneyland": ("att-disneyland", "Illustration of Cinderella Castle at Tokyo Disneyland under a clear evening sky", ""),
+    "shinkansen": ("att-shinkansen", "Illustration of a white and blue Shinkansen bullet train at a station platform", ""),
+    "sumo-practice": ("att-sumo", "Illustration of two sumo wrestlers pushing against each other on a stable's practice ring, shown from the shoulders down", ""),
+    "fuji-hakone": ("att-private-car", "Illustration of a driver in a suit holding the door of a black minivan for a passenger", ""),
+    "usj": ("att-usj", "Illustration of the colourful Super Nintendo World area at Universal Studios Japan", ""),
+    "kaiyukan": ("att-kaiyukan", "Illustration of a whale shark swimming in a huge blue aquarium tank", ""),
+    "jrpass": ("att-jrpass", "Illustration of a hand holding a Japan Rail Pass in front of a Shinkansen", ""),
 }
 # Full credits with links, added once under each box that holds a photo from another photographer (CC BY asks for the
 # author, the licence and a link; a tile is itself a link, so the linked credit sits in the box's footer instead)
@@ -45,7 +45,7 @@ CSS = ('<style id="ps-kd-img-css">.ps-kd-ph.ps-kd-img{position:relative;padding:
        '.ps-kd-ph.ps-kd-img small{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1;color:#fff;'
        'background:rgba(15,15,35,.55);padding:3px 6px;border-radius:999px}'
        '.ps-kd-cr{font-size:11px;color:#999;margin:4px 0 0;text-align:center}.ps-kd-cr a{color:#888}</style>\n')
-TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-(?:att|rail|car)-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*"(?: aria-hidden="true")?>(?:<img[^>]*><small>[^<]*</small>|[^<]*)</span>' % "|".join(PHOTOS))
+TILE = re.compile(r'(<a class="ps-kd-t" data-aid="japan-(?:att|rail|car)-(%s)"[^>]*>)<span class="ps-kd-ph[^"]*"(?: aria-hidden="true")?>(?:<img[^>]*>(?:<small>[^<]*</small>)?|[^<]*)</span>' % "|".join(PHOTOS))
 
 plans, problems = {}, []
 for slug in PAGES:
@@ -57,7 +57,7 @@ for slug in PAGES:
     def put(m):
         f, alt, credit = (PHOTOS[m.group(2)] + ("Our photo",))[:3]
         return (m.group(1) + '<span class="ps-kd-ph ps-kd-img"><img src="/images/%s.webp" alt="%s" width="640" height="360" loading="lazy">'
-                '<small>%s</small></span>') % (f, alt, credit)
+                '%s</span>') % (f, alt, ('<small>%s</small>' % credit) if credit else "")
     new = TILE.sub(put, s)
     # a credit line under each box whose tiles use someone else's photo
     out, pos = [], 0
