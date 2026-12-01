@@ -8,6 +8,7 @@ Our own words only (D47): what the tours are, "(partner link)", no partner name 
 claims; rel="nofollow noopener sponsored". The partner is on /affiliate-disclosure through w67 (disclosure first).
 """
 import html
+import re
 
 RFSN = "9424402.1c37c6"
 TOURS = [("Hiroshima food tour (evening)", "https://tours.arigatojapan.co.jp/tour/best-of-hiroshima-tour"),
@@ -17,8 +18,14 @@ TOURS = [("Hiroshima food tour (evening)", "https://tours.arigatojapan.co.jp/tou
 BASE = "https://tours.arigatojapan.co.jp/tour/"   # the address the owner's portal produced for a tour page (30 Nov 2026)
 
 
-def url(slug):
-    return "%s%s?rfsn=%s" % (BASE, slug, RFSN)
+def sub_of(pid):
+    """The Refersion Sub ID for a placement: the page it sits on (owner, 1 Dec 2026; format from Refersion's help page
+    "What Are SubIDs?": &subid=, letters, digits, hyphens or underscores, after the rfsn code)."""
+    return re.sub(r"[^a-z0-9_-]", "", re.sub(r"^arigato-", "", pid.lower()))[:60]
+
+
+def url(slug, sub=None):
+    return "%s%s?rfsn=%s%s" % (BASE, slug, RFSN, ("&subid=" + sub) if sub else "")
 
 
 def row(pid, title="Taste Hiroshima", tours=None):
@@ -26,7 +33,7 @@ def row(pid, title="Taste Hiroshima", tours=None):
     tours = tours or TOURS
     links = " &middot; ".join(
         '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
-            html.escape("%s?rfsn=%s" % (url if url.startswith("https://") else BASE + url, RFSN)), lab) for lab, url in tours)
+            html.escape("%s?rfsn=%s&subid=%s" % (u if u.startswith("https://") else BASE + u, RFSN, sub_of(pid))), lab) for lab, u in tours)
     return ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
             '<strong style="color:#0f0f23;">%s</strong> (partner link): %s</p>') % (pid, title, links)
 
@@ -92,7 +99,7 @@ def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
         '<a class="ar-c" href="%s" target="_blank" rel="nofollow noopener sponsored">'
         '<img src="%s" alt="%s" width="800" height="450" loading="lazy">'
         '<span class="ar-t">%s</span><span class="ar-d">%s</span><span class="ar-go">See the tour &rarr;</span></a>' % (
-            html.escape("%s%s?rfsn=%s" % (BASE, slug, RFSN)), src, html.escape(alt), html.escape(t), html.escape(d))
+            html.escape(url(slug, sub_of(pid))), src, html.escape(alt), html.escape(t), html.escape(d))
         for slug, src, alt, t, d in (cards or CARDS))
     return ('<div class="ar-box" data-ps-placement="%s">\n'
             '<style>.ar-box{margin:28px 0;font-family:"DM Sans",sans-serif}'

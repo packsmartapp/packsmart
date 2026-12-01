@@ -1034,7 +1034,7 @@ function hotLinks(){var a=['nt','nk','no','nhr','nf','nh'].filter(function(k){re
 function shin(){var REG={narita:'t',haneda:'t',kansai:'k',chitose:'h',fukuoka:'f'},ad=S.ad+S.tn,ch=S.ch,sk=S.nk?D.shinkansen:{a:D.shinkansenOsaka.a,c:D.shinkansenOsaka.c,src:D.shinkansen.src,url:D.shinkansen.url,checked:D.shinkansen.checked},rides=REG[arr.value]!==REG[dep.value]?1:2;
  return {on:!!(S.nt&&(S.nk||S.no)),jr:$('jr').value==='1',to:S.nk?'Kyoto':'Shin-Osaka',sk:sk,rides:rides,lo:((sk.a-200)*ad+(sk.c-100)*ch)*rides,hi:((sk.a+400)*ad+(sk.c+200)*ch)*rides};}
 function usdY(u){return Math.round(u*D.usdJpy/100)*100;}
-function ar(slug,t){return '<a class="bkl" href="https://tours.arigatojapan.co.jp/tour/'+slug+'?rfsn=9424402.1c37c6" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-food-'+slug+'" data-go="food-'+slug+'">'+esc(t)+' →</a>';}
+function ar(slug,t){return '<a class="bkl" href="https://tours.arigatojapan.co.jp/tour/'+slug+'?rfsn=9424402.1c37c6&subid=planner" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-food-'+slug+'" data-go="food-'+slug+'">'+esc(t)+' →</a>';}
 function sak(tag,t){return '<a class="bkl" href="https://p.sakuramobile.jp/idevaffiliate.php?id=728" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-sakura-'+tag+'" data-go="'+tag+'">'+esc(t)+' →</a>';}
 function carCls(){return D.carhire.classes[S.cv]||D.carhire.classes[0];}
 function carDay(c){c=c||carCls();return [Math.round(c[2]/8*D.usdJpy/100)*100,Math.round(c[3]/8*D.usdJpy/100)*100];}

@@ -77,21 +77,18 @@ for page, next_heading, title, tours, cards in PAGES:
         die("page missing: " + path)
     s = open(path, encoding="utf-8").read()
     pid = "arigato-" + page
-    want = ('class="ar-box" data-ps-placement="%s"' % pid) if cards else ('data-ps-placement="%s"' % pid)
-    if want in s:
-        if '<p class="ar-cr">Photos: the tour company.</p>' in s:   # the credit the partner asked for (1 Dec 2026)
-            out[path] = s.replace('<p class="ar-cr">Photos: the tour company.</p>', '<p class="ar-cr">Photos: Arigato Travel.</p>')
-            changed.append(page + " (credit)")
-        continue
-    # an older version of this block (the text row) is replaced
-    s = re.sub(r'<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s"[^>]*>.*?</p>\n*' % re.escape(pid), "", s, flags=re.S)
-    hs = list(re.finditer(r'<h2\b[^>]*>\s*%s\s*</h2>' % re.escape(next_heading), s))
-    if len(hs) != 1:
-        die("heading %r found %d times on %s" % (next_heading, len(hs), page))
     if cards:
         block = box(pid, title, cards) + ("\n" + row(pid + "-more", "More tours", tours) if tours else "")
     else:
         block = row(pid, title, tours)
+    if block in s:
+        continue
+    # an older version of this block (a text row, or a box with an older credit or no Sub ID) is replaced
+    s = re.sub(r'<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s(?:-more)?"[^>]*>.*?</p>\n*' % re.escape(pid), "", s, flags=re.S)
+    s = re.sub(r'<div class="ar-box" data-ps-placement="%s">.*?<p class="ar-cr">[^<]*</p>\n</div>\n*' % re.escape(pid), "", s, flags=re.S)
+    hs = list(re.finditer(r'<h2\b[^>]*>\s*%s\s*</h2>' % re.escape(next_heading), s))
+    if len(hs) != 1:
+        die("heading %r found %d times on %s" % (next_heading, len(hs), page))
     i = hs[0].start()
     s = s[:i] + block + "\n\n" + s[i:]
     out[path] = s
@@ -102,14 +99,15 @@ for key, tours in POCKETS:
     if not os.path.isfile(path):
         die("pocket guide missing: " + path)
     s = open(path, encoding="utf-8").read()
-    if 'id="foodOffer"' in s:
-        continue
-    if s.count("<!-- ps-pg-plan -->") != 1:
-        die("planner card anchor not found once in " + key)
     links = " &middot; ".join('<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="font-weight:800;color:#0a8f78;">%s</a>'
-                              % (html.escape(url(slug)), lab) for lab, slug in tours)
+                              % (html.escape(url(slug, "pk-" + key.replace("-pocket", ""))), lab) for lab, slug in tours)
     line = ('<p class="offer" id="foodOffer" style="margin:12px 0 0;font-size:.9rem;color:#3d4659;text-align:center">'
             'Food tours (partner link): %s</p>\n' % links)
+    if line in s:
+        continue
+    s = re.sub(r'<p class="offer" id="foodOffer"[^>]*>.*?</p>\n', "", s, flags=re.S)   # an older line (no Sub ID)
+    if s.count("<!-- ps-pg-plan -->") != 1:
+        die("planner card anchor not found once in " + key)
     s = s.replace("<!-- ps-pg-plan -->", line + "<!-- ps-pg-plan -->", 1)
     out[path] = s
     changed.append(key)

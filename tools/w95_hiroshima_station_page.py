@@ -2025,8 +2025,8 @@ _GYG_POCKET = "https://www.getyourguide.com/s/?q=hiroshima&partner_id=%s&cmp=ps-
 POCKET_HTML = (POCKET_HTML.replace("__CSS__", POCKET_CSS).replace("__FINDER_JSON__", json.dumps(FINDER_DATA, ensure_ascii=False)).replace("__KLP_JSON__", json.dumps({k: v for k, v in KLK.items() if v}))
                .replace("__PG_BOOT__", PG_BOOT).replace("/*__PG_HOOKS__*/", PG_HOOKS).replace("__GUIDE_URL__", URL)
                .replace("__GYG_POCKET__", html.escape(_GYG_POCKET))
-               .replace("__AR_FOOD__", html.escape(__import__("arigato_row").url("best-of-hiroshima-tour")))
-               .replace("__AR_SAKE__", html.escape(__import__("arigato_row").url("hiroshima-sake-town-day"))))
+               .replace("__AR_FOOD__", html.escape(__import__("arigato_row").url("best-of-hiroshima-tour", "pk-hiroshima")))
+               .replace("__AR_SAKE__", html.escape(__import__("arigato_row").url("hiroshima-sake-town-day", "pk-hiroshima"))))
 if re.search(r"\b(India|Indian|INR|Rs\.?|rupee|lakh|Aadhaar|UPI|VFS|BLS)\b|₹", re.sub(r"<script[^>]*>.*?</script>", "", POCKET_HTML, flags=re.S)):
     die("neutral-rule violation in the pocket guide")
 for _bad in ("sapporo", "Sapporo", "myjTerm", "myjInstalled", "myjIntro", "myjAskCat", "miyajima-sw", "miyajima-pocket-v", "Odori", "Chitose", "pier", "Pier", "ferry tickets"):
