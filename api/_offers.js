@@ -29,7 +29,7 @@ export const OFFERS = [
       hokkaido: ['Compare car hire in our guide', '/blog/new-chitose-airport-guide#transfer-car', false],
       tokyo: ['Compare car hire in our guide', '/blog/ueno-station-guide#car-rental', false] }, label: 'Compare car hire in our guide', url: '/blog/new-chitose-airport-guide#transfer-car', partner: false },
   { id: 'esim', rx: /\besim\b|\bsim\b|mobile data|internet|wi-?fi|phone data|roaming/, regions: ['tokyo', 'kansai', 'hokkaido', ''], label: 'See eSIM data plans for Japan', url: 'https://airalo.tpo.lu/ndZAMVI0', partner: true },
-  { id: 'insurance', rx: /insurance|hospital|doctor|medical/, regions: ['tokyo', 'kansai', 'hokkaido', ''], label: 'Get a SafetyWing travel medical insurance quote', url: 'https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador', partner: true },
+  { id: 'insurance', rx: /insurance|hospital|doctor|medical/, regions: ['tokyo', 'kansai', 'hokkaido', ''], label: 'Get a SafetyWing travel medical insurance quote', url: 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---website---packy---dec-2026&utm_campaign=ari---website---packy---dec-2026&utm_source=26492686&utm_medium=Ambassador', partner: true },
   // bag storage partner covers Tokyo, Kyoto and Osaka only; in Hokkaido point to our locker sections instead
   { id: 'bags', rx: /luggage|\bbags?\b|suitcase|locker/, regions: ['tokyo', 'kansai', 'hokkaido'], by: {
       tokyo: ['Store your bags in Tokyo', 'https://radicalstorage.tpo.lu/hEstntUb', true],

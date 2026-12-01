@@ -24,6 +24,20 @@ PAGES = {   # page -> campaign name, as created in the dashboard
     "japan-travel-packing-guide": "ari---blog---japan-travel-packing-guide---nov-2026",
     "japan-travel-medical-insurance": "ari---blog---japan-travel-medical-insurance---dec-2026",   # the SafetyWing article (w90)   # to see what the Japan guide sells (owner, 29 Nov)
 }
+# Every other Japan article and station or airport guide shares one campaign (owner created it 1 Dec 2026), so the
+# dashboard shows what the Japan guides bring in together. A new Japan page is added here.
+JAPAN_GUIDES = ["japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide",
+                "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
+                "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide", "sapporo-station-guide",
+                "hiroshima-station-guide", "hiroshima-peace-park", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide",
+                "osaka-to-fukuoka", "fukuoka-yatai", "nagasaki-day-trip", "beppu-hells"]
+for _slug in JAPAN_GUIDES:
+    PAGES.setdefault(_slug, "ari---blog---japan-guides---dec-2026")
+# Every other article with a SafetyWing link (the other destinations, the eSIM comparison) shares a second campaign
+# (owner created it 1 Dec 2026).
+for _f in sorted(os.listdir(os.path.join(ROOT, "public", "blog"))):
+    if _f.endswith(".html") and _f[:-5] not in PAGES and "safetywing.com" in open(os.path.join(ROOT, "public", "blog", _f), encoding="utf-8").read():
+        PAGES[_f[:-5]] = "ari---blog---destinations---dec-2026"
 LINK = re.compile(r'href="(https://(?:www\.|explore\.)?safetywing\.com/[^"]*)"')
 
 plans, problems = {}, []

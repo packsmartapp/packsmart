@@ -185,7 +185,7 @@ LINKS = {
     "hotels_nhr": ["Hotels in Hiroshima", "https://www.trip.com/t/fTed7Og2OX2", True],   # trip_sub1 budget-hotels-hiroshima (owner, 1 Dec 2026)   # trip.com tracked link for Fukuoka (owner, 30 Nov 2026)
     "hotels_nh": ["Hotels in Sapporo", "https://www.trip.com/t/Fs5qalMsLX2", True],   # trip_sub1 budget-hotels-sapporo (owner, 28 Nov 2026)   # Aviasales, Sub ID budget-flights (28 Nov 2026)
     "jrpass": ["Japan Rail Pass", "https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass", True],
-    "insurance": ["Get a travel medical insurance quote", "https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador", True],
+    "insurance": ["Get a travel medical insurance quote", "https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---website---trip-planner---dec-2026&utm_campaign=ari---website---trip-planner---dec-2026&utm_source=26492686&utm_medium=Ambassador", True],   # the planner's own campaign (owner created it 1 Dec 2026)
 }
 
 PAGE = r"""<!DOCTYPE html>
@@ -1292,7 +1292,7 @@ assert set(re.findall(r"'([A-Z]{3})'", re.search(r"ORIGINS = new Set\(\[(.*?)\]\
 _em = open(os.path.join(os.getcwd(), "api", "email-chat.js"), encoding="utf-8").read()
 for _slug in re.findall(r"'([a-z-]+)'\]", re.search(r"var FT=\{(.*?)\};", PAGE, re.S).group(1)):   # the budget email carries the same tour pages
     assert "https://tours.arigatojapan.co.jp/tour/%s?rfsn=9424402.1c37c6" % _slug in _em, "email-chat.js lacks food tour: " + _slug
-for _k in ("flights", "jrpass", "transfer", "shinkansen", "parks", "sanrio", "subway", "esim", "insurance"):   # the budget email (api/email-chat.js) uses the same links
+for _k in ("flights", "jrpass", "transfer", "shinkansen", "parks", "sanrio", "subway", "esim"):   # insurance: the email has its own campaign   # the budget email (api/email-chat.js) uses the same links
     assert "'" + LINKS[_k][1] + "'" in open(os.path.join(os.getcwd(), "api", "email-chat.js"), encoding="utf-8").read(), "email-chat.js link differs: " + _k
 FROM_HTML = "".join('<optgroup label="' + g + '">' + "".join('<option value="' + c + '">' + n + "</option>" for c, n in cs) + "</optgroup>" for g, cs in FROM)
 LINKS_OUT = {k: v for k, v in LINKS.items() if TOURS_ON or not k.startswith("tours")}
