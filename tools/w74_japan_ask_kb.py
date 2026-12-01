@@ -60,6 +60,8 @@ def pieces(path):
         if cur:
             parts.append(cur)
         for p in parts:
+            if re.match(r"Sources?:", p) and not re.search(r"\n- ", p):
+                continue   # a piece that is only a list of source links answers nothing (1 Dec 2026)
             urls = list(dict.fromkeys(u.rstrip(".;") for u in URL.findall(p)))
             out.append({"t": title, "x": p, "u": urls[:6]})
     return out

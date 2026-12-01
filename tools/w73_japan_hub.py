@@ -18,7 +18,7 @@ What it does (idempotent; every run rebuilds public/japan.html from the current 
 Run after w69 and before w72:  python3 tools/w73_japan_hub.py
 Aborts without writing if an expected anchor or card is missing.
 """
-import datetime, hashlib, json, os, re, sys
+import datetime, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from budget_banner import html as _bud_html, CSS as _BUD_CSS
 
@@ -859,6 +859,50 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                            "checked": "30 NOV<br>2026", "top": "入場券</span> · Entry ticket", "stub": "温泉</span> · ONSEN", "note": "Tickets, buses<br>Train from Hakata", "ask": "Beppu"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
                               "checked": "30 NOV<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "路面電車</span> · TRAM", "note": "Train, tram<br>Sights, Gunkanjima", "ask": "Nagasaki"}}
+# New Year in Japan 2026/27 (owner, 1 Dec 2026): facts only from docs/research/new-year-sources.md (official sources,
+# read 1 Dec 2026), sources named in plain text (D59). Shown on rebuilds until 5 January 2027, then it drops off by itself.
+NEWYEAR_UNTIL = "2027-01-05"
+NEWYEAR = [
+    ("🏦", "Banks and offices close",
+     "Bank counters close 31 December to 3 January, government offices 29 December to 3 January, and many businesses close for several days.",
+     "Japanese law (Banking Act Enforcement Order; Act on Holidays of Administrative Organs); JNTO"),
+    ("💴", "Get cash before 31 December",
+     "Japan Post Bank's ATMs work on 1 to 3 January, but not from 21:00 on 31 December to 7:00 on 1 January; with a card from abroad, 7:00 to 21:00 on those days, and holiday hours may differ. 7-Eleven ATMs say they work 365 days a year.",
+     "Japan Post Bank (24 November 2026 notice); Seven Bank"),
+    ("🚄", "Nozomi: reserved seats only, 25 Dec to 5 Jan",
+     "Every seat on Nozomi trains between Tokyo and Hakata is reserved from 25 December 2026 to 5 January 2027; Hikari, Kodama, Sakura and Mizuho keep non-reserved cars. Reserved seats go on sale at 10:00 one month before the day. Book early.",
+     "JR Central and JR West"),
+    ("🌙", "New Year's Eve trains",
+     "Tokyo: JR East runs extra trains on several lines after the last train. Osaka: no all-night service; JR West runs the Osaka Loop and Yumesaki lines until about 3:00, and Osaka Metro does not run through the night.",
+     "JR East; JR West; Osaka Metro"),
+    ("⛩️", "The first shrine visit (hatsumode)",
+     "Meiji Jingu is open all night on 31 December. JR West adds trains to Inari, for Fushimi Inari, on 1 to 3 January. Expect big crowds at the famous shrines.",
+     "GO TOKYO (Tokyo's official guide); JR West"),
+    ("🏛️", "Closed days to plan around",
+     "Hiroshima Peace Memorial Museum: closed 30 and 31 December. Tokyo National Museum: closed 26 to 31 December, open 1 January 12:00 to 20:00. Ghibli Museum: closed 27 December to 2 January (January tickets go on sale 10 December). teamLab Planets: open 8:00 to 20:30 from 31 December to 2 January.",
+     "each museum's own site"),
+    ("🛍️", "Open as usual, or busier",
+     "Convenience stores run 24 hours, even on holidays. Department stores reopen on 1 or 2 January with New Year sales and fukubukuro lucky bags.",
+     "JNTO"),
+    ("🎆", "Countdown at Universal Studios Japan",
+     "The countdown runs from 19:00 on 31 December to 21:00 on 1 January and needs its own Party Pass; the park closes from 17:00 to 19:00 on 31 December.",
+     "Universal Studios Japan"),
+]
+
+
+def newyear_html():
+    import datetime
+    if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
+        return ""
+    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><div><b>%s</b><p>%s <small>Source: %s.</small></p></div></li>'
+                    % (i, html.escape(t), html.escape(d), html.escape(src)) for i, t, d, src in NEWYEAR)
+    return ('<section class="jp-sec" id="newyear" aria-labelledby="jpNyT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">正月</span> · New Year</span>'
+            '<h2 id="jpNyT">New Year in Japan 2026/27</h2>'
+            '<p>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits. Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p></div>'
+            '<ul class="jp-ny">' + items + '</ul>'
+            '<p class="jp-esim-line">📞 Booking dinners or a ryokan by phone over New Year? <a href="/japan-budget?src=hub_newyear" data-board="budget_newyear">The trip cost calculator has a tip on eSIMs with a Japanese phone number &rarr;</a></p></section>')
+
+
 def beyond_html():
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
     out = []
@@ -894,6 +938,11 @@ def beyond_html():
             '<p class="jp-esim-line">🧾 Going west? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
 
 LOWER_CSS = """
+.jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
+.jp-ny li{display:flex;gap:12px;background:#fff;border:1px solid #E1F2EE;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
+.jp-ny-i{font-size:1.5rem;line-height:1}.jp-ny b{display:block;color:#0f0f23;margin-bottom:3px}.jp-ny p{margin:0;font-size:.92rem;line-height:1.5;color:#3d4659}
+.jp-ny small{display:block;color:#8a93a6;font-size:.78rem;margin-top:4px}
+@media (max-width:640px){.jp-ny{grid-template-columns:1fr}}
 .jp-sec{margin:0 0 2.4rem}.jp-sec-h{text-align:center;margin:0 0 1.1rem}
 .jp-sec-h h2{font-family:var(--font-display);font-size:2.2rem;margin:0;line-height:1.1}.jp-sec-h p{color:#5a6378;margin:.35rem auto 0;max-width:620px}
 .jp-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -943,6 +992,7 @@ body = """<div class="page-wrapper">
     """ + hero_html() + """
     """ + HERO_JS + """
     """ + plan_html() + """
+    """ + newyear_html() + """
     """ + passes_html() + """
     """ + stations_html() + """
     """ + beyond_html() + """

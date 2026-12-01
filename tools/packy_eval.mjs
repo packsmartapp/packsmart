@@ -188,6 +188,10 @@ const CASES = [
   ['Can I bring children to a yatai?', '', /children/i],
   ['Is there a toilet at a yatai?', '', /toilet|restroom/i],
   ['How much is the Nozomi ticket from Shin-Osaka to Hakata with a JR Pass?', '', /4,960/],
+  // 1 Dec 2026: New Year in Japan 2026/27 (docs/research/new-year-sources.md)
+  ['Can I take money out of an ATM on New Year in Japan?', '', /21:00|7:00|18,000/],
+  ['Is the Nozomi all reserved over New Year?', '', /25 Dec|2026年１２月２５日|１２月２５日/],
+  ['Is Meiji Jingu open on New Year\'s Eve?', '', /all night/i],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

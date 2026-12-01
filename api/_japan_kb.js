@@ -177,18 +177,6 @@ export default [
 },
 {
 "t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > Oita Airport to Beppu (Oita Kotsu, read 30 Nov 2026)",
-"x": "Sources: https://www.oitakotsu.co.jp/bus/airport/ , https://www.oitakotsu.co.jp/bus/airport/rosen/ ,\nhttps://www.oitakotsu.co.jp/bus/airport/unchin.php , https://www.oitakotsu.co.jp/bus/airport/toku_unchin.php ,\nhttps://www.oitakotsu.co.jp/bus/airport/ticketuriba.php , https://www.oitakotsu.co.jp/bus/airport/annai/02.php ,\nhttps://www.oitakotsu.co.jp/bus/airport/annai/08.php , timetables\nhttps://www.oitakotsu.co.jp/bus/airport/disp.php?rosen=01&shubetu=2&period=20261201_20261223 (from the airport) and\nshubetu=1 (to the airport), for 1 to 23 December 2026",
-"u": [
-"https://www.oitakotsu.co.jp/bus/airport/",
-"https://www.oitakotsu.co.jp/bus/airport/rosen/",
-"https://www.oitakotsu.co.jp/bus/airport/unchin.php",
-"https://www.oitakotsu.co.jp/bus/airport/toku_unchin.php",
-"https://www.oitakotsu.co.jp/bus/airport/ticketuriba.php",
-"https://www.oitakotsu.co.jp/bus/airport/annai/02.php"
-]
-},
-{
-"t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > Oita Airport to Beppu (Oita Kotsu, read 30 Nov 2026)",
 "x": "- Operator Oita Kotsu; the service is \"Airliner (Oita, Beppu)\" (エアライナー). Three kinds of bus (translated):\n  - \"Oita Airport → Beppu Station: stops at more Beppu stops than the Beppu-via-Oita bus; only this route goes to\n    Beppu Station\" (route B on the timetable).\n  - \"Oita Airport → Beppu → Oita: the ordinary service stopping at Kitsuki, Hiji and Beppu (does not call at Beppu\n    Station)\" (route K; its Beppu stops are Kamegawa Furuichi, Kankoko and Beppu Kitahama).\n  - \"Oita Airport → (expressway) → Oita\" (route X; no Beppu stop).",
 "u": []
 },
@@ -233,17 +221,6 @@ export default [
 "t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > Beppu Station (JR Kyushu, Beppu City tourism, Kamenoi Bus, Beppu Jigoku association, read 30 Nov 2026)",
 "x": "- Kannawa tourist information (鉄輪観光案内所), 306-1 Kannawa, 9:00 to 17:00; phone via Wonder Compass; information,\n  multilingual, Wi-Fi, luggage storage (city tourism site).\n- Exits for buses: west exit for Kannawa and Umi Jigoku (stop 3); east exit for the loop routes to Chinoike, the\n  sightseeing bus (stop 4) and Takegawara (see above).\n- ATMs at the station: not stated.",
 "u": []
-},
-{
-"t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > Onsen basics for a visitor (Beppu City, Beppu City tourism, Beppu Jigoku association, read 30 Nov 2026)",
-"x": "Sources: https://www.city.beppu.oita.jp/sisetu/shieionsen/detail4.html (Takegawara, \"updated 13 November 2026\"),\nhttps://www.city.beppu.oita.jp/sangyou/onsen/faq.html (\"updated 27 April 2025\"),\nhttps://www.city.beppu.oita.jp/sisetu/sangyou_kankou/11kankou_11-17jikgokumushi.html (\"updated 6 March 2026\"),\nhttps://beppu-tourism.com/feature/onsen_etiquette/ , https://www.beppu-jigoku.com/bouzu/index.html",
-"u": [
-"https://www.city.beppu.oita.jp/sisetu/shieionsen/detail4.html",
-"https://www.city.beppu.oita.jp/sangyou/onsen/faq.html",
-"https://www.city.beppu.oita.jp/sisetu/sangyou_kankou/11kankou_11-17jikgokumushi.html",
-"https://beppu-tourism.com/feature/onsen_etiquette/",
-"https://www.beppu-jigoku.com/bouzu/index.html"
-]
 },
 {
 "t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > Onsen basics for a visitor (Beppu City, Beppu City tourism, Beppu Jigoku association, read 30 Nov 2026)",
@@ -343,18 +320,6 @@ export default [
 },
 {
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Fukuoka Airport to Hakata and Tenjin by subway (Fukuoka Airport, Fukuoka City Subway, read 30 Nov 2026)",
-"x": "Sources: https://www.fukuoka-airport.jp/en/access/subway.html , https://www.fukuoka-airport.jp/en/access/ ,\nhttps://subway.city.fukuoka.lg.jp/eng/route/ , https://subway.city.fukuoka.lg.jp/eki/stations/kuko.php (Japanese),\nhttps://subway.city.fukuoka.lg.jp/eki/stations/hakata.php (Japanese), timetable PDFs\nhttps://subway.city.fukuoka.lg.jp/pdf/daiya/kuko.pdf and https://subway.city.fukuoka.lg.jp/pdf/daiya/hakata.pdf\n(\"令和8年4月1日改正\", revised 1 April 2026), https://www.gofukuoka.jp/about/directions/",
-"u": [
-"https://www.fukuoka-airport.jp/en/access/subway.html",
-"https://www.fukuoka-airport.jp/en/access/",
-"https://subway.city.fukuoka.lg.jp/eng/route/",
-"https://subway.city.fukuoka.lg.jp/eki/stations/kuko.php",
-"https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
-"https://subway.city.fukuoka.lg.jp/pdf/daiya/kuko.pdf"
-]
-},
-{
-"t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Fukuoka Airport to Hakata and Tenjin by subway (Fukuoka Airport, Fukuoka City Subway, read 30 Nov 2026)",
 "x": "- Airport: \"Domestic Passenger Terminal Building is directly connected to Fukuoka Airport Station Fukuoka City Subway.\"\n  \"Fukuoka-kuko (Airport) subway station is directly connected by escalator to the south side of the Domestic Terminal\n  Building.\" The ticket gate is in the B2F \"Access Hall\"; \"it is better to take the South Elevator or escalators\n  directly connecting to the B2F Access Hall\". Arrivals/North area: \"please head to the right\".\n- Time: subway route table, Fukuokakuko (Airport) K13 to Hakata K11 5 minutes, to Tenjin K08 11 minutes. The city\n  guide's \"Getting around\" page: \"it takes 5 minutes to Hakata station, and 11 minutes to Tenjin station. The subway\n  runs every 3‒6 minutes during rush‒hour and 6‒8 minutes during the day.\" (The city guide's \"Getting to\" page says 10\n  minutes to Tenjin; see Gaps.)",
 "u": []
 },
@@ -407,18 +372,6 @@ export default [
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Fukuoka Airport services: ATMs and help (Fukuoka Airport, read 30 Nov 2026)",
 "x": "- City guide on money: \"Credit cards and cashless payment methods are accepted at many businesses throughout the city,\n  but you should always carry some cash with you. Some small businesses may only accept cash, and taxis may not\n  always be able to accept electronic payments.\"",
 "u": []
-},
-{
-"t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Getting around: subway lines, fares, passes, IC cards, touch payment (Fukuoka City Subway, read 30 Nov 2026)",
-"x": "Sources: https://subway.city.fukuoka.lg.jp/eng/route/ , https://subway.city.fukuoka.lg.jp/eng/fare/ ,\nhttps://subway.city.fukuoka.lg.jp/eng/fare/one/ , https://subway.city.fukuoka.lg.jp/fare/futuken/ (Japanese),\nhttps://subway.city.fukuoka.lg.jp/fare/card/ (Japanese),\nhttps://subway.city.fukuoka.lg.jp/topics/detail.php?id=1895 (Japanese, touch payment), Nanakuma Line Hakata timetable\nhttps://subway.city.fukuoka.lg.jp/pdf/daiya/hakata_n.pdf (\"令和8年11月21日改正\", revised 21 November 2026)",
-"u": [
-"https://subway.city.fukuoka.lg.jp/eng/route/",
-"https://subway.city.fukuoka.lg.jp/eng/fare/",
-"https://subway.city.fukuoka.lg.jp/eng/fare/one/",
-"https://subway.city.fukuoka.lg.jp/fare/futuken/",
-"https://subway.city.fukuoka.lg.jp/fare/card/",
-"https://subway.city.fukuoka.lg.jp/topics/detail.php?id=1895"
-]
 },
 {
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Getting around: subway lines, fares, passes, IC cards, touch payment (Fukuoka City Subway, read 30 Nov 2026)",
@@ -550,17 +503,6 @@ export default [
 },
 {
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > At the station: lockers, luggage, ATMs, Wi-Fi, nursing rooms (JR Hakata City, Fukuoka City Subway, city guide, read 30 Nov 2026)",
-"x": "Sources: https://www.jrhakatacity.com/coinlocker/ (Japanese), https://www.jrhakatacity.com/information/service/\n(Japanese), https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php (Japanese), https://www.gofukuoka.jp/wi-fi.html ,\nhttps://www.gofukuoka.jp/plan-detail05.html",
-"u": [
-"https://www.jrhakatacity.com/coinlocker/",
-"https://www.jrhakatacity.com/information/service/",
-"https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
-"https://www.gofukuoka.jp/wi-fi.html",
-"https://www.gofukuoka.jp/plan-detail05.html"
-]
-},
-{
-"t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > At the station: lockers, luggage, ATMs, Wi-Fi, nursing rooms (JR Hakata City, Fukuoka City Subway, city guide, read 30 Nov 2026)",
 "x": "- Coin lockers in the JR Hakata City building (translated): Amu Plaza B1F, 5:30 to 24:00, small 500 yen (4), large\n  1,000 yen (20), extra large 1,200 yen (4), \"IC payment accepted\". Amu Plaza 3F \"near the 3F ticket gate\", 9:30 to 21:30,\n  small 500, medium 800, large 1,000 yen, cash in some (\"after Amu Plaza closes, come to 3F via the 2F deck\"). Kooten\n  9F and 10F, 10:00 to 23:00, small 500 to extra large 1,200 yen, \"cashless payment only\" since October 2026 (\"the\n  3-hour free service ended\" on 11 and 18 October 2026). Deitos B1F, 7:00 to 24:00, 500 / 800 / 1,000 yen. Deitos\n  Annex 1F, \"24 hours\", small 500, large 1,000 yen, IC payment. \"Also on the 1F concourse, the 1F sub-concourse\n  passage and elsewhere. For coin lockers inside JR Hakata Station, see location and free space on 'Locker\n  Concierge'.\" No per-day wording on the page; prices as listed.",
 "u": []
 },
@@ -604,15 +546,6 @@ export default [
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Next phase: Nagasaki (JR Kyushu timetable, read 30 Nov 2026)",
 "x": "- Relay Kamome from Hakata to Takeo-Onsen, then Kamome (Nishi-Kyushu Shinkansen) to Nagasaki, same-platform change:\n  about 1 h 25 min. (Relay Kamome 17, 10:03 to Nagasaki 11:28); first 6:00 (Nagasaki 7:33), last 22:11 (Nagasaki 23:44).\n  Japan Rail Pass: covered (Kamome on the pass's list of covered trains; DX Green extra).\n- Tram day pass: not read (operator site not reachable; Gaps).",
 "u": []
-},
-{
-"t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Osaka to Fukuoka by Shinkansen (JR Central west bound timetable, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
-"x": "Sources: JR Central \"Shinkansen Timetable 2026.3.14-\" west bound (Tokyo → Shin-Osaka → Hakata → Kagoshima-Chuo),\nhttps://global.jr-central.co.jp/en/info/timetable/ (PDF\nhttps://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf , pages 1, 6 and 7, read from the\nimages); https://osaka-info.jp/en/information/to-osaka/ (added for the Osaka to Fukuoka article, w99). The other way\n(Hakata to Shin-Osaka) is in the JR Kyushu timetable section above; the Japan Rail Pass rules and the NOZOMI MIZUHO\nticket prices are in \"Japan Rail Pass and other tickets\" above and in the Hiroshima note.",
-"u": [
-"https://global.jr-central.co.jp/en/info/timetable/",
-"https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf",
-"https://osaka-info.jp/en/information/to-osaka/"
-]
 },
 {
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > Osaka to Fukuoka by Shinkansen (JR Central west bound timetable, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
@@ -735,16 +668,6 @@ export default [
 "t": "fukuoka yatai > Fukuoka yatai food stalls: sources and facts (research for the \"Fukuoka yatai guide\" article) > A visit step by step (city guide, read 30 Nov 2026)",
 "x": "- Talking: leaflet phrases \"How long is the wait? Dono kurai machi masuka?\", \"Cheers! Kampai!\", \"What do you recommend?\n  Osusume wa nan desuka?\", \"I'll have the same. Onaji mono wo kudasai.\", \"It's very delicious. Totemo oishii desu.\"\n  Yokanavi (translated): \"you do not have to talk just because it is a yatai\". City guide manners article: \"be mindful\n  that not everybody may want to engage in conversation\"; regulars should not \"offer to pay for food for them too\n  much\".\n- Paying: \"Pay when you leave. Say: 'Check please.'\" Leaflet rule 1: \"Have cash. Some stalls do not accept credit\n  cards.\"\n- Luggage: leaflet rule 3, \"Keep belongings to a minimum and place them at your feet\". Yokanavi (translated): \"if you\n  have a large bag such as a suitcase, say so when you enter.\"\n- Takeaway: leaflet rule 6, \"No takeout. Takeout is not allowed at yatai. Order only what you can eat.\"",
 "u": []
-},
-{
-"t": "fukuoka yatai > Fukuoka yatai food stalls: sources and facts (research for the \"Fukuoka yatai guide\" article) > Finding open stalls, English menus and card payment (city, city guide, read 30 Nov 2026)",
-"x": "Sources: https://yokanavi.com/spots/yatai (Japanese, filters counted on 30 Nov 2026),\nhttps://www.city.fukuoka.lg.jp/keizai/yatai/shisei/yataidx.html (Japanese, 24 Jul 2024),\nhttps://www.city.fukuoka.lg.jp/keizai/yatai/shisei/AIoichan_powerup.html (Japanese, 18 Mar 2026), the English leaflet,\nhttps://yokanavi.com/features/214409/",
-"u": [
-"https://yokanavi.com/spots/yatai",
-"https://www.city.fukuoka.lg.jp/keizai/yatai/shisei/yataidx.html",
-"https://www.city.fukuoka.lg.jp/keizai/yatai/shisei/AIoichan_powerup.html",
-"https://yokanavi.com/features/214409/"
-]
 },
 {
 "t": "fukuoka yatai > Fukuoka yatai food stalls: sources and facts (research for the \"Fukuoka yatai guide\" article) > Finding open stalls, English menus and card payment (city, city guide, read 30 Nov 2026)",
@@ -1060,15 +983,6 @@ export default [
 },
 {
 "t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > The memorials, one official line each (city, PCF, Dive! Hiroshima, read 30 Nov 2026)",
-"x": "Sources: PCF monument pages http://www.pcf.city.hiroshima.jp/virtual/map-e/irei/tour_NN_e.html (07 Peace Clock Tower,\n08 Peace Bell, 09 Memorial Mound, 16 Children's Peace Monument, 17 Rest House, 18 Flame of Peace, 20 Cenotaph,\n38 A-Bomb Dome, 43 Hypocenter, 52 Gates of Peace, 55 Peace \"Watch\" Tower), https://dive-hiroshima.com/en/feature/feature-38357/ ,\nhttps://www.city.hiroshima.lg.jp/english/peace/1033408/1009685.html",
-"u": [
-"http://www.pcf.city.hiroshima.jp/virtual/map-e/irei/tour_NN_e.html",
-"https://dive-hiroshima.com/en/feature/feature-38357/",
-"https://www.city.hiroshima.lg.jp/english/peace/1033408/1009685.html"
-]
-},
-{
-"t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > The memorials, one official line each (city, PCF, Dive! Hiroshima, read 30 Nov 2026)",
 "x": "- **Cenotaph for the A-bomb Victims** (Memorial Monument for Hiroshima, City of Peace), built \"August 6, 1952\",\n  designed by Kenzo Tange. \"It resembles an ancient arch-shaped house, in part because of the desire to shelter the\n  souls of the victims from the elements. The monument is inscribed with the words, 'Let all the souls here rest in\n  peace; For we shall not repeat the evil.' The stone chest in the center holds the registry of the names of persons\n  who died from the bombing, regardless of nationality. Names are added when persons related to a death make\n  application.\" (PCF). The count on the page (\"As of August 6, 2015 ... 108 volumes with 297,684 names\") is out of\n  date: do not use it (Gaps). The 2026 ceremony starts with the \"Dedication of the Register of the Names of the Fallen\n  Atomic Bomb Victims\" (city).",
 "u": []
 },
@@ -1111,17 +1025,6 @@ export default [
 "t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > The memorials, one official line each (city, PCF, Dive! Hiroshima, read 30 Nov 2026)",
 "x": "- Not in this list but in the PCF guide (if the article wants more): Monument in Memory of the Korean Victims of the\n  A-bomb, Phoenix Trees exposed to the A-bomb, Statue of Mother and Child in the Storm, Peace Fountain, Fountain of\n  Prayer, Pond of Peace, Memorial Tower to the Mobilized Students, Monument to Sankichi Toge, Aioi Bridge, Motoyasu Bridge.",
 "u": []
-},
-{
-"t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > The Atomic Bomb Dome (city, Dive! Hiroshima, read 30 Nov 2026)",
-"x": "Sources: https://www.city.hiroshima.lg.jp/english/peace/1029869/1010013.html ,\nhttps://www.city.hiroshima.lg.jp/english/peace/1029869/1009932.html , .../1009930.html , .../1009931.html ,\n.../1009933.html , .../1009934.html , .../1009936.html , .../1009938.html (Access),\nhttps://www.city.hiroshima.lg.jp/atomicbomb-peace/1036658/1021107/1015134.html (Japanese, \"原爆ドームの見学\", updated 17\nFeb 2025), https://dive-hiroshima.com/en/explore/2687/ , https://dive-hiroshima.com/en/feature/feature-46323/",
-"u": [
-"https://www.city.hiroshima.lg.jp/english/peace/1029869/1010013.html",
-"https://www.city.hiroshima.lg.jp/english/peace/1029869/1009932.html",
-"https://www.city.hiroshima.lg.jp/atomicbomb-peace/1036658/1021107/1015134.html",
-"https://dive-hiroshima.com/en/explore/2687/",
-"https://dive-hiroshima.com/en/feature/feature-46323/"
-]
 },
 {
 "t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > The Atomic Bomb Dome (city, Dive! Hiroshima, read 30 Nov 2026)",
@@ -1314,18 +1217,6 @@ export default [
 "t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > Peace Memorial Ceremony, 6 August (city, read 30 Nov 2026)",
 "x": "- **Lantern floating**: Dive! Hiroshima (feature-38357): \"Every year on the evening of August 6th, the 'Lantern\n  Floating' event is held along the Motoyasu River across from the Atomic Bomb Dome.\" \"Anyone can participate ... once\n  they register. Participants write their thoughts for peace on lanterns and set them afloat\". Organiser, times and\n  how to register are not on any page read (Gaps).",
 "u": []
-},
-{
-"t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > Orizuru Tower (the tower's own site, read 30 Nov 2026)",
-"x": "Sources: https://www.orizurutower.jp/en/opening-hours/ , https://www.orizurutower.jp/en/user-guide/ticket/ ,\nhttps://www.orizurutower.jp/en/user-guide/direct-in-ticket/ , https://www.orizurutower.jp/en/experience-area/sightseeing-tower/ ,\nhttps://www.orizurutower.jp/en/experience-area/space/ , https://www.orizurutower.jp/en/qa/ ,\nhttps://www.orizurutower.jp/en/access/ , news https://www.orizurutower.jp/en/news/1077/ (December 2026 schedule image)\nand https://www.orizurutower.jp/en/news/1084/",
-"u": [
-"https://www.orizurutower.jp/en/opening-hours/",
-"https://www.orizurutower.jp/en/user-guide/ticket/",
-"https://www.orizurutower.jp/en/user-guide/direct-in-ticket/",
-"https://www.orizurutower.jp/en/experience-area/sightseeing-tower/",
-"https://www.orizurutower.jp/en/experience-area/space/",
-"https://www.orizurutower.jp/en/qa/"
-]
 },
 {
 "t": "hiroshima peace > Hiroshima Peace Memorial Park: sources and facts (research for the \"Hiroshima Peace Memorial Park guide\" article) > Orizuru Tower (the tower's own site, read 30 Nov 2026)",
@@ -1579,18 +1470,6 @@ export default [
 "t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Lost property and help (Hiroden, JR West, Hiroshima Peace Memorial Museum, read 30 Nov 2026)",
 "x": "- Tourist information phone: South Exit centre +81-(0)82-261-1877 (9:00 to 17:30).",
 "u": []
-},
-{
-"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
-"x": "Sources: https://japanrailpass.net/en/use/special-ticket/ and its \"Prices for all sections\" table,\nhttps://japanrailpass.net/assets/pdf/special-ticket/en/price_for_all_sections_new.pdf ; JR Central \"Shinkansen Timetable\n2026.3.14-\" east bound, https://global.jr-central.co.jp/en/info/timetable/ (PDF\nhttps://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_east_bound2603.pdf , page 8, read from the image);\nhttps://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/ ;\nhttps://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/ ;\nhttps://osaka-info.jp/en/information/to-osaka/ (added for the Osaka to Hiroshima article, w96)",
-"u": [
-"https://japanrailpass.net/en/use/special-ticket/",
-"https://japanrailpass.net/assets/pdf/special-ticket/en/price_for_all_sections_new.pdf",
-"https://global.jr-central.co.jp/en/info/timetable/",
-"https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_east_bound2603.pdf",
-"https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/",
-"https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/"
-]
 },
 {
 "t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > Osaka to Hiroshima by Shinkansen (Japan Rail Pass, JR Central, JR West, Osaka Convention & Tourism Bureau, read 30 Nov 2026)",
@@ -3050,16 +2929,6 @@ export default [
 },
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Fukuoka (Hakata) to Nagasaki by train (JR Kyushu timetable for Monday 30 Nov 2026, read 30 Nov 2026)",
-"x": "Sources: https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283 (Hakata) and\nhttps://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28533 (Nagasaki; station code 28533 found in the\nNagasaki link on the Relay Kamome 17 detail page), with every Relay Kamome and Kamome detail page for that day (for\nexample https://www.jrkyushu-timetable.jp/jr-k_time/2612/0019/00191001.html?c=28283&ym=202611&d=30 for Relay Kamome 17);\nhttps://www.discover-nagasaki.com/en/access",
-"u": [
-"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283",
-"https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28533",
-"https://www.jrkyushu-timetable.jp/jr-k_time/2612/0019/00191001.html?c=28283&ym=202611&d=30",
-"https://www.discover-nagasaki.com/en/access"
-]
-},
-{
-"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Fukuoka (Hakata) to Nagasaki by train (JR Kyushu timetable for Monday 30 Nov 2026, read 30 Nov 2026)",
 "x": "- How it works: from Hakata the limited express \"Relay Kamome\" (リレーかもめ) runs to Takeo-Onsen, where it meets the\n  Nishi-Kyushu Shinkansen \"Kamome\" (かもめ) to Nagasaki. Every detail page says (translated) \"connects at Takeo-Onsen\n  station, on the same platform, with Kamome No. N to Nagasaki\" (武雄温泉駅の同一ホームで〔かもめN号〕長崎着に接続).\n  The Hakata timetable lists the pair as \"Relay Kamome N (& Kamome)\", destination \"Takeo-Onsen (Nagasaki)\". Example\n  Relay Kamome 17: Hakata platform 4, arrives Takeo-Onsen 11:00 on track 10; Kamome 17 leaves 11:03 from track 11.\n  The change is three minutes on every Relay Kamome towards Nagasaki except the last (five minutes); the Midori\n  (Relay Kamome) connection times were not read.",
 "u": []
 },
@@ -3090,17 +2959,6 @@ export default [
 },
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Rail passes on the Kamome (Japan Rail Pass, JR Kyushu Rail Pass, read 30 Nov 2026)",
-"x": "Sources: https://japanrailpass.net/en/about_jrp/route/ , https://japanrailpass.net/en/about_jrp/vehicle/ ,\nhttps://www.jrkyushu.co.jp/english/railpass/railpass.html , https://www.jrkyushu.co.jp/english/train/relay_kamome.html ,\nhttps://www.jrkyushu.co.jp/english/train/shinkansen_kamome.html",
-"u": [
-"https://japanrailpass.net/en/about_jrp/route/",
-"https://japanrailpass.net/en/about_jrp/vehicle/",
-"https://www.jrkyushu.co.jp/english/railpass/railpass.html",
-"https://www.jrkyushu.co.jp/english/train/relay_kamome.html",
-"https://www.jrkyushu.co.jp/english/train/shinkansen_kamome.html"
-]
-},
-{
-"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Rail passes on the Kamome (Japan Rail Pass, JR Kyushu Rail Pass, read 30 Nov 2026)",
 "x": "- Japan Rail Pass: covers \"All JR Group Railways-Shinkansen \"bullet trains\" (except any reserved or non-reserved seat\n  on \"NOZOMI\" and \"MIZUHO\" trains) limited express trains, express trains, and rapid or local trains\". The vehicle table\n  puts \"all trains on the ... Nishi Kyushu Shinkansen lines\" in the row with Hikari and Sakura: ordinary cars usable\n  with both pass types. The Nozomi/Mizuho restriction does not touch the Kamome or the Relay Kamome (a limited\n  express, ordinary cars covered). \"There are no Green Cars ... on all \"KAMOME\" trains on the Nishi Kyushu Shinkansen\n  line.\" \"When using a \"DX Green\" (JR Kyushu) ... it is necessary to pay a separate limited express charge and\n  applicable \"DX Green\" ... surcharge\" (the Relay Kamome has DX Green seats).",
 "u": []
 },
@@ -3113,18 +2971,6 @@ export default [
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Rail passes on the Kamome (Japan Rail Pass, JR Kyushu Rail Pass, read 30 Nov 2026)",
 "x": "- JR Kyushu (Kamome and Relay Kamome pages): \"\"Relay KAMOME\" and \"Nishi Kyushu Shinkansen KAMOME\" are not covered by\n  the JR KYUSHU RAIL PASS Online Booking service. If you are a JR Kyushu Rail Pass holder and would like to reserve a\n  seat, please contact us to inquire at the ticket counter in a JR station after your arrival in Japan. (If you would\n  like a non-reserved seat, you can ride with the JR Kyushu Rail Pass alone.)\"\n- Nagasaki Station (JR Kyushu English station page): ticket counters \"7:00 – 21:00 (7 days a week)\", ticket machines\n  \"5:30 – 23:20\", coin lockers \"○\" (yes), JR KYUSHU Free Wi-Fi; Japan Rail Pass and JR Kyushu Rail Pass (All Kyushu,\n  Northern Kyushu) can be bought and exchanged there.",
 "u": []
-},
-{
-"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Fukuoka to Nagasaki by highway bus \"Kyushu-go\" (Kyushu Kyuko Bus, Nagasaki Ken-ei Bus, read 30 Nov 2026)",
-"x": "Sources: https://kyushugo.co.jp/kyushugo , https://kyushugo.co.jp/timetable (and its timetable PDF\nhttps://kyushugo.co.jp/wp-content/uploads/2026/04/85a0f9a8de6bc11ce43d0c22a54ba5ba.pdf, \"新ダイヤ時刻表(2026年4月1日～)\"),\nhttps://kyushugo.co.jp/price , https://www.keneibus.jp/highway/fukuoka , https://www.discover-nagasaki.com/en/access",
-"u": [
-"https://kyushugo.co.jp/kyushugo",
-"https://kyushugo.co.jp/timetable",
-"https://kyushugo.co.jp/wp-content/uploads/2026/04/85a0f9a8de6bc11ce43d0c22a54ba5ba.pdf",
-"https://kyushugo.co.jp/price",
-"https://www.keneibus.jp/highway/fukuoka",
-"https://www.discover-nagasaki.com/en/access"
-]
 },
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Fukuoka to Nagasaki by highway bus \"Kyushu-go\" (Kyushu Kyuko Bus, Nagasaki Ken-ei Bus, read 30 Nov 2026)",
@@ -3165,18 +3011,6 @@ export default [
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Nagasaki Station: tourist information, lockers (Nagasaki City tourism, JR Kyushu, read 30 Nov 2026)",
 "x": "- Coin lockers: JR Kyushu marks coin lockers at Nagasaki Station as available; the tourism page mentions in passing\n  that \"a coin locker at Nagasaki Station costs about 600 yen\" (translated). Locker sizes, number and exact place:\n  not stated.\n- Nagasaki Station was rebuilt further west (towards the Urakami River) and opened on 28 March 2020; the Nishi-Kyushu\n  Shinkansen opened on 23 September 2022 (city tourism, translated). The station has the shopping area \"Nagasaki Kaido\n  Kamome Ichiba\".\n- Which exit or way to walk to the \"Nagasaki Ekimae\" tram stop: not stated on any page read (see Gaps). The tram\n  1-day ticket is sold at the tourist information centre, the Nagasaki Prefecture products shop, the AMU Plaza\n  information desk (1st floor) and hotels near the Nagasaki Ekimae stop (tram company list).",
 "u": []
-},
-{
-"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > The tram (Nagasaki Electric Tramway, read 30 Nov 2026)",
-"x": "Sources: https://www.naga-den.com/pages/653/ (how to ride), https://www.naga-den.com/pages/10/ (fares),\nhttps://www.naga-den.com/pages/584/ (transfers), https://www.naga-den.com/pages/1168/ (short-ride discount),\nhttps://www.naga-den.com/pages/1387/ and https://www.naga-den.com/pages/1456/ (contactless cards),\nhttps://www.naga-den.com/pages/12/ , https://www.naga-den.com/pages/299/ , https://www.naga-den.com/pages/315/ ,\nhttps://www.naga-den.com/pages/11/ (1-day and mobile tickets), https://www.naga-den.com/pages/9/ (routes and\ntimetables), https://www.naga-den.com/pages/1100/ (nearest stops), https://www.naga-den.com/pages/816/ (English),\nstop-to-stop time table PDF https://www.naga-den.com/files/libs/6772/202602041817332449.pdf and distance table\nhttps://www.naga-den.com/files/libs/6804/202602180016543538.pdf . (www.naga-den.com refused the connection once and\nanswered on a retry.)",
-"u": [
-"https://www.naga-den.com/pages/653/",
-"https://www.naga-den.com/pages/10/",
-"https://www.naga-den.com/pages/584/",
-"https://www.naga-den.com/pages/1168/",
-"https://www.naga-den.com/pages/1387/",
-"https://www.naga-den.com/pages/1456/"
-]
 },
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > The tram (Nagasaki Electric Tramway, read 30 Nov 2026)",
@@ -3335,16 +3169,6 @@ export default [
 },
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Mt Inasa night view and the Nagasaki Ropeway (Nagasaki City tourism, prefecture guide, read 30 Nov 2026)",
-"x": "Sources: https://www.at-nagasaki.jp/spot/168 , https://www.at-nagasaki.jp/spot/115 , https://nagasaki-yakei.com/ ,\nhttps://www.discover-nagasaki.com/en/featured-topics/access_mtinasa . (The ropeway's own site, nagasaki-ropeway.jp,\nredirects to www.inasayama.com, which did not answer; see Gaps.)",
-"u": [
-"https://www.at-nagasaki.jp/spot/168",
-"https://www.at-nagasaki.jp/spot/115",
-"https://nagasaki-yakei.com/",
-"https://www.discover-nagasaki.com/en/featured-topics/access_mtinasa"
-]
-},
-{
-"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Mt Inasa night view and the Nagasaki Ropeway (Nagasaki City tourism, prefecture guide, read 30 Nov 2026)",
 "x": "- Nagasaki Ropeway (長崎ロープウェイ), Fuchi Jinja station, 364-1 Inasa-machi; tel. 095-861-3640. Hours \"9:00 to 22:00\n  (runs may stop for weather or maintenance)\", \"no closing day\". \"About 5 minutes\" from Fuchi Jinja station to the 333 m\n  summit. Fares (from 1 April 2026): return adult 1,900 yen, junior/senior high 1,900 yen, primary 950 yen; one way\n  1,040 / 1,040 / 520 yen. Access (translated): \"from the Nagasaki Ekimae bus stop by bus (No. 3 or 4) about 6\n  minutes, alight Ropeway-mae, about 3 minutes' walk to Fuchi Jinja station\"; prefecture: Nagasaki Bus No. 3 or 4,\n  \"Bus: 190 JPY\", \"About 20–30 minutes from Nagasaki Station\" by bus and ropeway; from the top station \"walk to the\n  observatory for 3mins\".",
 "u": []
 },
@@ -3357,15 +3181,6 @@ export default [
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Mt Inasa night view and the Nagasaki Ropeway (Nagasaki City tourism, prefecture guide, read 30 Nov 2026)",
 "x": "- The night view claim, in the official sources' own words: ropeway page (translated): \"re-certified in 2021 as one of\n  the 'World's New Three Major Night Views' (世界新三大夜景)\", \"the 10-million-dollar night view\". Prefecture (English):\n  \"In 2021, the night view of Nagasaki city is internationally recognized as one of the \"World's New Top 3 Night\n  Views,\" alongside Monaco and Shanghai. Furthermore, at the Night View Summit 2024 in Kita-kyushu, Nagasaki was also\n  selected as one of the \"Japan's New Top 3 Night Views\" for the fourth consecutive time along with Kitakyushu and\n  Yokohama.\" City night view site (translated): \"since the certification as one of the 'World's New Three Major Night\n  Views'\". Mt Inasa page title: \"shone as one of the world's new three major night views\". The certifying body is not\n  named on these pages; write it as \"named one of the 'World's New Top 3 Night Views' (2021)\" and attribute it.",
 "u": []
-},
-{
-"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Nagasaki Airport to the city (Nagasaki Ken-ei Bus, Nagasaki Airport, read 30 Nov 2026)",
-"x": "Sources: https://www.keneibus.jp/limousine/nagasaki , timetable PDF\nhttps://www.keneibus.jp/fs/2/4/8/7/4/_/airport20261201.pdf (\"1 Dec 2026 to 4 Jan 2027\"),\nhttps://nagasaki-airport.jp/access/bus/",
-"u": [
-"https://www.keneibus.jp/limousine/nagasaki",
-"https://www.keneibus.jp/fs/2/4/8/7/4/_/airport20261201.pdf",
-"https://nagasaki-airport.jp/access/bus/"
-]
 },
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > Nagasaki Airport to the city (Nagasaki Ken-ei Bus, Nagasaki Airport, read 30 Nov 2026)",
@@ -3499,6 +3314,224 @@ export default [
 "u": [
 "https://www.narita-airport.jp/en/service/transportation/bus-ticket/"
 ]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources",
+"x": "(Research for the Japan hub's \"New Year in Japan 2026/27\" section, w73.)\n\nStarted 1 Dec 2026, for visitors travelling roughly 28 December 2026 to 4 January 2027. Facts come only from official\nsources: Japanese law (e-Gov law database), the Cabinet Office holiday list, JNTO (www.japan.travel), GO TOKYO (Tokyo\nConvention & Visitors Bureau), Japan Post Bank, Seven Bank, JR Central, JR West, JR East (its own media site, and its\nOsaka Metro, JR West Miyajima Ferry, the Miyajima Tourist Association, the shrines' own sites, the museums' own sites,\nteamLab and Universal Studios Japan. Japanese pages are translated faithfully and marked \"(translated)\". Everything was\nread on 1 Dec 2026.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources",
+"x": "**Labels used below.** \"2026/27, confirmed\" = the source names the 2026/27 dates. \"Last year's pattern, check for\n2026/27\" = the newest official text found is for 2025/26 (or older); the article must say so or wait for the new notice.\n\nCalendar for the trip window (Cabinet Office list, below): Mon 28 Dec, Tue 29, Wed 30, Thu 31 Dec 2026; Fri 1 Jan 2027\n(New Year's Day, national holiday), Sat 2, Sun 3, Mon 4 Jan (a normal working day; the next holiday is Coming of Age\nDay, Mon 11 Jan 2027).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 1. Which days are the New Year holidays (law, Cabinet Office, JNTO, read 1 Dec 2026)",
+"x": "Sources: https://laws.e-gov.go.jp/law/363AC0000000091 (行政機関の休日に関する法律, read through the e-Gov API\nhttps://laws.e-gov.go.jp/api/1/lawdata/363AC0000000091), https://laws.e-gov.go.jp/law/357CO0000000040 (銀行法施行令, via\nhttps://laws.e-gov.go.jp/api/1/lawdata/357CO0000000040), https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html and its\nCSV https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv , https://www.japan.travel/en/plan/business-hours-and-holidays/\n- **Government offices: 29 December to 3 January (standing law, applies every year).** Act on Holidays of\n  Administrative Organs, Article 1: \"次の各号に掲げる日は、行政機関の休日とし、行政機関の執務は、原則として行わないも\n  のとする。\" ... \"三 十二月二十九日から翌年の一月三日までの日\" (translated: the following days are holidays of\n  administrative organs, on which they do not in principle work: ... \"the days from 29 December to 3 January of the\n  following year\").",
+"u": [
+"https://laws.e-gov.go.jp/law/363AC0000000091",
+"https://laws.e-gov.go.jp/api/1/lawdata/363AC0000000091",
+"https://laws.e-gov.go.jp/law/357CO0000000040",
+"https://laws.e-gov.go.jp/api/1/lawdata/357CO0000000040",
+"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+"https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 1. Which days are the New Year holidays (law, Cabinet Office, JNTO, read 1 Dec 2026)",
+"x": "- **Banks: 31 December to 3 January (standing law).** Banking Act Enforcement Order, Article 5 (bank holidays): \"一\n  国民の祝日に関する法律...に規定する休日 二 十二月三十一日から翌年の一月三日までの日 ... 三 土曜日\" (translated:\n  national holidays; \"the days from 31 December to 3 January of the following year\"; Saturdays). So bank counters are\n  closed Thu 31 Dec 2026 to Sun 3 Jan 2027 and reopen Mon 4 Jan (our reading of the law with the 2027 calendar).\n- **National holiday: only 1 January.** Cabinet Office, \"令和9年（2027年）の国民の祝日・休日\": \"2027/1/1,元日\",\n  \"2027/1/11,成人の日\" (CSV). 2 and 3 January are not national holidays; the closures on those days are custom and the\n  laws above.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 1. Which days are the New Year holidays (law, Cabinet Office, JNTO, read 1 Dec 2026)",
+"x": "- **JNTO** (Business Hours & Holidays, undated page): \"New Year (late December – early January): Many businesses close\n  for several days.\" \"The year-end and New Year period is extremely busy.\" \"during the periods above some services may be\n  reservation-only due to popular demand. Do check the relevant operator's website for the latest information on travel\n  during holidays. Travel outside these periods for a quieter experience or book well in advance.\"",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 1. Which days are the New Year holidays (law, Cabinet Office, JNTO, read 1 Dec 2026)",
+"x": "- JNTO (JAPAN by Japan story on japan.travel, \"by JNTO on 27 November 2019\", so old): \"Most Japanese companies are closed\n  for the year-end, as well as the first three days of the New year. These first three days are called 'Shogatsu\n  Sanganichi'. Many restaurants and facilities are shuttered during this period, while those still open for business\n  might shorten their operating hours ... It is also highly recommended to check all the official schedules of your\n  destinations.\" (https://www.japan.travel/en/sg/guide/countdowns-hatsuuri-and-hatsumode-guide-new-year-japan/)",
+"u": [
+"https://www.japan.travel/en/sg/guide/countdowns-hatsuuri-and-hatsumode-guide-new-year-japan/"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 2. Cash: Japan Post Bank and 7-Eleven ATMs (Japan Post Bank, Seven Bank, read 1 Dec 2026)",
+"x": "- **Japan Post Bank ATMs stay open over New Year: 2026/27, confirmed.** (translated) \"Japan Post Bank will operate its\n  Holiday Service ATMs over the year-end and New Year.\" \"From 1 January (Fri, holiday) to 3 January (Sun) 2027, ordinary\n  savings deposits and withdrawals can be used at about 18,000 ATMs at about 14,000 locations nationwide, including the\n  small ATMs installed in FamilyMart and similar stores.\" Original: \"2027年1月1日（金・休）～1月3日（日）の期間中は、フ\n  ァミリーマート等に設置している小型ATMを含む、全国約14,000か所・約18,000台のATMで、通常貯金のお預け入れ・払戻し等を\n  ご利用いただけます。\"\n- **The one overnight gap: 2026/27, confirmed.** ATMs (excluding the small FamilyMart-type ATMs) are unavailable\n  \"12月31日（木）21:00～1月1日（金・休）7:00\" (translated: 21:00 on Thu 31 Dec to 7:00 on Fri 1 Jan). Each ATM's own hours:\n  check Japan Post's \"郵便局・ATM・ポストをさがす\" (post office, ATM and postbox finder; named, not linked).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 2. Cash: Japan Post Bank and 7-Eleven ATMs (Japan Post Bank, Seven Bank, read 1 Dec 2026)",
+"x": "- Fees (for Japan Post Bank's own cardholders, but worth knowing): (translated) \"From 1 January (Fri, holiday) to 3\n  January (Sun), ATMs installed in stations, shopping centres and similar places and the small ATMs in FamilyMart and\n  similar stores charge a fee all day.\"",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 2. Cash: Japan Post Bank and 7-Eleven ATMs (Japan Post Bank, Seven Bank, read 1 Dec 2026)",
+"x": "- **Foreign cards at Japan Post Bank ATMs** (English page, undated): Visa, PLUS, Mastercard, Maestro, Cirrus, JCB, China\n  UnionPay and Discover \"can make withdrawals at Japan Post Bank ATMs.\" Hours: at Japan Post Bank and post office ATMs\n  \"Monday - Saturday (Holidays are excluded.) 7:00 a.m. - 11:00 p.m.\"; \"Sundays , holidays , January 1 – 3 and December\n  31 7:00 a.m. - 9:00 p.m.\"; compact ATMs in FamilyMart \"Monday - Sunday (Holidays are excluded.) 0:05 a.m. - 11:55 p.m.\n  (From 7:00 a.m. on the third Monday)\". Warning on the same page: \"During long holidays such as year end/New Year's and\n  Golden Week, ATM operation hours may differ from the information provided on sources such as the Japan Post Bank\n  website due to system updates and circumstances at ATM installation sites.\" Fee: \"an ATM usage fee (\\220 (tax\n  included) per use) may apply\" for some foreign cards; \"Single transaction withdrawal limit is 50,000 yen.\"",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 2. Cash: Japan Post Bank and 7-Eleven ATMs (Japan Post Bank, Seven Bank, read 1 Dec 2026)",
+"x": "- **FamilyMart change (not a New Year closure):** Japan Post Bank's ATMs in FamilyMart stores (about 5,400) will close\n  \"2027年1月から3年程度かけて\" (translated: gradually, over about three years from January 2027); each store posts its own\n  end date, and the ATM works \"これまでどおり\" (as before) until then. Seven Bank will install \"ファミマATM\" in those stores.\n  So over this New Year a FamilyMart may have either machine.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 2. Cash: Japan Post Bank and 7-Eleven ATMs (Japan Post Bank, Seven Bank, read 1 Dec 2026)",
+"x": "- **7-Eleven (Seven Bank) ATMs:** \"Seven Bank ATMs can be used 365 days a year.\" Service hours for overseas cards: Visa\n  and Mastercard \"00：00～24：00\"; UnionPay, JCB and Discover \"00：10～23：50\"; American Express \"00：05～23：50\"; Diners Club\n  \"00：05～23：55\". \"For cards issued overseas, the limit for each withdrawal is 100,000 yen. The limit for magnetic stripe\n  card transactions is 30,000 yen.\" \"Some cards with these marks may not be accepted.\" Seven Bank says ATMs are \"at over\n  28,000 ATMs at 7-Eleven stores all across Japan, you can withdraw Japanese Yen day or night\". No Seven Bank New Year\n  notice for 2026/27 was found on its news list (Gaps); the \"365 days\" line is the standing statement.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Shinkansen: Nozomi all seats reserved, 25 Dec 2026 to 5 Jan 2027 (2026/27, confirmed)",
+"x": "Sources: https://jr-central.co.jp/news/release/_pdf/000044849.pdf (JR Central and JR West, 7 Jan 2026),\nhttps://www.westjr.co.jp/press/article/2026/05/21/page_30661.html and its PDF\nhttps://www.westjr.co.jp/press/article/2026/05/21/items/260521_00_press_nozomi_shiteiseki.pdf (21 May 2026),\nhttps://www.westjr.co.jp/press/article/2026/10/22/page_31139.html and PDF .../items/261022_00_press_rinjiressha.pdf\n(22 Oct 2026), https://japanrailpass.net/en/use/special-ticket/ ; JR Central's own period page\nrailway.jr-central.co.jp/nozomi/ answered 403 (not read)\n- Period: \"年末年始：２０２６年１２月２５日（金）～ ２０２７年１月５日（火）\" (year-end and New Year, Fri 25 Dec 2026 to Tue\n  5 Jan 2027). Also all-reserved for the Coming of Age Day weekend, \"２０２７年１月９日（土）～ ２０２７年１月１１日（月・祝）\".\n- Which trains: (translated) \"all Nozomi trains running on the Tokaido and Sanyo Shinkansen (Tokyo to Hakata)\" during\n  those dates.",
+"u": [
+"https://jr-central.co.jp/news/release/_pdf/000044849.pdf",
+"https://www.westjr.co.jp/press/article/2026/05/21/page_30661.html",
+"https://www.westjr.co.jp/press/article/2026/05/21/items/260521_00_press_nozomi_shiteiseki.pdf",
+"https://www.westjr.co.jp/press/article/2026/10/22/page_31139.html",
+"https://japanrailpass.net/en/use/special-ticket/"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Shinkansen: Nozomi all seats reserved, 25 Dec 2026 to 5 Jan 2027 (2026/27, confirmed)",
+"x": "- (translated) \"Passengers holding tickets valid only for non-reserved seats (non-reserved limited express tickets\n  etc.) ... cannot take a seat on Nozomi trains.\" \"Even during the above periods, trains other than Nozomi (Hikari,\n  Kodama, Mizuho, Sakura, Tsubame) will have non-reserved seats as usual.\" \"Passengers with non-reserved limited express\n  tickets etc. may board Nozomi trains only if they use the deck areas etc. of ordinary cars.\"\n- JR Central and JR West: (translated) \"Please book early as soon as your plans are decided.\" Smart EX and Express\n  Reservation take reserved-seat bookings \"最大１年前から\" (up to one year ahead; \"only for some seats and products\").",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Shinkansen: Nozomi all seats reserved, 25 Dec 2026 to 5 Jan 2027 (2026/27, confirmed)",
+"x": "- JR West (22 Oct 2026): reserved seats \"各列車、運転日の 1 か月前の午前 10 時から発売します\" (translated: go on sale at 10:00\n  one month before the day of travel). Sanyo Shinkansen: \"年末年始期間は、計 940 本、一日最大 92 本の臨時列車を運転します\"\n  (translated: over the year-end and New Year period, 940 extra trains in total, up to 92 a day). Its sample timetables\n  are for \"１２月 2７日\" from Shin-Osaka towards Hiroshima and Hakata and \"１月３日\" from Hiroshima towards Shin-Osaka and\n  Tokyo (JR West does not call these the peak days in this release; it is a hint only).\n- **Japan Rail Pass** (official site, undated): \"All seats on the 'NOZOMI' trains will be reserved seats during peak\n  periods.\" \"When purchasing a ticket for a non-reserved seat in an Ordinary car, be sure to confirm if the train has any\n  non-reserved seats.\" Home page: \"Reserved seats can be booked in advance only when purchased on the official website.\"",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Shinkansen peak days (last year's pattern, check for 2026/27)",
+"x": "Source: https://jr-central.co.jp/news/release/_pdf/000044810.pdf (JR Central, 16 Dec 2025, \"２０２５年度 年末年始期間の\n指定席予約状況について\")\n- 2025/26 reservation peaks: \"【新 幹 線】下り：１２月２７日（土） 上り：１月３日（土）\" (Shinkansen: outbound from Tokyo\n  Sat 27 Dec, return Sat 3 Jan).\n- (translated) \"Congestion is seen on Nozomi and Hikari leaving Tokyo Station in the mornings of 27 to 31 December\";\n  return \"on Nozomi and Hikari arriving at Tokyo Station in the afternoons of 2 to 4 January\". Same pattern given for\n  Nagoya and Shin-Osaka. \"一部の時間帯では既に満席に近いご予約をいただいております\" (some time slots were already nearly\n  full by 15 Dec). JR Central asked travellers to \"日時をずらしてのご利用もご検討ください\" (consider shifting your date\n  and time).\n- JR Central publishes this status each year in mid-December; the 2026/27 one was not out on 1 Dec 2026 (Gaps).",
+"u": [
+"https://jr-central.co.jp/news/release/_pdf/000044810.pdf"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > New Year's Eve late trains",
+"x": "- **JR East (Tokyo area), 2026/27 confirmed in outline:** (translated) \"From after the last train on New Year's Eve into\n  New Year's Day, we will run extra trains on six lines in the Tokyo area.\" \"Yamanote Line, Keihin-Tohoku/Negishi Line,\n  Chuo-Sobu Line local trains and others\". Times: (translated) \"will be shown in the Digital JR Timetable and route search\n  in the JR East app and others from Monday 7 December.\" The six lines and times for 2026/27 are not in the text read\n  (they are in a table/image; Gaps).\n- JR East, last year's pattern (2025/26, media site): the six lines were \"山手線、京浜東北・根岸線、中央・総武線各駅停車、\n  中央線快速電車、横須賀線、総武本線・成田線\"; Yamanote \"1:00～5:00頃（約10～25分間隔）\" (about every 10 to 25 minutes\n  between about 1:00 and 5:00).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > New Year's Eve late trains",
+"x": "- **JR West (Osaka area), 2026/27 confirmed:** (translated) \"In the Kyoto-Osaka-Kobe area, from after the last train on\n  New Year's Eve (31 December) until about 3:00, we will run extra trains for New Year events on the lines below\": Osaka\n  Loop Line, both directions, \"0:00～3:00 頃\", \"約 10 分間隔\" (about every 10 minutes); JR Yumesaki Line, Sakurajima to\n  Nishikujo, \"23:30～3:00 頃\", about every 10 minutes. \"※ 終夜運転は実施しません。\" (No all-night service.) \"※ 上記運転区\n  間以外では、終電以降の臨時列車の運転はありません。\" (No extra trains after the last train on any other section, so none on\n  JR to Kyoto or Fushimi Inari after the last train.) Details from about 21 December in JR West's timetable services.\n- **Osaka Metro, 2026/27 confirmed:** \"※おおみそかから元旦にかけての地下鉄・ニュートラムの終夜運転は行いません。\"\n  (translated: no all-night running of the subway or New Tram from New Year's Eve to New Year's Day.)",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > New Year's Eve late trains",
+"x": "- **Keihan / Hankyu:** no official 2026/27 notice found (Keihan's traffic page had none; Hankyu's site reset the\n  connection). Gaps.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Holiday timetables over New Year",
+"x": "- **JR East, 2026/27 confirmed:** \"※12月30日（水）から1月3日（日）までは休日ダイヤで運転します。\" (translated: from Wed 30\n  December to Sun 3 January, trains run to the holiday timetable.)\n- **JR West, 2026/27 confirmed (31 Dec only):** \"※ 12 月 31 日は、休日ダイヤでの運転となります。\" (31 December runs to\n  the holiday timetable.) Other days are not stated in that release.\n- **Osaka Metro, 2026/27 confirmed** (subway and New Tram): Mon 28 and Tue 29 Dec \"平日ダイヤ\" (weekday timetable); Wed\n  30 Dec to Sun 3 Jan \"土曜・休日ダイヤ\" (Saturday/holiday timetable); Mon 4 Jan \"平日ダイヤ\". Women-only cars on the\n  Midosuji and Tanimachi lines do not run on those Saturday/holiday-timetable days.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Holiday timetables over New Year",
+"x": "- **JR West Kyoto lines, 2026/27 confirmed** (22 Oct 2026, PDF .../2026/10/22/items/261022_00_press_sagano_nara.pdf):\n  (translated) because \"many passengers are expected on the Sagano and Nara lines over the year-end and New Year and the\n  winter season\", extra trains and longer trains run. Nara Line (the JR line to Inari Station for Fushimi Inari): \"1/1(金・\n  祝)・2(土)・3(日)\" 12 extra trains a day and 16 lengthened trains a day. Sagano Line (to Saga-Arashiyama): extra or\n  longer trains on 28 and 29 December and on 2 and 3 January among other dates.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Holiday timetables over New Year",
+"x": "- JNTO (Things to do during New Year season, \"by JNTO Family on 21 December 2018\", old): \"public transportation in cities\n  like Tokyo, Fukuoka, Nagoya, and Osaka normally operate throughout the night\" ... \"The easiest way is to check if\n  trains operate 24 hours is to ask at your hotel or tourist information centre, or simply use Google Maps. You can also\n  check the official websites of public transportation companies for updates.\" **Out of date for Osaka** (Osaka Metro\n  and JR West say no all-night service in 2026/27): do not repeat it.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 3. Trains (JR Central, JR West, JR East, Osaka Metro, Japan Rail Pass, Miyajima ferry, read 1 Dec 2026) > Miyajima ferry over New Year (JR West Miyajima Ferry, read 1 Dec 2026)",
+"x": "Sources: https://jr-miyajimaferry.co.jp/ (December 2026 calendar), https://jr-miyajimaferry.co.jp/timetable/newyear/\n- December 2026 calendar: 29 and 30 December \"多客ダイヤ\" (busy-day timetable); 31 December \"年末年始ダイヤ\" (New Year\n  timetable). January 2027 days were not shown on the page read.\n- New Year timetable page (the year is not printed on it): on 31 December the last boats leave Miyajimaguchi and\n  Miyajima at 23:55, and on 1 January boats run through the night from 0:10 (about every 15 minutes until about 3:00,\n  then about every 30 minutes), with the last departures on 1 January at 22:42 (from Miyajimaguchi) and 22:14 (from\n  Miyajima). 2 and 3 January have their own timetable (last 22:42 and 22:14). \"※所要時間は約10分です。\" (about 10\n  minutes); \"※臨時便を運航する場合もあります。\" (extra boats may run). Read as: the ferry runs all night from New Year's Eve\n  into 1 January; confirm on the day.",
+"u": [
+"https://jr-miyajimaferry.co.jp/",
+"https://jr-miyajimaferry.co.jp/timetable/newyear/"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 4. Hatsumode, the first shrine visit (JNTO, GO TOKYO, shrines, read 1 Dec 2026)",
+"x": "- **What it is (JNTO):** \"Visiting a shrine during the first three days of the new year is called hatsumode, where\n  people pray for the new year, purchase lucky charms, and draw fortunes.\" \"Worshippers often line up for a few hours\n  before the stroke of midnight to literally ring in the new year.\" \"In the last moments before December 31, temples ring\n  their bells 108 times ... At some temples, visitors are even allowed to ring the bell.\" JNTO January page: \"Hatsumode is\n  the practice of visiting shrines and temples at the very beginning of the year. Even if your interest is purely\n  secular, the festive atmosphere and food stalls make such events worth a look.\"",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 4. Hatsumode, the first shrine visit (JNTO, GO TOKYO, shrines, read 1 Dec 2026)",
+"x": "- **Meiji Jingu, 2026/27 confirmed by GO TOKYO** (event page for \"2027-1-1 - Mid January 2027\"): \"Open from sunrise to\n  sunset (hours vary per month)\"; \"Open all night on December 31\". Japanese page: \"※12月31日は終夜参拝可能\". \"Meiji-jingu\n  Shrine ... draws several million people between New Year's Eve and January 3.\" Access: Harajuku Station (JR Yamanote)\n  \"1 min on foot\"; Meiji-jingumae (Tokyo Metro Chiyoda and Fukutoshin) \"1 min\"; Sangubashi (Odakyu) \"3 min\". \"Please\n  check the official event website for the latest updates\".\n- Meiji Jingu's own English hours page (undated): opens at sunrise and closes at sunset; \"December 6：40 am 4：00 pm\",\n  \"January 6：40 am 4：20 pm\". Its English \"Topics\" page says (in Japanese) it is being prepared; no 2026/27 New Year\n  notice on its Japanese news page either (Gaps).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 4. Hatsumode, the first shrine visit (JNTO, GO TOKYO, shrines, read 1 Dec 2026)",
+"x": "- Meiji Jingu's special New Year hours, **old pattern (JNTO story dated 27 Nov 2019)**: \"6:40 a.m. – 0:00 a.m. (31st\n  December), 0:00 a.m. – 7:00 p.m. (1st January), 6:40 a.m. – 6:30 p.m. (2nd – 3rd January), 6:40 a.m. – 6:00 p.m. (4th\n  January)\"; \"about 3 million visitors just for Hatsumode\"; \"consider visiting at around four o'clock in the morning\n  instead, when the crowds typically thins out.\" Use only with the date; the 2026/27 times are not published yet.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 4. Hatsumode, the first shrine visit (JNTO, GO TOKYO, shrines, read 1 Dec 2026)",
+"x": "- **Fushimi Inari Taisha (own site), last year's pattern, check for 2026/27.** The hours table is headed\n  \"令和８年正月御祈祷・授与所（神札・お守）・御朱印の開所時間のお知らせ\" (New Year 2026 hours for prayers, the charm office and\n  goshuin). These are office hours, not gate hours (the grounds have no gate times on the page). Charm office (神札・お守):\n  31 Dec \"８：００\" to (blank), 1 Jan to \"２１：００\", 2 and 3 Jan \"６：３０～２１：００\", 4 and 5 Jan \"７：３０～１９：３０\";\n  goshuin: 1 Jan \"７：００～１８：００\", 2 and 3 Jan \"８：００～１７：３０\". \"事情により時間の変更をする場合があります\"\n  (hours may change). Undated notices on the same home page (likely last year's): goshuin \"書き置き（朱印用紙）のみ\" (pre-\n  written slips only); \"大晦日より１月５日、露店は出店いたします\" (food stalls from New Year's Eve to 5 January); \"１２月３０\n  日より１月６日迄は境内駐車場を閉鎖いたします\" (shrine car parks closed 30 December to 6 January); check public transport\n  before visiting. The shrine points visitors to the \"観光快適度予測\" (crowd forecast) and live cameras on the Kyoto City\n  Tourism Association's \"京都観光Navi\" (named, not linked). Rites: 31 Dec 大祓式, 1 Jan 歳旦祭, 5 Jan 大山祭.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 4. Hatsumode, the first shrine visit (JNTO, GO TOKYO, shrines, read 1 Dec 2026)",
+"x": "- **Itsukushima Shrine and Miyajima.** JNTO January page: \"One shrine with an especially colorful New Year celebration is\n  Itsukushima Shrine in Miyajima, Hiroshima. From January 1 through 3 and also on January 5, traditional dance and music\n  are performed, attracting large crowds. For the full New Year experience, you can travel to the island on December 31\n  to take in the Chinka-sai Fire Festival then see the first sunrise on the following day from the summit of Mt Misen or\n  elsewhere on the island.\" Miyajima Tourist Association: Chinkasai is held \"毎年12月31日 午後6時から30分程度\" (every 31\n  December from 18:00, about 30 minutes) at \"御笠浜（石鳥居～嚴島神社入口）\" (Mikasa-no-hama, from the stone torii to the\n  shrine entrance), a fire-prevention festival with large torches carried along the shore. The shrine's own New Year\n  opening times are only in an old block hidden in the page code (in a list dated 2015/12/31; 31 Dec 6:30 to 17:00, 1 Jan\n  from midnight to 18:30, 2 and 3 Jan 6:30 to 18:30): **do not use**; no current notice (Gaps).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 4. Hatsumode, the first shrine visit (JNTO, GO TOKYO, shrines, read 1 Dec 2026)",
+"x": "- **Dazaifu Tenmangu:** no New Year notice on its home page; its calendar lists the winter purification \"〈冬〉12月31日\"\n  and \"鷽かえ・鬼すべ神事 1月7日\" only (Gaps).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 5. What closes, what stays open (museums, sights, shops, read 1 Dec 2026)",
+"x": "- **Hiroshima Peace Memorial Museum (standing rule):** \"Days Closed December 30 and 31\" (\"*Please note that the Library\n  is closed from December 29 through January 1.\"). December to February hours \"7:30am-6:00pm\". So it is open on 1 to 3\n  January (our reading; no special New Year notice). The Peace Memorial Hall and the Remnants exhibit next door: \"Closed\n  December 30-31\" (see `hiroshima-peace-sources.md`). Free volunteer park walks are not offered \"on January 1-3 ... and\n  December 29\".",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 5. What closes, what stays open (museums, sights, shops, read 1 Dec 2026)",
+"x": "- **Tokyo National Museum, 2026/27 confirmed:** \"Year-end closure: From December 26 to December 31, 2026.\" \"The museum\n  will be open from January 1, 2027 (Friday, national holiday), from 12:00 p.m. to 8:00 p.m.\" Also: \"At the end of 2026,\n  the museum will be open until December 25. However, from December 22 to December 25, only the Horyu-ji Treasures Gallery\n  and the Kuroda Memorial Hall will be open.\" Regular: \"9:30 a.m. – 5:00 p.m.\", \"Open 9:30 a.m. – 8:00 p.m. on Friday,\n  Saturday\"; closed \"Mondays (Excluding holidays...)\" (so Mon 4 Jan 2027 is a closed day by that rule; our reading).\n  Partial closures in the window: \"From November 30 to December 31, 2026, Rooms 17–20 of the Honkan ... and the Toyo Kan\n  (Asian Gallery) will be closed\"; Honkan Room 4 closed to 25 April 2027; Rooms 2–3 closed from 14 December 2026 to 25\n  April 2027.",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 5. What closes, what stays open (museums, sights, shops, read 1 Dec 2026)",
+"x": "- **Kyoto National Museum:** only the standing line: closed \"Mondays (When Monday is a national holiday, the museum\n  remains open on Monday and closes the following day); end of year and New Years holidays.\" Exact 2026/27 dates: its\n  calendar is drawn by script and could not be read (Gaps).\n- **Ghibli Museum, 2026/27 confirmed (ticket calendar, cells marked closed):** closed 27, 28, 29, 30 and 31 December 2026\n  and 1 and 2 January 2027 (also 22 Dec and 12, 19, 26 Jan). Open 3 and 4 January. Hours \"10:00-18:00\". \"Entrance to the\n  Ghibli Museum is strictly by advance purchase of a reserved ticket which specifies the entry date and time\".\n  \"Tickets become available for purchase at 10 a.m. (JST) on the 10th of each month for the subsequent month\" (so\n  January tickets go on sale 10 December 2026).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 5. What closes, what stays open (museums, sights, shops, read 1 Dec 2026)",
+"x": "- **teamLab Planets TOKYO, 2026/27 confirmed:** \"8:00 - 22:00\"; \"* Thursday, December 31 - Saturday, January 2 8:00 -\n  20:30\"; \"Last entry one hour before closing.\" Closed days listed: \"Thursday, December 3; Thursday, January 14; Thursday,\n  February 4\" (no closure in the trip window).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 5. What closes, what stays open (museums, sights, shops, read 1 Dec 2026)",
+"x": "- **Department-store New Year sales and fukubukuro (JNTO):** January page: \"Many shops and big department stores hold\n  sales for a few days from the first working day of the year.\" \"One of the more unique practices is that of the\n  fukubukuro, an opaque bag packed with several items for a total value well beyond their individual prices. From either\n  January 1 or 2, stores open their doors to eager shoppers at major Tokyo nerve centers like Ginza, Shibuya, Harajuku,\n  and Aoyama ... Check individual store opening schedules\". 2019 JNTO story: \"most departmental stores start their\n  businesses again by the first or second day of the new year (the day of opening varies and depends on Hatsu-Uri ...\n  schedule of each store)\"; fukubukuro \"can sell out in a matter of minutes\". No 2027 store dates read (Gaps).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 5. What closes, what stays open (museums, sights, shops, read 1 Dec 2026)",
+"x": "- **Convenience stores (JNTO, standing):** \"Many convenience stores such as 7-Eleven, FamilyMart, and Lawson, as well as\n  some chain restaurants and discount stores, operate 24 hours a day, even on national holidays.\" No chain's own\n  2026/27 New Year notice was read (Gaps).\n- **Shrines in general (JNTO):** \"Generally, they are open year-round ... The shrine office (where amulets and goshuin\n  stamps are issued) will have specific opening hours.\"",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 6. Theme parks (Universal Studios Japan, Tokyo Disney Resort, read 1 Dec 2026)",
+"x": "Sources: https://www.usj.co.jp/company/news/2026/0928/ and PDF https://www.usj.co.jp/company/news/2026/pdf/0928.pdf\n(28 Sep 2026), https://www.usj.co.jp/web/ja/jp/events/countdown-2027/no-limit-countdown-2027/tickets\n- **USJ countdown, 2026/27 confirmed:** \"『NO LIMIT! カウントダウン ２０２７ ～Discover U!!!～』 ２０２６年１２月３１日（木）\n  １９：００～２０２7年１月１日（金）２１：００開催\" (held 19:00 Thu 31 Dec 2026 to 21:00 Fri 1 Jan 2027). It needs its own\n  ticket: \"このイベントには、2026年10月7日（水）21:00より順次販売する専用の入場チケット「パーティ・パス」が必要です\"\n  (a dedicated \"Party Pass\", on sale from 7 October 2026). Fireworks \"約５,０００発\", \"カウントダウン・モーメント\"\n  \"2026年12月31日(木)23:50～2027年1月1日(金)00:05\" (\"開催時間が変更になる場合があります\", times may change).",
+"u": [
+"https://www.usj.co.jp/company/news/2026/0928/",
+"https://www.usj.co.jp/company/news/2026/pdf/0928.pdf",
+"https://www.usj.co.jp/web/ja/jp/events/countdown-2027/no-limit-countdown-2027/tickets"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 6. Theme parks (Universal Studios Japan, Tokyo Disney Resort, read 1 Dec 2026)",
+"x": "- **USJ day tickets on 31 Dec and 1 Jan:** (translated) \"Holders of Studio Passes valid on Thu 31 December 2026 ... may\n  stay in the park until 17:00 on 31 December\"; \"※2026年12月31日（木）17:00～19:00はパーククローズします\" (park closed\n  17:00 to 19:00); \"Holders of Studio Passes valid on Fri 1 January 2027 ... can enter from 2:00 on 1 January\". Whether the\n  Party Pass is sold out was not checked.\n  confirmed (Gaps).",
+"u": []
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 7. JNTO advice for New Year visitors (read 1 Dec 2026)",
+"x": "Sources: https://www.japan.travel/en/guide/january/ , https://www.japan.travel/en/plan/business-hours-and-holidays/ ,\nhttps://www.japan.travel/en/sg/guide/countdowns-hatsuuri-and-hatsumode-guide-new-year-japan/ (2019)\n- \"A spike in travel during the holiday season can make it difficult to book tickets and accomodations early in the\n  month.\" \"Expect prices to be higher and options more limited when seeking hotels or booking plane or train tickets\n  around New Year\".\n- \"The year-end and New Year period is extremely busy.\" \"some services may be reservation-only due to popular demand.\n  Do check the relevant operator's website ... book well in advance.\"",
+"u": [
+"https://www.japan.travel/en/guide/january/",
+"https://www.japan.travel/en/plan/business-hours-and-holidays/",
+"https://www.japan.travel/en/sg/guide/countdowns-hatsuuri-and-hatsumode-guide-new-year-japan/"
+]
+},
+{
+"t": "new year > Year-end holidays 2026/27: official sources > 7. JNTO advice for New Year visitors (read 1 Dec 2026)",
+"x": "- 2019 story: \"Major train lines operate through the night to cater these crowds, but this also means that public\n  transport during this period is bound to be packed, so be mindful when planning your itinerary.\" (Old: in 2026/27\n  Osaka has no all-night trains; see section 3.)\n- To avoid crowds at shrines: \"visiting on weekdays or early in the morning is recommended\" (JNTO, general).",
+"u": []
 },
 {
 "t": "sapporo daytrips > Day trips from Sapporo by train + ski buses from New Chitose Airport: sources and facts",
@@ -4009,13 +4042,6 @@ export default [
 "u": [
 "https://www.hokkaido-airports.com/en/new-chitose/access/jr/",
 "https://www.hokkaido-airports.com/en/new-chitose/access/"
-]
-},
-{
-"t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > New Chitose Airport, official site > Buses (airport's bus page)",
-"x": "Source: https://www.hokkaido-airports.com/en/new-chitose/access/bus/",
-"u": [
-"https://www.hokkaido-airports.com/en/new-chitose/access/bus/"
 ]
 },
 {
