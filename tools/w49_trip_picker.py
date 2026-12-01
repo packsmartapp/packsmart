@@ -114,6 +114,9 @@ PAGES = {
     # 1 Dec 2026 (w109): Kanazawa Station; Kanazawa ticked, Kyoto next (the Thunderbird from Tsuruga)
     "kanazawa-station-guide": dict(tag="kanazawa-station", pre=["Kanazawa", "Kyoto"], exclude=["kanazawa"],
                                    title="Heading on from Kanazawa? Get the next guides on your phone."),
+    # 1 Dec 2026 (w110): Shirakawa-go, Kanazawa ticked (most visitors take the bus from Kanazawa Station)
+    "shirakawa-go": dict(tag="shirakawa-go", pre=["Kanazawa"],
+                         title="Going to Shirakawa-go? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

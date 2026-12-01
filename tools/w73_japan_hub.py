@@ -39,7 +39,10 @@ PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-tra
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
 # articles shown as a ticket card right after their station's card (owner, 1 Dec 2026: Golden Gai on the hub)
 STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街", "In Shinjuku, 2 to 5 min on foot", "golden-gai-omoide-yokocho",
-                                              "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?")]}
+                                              "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?")],
+                  # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
+                  "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
+                                              "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?")]}
 STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide",
             "osaka-station-guide", "kanazawa-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]   # Kanazawa (w109, 1 Dec 2026): Central Japan, so with the stations, not Beyond
 
@@ -868,6 +871,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                            "checked": "30 NOV<br>2026", "top": "入場券</span> · Entry ticket", "stub": "温泉</span> · ONSEN", "note": "Tickets, buses<br>Train from Hakata", "ask": "Beppu"},
                  "goldengai": {"name": "Golden Gai and Omoide Yokocho", "blurb": "Shinjuku's tiny bar alleys and the yakitori lane by the West Exit: when they open, cover charges, cash, photos and touts.",
                               "checked": "1 DEC<br>2026", "top": "夜</span> · Night out", "stub": "横丁</span> · ALLEYS", "note": "Bars, skewers<br>Rules, cash", "ask": "Golden Gai"},
+                 "shirakawago": {"name": "Shirakawa-go", "blurb": "The thatched gassho village: the buses from Kanazawa and Takayama (book ahead), the village's rules, what to see and the 2027 light-up.",
+                                 "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
                               "checked": "30 NOV<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "路面電車</span> · TRAM", "note": "Train, tram<br>Sights, Gunkanjima", "ask": "Nagasaki"}}
 # New Year in Japan 2026/27 (owner, 1 Dec 2026): facts only from docs/research/new-year-sources.md (official sources,

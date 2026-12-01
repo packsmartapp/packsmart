@@ -29,6 +29,8 @@ Saturday" (the Japanese page); where two official figures differ both are given,
 is left out, or the page says where to ask (the station's tourist information centre, 076-232-6200, 8:30 to 20:00).
 Official sources are NAMED in plain text, never linked (D59); partner names and partner prices never appear in our own
 words (D47).
+The Shirakawa-go bus (article section, FAQ and the Pocket Guide's tile) follows the timetable in force from 1 December
+2026 in docs/research/shirakawago-sources.md (updated with w110, 1 Dec 2026), and links to /blog/shirakawa-go.
 
 Partner blocks (no Klook, no car rental, no hotels, no luggage storage callout: there is no tracked link for Kanazawa;
 no airport transfer box: Komatsu is not in the transfer partner's list as far as we know): the Shinkansen tickets box
@@ -254,9 +256,9 @@ FAQ = [
      "For a bag too big for a locker there is a staffed left luggage counter at the Anto East Entrance, near the JR ticket office. The tourist information "
      "centre in the station can also send your bags to your hotel in Kanazawa the same day."),
     ("How do I get from Kanazawa to Shirakawa-go?",
-     "By highway bus from Kanazawa Station, about 1 hour 15 to 25 minutes, 2,900 yen one way; most runs need a reservation. Nohi Bus warns that delays "
-     "of two hours or more can happen (parking queues at Shirakawa-go, heavy snow, road closures). The timetable we read was marked valid through "
-     "30 November 2026, so check the winter timetable before you go."),
+     "By highway bus from Kanazawa Station, about 1 hour 15 to 25 minutes, 2,900 yen one way. On the timetable from 1 December 2026 every run needs a "
+     "reservation; the first bus leaves Kanazawa at 8:10, the last at 16:00, and the last one back leaves Shirakawa-go at 17:30. Nohi Bus warns that delays "
+     "of two hours or more can happen (parking queues at Shirakawa-go, heavy snow, road closures)."),
 ]
 FAQ_STYLE = ('<details style="margin-bottom:12px;background:#f8f9fa;border-radius:10px;border:1px solid #e9ecef;">\n'
              '  <summary style="padding:16px 20px;font-weight:600;cursor:pointer;color:#0f0f23;font-size:1.05rem;">%s</summary>\n'
@@ -851,11 +853,12 @@ SHIRAKAWA = """<h2 id="shirakawa-go">Next stop: Shirakawa-go by bus</h2>
 <ul>
 <li><strong>Journey:</strong> about 1 hour 15 to 25 minutes to Shirakawa-go (Ogimachi). Takayama is 2 hours 5 to 20 minutes from Kanazawa.</li>
 <li><strong>Fare:</strong> 2,900 yen one way to Shirakawa-go, 4,400 yen to Takayama. Children under 6 ride free unless they take a seat.</li>
-<li><strong>Book:</strong> most Kanazawa runs need a reservation: the Hokurikutetsudou Reservation Center (Kanazawa Line), <a href="tel:+81762340123">076-234-0123</a>, 9:00 to 18:00, or online on &ldquo;Japan Bus Online&rdquo;.</li>
-<li><strong>Check the timetable:</strong> the one we read was marked &ldquo;Valid Through Nov 30, 2026&rdquo; and we could not find the timetable from 1 December, so check before you go.</li>
+<li><strong>Times from 1 December 2026:</strong> from Kanazawa Station 8:10, 8:40, 9:10, 9:40, 11:10, 13:00, 13:20, 14:00 and 16:00; back from Shirakawa-go 8:50 to 17:30 (the last arrives at 18:45). The 15:00 from Kanazawa is a new direct bus to Takayama and does not stop at Shirakawa-go.</li>
+<li><strong>Book:</strong> every Kanazawa run now needs a reservation, from one month ahead: the Hokurikutetsudou Reservation Center (Kanazawa Line), <a href="tel:+81762340123">076-234-0123</a>, 9:00 to 18:00, or online on &ldquo;Japan Bus Online&rdquo;.</li>
 <li><strong>Delays:</strong> Nohi Bus warns that buses &ldquo;may be significantly delayed&rdquo;, by two hours or more, because of car-park queues at Shirakawa-go, heavy snow or closed expressways. Leave room before your train.</li>
-<li><strong>Winter light-up 2027:</strong> 11, 17, 24 and 31 January 2027. There are no regular buses back to Takayama after it.</li>
+<li><strong>Winter light-up 2027:</strong> 11, 17, 24 and 31 January 2027, by advance reservation only. There are no regular buses back after it.</li>
 </ul>
+<p>The full timetable, the village&rsquo;s rules, what to see and the light-up are in our <a href="/blog/shirakawa-go?src=art_kanazawa">Shirakawa-go guide</a>.</p>
 """ + sources(["nohi", "vkto", "vktic"], "")
 
 SAVE_BOX = """<div class="ps-about" id="save-offline">
@@ -1884,10 +1887,12 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function shiraHTML(){
     return '<p class="n2"><b>Shirakawa-go:</b> highway bus from Kanazawa Station, about 1 h 15 to 1 h 25, <b>2,900 yen</b> one way.</p>'
-      +'<ul class="pl"><li>Most runs need a reservation: 076-234-0123 (9:00 to 18:00) or online on Japan Bus Online.</li>'
-      +'<li>The timetable we read ran to 30 Nov 2026: check the winter one before you go.</li>'
+      +'<ul class="pl"><li><b>Every run needs a reservation</b> (from 1 Dec 2026): 076-234-0123 (9:00 to 18:00) or online on Japan Bus Online.</li>'
+      +'<li><b>From Kanazawa:</b> 8:10, 8:40, 9:10, 9:40, 11:10, 13:00, 13:20, 14:00, 16:00. The 15:00 goes straight to Takayama and does not stop at Shirakawa-go.</li>'
+      +'<li><b>Back:</b> 8:50 to 17:30 from Shirakawa-go (the last arrives 18:45).</li>'
       +'<li>Delays of two hours or more can happen (parking queues, heavy snow, road closures).</li></ul>'
-      +src('Nohi Bus')+more('#shirakawa-go');
+      +src('Nohi Bus')+more('#shirakawa-go')
+      +'<p class="sm"><a href="/blog/shirakawa-go?src=pk_kanazawa">Our Shirakawa-go guide</a> (needs internet)</p>';
   }
   /* Trains tab */
   function tokyoHTML(){

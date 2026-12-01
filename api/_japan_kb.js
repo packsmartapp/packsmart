@@ -5529,6 +5529,471 @@ export default [
 ]
 },
 {
+"t": "shirakawago > Shirakawa-go: official sources",
+"x": "How this note was made: written 1 Dec 2026 for a new article on visiting Shirakawa-go (Ogimachi, Shirakawa Village,\nGifu) from Kanazawa and Takayama. Every fact below was read on 1 Dec 2026 from an official or primary source: Nohi Bus\n(nouhibus.co.jp: the route page, its 1 Dec 2026 timetable and fare notices and their PDFs, the highway bus page, the\n2027 light-up tour page), Japan Bus Online (the online booking channel Nohi Bus links from its route page; run by KOBO\nCo., Ltd.), Shirakawa Village Office (vill.shirakawa.lg.jp: the English visitor pages, the \"Responsible Tourism\" page,\nthe manners manga, and the Japanese notices of the Tourism Promotion Division and the clinic), the Shirakawa-go Tourist\nAssociation (shirakawa-go.gr.jp, its English pages, FAQ and light-up announcements), the Gasshozukuri Minkaen open-air\nmuseum's own site (shirakawago-minkaen.jp), the Historic Villages of Shirakawa-go and Gokayama World Heritage Center\n(whc-shirakawa-goandgokayama.jp, run with the Shirakawa Village Board of Education and Nanto City), Kaetsuno Bus\n(kaetsunou.co.jp, the World Heritage Bus), the Gokayama Tourist Information Center (gokayama-info.jp) and the Kanazawa\nCity Tourism Association (visitkanazawa.jp). Japanese pages are translated faithfully. Where two official sources\ndisagree, both are given with their own \"last updated\" dates. Note on domains: shirakawa-go.org is the Shirakawa Village\noffice portal (it only links to the village site); the Tourist Association is shirakawa-go.gr.jp. Hokuriku Railroad\n(hokutetsu.co.jp) and UNESCO (whc.unesco.org) could not be read; see the last section. National basics (110 and 119,\nthe Japan Visitor Hotline, card and ATM rules) are in `japan-basics-sources.md`, `japan-health-sources.md` and\n`station-atm-exits-sources.md` and are only pointed to here.",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
+"x": "- Name and place: \"Shirakawa-go is located in the north-western part of Gifu Prefecture, in the approximate center of\n  Japan. The name 'Shirakawa-go' is taken from the traditional Japanese name for the region ... It equates to the modern\n  administrative area of 'Shirakawa Village'.\" \"96% of the village area is forested.\" Snow \"from December to March,\n  depositing around 2 to 3 m over the area (record snowfall of 4.5 m)\". (Source: Shirakawa Village, \"What Kind of Place\n  Is Shirakawa-go?\", https://www.vill.shirakawa.lg.jp/1539.htm , page dated 14 Oct 2016, read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1539.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
+"x": "- World Heritage: \"In December 1995, Shirakawa-go was registered as the UNESCO World Heritage Site of the 'Historic\n  Villages of Shirakawa-go and Gokayama'. The specific registered areas are the gassho style settlements in Shirakawa\n  Village Ogimachi in Gifu Prefecture, Taira Village Ainokura in Toyama Prefecture, and Kamitaira Village Suganuma in the\n  same prefecture, creating a World Heritage Site with three separate locations.\" The page quotes UNESCO: \"The large\n  houses with their steeply pitched thatched roofs are the only examples of their kind in Japan.\" (Same source.)",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
+"x": "- The World Heritage Center: \"registered as a UNESCO World Cultural Heritage site in 1995\"; recognised \"under cultural\n  criteria (IV) and (V)\". \"Administratively, Ogimachi belongs to Shirakawa Village in Ono District, Gifu Prefecture,\n  while Ainokura and Suganuma belong to Nanto City in Toyama Prefecture.\" National designation as Important\n  Preservation Districts for Groups of Traditional Buildings: Ogimachi 4 September 1976; Ainokura and Suganuma\n  21 December 1994. (Sources: World Heritage Center, https://whc-shirakawa-goandgokayama.jp/en/ ,\n  https://whc-shirakawa-goandgokayama.jp/en/value/ , https://whc-shirakawa-goandgokayama.jp/en/heritage_range/ ,\n  read 1 Dec 2026)",
+"u": [
+"https://whc-shirakawa-goandgokayama.jp/en/",
+"https://whc-shirakawa-goandgokayama.jp/en/value/",
+"https://whc-shirakawa-goandgokayama.jp/en/heritage_range/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
+"x": "- Gassho-zukuri, in the operators' words: \"a unique Japanese architectural style ... house that has a thatched gable\n  roof, with a truss-like structure (Sasu structure in Japanese) and a roof slope steep enough to provide adequate space\n  for active use inside the roof volume. Gassho in Japanese literally means 'praying hands'.\" (Tourist Association,\n  https://shirakawa-go.gr.jp/en/highlights/ ). Roofs \"about 45 - 60 degrees\"; houses face north and south \"to minimize\n  wind resistance\". (Nohi Bus, https://www.nouhibus.co.jp/route_bus/shirakawago_en/ ). Attics \"divided into two to four\n  levels, as workspaces for sericulture\"; gabled roofs \"angled at nearly 60 degrees\". (World Heritage Center,\n  https://whc-shirakawa-goandgokayama.jp/en/value/ ). All read 1 Dec 2026.",
+"u": [
+"https://shirakawa-go.gr.jp/en/highlights/",
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://whc-shirakawa-goandgokayama.jp/en/value/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
+"x": "- How many houses (the sources count differently, so say which count you use):\n  - Nohi Bus: \"The village contains 114 thatched roofed gassho style houses\". (Source: Nohi Bus,\n    https://www.nouhibus.co.jp/route_bus/shirakawago_en/ , read 1 Dec 2026)\n  - World Heritage Center (the protected-district register): \"Within the preservation district, there are 59 gassho style\n    houses. Including the main hall of Myozen-ji Temple ... the total becomes 60.\" Ogimachi \"is the largest, with 128\n    households (as of 2023)\". Most built \"from the early 19th to early 20th centuries\". (Source: World Heritage Center,\n    https://whc-shirakawa-goandgokayama.jp/en/three_villages/ogimachi/ , read 1 Dec 2026)\n  - The village's Responsible Tourism page: \"Nearly 500 residents live and maintain the Gassho-style village\";\n    Shirakawa \"with about 1,500 residents\" and \"2.15 million tourist visitors\". (Source: Shirakawa Village,\n    https://www.vill.shirakawa.lg.jp/srt-en/ , read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://whc-shirakawa-goandgokayama.jp/en/three_villages/ogimachi/",
+"https://www.vill.shirakawa.lg.jp/srt-en/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
+"x": "- Preservation: in 1971 \"the three principles of 'Do not sell', 'Do not rent', and 'Do not destroy' were agreed upon\n  with the consensus of all residents\". Re-thatching \"once every 20 to 30 years ... can involve up to 200 villagers\"\n  (yui); \"The oldest yui-cho still in existence is from 1792\". (Source: Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1539.htm , read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1539.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Line and operators: Nohi Bus line \"Takayama-Shirakawago-Kanazawa/Toyama/Takaoka\", run jointly: \"[Operating Company]\n  N:Nohi Bus/H:Hokuriku Tetsudo/K:Kaetsunou Bus/I:Iruka kotsu/T:Toyama chihou Tetsudou\". (Source: Nohi Bus,\n  https://www.nouhibus.co.jp/route_bus/shirakawago_en/ , read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- **Timetable status (checked specifically):** Nohi Bus revised this line's times and fares from 1 December 2026. The\n  Japanese notice: \"2026年12月1日より、高山～白川郷線・高山～金沢線のダイヤ改正を実施いたします\" (timetable revision\n  from 1 Dec 2026). Changes: \"高山濃飛バスセンター→白川郷を予約制にて復便いたします（白川郷→高山BCに変更はございません）\"\n  (a Takayama to Shirakawa-go run is restored, reservation only; no change Shirakawa-go to Takayama) and\n  \"高山濃飛バスセンター～金沢直行便を新設いたします（白川郷には停車いたしません）\" (a new direct Takayama - Kanazawa\n  bus that does NOT stop at Shirakawa-go). (Source: Nohi Bus notice, https://www.nouhibus.co.jp/261020-2/ , and its PDF\n  https://www.nouhibus.co.jp/media/2026/10/364905278806c39f801cb91854be79bb-1.pdf \"１２月１日（火）からの時刻表\",\n  read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/261020-2/",
+"https://www.nouhibus.co.jp/media/2026/10/364905278806c39f801cb91854be79bb-1.pdf"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- On 1 Dec 2026 the route page shows the new timetable. The old headings \"【Valid Through Nov 30, 2026】\" (English) and\n  \"【～11月30日まで】\" (Japanese) are now commented out in the page code, and the Japanese page carries \"【改定のお知らせ】\n  2026年12月1日より、運賃および時刻を改定いたします\". **The timetable on the page has no end date** (no \"valid through\"\n  label); it is the one in force from 1 Dec 2026. The new times agree with the Nohi PDF. (Sources: Nohi Bus,\n  https://www.nouhibus.co.jp/route_bus/shirakawago_en/ and https://www.nouhibus.co.jp/route_bus/shirakawago/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://www.nouhibus.co.jp/route_bus/shirakawago/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Kanazawa Station to Shirakawa-go (Ogimachi), from 1 Dec 2026, every run marked R (reservation required): 8:10 (arr.\n  9:25, H), 8:40 (10:05, H), 9:10 (10:35, H), 9:40 (11:05, H), 11:10 (12:25, N), 13:00 (14:25, H), 13:20 (14:35, H),\n  14:00 (15:25, H), 16:00 (17:15, N). The 15:00 from Kanazawa (N, R) runs direct to Takayama (arr. 17:00) and shows \"↓\"\n  at Shirakawa-go: it does not stop there. About 1 h 15 min to 1 h 25 min. (Source: Nohi Bus route page timetable,\n  https://www.nouhibus.co.jp/route_bus/shirakawago_en/ , read 1 Dec 2026)\n- Shirakawa-go to Kanazawa Station, from 1 Dec 2026, all R: 8:50 (arr. 10:05, N), 10:25 (11:50, H), 10:55 (12:20, H),\n  11:25 (12:50, H), 12:20 (13:35, H), 13:50 (15:05, N), 15:10 (16:35, H), 15:55 (17:20, H), 17:30 (18:45, H). The 9:10\n  from Takayama reaches Kanazawa at 11:10 without stopping at Shirakawa-go. (Same source.)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Legend on the page: \"R…Reservation required. (Except R are non-reserved)\"; \"◆…No Buses operating on Sat, Sun,\n  National holidays, Aug.13-15, Dec.29-Jan.3\"; \"※･･･ The bus stops at 'Gokayama Suganuma' from April through November\";\n  \"(B)･･･Boarding only (D)･･･Drop-off only\". The PDF adds \"8/13～15･12/29～1/3は土日祝ダイヤで運転\" (13-15 Aug and\n  29 Dec - 3 Jan run on the weekend and holiday timetable). (Sources: Nohi Bus route page and PDF above, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- How to book: \"Reservations by phone\": \"Hokurikutetsudou Reservation Center (Kanazawa Line) (9:00am～6:00pm)\n  TEL(076)234-0123\"; \"Nohi Bus Reservation Center (9:00am～5:00pm) TEL (0577)32-1688\". \"Online reservations:\n  Reservations for reserved-seating services (5:00–2:00) ... Japan Bus Online\". The Japanese page: \"※ご予約は1か月前より\n  承ります\" (bookings open one month ahead). Mobile tickets: \"Convenient mobile tickets now on sale! (For non-reserved\n  buses only.)\" (Source: Nohi Bus, https://www.nouhibus.co.jp/route_bus/shirakawago_en/ and\n  https://www.nouhibus.co.jp/route_bus/shirakawago/ , read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://www.nouhibus.co.jp/route_bus/shirakawago/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Japan Bus Online's page for this line: \"Kanazawa Sta. West Exit Bus Stop No.4\" (the Kanazawa stop), \"Takayama Nohi\n  Bus Center\", \"Shirakawa-go (Ogimachi)\". \"*NOTE: For those passengers who have 'Hokuriku Area Tourist Pass', we are\n  afraid that you cannot book a ticket through Japan Bus Online Website. Please call ... Nohi Bus Reservation Center\n  directly ... +81(0)577-32-1688 from 9AM JST to 6PM JST.\" (Source: Japan Bus Online,\n  https://japanbusonline.com/en/CourseSearch/11900040002 , read 1 Dec 2026). Nohi's own Japanese timetable names the\n  Kanazawa stop \"金沢駅西口\" (Kanazawa Station West Exit); its stop map list says \"金沢駅前\". The stand number comes only\n  from Japan Bus Online. (Nohi Bus Japanese page, same date.)",
+"u": [
+"https://japanbusonline.com/en/CourseSearch/11900040002"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Fare from 1 Dec 2026 (adult, one way): Shirakawa-go - Kanazawa 2,900 yen (\"現行の2,800円から100円値上げ\", up 100 yen\n  from 2,800); Takayama - Kanazawa 4,400 yen (was 4,200). Shirakawa-go Gassho-zukuri Minkaen bus-and-museum set ticket\n  adult 6,400 yen, child 3,200 yen. \"Child under 6 is no-charge. However, if child occupies a seat, a child fare will be\n  charged.\" (Sources: Nohi Bus fare notice,\n  https://www.nouhibus.co.jp/%e3%80%902026%e5%b9%b44%e6%9c%881%e6%97%a5%ef%bd%9e%e3%80%91%e9%ab%98%e9%80%9f%e9%ab%98%e5%b1%b1%ef%bd%9e%e7%99%bd%e5%b7%9d%e9%83%b7%e3%83%bb%e9%87%91%e6%b2%a2%e3%83%bb%e5%af%8c%e5%b1%b1%e3%83%bb/\n  and PDF https://www.nouhibus.co.jp/media/2026/10/e7c0bb9cb746a932b7ab3df30f5beab0.pdf ; route page fare table; read\n  1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/%e3%80%902026%e5%b9%b44%e6%9c%881%e6%97%a5%ef%bd%9e%e3%80%91%e9%ab%98%e9%80%9f%e9%ab%98%e5%b1%b1%ef%bd%9e%e7%99%bd%e5%b7%9d%e9%83%b7%e3%83%bb%e9%87%91%e6%b2%a2%e3%83%bb%e5%af%8c%e5%b1%b1%e3%83%bb/",
+"https://www.nouhibus.co.jp/media/2026/10/e7c0bb9cb746a932b7ab3df30f5beab0.pdf"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Delays (top of the route page): \"Buses may be significantly delayed. Delays of two hours or more can occur due to\n  traffic from waiting for private car parking at Shirakawa-go, heavy snowfall, or expressway closures.\" Highway bus\n  rules: \"Tickets are sold until 15 minutes before departure\"; \"if you do not arrive at the boarding point by the\n  departure time, your seat may be given to another passenger\"; changes or cancellations \"at the counter where you\n  purchased the ticket before the departure time ... procedures cannot be handled over the phone\"; \"fare refunds will\n  not be provided in the event of delays\". Luggage: \"Due to limited space, we may be unable to accommodate large items\";\n  mobile batteries must stay in the cabin, not the trunk. (Sources: Nohi Bus,\n  https://www.nouhibus.co.jp/route_bus/shirakawago_en/ and https://www.nouhibus.co.jp/english/highwaybus/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://www.nouhibus.co.jp/english/highwaybus/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Kanazawa: timetable from 1 Dec 2026, booking, fare, stop",
+"x": "- Journey times quoted by other official pages: Kanazawa City Tourism Association \"Takayama Station --- 50 min (Highway\n  Bus) --- Shirakawa-go --- 1 hr 15 min (Highway Bus) --- Kanazawa Station\" (https://visitkanazawa.jp/en/getting-to-kanazawa );\n  Shirakawa-go Tourist Association \"Kanazawa Station ... Express bus About 1 hours 20 minutes ... Shirakawago Bus\n  Terminal\" (https://shirakawa-go.gr.jp/en/access/ ). Both read 1 Dec 2026.",
+"u": [
+"https://visitkanazawa.jp/en/getting-to-kanazawa",
+"https://shirakawa-go.gr.jp/en/access/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Takayama (and Toyama and Takaoka on the same line)",
+"x": "- Nohi Bus: \"It takes about 50 minutes by bus from Takayama Nohi Bus Center to Shirakawago ... There are 16 round-trip\n  bus services a day. (Some services are on a reservation basis)\". Highway bus page: Takayama Nohi Bus Center (JR\n  Takayama Station) to Kanazawa \"Time required: 2h5m〜2h20m\", \"Reservation Required Partially\". (Sources: Nohi Bus,\n  https://www.nouhibus.co.jp/route_bus/shirakawago_en/ and https://www.nouhibus.co.jp/english/highwaybus/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/",
+"https://www.nouhibus.co.jp/english/highwaybus/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Takayama (and Toyama and Takaoka on the same line)",
+"x": "- Takayama Bus Terminal to Shirakawa-go, from 1 Dec 2026 (R = reservation required; no mark = non-reserved): 7:20 (arr.\n  8:10, R), 7:50 (8:40, R), 8:10 (9:00, R), 8:50 (9:40), 9:35 (10:25, R), 9:50 (10:40, R), 10:50 (11:40), 11:20\n  (12:10, R), 11:50 (12:57), 12:10 (13:00, R), 12:50 (13:40, R), 13:10 (14:00, R), 13:20 (14:10, R), 13:50 (14:57),\n  14:30 (15:20, R), 14:50 (15:57), 16:20 (17:10, R), 16:30 (17:20, R), 17:50 (18:47), 19:00 (19:57, ◆ weekdays only,\n  drop-off only). The 9:10 from Takayama is the new direct bus to Kanazawa (arr. 11:10) and does not stop at\n  Shirakawa-go. (Source: Nohi Bus route page timetable, https://www.nouhibus.co.jp/route_bus/shirakawago_en/ , read\n  1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/route_bus/shirakawago_en/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Takayama (and Toyama and Takaoka on the same line)",
+"x": "- Shirakawa-go to Takayama Bus Terminal: 6:43 (arr. 7:50), 9:35 (10:25, R), 10:05 (10:55, R), 10:30 (11:20, R), 10:55\n  (12:02), 11:10 (12:00, R), 11:40 (12:30, R), 12:35 (13:25, R), 13:15 (14:05), 13:30 (14:20, R), 14:00 (14:50, R), 14:45\n  (15:35, R), 15:15 (16:05), 15:45 (16:35, R), 16:15 (17:20), 16:35 (17:25, R), 17:25 (18:15, R), 17:30 (18:35). The\n  non-reserved runs stop at Hatogaya and Iijima; \"★ …On weekends, holidays, and from August 13 to 15 and December 29 to\n  January 3, the bus will not stop at Hatogaya or Iijima.\" (Same source.)",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Takayama (and Toyama and Takaoka on the same line)",
+"x": "- Fares from 1 Dec 2026 (adult, one way): Takayama - Shirakawa-go 2,900 yen (was 2,800); Takayama - Toyama 3,900;\n  Takayama - Takaoka/Shin-Takaoka 3,400; Shirakawa-go - Toyama 2,400; Shirakawa-go - Takaoka/Shin-Takaoka 2,200. (Source:\n  Nohi Bus fare PDF https://www.nouhibus.co.jp/media/2026/10/e7c0bb9cb746a932b7ab3df30f5beab0.pdf and route page, read\n  1 Dec 2026)\n- Toyama Station to Shirakawa-go (all R): 9:00 (arr. 10:20), 10:10 (11:30), 12:00 (13:20). Shirakawa-go to Toyama: 9:10\n  (arr. 10:30), 14:10 (15:30), 15:30 (16:50). Phone: \"Toyama Chihou Highway Bus Reservation Center (Toyama Line)\n  (8:30am～7:00pm) TEL(076)433-4890\". (Source: Nohi Bus route page, read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/media/2026/10/e7c0bb9cb746a932b7ab3df30f5beab0.pdf"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Buses from Takayama (and Toyama and Takaoka on the same line)",
+"x": "- Takaoka Station to Shirakawa-go (all R; Shin-Takaoka about 15 min later, boarding only): 8:15 (arr. 9:55), 9:20\n  (11:00), 12:05 (13:50), 13:50 (15:35), 14:45 (16:25). Shirakawa-go to Takaoka: 8:20 (arr. 10:00), 10:35 (12:15), 13:10\n  (14:50), 14:20 (16:00), 17:20 (19:00). Phones: \"Kaetsuno Highway Bus Center (Takaoka Line) ... TEL(0766)22-4890\";\n  \"Kitokito Liner Reservation Center (Dolphin Traffic) (Takaoka Line) ... TEL(0766)21-7777\". (Same source.)\n- Nohi phone hours differ: route page \"Nohi Bus Reservation Center (9:00am～5:00pm)\"; Japan Bus Online \"from 9AM JST to\n  6PM JST\". (Sources above, read 1 Dec 2026)",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Arriving: the bus terminal, lockers, information, toilets, cash and Wi-Fi",
+"x": "- Shirakawa-go Bus Terminal: \"located on the north side of the gassho style village. It provides access to Nagoya,\n  Takayama, Takaoka, Kanazawa, and Toyama.\" Address \"1086 Ogi-machi, Shirakawa Village\". \"Hours 8:30 – 17:30\".\n  Facilities: \"traffic information ... a map of the gassho style village ... disabled parking, a bus waiting area,\n  ticket sales and reservation, coin-operated lockers, and multi-purpose washroom facilities including a breast-feeding\n  room.\" \"SHIRAKAWA-Go Free Wi-Fi is available.\" Page note: \"the above information is provided for reference. There may\n  be cases where it differs from current information.\" (Source: Shirakawa Village, https://www.vill.shirakawa.lg.jp/1469.htm ,\n  read 1 Dec 2026). The bus stop name in timetables is \"Shirakawago (Ogimachi)\"; the bus terminal to the village is\n  \"On foot About 1 minute\" (Tourist Association access page, https://shirakawa-go.gr.jp/en/access/ , read 1 Dec 2026).",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1469.htm",
+"https://shirakawa-go.gr.jp/en/access/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Arriving: the bus terminal, lockers, information, toilets, cash and Wi-Fi",
+"x": "- Coin lockers and left luggage: \"There are coin locker at Shirakawago Bus Terminal (From 08:00 to 17:00). Small and\n  medium size: 500 yen per box for each using time. Large size: 1,000 yen per box for each using time. Alternatively,\n  there also a luggage storage service just next to Shirakawago bus terminal as well (untill 17:00).\" Umbrellas and\n  raincoats \"sale at Shirakawago Bus Terminal (500yen each)\". Free wheelchairs: \"2 unit at Shirakawago Bus Terminals,\n  4 units at Seseragi parking lot information center\". (Source: Tourist Association FAQ,\n  https://shirakawa-go.gr.jp/en/faq/5/ , read 1 Dec 2026). The village manga: \"Backpacks work better than suitcases!\n  It's a smart idea to brush off the snow before entering shops or inns.\" (Source: Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1506.htm , read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/faq/5/",
+"https://www.vill.shirakawa.lg.jp/1506.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Arriving: the bus terminal, lockers, information, toilets, cash and Wi-Fi",
+"x": "- Tourist information: the Shirakawa-go Tourist Association, \"TEL：+81-5769-6-1013 （9:00~17:00）\", address \"1086\n  Ogimachi Shirakawa-mura\" (the same address as the bus terminal). (Source: https://shirakawa-go.gr.jp/en/access/ ,\n  footer, read 1 Dec 2026). The second centre, Information Center Deainoyakata, is \"next to the Seseragi Park's parking\n  area\", \"Hours 9:00 – 17:00\", \"SHIRAKAWA-Go Free Wi-Fi is available.\" (Source: Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1476.htm , page dated 14 Oct 2016, read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/access/",
+"https://www.vill.shirakawa.lg.jp/1476.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Arriving: the bus terminal, lockers, information, toilets, cash and Wi-Fi",
+"x": "- Cash: \"There is automatic exchange machine at Shirakawago bus terminal. 12 currencies ... US dollar / Euro / British\n  pound / Australian dollar / Chinese yuan / Korean won / Hong Kong dollar / Taiwan dollar / Indonesian rupiah / Thai\n  baht / Singapore dollar / Malaysian ringgit\". (Tourist Association FAQ, https://shirakawa-go.gr.jp/en/faq/5/ .) The\n  village manga: \"You can't use credit cards at many shops in Shirakawa-go. If you don't have enough local currency,\n  please head to Shirakawa-go Bus Terminal.\" (Shirakawa Village, https://www.vill.shirakawa.lg.jp/1496.htm .) Both\n  read 1 Dec 2026.",
+"u": [
+"https://shirakawa-go.gr.jp/en/faq/5/",
+"https://www.vill.shirakawa.lg.jp/1496.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Arriving: the bus terminal, lockers, information, toilets, cash and Wi-Fi",
+"x": "- ATM: the village FAQ asks \"Is there an ATM and post office?\" and answers \"Facilities such as JA Hida Shirakawa Branch,\n  Hatogaya Post Office, and Miboro Post Office are available. Please check the links provided for details such as\n  business hours.\" (Source: Shirakawa Village FAQ, https://www.vill.shirakawa.lg.jp/1466.htm , page dated 14 Oct 2016,\n  read 1 Dec 2026). No official page read names an ATM inside the Ogimachi World Heritage area or says which of these\n  takes foreign cards; see the last section.",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1466.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Arriving: the bus terminal, lockers, information, toilets, cash and Wi-Fi",
+"x": "- Wi-Fi: \"We have established 'SHIRAKAWA-Go Free Wi-Fi' at various locations throughout the village.\" (Source: Shirakawa\n  Village, \"For Those Visiting for the First Time\", https://www.vill.shirakawa.lg.jp/1467.htm , read 1 Dec 2026). Named\n  hotspots: bus terminal, Deainoyakata, Wada House, around the Minkaen and Myozenji museum shops (village pages 1469,\n  1476, 1484, 1483, 1481).\n- Toilets: \"Please only use the designated public toilets. Do not relieve yourself at any other location.\" (Source:\n  https://www.vill.shirakawa.lg.jp/1467.htm , read 1 Dec 2026)\n- Walking time: \"Roughly, it take about 2-3 hours to walk around the village\"; \"There is no sightseeing bus ... All\n  sightseeing spot/facilities are within walking distance.\" (Source: Tourist Association FAQ,\n  https://shirakawa-go.gr.jp/en/faq/5/ , read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1467.htm",
+"https://shirakawa-go.gr.jp/en/faq/5/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Visiting rules and manners (private homes, drones and filming, smoking, rubbish, night, cars)",
+"x": "- The village's five \"etiquette pro tips\" (Shirakawa-go Responsible Tourism):\n  1. Parking: \"There is no parking lot in the Gassho-style Village ... Tourist vehicles are kindly requested not to\n     enter the UNESCO World Heritage area.\" Park at \"Seseragi Parking\" across the Shogawa and cross \"the Deai Bridge, a\n     pedestrian only suspension bridge\".\n  2. Fire: \"all travelers are asked to refrain from smoking, littering cigarettes butts and also using fireworks. If you\n     must smoke (paper or electronic cigarettes), you are requested to use only them in the designated smoking areas.\n     There are three smoking areas in the village.\"\n  3. Rubbish: \"There are no rubbish bins in the village ... everything you bring into the village, please take it away\n     with you.\" Rubbish from village shops \"can be returned to the shops in the village\".\n  4. Night: \"We are not open to tourists at night in order to protect the residents' lives and privacy ... The\n     designated car parking lot is open from 8am to 5pm (last entry at 4:30pm) ... only overnight guests with village\n     accommodations are able to enjoy the wonderful starry sky and dreamy early morning scenery.\"\n  5. Drones: \"drones are prohibited in the village in order to protect the privacy of the residents and the Gassho-style\n     houses as a UNESCO World Heritage Site.\" \"Please enjoy the breath-taking view ... from the observatory.\"\n  (Source: Shirakawa Village, https://www.vill.shirakawa.lg.jp/srt-en/ , read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/srt-en/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Visiting rules and manners (private homes, drones and filming, smoking, rubbish, night, cars)",
+"x": "- Private property: \"Please do not enter private premises or fields, open doors, or peek through windows without express\n  permission ... the flowers, vegetables, and crops growing around the village have been carefully nurtured by the\n  residents, please do not pick them.\" \"Camping is not allowed within the world heritage village.\" \"Fireworks and\n  bonfires are prohibited.\" Smoking: \"Please be absolutely certain that you don't smoke or discard cigarette butts while\n  walking.\" (Source: Shirakawa Village, https://www.vill.shirakawa.lg.jp/1467.htm , read 1 Dec 2026). The village FAQ:\n  \"we strongly request that visitors do not enter private residences or gardens, peer into houses, or open doors without\n  permission.\" (https://www.vill.shirakawa.lg.jp/1466.htm , read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1467.htm",
+"https://www.vill.shirakawa.lg.jp/1466.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Visiting rules and manners (private homes, drones and filming, smoking, rubbish, night, cars)",
+"x": "- The Tourist Association on night visits and filming: \"To protect the lives and privacy of residents, we do not accept\n  tourists at night, except for accommodations's guests ... parking buses or cars on the side of the road for\n  sightseeing after 17:00 is strictly prohibited\". \"Drones are prohibited within the World Heritage Gassho Village.\n  Instead, enjoy the view from the observation deck and take photos.\" (Source: Tourist Association,\n  https://shirakawa-go.gr.jp/en/events/106/ , read 1 Dec 2026)\n- Fire, in the village's Japanese notice: residents run \"1日3回の火の用心の巡回\" (fire patrols three times a day);\n  \"世界遺産集落内での「花火」は厳に謹んで頂きますよう\"; smoking (including heated tobacco) \"指定の場所にて\". (Source:\n  Shirakawa Village, https://www.vill.shirakawa.lg.jp/2597.htm , updated 17 Mar 2023, read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/events/106/",
+"https://www.vill.shirakawa.lg.jp/2597.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Visiting rules and manners (private homes, drones and filming, smoking, rubbish, night, cars)",
+"x": "- Roads are not pedestrian zones: the village manga \"Pedestrian Only Zone?!\": \"the roads aren't a pedestrian only zone.\n  Vehicles use them in daily life.\" Other manga titles on the same page: \"Don't enter private property for social media\n  photos\", \"Be careful when using selfie sticks!\", \"Refrain from drone photography\", \"Have a flashlight when walking at\n  night!\" (\"Please bring a flashlight when you go for a stroll at night ... The inns can loan you one.\"), \"Kids Going To\n  And From School\", \"Funerals\". (Source: Shirakawa Village, https://www.vill.shirakawa.lg.jp/2036.htm and pages 1496-1515,\n  read 1 Dec 2026; the manga is images, read by eye)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/2036.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Visiting rules and manners (private homes, drones and filming, smoking, rubbish, night, cars)",
+"x": "- Cars: \"To preserve the landscape within the World Heritage Village and ensure visitor safety, vehicle entry to the main\n  street is restricted.\" (Village FAQ, https://www.vill.shirakawa.lg.jp/1466.htm .) No official page read gives car-free\n  hours for the main street.",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1466.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Visiting rules and manners (private homes, drones and filming, smoking, rubbish, night, cars)",
+"x": "- Visitor fees: \"To walk around the village is no admission fee. However if you would like to visit inside of some\n  facility, the admission fee is equired.\" (Tourist Association FAQ, https://shirakawa-go.gr.jp/en/faq/5/ .) No\n  \"cooperation fee\" for walkers was found. The fee that exists is parking: Seseragi Park, Midashima Park and Terao\n  temporary lots, from 1 Oct 2025 \"大型車・マイクロバス 10,000円 / 普通車・軽自動車 2,000円 / 2輪車 500円\" (was 3,000 /\n  1,000 / 200), with surcharges planned in peak seasons; \"Part of the parking fee will be use for 'The World Heritage\n  Site's preservation work'\". Tour buses at Seseragi need an advance booking from 1 Dec 2026. (Sources: Shirakawa\n  Village, https://www.vill.shirakawa.lg.jp/2840.htm , updated 10 Mar 2025; Tourist Association,\n  https://shirakawa-go.gr.jp/en/access/ and https://shirakawa-go.gr.jp/en/events/138/ ; read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/faq/5/",
+"https://www.vill.shirakawa.lg.jp/2840.htm",
+"https://shirakawa-go.gr.jp/en/access/",
+"https://shirakawa-go.gr.jp/en/events/138/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Ogimachi Castle Site (Shiroyama) observation deck: \"Ogi-machi Castle Ruin Observation Area\", \"Rate Free\"; two ways up,\n  \"one climbs a gently sloping path from the east of the Wada Residence\". (Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1470.htm .) Its car park is closed: \"the observatory parking lot is closed for the\n  time being as of December 28, 2023 ... Access to the Ogimachi Castle Site Observatory is limited to shuttle buses or on\n  foot ... take the shuttle bus (last bus to the observatory 3:40pm) next to the private museum Wada House.\" (Shirakawa\n  Village, https://www.vill.shirakawa.lg.jp/2696.htm , updated 19 Jan 2024.) Walking: \"approximately 15–20 minutes via\n  the walking trail behind Wada House\" (Tourist Association, https://shirakawa-go.gr.jp/en/events/142/ ). All read\n  1 Dec 2026.",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1470.htm",
+"https://www.vill.shirakawa.lg.jp/2696.htm",
+"https://shirakawa-go.gr.jp/en/events/142/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Observation deck shuttle bus (operator Hakusan Taxi; village timetable \"最終更新日：2024年10月25日\"): up to the deck\n  (\"城山展望台行\") at :00, :20 and :40 from 9:00 to 11:40 and 14:00 to 15:40, plus 13:20 and 13:40; down to Ogimachi\n  (\"荻町行\") at :10, :30 and :50 from 9:10 to 11:50 and 14:10 to 15:50, plus 12:10, 13:30, 13:50 and 16:10; no up bus in\n  the 12:00 hour. Fare \"片道300円（車内現金払い）\" (300 yen one way, cash on board) since 1 Oct 2024 (adult; child and\n  disabled 150 yen; was 200/100). \"※積雪、凍結、道路状況で時間に運行できない場合があります。※視界不良、積雪、道路状況で\n  運休の場合があります。\" (may run late or not at all in snow, ice, poor visibility). (Sources: Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1952.htm and https://www.vill.shirakawa.lg.jp/2778.htm , read 1 Dec 2026)\n  - Conflicting older figure: the Tourist Association FAQ still says \"every 20 minutes from 10:00 to 14:40 ... The fare\n    is 200 yen one way ... departure spot is in front of Wada house\" (https://shirakawa-go.gr.jp/en/faq/5/ ). Its 2027\n    light-up page gives \"Upbound: 9:00–15:40 Downbound: 9:10–16:10\", which matches the village. Use the village figures.",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1952.htm",
+"https://www.vill.shirakawa.lg.jp/2778.htm",
+"https://shirakawa-go.gr.jp/en/faq/5/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Tenshukaku (castle keep) Observatory, a second viewpoint: \"Free parking & entry\"; \"Although open free of charge to the\n  public, the observation area is private property. It is not a public facility. Please use it with consideration.\"\n  (Source: Shirakawa Village, https://www.vill.shirakawa.lg.jp/1471.htm , page dated 14 Oct 2016, read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1471.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Wada House (National Important Cultural Property): \"the largest gassho-zukuri style house in Shirakawago\"; \"The 1st\n  and 2nd floors of the house are open to the public.\" Adults 400 yen (junior high and above), children 200 yen\n  (primary); cash; 9:00-17:00; closed irregular; about 3 min walk from the bus terminal; English explanations on the\n  second floor; \"silkworms are scheduled to be bred in July and August\". (Tourist Association,\n  https://shirakawa-go.gr.jp/en/active/13/ , \"Revised 1 April 2024\".) The village page (updated 14 May 2022) gives\n  children 250 yen. Read 1 Dec 2026.",
+"u": [
+"https://shirakawa-go.gr.jp/en/active/13/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Kanda House: \"took about 10 years to complete\"; adult 400 yen, child (to 12) 200 yen; 9:00-16:00; \"Closed every\n  Wednesday (Open if Wednesday is a national holiday)\"; about 7 min walk. (Tourist Association,\n  https://shirakawa-go.gr.jp/en/active/4/ .) The village page (dated 14 Oct 2016) says 9:00-17:00, closed Wednesday.\n  Read 1 Dec 2026.\n- Nagase House: \"The most tallest Gassho-zukuri house with 5-floor\"; Nohi Bus: \"built in 1890 with 5 floors\"; adult 300\n  yen, child 150 yen; cash; 9:00-17:00; closed irregular; about 8 min walk; a video of the 2001 re-roofing \"with about\n  500 volunteers\". (Tourist Association, https://shirakawa-go.gr.jp/en/active/5/ ; Nohi Bus route page; read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/active/4/",
+"https://shirakawa-go.gr.jp/en/active/5/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Myozenji Temple Museum: main hall, kuri (priests' quarters) and bell-tower gate in gassho style; adult 300 yen, child\n  100 yen; \"現金、ＷＡＯＮ\"; \"(April-November) 8:30-17:00 (December-March) 9:00-16:00\"; closed irregular; about 10 min\n  walk; \"The fireplace here is always lit\". The Shoromon gate was \"Built in 1801\"; the main hall was \"constructed 26\n  years after the gate\" (1827). (Tourist Association, https://shirakawa-go.gr.jp/en/active/12/ ; Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1481.htm ; read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/active/12/",
+"https://www.vill.shirakawa.lg.jp/1481.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Gasshozukuri Minkaen open-air museum (its own site, which is current): admission from 1 Oct 2025 \"個人 大人 800円 小人\n  400円\" (adult 800 yen, child 400; \"小人料金の対象は、小・中・高校生です。（未就学児童は無料）\": child = school\n  pupils, preschool free); hotel guests in the village and some members 700 yen. Hours \"3月～11月 8:40～17:00 / 12月～2月\n  9:00～16:00\"; \"閉園20分前に入園締切\". Closed days: \"4月～11月 無休\"; December to March \"毎週木曜日定休（祝日の場合は\n  前日休）\". Winter notice of 26 Nov 2026: from 1 Dec 2026 to 28 Feb 2027 open 9:00-16:00 (last entry 15:40); \"12月25日\n  （金）～1月6日（水）の間は、無休にて営業\" (open every day 25 Dec - 6 Jan, including Thursday 31 Dec); may close or\n  part-close in heavy snow. (Sources: Gasshozukuri Minkaen, https://www.shirakawago-minkaen.jp/guideline and\n  https://www.shirakawago-minkaen.jp/ , read 1 Dec 2026)\n  - Out of date elsewhere: the Tourist Association facility page and the village page still say adult 600 / child 400.\n    The Tourist Association FAQ says \"only the open-air museum is cost 800 yen per person\", which matches the museum.\n  - What it is: \"25 Gassho houses 9 of them are designated as important cultural properties by the prefecture\"\n    (Tourist Association); Nohi Bus says \"26 gassho style houses\"; the village says \"26 buildings, including nine\". It\n    stands by the Seseragi parking, \"About 15 minutes on foot from Shirakawago Bus Terminal\" (Nohi Bus). Read 1 Dec 2026.",
+"u": [
+"https://www.shirakawago-minkaen.jp/guideline",
+"https://www.shirakawago-minkaen.jp/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Things to see: Shiroyama viewpoint, the houses, Myozenji and the open-air museum",
+"x": "- Other: Shirakawa-go no Yu hot spring, \"about 1 minute walk from Shirakawa-go bus terminal\" (Tourist Association\n  highlights page), adult 900 yen, child 500 (4-12) (https://shirakawa-go.gr.jp/en/active/3/ ). Kanmachi, \"one of the\n  representative sceneries of Shirakawago\", about 20 min walk from the bus terminal (Nohi Bus route page). Read\n  1 Dec 2026.",
+"u": [
+"https://shirakawa-go.gr.jp/en/active/3/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Snow: \"In recent years, the first snowfall is around early December. Shirakawago is one of the heavy snowfall area,\n  snow will continue to accumulate from late December to late February.\" (Tourist Association FAQ,\n  https://shirakawa-go.gr.jp/en/faq/4/ .) \"In February, the snow accumulates can reach to 170 cm (6ft) or more\"\n  (https://shirakawa-go.gr.jp/en/highlights/ ). Read 1 Dec 2026.",
+"u": [
+"https://shirakawa-go.gr.jp/en/faq/4/",
+"https://shirakawa-go.gr.jp/en/highlights/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- What to wear: \"please dress warmly, waterproofed coats are recommended, as are long boots or warm shoes with grippy\n  soles ... there is a danger of fresh snow obscuring holes, ponds, or irrigation ditches. Please take care not to set\n  foot on areas of freshly fallen snow that have not been subject to snow removal.\" (Shirakawa Village,\n  https://www.vill.shirakawa.lg.jp/1467.htm .) \"winter season temperatures may fall below freezing, even during the\n  day ... Please refrain from wearing heels ... We also recommend wearing rainwear or a poncho, rather than using an\n  umbrella when it is snowing.\" (Village FAQ, https://www.vill.shirakawa.lg.jp/1466.htm .) Read 1 Dec 2026.",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1467.htm",
+"https://www.vill.shirakawa.lg.jp/1466.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Driving: \"The Northern Gifu region, including Shirakawa Village ... anticipates snowfall from December through March\n  ... all drivers must equip their vehicles with snow tires (winter tires) during this period ... in the event of heavy\n  snow, roads may be subject to closures for snow removal operations.\" (Shirakawa Village, notice from MLIT Takayama\n  National Highway Office, https://www.vill.shirakawa.lg.jp/item/3330.htm , updated 27 Nov 2026, read 1 Dec 2026).\n  Winter road closures already in force: Route 360 (Amo Pass) from 4 Nov 2026, Prefectural Road 451 (Hakusan Park Line)\n  from 9 Nov 2026, Hakusan Shirakawa-go White Road from 10 Nov 2026 (https://www.vill.shirakawa.lg.jp/item/3405.htm ,\n  updated 10 Nov 2026, read 1 Dec 2026). None of these is the bus route (the buses use the expressway).",
+"u": [
+"https://www.vill.shirakawa.lg.jp/item/3330.htm",
+"https://www.vill.shirakawa.lg.jp/item/3405.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Buses in snow: see the delay warning above (\"heavy snowfall, or expressway closures\"; delays \"of two hours or more\").\n- Light-up 2027 (41st), dates and hours: \"January 11, 2027 (Monday, public holiday), 17:30–19:30\"; \"January 17, 2027\n  (Sunday)\"; \"January 24, 2027 (Sunday)\"; \"January 31, 2027 (Sunday)\", all 17:30-19:30. \"the event may be cancelled if\n  major transportation disruptions are expected due to a severe nationwide cold wave\". (Source: Tourist Association,\n  \"Overview of the 41st Shirakawa-go Light-Up Event (2027)\", https://shirakawa-go.gr.jp/en/events/142/ , posted 2 Sep\n  2026, read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/events/142/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Entry system: \"This event is strictly by advance reservation only ... Visitors who arrive on the day without an advance\n  reservation will NOT be permitted to participate ... Admission tickets will NOT be sold on the day of the event.\"\n  Tickets are neck passes, colour-coded by date. \"From 15:30 onward, an entrance gate will be set up, and visitors\n  without an admission ticket will not be permitted to enter Shirakawa-go. In particular, visitors arriving by regular\n  bus after sightseeing during the daytime must take a bus that arrives in Shirakawa-go by 15:20.\" (Same source.)",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Five ways in: \"① Stay Overnight in Shirakawa Village on the Day of the Event (Includes Observation Deck Ticket)\" (by\n  lottery, applications closed 31 Oct 2026); \"② Reserve a Designated Parking Space for Your Private Vehicle\"; \"③ ... and\n  Travel by Taxi\"; \"④ Participate in a Bus Tour Organized by a Highway Bus Operator\" (Nohi Bus, Kaetsuno Bus, Toyama\n  Chiho Railway Bus, Hokutetsu Bus, Iruka Kotsu); \"⑤ Participate in a Bus Tour Organized by a Travel Agency (No\n  Observatory Ticket Included)\". (Same source.) Status on 1 Dec 2026: \"Additional accommodation reservations ... are now\n  sold out\" (26 Nov); the second round of car parking (from 1 Dec, 13:00, 7,000 yen per car for 1-5 people) \"is now SOLD\n  OUT ... no further parking reservations will be offered\"; travel-agency tours listed on the Tourist Association site\n  \"from 1:00 PM on Wednesday, December 2\". (Sources: https://shirakawa-go.gr.jp/en/events/151/ and\n  https://shirakawa-go.gr.jp/en/events/153/ , read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/events/151/",
+"https://shirakawa-go.gr.jp/en/events/153/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Viewpoint on light-up nights: \"Only visitors with an 'Observation Deck Ticket' will be permitted to view the Light-Up\n  from the observation deck ... it will not be sold separately\"; only via ① or some ④ tours. \"The use of camera tripods\n  is strictly prohibited at the observation deck.\" Daytime that day: private cars banned from the deck all day; the\n  walking route \"will be open until 15:45 and will close at 16:10\"; the shuttle runs its normal timetable. (Source:\n  https://shirakawa-go.gr.jp/en/events/142/ , read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/events/142/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Regular buses on light-up days: \"The final regular bus services departing from Shirakawa-go operate between\n  approximately 16:00 and 17:00, before the Light-Up Event begins. There are no regular bus services available for\n  returning after viewing the Light-Up Event.\" \"Hakusan Taxi will not be operating on the day of the Light-Up Event.\"\n  Night temperature \"approximately −10°C to 0°C ... please be sure to bring a flashlight.\" Drones \"prohibited\". (Same\n  source.) On the 1 Dec 2026 timetable, buses that reach Shirakawa-go by 15:20 include Kanazawa 13:20 (arr. 14:35) and\n  Takayama 14:30 (arr. 15:20); the Kanazawa 14:00 arrives 15:25 (read from the Nohi table above; not a statement by\n  the organisers).",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Winter: snow, clothing, the 2027 light-up, roads and buses",
+"x": "- Nohi Bus light-up tours from Takayama: \"Exclusively Available for Online Purchase\"; Course A 13,000 yen (Minkaen\n  ticket, no deck), Course B 16,000 yen (deck ticket, \"Walking to the observation deck takes approx. 20 minutes\n  uphill\"), Course C 14,000 yen (Hirase onsen ticket); \"We do not operate a waiting list\"; sales opened 13 Oct to 2 Nov\n  2026. (Source: Nohi Bus, https://www.nouhibus.co.jp/shirakawa_lightup_2027en/ , read 1 Dec 2026). Sold-out status per\n  course was not shown in the page text.\n- Light-up contact: \"Shirakawa-go Light-Up Event Committee (within the Shirakawa-go Tourist Association) TEL:\n  05769-6-1013 (9:00–17:00)\". (https://shirakawa-go.gr.jp/en/events/142/ , read 1 Dec 2026)",
+"u": [
+"https://www.nouhibus.co.jp/shirakawa_lightup_2027en/",
+"https://shirakawa-go.gr.jp/en/events/142/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Staying overnight in a gassho house",
+"x": "- How to book: \"Online reservation can be made from our website (Stay) in period of about 3 months advance. For moor\n  longer than that, you may contact other reservation agency\". Cancellation via the URL in the confirmation email; card\n  failures block the room \"for one hour\". (Source: Tourist Association FAQ, https://shirakawa-go.gr.jp/en/faq/2/ , read\n  1 Dec 2026). The Stay page lists \"41\" places in the categories Hotel, Ryokan, Gassho house, Minshuku, Guest\n  house/hostel, with a room availability calendar. (https://shirakawa-go.gr.jp/en/stay/ and\n  https://shirakawa-go.gr.jp/en/events/139/ , read 1 Dec 2026)",
+"u": [
+"https://shirakawa-go.gr.jp/en/faq/2/",
+"https://shirakawa-go.gr.jp/en/stay/",
+"https://shirakawa-go.gr.jp/en/events/139/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Staying overnight in a gassho house",
+"x": "- The village: \"over 40 inns and guesthouses built in the gassho style or with traditional Japanese architecture ... all\n  require reservations. Please understand that some accommodations may not be able to respond to reservation requests in\n  languages other than Japanese.\" (https://www.vill.shirakawa.lg.jp/1467.htm .) Its English list is \"limited to those\n  that can provide information and bookings in English, by phone or fax\": Tousukenoyu Fujiya, Shiroyamakan, Koemon,\n  Toyota Shirakawa-go Shizen Gakko, Shirakawa-go no yu, Shimizu, SHIRAKAWAGO TERRACE, Ant Hut. \"rooms are available both\n  with and without meals\". (https://www.vill.shirakawa.lg.jp/1415.htm .) Read 1 Dec 2026.\n- Car: \"If you are staying at accommodation within the village, please use the accommodation's parking\" (village\n  access page, https://www.vill.shirakawa.lg.jp/1414.htm , read 1 Dec 2026).",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1467.htm",
+"https://www.vill.shirakawa.lg.jp/1415.htm",
+"https://www.vill.shirakawa.lg.jp/1414.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Staying overnight in a gassho house",
+"x": "- Manners for guests: night walks: \"Please bring a flashlight ... The inns can loan you one.\" The manga \"After Checking\n  Out...\" shows guests who checked out returning to repack in a room already given to new guests (a reminder not to use\n  rooms after check-out; the page is a drawing with no closing text). Only overnight guests may be in the village at\n  night (Responsible Tourism, above). (Sources: https://www.vill.shirakawa.lg.jp/1501.htm and\n  https://www.vill.shirakawa.lg.jp/1507.htm , read 1 Dec 2026)\n- No official page read gives check-in times, prices or the minshuku manners list beyond the above.",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1501.htm",
+"https://www.vill.shirakawa.lg.jp/1507.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Gokayama (Ainokura and Suganuma) and how buses connect",
+"x": "- What it is: the other two villages of the same World Heritage site, in Nanto City, Toyama. Ainokura: \"20 gassho style\n  houses remain\" in the preservation district, \"16 households (as of 2023)\". Suganuma: \"nine gassho style houses\n  remain\", \"just five households (as of 2023)\", lying \"between Shirakawa-go and the Ainokura settlement\". (Source: World\n  Heritage Center, https://whc-shirakawa-goandgokayama.jp/en/three_villages/ainokura/ and\n  https://whc-shirakawa-goandgokayama.jp/en/three_villages/suganuma/ , read 1 Dec 2026)\n- Nohi line: some Kanazawa-line buses stop at \"Gokayama Suganuma\", but only \"from April through November\" (Japanese PDF:\n  \"※…4/1～11/30の間停車\"). From 1 Dec 2026 to 31 Mar 2027 these buses do not stop at Suganuma. (Source: Nohi Bus route\n  page and timetable PDF, read 1 Dec 2026)",
+"u": [
+"https://whc-shirakawa-goandgokayama.jp/en/three_villages/ainokura/",
+"https://whc-shirakawa-goandgokayama.jp/en/three_villages/suganuma/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Gokayama (Ainokura and Suganuma) and how buses connect",
+"x": "- World Heritage Bus (Kaetsuno Bus): \"高岡・城端から五箇山、白川郷を結ぶ世界遺産バス\" (Takaoka and Johana to Gokayama and\n  Shirakawa-go), stops include 相倉口 (Ainokura-guchi), 菅沼 (Suganuma) and 白川郷. \"基本的に予約不要でご乗車いただけます。\n  一部座席は事前予約も可能です\" (no reservation needed in principle; some seats bookable): 16 reserved seats per bus,\n  bookable \"乗車日の1か月前から前日まで（当日予約不可）\". Suspended \"当面の間\": Takaoka 16:00 to Shirakawa-go and\n  Shirakawa-go 7:00 to Takaoka every day; weekend Johana 8:10, 11:05, 12:45 and Shirakawa-go 10:15, 12:50, 15:35 runs.\n  \"五箇山・白川郷フリーきっぷ\" adult 4,000 yen, child 2,000, two days, Takaoka/Shin-Takaoka to Shirakawa-go, sold at the\n  Shirakawa-go Bus Terminal among others (\"令和8年4月1日改正\"). Contactless card payment on board; free Wi-Fi on board.\n  The timetable itself is an image and was not read. (Source: Kaetsuno Bus,\n  https://www.kaetsunou.co.jp/company/sekaiisan/ , read 1 Dec 2026)",
+"u": [
+"https://www.kaetsunou.co.jp/company/sekaiisan/"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Gokayama (Ainokura and Suganuma) and how buses connect",
+"x": "- Kanazawa City Tourism Association: \"Takayama Station --- 50 min (Highway Bus) --- Shirakawa-go --- 25 min (Highway\n  Bus) --- Gokayama --- 1 hr (Highway Bus) --- Kanazawa Station\". (https://visitkanazawa.jp/en/getting-to-kanazawa ,\n  read 1 Dec 2026)\n- Taxi in Gokayama: \"There is only one taxi company that operates within Gokayama. Please make reservations by phone.\n  (speak only Japanese by phone) Gokayama Taxi (2 cars, 1 jumbo taxi) +81-763-66-2046\". (Source: Gokayama Tourist\n  Information Center, https://gokayama-info.jp/en/access , read 1 Dec 2026)",
+"u": [
+"https://visitkanazawa.jp/en/getting-to-kanazawa",
+"https://gokayama-info.jp/en/access"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Help: emergencies, clinics and the village's multilingual pages",
+"x": "- Emergency: \"重篤な急病急患の場合は、119番へ通報して救急車を要請してください\" (for a serious sudden illness call 119 for\n  an ambulance). 110 (police) and the Japan Visitor Hotline: see `japan-basics-sources.md`. (Source: Shirakawa Village\n  clinic page, https://www.vill.shirakawa.lg.jp/2000.htm , updated 8 May 2024, read 1 Dec 2026)\n- Village clinics (part of the Gifu North-West Regional Medical Centre since 1 Apr 2015): \"白川診療所 住所：鳩谷28\n  電話：05769-6-1019\" (Shirakawa Clinic, Hatogaya 28) and \"平瀬診療所 住所：平瀬126-130 電話：05769-5-2019\" (Hirase\n  Clinic). \"診療日：月～金曜日（土、日、祝祭日は休診）診療時間：午前9時～12時・午後2時～5時\"; Shirakawa Clinic on Monday,\n  Wednesday and Friday, Hirase on Tuesday and Thursday; reception 8:30-11:30 and 14:00-16:30. (Same source.)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/2000.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Help: emergencies, clinics and the village's multilingual pages",
+"x": "- Night and holiday care outside the village (\"受診前に各医療機関にご連絡ください\", phone before going): Takayama Red\n  Cross Hospital 0577-32-1111; Kumiai Kosei Hospital (Takayama) 0577-32-1115; Sumi Hospital (Gujo) 0575-82-3151; Nanto\n  Municipal Hospital 0763-53-0001; Tonami General Hospital 0763-32-3320 and the Tonami emergency centre next to it\n  (internal medicine 0763-34-5005, paediatrics 0763-34-7744; weekdays and Saturday 20:00-22:30; Sundays, holidays and\n  30 Dec - 3 Jan 10:00-16:30 and 20:00-22:30); Takayama Holiday Clinic 0577-35-3175 (Sundays and holidays, reception\n  8:30-11:00, phone booking). (Same source.)",
+"u": []
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Help: emergencies, clinics and the village's multilingual pages",
+"x": "- Village office: \"Shirakawa village office, 501-5692 Hatogaya-517 ... TEL: +81-5769-6-1311\". Disasters: \"please refer to\n  the 'Wide area disaster damage management map / Hokuriku, Hida, 3 stars street' for evacuation guidance and emergency\n  shelter locations.\" The manga list includes \"About the wireless emergency broadcast system\" (an image page).\n  (Sources: https://www.vill.shirakawa.lg.jp/1467.htm and https://www.vill.shirakawa.lg.jp/1497.htm , read 1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/1467.htm",
+"https://www.vill.shirakawa.lg.jp/1497.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Help: emergencies, clinics and the village's multilingual pages",
+"x": "- Languages: the village's visitor site is in Japanese, English, Simplified and Traditional Chinese and French; the\n  Responsible Tourism site \"日本語、英語、中国語（簡体字・繁体字）、フランス語の５言語\"; a printed \"SHIRAKAWA-GO TRAVEL &\n  ETIQUETTE GUIDE 2023\" in English was issued free (5,000 copies, 26 Oct 2023). (Sources:\n  https://www.vill.shirakawa.lg.jp/2695.htm and the language menu on https://www.vill.shirakawa.lg.jp/1467.htm , read\n  1 Dec 2026)",
+"u": [
+"https://www.vill.shirakawa.lg.jp/2695.htm",
+"https://www.vill.shirakawa.lg.jp/1467.htm"
+]
+},
+{
+"t": "shirakawago > Shirakawa-go: official sources > Help: emergencies, clinics and the village's multilingual pages",
+"x": "- Guides: the Tourist Association's walking guide tour is \"Available in English, French, and Chinese\"; group enquiries\n  \"info-e@shirakawa-go.gr.jp\". Licensed regional guide-interpreters for Takayama, Hida, Gero and Shirakawa are listed by\n  Takayama City (https://www.hida.jp/english/traveltips/practicalguide/4000100.html ). (Sources:\n  https://shirakawa-go.gr.jp/en/events/103/ , https://shirakawa-go.gr.jp/en/events/104/ ,\n  https://www.vill.shirakawa.lg.jp/1467.htm , read 1 Dec 2026)",
+"u": [
+"https://www.hida.jp/english/traveltips/practicalguide/4000100.html",
+"https://shirakawa-go.gr.jp/en/events/103/",
+"https://shirakawa-go.gr.jp/en/events/104/",
+"https://www.vill.shirakawa.lg.jp/1467.htm"
+]
+},
+{
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources)",
 "x": "Collected 23 November 2026 for backlog B32 (\"Money and ATMs\" tile and \"Which exit?\" lookup on the Tokyo Station, Kyoto Station and Osaka Pocket Guides). Only facts read on an official page are listed (station operators, station-building companies, Seven Bank, city or national tourism boards). Everything else is under \"Not verified\" and must not be published as fact. All pages below were fetched from the `packsmart` cloud environment on 23 November 2026 unless a note says otherwise.",
 "u": []

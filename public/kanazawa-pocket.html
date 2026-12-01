@@ -597,10 +597,12 @@ a.num .ni svg{width:34px;height:34px;display:block}
   }
   function shiraHTML(){
     return '<p class="n2"><b>Shirakawa-go:</b> highway bus from Kanazawa Station, about 1 h 15 to 1 h 25, <b>2,900 yen</b> one way.</p>'
-      +'<ul class="pl"><li>Most runs need a reservation: 076-234-0123 (9:00 to 18:00) or online on Japan Bus Online.</li>'
-      +'<li>The timetable we read ran to 30 Nov 2026: check the winter one before you go.</li>'
+      +'<ul class="pl"><li><b>Every run needs a reservation</b> (from 1 Dec 2026): 076-234-0123 (9:00 to 18:00) or online on Japan Bus Online.</li>'
+      +'<li><b>From Kanazawa:</b> 8:10, 8:40, 9:10, 9:40, 11:10, 13:00, 13:20, 14:00, 16:00. The 15:00 goes straight to Takayama and does not stop at Shirakawa-go.</li>'
+      +'<li><b>Back:</b> 8:50 to 17:30 from Shirakawa-go (the last arrives 18:45).</li>'
       +'<li>Delays of two hours or more can happen (parking queues, heavy snow, road closures).</li></ul>'
-      +src('Nohi Bus')+more('#shirakawa-go');
+      +src('Nohi Bus')+more('#shirakawa-go')
+      +'<p class="sm"><a href="/blog/shirakawa-go?src=pk_kanazawa">Our Shirakawa-go guide</a> (needs internet)</p>';
   }
   /* Trains tab */
   function tokyoHTML(){

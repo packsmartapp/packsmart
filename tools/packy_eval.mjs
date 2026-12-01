@@ -213,6 +213,16 @@ const CASES = [
   ['How do I get from Kyoto to Kanazawa?', '', /Tsuruga/],
   ['Where are the coin lockers at Kanazawa Station?', '', /892 coin lockers/],
   ['How much is the Kanazawa one day bus pass?', '', /800 yen/],
+  // 1 Dec 2026: Shirakawa-go (w110, docs/research/shirakawago-sources.md); the article's opening questions first (topic kanazawa), then the hub card's
+  ['Do I need to book the bus to Shirakawa-go?', 'kanazawa', /reservation required|reservation only|予約制/i],
+  ['Can I go to the Shirakawa-go light-up without a booking?', 'kanazawa', /advance reservation only|will NOT be permitted/],
+  ['How long is the bus from Kanazawa to Shirakawa-go?', 'kanazawa', /1 h 15 min to 1 h 25 min|1 hr 15 min|1 hours 20 minutes/],
+  ['Do I need to book the bus to Shirakawa-go?', '', /reservation required|reservation only|予約制/i],
+  ['How much is the bus from Takayama to Shirakawa-go?', '', /Takayama - Shirakawa-go 2,900 yen/],
+  ['Is there an ATM in Shirakawa-go?', '', /JA Hida Shirakawa|exchange machine/],
+  ['Can I fly a drone in Shirakawa-go?', '', /drones are prohibited/i],
+  ['How do I get to the Shirakawa-go viewpoint?', '', /shuttle/i],
+  ['How do I get from Shirakawa-go to Gokayama?', '', /World Heritage Bus|世界遺産バス|Gokayama Suganuma/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

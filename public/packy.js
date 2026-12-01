@@ -47,6 +47,7 @@
         yatai: ['What time do the yatai in Fukuoka open?', 'How do I know which yatai are open tonight?', 'Do yatai take credit cards?'],
         living: ['How much is rent in Tokyo?', 'Do foreign residents need National Health Insurance?', 'What is the minimum wage in Tokyo?'],
         goldengai: ['What time does Golden Gai open?', 'Is there a cover charge in Golden Gai?', 'Can I take photos in Omoide Yokocho?'],
+        shirakawago: ['Do I need to book the bus to Shirakawa-go?', 'Can I go to the Shirakawa-go light-up without a booking?', 'How long is the bus from Kanazawa to Shirakawa-go?'],
         'osaka-city': ['Is Nara a good day trip from Osaka?', 'Is there a day pass for the Osaka subway?', 'How do I get from Osaka to Kyoto?'],
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }
@@ -263,7 +264,7 @@
     'kyoto-station-guide': ['kyoto', 'Kyoto Station'], 'osaka-station-guide': ['osaka', 'Shin-Osaka and Umeda'], 'narita-airport-guide': ['narita', 'Narita Airport'],
     'haneda-airport-guide': ['haneda', 'Haneda Airport'], 'kansai-airport-guide': ['kix', 'Kansai Airport'], 'hiroshima-to-miyajima': ['miyajima', 'Miyajima'],
     'hiroshima-station-guide': ['hiroshima', 'Hiroshima Station'], 'hakata-station-guide': ['hakata', 'Hakata Station'],
-    'kanazawa-station-guide': ['kanazawa', 'Kanazawa Station'] };
+    'kanazawa-station-guide': ['kanazawa', 'Kanazawa Station'], 'shirakawa-go': ['kanazawa', 'Kanazawa Station'] };
   var TOPIC_POCKET = { sapporo: 'sapporo-station-guide', 'new-chitose': 'new-chitose-airport-guide', ueno: 'ueno-station-guide', shinjuku: 'shinjuku-station-guide',
     tokyo: 'tokyo-station-guide', kyoto: 'kyoto-station-guide', osaka: 'osaka-station-guide', miyajima: 'hiroshima-to-miyajima', hiroshima: 'hiroshima-station-guide', fukuoka: 'hakata-station-guide', kanazawa: 'kanazawa-station-guide' };
   // email and chat stay in step: how many answers the last email held (this visit), and the address, remembered on this
