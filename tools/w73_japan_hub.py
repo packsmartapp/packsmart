@@ -37,6 +37,9 @@ DESC = ("Every PackSmart guide for Japan in one place: trip planning, the Narita
 
 PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide"]
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
+# articles shown as a ticket card right after their station's card (owner, 1 Dec 2026: Golden Gai on the hub)
+STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街", "In Shinjuku, 2 to 5 min on foot", "golden-gai-omoide-yokocho",
+                                              "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?")]}
 STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide",
             "osaka-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]
 
@@ -832,6 +835,10 @@ def stations_html():
                    '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
                    '<div class="jp-pass-stub"><small><span lang="ja">改札</span> · GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
                    % (KANJI[key], g["name"], g["stop"], g["blurb"], g["name"], short, slug, short, stamp_of(key), key, key, g["name"]))
+        for ex in STATION_EXTRAS.get(slug, []):
+            if not os.path.isfile(os.path.join(ROOT, "public", "blog", ex[3] + ".html")):
+                die("Stations: article missing: " + ex[3])
+            out.append(article_card(*ex, src="hub_stations"))
     return ('<section class="jp-sec" id="stations" aria-labelledby="jpStT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">駅</span> · Stations</span>'
             '<h2 id="jpStT">Find your way in the big stations</h2>'
             + STEPS_ST + '</div>'
@@ -857,6 +864,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                            "checked": "30 NOV<br>2026", "top": "食券</span> · Meal ticket", "stub": "屋台</span> · STALLS", "note": "Areas, hours<br>Order, pay", "ask": "yatai"},
                  "beppu": {"name": "Beppu Hells", "blurb": "Seven hot springs too hot to bathe in, one ticket for all of them, and the buses from Beppu Station.",
                            "checked": "30 NOV<br>2026", "top": "入場券</span> · Entry ticket", "stub": "温泉</span> · ONSEN", "note": "Tickets, buses<br>Train from Hakata", "ask": "Beppu"},
+                 "goldengai": {"name": "Golden Gai and Omoide Yokocho", "blurb": "Shinjuku's tiny bar alleys and the yakitori lane by the West Exit: when they open, cover charges, cash, photos and touts.",
+                              "checked": "1 DEC<br>2026", "top": "夜</span> · Night out", "stub": "横丁</span> · ALLEYS", "note": "Bars, skewers<br>Rules, cash", "ask": "Golden Gai"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
                               "checked": "30 NOV<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "路面電車</span> · TRAM", "note": "Train, tram<br>Sights, Gunkanjima", "ask": "Nagasaki"}}
 # New Year in Japan 2026/27 (owner, 1 Dec 2026): facts only from docs/research/new-year-sources.md (official sources,
@@ -904,6 +913,17 @@ def newyear_html():
             '<p class="jp-esim-line">📞 Booking dinners or a ryokan by phone over New Year? <a href="/japan-budget?src=hub_newyear" data-board="budget_newyear">The trip cost calculator has a tip on eSIMs with a Japanese phone number &rarr;</a></p></section>')
 
 
+def article_card(key, kanji, near, slug, guide, q, src="hub_beyond"):
+    """A ticket card for an article without a Pocket Guide (the stub links to the article)."""
+    g = ARTICLE_CARDS[key]
+    return ('<article class="jp-pass jp-tk%s"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">%s</span></div>'
+                       '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
+                       '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button></div>'
+                       '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
+                       '<div class="jp-pass-stub"><small><span lang="ja">%s</small><a href="/blog/%s?src=%s" data-pass="%s" aria-label="Read the %s guide">📖 Read the guide</a><span class="jp-stub-note">%s</span></div></article>'
+                       % (" jp-long" if len(kanji) > 4 else "", g["top"], kanji, g["name"], near, g["blurb"], q, g["ask"], g["checked"], g["stub"], slug, src, key, guide, g["note"]))
+
+
 def beyond_html():
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
     out = []
@@ -911,13 +931,7 @@ def beyond_html():
         if not os.path.isfile(os.path.join(ROOT, "public", "blog", slug + ".html")):
             die("Beyond: article missing: " + slug)
         if kind in ("onsen", "article"):
-            g = ARTICLE_CARDS[key]
-            out.append('<article class="jp-pass jp-tk%s"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">%s</span></div>'
-                       '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
-                       '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button></div>'
-                       '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
-                       '<div class="jp-pass-stub"><small><span lang="ja">%s</small><a href="/blog/%s?src=hub_beyond" data-pass="%s" aria-label="Read the %s guide">📖 Read the guide</a><span class="jp-stub-note">%s</span></div></article>'
-                       % (" jp-long" if len(kanji) > 4 else "", g["top"], kanji, g["name"], near, g["blurb"], q, g["ask"], g["checked"], g["stub"], slug, key, guide, g["note"]))
+            out.append(article_card(key, kanji, near, slug, guide, q))
             continue
         g = pk[key]
         if kind == "station":
