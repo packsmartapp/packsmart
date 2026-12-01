@@ -8,7 +8,7 @@ for the attractions in PHOTOS this script puts the photo in that square instead,
 The photos are the owner's own, checked before use: they show what the tile sells (the Harry Potter studio tour
 entrance, teamLab Borderless, the Sanrio Puroland entrance, teamLab Planets, DisneySea's Mediterranean Harbor with the volcano), with no
 identifiable faces; files in public/images/att-*.webp, 640x360. Since 1 Dec 2026 the Disneyland, USJ, aquarium, sumo,
-Shinkansen and Rail Pass tiles use AI-made images the owner supplied, labelled "AI image" (they replaced Wikimedia photos).
+Shinkansen, Rail Pass and private car tiles use AI-made images the owner supplied, labelled "AI image" (they replaced Wikimedia photos).
 
 Idempotent: re-running rewrites each listed tile's picture and label from PHOTOS, so a change here reaches the pages. Run after the scripts
 that write the attraction boxes:  python3 tools/w91_attraction_photos.py
@@ -30,8 +30,7 @@ PHOTOS = {   # data-aid suffix: (file, alt)
     "disneyland": ("att-disneyland", "Illustration of Cinderella Castle at Tokyo Disneyland under a clear evening sky", "AI image"),
     "shinkansen": ("att-shinkansen", "Illustration of a white and blue Shinkansen bullet train at a station platform", "AI image"),
     "sumo-practice": ("att-sumo", "Illustration of two sumo wrestlers pushing against each other on a stable's practice ring, shown from the shoulders down", "AI image"),
-    # the owner's own: the valley road in Hakuba under the Alps (the private car with driver, "you plan the route")
-    "fuji-hakone": ("att-private-car", "A quiet road through farmland in Hakuba with the Japanese Alps behind", "Our photo"),
+    "fuji-hakone": ("att-private-car", "Illustration of a driver in a suit holding the door of a black minivan for a passenger", "AI image"),
     "usj": ("att-usj", "Illustration of the colourful Super Nintendo World area at Universal Studios Japan", "AI image"),
     "kaiyukan": ("att-kaiyukan", "Illustration of a whale shark swimming in a huge blue aquarium tank", "AI image"),
     "jrpass": ("att-jrpass", "Illustration of a hand holding a Japan Rail Pass in front of a Shinkansen", "AI image"),
