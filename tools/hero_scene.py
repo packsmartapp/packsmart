@@ -9,7 +9,8 @@ the harbour at night, a cable bridge and a boat, kind "harbour-night") and w102 
 by the river at dawn, in quiet colours with a pale sun, kind "dome-dawn") and w107 (Golden Gai and Omoide Yokocho, 1 Dec 2026:
 a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind "alley-night") and w108 (cost of living,
 1 Dec 2026: an evening street of low apartment blocks with lit windows, a corner shop and utility wires, kind "town-evening") and w109 (Kanazawa Station, 1 Dec 2026: the Tsuzumi-mon gate in
-front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk").
+front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk") and w110 (Shirakawa-go, 1 Dec 2026: thatched gassho
+farmhouses under snow with lit windows, kind "gassho-snow").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -333,10 +334,38 @@ def _tsuzumi_dusk():
     ground = '<rect x="-600" y="170" width="2400" height="40" fill="#1a1d42"/><path d="M-600 178 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".4"/>'
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#1d1f4d"/>' + side + lit + "".join(dome) + glow + ground + gate)
 
+def _gassho_snow():
+    # Shirakawa-go in winter (w110, 1 Dec 2026): steep thatched gassho-zukuri farmhouses under snow, their windows lit,
+    # snowy hills behind and falling snow. The village stays centred; the snowfield runs past both edges.
+    hills = ('<path d="M-600 120 Q-300 60 0 104 T560 86 T1100 100 T1800 92 V200 H-600Z" fill="#3a4176"/>'
+             '<path d="M-600 140 Q-200 112 200 132 T900 126 T1800 134 V200 H-600Z" fill="#e8ecf8" opacity=".9"/>')
+    def house(cx, base, w, h, lit=True):
+        # gassho-zukuri: a steep thatched A-frame reaching almost to the ground, a short wall band under the eaves
+        top, eave = base - h, base - 18
+        out = ('<path d="M%d %d L%d %d L%d %d Z" fill="#6b4f2e"/>' % (cx - w // 2, eave, cx, top, cx + w // 2, eave)   # thatch
+               + '<path d="M%d %d L%d %d L%d %d Z" fill="#f4f6fc"/>' % (cx - int(w * .28), top + int(h * .42), cx, top - 4, cx + int(w * .28), top + int(h * .42))   # snow on the upper roof
+               + '<path d="M%d %d L%d %d" stroke="#f4f6fc" stroke-width="4"/><path d="M%d %d L%d %d" stroke="#f4f6fc" stroke-width="4"/>' % (cx - w // 2 - 2, eave, cx, top - 2, cx + w // 2 + 2, eave, cx, top - 2)   # snow along the roof edges
+               + '<rect x="%d" y="%d" width="%d" height="18" fill="#4a3826"/>' % (cx - w // 2 + 10, eave, w - 20))
+        if lit:
+            out += ''.join('<rect x="%d" y="%d" width="9" height="8" fill="#ffcf7a" opacity=".85"/>' % (x, eave + 5)
+                           for x in range(cx - w // 2 + 16, cx + w // 2 - 22, 16))
+            for k, f in enumerate((.55, .74)):           # small lit windows in the gable, one per attic floor
+                y = int(top + h * f)
+                out += '<rect x="%d" y="%d" width="%d" height="7" fill="#ffcf7a" opacity=".8"/>' % (cx - 5 - k * 4, y, 10 + k * 8)
+        return out
+    village = (house(300, 172, 96, 120) + house(430, 168, 116, 146) + house(590, 172, 132, 160) + house(730, 170, 92, 112)
+               + house(170, 176, 80, 92, False) + house(850, 176, 78, 90, False))
+    ground = '<rect x="-600" y="168" width="2400" height="40" fill="#f2f4fb"/>'
+    flakes = "".join('<circle cx="%d" cy="%d" r="%s" fill="#fff" opacity=".75"/>' % (x, y, r) for x, y, r in (
+        (60, 30, "1.6"), (140, 70, "1.2"), (220, 20, "1.4"), (330, 54, "1.6"), (420, 16, "1.2"), (520, 44, "1.5"), (610, 22, "1.2"),
+        (700, 62, "1.6"), (780, 26, "1.3"), (880, 50, "1.5"), (950, 18, "1.2"), (250, 96, "1.2"), (660, 98, "1.3"), (480, 84, "1.1")))
+    moon = '<circle cx="820" cy="34" r="16" fill="#f6e7b0" opacity=".14"/><circle cx="820" cy="34" r="9" fill="#f6e7b0"/>'
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#202655"/>' + moon + hills + ground + village + flakes)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
