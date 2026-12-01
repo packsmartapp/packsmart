@@ -11,7 +11,8 @@ a narrow lantern-lit lane of low wooden bars with Shinjuku's towers behind, kind
 1 Dec 2026: an evening street of low apartment blocks with lit windows, a corner shop and utility wires, kind "town-evening") and w109 (Kanazawa Station, 1 Dec 2026: the Tsuzumi-mon gate in
 front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk") and w110 (Shirakawa-go, 1 Dec 2026: thatched gassho
 farmhouses under snow with lit windows, kind "gassho-snow") and w111 (Takayama, 1 Dec 2026: the old town's dark-wood
-merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, kind "old-town-dusk").
+merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, kind "old-town-dusk") and w112 (Hakuba, 1 Dec 2026: the snowy Northern Alps at dusk
+with a ski run and lit lift towers, kind "alps-snow").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -384,10 +385,25 @@ def _old_town_dusk():
               + "".join('<rect x="%d" y="%d" width="4" height="16" fill="#e0505a"/>' % (x, int(176 - 42 * (1 - ((x - 500) / 200) ** 2))) for x in range(312, 700, 24)))
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#1f2252"/>' + hills + "".join(houses) + ball + river + bridge)
 
+def _alps_snow():
+    # Hakuba in winter (w112, 1 Dec 2026): the jagged snow-covered peaks of the Northern Alps under a dusk sky, a ski run
+    # cut through dark forest with lit lift towers, and the valley's lights below. The peaks stay centred; the forest and
+    # the valley run past both edges.
+    peaks = ('<path d="M120 150 L260 70 L300 92 L360 40 L410 78 L470 22 L520 64 L560 44 L640 96 L700 60 L780 112 L900 150Z" fill="#e9edf8"/>'
+             '<path d="M360 40 L380 88 L340 150 H300 Z M470 22 L486 70 L450 150 H420 Z M560 44 L580 96 L560 150 H530 Z M700 60 L712 104 L690 150 H668 Z" fill="#c3cbe6"/>')
+    forest = ('<path d="M-600 150 Q-200 112 120 132 Q300 118 500 128 Q700 116 900 130 Q1300 112 1800 140 V200 H-600Z" fill="#1a2a3a"/>')
+    run = '<path d="M492 126 Q462 160 470 200 H530 Q514 160 508 126Z" fill="#e9edf8" opacity=".8"/>'
+    towers = "".join('<rect x="%d" y="%d" width="3" height="12" fill="#2a3350"/><circle cx="%d" cy="%d" r="2.2" fill="#ffd98a"/>' % (x, y, x + 1, y - 1)
+                     for x, y in ((516, 138), (520, 154), (526, 170), (532, 186)))
+    lights = "".join('<circle cx="%d" cy="%d" r="1.8" fill="#ffd98a" opacity=".8"/>' % (x, y) for x, y in (
+        (40, 186), (90, 180), (150, 190), (220, 184), (300, 192), (620, 188), (690, 182), (760, 190), (840, 184), (920, 190), (980, 182)))
+    stars = "".join('<circle cx="%d" cy="%d" r="1.2" fill="#fff" opacity=".6"/>' % (x, y) for x, y in ((80, 20), (180, 36), (610, 18), (840, 30), (930, 54), (230, 60)))
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#232a5c"/>' + stars + peaks + forest + run + towers + lights)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
