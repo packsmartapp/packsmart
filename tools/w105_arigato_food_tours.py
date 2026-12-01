@@ -23,7 +23,7 @@ Changed 1 Dec 2026 (owner: the partner's placements everywhere in Kyoto, Osaka a
 the Kyoto travel guide and the Osaka travel guide the row becomes a photo box (tools/arigato_row.py box(); also the Osaka Station guide: Umeda craft beer and Dotonbori; the Gion and
 Pontocho cards, the Dotonbori and Shinsekai cards; a page's other tours stay as a short row under it, placement
 arigato-<page>-more); an older row with the same placement is replaced. New: a row on the Kansai Airport guide, and a
-"Food tours (partner link)" line at the end of the Find tab of the Kyoto, Osaka and Miyajima Pocket Guides, before the
+"Food tours (partner link)" line at the end of the Find tab of the Kyoto, Osaka, Miyajima, Tokyo, Shinjuku and Ueno Pocket Guides, before the
 trip planner card (id foodOffer; the Hiroshima Pocket Guide has its own from w95).
 """
 import html
@@ -62,6 +62,9 @@ POCKETS = [
     ("kyoto-pocket", [("Gion and kaiseki", "kyoto-gion-night-tour"), ("Pontocho", "kyoto-pontocho-tour")]),
     ("osaka-pocket", [("Dotonbori", "osaka-dontonbori-day-tour"), ("Shinsekai", "osaka-shinsekai-evening")]),
     ("miyajima-pocket", [("Hiroshima evening food tour", "best-of-hiroshima-tour"), ("Saijo sake tour", "hiroshima-sake-town-day")]),
+    ("tokyo-pocket", [("Tsukiji breakfast", "tsukiji-breakfast-tour"), ("Shinbashi evening", "shinbashi-tour")]),
+    ("shinjuku-pocket", [("Golden Gai evening", "shinjuku-golden-gai-tour"), ("Shibuya evening", "shibuya-street-food")]),
+    ("ueno-pocket", [("Yanaka daytime", "yanaka-food-tour"), ("Asakusa twilight", "asakusa-twilight")]),
 ]
 
 
