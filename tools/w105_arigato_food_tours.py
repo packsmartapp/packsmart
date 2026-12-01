@@ -79,6 +79,9 @@ for page, next_heading, title, tours, cards in PAGES:
     pid = "arigato-" + page
     want = ('class="ar-box" data-ps-placement="%s"' % pid) if cards else ('data-ps-placement="%s"' % pid)
     if want in s:
+        if '<p class="ar-cr">Photos: the tour company.</p>' in s:   # the credit the partner asked for (1 Dec 2026)
+            out[path] = s.replace('<p class="ar-cr">Photos: the tour company.</p>', '<p class="ar-cr">Photos: Arigato Travel.</p>')
+            changed.append(page + " (credit)")
         continue
     # an older version of this block (the text row) is replaced
     s = re.sub(r'<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s"[^>]*>.*?</p>\n*' % re.escape(pid), "", s, flags=re.S)

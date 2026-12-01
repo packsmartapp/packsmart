@@ -33,7 +33,8 @@ def row(pid, title="Taste Hiroshima", tours=None):
 
 # The Hiroshima tours box (owner, 1 Dec 2026: on the Hiroshima pages it replaces the tours and tickets box and its
 # "Popular" row). Two cards, one per tour the partner runs in Hiroshima (its tour sheet lists exactly these two), each
-# with a food-only photo from the partner's promo kit (no faces), credited. Our own words, "(partner links)" (D47).
+# with a food-only photo from the partner's promo kit (no faces), credited "Photos: Arigato Travel" (the partner asked for this
+# wording, 1 Dec 2026; a D47 exception, like a photo licence credit). Our own words, "(partner links)" (D47).
 CARDS = [("best-of-hiroshima-tour", "/images/hiroshima-okonomiyaki-800.webp",
           "Hiroshima-style okonomiyaki: noodles, cabbage and egg on a hotplate, topped with sauce and green aonori",
           "Hiroshima food tour", "Evening, with a local guide: Hiroshima-style okonomiyaki and more"),
@@ -85,4 +86,4 @@ def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
             '.ar-box .ar-cr{text-align:center;font-size:.78rem;color:#999;font-style:italic;margin:10px 0 0}'
             '@media(max-width:600px){.ar-g{grid-template-columns:1fr}}</style>\n'
             '<h3>%s</h3>\n<p class="ar-s">(partner links) Check what is included, and the meeting point, before you book.</p>\n'
-            '<div class="ar-g">%s</div>\n<p class="ar-cr">Photos: the tour company.</p>\n</div>') % (pid, heading, cards)
+            '<div class="ar-g">%s</div>\n<p class="ar-cr">Photos: Arigato Travel.</p>\n</div>') % (pid, heading, cards)
