@@ -12,6 +12,8 @@ to the Kanazawa Station guide and its Pocket Guide. Built from the Golden Gai ge
 TOC tiles, FAQ, related posts and the one Sources list; the tours box and its picks row as in w101. Official sources are
 NAMED in plain text, never linked (D59).
 
+Since w111 (1 Dec 2026) the Takayama section and the closing tip link our Takayama Station guide (/blog/takayama-station-guide).
+
 Run from the repo root:  python3 tools/w110_shirakawago_page.py   (right after w109 in CLAUDE.md's order)
 Then: w48 and w49, w64, w88, w89, w65, w66, w69, w74, w73 (the hub card after Kanazawa), w75 (Packy, topic "kanazawa",
 starters "shirakawago"), w76, w77 (band, kind "central"), w79, w87, w92, w97 and w72 (see CLAUDE.md for the order).
@@ -500,7 +502,7 @@ KANAZAWA = """<h2 id="from-kanazawa">The bus from Kanazawa</h2>
 """.replace("__SRCQ__", SRCQ) + sources(["nohi", "jbo", "sta", "vk"], "Nohi Bus revised this timetable on 1 December 2026; check it again before you go.")
 
 TAKAYAMA = """<h2 id="from-takayama">The bus from Takayama, Toyama and Takaoka</h2>
-<p>The same line runs from the <strong>Takayama Nohi Bus Center</strong> (by JR Takayama Station). Nohi Bus: &ldquo;It takes about 50 minutes by bus from Takayama Nohi Bus Center to Shirakawago.&rdquo; Some runs need a reservation, others are non-reserved (first come, first served). From 1 December 2026:</p>
+<p>The same line runs from the <strong>Takayama Nohi Bus Center</strong> (by JR Takayama Station; our <a href="/blog/takayama-station-guide?src=art_shirakawago">Takayama Station guide</a> has the station, the Bus Center, its lockers and the Hida trains from Nagoya). Nohi Bus: &ldquo;It takes about 50 minutes by bus from Takayama Nohi Bus Center to Shirakawago.&rdquo; Some runs need a reservation, others are non-reserved (first come, first served). From 1 December 2026:</p>
 <ul>
 <li><strong>Takayama to Shirakawa-go, reservation needed:</strong> 7:20, 7:50, 8:10, 9:35, 9:50, 11:20, 12:10, 12:50, 13:10, 13:20, 14:30, 16:20, 16:30.</li>
 <li><strong>Takayama to Shirakawa-go, non-reserved:</strong> 8:50, 10:50, 11:50, 13:50, 14:50, 17:50, and 19:00 on weekdays only. Some of these take about an hour.</li>
@@ -793,7 +795,7 @@ BODY = "\n\n".join([
     PLAN,
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Coming from Tokyo, Kyoto or Osaka?</strong> Our <a href="/blog/kanazawa-station-guide">Kanazawa Station guide</a> has the trains to Kanazawa '
-    'and what to see there before or after Shirakawa-go.\n</div>',
+    'and what to see there before or after Shirakawa-go. Coming through Nagoya on the Hida instead? See our <a href="/blog/takayama-station-guide">Takayama Station guide</a>.\n</div>',
     share,
     faq_html(),
     CTA,

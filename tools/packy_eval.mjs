@@ -222,7 +222,17 @@ const CASES = [
   ['Is there an ATM in Shirakawa-go?', '', /JA Hida Shirakawa|exchange machine/],
   ['Can I fly a drone in Shirakawa-go?', '', /drones are prohibited/i],
   ['How do I get to the Shirakawa-go viewpoint?', '', /shuttle/i],
-  ['How do I get from Shirakawa-go to Gokayama?', '', /World Heritage Bus|世界遺産バス|Gokayama Suganuma/],
+  ['How do I get from Shirakawa-go to Gokayama?', '', /World Heritage Bus|世界遺産バス|Gokayama Suganuma/],  // 1 Dec 2026: Takayama Station (w111, docs/research/takayama-sources.md); the article's opening questions first (topic takayama)
+  ['How do I get from Takayama to Shirakawa-go?', 'takayama', /about 50 minutes by bus from Takayama|Takayama Bus Terminal to Shirakawa-go/],
+  ['When are the Takayama morning markets?', 'takayama', /7a\.m\. to noon|7:00\s*a\.m\. to 12:00/],
+  ['Is the Hida train reserved only at New Year?', 'takayama', /trains will be reserved only/],
+  ['How long is the train from Nagoya to Takayama?', '', /about 2 hours 20 minutes/],
+  ['Where are the coin lockers at Takayama Station?', '', /Maximum of 3 days|i-CAFE/],
+  ['Is there an ATM at Takayama Station?', '', /names an ATM in or at Takayama Station/],
+  ['What are the opening hours of Takayama Jinya?', '', /8:45/],
+  ['How do I get to Hida no Sato from Takayama Station?', '', /Sarubobo/],
+  ['How much is the Takayama festival floats hall?', '', /大人 1,000円/],
+  ['What number do I call for an ambulance in Takayama?', '', /\b119\b/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

@@ -464,7 +464,7 @@ Hotline 050-3816-2787, Seven Bank and Japan Post Bank card rules) are in `japan-
   Getting around). hida.jp says get off at "Hida-no Sato-Shita" (updated 3 Jul 2025). (Sources:
   https://www.nouhibus.co.jp/route_bus/takayama_city_line_en/ and
   https://www.hida.jp/english/touristattractions/takayamacity/historyandculture/4000165.html , read 1 Dec 2026)
-- Warning for links: the old official domain hidanosato-tpo.jp, still linked from hida.jp's Hida Folk Village page,
+- Warning for links: the museum's old official domain (not named here), still linked from hida.jp's Hida Folk Village page,
   now serves an online-casino page (read 1 Dec 2026). Never link or cite it; the museum's site is hidanosato.com (linked
   from the tourism association's entry, https://www.hidatakayama.or.jp/spot/detail_1104.html ).
 
@@ -633,7 +633,7 @@ Hotline 050-3816-2787, Seven Bank and Japan Post Bank card rules) are in `japan-
   at the same address.
 - Old hida.jp pages: climate, Hida beef, sake, Gero and the festival overview were last updated in 2018; facts taken
   from them are descriptive, not prices, except where marked as superseded.
-- hidanosato-tpo.jp (old Hida no Sato domain, still linked by hida.jp) now serves a casino page; it answered 520 to a
+- The old Hida no Sato domain (still linked by hida.jp; not named here) now serves a casino page; it answered 520 to a
   browser User-Agent and casino content to a plain one. Not used.
 - Not reachable: www.hida-hachimangu.jp (no DNS/connection; the working shrine site is www.hidahachimangu.jp);
   www.miyagawa-asaichi.jp (no connection; the market's site is asaichi.net). The Nohi city bus map PDF

@@ -1,0 +1,31 @@
+{
+  "name": "Takayama Station Pocket Guide",
+  "short_name": "Takayama",
+  "description": "A simple Takayama Station helper that works offline: which exit, lockers, the buses to Shirakawa-go and Kanazawa, the Hida trains, the old town and the markets.",
+  "start_url": "/takayama-pocket",
+  "scope": "/takayama-pocket",
+  "display": "standalone",
+  "background_color": "#8a3b2a",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/takayama-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/takayama-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/takayama-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

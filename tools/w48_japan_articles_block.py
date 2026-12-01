@@ -126,6 +126,9 @@ ARTICLES = {
     # 1 Dec 2026 (w109): the Kanazawa Station guide; the card sits after the quick answer, before the station layout
     "kanazawa-station-guide": ("kanazawa-station", ["kyoto", "osaka"], "Heading on from Kanazawa? Get the next guides on your phone.", SUB_NEXT,
                                "before", '<h2 id="layout">', ["kanazawa"]),
+    # 1 Dec 2026 (w111): the Takayama Station guide; the card sits after the quick answer, before the station layout
+    "takayama-station-guide": ("takayama-station", ["kanazawa", "kyoto"], "Heading on from Takayama? Get the next guides on your phone.", SUB_NEXT,
+                               "before", '<h2 id="layout">', ["takayama"]),
     # 1 Dec 2026 (w110): Shirakawa-go; the card sits after the bus from Kanazawa, before the bus from Takayama
     "shirakawa-go": ("shirakawa-go", ["kanazawa", "kyoto"], "Going to Shirakawa-go? Get the guides on your phone.", SUB_NEXT,
                      "before", '<h2 id="from-takayama">'),

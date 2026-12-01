@@ -5,7 +5,8 @@ after the last card of its section: Shinjuku (22 Nov 2026) and Ueno (23 Nov 2026
 article) at the end of Stations, tagged Island Guide; Hiroshima Station (30 Nov 2026, w95) after it, with a plain
 dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no photo); Hakata Station (30 Nov 2026,
 w98) after it, with its title card public/images/hakata-station-card-680.webp (made by w98); Kanazawa Station (1 Dec 2026,
-w109) after it, with its title card public/images/kanazawa-station-card-680.webp (made by w109).
+w109) after it, with its title card public/images/kanazawa-station-card-680.webp (made by w109); Takayama Station (1 Dec 2026,
+w111) after it, with its title card public/images/takayama-station-card-680.webp (made by w111).
 Run from the repo root:  python3 tools/w59_shinjuku_station_card.py   (after w58, w68, w70 and w71 have built the articles)
 Idempotent: a card whose link is already on the page is skipped.
 Needs public/images/shinjuku-station-card-680.webp (crop of the PAKUTASO photo of the Shinjuku Ogado bridge) and
@@ -60,6 +61,11 @@ CARDS = [
      "Kanazawa Station Guide 2026: Kenrokuen, Higashi Chaya, Loop Bus, Shinkansen &amp; Lockers",
      "Which exit, lockers and same-day bag delivery, the Loop Bus and its day pass, Kenrokuen&rsquo;s hours and free days, Higashi Chaya and the trains from Tokyo, Kyoto and Osaka.",
      "December 1, 2026 &middot; 15 min read", "Kanazawa Station"),
+    ("takayama-station-guide", "takayama-station-card-680.webp",
+     "PackSmart title card: Takayama Station, with the red Nakabashi bridge",
+     "Takayama Station Guide 2026: Hida Train, Bus Center, Old Town, Morning Markets &amp; Lockers",
+     "Which exit, lockers and the Nohi Bus Center, the buses to Shirakawa-go and Kanazawa, the Hida trains and the New Year reserved seats, the old town and the morning markets.",
+     "December 1, 2026 &middot; 15 min read", "Takayama Station"),
 ]
 if not os.path.exists(PAGE):
     sys.exit("run this from the repo root (cannot find " + PAGE + ")")

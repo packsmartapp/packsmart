@@ -23,7 +23,7 @@ import glob, html, os, re, sys
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
 DRY = "--dry" in sys.argv
-JP = ("japan-", "narita-", "haneda-", "kansai-", "tokyo-", "kyoto-", "osaka-", "shinjuku-", "ueno-", "new-chitose-", "sapporo-", "hiroshima-to-miyajima", "hiroshima-station-guide", "hakata-station-guide", "kanazawa-station-guide")
+JP = ("japan-", "narita-", "haneda-", "kansai-", "tokyo-", "kyoto-", "osaka-", "shinjuku-", "ueno-", "new-chitose-", "sapporo-", "hiroshima-to-miyajima", "hiroshima-station-guide", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide")
 EXEMPT = {"affiliate-disclosure.html", "about.html", "terms.html", "privacy-policy.html", "gyg-preview.html",
           "best-esim-international-travel-comparison.html"}
 

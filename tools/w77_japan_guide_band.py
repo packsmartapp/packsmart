@@ -54,6 +54,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "osaka-to-hiroshima": ("大阪から広島へ", "Osaka to Hiroshima", "beyond"),
     "hakata-station-guide": ("博多駅", "Hakata Station", "station"),   # 30 Nov 2026 (w98)
     "kanazawa-station-guide": ("金沢駅", "Kanazawa Station", "station"),   # 1 Dec 2026 (w109)
+    "takayama-station-guide": ("高山駅", "Takayama Station", "station"),   # 1 Dec 2026 (w111)
     "osaka-to-fukuoka": ("大阪から福岡へ", "Osaka to Fukuoka", "beyond"),   # 30 Nov 2026 (w99)
     "beppu-hells": ("別府地獄めぐり", "Beppu Hells", "beyond"),   # 30 Nov 2026 (w100)
     "nagasaki-day-trip": ("長崎日帰り", "Nagasaki Day Trip", "beyond"),   # 30 Nov 2026 (w101)

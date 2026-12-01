@@ -136,6 +136,15 @@
       "stop": "Kanazawa"
     },
     {
+      "key": "takayama",
+      "name": "Takayama Station",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "takayama-icon-v2-192.png",
+      "blurb": "Bus Center, Shirakawa-go buses, the Hida, old town",
+      "stop": "Takayama"
+    },
+    {
       "key": "miyajima",
       "name": "Miyajima",
       "country": "Japan",
@@ -152,6 +161,7 @@
       "Kyoto",
       "Osaka",
       "Kanazawa",
+      "Takayama",
       "Hiroshima",
       "Fukuoka",
       "Sapporo"

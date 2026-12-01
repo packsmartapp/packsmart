@@ -25,7 +25,7 @@ ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
 PAGES = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide",
          "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
-         "new-chitose-airport-guide", "sapporo-station-guide", "hiroshima-to-miyajima", "hiroshima-station-guide", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "osaka-to-fukuoka", "beppu-hells", "nagasaki-day-trip", "hiroshima-peace-park", "fukuoka-yatai", "golden-gai-omoide-yokocho", "cost-of-living-japan", "shirakawa-go",
+         "new-chitose-airport-guide", "sapporo-station-guide", "hiroshima-to-miyajima", "hiroshima-station-guide", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide", "osaka-to-fukuoka", "beppu-hells", "nagasaki-day-trip", "hiroshima-peace-park", "fukuoka-yatai", "golden-gai-omoide-yokocho", "cost-of-living-japan", "shirakawa-go",
          "kyoto-travel-guide", "osaka-travel-guide", "japan-travel-packing-guide", "japan-7-day-itinerary-budget"]
 
 # (old, new, is_regex). New text must not contain a partner name.

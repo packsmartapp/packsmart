@@ -40,6 +40,8 @@ const GUIDES = [
   ['Shirakawa-go guide', '/blog/shirakawa-go', 'shirakawa shirakawa-go shirakawago ogimachi gassho gokayama ainokura suganuma'],
   // 1 Dec 2026 (w109): place words only (no bare 'garden', 'bus', 'gold' or 'market'), so other cities' questions keep their own guide
   ['Kanazawa Station guide', '/blog/kanazawa-station-guide', 'kanazawa kenrokuen higashi chaya omicho tsuzumi hokuriku'],
+  // 1 Dec 2026 (w111): after Shirakawa-go, so "Takayama to Shirakawa-go" questions keep the Shirakawa-go guide; place words only
+  ['Takayama Station guide', '/blog/takayama-station-guide', 'takayama hida jinya sanmachi sarubobo sato gero miyagawa'],
   // 30 Nov 2026 (w100): Beppu, before the eSIM entry; place words only
   ['Beppu Hells guide', '/blog/beppu-hells', 'beppu jigoku hells kannawa chinoike tatsumaki takegawara oita sonic'],
   ['Nagasaki day trip guide', '/blog/nagasaki-day-trip', 'nagasaki gunkanjima hashima glover oura dejima inasa kamome takeo'],
@@ -106,6 +108,9 @@ function search(q, n, topicWords) {
     const low = LOW[i];
     // (30 Nov 2026: also "from Hiroshima: to Tokyo", the way timetable notes list last trains)
     for (const a of routeWords) for (const b of routeWords) if (a !== b && (low.includes(a + ' to ' + b) || low.includes(a + '\u2013' + b) || low.includes(a + '-' + b) || low.includes(a + ': to ' + b))) s += 6;
+    // (1 Dec 2026, w111: and a section headed "Buses from Takayama" for "from Takayama" or "Takayama to ...", so the right end of a shared line wins)
+    const tlow = KB[i].t.toLowerCase();
+    for (const a of routeWords) if (tlow.includes('buses from ' + a) && (qLow.includes(a + ' to ') || qLow.includes('from ' + a))) s += 5;
     // (30 Nov 2026: and a departures note "from Hakata" with a "- To Hiroshima, ..." list)
     for (const a of routeWords) for (const b of routeWords) if (a !== b && low.includes('from ' + a) && low.includes('- to ' + b)) s += 6;
     return [s, i];
@@ -124,20 +129,20 @@ function search(q, n, topicWords) {
   // Japan ("mostly in Tokyo"). This applies to cost questions too (a Tokyo family budget had been given Asahiyama Zoo).
   const HOKQ = /hokkaido|sapporo|chitose|\bcts\b|otaru|niseko|rusutsu|furano|biei|asahikawa|asahiyama|noboribetsu|hakodate|kushiro|obihiro/;
   const hokOk = HOKQ.test(qLow) || (topicWords || []).some(w => HOKQ.test(w));
-  const elsewhere = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|itsukushima|fukuoka|okinawa|kanazawa/.test(qLow);
+  const elsewhere = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|itsukushima|fukuoka|okinawa|kanazawa|takayama/.test(qLow);
   const hokMax = hokOk ? 99 : (elsewhere ? 0 : 2);
   // Hiroshima Station (30 Nov 2026): its note lists Shinkansen times to Shin-Osaka and the tram day passes, which had
   // pushed Osaka and Nara pass questions out of the top 5. Same rule as Hokkaido: none when the question names another
   // place, at most 2 when it names none, unless the question or the page is about Hiroshima.
   const HIRQ = /hiroshima|miyajima|itsukushima|hiroden|genbaku|atomic bomb|peace memorial|peace park|peace monument|paper cranes?|sadako|cenotaph|orizuru/;
   const hirOk = HIRQ.test(qLow) || (topicWords || []).some(w => HIRQ.test(w));
-  const elsewhereH = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|fukuoka|okinawa|kanazawa/.test(qLow) || HOKQ.test(qLow);
+  const elsewhereH = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|fukuoka|okinawa|kanazawa|takayama/.test(qLow) || HOKQ.test(qLow);
   const hirMax = hirOk ? 99 : (elsewhereH ? 0 : 2);
   // Fukuoka (30 Nov 2026, w98): the same rule for the Hakata and Fukuoka note, which had taken a top-5 place from an Osaka
   // subway pass question and a Hiroshima tourist-office question.
   const FUKQ = /fukuoka|hakata|yatai|tenjin|chikushi|hayakaken|nakasu|nagahama|nishitetsu|kyushu|kumamoto|kagoshima|nagasaki|beppu|takeo|mizuho|kamome|sonic/;
   const fukOk = FUKQ.test(qLow) || (topicWords || []).some(w => FUKQ.test(w));
-  const elsewhereF = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|okinawa|kanazawa/.test(qLow) || HOKQ.test(qLow);
+  const elsewhereF = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|kanto|yokohama|disney|kyoto|osaka|kansai|\bkix\b|nara|kobe|hiroshima|miyajima|okinawa|kanazawa|takayama/.test(qLow) || HOKQ.test(qLow);
   const fukMax = fukOk ? 99 : (elsewhereF ? 0 : 2);
   // Beppu and Nagasaki (30 Nov 2026, w100 and w101): their notes repeat Hakata's train times, which had taken top-5
   // places from Hakata and Tokyo questions. Same rule: none when the question names another place, at most 1 when it
@@ -166,21 +171,25 @@ function search(q, n, topicWords) {
   // or page is only about Kanazawa or Takayama (its bus terminal, lockers and clinic pieces would otherwise push out theirs); none elsewhere
   const SHKQ = /shirakawa|ogimachi|gassho|gokayama|ainokura|suganuma|shiroyama|minkaen|wada house|myozenji|light-?up 2027/;
   const shkMax = SHKQ.test(qLow) ? 99 : ((/kanazawa|takayama|hida/.test(qLow) || (topicWords || []).some(w => /kanazawa/.test(w))) ? 2 : 0);
+  // the Takayama note (1 Dec 2026, w111) only when the question or the page is about Takayama, Hida or Gero (its station, bus centre,
+  // locker and help pieces would otherwise push other stations' answers out of the top 5)
+  const TKYQ = /takayama|\bhida\b|hida-|jinya|sanmachi|sarubobo|\bgero\b|miyagawa|nohi|yatai kaikan|floats? (exhibition )?hall|hyotenka|okuhida|fukuji|hirayu|nakabashi/;
+  const tkyMax = (TKYQ.test(qLow) || (topicWords || []).some(w => TKYQ.test(w))) ? 99 : 0;
   const nyMax = /new year|year[- ]end|hatsumode|shogatsu|countdown|fukubukuro|lucky bag|31 dec|dec(ember)? 3[01]|1 jan|jan(uary)? [1-3]\b|christmas|holiday season/.test(qLow) ? 99 : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
 const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chitose Airport guide', ueno: 'Ueno Station guide', shinjuku: 'Shinjuku Station guide',
   tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide',
-  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide' };
-const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'] };
+  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide', takayama: 'Takayama Station guide' };
+const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'], takayama: ['takayama'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
