@@ -155,6 +155,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w103_fukuoka_yatai_page.py` | w103: new page /blog/fukuoka-yatai (30 Nov 2026). An article for the search "fukuoka yatai" (owner's Keyword Planner |
 | `w104_gyg_placement_test.py` | w104: a placement test for the tours and tickets links on three Japan pages (owner, 30 Nov 2026: do links and boxes |
 | `w105_arigato_food_tours.py` | w105: food and drink tour links on seven Golden Route pages (owner, 30 Nov 2026: the Arigato tours, which tools/ |
+| `w106_insurance_line.py` | w106: one quiet travel medical insurance line, high up on the Japan 7-day itinerary (owner, 1 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
