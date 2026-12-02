@@ -6,7 +6,8 @@ script and CSS, from w123) for what the section names, with a "See more" search 
 "(partner link)" (D47), partner_id D7IXONS, cmp ps-nagoya-station-guide-<section>, rel="nofollow noopener sponsored".
 The owner checked the searches on 2 Dec 2026: Ghibli Park has one matching result (the second is Shirakawa-go), so its
 widget shows one item; LEGOLAND and the Toyota museum show two (one on phones); the aquarium search found only an
-unrelated private tour, so the aquarium has no row (an older one is removed).
+unrelated private tour, so the aquarium has no tours-partner row (an older one is removed); it has a row to the second
+tours partner instead (viator-nagoya-aquarium, D63).
 
   section (ends before)          placement                  search                       items (wide/phone)
   ghibli   (<h2 id="legoland">)  gyg-nagoya-ghibli          ghibli park                  1/1
@@ -37,6 +38,19 @@ ROWS = [
      "toyota museum nagoya", "See more Toyota museum tours", 2, 1),
 ]
 DROP = ["gyg-nagoya-aquarium"]   # the aquarium search found nothing that matches (owner, 2 Dec 2026)
+# the aquarium: a row to the second tours partner instead (owner, 2 Dec 2026: "add viator to the nagoya aquarium
+# section"; D63): a search for the aquarium, 4.5 stars and up, campaign tag = page and section
+VIATOR_AQ = ("viator-nagoya-aquarium", '<h2 id="toyota">', "Going to the aquarium?", "Nagoya aquarium tickets and tours",
+             "https://www.viator.com/searchResults/all?text=nagoya%20aquarium&rating=4.5&pid=P00334585&mcid=42383&medium=link"
+             "&campaign=nagoya-station-guide-aquarium")
+
+
+def viator_row():
+    pid, anchor, title, label, url = VIATOR_AQ
+    return pid, anchor, ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
+                         '<strong style="color:#0f0f23;">%s</strong> (partner link): <a href="%s" target="_blank" '
+                         'rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a></p>') % (
+        pid, html.escape(title), html.escape(url), html.escape(label))
 
 TPL = """<div class="ps-gyg ps-gyg-sec" data-ps-placement="__PID__">
 <strong class="ps-gyg-h">__HEAD__</strong>
@@ -103,6 +117,12 @@ for key, anchor, head, blurb, q, more, wide, ph in ROWS:
     if s.count(anchor) != 1:
         die("anchor %r found %d times" % (anchor, s.count(anchor)))
     s = s.replace(anchor, b + "\n\n" + anchor, 1)
+pid, anchor, vrow = viator_row()
+if vrow not in s:
+    s = re.sub(r'<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s"[^>]*>.*?</p>\n*' % re.escape(pid), "", s, flags=re.S)
+    if s.count(anchor) != 1:
+        die("anchor %r found %d times" % (anchor, s.count(anchor)))
+    s = s.replace(anchor, vrow + "\n\n" + anchor, 1)
 if SEC_CSS not in s:
     s = re.sub(r'<style id="ps-gyg-sec-css">.*?</style>\n?', "", s)
     if s.count("</head>") != 1:
