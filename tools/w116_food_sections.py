@@ -79,6 +79,9 @@ PAGES = [("osaka-travel-guide", "Osaka", OSAKA, []),
 END = re.compile(r'<div class="ps-exp"|<div class="ar-box"|<p class="ps-gyg-s|<h2\b')
 
 
+DROP = {"osaka-travel-guide": ["klook-osaka-food-dotonbori"]}
+
+
 def die(msg):
     print("ABORT: " + msg)
     sys.exit(1)
@@ -116,6 +119,23 @@ for slug, city, block, fixes in PAGES:
         if s.count(toc_old) != 1:
             die("%s: TOC entry found %d times" % (slug, s.count(toc_old)))
         s = s.replace(toc_old, toc_new)
+    # the older ticket-seller food tour card right after the Osaka section (owner, 2 Dec 2026: "drop the Klook box"; the
+    # partner's own Dotonbori photo box follows the section instead). Idempotent: nothing to do once it is gone.
+    for pid in DROP.get(slug, []):
+        tag = '<div class="ps-exp" data-ps-placement="%s">' % pid
+        if s.count(tag) > 1:
+            die("%s: %s found more than once" % (slug, pid))
+        if tag in s:
+            i = s.index(tag)
+            depth, j = 0, i
+            for m in re.finditer(r'<div\b|</div>', s[i:]):
+                depth += 1 if m.group(0) != '</div>' else -1
+                if depth == 0:
+                    j = i + m.end()
+                    break
+            if depth != 0:
+                die("%s: %s is not balanced" % (slug, pid))
+            s = s[:i] + s[j:].lstrip("\n")
     if s.count('<h2 id="food">') != 1 or s.count(MARK) != 1 or len(OLD_MARK.findall(s)) != 1:
         die("%s: the food section is not on the page exactly once" % slug)
     if s != orig:
