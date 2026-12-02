@@ -5,7 +5,7 @@
 // Guarded: only pages on packsmartapp.com (and this project's Vercel previews) may call it; a few questions per visitor;
 // a daily cap per instance. Questions are logged without personal data, so the owner can see what travellers ask.
 import JAPAN_KB from './_japan_kb.js';
-import { OFFERS, TOUR_PLACES, ITINQ, BUDGETQ } from './_offers.js';
+import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
 // knowledge pack exists (built like tools/w74_japan_ask_kb.py) and its pages load /packy.js with data-country.
@@ -293,7 +293,8 @@ function offerFor(q, prev, topic) {
   const now = q.toLowerCase(), t = (q + ' ' + prev).toLowerCase(), region = regionFor(q, prev, topic);
   for (const o of OFFERS) {
     if (o.off) continue;
-    if (!o.rx.test(now) && !(o.rx.test(t) && !regionOf(now) && !PLACE_Q.test(now))) continue;   // follow-ups like "how much is it?" keep the earlier topic
+    const attr = o.id === 'attraction' ? (ATTRACTIONS.find(x => x[0].test(now)) || (PLACE_Q.test(now) ? null : ATTRACTIONS.find(x => x[0].test(t)))) : null;   // named in this question, or in the one before when this one names no place ("how much is it?")
+    if (o.id === 'attraction' ? !attr : (!o.rx.test(now) && !(o.rx.test(t) && !regionOf(now) && !PLACE_Q.test(now)))) continue;   // follow-ups like "how much is it?" keep the earlier topic
     if (o.not && o.not.test(t)) continue;
     if (o.id === 'plan' && PLACE_Q.test(now) && /what (should|to) (i|we) (see|visit)/.test(now)) continue;   // "what should I see on Miyajima?": that place's sights, not a whole-trip plan (2 Dec 2026)
     if (o.regions && !o.regions.includes(region)) continue;
@@ -308,7 +309,10 @@ function offerFor(q, prev, topic) {
     if (o.gyg) {
       const place = TOUR_PLACES.find(p => t.includes(p)) || ({ hokkaido: 'sapporo', tokyo: 'tokyo', kansai: 'kyoto' })[region] || 'japan';
       const Place = place.charAt(0).toUpperCase() + place.slice(1);
-      if (o.id === 'sights') {   // tours and sight tickets in the place (2 Dec 2026)
+      if (attr) {   // that attraction's tickets (2 Dec 2026)
+        label = 'Compare ' + attr[2] + ' tickets';
+        url = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(attr[1]) + '&partner_id=D7IXONS&cmp=ps-packy-' + attr[3];
+      } else if (o.id === 'sights') {   // tours and sight tickets in the place (2 Dec 2026)
         if (place === 'japan') continue;   // no place named: no button
         label = 'Compare tours and tickets in ' + Place;
         url = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(place) + '&partner_id=D7IXONS&cmp=ps-packy-' + place;

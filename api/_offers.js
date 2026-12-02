@@ -39,9 +39,30 @@ export const OFFERS = [
       'hokkaido-airport': ['Lockers and bag delivery at New Chitose', '/blog/new-chitose-airport-guide#luggage', false] } },
   { id: 'hotel', rx: /hotel|\bstay\b|accommodation|where to sleep/, regions: ['hokkaido'], label: 'Hotels by Sapporo Station', url: '/blog/sapporo-station-guide#hotels', partner: false },
   { id: 'tour', rx: /\btours?\b|day trip|guided|excursion|ski (lesson|tour|pass)|lift ticket/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
+  // a ticketed attraction named in the question (owner, 2 Dec 2026: "why not provide a link of the ticket if available"):
+  // a search for that attraction's tickets on the tours partner; the list (ATTRACTIONS, below) is only attractions that
+  // sell entry tickets; not Ghibli Park (official sales only) and not train or bus tickets
+  { id: 'attraction', rx: null, not: /train|shinkansen|\bbus|ferry|subway|metro|\brail|\bjr\b|flight|plane|skyliner|express|\bpass\b|ghibli|how (do|can) (i|we) get|get (there|to)|walk/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
   // sightseeing and sight tickets (owner, 2 Dec 2026: "can readers buy tickets from Packy?"): a search for tours and
   // tickets in the place asked about; not for train, bus or ferry tickets (their own buttons above, or none)
   { id: 'sights', rx: /what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)|\btickets?\b|admission|entry fee/, not: /train|shinkansen|\bbus|ferry|subway|metro|\brail|\bjr\b|flight|plane|skyliner|express|\bpass\b|ghibli/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
+];
+// [what the question says, the search on the tours partner, the name on the button, the campaign tag (letters only)]
+export const ATTRACTIONS = [
+  [/sky ?tree/, 'tokyo skytree', 'Tokyo Skytree', 'skytree'],
+  [/tokyo tower/, 'tokyo tower', 'Tokyo Tower', 'tokyotower'],
+  [/shibuya sky/, 'shibuya sky', 'Shibuya Sky', 'shibuyasky'],
+  [/teamlab/, 'teamlab tokyo', 'teamLab', 'teamlab'],
+  [/universal studios|\busj\b/, 'universal studios japan', 'Universal Studios Japan', 'usj'],
+  [/kaiyukan/, 'osaka aquarium kaiyukan', 'Osaka Aquarium Kaiyukan', 'kaiyukan'],
+  [/umeda sky/, 'umeda sky building', 'Umeda Sky Building', 'umedasky'],
+  [/harukas/, 'abeno harukas', 'Abeno Harukas', 'harukas'],
+  [/osaka castle/, 'osaka castle', 'Osaka Castle', 'osakacastle'],
+  [/tsutenkaku/, 'tsutenkaku tower', 'Tsutenkaku Tower', 'tsutenkaku'],
+  [/legoland/, 'legoland japan', 'LEGOLAND Japan', 'legoland'],
+  [/fuji-?q/, 'fuji q highland', 'Fuji Q Highland', 'fujiq'],
+  [/disney ?(land|sea)|tokyo disney/, 'tokyo disney resort', 'Tokyo Disney Resort', 'disney'],
+  [/puroland|sanrio/, 'sanrio puroland', 'Sanrio Puroland', 'puroland'],
 ];
 export const TOUR_PLACES = ['hakuba', 'niseko', 'otaru', 'noboribetsu', 'furano', 'biei', 'asahikawa', 'sapporo', 'hakodate', 'kyoto', 'osaka', 'nara', 'tokyo', 'hakone', 'fuji', 'nikko', 'miyajima', 'hiroshima', 'fukuoka', 'kanazawa', 'takayama', 'nagoya', 'nagasaki', 'beppu', 'kumamoto', 'shirakawa', 'dazaifu'];
 
