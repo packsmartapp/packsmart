@@ -275,6 +275,11 @@ const CASES = [
   ['Can I take photos of maiko in Gion?', '', /photos of maiko|take unauthorized photos/],
   ['What is the otoshi charge at an izakaya?', '', /cover charge/],
   ['How does tax-free shopping work in Japan now?', '', /Refund Method/],
+  // 2 Dec 2026: local food in Osaka and Kyoto (w116, docs/research/osaka-kyoto-food-sources.md)
+  ['What should I eat in Osaka?', 'osaka', /kuidaore|takoyaki|okonomiyaki|kushikatsu/i],
+  ['What is obanzai?', 'kyoto', /Obanzai are the everyday dishes|collectively called .Obanzai/],
+  ['Can I eat while walking in Nishiki Market?', 'kyoto', /refrain from walking in the market\s+while eating/],
+  ['What is kushikatsu?', 'osaka', /double.dipping/],
   // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
   ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
   ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],

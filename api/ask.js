@@ -87,6 +87,8 @@ const ALIAS = { tourist: ['centre', 'center'], stopover: ['break', 'stop'], doct
 // living in Japan, not visiting (1 Dec 2026, w108): the cost of living note answers these, not the visitor price sheet
 const LIVINGQ = /cost of living|living costs?|cost to live|live in japan|living in japan|move to japan|moving to japan|\brent\b|apartment|salary|\bwages?\b|pension|national health|\bnhi\b|foreign residents?|household|minimum wage|inflation|consumption tax/;
 const NOSHEET = /beppu|nagasaki|gunkanjima|hashima|glover|dejima|inasa|peace memorial|atomic bomb dome|orizuru|shirakawa|gokayama|gassho|ogimachi|hakuba|happo|goryu|tsugaike|all-mountain|dazaifu|tenmangu|tabito|futsukaichi|kyushu national museum|kanzeonji|kamado/;   // 1 Dec 2026: Shirakawa-go's (and Hakuba's, w112) fares and fees are in their own notes
+// local food questions (2 Dec 2026, w116): dishes, eating out and the food markets of Osaka and Kyoto
+const FOODQ = /\beat\b|\beating\b|\bfood|foodie|dish(es)?\b|cuisine|restaurant|street food|takoyaki|okonomiyaki|kushikatsu|double.dip|\budon\b|kitsune|sushi|battera|kaiseki|kyo-?ryori|washoku|tofu|yudofu|yuba|\bfu\b|obanzai|shojin|vegetarian|vegan|matcha|wagashi|sweets|green tea|\buji\b|nishiki|kuromon|dotonbori|kuidaore|hozenji|shinsekai|nishin|saba|pickles?|kawadoko|toast with sake|kanpai|kampai/;
 function search(q, n, topicWords) {
   const qLow = q.toLowerCase();
   const base = words(q);
@@ -119,7 +121,8 @@ function search(q, n, topicWords) {
     if (/cover charge|seat charge|table charge|otoshi|entry fee/.test(qLow) && /admission fee|otōshi|table charge|seat fee/.test(KB[i].x) && s > 0) s += 3;   // 1 Dec 2026: bar charges (Golden Gai, Omoide Yokocho)   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
     if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
     if (/\bfined?\b|\bfines\b|penalt/.test(qLow) && /ordinances with fines/i.test(KB[i].t) && s > 0) s += 4;   // 2 Dec 2026 (w115): a fine question gets the etiquette note's table of fines
-    if (KB[i].t === 'etiquette > Japanese etiquette for visitors: official sources') s *= 0.3;   // 2 Dec 2026 (w115): the note's opening says how it was made and which notes cover what, no facts
+    if (FOODQ.test(qLow) && KB[i].t.startsWith('osaka kyoto food >') && s > 0) s += 3;   // 2 Dec 2026 (w116): a local food question gets the Osaka and Kyoto food note
+    if (KB[i].t === 'etiquette > Japanese etiquette for visitors: official sources' || KB[i].t === 'osaka kyoto food > Food in Osaka and Kyoto: official sources') s *= 0.3;   // 2 Dec 2026 (w115, and w116's food note): the note's opening says how it was made and which notes cover what, no facts
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
     const low = LOW[i];
@@ -209,14 +212,17 @@ function search(q, n, topicWords) {
   const ETQ_STRONG = /etiquette|manners?\b|\brude\b|impolite|polite|offensive|taboo|tipping|\btip\b|tattoo|chopstick|escalator|bowing|\bbow\b|slurp|otoshi|cover charge|geisha|geiko|maiko|\bgion\b|eat(ing)? while walking|shoes? off|take (off )?(my |our )?shoes|slippers|tatami|genkan|smok|vap(e|ing)|cigarette|rubbish|litter|trash|garbage|\bbins?\b|tax[- ]free|tax refund|haggl|priority seats?|women-only|phone calls? on the train|talk(ing)? on the (train|phone)|\bfined?\b|\bfines\b|penalt|ordinance/;
   const ETQ_SOFT = /onsen|sento|hot spring|public bath|shrine|temple|torii|\bclap|incense|purif|queue|line up|photo|picture|bow/;
   const etqMax = /golden gai|omoide|yokocho|memory lane/.test(qLow) ? 1 : (ETQ_STRONG.test(qLow) ? 99 : (ETQ_SOFT.test(qLow) ? 2 : 0));   // the alleys' own house rules first
+  // the Osaka and Kyoto food note (2 Dec 2026, w116) only for questions about local food, dishes and the food markets (its sake,
+  // tea and Kuromon pieces had taken top-5 places from drinking-age and Kansai Airport questions)
+  const foodMax = FOODQ.test(qLow) ? 99 : 0;
   const nyMax = /new year|year[- ]end|hatsumode|shogatsu|countdown|fukubukuro|lucky bag|31 dec|dec(ember)? 3[01]|1 jan|jan(uary)? [1-3]\b|christmas|holiday season/.test(qLow) ? 99 : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0, food = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto', isEtq = f === 'etiquette';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax) || (isEtq && etq >= etqMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto', isEtq = f === 'etiquette', isFood = f === 'osaka kyoto food';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax) || (isEtq && etq >= etqMax) || (isFood && food >= foodMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; if (isFood) food++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }

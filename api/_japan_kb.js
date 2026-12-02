@@ -6613,6 +6613,239 @@ export default [
 "u": []
 },
 {
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources",
+"x": "How this note was made: written 2 Dec 2026 for the \"What to eat in Osaka\" and \"What to eat in Kyoto\" sections of the\nOsaka and Kyoto travel guides, and for Packy. Every fact below was read on 2 Dec 2026 from an official or primary\nsource: Osaka Convention & Tourism Bureau (osaka-info.jp, English and Japanese pages), the Dotonbori shopping street\nassociation (dotonbori.or.jp), JNTO (japan.travel), the Kyoto City Tourism Association (kyoto.travel, DMO KYOTO; the\nsite footer reads \"© City of Kyoto and Kyoto City Tourism Association\"), the Kyoto Nishiki Market shopping street\nassociation (kyoto-nishiki.or.jp), Uji City (its Uji tea pages) and the Ministry of Agriculture, Forestry and Fisheries\n(MAFF: \"Our Regional Cuisines\" and its washoku page). Japanese pages are translated faithfully and marked\n\"(translated)\". No restaurant or shop names are kept, and no prices. Kuromon Market's own site could not be read; see\nthe last section. Eating-while-walking rules elsewhere in Japan, the otoshi cover charge, tipping and chopsticks are in\n`etiquette-sources.md` and are only pointed to here.",
+"u": []
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: kuidaore, the food city",
+"x": "- JNTO, Dotonbori and Shinsaibashi: \"Kuidaore (eat until you drop): dining Osaka-style\". \"The alleys and streets\n  surrounding Dotonbori are packed with izakaya, restaurants and bars. The crab restaurants here are famous. Or try\n  Osaka-style sushi. Many of the larger establishments have English menus.\" \"Along the riverside promenade you'll find\n  stalls serving takoyaki, steaming bowls of ramen, okonomiyaki joints and an abundance of drinking spots.\" \"If you feel\n  overwhelmed by crowds, turn off the main drag into the quieter lantern-filled Hozenji Yokocho for a choice of\n  traditional restaurants.\" (Source: JNTO,\n  https://www.japan.travel/en/destinations/kansai/osaka/dotonbori-and-shinsaibashi/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/kansai/osaka/dotonbori-and-shinsaibashi/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: kuidaore, the food city",
+"x": "- Osaka Convention & Tourism Bureau, Osaka's Food Culture: \"There is an old saying that goes, 'Kyoto is addicted to\n  clothes, Osaka is addicted to food.' This means that people will lose their fortunes by spending extravagantly on\n  kimonos in Kyoto and on food and drink in Osaka.\" Japanese original on the same page: 「京都の着倒れ、大阪の食い倒れ」.\n  \"Osaka is known as the 'Kitchen of the Nation,' and as such, it brings together the finest foods from all over the\n  country.\" \"Osaka cuisine is known as 'the cuisine of shimatsu.'\" (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/osaka/food/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/osaka/food/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: kuidaore, the food city",
+"x": "- Dotonbori shopping street association: \"We often say Kobe people are Hakidaore, Kyoto people are Kidaore and Osaka\n  people are Kuidaore. This means people who live in Kobe are extravagant in shoes, Kyoto people in dress, and Osaka\n  people in food.\" On the street: \"The Kuidaore Tarou Doll is one of the popular guy who play bell and drum. A kushikatsu\n  restaurant manager doll who says 'Do not dip twice' is also quite famous here.\" The canal: begun in 1612 by Yasui\n  Doton, finished in 1615 and named after him; \"bori\" means moat or canal. (Source: Dotonbori shopping street\n  association, \"What is Dotonbori?\", https://www.dotonbori.or.jp/en/about/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.dotonbori.or.jp/en/about/index.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: kuidaore, the food city",
+"x": "- Osaka Convention & Tourism Bureau, Dotonbori: \"Dotonbori street is lined on both sides with various genres of\n  restaurants that are crowded throughout the year.\" Access: \"Right outside Namba Station on the Nankai and Kintetsu\n  Railways and Osaka Metro Midosuji, Sennichimae, and Yotsubashi Lines.\" (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/spot/dotonbori/ , read 2 Dec 2026)\n- JNTO, western Japan: \"In Kansai, wheat flour is often used in cooking. Osaka is known for dishes such as\n  okonomiyaki—a dish with batter, cabbage and meat cooked on an iron griddle, and takoyaki—batter with octopus made into\n  balls, and udon noodles.\" (Source: JNTO, Local Cuisine in Western Japan,\n  https://www.japan.travel/en/gastronomy/local-cuisine-western-japan/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/dotonbori/",
+"https://www.japan.travel/en/gastronomy/local-cuisine-western-japan/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: takoyaki",
+"x": "- Osaka Convention & Tourism Bureau: \"Takoyaki is a classic Osaka fast food that can be bought from food stalls and\n  easily enjoyed on any street corner. Its history is surprisingly short, with stores only beginning to pop up in the\n  city in the 1950s.\" \"By dissolving flour in dashi instead of water and adding octopus, it has evolved into something\n  that adults can easily enjoy as well.\" \"You can poke the takoyaki lined up on a bamboo boat with a toothpick and eat\n  them hot. Delicious takoyaki is when it's crispy on the outside and soft and gooey on the inside.\" \"In Osaka, people\n  make takoyaki at home, so much so that it is said, almost like an urban legend, that every household has a takoyaki\n  maker.\" (Source: Osaka Convention & Tourism Bureau, https://osaka-info.jp/en/gourmet/gastronomy-takoyaki/ , read 2 Dec\n  2026)",
+"u": [
+"https://osaka-info.jp/en/gourmet/gastronomy-takoyaki/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: takoyaki",
+"x": "- MAFF, Our Regional Cuisines (Osaka): \"It is made by pouring a mixture of dashi (=Japanese soup stock), eggs, and wheat\n  flour into round indentations on a griddle, adding chopped octopus as the filling, and cooking it into a round shape.\"\n  After the war the current style was established, \"topped with sauce, aonori (=seaweed flakes), and bonito flakes, and\n  served on a boat-shaped tray with toothpicks.\" \"In Dotonbori, numerous takoyaki stalls line the streets, and many\n  tourists enjoy trying different ones as they stroll around.\" (Source: MAFF,\n  https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/4762/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/4762/index.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: takoyaki",
+"x": "- JNTO, Osaka: \"Bits of octopus combined with pickled ginger and green onions, mixed in a batter and grilled in a special\n  mold. The resulting spheres are crispy on the outside and tender on the inside.\" (Source: JNTO,\n  https://www.japan.travel/en/destinations/kansai/osaka/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/kansai/osaka/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: okonomiyaki",
+"x": "- Osaka Convention & Tourism Bureau: \"Along with takoyaki, it is a soul food for Osakans. It is also made by dissolving\n  flour in dashi, and cabbage is a must-have ingredient, with pork being popular, but as the name okonomiyaki suggests,\n  you can add whatever you like to it.\" \"Another distinctive feature of Osaka okonomiyaki is that it is made with mountain\n  the okonomiyaki for customers, rather than having them cook it themselves.\" \"With the 1970 Osaka Expo, it became known\n  nationwide as an Osaka specialty.\" (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/gourmet/gastronomy-okonomiyaki/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/gourmet/gastronomy-okonomiyaki/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: okonomiyaki",
+"x": "- JNTO, Osaka: \"Okonomiyaki are savory pancakes made with shredded cabbage, flour, egg and dashi, and either cooked at\n  your table for you or left for you to cook yourself.\" Common toppings: \"pork, shrimp, octopus and cheese.\" (Source:\n  JNTO, https://www.japan.travel/en/destinations/kansai/osaka/ , read 2 Dec 2026)\n- MAFF: \"Alongside 'Takoyaki', it is a representative dish of the Kansai region's 'Konamon' (flour-based) culinary\n  culture.\" (Source: MAFF, https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/5798/index.html , read 2 Dec\n  2026)",
+"u": [
+"https://www.japan.travel/en/destinations/kansai/osaka/",
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/5798/index.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: kushikatsu and the sauce rule",
+"x": "- Osaka Convention & Tourism Bureau: \"Osaka's famous kushikatsu is a dish that is famous for its 'no double dipping'\n  rule. Meat and vegetables are skewered, coated in a batter of water-dissolved flour and breadcrumbs, and deep-fried.\"\n  \"Janjan Yokocho in Shinsekai, the heart of Tsutenkaku Tower, is known as the town of kushikatsu.\" \"Although you don't\n  want to double-dip in the sauce, you can eat as much cabbage as you like next to it.\" \"There are not only lively\n  bar-style restaurants that prohibit double-dipping, but also unique kushikatsu specialty restaurants that have elevated\n  their kushikatsu to a highly creative delicacy.\" (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/gourmet/gastronomy-kushikatsu/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/gourmet/gastronomy-kushikatsu/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: kushikatsu and the sauce rule",
+"x": "- MAFF: \"It is commonly eaten right after being fried and dipped into a container of sauce. There is a well-known rule\n  among diners that sharing the sauce is allowed, but 'double-dipping' is strictly prohibited.\" Origin: \"one account\n  suggests that it originated in the 'Shinsekai' district of Osaka, home to the Tsutenkaku Tower, during the late Taisho\n  and early Showa eras.\" \"'Kushikatsu', known for being 'cheap, fast, and tasty', is often found in standing-eating\n  establishments.\" (Source: MAFF, https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/7207/index.html , read\n  2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/7207/index.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: udon, Osaka sushi and other local dishes",
+"x": "- Osaka Convention & Tourism Bureau: \"The appeal of Osaka udon is the harmony of its soft noodles and the dashi stock made\n  from kelp and bonito flakes that gently complements them.\" Kitsune udon: the \"sweet and spicy, plumply stewed fried\n  food known as 'kitsune,' which was born in Senba, Osaka during the Meiji period\". \"Udon suki, a hot pot dish in which\n  udon noodles are boiled with various ingredients, is also one of Osaka's local dishes.\" (Source: Osaka Convention &\n  Tourism Bureau, https://osaka-info.jp/en/gourmet/gastronomy-udonsuki/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/gourmet/gastronomy-udonsuki/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: udon, Osaka sushi and other local dishes",
+"x": "- MAFF, kitsune udon: \"Kitsune Udon in Osaka is a dish where udon noodles are topped with a broth made primarily from\n  ingredients like kombu (kelp) and mackerel flakes. This flavorful broth is complemented with sweet and savory simmered\n  aburaage (deep-fried tofu pockets).\" (Source: MAFF,\n  https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/4612/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/4612/index.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: udon, Osaka sushi and other local dishes",
+"x": "- Osaka sushi: \"Tokyo sushi is nigiri sushi known as 'Edomae.' The representative of Osaka sushi is box sushi. It is a\n  type of 'oshizushi,' in which ingredients are placed in a mold along with vinegared rice and pressed into a solid\n  form.\" \"Among boxed sushi, mackerel topped with pickled kelp is called 'battera.' The word comes from the Portuguese\n  word for small boat.\" \"It can be enjoyed as is without adding soy sauce.\" (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/gourmet/gastronomy-osakasushi/ , read 2 Dec 2026)\n- The bureau's list of recommended Osaka dishes also names omurice (first served in Osaka, by its account), kappo\n  cooking, paper-pot dishes, conveyor-belt sushi and pork buns. (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/gourmet/osaka_cuisine/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/gourmet/gastronomy-osakasushi/",
+"https://osaka-info.jp/en/gourmet/osaka_cuisine/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: Kuromon Market",
+"x": "- Osaka Convention & Tourism Bureau: \"Located near the bustling Minami district, Nipponbashi boasts approximately 150\n  stores under a 580-meter arcade. With a focus on fresh fish, the market offers everything from fruit to processed\n  foods, earning it the nicknames 'Osaka's kitchen' and 'Osaka's stomach.'\" \"The name Kuromon Market comes from the\n  temple's black temple gate.\" \"It became an officially recognized market in 1902.\" \"At the end of the year, the market is\n  especially crowded with shoppers preparing for the New Year.\" \"Recently, it has also become popular with foreign\n  tourists. You can casually enjoy sushi, seafood bowls, tempura bowls, and more at the eat-in corner. There is also\n  skewered meat and fish, making it a paradise for food lovers.\" Enquiries: Kuromon Market Shopping District Promotion\n  Association, 06-6631-0007. (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/spot/gastronomy-kuromon/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/gastronomy-kuromon/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Osaka: Kuromon Market",
+"x": "- The Japanese version of the same page ends the description with 「食べ歩き天国となっています」 (\"it has become a paradise\n  for eating as you stroll\", translated), where the English page says \"a paradise for food lovers\". No official page read\n  gives a Kuromon Market rule on eating while walking, and none gives market-wide opening hours or closed days. (Source:\n  Osaka Convention & Tourism Bureau, https://osaka-info.jp/spot/gastronomy-kuromon/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/spot/gastronomy-kuromon/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Kyoto cuisine, kaiseki and washoku",
+"x": "- Kyoto City Tourism Association, Food & Drink: \"Kyoto, as the capital of Japan for over a thousand years, was the\n  kitchen of the Imperial Court. Top-ranking nobles inherited a multitude of refined cuisines, including specialties\n  unique to Kyoto such as elegant Kyo-kaiseki-ryori, vegetarian-friendly Shojin-ryori, and Obanzai for everyday dining.\"\n  \"It was the efforts of Kyoto chefs that resulted in Washoku, or Japanese cuisine, being recognized as an intangible\n  heritage by UNESCO in 2013.\" Reasons it gives: the groundwater and farms around the city, \"the influence of Buddhist\n  principles\" promoting vegetables, and the capital gathering \"the best food from across the nation\". (Source: Kyoto City\n  Tourism Association, https://kyoto.travel/en/food-and-drink , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Kyoto cuisine, kaiseki and washoku",
+"x": "- Kyo-kaiseki, same page: \"This is an artistic and gracious Japanese seasonal cuisine.\" \"Kaiseki uses the fresh\n  ingredients of the season and is cooked in ways that enhance the original taste of the ingredients. Each dish is simply\n  seasoned and presented beautifully in exquisite dinnerware. Often, items from nature such as tree leaves and flowers\n  accompany the dishes. Kaiseki was vegetarian in its origin, but nowadays, the modern kaiseki meal may include meat and\n  seafood.\" (Source: Kyoto City Tourism Association, https://kyoto.travel/en/food-and-drink , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Kyoto cuisine, kaiseki and washoku",
+"x": "- MAFF, washoku (translated): in December 2013 \"Washoku; traditional dietary cultures of the Japanese\" was inscribed as\n  UNESCO Intangible Cultural Heritage. Its four features: respect for varied, fresh ingredients and their own flavours; a\n  well-balanced, healthy diet; showing the beauty of nature and the changing seasons at the table (dishes decorated with\n  seasonal flowers and leaves, tableware to suit the season); close ties with annual events such as New Year. (Source:\n  MAFF, https://www.maff.go.jp/j/keikaku/syokubunka/ich/ , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/j/keikaku/syokubunka/ich/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Kyoto cuisine, kaiseki and washoku",
+"x": "- JNTO, kaiseki in summer: \"Beat the heat with a traditional kaiseki meal at a kawadoko, a Kyoto summer staple in which\n  customers sit on a floor built over a river.\" \"Many kawadoko are located along the Kamo River and in the Kibune area.\"\n  (Source: JNTO, https://www.japan.travel/en/sports/adventure/activities/kaiseki-cuisine-in-kyoto/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/sports/adventure/activities/kaiseki-cuisine-in-kyoto/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: tofu, yudofu and yuba; shojin ryori",
+"x": "- Kyoto City Tourism Association: \"Yudofu is one of the signature winter dishes of Kyoto.\" It is tofu simmered in a pot at\n  the table: \"Once boiled, eat it while dipping it in the sauce. Be careful not to burn your tongue.\" \"Yuba is a famous\n  product in Kyoto and known as an expensive and healthy ingredient. Yuba is the skin that forms from boiling soymilk in a\n  shallow pan and can be enjoyed in various ways. For example, it can be eaten raw or as an ingredient in hot pots or\n  Kaiseki cuisine.\" Fu (wheat gluten): \"'Nama-fu' is a raw version and 'Yaki-fu' is a baked version.\" (Source: Kyoto\n  City Tourism Association, https://kyoto.travel/en/food-and-drink , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: tofu, yudofu and yuba; shojin ryori",
+"x": "- Shojin-ryori, same page: \"originally the vegetarian food introduced to Japan in the Kamakura period (1185-1333) along\n  with the new wave of Buddhism from China\". \"If you decide to go to an establishment that specializes in shojin-ryori,\n  advance reservations are recommended. Some establishments use fish-based broth, so be sure to ask in advance if you wish\n  to avoid it.\" For other diets: \"We highly recommend making reservations in advance, as in many cases, restaurants will\n  need to make special preparations.\" (Source: Kyoto City Tourism Association, https://kyoto.travel/en/food-and-drink ,\n  read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: obanzai, Kyoto vegetables, pickles and sushi",
+"x": "- Kyoto City Tourism Association: \"Obanzai are the everyday dishes passed down from generation to generation in Kyoto\n  households. The dishes use seasonal ingredients, especially vegetables, and the seasoning is based on dashi stock. Their\n  recipes are characterized by an efficient use of ingredients which leaves minimal waste.\" Traditional Kyoto vegetables\n  \"include Shogoin daikon (radish), Kujo negi (leeks), Kamo nasu (eggplant), and Horikawa gobo (burdock root).\" Pickles:\n  \"Senmaizuke (turnip), suguki (turnip), and shibazuke (eggplant, shiso and other vegetables)\". Sushi: \"Saba-zushi\n  (mackerel sushi) is an especially famous style of sushi that Kyoto is known for. Mushi-zushi (warm steamed sushi),\n  eaten mainly in winter, is also a local specialty.\" Noodles: \"nishin soba has its origins in Kyoto\". (Source: Kyoto\n  City Tourism Association, https://kyoto.travel/en/food-and-drink , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: obanzai, Kyoto vegetables, pickles and sushi",
+"x": "- JNTO: \"Kyoto is famous for its unique vegetables such as kujo leeks, kamo eggplants, manganji chili peppers and\n  shogoin radishes. Home-cooked-style boiled and pickled dishes made with these vegetables are collectively called\n  'Obanzai.' Some popular obanzai dishes are kamo eggplant dengaku—baked eggplant topped with miso, wakatake-ni—a dish\n  with wakame seaweed and young bamboo shoots, and a wide variety of pickles including suguki and senmaizuke.\" (Source:\n  JNTO, https://www.japan.travel/en/gastronomy/local-cuisine-western-japan/ , read 2 Dec 2026)\n- MAFF lists among Kyoto's regional dishes sabazushi, kamo-nasu no dengaku, sugukizuke, grilled hamo (pike conger: \"plays\n  an essential role in Kyoto's c[uisine]\") and niku tofu. (Source: MAFF, Our Regional Cuisines, Kyoto,\n  https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/pref/kyoto/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/gastronomy/local-cuisine-western-japan/",
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/pref/kyoto/index.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: sake toasts",
+"x": "- Kyoto City Tourism Association: \"Kyoto's soft water has long been the lifeblood of the breweries of the Fushimi\n  district, one of Japan's oldest and most prominent centers of sake production. There is a unique regional rule in Kyoto\n  City called '日本酒で乾杯- Raise toasts with Nihonshu' and which was begun in 2013.\" (Source: Kyoto City Tourism\n  Association, https://kyoto.travel/en/food-and-drink , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: wagashi and matcha; Uji tea",
+"x": "- Kyoto City Tourism Association: \"Kyoto is also famous throughout Japan for traditional Japanese sweets, some of which\n  are used in the Japanese tea ceremony. The tea used often comes from Kyoto as well.\" Kyo-gashi: \"Kyoto sweets have been\n  developed and refined through their history of being provided in a variety of ways during traditional events and tea\n  ceremonies. The main ingredients used are azuki beans, sugar, wheat flour, chestnuts, yams, and rice.\" (Source: Kyoto\n  City Tourism Association, https://kyoto.travel/en/food-and-drink , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/food-and-drink"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: wagashi and matcha; Uji tea",
+"x": "- The association's article on the Nishijin area (27 Feb 2026): its textile history \"left behind one of the highest\n  concentrations of wagashi (traditional sweets) stores in Kyoto, as they used to supply sweets for kimono merchants, tea\n  houses, shrines, and temples\". (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/travel-inspiration/traditional-sweets/ , read 2 Dec 2026)\n- Uji City (translated): tea grown in the Yamashiro area centred on Uji is called \"Uji-cha\" and is known nationwide.\n  (Source: Uji City, \"お茶のまち・宇治\", https://www.city.uji.kyoto.jp/site/uji-cha/16182.html , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/travel-inspiration/traditional-sweets/",
+"https://www.city.uji.kyoto.jp/site/uji-cha/16182.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: wagashi and matcha; Uji tea",
+"x": "- Uji City (translated): Uji mainly produces tencha (the raw material of matcha) and gyokuro. Both are grown under covers\n  that shade the bushes when the new leaves come, so the tea fields seem to disappear from April to May; shading keeps\n  more of the umami component theanine. Many tea fields in Uji are still picked by hand. (Source: Uji City,\n  https://www.city.uji.kyoto.jp/site/uji-cha/16203.html , read 2 Dec 2026)\n- Uji City (translated): Uji tea is said to have begun in the early Kamakura period, when the monk Myoe, given tea seeds\n  by Eisai, brought them to Uji; by the mid-Muromachi period Uji tea was ranked highest. (Source: Uji City,\n  https://www.city.uji.kyoto.jp/site/uji-cha/16216.html , read 2 Dec 2026)",
+"u": [
+"https://www.city.uji.kyoto.jp/site/uji-cha/16203.html",
+"https://www.city.uji.kyoto.jp/site/uji-cha/16216.html"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Nishiki Market and its manners",
+"x": "- Nishiki Market shopping street association, \"Our requests to visitors\": \"There are also many restaurants that cook food\n  on the spot or sell processed products that can be eaten right away. Since you have come all the way to Nishiki Market,\n  we would like you to try them out. However, we have the following requests.\" \"Please refrain from walking in the market\n  while eating.\" \"In a crowded market, there is a risk of staining other customers' clothes or causing other problems.\"\n  \"Please eat the food in front of or inside the shop where you bought it.\" The Japanese part of the page lists a few\n  shops where food bought in the market may be brought in (translated): \"Follow the shop's rules\"; some ask for one\n  order (food or drink) per person, children included. (Source: Kyoto Nishiki Market shopping street,\n  https://www.kyoto-nishiki.or.jp/en/manner/ , read 2 Dec 2026). A market house rule, not an ordinance.",
+"u": [
+"https://www.kyoto-nishiki.or.jp/en/manner/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Nishiki Market and its manners",
+"x": "- History page: \"Nishiki Market is often referred to as 'Kyoto's kitchen.' It has Kyoto vegetables, freshwater fish from\n  Lake Biwa, hamo (pike conger), guji (tilefish), sasa flounder, yuba (soy milk skin), fu (wheat gluten cake), and more.\"\n  Ingredients \"used not only in Kyoto's traditional high-end restaurants, but also in Kyoto's home cooking, known as\n  obanzai, are gathered here.\" \"Asking the people working in the stores for their expert opinions and knowledge on how to\n  eat certain foods is also part of the fun.\" \"At the end of the year and during the New Year's holidays, the market is\n  crowded with so many people that it is an effort to move forward.\" Official records date the market to 1615. Size:\n  \"Nishiki-koji Street, with a street width ranging from 3.3 to 5 meters, stretches approximately 390 meters from east to\n  west\". (Source: Kyoto Nishiki Market shopping street, https://www.kyoto-nishiki.or.jp/en/about/ , read 2 Dec 2026)",
+"u": [
+"https://www.kyoto-nishiki.or.jp/en/about/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Kyoto: Nishiki Market and its manners",
+"x": "- Access page: \"Approx. 3 minutes walk from Shijo Station on the Subway Karasuma Line\", \"Approx. 3 minutes walk from\n  Karasuma Station on Hankyu Kyoto Line\", \"Approx. 4 minutes walk from Kyoto Kawaramachi Station on Hankyu Kyoto Line\";\n  from Kyoto Station, City Bus No. 5 to Shijo Takakura, about 2 minutes' walk. Association phone 075-211-3882. (Source:\n  Kyoto Nishiki Market shopping street, https://www.kyoto-nishiki.or.jp/en/access/ , read 2 Dec 2026)\n- Hours: the market's site gives no market-wide opening hours or closed days; shops set their own (the few shop hours\n  on the manners page differ, and several say \"irregular holidays\"). The parking page's \"Closed from January 1 to\n  January 3\" is for the car park, not the market.",
+"u": [
+"https://www.kyoto-nishiki.or.jp/en/access/"
+]
+},
+{
+"t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Eating out: where the other rules are",
+"x": "- Eating while walking elsewhere, the otoshi cover charge at izakaya, tipping, queues and chopsticks:\n  `etiquette-sources.md` (sections on eating and drinking), used by the article /blog/japan-etiquette.",
+"u": []
+},
+{
 "t": "sapporo daytrips > Day trips from Sapporo by train + ski buses from New Chitose Airport: sources and facts",
 "x": "Research for the Sapporo Station Pocket Guide (\"Day trips from Sapporo by train\") and the New Chitose Airport (CTS) guide (ski buses).\nNo prices are carried over on purpose (they go stale; the blocks carry them).\nLocal copies of the pages, PDFs and timetable JSON are in `dl/` next to this file (file names in brackets).",
 "u": []

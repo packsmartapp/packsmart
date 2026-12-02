@@ -34,6 +34,9 @@ Partner blocks, light (owner, 2 Dec 2026): a tours box after the shrines and ons
 ceremony" (placement gyg-japan-etiquette, cmp ps-japan-etiquette-gyg) and a row of two searches under it (placement
 gyg-japan-etiquette-picks, cmp ps-japan-etiquette-1 and -2); the eSIM tiles copied from the Japan guide (placement
 airalo-japan-etiquette). No Klook, car rental, luggage storage, transfer or Shinkansen box. SafetyWing from w64.
+Added 2 Dec 2026: one quiet food tours row at the end of "Eating and drinking", after its sources line (tools/arigato_row.py
+row(), as w107's "More evening tours"; placement arigato-japan-etiquette, Sub ID japan-etiquette): a Tokyo, a Kyoto and an
+Osaka food tour, labels in our words, "(partner link)", rel="nofollow noopener sponsored".
 
 Hero: a drawn genkan, a doorway with shoes left neatly on the floor (tools/hero_scene.py, kind "genkan"). The blog card
 image public/images/japan-etiquette-card-680.webp is drawn here with Pillow (title and a pair of shoes on a step); an
@@ -589,7 +592,12 @@ EATING = """<h2 id="eating">Eating and drinking</h2>
 <li>No law bans it across Japan, but it is &ldquo;generally considered bad manners in Japan to eat while walking&rdquo; (Kanazawa City Tourism Association). Ask the shop where you can eat what you bought.</li>
 <li>Kyoto&rsquo;s Nishiki Market asks you to eat &ldquo;in front of or inside the shop where you bought it&rdquo;. Tokyo&rsquo;s handbook asks you not to eat or drink in galleries and museums, or on paths leading to shrines and temples.</li>
 </ul>
-""".replace("__SRCQ__", SRCQ) + sources(["jnto_manners", "jnto_food", "gourmet", "tmg", "jnto_laws", "shibuya", "jnto_tip", "jnto_faq", "osaka", "gotokyo", "kanazawa", "nishiki"])
+""".replace("__SRCQ__", SRCQ) + sources(["jnto_manners", "jnto_food", "gourmet", "tmg", "jnto_laws", "shibuya", "jnto_tip", "jnto_faq", "osaka", "gotokyo", "kanazawa", "nishiki"]) + (
+    # one quiet food tours row at the end of the section (2 Dec 2026), the same helper as w107's "More evening tours"
+    "\n" + __import__("arigato_row").row("arigato-" + SLUG, "Food tours with a local guide",
+                                         [("Tokyo street food tour", "shibuya-street-food"),
+                                          ("Kyoto Gion evening food tour", "kyoto-gion-night-tour"),
+                                          ("Osaka Dotonbori food tour", "osaka-dontonbori-day-tour")]) + "\n")
 
 SHRINES = """<h2 id="shrines">Shrines and temples</h2>
 <h3>At a shrine</h3>
@@ -963,14 +971,14 @@ if re.search(r"__[A-Z][A-Z_]+__", page):
     die("placeholder left in the page: %r" % re.search(r"__[A-Z][A-Z_]+__", page).group(0))
 # no outbound links except partner links (D59): every <a href="http..."> in the body must be a partner link
 for _h in re.findall(r'<a [^>]*href="(https?://[^"]+)"', BODY):
-    if not re.match(r"https?://(www\.)?(packsmartapp\.com|getyourguide\.com|[a-z.]*airalo[a-z.]*|[a-z.]*tpx\.li|[a-z.]*tpo\.lu|wa\.me|api\.whatsapp\.com|twitter\.com|x\.com|www\.facebook\.com|facebook\.com|www\.linkedin\.com|pinterest\.com|www\.pinterest\.com)", html.unescape(_h)):
+    if not re.match(r"https?://(www\.)?(packsmartapp\.com|getyourguide\.com|[a-z.]*airalo[a-z.]*|[a-z.]*tpx\.li|[a-z.]*tpo\.lu|tours\.arigatojapan\.co\.jp|wa\.me|api\.whatsapp\.com|twitter\.com|x\.com|www\.facebook\.com|facebook\.com|www\.linkedin\.com|pinterest\.com|www\.pinterest\.com)", html.unescape(_h)):
         die("outbound link that is not a partner link: " + _h[:120])
 # every partner link on the page sends the referrer and is labelled sponsored (w72 checks this too)
-for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.com|getyourguide\.com|[a-z.]*airalo|airalo\.tpx\.li|[a-z.]*tpx\.li|[a-z.]*tpo\.lu)[^"]*"[^>]*>', page):
+for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.com|getyourguide\.com|tours\.arigatojapan\.co\.jp|[a-z.]*airalo|airalo\.tpx\.li|[a-z.]*tpx\.li|[a-z.]*tpo\.lu)[^"]*"[^>]*>', page):
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("gyg-japan-etiquette", "gyg-japan-etiquette-picks", "airalo-japan-etiquette"):
+for _pid in ("gyg-japan-etiquette", "gyg-japan-etiquette-picks", "airalo-japan-etiquette", "arigato-japan-etiquette"):
     if page.count('data-ps-placement="%s"' % _pid) != 1:
         die("placement %s not on the page exactly once" % _pid)
 # light on partners (owner, 2 Dec 2026): none of these on this page
