@@ -294,6 +294,7 @@ const CASES = [
   ['How do I get Ghibli Park tickets?', 'nagoya', /on the 10th at 2 p\.m\.|Advanced reservation specific to the date/],
   ['How do I get from Centrair Airport to Nagoya Station?', 'nagoya', /29 minutes|approx\. 30 minutes/],
   ['Is there a bus from Centrair airport to Nagoya Station?', 'nagoya', /Late\s+night\/early|All bus\s+services are suspended/],
+  ['Which terminal does Jeju Air use at Centrair?', 'nagoya', /Jeju Air \(7C, Terminal 2/],
   ['How do I get to Terminal 2 at Centrair?', 'nagoya', /FLIGHT\s+OF DREAMS|near P3 & P4/],
   ['How much is a taxi from Centrair to Nagoya Station?', 'nagoya', /16,000\s+yen/],
   ['Where are the ATMs at Centrair airport?', 'nagoya', /AEON Bank \(2F Arrival Lobby\)|Seven Bank \(2F|2F Arrival Lobby \(Seven Bank/],

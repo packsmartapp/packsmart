@@ -194,7 +194,15 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   "Terminal 1 bus drop-off zone is located on the 1st floor. For departing customers please proceed to Terminal 2 via
   Centrair Garden." High-Speed Boat tab: "It is a 10-minutes walk from the high-speed boat platform via the P1 parking lot
   passage." (Source: Chubu Centrair International Airport, Getting to T2, read 2 Dec 2026 via the owner's screenshots)
-- Still not read: which airlines fly from Terminal 2; the arrival procedure pages; the bus timetables.
+- Which airlines use Terminal 2 at Centrair: Centrair's airline list (owner's screenshots, 2 Dec 2026) shows Terminal 2
+  check-in for four airlines, all international: Cebu Pacific Air (5J, Terminal 2 Counter B), Jeju Air (7C, Terminal 2
+  Counter A), Spring Airlines (9C, Terminal 2 Counter B), Tigerair Taiwan (IT, Terminal 2 Counter B). Every other airline
+  shown checks in at Terminal 1, including Peach (international Counter C, domestic Counter M), Jetstar Japan (domestic,
+  Counter O), SPRING JAPAN (domestic, Counter O), ANA, JAL, Korean Air, Cathay Pacific, Singapore Airlines, Thai
+  Airways, VietJet Air (Counter A), Vietnam Airlines and the Chinese airlines. Not visible on the screenshots: Batik Air
+  Malaysia, British Airways (codeshare), Hong Kong Airlines and Hong Kong Express Airways. (Source: Chubu Centrair
+  International Airport, Airline Information, read 2 Dec 2026 via the owner's screenshots)
+- Still not read: the arrival procedure pages; the bus timetables.
 
 ## Centrair airport: ATMs, currency exchange, lockers and bags (Centrair floor guide, via the owner's screenshots, read 2 Dec 2026)
 - ATMs at Centrair airport: 2F Arrival Lobby (Seven Bank, AEON Bank), 2F Access Plaza (E-Net ATM in the FamilyMart,
