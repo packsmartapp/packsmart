@@ -20,11 +20,13 @@ def transfer_box(pid, heading, widget_src):
     return (
         '<div data-ps-placement="%s" class="ps-transfer" style="max-width:800px;margin:24px auto;padding:22px 24px;background:#f0faf7;'
         'border:1px solid #cdeee5;border-left:4px solid #00C9A7;border-radius:12px;text-align:center;">\n'
-        '<style>.ps-transfer .ps-tr-widget{background:#fff;border:1px solid #cdeee5;border-radius:12px;padding:14px 12px;min-height:64px;'
-        'text-align:left;overflow:hidden}.ps-transfer .ps-tr-widget *{max-width:100%%;box-sizing:border-box}'
+        '<style>'
+        # the widget draws a 335 px iframe with about 54 px of empty space above its form and 45 px below; crop it to the form
+        '.ps-transfer .ps-tr-widget{background:#fff;border:1px solid #cdeee5;border-radius:12px;height:258px;overflow:hidden;text-align:left}'
+        '.ps-transfer .ps-tr-widget > *{margin-top:-46px!important}.ps-transfer .ps-tr-widget *{max-width:100%%;box-sizing:border-box}'
         '.ps-transfer .ps-tr-img img{display:block;width:100%%;height:180px;object-fit:cover;object-position:center 35%%;border-radius:10px;margin:0 0 14px}'
-        '@media(min-width:760px){.ps-transfer .ps-tr-grid{display:grid;grid-template-columns:38%% 1fr;gap:20px;align-items:center}'
-        '.ps-transfer .ps-tr-img img{height:100%%;min-height:260px;max-height:320px;margin:0}}</style>\n'
+        '@media(min-width:760px){.ps-transfer .ps-tr-grid{display:grid;grid-template-columns:44%% 1fr;gap:20px;align-items:center;text-align:center}'
+        '.ps-transfer .ps-tr-img img{height:auto;margin:0}}</style>\n'
         '<h3 style="margin:0 0 16px 0;color:#0f0f23;font-size:1.3rem;line-height:1.3;">%s</h3>\n'
         '<div class="ps-tr-grid"><div class="ps-tr-img"><picture><source type="image/webp" srcset="/images/airport-transfer-arrival-3-680.webp 680w, /images/airport-transfer-arrival-3.webp 1360w" '
         'sizes="(max-width: 800px) 90vw, 690px"><img src="/images/airport-transfer-arrival-3.jpg" width="1360" height="855" loading="lazy" '
