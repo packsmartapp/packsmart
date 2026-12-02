@@ -6,7 +6,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 
 **What it is:** a free travel-prep site for a global audience. Readers get destination guides, packing lists, itineraries and visa and cost information, plus offline "Pocket Guides" for airports and stations in Japan.
 
-**How it earns:** affiliate commissions on partner links (insurance, eSIM, airport transfers, car rental, luggage storage, tours). There are no accounts, no ads and no paid tier in use.
+**How it earns:** affiliate commissions on partner links (insurance, eSIM, airport transfers, car rental, luggage storage, tours). There are no accounts, no ads and no paid tier in use. Readers who want to can also buy Packy a coffee on our own Ko-fi page (D61: a quiet thanks line in the Pocket Guides' Help tab, on the Japan hub and on About).
 
 **Who it is for**
 - First-time visitors planning a trip abroad (the main reader).
@@ -106,7 +106,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 - Emergency block labels are exact: "Emergency, anywhere in Japan (free, 24 hours)" for 119 and 110; "At X only (not for emergencies)" for the airport number.
 - Narita and Haneda have an "I'm connecting" sheet that follows each airport's official connection pages and a line pointing to the other airports.
 - Each guide shows its "checked" date and links to the official source pages.
-- Partner links are labelled "(partner link)" with `rel="nofollow noopener sponsored"`; there is no sponsor and no other monetisation inside the guide.
+- Partner links are labelled "(partner link)" with `rel="nofollow noopener sponsored"`; there is no sponsor inside the guide; the only other line is the quiet "Found this useful? ☕ Buy Packy a coffee" at the end of the Help tab, shown only online (D61, w119).
 **Open:** Kansai connecting sheet (optional, needs Kansai's own connection pages first); native check of the Japanese phrases.
 
 ### F10 Install and offline flow (Built; real-device checks in progress)

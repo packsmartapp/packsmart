@@ -13,6 +13,7 @@ KEEP (never touched):
     file, so the two stay in step), any *.tpx.li / *.tpo.lu short link, tp.media, *.safetywing.com;
   - share buttons: wa.me, api.whatsapp.com, twitter.com/x.com intent, facebook.com/sharer, linkedin.com/sharing,
     pinterest.com/pin/create;
+  - our own Ko-fi page, ko-fi.com/packsmartapp (exactly that path, with or without ?src=; D61, 2 Dec 2026, w119);
   - photo licence credits the licence requires: commons.wikimedia.org file pages and creativecommons.org licence
     pages (CC BY / CC BY-SA attribution);
   - the legal pages, left as they are: privacy-policy, terms, affiliate-disclosure, about, contact;
@@ -60,6 +61,7 @@ if not PARTNER_DOMAINS:
     die("DOMAIN_TO_PARTNER not found in tools/w67_disclosure_partners.py")
 OWN = {"packsmartapp.com", "www.packsmartapp.com", "book.packsmartapp.com"}
 LICENCE = {"commons.wikimedia.org", "creativecommons.org"}
+OWN_PAGES = {"ko-fi.com", "www.ko-fi.com"}   # only ko-fi.com/packsmartapp, our own Ko-fi page (D61, 2 Dec 2026)
 SHARE = [("wa.me", ""), ("api.whatsapp.com", ""), ("twitter.com", "/intent/"), ("x.com", "/intent/"),
          ("www.facebook.com", "/sharer"), ("facebook.com", "/sharer"), ("www.linkedin.com", "/sharing/"),
          ("linkedin.com", "/sharing/"), ("pinterest.com", "/pin/create"), ("www.pinterest.com", "/pin/create")]
@@ -82,6 +84,8 @@ def kind(url):
             return "share"
     if host in LICENCE:
         return "licence"
+    if host in OWN_PAGES and re.match(r"/packsmartapp(?:[?#]|$)", path):
+        return "own"   # our own Ko-fi page, exactly this path (D61)
     return None
 
 
