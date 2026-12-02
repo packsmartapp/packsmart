@@ -38,6 +38,9 @@ const GUIDES = [
   // 1 Dec 2026 (w113): Dazaifu before the Hakata Station guide, so "Hakata to Dazaifu" questions get it; place words only (no bare
   // 'shrine', 'museum', 'bus' or 'tenjin'); guideFor() also sends any question naming Dazaifu here (Tenjin and Nishitetsu are Hakata words)
   ['Dazaifu day trip guide', '/blog/dazaifu', 'dazaifu tenmangu futsukaichi tabito kamado komyozenji kanzeonji'],
+  // 2 Dec 2026 (w114): Kumamoto before the Hakata Station guide, so "Hakata to Kumamoto" questions get it; place words only (no bare
+  // 'castle', 'garden', 'tram' or 'volcano'); guideFor() also sends any question naming Kumamoto or Aso here (Kumamoto is also a Hakata word)
+  ['Kumamoto day trip guide', '/blog/kumamoto', 'kumamoto aso kusasenri suizenji josaien sakuranobaba kumamon shiromegurin'],
   ['Hakata Station guide', '/blog/hakata-station-guide', 'hakata fukuoka tenjin chikushi hayakaken nishitetsu kyushu kumamoto kagoshima'],
   // 1 Dec 2026 (w112): Hakuba before Shirakawa-go and Kanazawa, so "Kanazawa to Hakuba" questions get it; place words only (no bare 'ski', 'bus' or 'nagano')
   ['Hakuba guide', '/blog/hakuba', 'hakuba happo happo-one goryu tsugaike iwatake cortina hakuba47 alpico'],
@@ -95,6 +98,7 @@ function search(q, n, topicWords) {
   const cityPass = /day pass|subway|metro|\btram|\bbus pass/.test(qLow);
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
+  if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));   // 2 Dec 2026 (w114): "how long is the Shinkansen" = the notes' "Journey times"
   const routeWords = base.concat(...base.map(w => ALIAS[w] || []));
   const scored = KB.map((p, i) => {
     let s = 0;
@@ -106,6 +110,7 @@ function search(q, n, topicWords) {
     if (LIVINGQ.test(qLow) && KB[i].t.startsWith('japan cost of living') && s > 0) s += 5;   // 1 Dec 2026: living costs, rent, wages, residents' insurance   // cost questions: prefer the official price sheet
     if (NOSHEET.test(qLow) && /^(beppu|nagasaki|hiroshima|hiroshima peace|shirakawago|hakuba|dazaifu) >/.test(KB[i].t) && s > 0) s += 4;
     if (/new year|hatsumode|new year'?s eve|31 dec/.test(qLow) && /new year|hatsumode/i.test(KB[i].t) && s > 0) s += 4;   // 1 Dec 2026 (w113): a New Year question gets the pieces headed New Year (Dazaifu's access pieces carry "dazaifu-tenmangu" in their links)
+    if (/kumamoto|\baso\b|kusasenri|suizenji|shiromegurin|josaien/.test(qLow) && KB[i].t.startsWith('kumamoto >') && s > 0) s += 3;   // 2 Dec 2026 (w114): a Kumamoto question gets the Kumamoto note before the general JR Pass and Hakata pieces
     if (/\batms?\b|withdraw|take (out )?money|take cash/.test(qLow) && /\bATMs?\b/.test(KB[i].x) && s > 0) s += 2;   // 1 Dec 2026: cash machine questions get the pieces that name ATMs
     if (/cover charge|seat charge|table charge|otoshi|entry fee/.test(qLow) && /admission fee|otōshi|table charge|seat fee/.test(KB[i].x) && s > 0) s += 3;   // 1 Dec 2026: bar charges (Golden Gai, Omoide Yokocho)   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
     if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
@@ -211,6 +216,7 @@ const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hir
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
   if (/dazaifu|tenmangu|futsukaichi|tabito/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/dazaifu');   // 1 Dec 2026 (w113): "Tenjin to Dazaifu by Nishitetsu" would score Hakata higher
+  if (/kumamoto|\baso\b|aso-|kusasenri|suizenji|josaien|sakura-?no-?baba|kumamon|shiromegurin/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/kumamoto');   // 2 Dec 2026 (w114): "Hakata to Kumamoto" would score Hakata higher
   const qs = new Set(words(q));
   let best = GUIDES.find(g => g[0] === TOPIC_GUIDE[topic]) || GUIDES[GUIDES.length - 1], bs = 0;
   // place names count three times as much as generic words, so "airport bus ... Narita" goes to Narita, not New Chitose

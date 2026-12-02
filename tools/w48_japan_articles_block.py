@@ -138,6 +138,9 @@ ARTICLES = {
     # 1 Dec 2026 (w113): Dazaifu day trip; the card sits after getting there, before arriving at Dazaifu Station
     "dazaifu": ("dazaifu", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
                 "before", '<h2 id="arriving">'),
+    # 2 Dec 2026 (w114): Kumamoto day trip; the card sits after the Shinkansen section, before Kumamoto Station
+    "kumamoto": ("kumamoto", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
+                 "before", '<h2 id="station">'),
 }
 
 CSS = """<style id="pga-css">

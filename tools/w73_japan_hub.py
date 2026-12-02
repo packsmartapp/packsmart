@@ -864,6 +864,7 @@ BEYOND = [("station", "hiroshima", "広島", "", "hiroshima-station-guide", "Hir
           ("station", "hakata", "博多", "", "hakata-station-guide", "Hakata Station", "How do I get from Fukuoka Airport to Hakata Station?"),
           ("article", "yatai", "屋台", "In Fukuoka, by subway from Hakata", "fukuoka-yatai", "Fukuoka yatai", "How do I know which yatai are open tonight?"),
           ("article", "dazaifu", "太宰府", "From Hakata, about 40 min by bus", "dazaifu", "Dazaifu Day Trip", "How do I get from Hakata to Dazaifu?"),
+          ("article", "kumamoto", "熊本", "From Hakata, about 33 min by Shinkansen", "kumamoto", "Kumamoto Day Trip", "Is Kumamoto Castle open?"),   # 2 Dec 2026 (w114)
           ("article", "nagasaki", "長崎", "From Hakata, about 1 h 25 by train", "nagasaki-day-trip", "Nagasaki Day Trip", "How do I get from Fukuoka to Nagasaki?"),
           ("onsen", "beppu", "別府", "From Hakata, about 2 hours by train", "beppu-hells", "Beppu Hells", "How do I get from Beppu Station to the hells?")]
 # articles without a Pocket Guide: no checked date to read from a guide, so the article's own check date
@@ -881,6 +882,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                             "checked": "1 DEC<br>2026", "top": "リフト券</span> · Lift ticket", "stub": "雪山</span> · SNOW", "note": "Buses, passes<br>Snow safety", "ask": "Hakuba"},
                  "dazaifu": {"name": "Dazaifu", "blurb": "Dazaifu Tenmangu by train from Tenjin or the Tabito bus from Hakata: fares, last trains back, the museums and New Year 2026/27.",
                              "checked": "1 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "天満宮</span> · SHRINE", "note": "Train, bus<br>Shrine, New Year", "ask": "Dazaifu"},
+                 "kumamoto": {"name": "Kumamoto", "blurb": "The Shinkansen from Hakata, the trams and loop bus, Kumamoto Castle, Suizenji and Mount Aso, with what reopened after the July 2026 earthquake.",
+                              "checked": "1 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "城</span> · CASTLE", "note": "Shinkansen, tram<br>Castle, Aso", "ask": "Kumamoto"},
                  "nagasaki": {"name": "Nagasaki", "blurb": "The Peace Park and museum, Glover Garden, Gunkanjima tours and the night view, by tram.",
                               "checked": "30 NOV<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "路面電車</span> · TRAM", "note": "Train, tram<br>Sights, Gunkanjima", "ask": "Nagasaki"}}
 # New Year in Japan 2026/27 (owner, 1 Dec 2026): facts only from docs/research/new-year-sources.md (official sources,
@@ -963,7 +966,7 @@ def beyond_html():
                    % (top, kanji, g["name"], serves, g["blurb"], q, label, slug, guide, stamp_of(key), stub, key, key, g["name"]))
     return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
             '<h2 id="jpByT">Beyond the Golden Route</h2>'
-            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
+            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Kumamoto, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
             '<p class="jp-esim-line">🧾 Going west? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
 

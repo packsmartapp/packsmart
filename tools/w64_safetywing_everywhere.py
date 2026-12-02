@@ -39,6 +39,7 @@ TARGETS = [
     "shirakawa-go",   # 1 Dec 2026 (w110)
     "hakuba",   # 1 Dec 2026 (w112)
     "dazaifu",   # 1 Dec 2026 (w113)
+    "kumamoto",   # 2 Dec 2026 (w114)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]

@@ -741,7 +741,7 @@ BODY = "\n\n".join([
     COSTS,
     SAVE_BOX,
     '<div class="tip-box">\n    <strong>Planning more of Kyushu?</strong> Our <a href="/blog/beppu-hells">Beppu Hells guide</a> has the hot springs on the other side of the island, '
-    'and our <a href="/blog/osaka-to-fukuoka">Osaka to Fukuoka guide</a> the Shinkansen to Hakata.\n</div>',
+    'and our <a href="/blog/osaka-to-fukuoka">Osaka to Fukuoka guide</a> the Shinkansen to Hakata. Closer to Hakata, our <a href="/blog/kumamoto">Kumamoto day trip guide</a> has the castle, the trams and Mount Aso.\n</div>',
     share,
     faq_html(),
     CTA,

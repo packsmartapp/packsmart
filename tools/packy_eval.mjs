@@ -253,6 +253,17 @@ const CASES = [
   ['What are the opening hours of the Kyushu National Museum?', '', /09:30-17:00/],
   ['What are Komyozenji\'s opening hours?', '', /Komyozenji|Kōmyōzenji/],
   ['How do I get to Kamado Shrine from Dazaifu Station?', '', /Uchiyama \(Kamado Shrine\)|Mahoroba/],
+  // 2 Dec 2026: Kumamoto (w114, docs/research/kumamoto-sources.md); the article's opening questions first (topic fukuoka, starters kumamoto)
+  ['How long is the Shinkansen from Hakata to Kumamoto?', 'fukuoka', /Mizuho \(fewest stops\): 32 to 36 min|Approx\. 33 min/],
+  ['Can I see the Aso crater now?', 'fukuoka', /cannot view the crater|the crater cannot be viewed|within 1km from the crater is off-limits/],
+  ['Is Kumamoto Castle open?', 'fukuoka', /9:00 am to 5:00 pm/],
+  ['Does the Japan Rail Pass cover the Mizuho to Kumamoto?', '', /2,890 yen/],
+  ['What time is the last train from Kumamoto back to Hakata?', '', /Tsubame 340, Kumamoto 22:34/],
+  ['Can I use Suica on the Kumamoto Shiromegurin bus?', '', /Suica・nimoca|Suica works on the tram but not/],
+  ['How much is the Kumamoto tram day pass?', '', /Adult Ticket 700 yen/],
+  ['Who must not go near the Aso crater because of the volcanic gas?', '', /people with asthma/],
+  ['How do I get from Kumamoto to Mount Aso by train?', '', /Kyushu Odan Tokkyu|九州横断特急/],
+  ['Is it OK to visit Kumamoto after the 2026 earthquake?', '', /all visitors, wherever they live|居住地を問わず/],
   // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
   ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
   ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],
