@@ -883,13 +883,14 @@ def pickups_block(pid, heading, local):
     return b[:k] + h3 + b[k:]
 
 
-# the private transfer line (owner, 2 Dec 2026): the first transfer partner does not serve Hiroshima, so a quiet line for
-# the second one, whose own page lists Hiroshima Airport (HIJ) to Hiroshima (about 1 h 20 min, checked by the owner).
-# Short link made through the Travelpayouts links API with this page's Sub ID (registered in tools/tp_subid_links.json).
-TRANSFER_LINE = ('<p data-ps-placement="kiwitaxi-hiroshima-station" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;'
-                 'border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">&#128661; Arriving late, or travelling with family and a lot of luggage? '
-                 '<a href="https://kiwitaxi.tpo.lu/FScnG3Z7" target="_blank" rel="nofollow noopener sponsored" style="color:#00C9A7;text-decoration:underline;">'
-                 'Book a private transfer from Hiroshima Airport to your hotel</a> (partner link). It costs far more than the limousine bus; book it before you fly.</p>')
+# the private transfer box (owner, 2 Dec 2026): the first transfer partner does not serve Hiroshima, so the second one's
+# search widget (the owner's code, Sub ID hiroshima-station-guide; "to" set to Hiroshima, not "Your hotel", so the search
+# lands on the route the owner checked: Hiroshima Airport (HIJ) to Hiroshima, about 1 h 20 min) in the same frame as the
+# other Japan pages' transfer boxes (tools/transfer_box.py).
+from transfer_box import transfer_box
+TRANSFER_LINE = transfer_box("kiwitaxi-hiroshima-station", "Your Driver at Hiroshima Airport, to Your Hiroshima Hotel",
+    "https://tpwdg.com/content?currency=USD&amp;trs=508747&amp;shmarker=711400.hiroshima-station-guide&amp;language=en&amp;from=Hiroshima%20airport"
+    "&amp;to=Hiroshima&amp;theme=4&amp;powered_by=false&amp;campaign_id=1&amp;promo_id=1486")
 
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
