@@ -627,7 +627,8 @@
  [data-ps-placement^="discovercars-"]>p:nth-of-type(3){grid-column:1;grid-row:6}
  [data-ps-placement^="discovercars-"]>p:nth-of-type(4){grid-column:1/-1;grid-row:9;margin:14px 0 0!important}
  [data-ps-placement^="discovercars-"]>.ps-dc-chips{grid-column:2;grid-row:2}
- [data-ps-placement^="discovercars-"]>.ps-dc-mount{grid-column:2;grid-row:3/9;margin-top:6px}}
+ [data-ps-placement^="discovercars-"]>.ps-dc-mount{grid-column:2;grid-row:3/9;margin-top:6px}
+ [data-ps-placement^="discovercars-"]:not(:has(>.ps-dc-chips))>.ps-dc-mount{grid-row:2/9;margin-top:0}}
 /* wide screens: the travel-insurance box in two columns (owner, 25 Nov): heading, text, button and the Complete card on the
    left, the price calculator on the right, so the box is much shorter, and as wide as the text panel above it (it ran
    edge to edge); browsers without :has() keep the stacked box */
