@@ -15,6 +15,9 @@ out). Partner-run tours (ramen tours, Underground Tokyo) are excluded from the p
   osaka-station-guide      Airport transfer and car rental            Umeda craft beer and bar hopping (evening)
   osaka-travel-guide       What to eat                                Shinsekai street food (evening); Dotonbori (daytime); Absolute Osaka food tour
 
+Added 2 Dec 2026 (owner): photo boxes on the Narita guide (Yanaka and Asakusa, before "Narita or Haneda?") and the
+Haneda guide (Tsukiji and Shinbashi, before "Haneda or Narita?"), and the Find-tab line in the Narita and Haneda Pocket Guides.
+
 A row goes right before the heading of the section that follows. Placement ids "arigato-<page>". Idempotent (a row
 already there is left as it is) and asserting (aborts without writing if a heading is missing or not unique).
 Run after the page generators and w93, before w97 and w72:  python3 tools/w105_arigato_food_tours.py
@@ -49,6 +52,10 @@ PAGES = [
     ("osaka-station-guide", "Leaving Osaka by train", "Food and drink tours from Umeda", [], UMEDA_CARDS),
     ("osaka-travel-guide", "Getting to and around Osaka", "Eat Osaka with a guide",
      [("Absolute Osaka food tour (evening)", "osaka-night-tour")], OSAKA_CARDS),
+    # the two Tokyo airports (owner, 2 Dec 2026: "the Tokyo food tours with Arigato"): the tours near where each
+    # airport's trains arrive (Narita: Ueno and Asakusa; Haneda: Hamamatsucho, next to Shinbashi), before the airport comparison
+    ("narita-airport-guide", "Narita or Haneda?", "Food tours near Ueno and Asakusa", [], UENO_CARDS),
+    ("haneda-airport-guide", "Haneda or Narita?", "Food tours near Shinbashi and Tsukiji", [], TOKYO_ST_CARDS),
     ("kansai-airport-guide", "Sending your suitcase to your hotel", "Food tours in Osaka and Kyoto",
      [("Dotonbori food tour (daytime)", "osaka-dontonbori-day-tour"), ("Shinsekai street food (evening)", "osaka-shinsekai-evening"),
       ("Gion and kaiseki, Kyoto (evening)", "kyoto-gion-night-tour")], None),
@@ -62,6 +69,8 @@ POCKETS = [
     ("tokyo-pocket", [("Tsukiji breakfast", "tsukiji-breakfast-tour"), ("Shinbashi evening", "shinbashi-tour")]),
     ("shinjuku-pocket", [("Golden Gai evening", "shinjuku-golden-gai-tour"), ("Shibuya evening", "shibuya-street-food")]),
     ("ueno-pocket", [("Yanaka daytime", "yanaka-food-tour"), ("Asakusa twilight", "asakusa-twilight")]),
+    ("narita-pocket", [("Yanaka daytime", "yanaka-food-tour"), ("Asakusa twilight", "asakusa-twilight")]),
+    ("haneda-pocket", [("Tsukiji breakfast", "tsukiji-breakfast-tour"), ("Shinbashi evening", "shinbashi-tour")]),
 ]
 
 
