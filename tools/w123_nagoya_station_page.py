@@ -497,7 +497,7 @@ QUICK = """<div class="ps-card" id="quick">
 </div>"""
 
 CENTRAIR = """<h2 id="centrair">Arriving from Chubu Centrair Airport</h2>
-<p><strong>Before the train:</strong> Centrair&rsquo;s floor guide lists ATMs in the 2F Arrival Lobby (Seven Bank, whose ATMs take cards issued abroad, and AEON Bank) and in the Access Plaza on the way to the trains (an E-Net ATM in the FamilyMart, 7:00&ndash;23:00, and MUFG Bank), left luggage on 2F and 3F, and a counter in the 2F Arrival Lobby that sends bags on. The trains below come from the railway companies. The train from the airport is <strong>Meitetsu</strong>; it arrives at <strong>Meitetsu Nagoya</strong>, on the Sakura-dori side of the JR station.</p>
+<p><strong>Before the train:</strong> Centrair&rsquo;s floor guide lists ATMs in the 2F Arrival Lobby (Seven Bank, whose ATMs take cards issued abroad, and AEON Bank) and in the Access Plaza on the way to the trains (an E-Net ATM in the FamilyMart, 7:00&ndash;23:00, and MUFG Bank), left luggage on 2F and 3F, and a counter in the 2F Arrival Lobby that sends bags on. <strong>Terminal 2</strong> is near the P3 and P4 car parks: from Terminal 1 and the station you walk through FLIGHT OF DREAMS. <strong>Buses:</strong> when we checked, the daytime bus to Nagoya Station and the bus to Kinjo-futo (LEGOLAND) were suspended; a late-night and early-flight bus runs to Nagoya Station&rsquo;s West Gate (about 55 minutes), and Meitetsu Buses run to Ghibli Park (about 85 minutes). A <strong>taxi</strong> to Nagoya Station takes about 50 minutes, from the pick-up zone by the Access Plaza. The trains below come from the railway companies. The train from the airport is <strong>Meitetsu</strong>; it arrives at <strong>Meitetsu Nagoya</strong>, on the Sakura-dori side of the JR station.</p>
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>From the airport to</th><th>μSKY limited express</th><th>Other trains</th></tr></thead>
 <tbody>
@@ -1885,8 +1885,8 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<ul class="pl"><li><b>Jingu-mae</b> (Atsuta Jingu): 21 / 29 min.</li>'
       +'<li><b>Kanayama</b> (for the Meiko Line to the aquarium): 24 / 32 min.</li>'
       +'<li><b>Inuyama</b> (Inuyama Castle): 57 / 84 min; the &mu;SKY for Shin-Unuma goes without a change.</li>'
-      +'<li><b>Ghibli Park:</b> the park lists a Meitetsu Bus from Centrair Terminal 1, by way of Fujigaoka.</li></ul>'
-      +src('Meitetsu and Ghibli Park')+more('#centrair');
+      +'<li><b>Ghibli Park:</b> a Meitetsu Bus from Centrair, about 85 min (Centrair&rsquo;s bus page).</li></ul>'
+      +src('Meitetsu and Centrair')+more('#centrair');
   }
   function cashAirHTML(){
     return '<p class="n2"><b>Cash at Centrair</b>, from the airport&rsquo;s own floor guide:</p>'
@@ -1903,6 +1903,28 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li><b>Coin lockers:</b> on 3F (by domestic security and by international departures) and on 4F.</li>'
       +'<li>Hours and prices are not on the floor guide: ask at the counter.</li></ul>'
       +src('Centrair floor guide');
+  }
+  function busAirHTML(){
+    return '<p class="n2"><b>Airport buses</b>, from Centrair&rsquo;s bus page (checked 2 December 2026):</p>'
+      +'<ul class="pl"><li><b>To Nagoya Station:</b> the daytime bus to the Meitetsu Bus Center was <b>suspended</b>. A <b>late-night and early-flight bus</b> runs to Nagoya Station West Gate (about 55 min). By day, take the train.</li>'
+      +'<li><b>Ghibli Park:</b> a Meitetsu Bus, about 85 min; <b>Fujigaoka</b> about 55 min.</li>'
+      +'<li><b>Sakae and Fushimi:</b> about 55 min.</li>'
+      +'<li><b>Kinjo-futo</b> (LEGOLAND, SCMaglev): the bus was <b>suspended</b>; take the train via Nagoya and the Aonami Line.</li>'
+      +'<li>Timetables and fares: on each bus company&rsquo;s own site.</li></ul>'
+      +src('Centrair');
+  }
+  function taxiAirHTML(){
+    return '<p class="n2"><b>Taxi</b> from Terminal 1:</p>'
+      +'<ul class="pl"><li>The pick-up zone is reached from the <b>Access Plaza</b>: take the passage from the arrivals lobby.</li>'
+      +'<li>About <b>50 min</b> to Nagoya Station, at many times the train fare: Centrair lists the fares by destination.</li></ul>'
+      +src('Centrair');
+  }
+  function t2HTML(){
+    return '<p class="n2"><b>Terminal 2</b> is near the P3 and P4 car parks, away from the station.</p>'
+      +'<ul class="pl"><li><b>From Terminal 1 and the train:</b> go through <b>FLIGHT OF DREAMS</b> to reach Terminal 2.</li>'
+      +'<li>You arrive at the 2nd-floor entrance of the Terminal 2 departures lobby.</li>'
+      +'<li>Leave extra time: check your airline&rsquo;s terminal before you set out.</li></ul>'
+      +src('Centrair');
   }
   function arriveHTML(){
     return '<ul class="pl"><li>Meitetsu Nagoya is on the <b>Sakura-dori side</b> of the JR station.</li>'
@@ -2060,7 +2082,7 @@ POCKET_HTML = """<!DOCTYPE html>
       b.addEventListener('click',function(){ openInfo(n[0],n[1],n[2](),b); }); box.appendChild(b);
     });
   }
-  addTiles('airTiles',[['\\uD83D\\uDE84','\\u03BCSKY to Nagoya',muskyHTML],['\\uD83D\\uDE86','Other trains',ltdHTML],['\\uD83D\\uDCB3','Pay by card',tapHTML],['\\uD83D\\uDCB4','Cash at the airport',cashAirHTML],['\\uD83E\\uDDF3','Bags and lockers',bagsAirHTML],['\\uD83D\\uDCCD','Other stops, Ghibli bus',airStopsHTML],['\\uD83D\\uDEAA','Arriving at Nagoya',arriveHTML]]);
+  addTiles('airTiles',[['\\uD83D\\uDE84','\\u03BCSKY to Nagoya',muskyHTML],['\\uD83D\\uDE86','Other trains',ltdHTML],['\\uD83D\\uDCB3','Pay by card',tapHTML],['\\uD83D\\uDCB4','Cash at the airport',cashAirHTML],['\\uD83E\\uDDF3','Bags and lockers',bagsAirHTML],['\\uD83D\\uDE8C','Airport buses',busAirHTML],['\\uD83D\\uDE95','Taxi',taxiAirHTML],['\\u2708\\uFE0F','Terminal 2',t2HTML],['\\uD83D\\uDCCD','Other stops, Ghibli bus',airStopsHTML],['\\uD83D\\uDEAA','Arriving at Nagoya',arriveHTML]]);
   addTiles('trainTiles',[['\\uD83D\\uDDFC','To Tokyo',tokyoHTML],['\\uD83D\\uDE85','Kyoto, Shin-Osaka',westHTML],['\\u26A0\\uFE0F','Nozomi peak days',peakHTML],['\\uD83C\\uDFAB','JR Pass and Nozomi',jrpHTML],['\\u23F0','Hida to Takayama',hidaHTML],['\\u26E9\\uFE0F','Kintetsu: Ise, Nara',kintetsuHTML],['\\uD83E\\uDDF3','Big suitcases',bigBagHTML],['\\uD83D\\uDD22','Tracks',tracksHTML]]);
   addTiles('sightTiles',[['\\uD83C\\uDF9F\\uFE0F','Ghibli Park tickets',ghibliTixHTML],['\\uD83C\\uDF3F','Ghibli Park: getting there',ghibliGoHTML],['\\uD83D\\uDCC5','Ghibli Park closed days',ghibliDaysHTML],['\\uD83E\\uDDF1','LEGOLAND Japan',legoHTML],['\\uD83D\\uDE84','SCMaglev museum',maglevHTML],['\\uD83D\\uDC2C','Aquarium',aquaHTML],['\\uD83D\\uDE97','Toyota museums',toyotaHTML],['\\uD83C\\uDFEF','Nagoya Castle',castleHTML],['\\u26E9\\uFE0F','Atsuta Jingu',atsutaHTML],['\\uD83C\\uDFEF','Inuyama Castle',inuyamaHTML],['\\uD83C\\uDF71','What to eat',foodHTML],['\\uD83D\\uDE8C','Buses, passes, IC cards',aroundHTML]]);
   /* tabs */

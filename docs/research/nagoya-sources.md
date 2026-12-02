@@ -121,7 +121,9 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   Class Car Ticket (μticket), https://www.meitetsu.co.jp/eng/train/Ticket/first_class/index.html , read 2 Dec 2026)
 
 ## Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)
-- Centrair's own access page could not be read (403, bot wall). Facts below come from the railway operator.
+- Centrair Airport to Nagoya Station by train: the Meitetsu μSKY limited express takes 29 minutes to Meitetsu Nagoya,
+  next to JR Nagoya Station (details below). Centrair's own pages block the sandbox; its bus, taxi, Terminal 2 and floor
+  guide facts were read from the owner's screenshots (the next two sections).
 - Meitetsu's diagram "From Central Japan International Airport" (read as an image, file dated 2026/03/12): to Meitetsu
   Nagoya (NH36) "980yen", "μSKY Ltd.Exp. 29 minutes / Limited Express 38 minutes"; to Kanayama (NH34) 910 yen, 24 / 32
   minutes; to Jingu-mae (NH33, for Atsuta Jingu) 830 yen, 21 / 29 minutes; to Inuyama (IY15) 1,510 yen, "μSKY Ltd.Exp.
@@ -150,6 +152,40 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   "『藤が丘』経由" (via Fujigaoka) to Expo 2005 Aichi Commemorative Park (Ghibli Park). No airport-to-Nagoya Station bus
   timetable was read. (Source: Ghibli Park, アクセス, https://ghibli-park.jp/access/ , read 2 Dec 2026)
 
+
+
+## Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)
+- Bus from Centrair airport to Nagoya Station: when checked, the daytime bus to Nagoya Station (Meitetsu Bus Center) was
+  suspended; a late-night/early-flight bus runs to Nagoya Station West Gate (55 min, Nagoya Bus). By day, take the
+  Meitetsu train. (Source: Centrair, Bus, as below)
+- Centrair's bus page (owner's screenshots, 2 Dec 2026): route map from "NGO Central Japan International Airport" with
+  stops Nagoya sta. West Gate (NW1), Sakae·Fushimi (NE2), Fujigaoka sta. (FJ1), Ai-Chikyuhaku Kinen Koen (GHIBLI PARK)
+  (FJ2), Toyota-shi sta. (TY1), Toyama (TK2) and Kanazawa (TK3), Kariya, Chiryu, Chita Handa, the Tomei expressway to
+  Hamamatsu and Kakegawa; "All suspended" on In-front-of Kuwana sta., Nagashima Onsen, Kinjofuto sta. and
+  Kintetsu-Yokkaichi. Table (Area / Transit Time / Fare / operator): "Nagoya sta.(Meitetsu Bus Center)" 1h25m, "*All bus
+  services are suspended."; "Sakae・Fushimi" 55m, 2,000 yen, Meitetsu Bus; "Fujigaoka" 55m, 1,800 yen, Meitetsu Bus;
+  "Aichi Commemorative Park(Ghibli Park)" 85m, 2,000 yen, Meitetsu Bus; "Kinjo-futo(To the LEGOLAND Japan Resort・SCMAGLEV
+  and Railway Park)" 40m, 1,000 yen, Mie Kotsu, "*All bus services are suspended."; "Nagoya sta. West Gate(Late
+  night/early flight)" 55m, 1,500 yen, Nagoya Bus. Timetables are on each operator's site (not read). (Source: Chubu
+  Centrair International Airport, Bus, read 2 Dec 2026 via the owner's screenshots)
+- Centrair's taxi page: a table of Destination / Transit Time / Fare: Nagoya Station 50 min, 16,000 yen; Sakae 45 min,
+  15,500 yen; Komaki 65 min, 21,000 yen; Ichinomiya 65 min, 22,000 yen; Handa 40 min, 6,000 yen; Kariya 45 min, 10,500
+  yen; Toyota 60 min, 21,000 yen; Okazaki 65 min, 22,000 yen; Toyohashi 90 min, 32,000 yen; Hamamatsu 115 min, 41,000
+  yen; Yokkaichi 65 min, 21,000 yen (whether these are fixed fares or estimates is not on the screenshot). Terminal 1:
+  "Taxi drop off is on the 1st floor"; "Taxi Pick-up Zone: You can reach the taxi pick-up zone from Access Plaza. Please
+  take the passage from the arrivals lobby to Access Plaza." (Source: Chubu Centrair International Airport, Taxi, read
+  2 Dec 2026 via the owner's screenshots)
+- Centrair's "Getting to T2" page: "Terminal 2 is located near P3 & P4 parking lots." From Terminal 1: "Go through FLIGHT
+  OF DREAMS" (step 1 on the map); by car, P3 "Take the connecting passage and head towards FLIGHT OF DREAMS", P4 "Head to
+  Terminal 2, 1st floor"; arrival point "the entrance to the 2nd floor of the departures lobby in Terminal 2". "P3 & P4
+  parking lots are located 250-300m away, about a 3-4-minute walk." Which airlines use Terminal 2 and the walking time
+  from the train station are not on the screenshots. (Source: Chubu Centrair International Airport, Getting to T2, read
+  2 Dec 2026 via the owner's screenshots)
+- Still not read: which airlines fly from Terminal 2; the walking time from Terminal 1 to Terminal 2; the bus timetables.
+
+## Centrair airport: ATMs, currency exchange, lockers and bags (Centrair floor guide, via the owner's screenshots, read 2 Dec 2026)
+- ATMs at Centrair airport: 2F Arrival Lobby (Seven Bank, AEON Bank), 2F Access Plaza (E-Net ATM in the FamilyMart,
+  7:00-23:00; MUFG Bank), 3F (MUFG Bank). (Source: Centrair floor guide, as below)
 - Centrair's own facility map (the airport's floor guide), read from the owner's screenshots on 2 Dec 2026 (centrair.jp
   blocks the sandbox). Bank, ATM and currency exchange: 2F: "[ATM] AEON Bank (2F Arrival Lobby)", "[ATM] Seven Bank (2F
   Arrival ..." (name cut off on the screenshot), "[ATM] E-Net ATM (Access Plaza)" "Available at FamilyMart: 7:00-23:00",
@@ -166,8 +202,6 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   spa on 4F; massage chairs on 3F; "Capsule Hotel TUBE Sq" on 1F. Hours of the counters and lockers, and prices, are not
   on the screenshots. (Source: Chubu Centrair International Airport, floor guide, read 2 Dec 2026 via the owner's
   screenshots)
-- Still not read: Centrair's access page (airport buses and taxis to Nagoya Station).
-
 ## Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)
 - Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as
   printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo
