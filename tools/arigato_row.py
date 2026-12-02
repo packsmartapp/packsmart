@@ -95,6 +95,7 @@ TOKYO_ST_CARDS = [("tsukiji-breakfast-tour", "/images/tokyo-tsukiji-kaisendon-80
 
 
 def box(pid, heading="Food and sake tours in Hiroshima", cards=None, credit="Photos: Arigato Travel."):
+    n3 = len(cards or CARDS) == 3   # three cards: three across on wide screens (2 Dec 2026, the etiquette article)
     # credit: the line under the cards; a box with one partner photo and one of our own drawings names each (2 Dec 2026)
     cards = "".join(
         '<a class="ar-c" href="%s" target="_blank" rel="nofollow noopener sponsored">'
@@ -113,6 +114,7 @@ def box(pid, heading="Food and sake tours in Hiroshima", cards=None, credit="Pho
             '.ar-d{font-size:.88rem;margin:0 12px 8px;line-height:1.45}'
             '.ar-go{margin:auto 12px 12px;font-weight:700;font-size:.88rem;color:#0f0f23}'
             '.ar-box .ar-cr{text-align:center;font-size:.78rem;color:#999;font-style:italic;margin:10px 0 0}'
-            '@media(max-width:600px){.ar-g{grid-template-columns:1fr}}</style>\n'
+            '.ar-g.ar-3{grid-template-columns:repeat(3,1fr);max-width:900px}'
+            '@media(max-width:600px){.ar-g,.ar-g.ar-3{grid-template-columns:1fr}}</style>\n'
             '<h3>%s</h3>\n<p class="ar-s">(partner links) Check what is included, and the meeting point, before you book.</p>\n'
-            '<div class="ar-g">%s</div>\n<p class="ar-cr">%s</p>\n</div>') % (pid, heading, cards, html.escape(credit))
+            '<div class="ar-g%s">%s</div>\n<p class="ar-cr">%s</p>\n</div>') % (pid, heading, " ar-3" if n3 else "", cards, html.escape(credit))

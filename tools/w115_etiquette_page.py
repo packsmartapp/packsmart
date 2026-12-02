@@ -35,7 +35,7 @@ ceremony" (placement gyg-japan-etiquette, cmp ps-japan-etiquette-gyg) and a row 
 gyg-japan-etiquette-picks, cmp ps-japan-etiquette-1 and -2); the eSIM tiles copied from the Japan guide (placement
 airalo-japan-etiquette). No Klook, car rental, luggage storage, transfer or Shinkansen box. SafetyWing from w64.
 Added 2 Dec 2026: one quiet food tours row at the end of "Eating and drinking", after its sources line (tools/arigato_row.py
-row(), as w107's "More evening tours"; placement arigato-japan-etiquette, Sub ID japan-etiquette): a Tokyo, a Kyoto and an
+box() with three photo cards (owner, 2 Dec 2026; was a row like w107's "More evening tours"); placement arigato-japan-etiquette, Sub ID japan-etiquette): a Tokyo, a Kyoto and an
 Osaka food tour, labels in our words, "(partner link)", rel="nofollow noopener sponsored".
 
 Hero: a drawn genkan, a doorway with shoes left neatly on the floor (tools/hero_scene.py, kind "genkan"). The blog card
@@ -594,10 +594,15 @@ EATING = """<h2 id="eating">Eating and drinking</h2>
 </ul>
 """.replace("__SRCQ__", SRCQ) + sources(["jnto_manners", "jnto_food", "gourmet", "tmg", "jnto_laws", "shibuya", "jnto_tip", "jnto_faq", "osaka", "gotokyo", "kanazawa", "nishiki"]) + (
     # one quiet food tours row at the end of the section (2 Dec 2026), the same helper as w107's "More evening tours"
-    "\n" + __import__("arigato_row").row("arigato-" + SLUG, "Food tours with a local guide",
-                                         [("Tokyo street food tour", "shibuya-street-food"),
-                                          ("Kyoto Gion evening food tour", "kyoto-gion-night-tour"),
-                                          ("Osaka Dotonbori food tour", "osaka-dontonbori-day-tour")]) + "\n")
+    # (owner, 2 Dec 2026) a three-card photo box instead of a link row: the partner's food photos (no faces), the same
+    # photos and alt text as on the station and city guides
+    "\n" + __import__("arigato_row").box("arigato-" + SLUG, "Food tours with a local guide", [
+        ("shibuya-street-food", "/images/tokyo-shibuya-okonomiyaki-800.webp", "Okonomiyaki with noodles, cut open on a hotplate",
+         "Tokyo: Shibuya food tour", "Evening, with a local guide: Shibuya's izakaya and street food"),
+        ("kyoto-gion-night-tour", "/images/kyoto-gion-sashimi-800.webp", "Sashimi on a bamboo mat with a shiso leaf and a small yellow chrysanthemum",
+         "Kyoto: Gion evening food tour", "Evening, with a local guide: Gion and a kaiseki-style dinner"),
+        ("osaka-dontonbori-day-tour", "/images/osaka-dotonbori-takoyaki-800.webp", "Takoyaki in a paper boat, held up beside the Dotonbori canal in Osaka",
+         "Osaka: Dotonbori food tour", "Daytime, with a local guide: Osaka street food by the canal")]) + "\n")
 
 SHRINES = """<h2 id="shrines">Shrines and temples</h2>
 <h3>At a shrine</h3>
@@ -964,6 +969,7 @@ for _w in ("must-see", "must see", "must-eat", "must eat", "hidden gem", "stunni
         die("hype or scolding word in the visible text: %r" % _w)
 # D47: no partner names in our own words (the partner links' own URLs are allowed)
 _words = re.sub(r'(href|src)="[^"]*"', "", _vis)
+_words = re.sub(r"Photos?: Arigato Travel\.", "", _words)   # the photo credit the partner asked for (a D47 exception)
 for _p in ("GetYourGuide", "Airalo", "Klook", "Arigato Travel", "Japan Bullet Train", "japan-bullettrain", "SafetyWing", "Welcome Pickups", "DiscoverCars"):
     if _p.lower() in re.sub(r"<[^>]+>", " ", _words).lower():
         die("partner name in our own words: " + _p)
