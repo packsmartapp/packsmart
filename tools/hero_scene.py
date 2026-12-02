@@ -14,7 +14,8 @@ farmhouses under snow with lit windows, kind "gassho-snow") and w111 (Takayama, 
 merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, kind "old-town-dusk") and w112 (Hakuba, 1 Dec 2026: the snowy Northern Alps at dusk
 with a ski run and lit lift towers, kind "alps-snow") and w113 (Dazaifu, 1 Dec 2026: the shrine's red arched bridge
 over a pond with plum blossom in front, kind "plum-shrine") and w114 (Kumamoto, 2 Dec 2026: the castle keep on its
-stone walls at dawn, quiet colours, Aso behind, kind "castle-dawn").
+stone walls at dawn, quiet colours, Aso behind, kind "castle-dawn") and w115 (Japanese etiquette, 2 Dec 2026: a house
+entrance with a lit shoji, a noren curtain and shoes left neatly on the floor, kind "genkan").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -442,10 +443,31 @@ def _castle_dawn():
     trees = '<path d="M-600 172 Q-300 150 0 166 Q200 150 340 168 L660 168 Q800 150 1000 166 Q1300 150 1800 172 V200 H-600Z" fill="#20283f"/>'
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#2a2f5f"/>' + sun + ridge + wall + keep + trees)
 
+def _genkan():
+    # Japanese etiquette (w115, 2 Dec 2026): a house entrance at dusk, a lit shoji screen behind a navy noren curtain, a
+    # wooden step up, and a pair of shoes left neatly on the stone floor, toes pointing out. The entrance stays centred; the
+    # wooden walls run past both edges.
+    wall = '<rect x="-600" y="20" width="2400" height="150" fill="#3a2b22"/>' + "".join(
+        '<rect x="%d" y="20" width="3" height="150" fill="#2b1f19"/>' % x for x in range(-600, 1800, 46))
+    shoji = '<rect x="380" y="40" width="240" height="104" fill="#ffe9b8" opacity=".9"/>' + "".join(
+        '<path d="M%d 40 V144" stroke="#8a6a4a" stroke-width="2"/>' % x for x in range(410, 620, 30)) + "".join(
+        '<path d="M380 %d H620" stroke="#8a6a4a" stroke-width="2"/>' % y for y in (66, 92, 118))
+    noren = ('<path d="M372 34 H628 V78 H372Z" fill="#1f2a5c"/>'
+             '<path d="M457 34 V78 M543 34 V78" stroke="#ffe9b8" stroke-width="3"/>'
+             '<circle cx="500" cy="56" r="11" fill="none" stroke="#f4f5fb" stroke-width="3"/>')
+    step = '<rect x="340" y="144" width="320" height="12" fill="#8a5a32"/><rect x="340" y="156" width="320" height="6" fill="#5e3d22"/>'
+    floor = '<rect x="-600" y="162" width="2400" height="40" fill="#4a4e63"/>' + "".join(
+        '<path d="M%d 162 V200" stroke="#3b3f52" stroke-width="2"/>' % x for x in range(-600, 1800, 60))
+    def shoe(x):
+        return ('<path d="M%d 186 Q%d 174 %d 174 H%d Q%d 174 %d 186Z" fill="#c8343f"/>' % (x, x, x + 10, x + 30, x + 38, x + 40)
+                + '<path d="M%d 186 H%d" stroke="#f4f5fb" stroke-width="3"/>' % (x, x + 40))
+    shoes = shoe(458) + shoe(504)
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#1d1f4d"/>' + wall + shoji + noren + step + floor + shoes)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
