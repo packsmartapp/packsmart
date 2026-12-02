@@ -94,7 +94,8 @@ TOKYO_ST_CARDS = [("tsukiji-breakfast-tour", "/images/tokyo-tsukiji-kaisendon-80
                    "Hidden gem food tour, Shinbashi", "Evening, with a local guide: Shinbashi's izakaya, one stop from Tokyo Station")]
 
 
-def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
+def box(pid, heading="Food and sake tours in Hiroshima", cards=None, credit="Photos: Arigato Travel."):
+    # credit: the line under the cards; a box with one partner photo and one of our own drawings names each (2 Dec 2026)
     cards = "".join(
         '<a class="ar-c" href="%s" target="_blank" rel="nofollow noopener sponsored">'
         '<img src="%s" alt="%s" width="800" height="450" loading="lazy">'
@@ -114,4 +115,4 @@ def box(pid, heading="Food and sake tours in Hiroshima", cards=None):
             '.ar-box .ar-cr{text-align:center;font-size:.78rem;color:#999;font-style:italic;margin:10px 0 0}'
             '@media(max-width:600px){.ar-g{grid-template-columns:1fr}}</style>\n'
             '<h3>%s</h3>\n<p class="ar-s">(partner links) Check what is included, and the meeting point, before you book.</p>\n'
-            '<div class="ar-g">%s</div>\n<p class="ar-cr">Photos: Arigato Travel.</p>\n</div>') % (pid, heading, cards)
+            '<div class="ar-g">%s</div>\n<p class="ar-cr">%s</p>\n</div>') % (pid, heading, cards, html.escape(credit))

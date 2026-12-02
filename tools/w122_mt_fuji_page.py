@@ -54,7 +54,7 @@ Aborts without writing anything if an expected anchor is missing.
 import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import os, re, sys, json, html
 from urllib.parse import quote
-from arigato_row import row as ar_row   # the food tour partner's rows (2 Dec 2026: the partner confirmed the Fuji-area tours earn commission)
+from arigato_row import row as ar_row, box as ar_box   # the food tour partner's rows (2 Dec 2026: the partner confirmed the Fuji-area tours earn commission)
 
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
@@ -860,7 +860,15 @@ BODY = "\n\n".join([
     WHICH,
     GYG_BOX,
     GYG_PICKS_ROW,
-    ar_row("arigato-mt-fuji-day-trip", "Guided food day trips from Tokyo", [("Fujinomiya by bullet train (meets near Tokyo Station)", "mt-fuji-food-tour"), ("Yamanashi wine country, a premium full day (meets in Shibuya)", "wine-country-day-tour")]),
+    # a photo box (owner, 2 Dec 2026, "do 3"): the wine day trip with a vineyard photo from the partner's kit (no people),
+    # the Fujinomiya day trip with our own drawing of Mt Fuji until the partner sends a photo of that tour; swap it then
+    ar_box("arigato-mt-fuji-day-trip", "Guided food day trips from Tokyo", [
+        ("mt-fuji-food-tour", "/images/mt-fuji-drawn-800.webp", "A drawing of Mt Fuji with its snow cap over a lake",
+         "Fujinomiya food day trip", "A full day by bullet train with a local guide; meets near Tokyo Station"),
+        ("wine-country-day-tour", "/images/yamanashi-koshu-vineyard-800.webp",
+         "Koshu grape vines on overhead trellises in a Yamanashi vineyard, under a sign that reads Koshu",
+         "Yamanashi wine country day trip", "A premium full day with a local guide; meets in Shibuya")],
+        credit="Vineyard photo: Arigato Travel. Mt Fuji drawing: PackSmart."),
     BUS,
     TRAIN,
     FUJIQ,
@@ -1003,8 +1011,10 @@ for _t in ("14:25", "19:07"):
     if _t in _text:
         die("an unchecked Odakyu time on the page: " + _t)
 # D47: no partner names in our own words (the partner links' own URLs are allowed)
+# (a photo credit the partner asked for is a D47 exception: the photo box's credit line is left out of this check)
+_text_d47 = re.sub(r"(Vineyard photo|Photos?): Arigato Travel\.", "", _text)
 for _p in ("GetYourGuide", "Airalo", "Klook", "Arigato", "DiscoverCars", "Discover Cars", "Japan Bullet Train", "japan-bullettrain"):
-    if _p.lower() in _text.lower():
+    if _p.lower() in _text_d47.lower():
         die("partner name in our own words: " + _p)
 if re.search(r"__[A-Z][A-Z_]+__", page):
     die("placeholder left in the page: %r" % re.search(r"__[A-Z][A-Z_]+__", page).group(0))
