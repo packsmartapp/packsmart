@@ -11,6 +11,9 @@ Source: https://www.jnto.go.jp/emergency/eng/mi_guide.html ("How to use Medical 
 - Emergency hospital: "Available 24 hours a day, 365 days a year." "Accepts emergency care patients."
 - "If you need doctors' assistance": "Visit a clinic or general hospital during regular hours." "Otherwise, go to
   after-hours reception (varies by region)."
+- Buying medicine for a cold, a headache or a stomach upset, in short: go to a nearby pharmacy or drugstore and
+  "Consult a pharmacist or a registered sales clerk, if necessary"; some medicines are sold only while the pharmacist
+  is there. (Source: JNTO, as below)
 - "If you do not need doctors' assistance": a nearby pharmacy or drugstore; JNTO links an English-only search for
   over-the-counter medicines. "Consult a pharmacist or a registered sales clerk, if necessary." "Some types of
   medicines cannot be purchased when the pharmacist is not there."

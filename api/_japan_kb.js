@@ -1794,6 +1794,356 @@ export default [
 "u": []
 },
 {
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources",
+"x": "How this note was made: written 2 Dec 2026 for day trips into Fukui Prefecture by a traveller based in Kanazawa. Every\nfact below was read on 2 Dec 2026 from an official or primary source: the Fukui Prefectural Dinosaur Museum\n(dinosaur.pref.fukui.jp, Japanese and English pages), the Fukui Prefectural Tourism Federation (fuku-e.com, Japanese and\nEnglish), Echizen Railway (echizen-tetudo.co.jp, its station pages and its bus connection timetables), Keifuku Bus\n(bus.keifuku.co.jp and its October 2026 printed timetable), Daihonzan Eiheiji (daihonzan-eiheiji.com, Japanese and\nEnglish), DMO Sakai (kanko-sakai.com, Sakai City's official tourism guide), the company that manages the Katsuyama Dinosaur\nForest (kyoryunomori.net), JR East's timetable site (the December 2026 Hokuriku Shinkansen train pages) and JNTO.\nJapanese pages are translated faithfully. Where two official sources disagree, both are given; the museum's English\npages are older than its Japanese pages, so the Japanese pages are used. Timetables printed as images were read\nvisually. Kanazawa itself, the Hokuriku Shinkansen from Tokyo, Kyoto and Osaka, the change at Tsuruga and the rail\npasses (Hokuriku Arch Pass, Hokuriku Area Pass, Japan Rail Pass) are in `kanazawa-sources.md` and only pointed to here.\nWhat could not be read is in the last section.",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > What to see in Fukui: the main sights, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Things to do and places to visit in Fukui, as covered in these notes: the Fukui Prefectural Dinosaur Museum in\n  Katsuyama, \"a geology and palaeontology museum centred on dinosaurs\" with 51 dinosaur skeletons (timed tickets, open\n  most days, closed on the 2nd and 4th Wednesdays); its outdoor Field Station at Japan's largest dinosaur fossil dig\n  site (spring to autumn only; closed for winter, reopening mid to late April 2027); Daihonzan Eiheiji, \"one of the two\n  head temples of Soto Zen\", founded in 1244, with over a hundred monks in training (8:30 to 16:30, 700 yen); and the\n  Tojinbo cliffs on the Sea of Japan coast, about 1 km of columnar rock cliffs, open at any hour with no entry fee, with a\n  sightseeing boat and a tower. From Kanazawa all three start with the Hokuriku Shinkansen to Fukui (about 22 to 36\n  minutes), then Echizen Railway (and a bus) or a direct bus. (Sources: as in each section below)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Kanazawa to Fukui by Hokuriku Shinkansen (JR East timetable for December 2026, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"By rail: About 35 minutes from Kanazawa on the Hokuriku Shinkansen (fastest). From Osaka, and Kyoto, connect\n  via Limited Express and Shinkansen in 2 hours.\" (Source: JNTO, Fukui,\n  https://www.japan.travel/en/destinations/hokuriku-shinetsu/fukui/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/fukui/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Kanazawa to Fukui by Hokuriku Shinkansen (JR East timetable for December 2026, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Kanazawa to Fukui, Kagayaki and Hakutaka trains that run every day in December 2026 (departure Kanazawa, arrival\n  Fukui, read from JR East's train pages; these trains come from Tokyo and run on to Tsuruga): Kagayaki 501 08:45 -\n  09:12; Kagayaki 503 09:46 - 10:09; Kagayaki 505 10:47 - 11:09; Kagayaki 507 11:54 - 12:25; Kagayaki 509 12:51 -\n  13:22; Hakutaka 561 14:19 - 14:54; Hakutaka 563 15:19 - 15:54; Hakutaka 565 16:19 - 16:55; Hakutaka 567 17:20 -\n  17:55; Hakutaka 569 18:22 - 18:56; Kagayaki 511 18:54 - 19:19; Kagayaki 513 19:57 - 20:20; Kagayaki 515 20:53 -\n  21:16; Kagayaki 517 22:28 - 22:55. Some extra trains run on set days only (for example Kagayaki 527, 12:32 - 13:01,\n  on 4, 5, 11, 12, 19 and 26-31 Dec). So Kagayaki take about 22 to 31 minutes and Hakutaka 34 to 36 minutes. (Source:\n  JR East, train pages linked from the Tokyo Station Hokuriku Shinkansen timetable,\n  https://www.jreast-timetable.jp/2612/timetable/tt1039/1039060.html , for example\n  https://www.jreast-timetable.jp/2612/train/095/098471.html (Kagayaki 501), read 2 Dec 2026)",
+"u": [
+"https://www.jreast-timetable.jp/2612/timetable/tt1039/1039060.html",
+"https://www.jreast-timetable.jp/2612/train/095/098471.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Kanazawa to Fukui by Hokuriku Shinkansen (JR East timetable for December 2026, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Fukui to Kanazawa, back, trains that run every day in December 2026 (departure Fukui, arrival Kanazawa): Kagayaki\n  502 06:33 - 07:01; Kagayaki 504 07:45 - 08:08; Kagayaki 506 08:32 - 09:05; Hakutaka 560 10:20 - 10:56; Hakutaka 562\n  11:20 - 11:57; Hakutaka 564 12:20 - 12:56; Kagayaki 510 15:23 - 15:55; Kagayaki 512 16:23 - 16:47; Kagayaki 514\n  17:31 - 17:55; Kagayaki 516 18:54 - 19:19; Kagayaki 518 20:33 - 21:01. Kagayaki 508 (09:39 - 10:03) runs every day\n  except 12 Dec; Hakutaka 566 (13:20 - 13:56) and 568 (14:09 - 14:46) run on most days. Kagayaki are all-reserved\n  (see `kanazawa-sources.md`). (Source: JR East, up train pages listed on the Omiya timetable,\n  https://www.jreast-timetable.jp/2612/timetable/tt0350/0350060.html , for example\n  https://www.jreast-timetable.jp/2612/train/095/098641.html (Kagayaki 518), read 2 Dec 2026)",
+"u": [
+"https://www.jreast-timetable.jp/2612/timetable/tt0350/0350060.html",
+"https://www.jreast-timetable.jp/2612/train/095/098641.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Kanazawa to Fukui by Hokuriku Shinkansen (JR East timetable for December 2026, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- There are also Tsurugi trains (marked \"つ\" by Echizen Railway) arriving at Fukui from the Kanazawa side, the first at\n  6:35 and then about twice an hour; their Kanazawa departure times are on JR West's timetable search, which could not\n  be read (see the last section). (Source: Echizen Railway, \"JR福井駅との接続\",\n  https://www.echizen-tetudo.co.jp/guide/connection-jr.html , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/guide/connection-jr.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Kanazawa to Fukui by Hokuriku Shinkansen (JR East timetable for December 2026, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Changing at Fukui from the Shinkansen to Echizen Railway (translated): \"北陸新幹線との乗り換えには、JR福井駅2Fホーム\n  から一旦1Fの改札を出て、えちぜん鉄道福井駅の2Fホームまでご移動が必要となります\" (to change from the Hokuriku\n  Shinkansen you leave JR Fukui's 2nd-floor platform through the 1st-floor gates, then go up to Echizen Railway Fukui\n  Station's 2nd-floor platform); \"時間に余裕をもった（10分程度）お乗り換えをお願いいたします\" (please allow about 10\n  minutes to change). Eiheiji's own page adds that the JR Fukui Station east exit is the easy way to Echizen Railway.\n  (Sources: Echizen Railway, same page; Daihonzan Eiheiji, https://daihonzan-eiheiji.com/ (access), read 2 Dec 2026)\n- Rail passes for the Shinkansen leg: see `kanazawa-sources.md` (\"Rail passes and tickets for Kanazawa\"). No page read\n  says that a JR pass covers Echizen Railway or Keifuku Bus; Hapi-Line Fukui is covered by the Hokuriku Arch Pass only\n  between Echizen-Hanandō and Fukui (same note).",
+"u": [
+"https://daihonzan-eiheiji.com/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Echizen Railway: Fukui to Katsuyama and Eiheijiguchi (Echizen Railway, read 2 Dec 2026)",
+"x": "- The Katsuyama Eiheiji Line (勝山永平寺線) runs from Echizen Railway Fukui Station (E1) to Katsuyama (E23, the end of\n  the line), with Eiheijiguchi (E12) on the way. Daytime journey times from Fukui: Eiheijiguchi 25 minutes, Katsuyama\n  54 minutes (\"※これは昼間帯の所要時間です\", these are daytime times). (Source: Echizen Railway, station pages,\n  https://www.echizen-tetudo.co.jp/station/1.html and https://www.echizen-tetudo.co.jp/station/23.html , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/station/1.html",
+"https://www.echizen-tetudo.co.jp/station/23.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Echizen Railway: Fukui to Katsuyama and Eiheijiguchi (Echizen Railway, read 2 Dec 2026)",
+"x": "- Departures from Fukui towards Katsuyama (station page): 6:30; 7:02, 7:35, 7:54 (to Eiheijiguchi only, not on\n  weekends and holidays); 8:05, 8:28, 8:57; then 9:25 and 9:55 and every half hour (:25, :55) to 20:55; 21:35, 22:26,\n  23:20. \"青字 は土・日・祝日運休\" (times in blue do not run on Saturdays, Sundays and holidays); \"年末年始は運転日にご注意\n  下さい\" (check running days over New Year). Back from Katsuyama to Fukui in the day: :19 and :49 each hour. (Same\n  station pages.)\n- Fares from Fukui (adult, child in brackets): Eiheijiguchi 490 yen (250); Katsuyama 820 yen (410); Mikuni 780 yen\n  (390); Mikuni-minato 820 yen (410); Awara-yunomachi 730 yen (370). (Source: Echizen Railway, Fukui station page,\n  fare table, https://www.echizen-tetudo.co.jp/station/1.html , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/station/1.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Echizen Railway: Fukui to Katsuyama and Eiheijiguchi (Echizen Railway, read 2 Dec 2026)",
+"x": "- IC cards (translated): ICOCA is sold at staffed stations; \"モバイルICOCA / Apple PayのICOCA\" works too; \"ICカードを\n  ご利用の場合、各種割引運賃は適用できません\" (discount fares do not apply with an IC card). The list of other usable\n  cards is shown as logos and was not read. (Source: Echizen Railway, https://www.echizen-tetudo.co.jp/fare/ic.html ,\n  read 2 Dec 2026)\n- One-day ticket: \"えちぜん鉄道 一日フリーきっぷ\", unlimited rides on the whole line, adult 1,200 yen, child 600 yen, only\n  on \"土・日・祝日・年末年始（12/29～1/3）\" (Saturdays, Sundays, holidays and 29 Dec to 3 Jan); no refunds. (Source:\n  Echizen Railway, https://www.echizen-tetudo.co.jp/fare/special.html , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/fare/ic.html",
+"https://www.echizen-tetudo.co.jp/fare/special.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Echizen Railway: Fukui to Katsuyama and Eiheijiguchi (Echizen Railway, read 2 Dec 2026)",
+"x": "- Station facts: Fukui (E1) ticket window 6:00 to 23:25; \"コインロッカー 68口（うち改札内20口）\" (68 coin lockers, 20 of\n  them inside the gates). Katsuyama (E23) is staffed 5:15 to 0:15, has 12 coin lockers, toilets, public Wi-Fi and rental\n  bicycles (7, plus 4 electric-assist). (Source: Echizen Railway, station pages above, read 2 Dec 2026)\n- Help line: \"えちぜん鉄道 お客様相談室\" (customer centre) 0120-840-508, Monday to Saturday (holidays included)\n  8:30-17:30. (Same source.)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Fukui Prefectural Dinosaur Museum: what it is (Fukui Prefectural Dinosaur Museum, JNTO, read 2 Dec 2026)",
+"x": "- The museum's own description (translated): \"福井県立恐竜博物館は、恐竜化石の一大産地である福井県勝山市に建てられた、\n  恐竜を中心とする地質・古生物学博物館です\" (the Fukui Prefectural Dinosaur Museum is a geology and palaeontology\n  museum centred on dinosaurs, built in Katsuyama, Fukui, a major source of dinosaur fossils). \"銀色に光るドームの内部\n  にある展示室は、「恐竜の世界」「地球の科学」「生命の歴史」の3つのゾーンから構成されています\" (the exhibition rooms\n  inside the shining silver dome has three zones: \"The World of Dinosaurs\", \"Science of the Earth\" and \"History of\n  Life\"). \"4,500㎡という広大な展示室には、51体もの恐竜骨格をはじめとして千数百もの標本の数々\" (the 4,500 m² rooms hold\n  51 dinosaur skeletons and well over a thousand specimens), with large dioramas and films. Opened 14 July 2000; a new\n  wing (新館, 7,200 m²) was added. (Source: Fukui Prefectural Dinosaur Museum, \"福井県立恐竜博物館について\",\n  https://www.dinosaur.pref.fukui.jp/museum/ , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/museum/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Fukui Prefectural Dinosaur Museum: what it is (Fukui Prefectural Dinosaur Museum, JNTO, read 2 Dec 2026)",
+"x": "- English page: \"Fukui Prefectural Dinosaur Museum is one of the leading dinosaur museums in the world. The museum is\n  located in Katsuyama, Fukui, which is known as the treasury of dinosaur fossils of Japan.\" \"Visitors can have a close\n  look at spectacular dinosaur animatronics (robots) showing powerful and realistic motions.\" (Source: Fukui Prefectural\n  Dinosaur Museum, https://www.dinosaur.pref.fukui.jp/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/en/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Fukui Prefectural Dinosaur Museum: what it is (Fukui Prefectural Dinosaur Museum, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"Renowned as one of the world's top dinosaur museums and the largest in Japan, it draws over a million visitors\n  a year and serves as the nation's hub for dinosaur research.\" \"a 3/4-scale Tyrannosaurus Rex robot, which guards the\n  skeletons of 50 dinosaurs, including the locally discovered Fukuiraptor and Fukuisaurus\"; on the first floor, \"the\n  Fossil Preparation Lab\", where technicians can be watched \"through the window\". \"Special\n  exhibitions are held annually, typically from July to November.\" (Source: JNTO, Fukui Prefectural Dinosaur Museum,\n  https://www.japan.travel/en/spot/1384/ , read 2 Dec 2026)\n- The prefecture's tourism federation calls it \"one of the three leading dinosaur museums in the world because of its\n  scale and contents\". (Source: Fukui Prefectural Tourism Federation, https://www.fuku-e.com/en/attractions/detail_1193.html\n  , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/spot/1384/",
+"https://www.fuku-e.com/en/attractions/detail_1193.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Fukui Prefectural Dinosaur Museum: what it is (Fukui Prefectural Dinosaur Museum, JNTO, read 2 Dec 2026)",
+"x": "- Address: 51-11 Terao, Muroko-cho, Katsuyama, Fukui (in the Katsuyama Dinosaur Forest park, かつやま恐竜の森). Phone\n  0779-88-0001 (groups 0779-88-0892). (Source: museum pages above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: hours, closed days, admission (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Hours (Japanese page, translated): \"午前9時から午後5時まで（入館は午後4時30分まで（再入館を含む））\" (9:00 to 17:00,\n  last entry 16:30, re-entry included). In the summer extended period (18 July to 16 August in 2026) 8:30 to 18:00,\n  last entry 17:30. (Source: Fukui Prefectural Dinosaur Museum, \"開館時間・料金\",\n  https://www.dinosaur.pref.fukui.jp/guide/fee.html , read 2 Dec 2026)\n- Closed days (translated): \"第2・4水曜日（祝日の時はその翌日、夏休み期間は無休）\" (the 2nd and 4th Wednesdays; the\n  next day when the Wednesday is a holiday; no closed days in the summer holidays); \"年末年始（12月31日と1月1日）\" (New\n  Year, 31 December and 1 January). \"展示替えや施設の点検のため臨時に休館することがあります\" (it may close at short notice for exhibition changes or\n  maintenance); check its calendar. (Same source.)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/guide/fee.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: hours, closed days, admission (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- The museum's visit-planning calendar marks these days closed (休館日), read 2 Dec 2026: December 2026: 9, 23 and 31\n  Dec. January 2027: 1, 13 and 25-28 Jan (25 to 28 January is Monday to Thursday; no reason was given on the pages\n  read). February 2027: 10 and 24 Feb. March 2027: 10 Mar (24 March was not marked closed). The same calendar marks\n  December weekdays \"平常\" (normal) and weekends and 29-30 Dec \"混雑\" (busy). (Source: Fukui Prefectural Dinosaur Museum,\n  \"観覧プランをたてよう\", https://www.dinosaur.pref.fukui.jp/planning/ , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/planning/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: hours, closed days, admission (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Permanent exhibition admission (individual / group of 30+): adults 1,000 / 800 yen; high school and university\n  students 800 / 640 yen; primary and junior high school 500 / 400 yen; aged 70 and over 500 / 400 yen; preschool\n  children no charge. Annual pass: 3,000 / 2,400 / 1,500 / 1,500 yen. Visitors with a disability certificate and one carer:\n  no charge for the permanent exhibition. Special exhibitions are priced separately. \"予約制の導入に伴い、当面の間、観覧料無料日\n  はありません\" (since timed tickets came in, there are no no-charge days for the time being). (Sources: same fee\n  page; \"チケットの販売\", https://www.dinosaur.pref.fukui.jp/guide/ticket.html , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/guide/ticket.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: hours, closed days, admission (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Payment (translated): on the online ticket site \"クレジットカード、あと払い (ペイディ)、PayPay\"; at the museum's ticket\n  machines \"現金のほか、クレジットカード・電子マネー・QRコード決済\" (cash, cards, e-money and QR payments). Tickets are also\n  sold at convenience stores (no refunds; no discounts there). (Source: fee page above, read 2 Dec 2026)\n- The English \"Access & Fee\" page and English FAQ are out of date: they still say \"Reservation is required for admission\n  due to COVID-19\" and (FAQ) entry is \"Free for those over 70\"; the Japanese pages give 500 yen for 70 and over. Use\n  the Japanese pages. (Sources: https://www.dinosaur.pref.fukui.jp/en/info.html and\n  https://www.dinosaur.pref.fukui.jp/en/faq.html , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/en/info.html",
+"https://www.dinosaur.pref.fukui.jp/en/faq.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: timed tickets, bookings and visiting (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Home page notice (translated): \"入館には日時指定の観覧券が必要です。当館ホームページから事前に購入してください\" (entry\n  needs a ticket for a set date and time; buy it in advance from the museum's website). \"チケットの販売枚数が上限に達する\n  までは券売機での当日分の観覧券販売も行っております\" (until the ticket limit is reached, same-day tickets are also sold at\n  the ticket machines). \"お盆期間や3連休などの繁忙日には、事前購入で観覧券が完売となり、当日分の観覧券を販売しないこと\n  があります\" (on busy days such as the Obon holidays and three-day weekends, tickets can sell out in advance and no\n  same-day tickets are sold). (Source: Fukui Prefectural Dinosaur Museum, https://www.dinosaur.pref.fukui.jp/ , read 2\n  Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: timed tickets, bookings and visiting (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Ticket page (translated): \"観覧券は、60日前から購入可能となります\" (tickets go on sale 60 days ahead); the permanent\n  exhibition ticket is sold \"各入場時間の終了15分前まで\" (until 15 minutes before the end of each entry slot). Entry slots\n  are hourly from 9:00-10:00 to 15:00-16:00, then 16:00-16:30; \"入館後の滞在時間に制限はありません\" (no limit on how long\n  you stay once inside). \"券面に記載の日付内であれば再入館できます\" (re-entry on the same day). \"交通事情等により来館が\n  遅れた場合には、入館ゲートのスタッフに申し出てください\" (if you are late because of transport, tell the staff at the entry\n  gate). \"電話での予約、販売は承っておりません\" (no phone bookings or sales). Cancellation: \"当日１６：３０まで\" (until\n  16:30 on the day). (Source: Fukui Prefectural Dinosaur Museum, https://www.dinosaur.pref.fukui.jp/guide/ticket.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/guide/ticket.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: timed tickets, bookings and visiting (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- The planning page: \"たいへん混雑する日があるので、事前の計画をお勧めします\" (some days are very crowded, so plan ahead);\n  on busy days the roads and car spaces are congested; allow time for the restaurant. (Source:\n  https://www.dinosaur.pref.fukui.jp/planning/ , read 2 Dec 2026)\n- Fossil research experience (\"化石研究体験＋常設展\", sold with the permanent exhibition ticket): adults 2,200 yen,\n  students 1,800, primary and junior high 1,100, 70+ 1,100; about 120 minutes; primary school age and up only\n  (\"未就学児は入室できません\", preschoolers cannot enter; primary pupils must book with an adult). \"※2026年11月13日から\n  2027年4月5日まで「 T.rex 頭骨復元」が「化石発掘プラス」に換わります\" (from 13 Nov 2026 to 5 Apr 2027 the T. rex skull\n  activity is replaced by \"fossil dig plus\"). (Sources: ticket and fee pages above, read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/planning/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: timed tickets, bookings and visiting (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Entering: web tickets (QR code) go through the entry gate on the main building's 3rd floor; same-day tickets are sold\n  at the 3rd-floor main reception or the ticket machines next to it, \"当日の販売状況によっては当日券の販売がない場合が\n  ございます\" (some days there are none). (Source: \"入館方法について\",\n  https://www.dinosaur.pref.fukui.jp/guide/admission.html , read 2 Dec 2026)\n- Rules (English page): \"Please refrain from eating, drinking, and smoking inside the museum.\" \"Flash photography and\n  the use of tripods are strictly prohibited inside the museum.\" \"No pet allowed.(except service dog)\" (Source:\n  https://www.dinosaur.pref.fukui.jp/en/info.html , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/guide/admission.html",
+"https://www.dinosaur.pref.fukui.jp/en/info.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: timed tickets, bookings and visiting (Fukui Prefectural Dinosaur Museum, read 2 Dec 2026)",
+"x": "- Luggage and facilities (English FAQ, older page): \"Do you have a coin locker? Yes. Located next to the reception desk\n  on the 3rd floor.\" Suitcases: \"Please use the coin locker on the 3rd floor. If there is no vacancy in the coin locker,\n  we will keep it at the reception desk.\" Wheelchairs and strollers are lent at no charge at the 3rd-floor reception. There is a\n  museum shop and a restaurant. (Source: https://www.dinosaur.pref.fukui.jp/en/faq.html , read 2 Dec 2026)\n- Winter: the access page warns that the area has snow in winter (studless winter tyres are a must for drivers).\n  (Source: Fukui Prefectural Dinosaur Museum, https://www.dinosaur.pref.fukui.jp/guide/access.html , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/en/faq.html",
+"https://www.dinosaur.pref.fukui.jp/guide/access.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: getting there from Kanazawa (Fukui Prefectural Dinosaur Museum, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- The museum (translated): \"JR福井駅にご到着後、えちぜん鉄道へ乗り換えとなります。勝山永平寺線に乗車後、勝山駅（終点）\n  にて下車し、バスまたはタクシーをご利用ください\" (at JR Fukui Station change to Echizen Railway; ride the Katsuyama Eiheiji\n  Line to Katsuyama, the last stop, then take a bus or taxi). Taxis named on the page: 勝山タクシー (Katsuyama Taxi)\n  0779-88-0251 and 大福タクシー (Daifuku Taxi) 0779-88-1331. (Source: Fukui Prefectural Dinosaur Museum, \"交通アクセス\",\n  https://www.dinosaur.pref.fukui.jp/guide/access.html , read 2 Dec 2026)\n- English page: from Katsuyama Station \"you can catch a taxi there (approximately 10 minutes to Museum.) There is also a\n  community bus running from Katsuyama Station to Museum.\" JNTO: \"From Katsuyama Station: Direct bus to the museum (15\n  minutes). A taxi will get you there slightly faster.\" (Sources: https://www.dinosaur.pref.fukui.jp/en/info.html ;\n  JNTO, https://www.japan.travel/en/spot/1384/ , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/guide/access.html",
+"https://www.dinosaur.pref.fukui.jp/en/info.html",
+"https://www.japan.travel/en/spot/1384/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: getting there from Kanazawa (Fukui Prefectural Dinosaur Museum, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Katsuyama Station to the museum by bus (timetable \"恐竜博物館方面 時刻表 Dinosaur museum\", revised 1 April 2026,\n  operator 大福交通 Daifuku Kotsu, 0779-88-1331, posted by Echizen Railway). Two lines: \"恐竜直通 D-Line\" (direct),\n  \"恐竜博物館開館日運行\" (runs on days the museum is open), and \"中部方面(ぐるりん) C-Line\", \"毎日運行\" (daily); \"8:03勝山\n  駅発の便は、日・祝日は運休\" (the 8:03 from Katsuyama does not run on Sundays and holidays). Fare to the museum 300 yen\n  (child 200), preschool no charge. Katsuyama Station to the museum takes 12 to 19 minutes. (Source: Echizen Railway,\n  timetable image https://www.echizen-tetudo.co.jp/.assets/20260401dinosourmuseum.jpg , linked from\n  https://www.echizen-tetudo.co.jp/guide/connection.html , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/.assets/20260401dinosourmuseum.jpg",
+"https://www.echizen-tetudo.co.jp/guide/connection.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: getting there from Kanazawa (Fukui Prefectural Dinosaur Museum, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Bus departures from Katsuyama Station towards the museum on that timetable (all days): 8:03 (C, not Sundays and\n  holidays), 9:05, 9:33 (D and C), 10:00, 10:23 (C), 11:00, 11:30, 11:53 (C), 12:30, 13:00, 13:23 (C), 14:00, 14:30,\n  15:00, 15:30, 15:53 (C), 16:00, 16:30, 16:53 (C). Museum to Katsuyama Station: 8:22 (C), 9:17, 9:45, 9:49 (C), 10:13,\n  10:39 (C), 11:13, 11:43, 12:09 (C), 12:43, 13:13, 13:39 (C), 14:13, 14:43, 15:13, 15:43, 16:09 (C), 16:13, 16:43,\n  17:09 (C), 17:13 (last). The same sheet pairs them with Echizen Railway trains, for example Fukui 9:25 - Katsuyama\n  10:19, bus 10:23, museum 10:39; and back, museum 15:13, Katsuyama 15:26, train 15:49, Fukui 16:42; last, museum 17:13,\n  Katsuyama 17:26, train 17:49, Fukui 18:42. (Same source.)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: getting there from Kanazawa (Fukui Prefectural Dinosaur Museum, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Reading the timetables above together (our combination, not one official journey): Kanazawa 08:45 (Kagayaki 501) -\n  Fukui 09:12; change (allow about 10 minutes); Echizen Railway Fukui 9:25 - Katsuyama 10:19; bus 10:23 - museum 10:39.\n  Back: museum 15:13 - Fukui 16:42; Kagayaki 514 Fukui 17:31 - Kanazawa 17:55.\n- Set ticket (translated): \"恐竜博物館用交通セット券\", on museum open days: Echizen Railway one-day ticket plus unlimited\n  Katsuyama city buses (\"大福交通のバスが対象です\", Daifuku Kotsu buses), adult 1,700 yen, child 900 yen, sold at staffed\n  stations; \"恐竜博物館の観覧料は含まれておりません\" (museum admission not included); the railway recommends booking and paying\n  for museum entry first. (Source: Echizen Railway, https://www.echizen-tetudo.co.jp/fare/special.html , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/fare/special.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Dinosaur Museum: getting there from Kanazawa (Fukui Prefectural Dinosaur Museum, Echizen Railway, JNTO, read 2 Dec 2026)",
+"x": "- Other buses named by the museum (translated): an XR bus \"WOW RIDE いこっさ！福井号\" from JR Fukui Station straight to the\n  museum, \"毎日運行\" (daily); the \"恐竜バス\" (Dinosaur Bus) from JR Fukui Station straight to the museum on Saturdays,\n  Sundays, holidays and busy periods from 1 Apr 2026 to 31 Mar 2027; a tour bus (\"はぴバス\") from JR Fukui Station to the\n  museum and Echizen Daibutsu; and the \"あわら恐竜号\" direct bus from Awara-yunomachi and JR Awara-Onsen stations on\n  Fridays to Sundays and holidays. Their times and fares are on the booking pages and were not read. Keifuku Bus\n  0776-57-7700. (Source: https://www.dinosaur.pref.fukui.jp/guide/access.html , read 2 Dec 2026)\n- From Komatsu Airport the museum points to the airport bus (to Fukui) or a rental car. (Same source.)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/guide/access.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Field Station (outdoor dinosaur museum) and the Katsuyama Dinosaur Forest (Fukui Prefectural Dinosaur Museum, its manager, read 2 Dec 2026)",
+"x": "- Status (translated): \"野外恐竜博物館本年度の営業は終了いたしました。2027年は4月中旬～下旬頃の再開を予定しております\"\n  (the Field Station has closed for this season; it plans to reopen around mid to late April 2027; the date will be\n  posted on the website). The 2026 season ran 17 April to 3 November. (Source: Fukui Prefectural Dinosaur Museum,\n  \"野外恐竜博物館\", https://www.dinosaur.pref.fukui.jp/visit/fieldstation , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/visit/fieldstation"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Field Station (outdoor dinosaur museum) and the Katsuyama Dinosaur Forest (Fukui Prefectural Dinosaur Museum, its manager, read 2 Dec 2026)",
+"x": "- What it is (translated): a field station at the dinosaur fossil dig site in Kitadani, Katsuyama, where you see the\n  dig site and try fossil digging; \"福井県立恐竜博物館発の専用バスツアーでのみ、訪れることができます\" (it can only be\n  visited on the dedicated bus tour from the museum). \"日本最大の恐竜化石発掘現場です\" (Japan's largest dinosaur fossil\n  dig site); digging began in 1989; the Field Station opened in 2014 and part of the site became a natural monument\n  designated by the state in 2017. Three zones: viewing area, exhibition area, fossil digging area. (Same source.)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Field Station (outdoor dinosaur museum) and the Katsuyama Dinosaur Forest (Fukui Prefectural Dinosaur Museum, its manager, read 2 Dec 2026)",
+"x": "- Tours: about 120 minutes (40 minutes of bus there and back, about 60 minutes on site); tour tickets online until 23:59\n  the day before, up to 6 per purchase; same-day tickets only at the museum's main reception if places remain. Fees\n  (individual): adults 1,300 yen, high school and university 1,100, primary and junior high 650, 70+ 650, preschool no\n  charge but must be booked; museum admission not included. Bring gloves (required for digging), beverages (no vending machines on\n  site) and rain gear; tours can be cancelled in bad weather. (Same source.)\n- English page: \"Field Station Tour for this year has been closed. We plan to reopen next spring.\" (Source:\n  https://www.dinosaur.pref.fukui.jp/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.dinosaur.pref.fukui.jp/en/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Field Station (outdoor dinosaur museum) and the Katsuyama Dinosaur Forest (Fukui Prefectural Dinosaur Museum, its manager, read 2 Dec 2026)",
+"x": "- The Katsuyama Dinosaur Forest around the museum (かつやま恐竜の森, 長尾山総合公園; site run by its designated\n  manager): its outdoor fossil digging for families (\"どきどき恐竜化石発掘体験\") \"11月30日(月)で終了しました\"\n  (ended for 2026 on 30 Nov) and plans to reopen from the spring holidays \"雪解けを待って\" (after the snow melts). The\n  Katsuyama Dino Park with life-size dinosaur models \"冬期間（11月下旬から3月末まで）は休業となります\" (is closed in winter,\n  late November to the end of March). Phone 0779-88-8777 (8:30-17:30). (Sources: Katsuyama Dinosaur Forest,\n  https://kyoryunomori.net/information/4728.html and https://kyoryunomori.net/dinopark/ , read 2 Dec 2026)",
+"u": [
+"https://kyoryunomori.net/information/4728.html",
+"https://kyoryunomori.net/dinopark/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- The temple's own words: \"Eiheiji, \"The Temple of Eternal Peace\", is one of the two head temples of Soto Zen. It is\n  located deep in the mountains, near the northwest coast of Japan, not far from Fukui City. This temple was founded by\n  Zen Master Dōgen in 1244.\" \"Still today, at Eiheiji over one hundred monks devote themselves wholeheartedly to his\n  practice of shikantaza (\"single-minded sitting\").\" (Source: Daihonzan Eiheiji, https://daihonzan-eiheiji.com/en/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://daihonzan-eiheiji.com/en/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Hours (Japanese page, translated): \"開門 8時30分 閉門 16時30分 （※16時までにご来寺ください）\" (gates open 8:30, close\n  16:30; please arrive by 16:00); \"行持の都合により、時間が変わる場合があります\" (times may change with the monastery's\n  schedule); the access section says \"（季節により変更あり）※年中無休\" (varies by season; open every day of the year).\n  The English page says \"Open all year round EXCEPT January 1st\" and the English FAQ \"You can visit here any day of the\n  year except January 1st\". (Sources: Daihonzan Eiheiji, https://daihonzan-eiheiji.com/sanpai.html and\n  https://daihonzan-eiheiji.com/ ; https://daihonzan-eiheiji.com/en/faq.html , read 2 Dec 2026)",
+"u": [
+"https://daihonzan-eiheiji.com/sanpai.html",
+"https://daihonzan-eiheiji.com/",
+"https://daihonzan-eiheiji.com/en/faq.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Admission (Japanese page): adults 700 yen; primary and junior high school students 300 yen; with a disability\n  certificate 300 yen; preschool children no charge. English FAQ: \"Do you accept credit cards? No. Cash only.\" Zazen\n  sitting is by a separate donation; sutra copying is suspended (\"写経等は休止中\"). (Sources: same pages, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Rules for visitors (English page): \"All visitors, even those who come only for sightseeing, are received and are\n  expected to behave with respect as participants in religious activities.\" \"Please wear neat, modest clothing\";\n  \"Be quiet all times, especially in the zazen, lecture, and ceremony halls\"; \"When walking, either indoors or\n  outdoors, always keep to the left\"; \"Do not touch the bells, drums, other instruments or altar furnishings\";\n  \"Photographing the priests and monks is prohibited\"; \"Do not step into the gardens, but remain on the wooden\n  corridor\". (Source: https://daihonzan-eiheiji.com/en/ , read 2 Dec 2026)",
+"u": [
+"https://daihonzan-eiheiji.com/en/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Practical (Japanese FAQ and visiting page, translated): a full look round takes \"だいたい一時間弱\" (just under an hour);\n  the temple is on a slope with many stairs; all buildings are linked by roofed corridors, so rain is no problem;\n  wheelchairs only to some areas (the painted-ceiling room and the Sanmon gate); strollers are not allowed inside (they\n  are kept at reception); pets only in a closed cage; there is no shojin meal for day visitors (\"お昼ご飯は門前のお店で\",\n  have lunch at the shops outside). Reception phone 0776-63-3102 (English page: 0776-63-3188; JNTO gives \"Phone\n  (English): +81-0776-63-3640\"). (Sources: https://daihonzan-eiheiji.com/question.html ,\n  https://daihonzan-eiheiji.com/sanpai.html ; JNTO, https://www.japan.travel/en/spot/1385/ , read 2 Dec 2026)",
+"u": [
+"https://daihonzan-eiheiji.com/question.html",
+"https://daihonzan-eiheiji.com/sanpai.html",
+"https://www.japan.travel/en/spot/1385/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- English announcement: \"Due to monasic circumstances, we are not able to offer the Sanzen program for international\n  visitors from this spring through fall.\" December 2026 monastery events include the Rohatsu sesshin (1 to 7 Dec) and\n  the year-end cleaning (21-22 Dec); times may change around them. (Sources: https://daihonzan-eiheiji.com/en/ ;\n  \"日々の行持\", https://daihonzan-eiheiji.com/gyozi.html , read 2 Dec 2026)",
+"u": [
+"https://daihonzan-eiheiji.com/en/",
+"https://daihonzan-eiheiji.com/gyozi.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Getting there (temple, translated): Echizen Railway to \"永平寺口駅\" (Eiheijiguchi), then the Keifuku bus bound for\n  Eiheiji to the last stop and a 5-minute walk (\"バス乗車時間は約13分\", about 13 minutes on the bus); or the \"特急 永平寺\n  ライナー\" (Keifuku Bus) direct from Fukui Station, daily, about 30 minutes. The tourism federation: about 45 minutes in\n  total by rail and bus. (Sources: Daihonzan Eiheiji, https://daihonzan-eiheiji.com/ (access); Fukui Prefectural\n  Tourism Federation, https://www.fuku-e.com/en/attractions/detail_1089.html , read 2 Dec 2026)",
+"u": [
+"https://daihonzan-eiheiji.com/",
+"https://www.fuku-e.com/en/attractions/detail_1089.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Eiheiji Liner (Keifuku Bus): from Fukui Station East Exit stand 1; \"先着順による座席定員制です。座席予約は承っておりませ\n  ん。満席の場合はご乗車になれません\" (seated passengers only, first come first served, no seat reservations; if full you\n  cannot board). On the October 2026 timetable: Fukui Station East Exit 9:50, 10:50, 11:50, 12:50, 13:50, 14:50\n  (plus 8:40 on Saturdays, Sundays and holidays), arriving Eiheiji 28 minutes later; back from Eiheiji 10:40, 11:30,\n  12:30, 13:30, 14:30, 15:30, 16:20, arriving Fukui Station East Exit 29 minutes later. Fare 1,000 yen (child 500).\n  (Sources: Keifuku Bus, https://bus.keifuku.co.jp/rosen-tourist-spot/eiheiji/ ; Echizen Railway, timetable images\n  https://www.echizen-tetudo.co.jp/.assets/20260929eiheijibus_weekday.jpg and ..._weekend.jpg (\"2026.10.1 改正\"); Keifuku\n  Bus printed timetable \"あわら・坂井・永平寺\", 1 Oct 2026, https://bus.keifuku.co.jp/rosen/haifu-list/ , read 2 Dec 2026)",
+"u": [
+"https://bus.keifuku.co.jp/rosen-tourist-spot/eiheiji/",
+"https://www.echizen-tetudo.co.jp/.assets/20260929eiheijibus_weekday.jpg",
+"https://bus.keifuku.co.jp/rosen/haifu-list/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Eiheiji temple (Daihonzan Eiheiji, Fukui Prefectural Tourism Federation, JNTO, read 2 Dec 2026)",
+"x": "- Eiheijiguchi bus (route 88): fare 430 yen (child 220); the sheet notes \"バス乗り場は門前より徒歩10分\" (the bus stop is a\n  10-minute walk from the temple-front area). Weekday train-bus pairs on Echizen Railway's sheet, for example Fukui 8:57\n  - Eiheijiguchi 9:20, bus 9:45 - Eiheiji 10:04; back, Eiheiji 15:15 - Eiheijiguchi 15:30, train 15:50 - Fukui 16:12.\n  On weekends and holidays buses leave Eiheijiguchi at 8:45, 9:40, 10:31, 11:11, 12:11, 13:16, 14:11, 15:11. Keifuku's\n  own sheet lists route 88 weekday departures from Eiheijiguchi at 7:11, 9:45, 14:55, 16:25 and 17:55, fewer than\n  Echizen Railway's sheet shows; check on the day. (Same sources.)",
+"u": []
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- JNTO: \"Tojinbo is a precipitous cliff approximately 25 meters high, formed by the rough waves of the Sea of Japan. A\n  designated Natural Monument and Place of Scenic Beauty, it is a kilometer-long stretch of rock walls with dynamic\n  columnar joints.\" \"One of the best ways to view the cliffs is from the sea, aboard a sightseeing boat accompanied by a\n  guide.\" Oshima island nearby is reached by \"a vermilion bridge\". (Source: JNTO, Tojinbo,\n  https://www.japan.travel/en/spot/1380/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/spot/1380/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- Sakai City's tourism guide (translated): \"溶岩によってできた巨大な柱状の岩が海岸線に沿って約1㎞に渡って続く\" (huge\n  columns of rock formed from lava run for about 1 km along the coast); inside 越前加賀海岸国定公園 (the Echizen-Kaga\n  coast protected area) and a scenic place and natural monument designated by the state. The Ariso walking path runs about 2.7 km from Tojinbo to Oshima\n  (about 40 minutes); a loop of the island is about 1.2 km. \"2027年度には、東尋坊エリアの再整備が完了予定\" (rebuilding of\n  the Tojinbo area is due to finish in fiscal 2027), with a new visitor centre. The Tojinbo shopping street runs about\n  300 m up to the cliffs. (Source: DMO Sakai, \"東尋坊・雄島\", https://kanko-sakai.com/feature/tojinbo_oshima/ , read 2 Dec\n  2026)",
+"u": [
+"https://kanko-sakai.com/feature/tojinbo_oshima/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- Hours and fees: \"営業時間 終日\" (open all day), \"入場料：無料\" (no entry fee); leaving a car costs 500 yen. Sightseeing boat\n  9:00-16:00 (\"11月～3月 9:00～15:30\", November to March 9:00-15:30), \"※荒天時運休の場合あり\" (may not sail in rough\n  weather), about 30 minutes, adults 2,000 yen, children 1,000; Tojinbo Tower 9:00-17:00 (winter 9:00-16:30), adults 500\n  yen, children 300. \"この情報は2026年1月現在のものです\" (information as of January 2026). The prefecture's English page\n  gives the boat as \"1,800 yen, Children 900 yen\"; its Japanese page and Sakai City give 2,000 / 1,000. Shops 9:00-17:00\n  (\"Until around 4:00 PM during the winter\"). Mikuni Station tourist information 0776-82-5515. (Sources: DMO Sakai,\n  https://kanko-sakai.com/spot/k001/ ; Fukui Prefectural Tourism Federation, https://www.fuku-e.com/spot/detail_1476.html\n  and https://www.fuku-e.com/en/attractions/detail_1476.html , read 2 Dec 2026)",
+"u": [
+"https://kanko-sakai.com/spot/k001/",
+"https://www.fuku-e.com/spot/detail_1476.html",
+"https://www.fuku-e.com/en/attractions/detail_1476.html"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- Getting there (Keifuku Bus, translated): \"福井駅からはバスで東尋坊までいけませんので、電車で芦原・三国エリアに行っていた\n  だき、そこからバスをご利用ください\" (there is no bus from Fukui Station to Tojinbo; take the train to the Awara or Mikuni\n  area, then the bus). Tojinbo Line buses: Mikuni Station (stand 1) - Tojinbo - Awara-Onsen Station and\n  Awara-yunomachi; and the reverse. (Source: Keifuku Bus, https://bus.keifuku.co.jp/rosen-tourist-spot/%e6%9d%b1%e5%b0%8b%e5%9d%8a/\n  , read 2 Dec 2026)",
+"u": [
+"https://bus.keifuku.co.jp/rosen-tourist-spot/%e6%9d%b1%e5%b0%8b%e5%9d%8a/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- Journey times: Sakai City: Fukui to Mikuni by Echizen Railway (Mikuni Awara Line) about 50 minutes, then Keifuku Bus\n  from Mikuni Station stand 1 to the \"東尋坊\" stop about 10 minutes and a 5-minute walk; or from JR Awara-Onsen Station\n  by Keifuku Bus about 45 minutes. The prefecture: Hapi-Line Fukui from Fukui to Awara-Onsen about 20 minutes, then the\n  bus. On Keifuku's October 2026 timetable, Mikuni Station to Tojinbo takes 12 minutes (weekday buses from Mikuni\n  Station 6:49, 8:02, 8:32, 9:12, then 10:12 and hourly at :12 to 18:12; weekends and holidays from 8:32 about every 30\n  minutes); Awara-Onsen Station to Tojinbo 43 minutes (weekdays from 7:40). (Sources: DMO Sakai,\n  https://kanko-sakai.com/spot/k001/ ; Fukui Prefectural Tourism Federation,\n  https://www.fuku-e.com/en/access/inside.html ; Keifuku Bus printed timetable \"あわら・坂井・永平寺\", 1 Oct 2026,\n  https://bus.keifuku.co.jp/rosen/haifu-list/ , read 2 Dec 2026)",
+"u": [
+"https://kanko-sakai.com/spot/k001/",
+"https://www.fuku-e.com/en/access/inside.html",
+"https://bus.keifuku.co.jp/rosen/haifu-list/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- Fares on Echizen Railway's bus sheet (dated \"2024.10.1 改正\", so possibly out of date): to Tojinbo from Mikuni 280 yen\n  (child 140), from Mikuni-minato 200 yen (100), from Awara-yunomachi 570 yen (290). (Source: Echizen Railway,\n  https://www.echizen-tetudo.co.jp/.assets/2024.10.1tojinbo-weekday.jpg , read 2 Dec 2026)\n- Komatsu Airport: Sakai City (translated) says a trial bus, \"小松空港・東尋坊線\", links Komatsu Airport, Tojinbo and\n  Echizen Railway Mikuni Station \"令和9年2月28日までの毎週土日、祝日、年末年始\" (on Saturdays, Sundays, holidays and over\n  New Year until 28 February 2027), first come first served, no seat reservations, from Mikuni Station stand 3. (Source:\n  DMO Sakai, https://kanko-sakai.com/feature/tojinbo_oshima/ , read 2 Dec 2026)",
+"u": [
+"https://www.echizen-tetudo.co.jp/.assets/2024.10.1tojinbo-weekday.jpg",
+"https://kanko-sakai.com/feature/tojinbo_oshima/"
+]
+},
+{
+"t": "fukui > Fukui day trips from Kanazawa (Dinosaur Museum, Eiheiji, Tojinbo): official sources > Tojinbo cliffs (DMO Sakai, Fukui Prefectural Tourism Federation, JNTO, Keifuku Bus, read 2 Dec 2026)",
+"x": "- Safety: the official pages read describe the walk along the cliff top as thrilling (\"絶壁の上を歩くのはスリリング\") and\n  say the boat may not sail in rough weather; no official safety rules for the cliff edge were found (see the last\n  section).",
+"u": []
+},
+{
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles)",
 "x": "Started 30 Nov 2026. Facts come from JR West (its English Hakata station map), JR Kyushu's station timetable site, the\nJapan Rail Pass site of the JR Group, Fukuoka City Subway (Fukuoka City Transportation Bureau), Fukuoka City (its yatai\npages and rules), Fukuoka City's official tourist guide (gofukuoka.jp), Fukuoka Airport (Fukuoka International Airport\nCo.), Nishitetsu (Nishi-Nippon Railroad, the bus operator) and JR Hakata City (the station building company). For the\nnext phase, Beppu facts come from the Beppu Jigoku association's own site. Japanese pages were read where the English\npage lacked a fact, and are translated faithfully. Where two official sources disagree, both are given. JR Kyushu's own\nsite (rail passes, station pages), the city's Japanese tourism site Yokanavi, the HEARTS airport bus and Nagasaki's tram\noperator could not be read; see Gaps. Japan Visitor Hotline, Seven Bank card rules and other national basics are in the\nbasics and station ATM notes and are not repeated here.",
 "u": []
@@ -3830,6 +4180,393 @@ export default [
 "u": []
 },
 {
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy)",
+"x": "How this note was made: written 2 Dec 2026 for Packy's answers to travellers with disabilities, older travellers and\nofficial page: JNTO (www.japan.travel: \"Traveling With a Disability\", \"Accessibility in Japan\", the Tokyo 2020\nbarrier-free article, the hotline and ryokan pages; www.jnto.go.jp: the \"Safety tips\" site of the Japan Tourism Agency\nand its phrase cards), JR Central (global.jr-central.co.jp: train layouts, the oversized baggage FAQ and its two PDFs on\nmobility scooters and assistance dogs), JR West (its English accessibility page and travel support page), Narita\nInternational Airport (its \"Customers Requiring Assistance\" pages), the Fire and Disaster Management Agency (FDMA,\nwww.fdma.go.jp, Japanese pages on NET119, 119 interpretation and the ambulance translation app), the Tokyo Fire\nDepartment (Japanese page on its text emergency service), the Ministry of Health, Labour and Welfare (MHLW: the\nassistance dog notice for overseas users and the assistance dog leaflet), the Animal Quarantine Service (MAFF), the\nTokyo Metropolitan Government (its accessible tourism portal), the Japan Tourism Agency (its accessible restaurant\nguide) and RakuRaku Odekake-net (the station accessibility search run by the Foundation for Promoting Personal Mobility\nand Ecological Transportation, which JNTO links). Japanese pages are translated faithfully and marked \"translated\".\nJR East, Tokyo Metro, Toei and several other hosts could not be read; see the last section. Already covered elsewhere\nand only pointed to here: the Japan Visitor Hotline, 110 and 119 and JNTO's medical guide (`japan-health-sources.md`,\n`japan-basics-sources.md`); bringing medicines, CPAP machines and dogs into Japan, and the Import Confirmation\n(`japan-customs-medicines-sources.md`); Haneda's wheelchair loans and wheelchair taxi bays (`haneda-sources.md`);\nJR Hokkaido's assistance for wheelchair users (`sapporo-sources.md`).",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Wheelchair users on Japanese trains, in short: station staff help you to the platform and on and off the train with\n  a portable ramp, and phone ahead to your destination so staff meet you there; tell the staff at the station where\n  you want to get off, and arrange it in advance (JR West asks for advance contact). Leave extra time. (Sources: JNTO\n  \"Accessibility in Japan\"; JR West \"Accessibility Information\")\n- Wheelchair seat on the Shinkansen, in short: the Tokaido Shinkansen (Nozomi, N700S, N700A, N700) has wheelchair\n  accessible seats and a \"Multi-Purpose Room\"; \"Seat reservation is required. We allow reservation until two days prior\n  to your boarding.\" Book early: JNTO notes some reserved trains \"may only have one or two dedicated wheelchair seats\n  per train\". (Sources: JR Central \"Accommodations of trains\"; JNTO Tokyo 2020 barrier-free article)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Wheelchair size on JR trains, in short: up to about 120 cm long and high and 70 cm wide; electric wheelchairs and\n  mobility scooters have extra turning rules and may need the multi-purpose room. (Sources: JR Central; JR West)\n- Are Japanese stations wheelchair accessible, in short: JNTO says \"About 95 percent of Japan's train stations are\n  entirely accessible\"; older stations may have lifts instead of elevators, and in big stations ask staff which exit\n  has an elevator. Check a station's elevators, toilets and step-free routes before you go on RakuRaku Odekake-net\n  (ecomo-rakuraku.jp/en), which JNTO recommends. (Sources: JNTO \"Traveling With a Disability\"; JNTO \"Accessibility in\n  Japan\")",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Accessible toilets, in short: \"multipurpose toilets\" are standard in airports, stations and shopping centres under\n  Japan's barrier-free rules; at Narita every terminal has accessible toilets with a care bed, ostomate sink, call\n  button and flashing alarm lights. Find them per station on RakuRaku Odekake-net. (Sources: JNTO Tokyo 2020\n  barrier-free article; Narita Airport)\n- Wheelchair at the airport, in short: Narita lends wheelchairs \"free of charge at any of the information counters\"\n  after immigration and customs; Haneda's information counters lend them too (see `haneda-sources.md`). For help on\n  the plane and at the gate, ask your airline. (Source: Narita Airport \"Wheelchair Rental\")",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Accessible taxis in Japan, in short: JNTO warns \"most standard cabs are unable to support customers in electric\n  wheelchairs\"; in Tokyo some taxi companies take manual and power wheelchairs \"with advance reservations\". At Narita,\n  speak to the taxi stand staff. (Sources: JNTO; Narita Airport)\n- Blind and low-vision travellers, in short: yellow tactile paving (\"tenji burokku\") marks walking paths across Japan,\n  with ridges for the path and dots before steps; Tokyo's stations have tactile paving and Japanese braille, and some\n  ticket machines and toilets talk. Braille and tactile maps are mostly in Japanese only. Ask station staff for help.\n  (Sources: JNTO \"Traveling With a Disability\"; JNTO Tokyo 2020 barrier-free article)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Deaf or hard of hearing in Japan, in short: write it down. JNTO says there is \"a service that allows you to\n  communicate by means of writing\"; Narita and Haneda have communication boards and a help strap card. Japan's text\n  emergency service NET119 needs advance registration with the local fire department, and Tokyo's version is only for\n  people who live, work or study in Tokyo, so a visitor cannot simply use it: ask someone nearby to call 119. Most\n  ambulance crews carry a translation app that also shows speech as text. (Sources: JNTO; Narita Airport; FDMA; Tokyo\n  Fire Department)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Guide dogs and assistance dogs in Japan, in short: Japan accepts guide dogs, mobility service dogs and hearing dogs\n  from abroad only with a \"Temporary Certificate for foreign Assistance Dog Users\", applied for before travel, plus the\n  rabies import rules (\"AT LEAST 7 MONTHS IN ADVANCE\"). Emotional support and privately trained dogs are not accepted.\n  With the certificate, trains, taxis, buses, restaurants and hotels may not refuse you. (Sources: MHLW; JR Central;\n  Animal Quarantine Service)\n- Older travellers and priority seats, in short: every JR West car has priority seats \"for passengers with special\n  needs\", including the elderly; Tokyo buses have priority seats too. JNTO says accessible tourism is for \"the elderly,\n  people with disabilities, families with children\". (Sources: JR West; JNTO)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Ryokan and beds, in short: a traditional ryokan has tatami floors and futon bedding; no official page we read says\n  which ryokan offer Western beds, so ask the ryokan or hotel directly. JNTO says many older hotels have only one or\n  two accessible rooms and to ask for \"barrier-free\" rooms when you book, well ahead. (Sources: JNTO ryokan guide; JNTO\n  Tokyo 2020 barrier-free article)\n- Medicines, CPAP and medical devices, in short: what you may bring into Japan is in `japan-customs-medicines-sources.md`.\n  No JR page we read mentions oxygen concentrators or CPAP machines on trains; ask the railway before you travel.",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > In short: accessible travel in Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Language help and pointing cards, in short: the Japan Visitor Hotline (050-3816-2787, 24 hours, English, Chinese,\n  Korean); JNTO's free \"Helpful Phrases\" cards from its Safety tips site, to show people (Japanese with English,\n  Korean and Chinese), including \"I am not feeling well.\" and \"Please tell me the way to ___\"; and the \"Safety tips\"\n  app. (Sources: JNTO; Japan Tourism Agency)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Japan in general: how accessible it is (JNTO, read 2 Dec 2026)",
+"x": "- \"The Japanese government, local authorities, and NPOs have all been working hard to develop an accessible travel\n  environment for everyone, including people with disabilities and/or special needs.\"\n- \"Some of these tourist spots offer wheelchair rental services, and in some hotels, bathing/showering facilities, as\n  well as an assisted bathing service, are available.\"\n- \"At major train stations, airports, and hotels, as well as in most newer shopping centers and theaters in the city,\n  the disabled traveler or wheelchair user should have little trouble getting from place to place.\"\n- \"About 95 percent of Japan's train stations are entirely accessible, and work continues to improve accessibility at\n  other public facilities, including the installation of elevators, wheelchair ramps, and other accommodations.\"",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Japan in general: how accessible it is (JNTO, read 2 Dec 2026)",
+"x": "- \"Walking the streets is very easy as the sidewalks are smooth, and for anybody with a visual impairment, raised\n  yellow tiles indicate safe walking paths. However, catching a taxi can be a challenge as most standard cabs are unable\n  to support customers in electric wheelchairs.\"\n- JNTO's closing line: \"All information is correct as of the time of writing. Independent research is always advised\n  for the most up-to-date and relevant information.\"\n(Source: JNTO, \"Traveling With a Disability\", https://www.japan.travel/en/plan/traveling-with-disability/ , read 2 Dec 2026)\n- \"Accessible tourism means travel designed for everyone. That includes the elderly, people with disabilities, families\n  with children, and anyone else who may need assistance.\"\n(Source: JNTO, \"Accessibility in Japan\", https://www.japan.travel/en/guide/accessibility-in-japan/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/traveling-with-disability/",
+"https://www.japan.travel/en/guide/accessibility-in-japan/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Getting help at stations and on trains (JNTO, JR West, read 2 Dec 2026)",
+"x": "- JNTO: \"Don't hesitate to ask for assistance when you need it. From the railway personnel to hotel staff, people will\n  be happy to help you in Japan. For example, if you use a wheelchair, you can ask the station staff for assistance\n  getting on and off the train. Let them know where you want to get off, and staff will be there ready to help you get\n  off the train once you arrive at your destination.\"\n- JNTO on buses: \"Bus drivers in Japan help people who use wheelchairs by ensuring their ride is safe and secure, and\n  they will even help you get on and off the bus.\"\n(Source: JNTO, \"Accessibility in Japan\", https://www.japan.travel/en/guide/accessibility-in-japan/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/accessibility-in-japan/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Getting help at stations and on trains (JNTO, JR West, read 2 Dec 2026)",
+"x": "- JR West, \"Passengers in wheelchairs\": \"Station staff will be happy to assist with guidance to the platform and with\n  getting on and off the train.\" \"Arrangements with the station staff will need to be made in advance. As such, we ask\n  that you contact JR-WEST in advance in order to ensure that your travels proceed smoothly.\" \"It may be necessary for\n  passengers to wait due to such factors as over-crowded trains and service interruptions, as well as during certain\n  times of day.\"\n- JR West's contact for this, in English: its web form, https://form.westjr.co.jp/global",
+"u": [
+"https://form.westjr.co.jp/global"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Getting help at stations and on trains (JNTO, JR West, read 2 Dec 2026)",
+"x": "- JR West lists at major stations and on trains: elevators, escalators, \"Multipurpose restroom\", departure boards,\n  in-car information tickers and \"Designated spaces for wheelchairs\": \"Some cars offer spaces that offer better\n  accessibility for passengers in wheelchairs\".\n(Source: JR West, \"Accessibility Information\",\nhttps://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/ , read 2 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Getting help at stations and on trains (JNTO, JR West, read 2 Dec 2026)",
+"x": "- JR Central (conventional lines): \"You might require assistance in getting around the station or in boarding and\n  detraining; therefore, we encourage you to notify us in advance. Please let us know as soon as you arrange your\n  trip.\" Ask \"at the service counter of the station you are departing from or by calling JR Central's telephone\n  information center (service is provided in Japanese)\". \"After you contact us, we will arrange staff and make\n  adjustments with the station you are heading to.\" Also: \"When using JR Central lines, we encourage you to come to the\n  station early.\"\n(Source: JR Central, \"To passengers using mobility scooters\" (PDF),\nhttps://global.jr-central.co.jp/en/info/_pdf/mobility_scooters.pdf , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/_pdf/mobility_scooters.pdf"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Getting help at stations and on trains (JNTO, JR West, read 2 Dec 2026)",
+"x": "- JNTO's Tokyo article: \"Be sure to give yourself ample time as station staff will escort you with a portable ramp to\n  assist with boarding and will guide you where to sit as many train cars have a dedicated wheelchair space.\" \"It is\n  best to give yourself an extra 15 to 20 minutes to allow station staff to escort you\".\n(Source: JNTO, \"Breaking Down Barriers: Advances in Barrier-Free Technology and Design Make Tokyo 2020 Accessible for\nEveryone\", https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read 2 Dec 2026; an article written for\nthe Tokyo 2020 Games)\n- Hokkaido: JR Hokkaido's advance assistance form and winter advice are in `sapporo-sources.md`.",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Shinkansen: wheelchair seats and the multi-purpose room (JR Central, JR West, read 2 Dec 2026)",
+"x": "- On the Tokaido Shinkansen car plans (N700S, N700A and N700, \"In case of using NOZOMI trains\"): \"Wheelchair accessible\n  seat (Seat reservation is required. We allow reservation until two days prior to your boarding.)\" and \"Multi-Purpose\n  Room (This room is primarily for disabled passengers.)\" \"Train configuration may be altered without notice.\"\n(Source: JR Central, \"Accommodations of trains\", https://global.jr-central.co.jp/en/info/accommodation/ , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/accommodation/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Shinkansen: wheelchair seats and the multi-purpose room (JR Central, JR West, read 2 Dec 2026)",
+"x": "- Oversized baggage FAQ: \"How do I make a Shinkansen reservation for a wheelchair user? When you reserve a wheelchair\n  seat, please include the information that you will bring oversized baggage with you.\" \"Wheelchairs (in the case of\n  electric wheelchairs, four-wheeled ones only) can be brought onto the train even if they are bulkier and heavier than\n  the limits, as long as they are around 120 cm in length and height, and around 70 cm in breadth.\" Walking sticks do\n  not count as luggage: \"Personal effects such as umbrellas, walking sticks and handbags do not count.\"\n(Source: JR Central, oversized baggage page, https://global.jr-central.co.jp/en/info/oversized-baggage/ , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/oversized-baggage/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Shinkansen: wheelchair seats and the multi-purpose room (JR Central, JR West, read 2 Dec 2026)",
+"x": "- Mobility scooters on the Tokaido-Sanyo Shinkansen: only in \"the multi-purpose room of Series N700 carriages\". \"To\n  use a multi-purpose room, please apply directly or via phone to the station service counter between 10:00 of the day\n  one month before your departure up to two days before your departure. Before departing, purchase your ticket at the\n  station you made your application at.\" Phone applications are in Japanese. \"We encourage you to sign up early\n  because if seats are fully booked, you may not be able to board your train of choice.\" If the train's carriages are\n  changed, \"you will have to board a later train that employs Series N700 carriages and has a vacant multi-purpose\n  room.\"\n(Source: JR Central, \"To passengers using mobility scooters\" (PDF), as above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Shinkansen: wheelchair seats and the multi-purpose room (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JNTO: \"Reserved trains like the Narita Express and Shinkansen bullet trains may only have one or two dedicated\n  wheelchair seats per train, so it is best to book as far in advance as possible and to let station staff know that\n  you will require assistance.\"\n(Source: JNTO Tokyo 2020 barrier-free article, https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read\n2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Wheelchair and mobility scooter size rules on JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JR West: \"Wheelchairs that are no longer or taller than 120 cm and no wider than 70 cm can be taken onto the train.\"",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Wheelchair and mobility scooter size rules on JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JR West, handle-type electric wheelchairs (mobility scooters): about 120 cm high and long, 70 cm wide; for a car with\n  a deck (vestibule) the multi-purpose room is used, so the chair must turn a right angle \"in no more than 5 direction\n  changes on a 90 cm wide path\", turn a right angle on a 100 cm path \"with no direction changes\", and turn 180 degrees\n  \"on a path of less than 180 cm width\". \"If the wheelchair doesn't meet them, it cannot be used.\" \"A staff member will\n  guide you and lay a crossing board when boarding and un-boarding.\" Keep \"a speed of less than 2 km/h\". They \"can only\n  be used in and between stations with the appropriate facilities\". Tickets: \"no earlier than 10:00 AM of the day 1\n  month prior and no later than 2 days prior to boarding.\" \"For people that have difficulties using the restrooms and\n  moving around inside the train, make sure there is a person that can assist them together.\"\n(Source: JR West, \"Accessibility Information\",\nhttps://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/ , read 2 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Wheelchair and mobility scooter size rules on JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JR Central, same size limits for mobility scooters: \"should not exceed 70cm in width and 120cm in length and height.\n  (These are the same dimensions required for manual and other types of wheelchairs.)\" A scooter with a Japanese\n  \"Turning Capability\" sticker meets the turning rules; without one, staff \"will check with you\". \"Mobility scooters can\n  only be used between stations ... that are installed with special equipment.\" \"Passengers who cannot use the lavatory\n  or navigate inside trains alone are asked to be accompanied by an assisting individual.\" JR Central's list of\n  scooter-accessible stations in that PDF is dated \"As of April 1, 2018\" and includes Tokyo, Shinagawa, Shin-Yokohama,\n  Nagoya, Kyoto and Shin-Osaka on the Tokaido Shinkansen.\n(Source: JR Central, \"To passengers using mobility scooters\" (PDF),\nhttps://global.jr-central.co.jp/en/info/_pdf/mobility_scooters.pdf , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/_pdf/mobility_scooters.pdf"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Stations, elevators and planning a step-free route (JNTO, RakuRaku Odekake-net, read 2 Dec 2026)",
+"x": "- JNTO: \"For Safe and Convenient Accessibility makes traveling by train much easier because it highlights the degree of\n  accessibility of stations across Japan\" (JNTO's link is to RakuRaku Odekake-net, https://www.ecomo-rakuraku.jp/en ).\n  JNTO's guide page: \"You can find up-to-date information on going from point A to point B barrier-free with this\n  helpful website that will allow you to map a route to your destination.\"\n(Sources: JNTO, \"Traveling With a Disability\" and \"Accessibility in Japan\", read 2 Dec 2026)",
+"u": [
+"https://www.ecomo-rakuraku.jp/en"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Stations, elevators and planning a step-free route (JNTO, RakuRaku Odekake-net, read 2 Dec 2026)",
+"x": "- RakuRaku Odekake-net (Foundation for Promoting Personal Mobility and Ecological Transportation) in English: search a\n  train station, airport, bus terminal or ferry terminal by name, see station maps, or run a \"Route search\" with a\n  \"Barrier free route\" option for \"wheelchair\". Its April 2026 notice: a new site with \"Barrier-Free Route Information\n  for Transfers\".\n(Source: RakuRaku Odekake-net, https://www.ecomo-rakuraku.jp/en and its \"How to use\" page\nhttps://www.ecomo-rakuraku.jp/en/info/howto.html , read 2 Dec 2026)",
+"u": [
+"https://www.ecomo-rakuraku.jp/en",
+"https://www.ecomo-rakuraku.jp/en/info/howto.html"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Stations, elevators and planning a step-free route (JNTO, RakuRaku Odekake-net, read 2 Dec 2026)",
+"x": "- JNTO's Tokyo article: \"Today, around 80 to 90 percent of Tokyo's trains, subways, and stations are\n  wheelchair-accessible and feature accessible toilets as well as tactile paving and Japanese braille to assist those\n  with visual impairments.\" \"Older stations may use a combination of wheelchair lifts, wheelchair-accessible\n  escalators, and elevators. If you encounter a wheelchair lift at street level, use the small interphone box to\n  contact station staff to operate.\" \"Ask station staff for guidance as to which exits have elevators to street level\n  — in large stations like Shibuya and Shinjuku with dozens of exits, this can quickly be overwhelming.\"\n(Source: JNTO Tokyo 2020 barrier-free article, https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read\n2 Dec 2026; written for the Tokyo 2020 Games, so check figures before quoting them as current)",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Tokyo: accessible tourism portal and city buses (Tokyo Metropolitan Government, JNTO, read 2 Dec 2026)",
+"x": "- The Tokyo Metropolitan Government's \"Tokyo accessible tourism portal website\" links, for travellers: a \"Tokyo\n  sightseeing accessibility guide\", \"TOKYO ACCESSIBLE RESTAURANT\", \"Nature experience tourism that everyone can enjoy\",\n  accommodation information on the Tokyo Universal Design Navigator, airport access and transport pages of the official\n  Tokyo travel guide, and the Tokyo Tourist Information Center as an \"Information help desk\". Its stated aim:\n  \"Accessible tourism is an initiative aimed at ensuring that everyone can enjoy traveling by addressing the needs of\n  the elderly, people with an impairment and others who have difficulty moving or communicating.\"\n(Source: Tokyo Metropolitan Government, Bureau of Industrial and Labor Affairs, \"Tokyo accessible tourism portal\nwebsite\", https://www.sangyo-rodo.metro.tokyo.lg.jp/tourism/accessible-tourism-tokyo/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.sangyo-rodo.metro.tokyo.lg.jp/tourism/accessible-tourism-tokyo/en/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Tokyo: accessible tourism portal and city buses (Tokyo Metropolitan Government, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"Tokyo Metropolitan Government has put together a fantastic guide of 30 English-language suggested barrier-free\n  itineraries in Tokyo and environs, including information on elevators, braille, accessible toilets and more\".\n- City buses: \"City buses are also wheelchair-accessible (the driver will put down a ramp) and have dedicated wheelchair\n  spaces with tiedowns. Let the driver know which stop you want to disembark at when you board.\"",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Tokyo: accessible tourism portal and city buses (Tokyo Metropolitan Government, JNTO, read 2 Dec 2026)",
+"x": "- Airport limousine buses (Haneda and Narita to central Tokyo): \"seats on wheelchair-lift equipped buses may be reserved\n  in advance by calling the service center at 03-3665-7232. Please arrive 15 minutes before departure. On routes using\n  buses without wheelchair lifts, folding wheelchairs may be stored in the luggage compartment.\" \"Guide dogs are also\n  welcome.\"\n(Source: JNTO Tokyo 2020 barrier-free article, https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read\n2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Tokyo: accessible tourism portal and city buses (Tokyo Metropolitan Government, JNTO, read 2 Dec 2026)",
+"x": "- Accessible restaurants: the Japan Tourism Agency made \"a guide containing information on accessible restaurants for\n  the elderly and people with disabilities\", around the Tokyo 2020 venues, \"based on actual visits and evaluations by\n  people with disabilities\", with a checklist per restaurant. Page last updated \"2021/3/26\".\n(Source: Japan Tourism Agency, \"Creating a disability-accessible restaurant guide\",\nhttps://www.mlit.go.jp/kankocho/en/page06_000004.html , read 2 Dec 2026)",
+"u": [
+"https://www.mlit.go.jp/kankocho/en/page06_000004.html"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Taxis for wheelchair users (JNTO, Narita Airport, read 2 Dec 2026)",
+"x": "- JNTO: \"catching a taxi can be a challenge as most standard cabs are unable to support customers in electric\n  wheelchairs.\"\n(Source: JNTO, \"Traveling With a Disability\", https://www.japan.travel/en/plan/traveling-with-disability/ , read 2 Dec 2026)\n- JNTO's Tokyo article: \"Tokyo is also making efforts to increase the number of barrier-free taxis and buses: companies\n  like Toyota's JPNTaxi, Nihon Kotsu and Wilgo can accommodate manual and power wheelchairs with advance reservations.\"\n(Source: JNTO Tokyo 2020 barrier-free article, as above, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/traveling-with-disability/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Taxis for wheelchair users (JNTO, Narita Airport, read 2 Dec 2026)",
+"x": "- Narita Airport: \"If you are using a wheelchair, please speak to the staff at the taxi stand. If you are able to board\n  a waiting vehicle, a staff member will assist you. You can also call us if you would like a special\n  wheelchair-friendly vehicle.\"\n(Source: Narita Airport, \"Rail, Bus & Taxi Accessibility Information\",\nhttps://www.narita-airport.jp/en/service/ud/bus-train/ , read 2 Dec 2026)\n- Haneda's taxi stands have marked boarding areas for wheelchair users: see `haneda-sources.md`.",
+"u": [
+"https://www.narita-airport.jp/en/service/ud/bus-train/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Airports: wheelchairs, help on arrival and accessible toilets (Narita Airport, read 2 Dec 2026)",
+"x": "- Wheelchair rental at Narita: \"Wheelchairs can be borrowed free of charge at any of the information counters in the\n  passenger terminals.\" \"When finished, please return them to the nearest information counter.\" \"This service is\n  available to arriving passengers after completion of inbound passport control and Customs procedures.\" \"Please\n  contact your airline for information on services provided by that carrier.\"\n(Source: Narita Airport, \"Wheelchair Rental\", https://www.narita-airport.jp/en/service/ud/wheelchir-stroller-rental/ ,\nread 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/ud/wheelchir-stroller-rental/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Airports: wheelchairs, help on arrival and accessible toilets (Narita Airport, read 2 Dec 2026)",
+"x": "- Narita's \"Customers Requiring Assistance\" pages list, by need: for walking disabilities, wheelchair rental, electric\n  carts, electric walker rental and accessible toilets; for visual disabilities, \"Tactile Walking Surface Indicators,\n  Tactile Maps, Intercoms & Guides to Toilets\"; for hearing and speech disabilities, \"Intercom via your Smartphone\", an\n  \"Inquiry Sheet\", a \"Passenger screening checkpoint communication support board\" and a hearing assistance speaker;\n  also \"Quiet Rooms\" and an \"Assistance dog toilet\". Narita Airport Information: +81 476-34-8000, \"Open 24 hours a day,\n  365 days a year\".\n(Source: Narita Airport, \"Customers Requiring Assistance\", https://www.narita-airport.jp/en/bf/ and its pages\n/en/bf/handicapped/, /en/bf/visually/, /en/bf/aurally/, /en/bf/communication/ , read 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/bf/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Airports: wheelchairs, help on arrival and accessible toilets (Narita Airport, read 2 Dec 2026)",
+"x": "- Help strap: \"Help straps are available at information counters to enable customers requiring assistance to travel\n  effortlessly and stress-free.\" \"Write in English on the back of the card what you want staff to know and that you\n  require assistance.\" \"When you need assistance or information, show the staff the information on the back of the\n  card.\" \"Cards can be downloaded and filled in before arriving at the airport.\" \"Customers with disabilities or health\n  issues may need to advise their airline and provide a medical certificate when boarding.\"\n(Source: Narita Airport, \"Help Strap\", https://www.narita-airport.jp/en/service/ud/help-strap/ , read 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/ud/help-strap/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Airports: wheelchairs, help on arrival and accessible toilets (Narita Airport, read 2 Dec 2026)",
+"x": "- Trains from Narita: Narita's page gives a \"JR East Telephone Center\" number, \"050-2016-1600 (Between 6:00 p.m. and\n  midnight)\" as printed, and \"Keisei Railway Navi Dial\", \"0570-081-160 (Between 9:00 a.m. and 6:00 p.m. every day)\".\n  \"Advance arrangements for assistance are accepted at Narita Airport\".\n(Source: Narita Airport, \"Rail, Bus & Taxi Accessibility Information\",\nhttps://www.narita-airport.jp/en/service/ud/bus-train/ , read 2 Dec 2026)\n- Haneda: information counters lend wheelchairs and have communication boards (see `haneda-sources.md`). New Chitose:\n  wheelchair rentals at the information centre (see `sapporo-sources.md`).",
+"u": [
+"https://www.narita-airport.jp/en/service/ud/bus-train/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Accessible (\"multipurpose\") toilets (JNTO, Narita Airport, JR West, read 2 Dec 2026)",
+"x": "- JNTO: Japan's Barrier-Free Act \"standardized planning of barrier-free environments at Japanese airports, train\n  stations, and shopping centers and has incorporated many features to assist disabled guests, including wheelchair\n  ramps, elevators, multipurpose toilets, tactile paving, and talking ticket machines and bathrooms.\"\n(Source: JNTO Tokyo 2020 barrier-free article, https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read\n2 Dec 2026)\n- JR West lists a \"Multipurpose restroom\" among the accessibility features \"at major stations and in trains\".\n(Source: JR West, \"Accessibility Information\", as above, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Accessible (\"multipurpose\") toilets (JNTO, Narita Airport, JR West, read 2 Dec 2026)",
+"x": "- Narita: \"The Accessible Toilet can be used by anybody from wheelchair and ostomy patients to those requiring special\n  assistance, as well as parents with little children.\" \"The toilet has some facilities such as a slop sink, wash\n  basin, care bed, diaper changing table, L-shaped rail and movable rail.\" \"In the event of an emergency, press the\n  button to speak to an attendant.\" \"The accessible toilet and some public toilets are equipped with an ostomate sink\n  and shower.\" \"Tactile information plates are installed at the entrance to the toilets\", and audio announcements give\n  the location of the male, female and multipurpose toilets. \"Flashing emergency alert lights are installed in toilets,\n  infant nursing rooms etc. for the convenience of customers with hearing disabilities.\" \"Facilities vary depending on\n  the toilets.\"\n(Source: Narita Airport, \"Accessible Toilet. Ostomy Toilets\", https://www.narita-airport.jp/en/service/ud/ostomate/ ,\nread 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/ud/ostomate/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Accessible (\"multipurpose\") toilets (JNTO, Narita Airport, JR West, read 2 Dec 2026)",
+"x": "- Where to find one at a station: RakuRaku Odekake-net's station pages (see the step-free route section).",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Blind and low-vision travellers (JNTO, read 2 Dec 2026)",
+"x": "- \"One of the most widespread examples of barrier-free design in Japan is tactile paving, known as tenji burokku. It is\n  widely used in public areas to help the blind and visually impaired navigate more easily. The bright yellow tiles\n  have raised ridges indicating walking paths and dots warning of steps or other obstacles.\" \"First used in 1967 in\n  Okayama Prefecture\".\n- Barrier-free features in airports, stations and shopping centres include \"tactile paving, and talking ticket machines\n  and bathrooms\".\n- Tokyo's stations \"feature ... tactile paving and Japanese braille to assist those with visual impairments.\"\n- \"Note that like much of Japan, stationary tactile maps, braille menus, braille signage and descriptive audio CDs are\n  available in Japanese only.\"",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Blind and low-vision travellers (JNTO, read 2 Dec 2026)",
+"x": "- Keikyu and the Tokyo Monorail (Haneda): \"all lines provide assistance for wheelchair users / low mobility / visually\n  impaired.\"\n(Source: JNTO Tokyo 2020 barrier-free article, https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read\n2 Dec 2026)\n- \"for anybody with a visual impairment, raised yellow tiles indicate safe walking paths.\"\n(Source: JNTO, \"Traveling With a Disability\", read 2 Dec 2026)\n- At Narita: tactile walking surface indicators, tactile maps, intercoms and guides to toilets (see the airport section).",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Deaf and hard-of-hearing travellers: talking to staff and emergency calls (JNTO, Narita, FDMA, Tokyo Fire Department, read 2 Dec 2026)",
+"x": "- Writing: JNTO says \"There's also a service that allows you to communicate by means of writing for people who are not\n  able to hear or speak.\"\n(Source: JNTO, \"Accessibility in Japan\", https://www.japan.travel/en/guide/accessibility-in-japan/ , read 2 Dec 2026)\n- At Narita: \"Intercom via your Smartphone\", an \"Inquiry Sheet\", a \"Passenger screening checkpoint communication support\n  board\", a hearing assistance speaker and the help strap card; flashing emergency lights in toilets. At Haneda, the\n  information counters have communication boards for customers with speech or hearing needs (see `haneda-sources.md`).\n(Source: Narita Airport, \"For Customers with Hearing and Speech Disabilities\", https://www.narita-airport.jp/en/bf/aurally/ ,\nread 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/accessibility-in-japan/",
+"https://www.narita-airport.jp/en/bf/aurally/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Deaf and hard-of-hearing travellers: talking to staff and emergency calls (JNTO, Narita, FDMA, Tokyo Fire Department, read 2 Dec 2026)",
+"x": "- NET119 (translated): \"NET119緊急通報システム\" is \"a system that lets people with hearing or speech impairments, for whom\n  a voice call to 119 is difficult, contact the fire service smoothly.\" From a smartphone you open the reporting web\n  page, choose \"救急\" (ambulance) or \"火事\" (fire) and send your location; the call goes straight to the fire department,\n  which then confirms details by text chat. \"利用に当たっては、事前に登録が必要です\" (\"Advance registration is\n  required\"); to apply, contact the fire department for the area where you live. As of 1 April 2026, 677 of 719 fire\n  departments had it.\n(Source: FDMA, \"NET119緊急通報システム\", https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/net119.html ,\nread 2 Dec 2026)",
+"u": [
+"https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/net119.html"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Deaf and hard-of-hearing travellers: talking to staff and emergency calls (JNTO, Narita, FDMA, Tokyo Fire Department, read 2 Dec 2026)",
+"x": "- Tokyo's version (translated): the Tokyo Fire Department's \"緊急ネット通報\" (emergency net call) lets people with hearing\n  or speech impairments call a fire engine or ambulance from a phone's web browser. Who can use it: people with a\n  hearing, language or speech impairment who \"live in, or work or study in\" the Tokyo Fire Department's area (Tokyo\n  except Inagi City and the islands). Registration is reviewed and takes \"about 7 days\". \"If you can ask someone nearby\n  for help, please ask them to make the call.\" So a short-stay visitor cannot simply use it; ask a person nearby to call\n  119.\n(Source: Tokyo Fire Department, \"「緊急ネット通報」のご案内\", https://www.tfd.metro.tokyo.lg.jp/lfe/bou_topic/mail_sys.html ,\nupdated 2 Dec 2026, read 2 Dec 2026)",
+"u": [
+"https://www.tfd.metro.tokyo.lg.jp/lfe/bou_topic/mail_sys.html"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Deaf and hard-of-hearing travellers: talking to staff and emergency calls (JNTO, Narita, FDMA, Tokyo Fire Department, read 2 Dec 2026)",
+"x": "- Ambulance crews' translation app (translated): FDMA and NICT made \"救急ボイストラ\" (Kyukyu VoiceTra), a speech\n  translation app for ambulance crews with set phrases for emergencies; \"it can also show spoken words as text, so it\n  can be used to communicate with people with hearing impairments.\" 15 languages including English; 691 of 720 fire\n  departments used it as of 1 January 2026.\n(Source: FDMA, \"多言語音声翻訳アプリ「救急ボイストラ」\",\nhttps://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/kyukyu-voicetra.html , read 2 Dec 2026)",
+"u": [
+"https://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/kyukyu-voicetra.html"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Deaf and hard-of-hearing travellers: talking to staff and emergency calls (JNTO, Narita, FDMA, Tokyo Fire Department, read 2 Dec 2026)",
+"x": "- 119 in a foreign language (translated): most fire departments (673 of 720, as of 1 January 2025) connect a\n  foreign-language 119 call to a phone interpretation centre for three-way interpretation, \"24 hours a day, 365 days a\n  year, in the main languages\".\n(Source: FDMA, \"電話通訳センターを介した三者間同時通訳\",\nhttps://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/sanshakan-douji-tsuuyaku.html , read 2 Dec 2026)\n- JNTO's card to show someone so they call an ambulance (救急車を呼んでください。) is in `japan-health-sources.md`.",
+"u": [
+"https://www.fdma.go.jp/mission/enrichment/gaikokujin_syougaisya_torikumi/sanshakan-douji-tsuuyaku.html"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Assistance dogs: guide dogs, service dogs and hearing dogs (MHLW, JR Central, JR West, Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- \"In Japan, the term 'assistance dogs' refers to 'guide dogs,' 'mobility service dogs,' and 'hearing dogs' certified in\n  accordance with the 'Act on Assistance Dogs for Persons with Physical Disabilities.' However, this act does not apply\n  to overseas assistance dogs and their users.\" Japanese certifying organizations therefore issue a \"Temporary\n  Certificate for foreign Assistance Dog Users\".\n- Which dogs: guide dogs \"trained by a member of the International Guide Dog Federation (IGDF)\"; mobility service dogs\n  and hearing dogs \"trained by an accredited member of Assistance Dogs International (ADI)\". \"Service dogs for mental\n  disorders, autism, emotional disorders, epileptic disorders, PTSD, etc. cannot be accepted as assistance dogs in\n  Japan.\" \"Privately trained service dogs cannot be accepted as assistance dogs in Japan.\"",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Assistance dogs: guide dogs, service dogs and hearing dogs (MHLW, JR Central, JR West, Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- Steps: meet the rabies import rules (\"YOU MUST PREPARE AT LEAST 7 MONTHS IN ADVANCE FOR A TRIP TO JAPAN WITH YOUR\n  DOG\"); notify the Animal Quarantine Service \"AT LEAST 40 DAYS BEFORE YOUR ARRIVAL\"; send the application form, filled in\n  with the dog's training organization, to a registered Japanese certifying organization; the certificate is sent to\n  you before departure; on arrival the quarantine officer signs or stamps it. \"During your stay in Japan, keep place the\n  tag in place (Form 3) on with your assistance dog at all times and be ready to show your certificate (Form 2) as\n  needed.\" (wording as printed)\n(Source: MHLW, \"Notice to Assistance Dog Users from Overseas\" (PDF), https://www.mhlw.go.jp/content/000434841.pdf ; the\nsame notice on JR Central's site, https://global.jr-central.co.jp/en/info/_pdf/Assistance_Dog.pdf ; both read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/000434841.pdf",
+"https://global.jr-central.co.jp/en/info/_pdf/Assistance_Dog.pdf"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Assistance dogs: guide dogs, service dogs and hearing dogs (MHLW, JR Central, JR West, Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- Animal Quarantine Service: \"Assistance dogs (guide dogs, service dogs, and hearing dogs regulated by law in Japan)\n  need to meet the same import requirements. If you plan to come to Japan with your assistance dog, make preparations in\n  advance and make early contact with Animal Quarantine Service at the expected airport/seaport of entry.\"\n(Source: MAFF Animal Quarantine Service, \"Dogs and cats\", https://www.maff.go.jp/aqs/english/animal/dog/ , read 2 Dec\n2026; the import steps in detail are in `japan-customs-medicines-sources.md`)",
+"u": [
+"https://www.maff.go.jp/aqs/english/animal/dog/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Assistance dogs: guide dogs, service dogs and hearing dogs (MHLW, JR Central, JR West, Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- Your rights once certified: MHLW's leaflet \"Allowing People to be Accompanied by Assistance Dogs\": \"You are obliged to\n  accept this by law.\" \"Facilities used by the general public may not refuse entry to a person accompanied by an\n  assistance dog.\" Places named: restaurants, medical institutions, convenience stores and supermarkets, accommodation\n  facilities, and public transport (\"Taxi\", \"Bus\", \"Train\", \"Airplane\"). The user \"shall display proof that the dog is\n  an assistance dog\" and manage its behaviour and hygiene. To the public: \"Be kind by ignoring assistance dogs ... avoid\n  any behavior that may distract the dog such as calling, staring at or petting it.\" \"If you see a facility refusing\n  entry to someone with an assistance dog, please tell them that this is recognized by law\".\n(Source: MHLW, assistance dog leaflet (PDF), https://www.mhlw.go.jp/content/000877346.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/000877346.pdf"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Assistance dogs: guide dogs, service dogs and hearing dogs (MHLW, JR Central, JR West, Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- On JR West trains, free of charge: \"Guide dogs, service dogs, and hearing dogs—according to the provisions of the\n  Assistance Dogs Act for Persons with Disabilities—when accompanying their owners. However, only dogs adhering to the\n  identification regulations and other regulations stipulated in the law are allowed.\"\n(Source: JR West, \"Accessibility Information\", as above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Older travellers and priority seats (JR West, JNTO, read 2 Dec 2026)",
+"x": "- JR West: \"In JR-WEST trains, Priority Seating sections are marked in all cars with easy-to-understand signs that read,\n  'These seats are reserved for passengers with special needs.' We request your cooperation in regard to offering\n  priority seating to the elderly, the physically challenged, expectant mothers, passengers carrying infants,\n  passengers with injuries, and other qualifying passengers.\"\n(Source: JR West, \"Accessibility Information\",\nhttps://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/ , read 2 Dec 2026)\n- Airport limousine buses to central Tokyo: \"there are four priority seats inside the bus\" (JNTO Tokyo 2020 barrier-free\n  article, read 2 Dec 2026).",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Older travellers and priority seats (JR West, JNTO, read 2 Dec 2026)",
+"x": "- For travellers who would rather not walk far, the official help is the same as above: ask station staff for help and\n  the elevator exit, borrow a wheelchair or electric cart at Narita, plan step-free routes on RakuRaku Odekake-net, and\n  JNTO notes some tourist spots \"offer wheelchair rental services\". JNTO: \"Accessible tourism means travel designed for\n  everyone. That includes the elderly\". (Sources: JNTO, Narita Airport, RakuRaku Odekake-net, as above)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Ryokan, hotels and beds (JNTO, read 2 Dec 2026)",
+"x": "- JNTO on ryokan: \"Common elements to this most quintessential of Japanese accommodation, however, are tatami flooring,\n  futon bedding, private baths (sometimes outdoor), yukata robes\". \"Japanese customs, such as removing your shoes\n  indoors, taking an onsen bath and wearing a yukata ... will all be explained.\"\n(Source: JNTO, \"Japanese Ryokan\", https://www.japan.travel/en/guide/japanese-ryokan/ , read 2 Dec 2026)\n- No JNTO page we read says which ryokan have Western beds or chairs; ask the ryokan when you book.",
+"u": [
+"https://www.japan.travel/en/guide/japanese-ryokan/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Ryokan, hotels and beds (JNTO, read 2 Dec 2026)",
+"x": "- Hotels: \"Many older hotels may only offer one or two accessible rooms per hotel, and hotels may only list\n  barrier-free / universal room information on their Japanese-language website. It's a good idea to call the hotel\n  directly to confirm and book barrier-free rooms as far in advance as possible. The term 'barrier-free' is more common\n  in Japan than 'accessible,' so if staff have trouble understanding, ask about the availability of barrier-free rooms\n  or services.\" A Tokyo ordinance requires new hotels (and renovated floors) of 1,000 square metres or more to have \"no\n  uneven flooring, doors of more 80 centimeters in width, and passageways, toilet and bathrooms over 70 centimeters in\n  width\".\n(Source: JNTO Tokyo 2020 barrier-free article, https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/ , read\n2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/tokyo2020/barrier-free-for-everyone/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Ryokan, hotels and beds (JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"in some hotels, bathing/showering facilities, as well as an assisted bathing service, are available.\"\n(Source: JNTO, \"Traveling With a Disability\", read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Medicines, CPAP, oxygen and other medical devices (pointer, read 2 Dec 2026)",
+"x": "- Bringing medicines, injectables, a CPAP machine or other medical devices into Japan, the Import Confirmation and\n  controlled medicines: see `japan-customs-medicines-sources.md` (MHLW and Japan Customs).\n- Before a doctor's visit in Japan, JR West's travel support page links MHLW's English forms: \"Application for Medical\n  Care\", \"Medical Questionnaire (Internal Medicine)\" and \"About Out-of-Hospital Prescriptions\".\n(Source: JR West, \"Travel Support by JR-WEST\", https://www.westjr.co.jp/global/en/travel_support/ , read 2 Dec 2026)\n- JNTO's medical information sheet and how hospitals work: see `japan-health-sources.md`.\n- Using an oxygen concentrator or CPAP on a train: not found on any JR page read (see the last section).",
+"u": [
+"https://www.westjr.co.jp/global/en/travel_support/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Language help: the hotline, pointing cards and the Safety tips app (JNTO, Japan Tourism Agency, read 2 Dec 2026)",
+"x": "- Japan Visitor Hotline: 050-3816-2787 (from overseas +81-50-3816-2787), \"24 hours a day, 365 days a year\", English,\n  Chinese, Korean, for \"emergencies (accident, illness etc.) or natural disasters, general tourist information\". JNTO\n  adds: \"Most organizations have English-speaking personnel\" (for its list of useful numbers: police 110, fire and\n  ambulance 119, and the general information line (03) 3503-8484, \"English & Several Other Foreign Languages\").\n(Source: JNTO, \"Japan Visitor Hotline\", https://www.japan.travel/en/plan/hotline/ , read 2 Dec 2026; also in\n`japan-basics-sources.md` and `japan-health-sources.md`)",
+"u": [
+"https://www.japan.travel/en/plan/hotline/"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Language help: the hotline, pointing cards and the Safety tips app (JNTO, Japan Tourism Agency, read 2 Dec 2026)",
+"x": "- JNTO's \"Helpful Phrases\" cards: \"Use the following helpful phrases in the case of a disaster to exchange information\n  with Japanese people around.\" Seven downloadable cards: \"If a disaster strikes\", \"Asking about the safety of the\n  present location\", \"After evacuation\" (two cards), \"Medical treatment\", \"Foreign language information\",\n  \"Transportation\". Each phrase is in Japanese with romaji, English, Korean and Chinese, to show to someone.\n  - Medical treatment card: \"Kega wo shite imasu\" けがをしています。 \"I am injured.\"; \"Keganin ga imasu\" けが人がいます。\n    \"There is an injured person.\"; \"Karada no chōshi ga warui desu\" 体の調子が悪いです。 \"I am not feeling well.\";\n    \"Byōin wa doko desu ka\" 病院はどこですか？ \"Where is a hospital?\"\n  - Foreign language information card: \"Is there anyone who can speak (English/Chinese/Korean)?\"; \"Please give me a\n    phone number or location of a place where I can get information in (English/Chinese/Korean).\"\n  - Transportation card: \"Please tell me the way to _____ .\"; \"How can I get to _____ Airport?\"; \"When will the\n    (train/bus/airport) be back in service?\"\n(Source: Japan Tourism Agency / JNTO, Safety tips \"Helpful Phrases\", https://www.jnto.go.jp/safety-tips/eng/cmcard/index.html\nand its cards, e.g. https://www.jnto.go.jp/safety-tips/eng/cmcard/pdf/commCard_A05.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/cmcard/index.html",
+"https://www.jnto.go.jp/safety-tips/eng/cmcard/pdf/commCard_A05.pdf"
+]
+},
+{
+"t": "japan accessibility > Japan accessible travel: wheelchairs, sight, hearing, assistance dogs and older travellers: official sources (for Packy) > Language help: the hotline, pointing cards and the Safety tips app (JNTO, Japan Tourism Agency, read 2 Dec 2026)",
+"x": "- The \"Safety tips\" app: \"This push-enabled app pushes alerts about earthquake early warnings, tsunami warnings, and\n  other weather warnings within Japan\" in 15 languages including English, with \"an evacuation flowchart\", \"helpful\n  phrases for obtaining information from the people around\", and disaster links. iOS 13.0 or later, Android 5.0 or\n  later.\n(Source: Japan Tourism Agency / JNTO, \"The App 'Safety tips'\", https://www.jnto.go.jp/safety-tips/eng/app.html , read\n2 Dec 2026)\n- Narita's help strap card (written in English, shown to staff) is in the airport section.",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/app.html"
+]
+},
+{
 "t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant",
 "x": "Rules for the assistant: travel times are approximate and depend on the train. Where two official pages differ, both are given, marked **Differs**. No prices are repeated here except where a page states a rule tied to one (noted).\n\n---",
 "u": []
@@ -4688,6 +5425,350 @@ export default [
 ]
 },
 {
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy)",
+"x": "How this note was made: written 2 Dec 2026 for Packy's answers on what travellers may bring into Japan and what they\n(www.customs.go.jp, English passenger pages and \"Customs Answer\" FAQ), the Ministry of Health, Labour and Welfare\n(MHLW, www.mhlw.go.jp: its English page for travellers bringing medicines, its English Q&A PDF, its list of designated\ningredients and its Japanese import Q&A of 30 June 2025), MHLW's Narcotics Control Department (www.ncd.mhlw.go.jp,\nEnglish application guidance, its controlled substances list of 12 Dec 2024 and its psychotropics table), the Animal\nQuarantine Service and the Plant Protection Station of the Ministry of Agriculture, Forestry and Fisheries\n(www.maff.go.jp/aqs, www.maff.go.jp/pps), the Tokyo Metropolitan Police Department (keishicho.metro.tokyo.lg.jp, on\nknives), the Agency for Cultural Affairs (bunka.go.jp, on exporting antiques), the Civil Aviation Bureau (mlit.go.jp,\ndangerous goods on planes) and JNTO (japan.travel). Japanese pages are translated faithfully and marked as such.\nWhere two official pages differ, both are given. Rules change: Packy should say \"check the current rules\" and name the\nofficial page. Tax-free shopping and the refund at departure are in `japan-basics-sources.md` (section 6) and the\nairport notes (`narita-sources.md`, `haneda-sources.md`, `kansai-sources.md`); they are only pointed to here.",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > In short: what you can bring into Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Bringing medicine into Japan, in short: for your own use you can bring up to 1 month of prescription medicine and up\n  to 2 months of non-prescription medicine without any paperwork; more than that needs an \"Import Confirmation\"\n  (the certificate travellers call Yakkan Shoumei) before you leave home. (Source: MHLW, \"Information for those who\n  are bringing medicines for personal use into Japan\")\n- ADHD medicine in Japan, in short: Adderall (amphetamine) cannot be brought into Japan at all, \"even for treatment\n  purposes\"; Vyvanse/Elvanse (lisdexamfetamine) can, but only with a permit from the Narcotics Control Department\n  applied for at least 14 days before you travel; methylphenidate (Ritalin-type medicines) is a psychotropic with no\n  permit needed up to a set amount. (Source: MHLW Narcotics Control Department, Application Guidance)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > In short: what you can bring into Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Cold and flu medicine with pseudoephedrine (Sudafed-type) or codeine, in short: pseudoephedrine is a \"Stimulants'\n  Raw Material\" in Japan unless the product contains 10% or less of it; codeine is a narcotic unless the product\n  contains 1% or less. Check the percentage on your pack or ask the Narcotics Control Department before you fly.\n  (Source: Narcotics Control Department, Controlled Substances List)\n- Insulin and EpiPens, in short: self-injected medicine with its syringes, up to 1 month's supply, needs no\n  certificate; adrenaline auto-injectors (EpiPen-type) up to 2, spare included. (Source: MHLW Q&A)\n- CPAP machine, in short: a visitor can bring 1 set of their own CPAP machine without an Import Confirmation if a\n  doctor's instruction shows they use it for their own treatment. (Source: MHLW Q&A, in Japanese)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > In short: what you can bring into Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Nicotine vape in Japan, in short: nicotine e-liquid and cartridges count as medicines in Japan: up to 1 month\n  (60 cartridges or 120 ml of liquid) and 1 vape device plus 1 spare without a certificate; nicotine-free liquid is not\n  covered by that law. (Source: MHLW Q&A, in Japanese)\n- Duty-free allowance for Japan, in short: per adult (20 or over for alcohol and tobacco): 3 bottles of alcohol (760 ml\n  each), 200 cigarettes or 10 packages of heated tobacco, 2 ounces of perfume, and other goods up to 200,000 yen\n  overseas value. (Source: Japan Customs)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > In short: what you can bring into Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Food from home, in short: meat and meat products (jerky, ham, sausages, meat snacks, even vacuum-packed or bought at\n  a duty-free shop) and most fruit and vegetables cannot be brought into Japan; fines go up to 3 million yen. Dried\n  fish without meat or egg is not an animal quarantine item. (Sources: Animal Quarantine Service, Plant Protection\n  Station)\n- CBD oil in Japan, in short: CBD products are allowed only if their THC stays under Japan's legal limits; CBN products\n  are banned from 1 June 2026. (Source: MHLW and Narcotics Control Department, in Japanese)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > In short: what you can bring into Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Customs declaration and Visit Japan Web, in short: everyone entering Japan declares their belongings; Japan Customs\n  recommends declaring online in Visit Japan Web (then the e-Gate at 7 airports with an IC passport), but the paper\n  customs declaration form from the plane or the customs hall can still be used. (Source: Japan Customs)\n- Declaring cash in Japan, in short: declare cash (any currency), cheques or securities worth more than 1 million yen,\n  arriving or leaving, on Customs' \"Declaration of Carrying of Means of Payment\" form. (Source: Japan Customs)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > In short: what you can bring into Japan (summaries of the sections below, read 2 Dec 2026)",
+"x": "- Bringing a dog or cat to Japan, in short: from most countries it needs a microchip, two rabies vaccinations, a\n  rabies antibody test, a 180-day wait and notice to Animal Quarantine at least 40 days before arrival; plan at least\n  7 months ahead. Service animals: only guide dogs, mobility service dogs and hearing dogs trained by recognised\n  bodies are accepted as assistance dogs, and they meet the same quarantine rules. (Sources: Animal Quarantine Service,\n  MHLW)\n- Carrying a knife in Japan, in short: carrying a knife with a blade over 6 cm without a legitimate reason is a crime\n  (up to 2 years' custody or a 300,000 yen fine), and even a small pocket knife or multi-tool carried hidden can be\n  an offence; self-defence is not a legitimate reason. (Source: Tokyo Metropolitan Police Department, in Japanese)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Duty-free allowance: alcohol, cigarettes, perfume and the 200,000 yen rule (Japan Customs, read 2 Dec 2026)",
+"x": "- Customs' table (per adult): \"Alcoholic Beverages: 3 bottles. A bottle contains approximately 760cc.\" Tobacco:\n  \"Cigarettes: 200 cigarettes\"; \"Heat-not-burn tobacco: 10 individual packages, etc\"; \"Cigars: 50 cigars\"; \"Other\n  kinds of tobacco: 250 grams\". \"If a visitor brings in more than one kind of tobacco product, the total allowance is\n  equivalent to 250 grams.\" Examples for heated tobacco: \"IQOS: 200 pieces\", \"glo: 200 pieces\", \"Ploom TECH: 50\n  capsules\". \"Perfume: 2 ounces. One ounce is about 28ml.\" (Source: Japan Customs, Procedures of Passenger Clearance,\n  https://www.customs.go.jp/english/summary/passenger.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/summary/passenger.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Duty-free allowance: alcohol, cigarettes, perfume and the 200,000 yen rule (Japan Customs, read 2 Dec 2026)",
+"x": "- Other goods: \"The total overseas market value of all articles other than the above items must be under 200,000yen.\n  Any item whose overseas market value is under 10,000yen is free of duty and/or tax and is not included in the\n  calculation.\" \"There is no duty-free allowance for articles having a market value of more than 200,000yen each or\n  each set.\" Customs' FAQ example: \"a bag worth ¥250,000, the duty will be imposed on the entire sum of ¥250,000.\"\n  When the total is over 200,000 yen, \"Customs selects the duty-free items in the travelers' favor and then imposes\n  duties on the rest.\" (Sources: same page; Japan Customs, 7104 Duty-free Allowance (FAQ),\n  https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7104-2_e.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7104-2_e.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Duty-free allowance: alcohol, cigarettes, perfume and the 200,000 yen rule (Japan Customs, read 2 Dec 2026)",
+"x": "- Age: \"Persons under 20 years old are not granted allowances of alcoholic beverages and tobacco products.\" \"Children\n  under 6 years old are not granted allowances except for items that are clearly regarded as for children, such as\n  toys.\" The same FAQ puts 2 ounces of perfume at \"approximately 56ml\". (Source: Japan Customs, 7105 Duty-Free\n  Allowance for Accompanied Personal Effects of Overseas Travelers,\n  https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7105_e.htm , read 2 Dec 2026)\n- Personal belongings: \"Clothes, toiletries, and other personal effects for your personal use, as well as portable\n  professional equipment that will be used during your stay in Japan, are all free of duty and/or tax, if they are\n  considered quantitatively appropriate and are not for sale.\" (Source: Japan Customs, Procedures of Passenger\n  Clearance, read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7105_e.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Duty-free allowance: alcohol, cigarettes, perfume and the 200,000 yen rule (Japan Customs, read 2 Dec 2026)",
+"x": "- Over the allowance, Customs' simplified rates per litre: whisky and brandy 800 yen, rum, gin and vodka 500 yen,\n  \"Liquor\" 400 yen, \"Distilled alcoholic beverages\" 300 yen, wine and other liquor 200 yen;\n  \"Cigarettes: 15yen per cigarette\"; heated tobacco sticks 15 yen per stick, capsules or cartridges 50 yen each; other\n  articles 15%. \"Please pay duties and/or taxes at the bank in the Customs inspection zone.\" (Source: Japan Customs,\n  Procedures of Passenger Clearance, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Declaring at customs: the form, Visit Japan Web, green and red channels, e-Gates and cash (Japan Customs, read 2 Dec 2026)",
+"x": "- \"All passengers entering Japan are required to declare about your belongings.\" \"Customs declaration forms are\n  available on the plane, the ship, or at Customs.\" \"Japan Customs recommends submitting declarations electronically\n  via the 'Visit Japan Web'.\" \"The existing paper version of the Customs Declaration Form can still be used, and can\n  also be printed out (on A4 sized paper) in advance.\" (Sources: Japan Customs, Procedures of Passenger Clearance;\n  Declaration of Accompanied Articles and Unaccompanied Articles,\n  https://www.customs.go.jp/english/passenger/declaration/declaration_app.html , read 2 Dec 2026)\n- Channels: \"The green channel is for passengers who have no goods subject to duty and/or tax and goods not prohibited\n  or restricted for import. The red channel is for all other passengers.\" (Source: Japan Customs, Procedures of\n  Passenger Clearance, read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/passenger/declaration/declaration_app.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Declaring at customs: the form, Visit Japan Web, green and red channels, e-Gates and cash (Japan Customs, read 2 Dec 2026)",
+"x": "- Customs e-Gates are at seven airports: \"New Chitose Airport, Narita International Airport, Haneda Airport, Chubu\n  Centrair International Airport, Kansai International Airport, Fukuoka Airport, Naha Airport.\" You complete the\n  declaration in Visit Japan Web, then at the terminal \"hold their IC passport and the 2D code over the terminal\n  scanner\"; \"It is necessary to have an IC passport for the e-Gate.\" \"All passenger, including family or any group\n  members, must complete the procedures at the terminal, one by one.\" \"A child less than 100 cm tall is able to pass\n  through the gate with a family member.\" \"Even when passengers declare electrically, their baggage may be inspected\n  by Customs officers.\" Remove \"masks, sunglasses, or any item covering face\". (Source: Japan Customs, The Electronic\n  Customs Declaration Gates (e-Gates), https://www.customs.go.jp/english/passenger/egate.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/passenger/egate.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Declaring at customs: the form, Visit Japan Web, green and red channels, e-Gates and cash (Japan Customs, read 2 Dec 2026)",
+"x": "- Integrated KIOSKs (immigration and customs in one) at Narita Terminal 3, Haneda, Kansai and Fukuoka: scan the Visit\n  Japan Web 2D code and IC passport; \"persons under 135 cm in height are not eligible to use the system.\"\n  (Source: Japan Customs, Integrated KIOSKs, https://www.customs.go.jp/english/passenger/Pilot_kiosk.htm , read\n  2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/passenger/Pilot_kiosk.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Declaring at customs: the form, Visit Japan Web, green and red channels, e-Gates and cash (Japan Customs, read 2 Dec 2026)",
+"x": "- Cash: \"If you are carrying cash or other means of payment exceeding 1 million yen ... you are required to declare to\n  Customs\" (cash including foreign currency, checks, travelers checks, promissory notes, securities; gold bullion of\n  90% purity or more over 1 kg). Gold of any amount: tick \"Yes\" for gold on the declaration. The same 1 million yen\n  rule applies when leaving Japan. (Sources: Japan Customs, Procedures of Passenger Clearance; 7201 Customs Procedures\n  at Departure, https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7201_e.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7201_e.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Prohibited and restricted items (Japan Customs, read 2 Dec 2026)",
+"x": "- Prohibited by law: \"Heroin, cocaine, MDMA, opium, cannabis, stimulants, psychotropic substances, and other narcotic\n  drugs (excluding those designated by Ministry of Health, Labour and Welfare Ordinance)\"; firearms, ammunition and\n  pistol parts; explosives; chemical weapon precursors; \"Germs which are likely to be used for bio-terrorism\";\n  counterfeit money and forged cards; obscene material; child pornography; \"Articles which infringe upon intellectual\n  property rights\" (fakes). (Source: Japan Customs, Goods with Prohibitions, Controls and Restrictions,\n  https://www.customs.go.jp/english/summary/prohibit.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/summary/prohibit.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Prohibited and restricted items (Japan Customs, read 2 Dec 2026)",
+"x": "- Restricted: \"Plants and animals must be presented to the plant or animal quarantine officer for quarantine inspection\n  prior to Customs examination.\" \"There are quantity restrictions on the import of medicine and cosmetics.\" \"No person\n  shall bring hunting guns, air guns, swords, etc. into Japan without a permit to possess.\" (Source: Japan Customs,\n  Procedures of Passenger Clearance, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Prohibited and restricted items (Japan Customs, read 2 Dec 2026)",
+"x": "- Endangered species (Washington Convention, CITES): souvenirs that \"could not be brought into Japan because no export\n  or import permit was presented\" include Chinese herbal medicine with musk, bear bile or tiger bone, reptile leather,\n  python-skin instruments, caviar, coral products and live orchids, cacti, turtles and lizards. JNTO: Japanese law\n  and CITES \"both prohibit international trade in ivory.\" (Sources: Japan Customs, 9008 For Overseas Tourists\n  (Washington Convention), https://www.customs.go.jp/english/c-answer_e/sonota/9008_e.htm ; JNTO, Customs & Duty,\n  https://www.japan.travel/en/plan/customs-and-duty/ , both read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/sonota/9008_e.htm",
+"https://www.japan.travel/en/plan/customs-and-duty/"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing medicines into Japan: how much without paperwork (MHLW, Japan Customs, read 2 Dec 2026)",
+"x": "- MHLW: \"You can bring medicines for personal use into Japan once certain procedures are completed.\" \"When you bring\n  medicines for personal use into Japan up to the amount described below, you do not have to apply for Import\n  Confirmation\":\n  - \"Poison, Deadly poison, Prescription drug: Up to 1 month supply\"\n  - \"Drug for external use (excluding Poison, Deadly poison, Prescription drug): Up to 24 per one item\"\n  - \"Injectable drug and Syringe for the drug: Up to 1 month supply\" (\"Only 'Pre-filled Syringe' or 'Self-injection\n    Kit'\")\n  - \"Other Drugs, Quasi drugs: Up to 2 month supply\"\n  - Cosmetics: \"Up to 24 per one item\" (\"If you want to bring your lip sticks into Japan, you can have up to 24\n    regardless of brand or color\").\n  - Medical devices: \"Medical device for household use (e.g. electric massaging tools): 1 set\"; \"Disposable contact\n    lens: Up to 2 month supply\".\n  (Source: MHLW, Information for those who are bringing medicines for personal use into Japan,\n  https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing medicines into Japan: how much without paperwork (MHLW, Japan Customs, read 2 Dec 2026)",
+"x": "- How the months are counted (MHLW Japanese Q&A, translated): by the dosage on the package or leaflet; \"for example,\n  if 1 tablet a day, up to 30 tablets\" for prescription medicine and \"up to 60 tablets\" for other medicine. Two\n  bottles of 40 tablets (80) of a 1-a-day non-prescription medicine are \"not allowed\" without an Import Confirmation.\n  If the dosage cannot be read from the label, an Import Confirmation is needed. Patches (shippu) count as up to\n  24 (boxes). (Source: MHLW, 医薬品等輸入手続質疑応答集 (Q&A), 30 June 2025 edition, Q51 and Q52,\n  https://www.mhlw.go.jp/content/001601120.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/001601120.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing medicines into Japan: how much without paperwork (MHLW, Japan Customs, read 2 Dec 2026)",
+"x": "- Japan Customs' own page sums it up as \"for pharmaceutical products: amount for use for a period of 2 months;\n  quasi-drugs: amount for use for a period of 2 months; cosmetics: 24 applications\", while MHLW (the ministry in\n  charge) and Customs' own FAQ 9005 give 1 month for prescription medicine. Use the MHLW figures. (Sources: Japan\n  Customs, Procedures of Passenger Clearance; 9005 For Overseas Travelers,\n  https://www.customs.go.jp/english/c-answer_e/sonota/9005_e.htm , both read 2 Dec 2026)\n- Only for yourself: \"Import by a private individual (private import) is allowed strictly for personal use. Drugs,\n  etc. imported privately cannot be sold or given to other persons.\" (Source: Japan Customs, 9005, read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/sonota/9005_e.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing medicines into Japan: how much without paperwork (MHLW, Japan Customs, read 2 Dec 2026)",
+"x": "- Brain-boosting products: no product containing MHLW's designated ingredients \"which is sold in foreign\n  countries/regions with advertisement on enhancing cerebral function and other mental effects, shall be imported,\n  unless use of such a product is complying with doctor's prescription or instruction. However, it would be\n  permissible for you to bring such a medicinal product into Japan by yourself, in the purpose of self-medication\n  during your stay.\" The list has 25 ingredients, among them atomoxetine, piracetam, aniracetam, tianeptine,\n  propranolol, nadolol, atenolol, furosemide, levetiracetam, DHEA, pregnenolone and somatropin; its Japanese note\n  says a visitor bringing no more than the set quantity for their own treatment during the stay needs no\n  confirmation. (Sources: MHLW page above; MHLW, designated ingredients table,\n  https://www.mhlw.go.jp/content/001688851.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/001688851.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > The Import Confirmation (\"Yakkan Shoumei\"): when you need it and how to get it (MHLW, read 2 Dec 2026)",
+"x": "- What it is: MHLW's English pages call it \"Import Confirmation\" (Japanese 輸入確認証); travellers often call it\n  \"Yakkan Shoumei\". \"When you bring medicines for personal use into Japan, you have to apply for Import Confirmation,\n  and receive it before you leave home, and show it to the officer at customs\" (above the no-paperwork amounts).\n  (Source: MHLW, Information for those who are bringing medicines for personal use into Japan, read 2 Dec 2026)\n- When: Q2 \"How can I bring more than one month supply of general prescription medicine only for personal use into\n  Japan?\" \"You need to apply for Import Confirmation before entering Japan.\" (Source: MHLW, Q&A for those who are\n  importing medicines into Japan, https://www.mhlw.go.jp/content/001686827.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/001686827.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > The Import Confirmation (\"Yakkan Shoumei\"): when you need it and how to get it (MHLW, read 2 Dec 2026)",
+"x": "- How: apply online at MHLW's Import Confirmation system, https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en/ ;\n  \"Certificate for Import Confirmation (PDF)\" is sent \"to the email address you registered, if there are no problems\n  with your application.\" Documents: \"A valid prescription (or a doctor's note) indicating 3 items of the patient,\n  medicine and doctor's name ... FOR ALL MEDICINES or MEDICAL DEVICES you apply\", and a document from the airline\n  showing \"arrival date, arrival place (airport or port), flight (Cruise) No., and passenger's name\" (e.g. itinerary,\n  copy of ticket). (Source: MHLW Q&A PDF, Q4 and Q5, read 2 Dec 2026)",
+"u": [
+"https://impconf.mhlw.go.jp/aicpte/page/login.jsp?lang=en/"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > The Import Confirmation (\"Yakkan Shoumei\"): when you need it and how to get it (MHLW, read 2 Dec 2026)",
+"x": "- How long: \"It will be normally issued in a few business days (not including Saturday, Sunday and National holidays),\n  if your application form is completed.\" At arrival: \"Please show the Certificate for Import Confirmation if\n  requested by customs\"; \"never ... correct the Certificate for Import Confirmation, or it becomes invalid.\"\n  (Source: MHLW Q&A PDF, Q6 and Q7, read 2 Dec 2026)\n- Questions or short notice: email the Pharmaceutical Inspector for your arrival airport with the airport, product\n  name, active ingredient and amount (e.g. mg per tablet), form (tablets, vial) and quantity. Narita, Haneda etc.:\n  Kanto-Shin'etsu Regional Bureau of Health and Welfare, yakkan (at) mhlw.go.jp. Kansai, Chubu Centrair, Fukuoka,\n  Naha etc.: Kinki Regional Bureau of Health and Welfare, kiyakuji (at) mhlw.go.jp. (Sources: MHLW Q&A PDF, Q11; MHLW\n  page above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- \"When you enter/leave Japan carrying your medicine containing controlled substances in Japan for your own medical\n  use, you need to get a permission in advance.\" \"Some medicines can't be imported/exported to/from Japan, even if\n  these are prescription medicines in your country.\" \"First of all, you must check which category your medicine\n  belongs to.\" The list \"does not include brand names of medicines. If you are not sure, you should check the\n  category of your medicine with the doctor who prescribed your medicine.\" (Source: MHLW Narcotics Control\n  Department, Application Guidance, https://www.ncd.mhlw.go.jp/en/application2.html , read 2 Dec 2026)",
+"u": [
+"https://www.ncd.mhlw.go.jp/en/application2.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Adderall: \"Can I bring ADDERALL ... into Japan? No. Amphetamine, Active Pharmaceutical Ingredient (API) of ADDERALL,\n  is controlled as 'Stimulants' under the Stimulants Control Act, and cannot be imported into Japan, even for treatment\n  purposes.\" Prohibited for all travellers even if prescribed: \"Heroin\", \"Opium powder\", \"Methamphetamine and\n  Amphetamine (INN: Dexamphetamine, Levamfetamine)\", \"Methaqualone\". (Same source)\n- Vyvanse: \"Can I bring VYVANSE (... also authorized in other countries named as ELVANSE, VENVANSE, ADUVANZ, TYVENSE,\n  etc.) into Japan? Yes. Lisdexamfetamine, API of VYVANSE, is controlled as 'Stimulants' Raw Materials' under the\n  Stimulants Control Act. You can import/export it into/from Japan, by getting an advanced permission.\" (Same source)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Narcotics and Stimulants' Raw Materials need a permit before you enter and leave: examples \"Morphine, Fentanyl,\n  Oxycodone, Codeine, Tapentadol, GHB (Xyrem, Xywav, Lumryz...)\"; \"TORAMADOL [tramadol] is not a narcotic\";\n  Stimulants' Raw Materials: \"Lisdexamfetamine (Vyvanse, Elvanse...), Pseudoephedrine...\". (Same source)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Psychotropics, no permit required up to a set amount: \"Methylphenidate (Dexmethylphenidate), Zolpidem, Alprazolam,\n  Clonazepam, Diazepam, Buprenorphine ...\". Above the amount in the table, or in injection form, carry a certificate\n  from your doctor (your name, disease, necessity, medicines with doses and strength, signature, date). Over 1 month\n  supply: contact yakkan@mhlw.go.jp. Amounts in the table include methylphenidate 2.16 g, modafinil 6 g, zolpidem\n  300 mg, alprazolam 72 mg, diazepam 1.2 g, clonazepam 180 mg, lorazepam 90 mg. (Sources: same page; Narcotics Control\n  Department, Table (List of Psychotropics), https://www.ncd.mhlw.go.jp/dl_data/keitai/total.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.ncd.mhlw.go.jp/dl_data/keitai/total.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Pseudoephedrine and codeine cold medicines: the list gives \"Ephedrine, Pseudoephedrine (*Any substances containing\n  10% or less of ephedrine or pseudoephedrine are excluded.)\" as a Stimulants' Raw Material, and \"Codeine,\n  Ethylmorphine, other morphine ether (*Any substances containing 1% or less of codeine or its salt are excluded.)\" as\n  a narcotic. No brand (Sudafed or other) is named; check the product's content with the Narcotics Control Department\n  or your doctor. (Source: Narcotics Control Department, Controlled Substances List in Japan, 12 December 2024,\n  https://www.ncd.mhlw.go.jp/dl_data/keitai/cotrolled_substances_list20241212%20.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.ncd.mhlw.go.jp/dl_data/keitai/cotrolled_substances_list20241212%20.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Applying for the permit (narcotics, Stimulants' Raw Materials such as Vyvanse): import form (and an export form if\n  you leave with leftover medicine), a medical certificate from the prescribing doctor issued within 3 months (name,\n  current address, \"The specific reason why you take your medicine\" (\"It will not be acceptable just 'for personal\n  use', 'for medical conditions', 'for travel', 'for treatment'\"), list with doses and strength, signature), and photos\n  of the medicine packages (JPEG, PDF or Word; \"cannot view 'HEIC files'\"). Send by email, fax or mail to the\n  Narcotics Control Department office for your arrival airport. \"You should apply at least 14 days prior to your\n  travel.\" \"Tokyo NCD, in particular, cannot accept any last-minute applications for any reason.\" \"When you\n  enter/leave Japan, you must carry your medicine with yourself\" (not posted, not carried by family). Show the\n  \"IMPORT CERTIFICATE/EXPORT CERTIFICATE\" at customs. (Source: Narcotics Control Department, Application Guidance,\n  read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Narita and Haneda arrivals also send a driver's licence or utility bill to confirm the address (not needed if the\n  address is on the medical certificate), and for stays over 90 days a visa, work contract or letter of acceptance.\n  (Source: Narcotics Control Department, \"Attention\" for Haneda and Narita,\n  https://www.ncd.mhlw.go.jp/dl_data/keitai/attention_HNDandNRT.pdf , read 2 Dec 2026)\n- New Year 2026/27 deadlines: offices closed \"December 29th, 2026 to January 3rd, 2027\". Entering 21 Dec to 4 Jan:\n  send documents by 7 December; entering 5 to 11 Jan: by 14 December; entering 12 to 18 Jan: by 21 December.\n  (Source: Narcotics Control Department, Application Guidance, read 2 Dec 2026)",
+"u": [
+"https://www.ncd.mhlw.go.jp/dl_data/keitai/attention_HNDandNRT.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > ADHD medicines, strong painkillers, sleeping pills and Sudafed: controlled substances (Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Customs adds: stimulants \"cannot be brought into Japan even for treatment purposes\"; narcotics and stimulants' raw\n  materials \"brought in by persons other than the individual in question or delivered by international post are\n  prohibited\"; \"Import of isobutyl nitrite (known as 'Rush') etc. is prohibited.\" (Source: Japan Customs, 9005 For\n  Overseas Travelers, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Insulin, EpiPens and other injectables; CPAP machines (MHLW, read 2 Dec 2026)",
+"x": "- English Q&A: \"If you bring/send medicines with syringes for them (permissive self-injection like insulin) at the same\n  time for less than 1 month supply, Certificate for Import Confirmation is not required.\" \"However, if you import\n  syringe only (without medicines), you need to apply for Import Confirmation as medical devices even if you import\n  1 piece.\" (Source: MHLW Q&A PDF, Q3, read 2 Dec 2026)\n- EpiPen (translated from the Japanese Q&A): \"anaphylaxis auxiliary treatment drugs (adrenaline self-injectors etc.)\n  are medicines used in an emergency, so up to 2, including a spare, can be brought in without an Import\n  Confirmation.\" More than 1 month, or medicine and syringes not packed together, needs an Import Confirmation.\n  (Source: MHLW, 医薬品等輸入手続質疑応答集 (Q&A), Q50, https://www.mhlw.go.jp/content/001601120.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/001601120.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Insulin, EpiPens and other injectables; CPAP machines (MHLW, read 2 Dec 2026)",
+"x": "- CPAP (translated): a CPAP machine is a medical device used under a doctor's instruction, normally needing an Import\n  Confirmation; but \"only when a visitor from overseas carries a CPAP machine with them\", and a doctor's instruction\n  or similar shows they use it daily for their own treatment, \"up to 1 set (the smallest unit) can be imported\n  without an Import Confirmation.\" A CPAP mask counts as a household medical device (1 without paperwork); hoses and\n  filters are not regulated. MHLW's English sample form shows a CPAP-type machine set (machine, masks, tubes) declared\n  on an Import Confirmation. (Sources: MHLW Japanese Q&A, Q62; MHLW Q&A PDF sample Form 12 and 14, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Nicotine vapes, heated tobacco and CBD (MHLW, Japan Customs, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Vapes (translated from MHLW's Japanese Q&A, Q67 \"Are electronic cigarettes regulated by the law?\"): \"Under the law,\n  cartridges and liquids for electronic cigarettes (those containing nicotine) are medicines.\" Allowed without a\n  certificate: \"1 month's supply (1,200 cigarettes or 12,000 puffs; 60 cartridges, or 120 ml of liquid)\"; more needs an\n  Import Confirmation. Devices that vaporise the liquid are medical devices: \"1 (plus 1 more if a spare is needed)\".\n  \"Cartridges and liquids that do not contain nicotine, and devices to vaporise them, are not covered by the law.\"\n  (Source: MHLW, 医薬品等輸入手続質疑応答集 (Q&A), 30 June 2025 edition, https://www.mhlw.go.jp/content/001601120.pdf ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/001601120.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Nicotine vapes, heated tobacco and CBD (MHLW, Japan Customs, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Heated tobacco (IQOS, glo, Ploom) is tobacco for customs: \"10 individual packages\" duty-free (see the allowance\n  section). (Source: Japan Customs, Procedures of Passenger Clearance, read 2 Dec 2026)\n- CBD (translated from MHLW, Japanese): since 12 Dec 2024 a product with Δ9-THC above set residue limits counts as a\n  \"narcotic\": oils (liquid at room temperature) and powders 10 ppm; water solutions 0.10 ppm; other products 1 ppm.\n  \"Products whose Δ9-THC content is at or below the limit are not subject to narcotics control.\" MHLW will not answer\n  about individual products: check with the maker or seller. (Source: MHLW, 大麻取締法及び麻薬及び向精神薬取締法の一部を\n  改正する法律 page, https://www.mhlw.go.jp/stf/newpage_43079.html , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/stf/newpage_43079.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Nicotine vapes, heated tobacco and CBD (MHLW, Japan Customs, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- CBD import check (translated): the Narcotics Control Department offers an optional pre-import check that a CBD or CBG\n  product is not a narcotic; \"this advance check is not a legal requirement.\" CBN (cannabinol) became a designated\n  substance \"from 1 June 2026 (Mon)\": making, importing, selling, possessing and using CBN products is prohibited.\n  Cannabis in plant form (whole plant, flower, leaf) is prohibited outright. (Sources: Narcotics Control Department,\n  CBDオイル等のCBD関連製品の輸入について, https://www.ncd.mhlw.go.jp/cbd.html ; Controlled Substances List, both read\n  2 Dec 2026)",
+"u": [
+"https://www.ncd.mhlw.go.jp/cbd.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Food, fruit and plants from home: animal and plant quarantine (MAFF, JNTO, read 2 Dec 2026)",
+"x": "- \"It is illegal to bring fruits, vegetables, etc. and meat and meat products into Japan.\" Penalty: \"imprisonment of up\n  to three years or a fine of up to 3 million yen (up to 50 million yen for business entities)\". \"There are people\n  who were arrested for illegally bringing in such items.\" (Source: Plant Protection Station, Request to people coming\n  to Japan, https://www.maff.go.jp/pps/j/pqaqinfo_en.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/pps/j/pqaqinfo_en.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Food, fruit and plants from home: animal and plant quarantine (MAFF, JNTO, read 2 Dec 2026)",
+"x": "- Meat: \"products that use any meat at all cannot be brought in, including meat buns, dumplings, hamburgers, ham\n  sandwiches, and gimbap. There is no exception even for products that are vacuum packed, cooked, sold at airport\n  duty-free shops, or labeled in Japanese.\" Examples: \"Raw meat, jerky, dried meat, cured and uncured ham, sausages,\n  salami, bacon, cooked meat, meat buns, dumplings containing meat, chicken feet ... meat floss, in-flight meals\".\n  (Same source)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Food, fruit and plants from home: animal and plant quarantine (MAFF, JNTO, read 2 Dec 2026)",
+"x": "- Fruit and vegetables: \"It is prohibited to bring in most fruits, vegetables, etc.\" Examples: \"Mangoes, longans,\n  guavas, lychees, red peppers, citrus fruits, pears, apples, in-flight meals (sandwiches, cut fruits, etc.)\". Seeds,\n  seedlings, grains and beans that are not prohibited still need \"a phytosanitary certificate issued by a government\n  agency of the exporting country\"; \"the bringing in of soil is also prohibited\". Eat in-flight meals on board and do\n  not take leftovers off the plane. (Same source)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Food, fruit and plants from home: animal and plant quarantine (MAFF, JNTO, read 2 Dec 2026)",
+"x": "- Animal products (eggs, meat in any form, bones, skins and more): without a government inspection certificate from\n  the exporting country they cannot come in, \"even if they are souvenirs or for personal consumption\", \"even if they\n  are vacuum-sealed\", \"even if they have been heated processed\", \"even if they have been purchased at a duty-free\n  store\", \"even if it is a small quantity\". Most travellers cannot get such certificates, \"therefore you cannot bring\n  in most of animal products.\" (Source: Animal Quarantine Service, Bringing animal products into Japan from overseas,\n  https://www.maff.go.jp/aqs/english/product/import.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/aqs/english/product/import.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Food, fruit and plants from home: animal and plant quarantine (MAFF, JNTO, read 2 Dec 2026)",
+"x": "- Dried fish: \"Dried fish and other fish products that do not contain meat from livestock or eggs are not subject to\n  inspection by the Animal Quarantine Service. However, an Animal Quarantine officer may check upon arrival to ensure\n  that they do not contain meat.\" (Same source)\n- Declare it: \"If you failed to declare meat or animal products and found them in your luggage, you will be found\n  punishable.\" Quarantine detector dogs work at airports: \"We kindly ask you not to touch them.\" (Same source)\n- Farm visits before the trip: if you touched livestock or visited farms, \"please drop by the Animal Quarantine counter\n  when you arrive in Japan to disinfect your shoes and clothes.\" (Source: Plant Protection Station, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing a dog, cat, service animal or assistance dog to Japan (Animal Quarantine Service, MHLW, read 2 Dec 2026)",
+"x": "- \"Only dogs and cats that have been quarantined can be imported into /exported from Japan.\" The importer must notify\n  Animal Quarantine by the due date. \"If dogs and cats meet import requirements upon arrival in Japan, the quarantine\n  period will be within 12 hours\"; if not, detention \"up to 180 days\". Not inspecting a dog: up to 3 years' custody or\n  3 million yen; a cat: fine up to 300,000 yen. (Source: Animal Quarantine Service, Import and export quarantine of\n  dogs and cats, https://www.maff.go.jp/aqs/english/animal/dog/ , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/aqs/english/animal/dog/"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing a dog, cat, service animal or assistance dog to Japan (Animal Quarantine Service, MHLW, read 2 Dec 2026)",
+"x": "- From most countries (\"non-designated regions\"): \"microchip implanting, rabies vaccination at least twice, rabies\n  antibody testing and a 180-day waiting.\" ISO 11784/11785 microchip before the first vaccine; first vaccine at \"At\n  least 91 days old\"; second 30 or more days later; antibody test at a designated laboratory, \"equal to or greater\n  than 0.5 IU/ml\", valid 2 years; arrive \"after 180 days have passed from the date of blood sampling\"; \"notify Animal\n  Quarantine Service at the expected port of entry not less than 40 days before arrival in Japan\" (online via NACCS or\n  by email). \"Rabies RNA vaccine and live virus vaccine ... are not accepted.\" \"Dogs can enter Japan only through the\n  designated airports and seaports.\" (Source: Animal Quarantine Service, Import dogs and cats into Japan from\n  non-designated regions, https://www.maff.go.jp/aqs/english/animal/dog/import-other.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/aqs/english/animal/dog/import-other.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing a dog, cat, service animal or assistance dog to Japan (Animal Quarantine Service, MHLW, read 2 Dec 2026)",
+"x": "- Designated regions (\"Iceland, Australia, New Zealand, Fiji Islands, Hawaii and Guam\"): microchip and clinical\n  inspection plus certificates from the exporting country's government authorities. (Source: Animal Quarantine Service,\n  https://www.maff.go.jp/aqs/english/animal/dog/import-free.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/aqs/english/animal/dog/import-free.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Bringing a dog, cat, service animal or assistance dog to Japan (Animal Quarantine Service, MHLW, read 2 Dec 2026)",
+"x": "- Service animals and assistance dogs \"need to meet the same import requirements\"; contact Animal Quarantine at your arrival airport early.\n  MHLW's notice: Japan accepts guide dogs (trained by an IGDF member), mobility service dogs and hearing dogs (trained\n  by an ADI member); \"Service dogs for mental disorders, autism, emotional disorders, epileptic disorders, PTSD, etc.\n  cannot be accepted as assistance dogs in Japan.\" \"Privately trained service dogs cannot be accepted.\" \"YOU MUST\n  PREPARE AT LEAST 7 MONTHS IN ADVANCE\"; a registered Japanese certifying organisation issues a \"Temporary Certificate\n  for foreign Assistance Dog Users\". (Sources: Animal Quarantine Service page above; MHLW, Notice to Assistance Dog\n  Users from Overseas, https://www.mhlw.go.jp/content/000434841.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/content/000434841.pdf"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Knives, swords and sprays (Tokyo Metropolitan Police, Japan Customs, Civil Aviation Bureau, read 2 Dec 2026)",
+"x": "- Knives (translated from the Tokyo Metropolitan Police Department): under the Firearms and Swords Control Law\n  (銃砲刀剣類所持等取締法) Article 22, \"no one may carry\" a knife with a blade longer than 6 cm \"except for work or another\n  legitimate reason\"; penalty \"up to 2 years' custodial sentence or a fine of up to 300,000 yen\". A legitimate reason\n  is, for example, \"buying a knife at a shop and carrying it home\"; carrying one \"for self-defence\" in busy areas \"is\n  not a legitimate reason\". Kitchen knives, knives and scissors are not banned to own, but carrying them outside\n  without a reason is. (Source: 警視庁 (Metropolitan Police Department), 刃物の話,\n  https://www.keishicho.metro.tokyo.lg.jp/kurashi/drug/hamono/hamono.html , updated 14 Aug 2025, read 2 Dec 2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/kurashi/drug/hamono/hamono.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Knives, swords and sprays (Tokyo Metropolitan Police, Japan Customs, Civil Aviation Bureau, read 2 Dec 2026)",
+"x": "- Short blades (translated): even under 6 cm, the Minor Offenses Act (軽犯罪法 Article 1-2) punishes carrying knives or\n  similar tools \"hidden, without a legitimate reason\"; this includes \"scissors and multi-tool knives\", and \"carrying a\n  tool knife as an accessory because it is small\" can be an offence; box cutters carried ready to use without a reason\n  too. (Same source)\n- Swords (translated): swords made as weapons, such as katana, may not be possessed \"except those registered with a\n  Board of Education\". Customs: \"No person shall bring hunting guns, air guns, swords, etc. into Japan without a permit\n  to possess.\" (Sources: same Metropolitan Police page; Japan Customs, Procedures of Passenger Clearance, read\n  2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Knives, swords and sprays (Tokyo Metropolitan Police, Japan Customs, Civil Aviation Bureau, read 2 Dec 2026)",
+"x": "- On planes (Japanese, translated): the Civil Aviation Bureau says dangerous goods may not be carried on or checked in\n  (Civil Aeronautics Act Article 86). Its sheet of dangerous goods types lists \"Spray\" cans under gases, and \"Knife\",\n  \"Scissors\", cutters and stun guns under weapons; its list of exceptions allows cosmetic and medicine aerosols of\n  0.5 kg or 0.5 litre per can, 2 kg or 2 litres in total. Pepper spray and bear spray are not named. Check with the\n  airline. (Source: 国土交通省航空局, 航空機への危険物の\n  持込みについて, https://www.mlit.go.jp/koku/03_information/15_kikenbutsu/index.html and its PDFs syurui.pdf and\n  jutakuhin.pdf (revised 1 Jan 2009), read 2 Dec 2026)",
+"u": [
+"https://www.mlit.go.jp/koku/03_information/15_kikenbutsu/index.html"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Taking things home from Japan: antiques, plants, pets and tax-free goods (read 2 Dec 2026)",
+"x": "- Departure order: \"Check-in → Security Check → Customs → Immigration → Departure.\" Cash over 1 million yen: declare.\n  \"Passengers carrying foreign products and duty-free export items are required to have them checked by Customs before\n  departure. If passengers check in these items, please make contacts with customs before leaving them.\" (Source:\n  Japan Customs, 7201 Customs Procedures at Departure,\n  https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7201_e.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7201_e.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Taking things home from Japan: antiques, plants, pets and tax-free goods (read 2 Dec 2026)",
+"x": "- Tax-free goods: \"You are required to export the tax-free goods. Do not transfer or consume the tax-free goods in\n  Japan.\" \"If you DO NOT EXPORT the tax-free goods, you have to pay the consumption tax at customs.\" Transferring them\n  before departure risks \"Imprisonment up to 1 year or a fine up to maximum of 500,000 yen\". The refund method for\n  purchases from 1 November 2026, kiosks and airport steps are in `japan-basics-sources.md` and the airport notes.\n  (Source: Japan Customs, Procedures of Passenger Clearance, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Taking things home from Japan: antiques, plants, pets and tax-free goods (read 2 Dec 2026)",
+"x": "- Antiques and art (translated from the Agency for Cultural Affairs): National Treasures, Important Cultural Properties\n  and Important Art Objects \"in principle cannot be exported\". Customs may ask for proof that an antique is none of\n  these; the Agency issues an \"antique export inspection certificate\" (古美術品輸出鑑査証明) on application, and says it\n  is currently taking longer than usual, so apply well ahead. (Source: 文化庁, 古美術品輸出鑑査証明,\n  https://www.bunka.go.jp/seisaku/bunkazai/kokusai/kobijutsuhin/ , read 2 Dec 2026)",
+"u": [
+"https://www.bunka.go.jp/seisaku/bunkazai/kokusai/kobijutsuhin/"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Taking things home from Japan: antiques, plants, pets and tax-free goods (read 2 Dec 2026)",
+"x": "- Plants, insects and animal products going home: \"Plant quarantine is carried out in other countries, as in Japan.\n  Various phytosanitary requirements of importing countries include Entry Prohibited, Entry Restricted, Inspection\n  Required, Disinfections required, etc. For details, please contact the nearest Plant Protection Station.\" Japanese\n  plants, seeds, insects and fish going home follow your home country's rules; the Plant Protection Station has\n  branches at major airports (Narita 0476-32-6694 / 0476-34-2352, Haneda 03-5757-9790, Kansai 072-455-1936).\n  (Source: Japan Customs, 9007 For Overseas Tourists (Plant Protection),\n  https://www.customs.go.jp/english/c-answer_e/sonota/9007_e.htm , read 2 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/english/c-answer_e/sonota/9007_e.htm"
+]
+},
+{
+"t": "japan customs medicines > Japan customs, medicines, vapes, food, pets and knives: official sources (for Packy) > Taking things home from Japan: antiques, plants, pets and tax-free goods (read 2 Dec 2026)",
+"x": "- Dogs and cats leaving Japan \"must undergo export quarantine\" and \"need to meet the import requirements of the\n  destination country/region\". (Source: Animal Quarantine Service, Import and export quarantine of dogs and cats,\n  read 2 Dec 2026)\n- Customs help: \"If you have any question, please feel free to ask a Customs officer.\" Japan Customs lists Customs\n  Counselors in its FAQ 9301. (Source: Japan Customs, Procedures of Passenger Clearance, read 2 Dec 2026)",
+"u": []
+},
+{
 "t": "japan daily life > Japan daily life and local laws: official sources (for Packy)",
 "x": "Read 26 Nov 2026 from Japan's official tourism site (JNTO, https://www.japan.travel/en/), which the cloud session can",
 "u": [
@@ -4763,6 +5844,301 @@ export default [
 ]
 },
 {
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy)",
+"x": "How this note was made: written 2 Dec 2026 for Packy. Every fact below was read on 2 Dec 2026 from an official or\nprimary source: JNTO (japan.travel: \"Traveling With Children\", \"A Vegetarian and Vegan Guide to Japan\", \"Muslim\nTravelers\"), the Consumer Affairs Agency (caa.go.jp: food allergy labelling page and its April 2026 PDFs), the Ministry\nof Health, Labour and Welfare (anisakis page), the Tokyo Metropolitan Government Bureau of Public Health (egg handling),\nthe police agency 警察庁 (NPA) and Kanagawa Prefectural Police (child seats), the Ministry of Agriculture, Forestry and\nFisheries Animal Quarantine Service (bringing food in), JR West (its children's page, baby care rooms, luggage page and\nits passenger rules), JR Central (oversized baggage), Osaka Metro (child fares), Narita Airport and Haneda Airport.\nJapanese pages are translated faithfully. JR East, Tokyo Metro, Toei Subway and Kansai Airport could not be read; see\nthe last section. Already covered elsewhere and only pointed to here: Nankai's child fares to Kansai Airport\n(`kansai-sources.md`), Haneda's information counters lending strollers (`haneda-sources.md`), priority seats,\nwomen-only cars and the Tokyo sento age rule for children in the bath (`etiquette-sources.md`), Osaka and Kyoto dishes\nand shojin-ryori (`osaka-kyoto-food-sources.md`), doctors, 119 and the Japan Visitor Hotline (`japan-health-sources.md`,\n`japan-basics-sources.md`).",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Kids' train fares in Japan, in short: on JR, children 6 to 11 pay the child fare (half the adult fare); children\n  under 6 travel at no charge with a paying adult, but pay a child fare if they use their own reserved seat, and only two under-6s\n  travel at no charge per paying passenger. On Osaka Metro, under-6s ride at no charge (up to two per passenger 6 or older); 12-year-olds\n  still in elementary school pay the child fare. (Sources: JR West passenger rules, article 73; Osaka Metro child fares)\n- Strollers (baby carriages) on the Shinkansen and trains, in short: you can bring a stroller on board without a\n  reservation; the oversized-baggage rules do not apply to strollers, but the space behind the last row is for people\n  who booked a \"seat with an oversized baggage area\", so book one if you want that space. (Sources: JR Central, JR West)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Stroller rental at the airport, in short: Narita lends strollers at no charge at its information counters (for arriving\n  passengers after passport control and customs); Haneda lends strollers for use inside the airport at information\n  counters, and has a paid stroller rental for use outside the airport in Terminal 1 (and Terminal 2 until\n  31 Dec 2026). Kansai Airport's own pages could not be read. (Sources: Narita Airport, Haneda Airport)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Baby rooms, nursing rooms and diaper changing at the airport, in short: Narita and Haneda both have baby nurseries\n  (nursing rooms) in every terminal, with a breastfeeding booth, diaper changing, a wash basin and hot water; men may use\n  everything except the breastfeeding booth. At big JR West stations the baby care rooms are inside the ticket gates.\n  JNTO: nursing rooms are found in \"department stores, stations, malls, and beyond\". (Sources: Narita, Haneda, JR West,\n  JNTO)\n- Car seats and taxis in Japan, in short: the law requires a child seat for children under 6 in a car, but taxis and\n  buses are exempt, so a toddler may ride a taxi without one. In a rental car the driver must use one; JNTO says rental\n  car companies \"often offer child seats as an optional extra\". (Sources: NPA 警察庁, Kanagawa Prefectural\n  Police, JNTO)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Baby food, diapers and formula in Japan, in short: JNTO says \"Baby food is also easy to find at most convenience\n  stores.\" Haneda has drugstores in all three terminals. No official page read lists where to buy formula or diapers.\n  (Sources: JNTO, Haneda Airport)\n- Vegan and vegetarian food in Japan, in short: JNTO says it is \"a challenge\" but possible with planning: stocks and\n  sauces often hide meat or fish (dashi, bonito flakes), so say no meat, seafood or animal products \"including dashi or\n  stocks\", carry a card in Japanese, and look for vegan or vegetarian certification stickers. (Source: JNTO vegetarian\n  and vegan guide)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Halal food and prayer rooms in Japan, in short: JNTO says there is \"no central agency for halal accreditation\", mirin\n  and cooking sake are in many seasonings, and most major airports offer prayer spaces. Narita has prayer rooms; Haneda\n  has prayer rooms in Terminal 2 (International, 2F and 3F) and Terminal 3 (3F), with purification facilities, but\n  none in Terminal 1. (Sources: JNTO, Narita Airport, Haneda Airport)\n- Pork, alcohol and fish in Japanese food, in short: JNTO warns that mirin and cooking sake are in many seasonings and\n  noodle broths, some miso contains alcohol unless labelled 無添加 (mu-ten-ka), gelatin and animal fats are in some\n  breads and sweets, the sauce with natto is often dashi (fish stock), and stocks and sauces usually contain meat or\n  fish. (Sources: JNTO)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Alcohol in Japanese cooking, for people who avoid alcohol, in short: JNTO says cooking sake and mirin (sweet rice cooking wine) are the base of\n  many Japanese seasonings such as mentsuyu noodle broth, and some miso contains alcohol unless labelled 無添加\n  (mu-ten-ka); most restaurants also serve alcohol. (Source: JNTO Muslim Travelers)\n- Gluten-free in Japan, in short: no official gluten-free rule was found in the pages read; wheat (小麦) is one of the 9\n  allergens that packaged food must label, but restaurants have no duty to label allergens. JNTO lists a restaurant\n  search site for vegetarian, vegan and gluten-free food (Vegewel). (Sources: Consumer Affairs Agency, JNTO)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Travelling with kids and special diets in Japan, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Food allergy labels in Japan, in short: packaged foods must label 9 allergens: shrimp, cashew nuts, crab, walnuts,\n  wheat, buckwheat (soba), egg, milk and peanuts (cashew since 1 April 2026, with a two-year transition); 20 more (such as soy, sesame, pork, beef, chicken, almonds, gelatin)\n  are only recommended. Restaurants and food sold unpackaged have no legal duty to label allergens. (Source: Consumer\n  Affairs Agency)\n- Raw egg and raw fish safety in Japan, in short: Tokyo's health bureau says not to serve raw eggs to infants aged two\n  and under, pregnant women, older people and anyone with a weak immune system; the health ministry says vinegar, salt,\n  soy sauce or wasabi do not kill anisakis larvae in raw fish. (Sources: Tokyo Metropolitan Government, MHLW)",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child fares on JR trains: ages and the under-6 rule (JR West passenger rules and JR West children's page, read 2 Dec 2026)",
+"x": "- The JR passenger rules (旅客営業規則, JR West's copy, article 73) set the age groups for fares, translated:\n  \"Adult: 12 years and over. Child (小児): 6 years and over and under 12. Young child (幼児): 1 year and over and under 6.\n  Infant (乳児): under 1 year.\"\n- Article 73 (2), translated: a young child or infant is counted as a child, and pays the child fare, when: \"(1) a young\n  child travels with young children only\"; \"(2) a young child travels accompanied by a passenger aged 6 or over holding a\n  ticket ... with more than two young children; only those beyond two are counted as children\"; \"(3) a young child travels\n  as part of a group, or with a group\"; \"(4) a young child or infant uses a reserved seat or berth on their own\".",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child fares on JR trains: ages and the under-6 rule (JR West passenger rules and JR West children's page, read 2 Dec 2026)",
+"x": "- Article 73 (4), translated: \"Apart from the cases in paragraph 2, no fare or charge is collected for young children\n  or infants.\" Article 73 (5): \"Green Car charges, sleeper charges and compartment charges do not differ by the\n  passenger's age.\"\n- Article 74, translated: the child fare, limited express charge or seat reservation charge is the adult amount halved,\n  with amounts under 10 yen rounded down.\n  (Source: JR West, 旅客営業規則 第2編 第3章 旅客運賃・料金, https://www.jr-odekake.net/ticket/guide/assets/pdf/stipulation/2026/covenant2-03.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.jr-odekake.net/ticket/guide/assets/pdf/stipulation/2026/covenant2-03.pdf"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child fares on JR trains: ages and the under-6 rule (JR West passenger rules and JR West children's page, read 2 Dec 2026)",
+"x": "- JR West's page for families, translated: \"Children under 6 (young children and infants) basically ride at no charge when they\n  sit on an adult's lap. However, a fare and charge are needed when, for example, they use a reserved seat, a Green seat\n  (except non-reserved Green cars) or a berth on their own.\" (Source: JR West, 車内の多目的室・おむつ交換台 / お子様の運賃について,\n  https://www.jr-odekake.net/railroad/service/children.html , read 2 Dec 2026)\n- Japan Rail Pass: JR Group's pass site says that, as a general rule, passes \"cannot be exchanged for young children who\n  have spent less than 10 years living in another country\" (an eligibility rule for children who are Japanese\n  citizens living abroad). (Source: JAPAN RAIL PASS, Eligibility for use, https://japanrailpass.net/en/about_jrp/riyou/ , read 2 Dec 2026)",
+"u": [
+"https://www.jr-odekake.net/railroad/service/children.html",
+"https://japanrailpass.net/en/about_jrp/riyou/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child fares on the Osaka subway (Osaka Metro, read 2 Dec 2026)",
+"x": "- \"<Child> Between 6 and 11 years old (Including elementary school children aged 12 years) Child fare\".\n- \"<Toddler> Between 1 and 5 years old (Including children aged 6 years who are not yet in elementary school) When\n  riding alone, child's fare. When accompanying a passenger who is 6 years or older ... up to two toddlers may ride for\n  free. When three or more toddlers are accompanying one passenger, the child fare applies to third and subsequent\n  children.\"\n- \"<Infants> under 1 year old Free of charge\".\n  (Source: Osaka Metro, Fares for Children (Child Fares), https://subway.osakametro.co.jp/en/guide/fare/various_fares/child_fare/josya-ryokin_child.php , read 2 Dec 2026)\n- Tokyo Metro and Toei Subway child fare pages could not be read (see the last section). Nankai's rules for the\n  Kansai Airport line are in `kansai-sources.md`.",
+"u": [
+"https://subway.osakametro.co.jp/en/guide/fare/various_fares/child_fare/josya-ryokin_child.php"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Strollers on the Shinkansen and JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JR Central: \"Strollers, musical instruments, and sports equipment may be placed in the baggage racks, baggage\n  compartments, or oversized luggage spaces.\" \"The oversized baggage rules do not apply to strollers, sports equipment\n  (bicycles, etc.) or musical instruments. However, a reservation is required if you wish to use an oversized baggage\n  area or an oversized baggage compartment.\"",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Strollers on the Shinkansen and JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JR Central: \"It is still possible to bring bulky items such as musical instruments, sports equipment, and strollers\n  without a reservation, but the space behind the last row of seats is for the use of passengers who have reserved a\n  seat with an oversized baggage area. We recommend you to reserve a seat with an oversized baggage area if you wish to\n  use that space.\" Its summary table: carry-on items such as strollers, \"All sizes (total dimensions of three sides up\n  to 250 cm [98 inches])\", go on \"Baggage racks and deck baggage storage areas\", reservation \"Not required\".\n  (Source: JR Central, Oversized baggage, https://global.jr-central.co.jp/en/info/oversized-baggage/ , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/oversized-baggage/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Strollers on the Shinkansen and JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JR West, same rule: \"The rules for oversized baggage do not apply to strollers, sporting goods, instruments, etc.\"\n  \"The seats with an oversized baggage area or an oversized baggage compartment can also be reserved by customers who\n  need extra luggage space for items such as strollers.\" (Source: JR West, Oversized Luggage,\n  https://www.westjr.co.jp/travel-information/en/train-usage-guide/luggage/ , read 2 Dec 2026)\n- JR West's page for families, translated: diaper changing tables are \"installed on some limited express trains\"; in\n  stations it has \"diaper changing tables and nursing spaces, and slopes and elevators that make it easy to move with a\n  stroller\". (Source: JR West, https://www.jr-odekake.net/railroad/service/children.html , read 2 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/train-usage-guide/luggage/",
+"https://www.jr-odekake.net/railroad/service/children.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Strollers on the Shinkansen and JR trains (JR Central, JR West, read 2 Dec 2026)",
+"x": "- JNTO: \"Certain carriages are designated stroller- and wheelchair-friendly ... You can usually spot these accessible\n  carriages by checking platform markings—look for carriage numbers and pictograms indicating stroller or multipurpose\n  spaces. Most major stations are also equipped with elevators\". \"Buses are stroller-friendly too—many cities use\n  low-floor, non-step buses\". \"When navigating stations or areas without elevators and ramps, babywearing may be a more\n  convenient choice.\" (Source: JNTO, Traveling With Children, https://www.japan.travel/en/plan/traveling-with-children/ , read 2 Dec 2026)\n- Priority seats and stroller spaces on trains (who they are for) are in `etiquette-sources.md`.",
+"u": [
+"https://www.japan.travel/en/plan/traveling-with-children/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms and baby changing at JR West stations (JR West baby care rooms, read 2 Dec 2026)",
+"x": "- Translated: JR West's baby care rooms (nursing rooms) are \"inside the ticket gates, so you may need an admission\n  ticket or a train ticket to use them\". \"Facilities may change without notice.\" \"Ask station staff if anything is\n  unclear.\" Facilities listed: a nursing chair, diaper changing table, hand basin, sink, hot water dispenser, diaper bin\n  and baby chair (not every room has all of them).\n- Stations on the list that travellers use most, translated: Osaka Station, inside the West Gate, open use (no need to ask staff), with\n  \"2 lockable private nursing rooms\"; Hiroshima and Hakata, inside the\n  Shinkansen gates, \"press the intercom; staff unlock the door remotely\"; Kanazawa, Toyama, Fukui and Tsuruga, press the\n  intercom and staff unlock the door on site; Okayama (conventional-line gates), Shin-Kobe and Kokura, \"please speak to\n  station staff\". Hours: station opening hours.",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms and baby changing at JR West stations (JR West baby care rooms, read 2 Dec 2026)",
+"x": "- Translated: \"The following stations have a baby care room (nursing room) inside the women's toilets\": Shin-Osaka\n  (inside the conventional-line gates, open use, 2 lockable private nursing rooms), Umekoji-Kyotonishi (inside the\n  gates, open use) and Maibara (conventional-line gates, ask station staff). Kyoto Station is not on either list.\n  (Source: JR West, ベビーケアルーム（授乳室）, https://www.jr-odekake.net/railroad/service/baby-care/ , read 2 Dec 2026)",
+"u": [
+"https://www.jr-odekake.net/railroad/service/baby-care/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, kids' areas and stroller rental at Narita Airport (Narita Airport, read 2 Dec 2026)",
+"x": "- Nursery: \"This area also offers a breastfeeding booth, diaper changing station, wash basin, and hot water. Male guests\n  can use all but the breastfeeding booth. Nurseries are available throughout each terminal. For details, please see the\n  floor maps.\" (Terminals 1, 2 and 3.) (Source: https://www.narita-airport.jp/en/service/child/baby/ , read 2 Dec 2026)\n- Baby carriage rental: \"Strollers can be borrowed free of charge at any of the information counters in the passenger\n  terminals.\" \"When finished, please return them to the nearest information counter.\" \"This service is available to\n  arriving passengers after completion of inbound passport control and Customs procedures.\" \"Please contact your\n  airline for information on services provided by that carrier.\" (Source:\n  https://www.narita-airport.jp/en/service/child/stroller-rental/ , read 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/child/baby/",
+"https://www.narita-airport.jp/en/service/child/stroller-rental/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, kids' areas and stroller rental at Narita Airport (Narita Airport, read 2 Dec 2026)",
+"x": "- Kids Park: \"A playing area set aside for children before boarding. * Kids Park is not a daycare center. Children must\n  be accompanied by an adult at all times.\" Kids Parks at no charge in Terminal 1 (Domestic, 2nd floor, after departure\n  procedures; 3rd floor after passport control; Terminal 1 also has a Baby Play Space) and Terminal 2 (Domestic 2F after\n  departure procedures; the corridor between the Main and Satellite buildings after passport control; Main Building 4F\n  before passport control). A paid play area, Kinder Platz, Terminal 1 5F before departure procedures, 10:00-19:00.\n  (Source: https://www.narita-airport.jp/en/service/child/kid/ , read 2 Dec 2026)\n- Hot water: \"you will find Water Fountain and Hot/Cold Water at each terminal. For details, please see the floor\n  maps.\" (Source: https://www.narita-airport.jp/en/service/other/water-supply/ , read 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/child/kid/",
+"https://www.narita-airport.jp/en/service/other/water-supply/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, kids' spaces, stroller rental and drugstores at Haneda Airport (Haneda Airport, read 2 Dec 2026)",
+"x": "- Baby nurseries: \"Nursing booths, baby seats, washstands and hot-water facilities can be found here. Male customers may\n  enter all rooms except for the nursing booth.\" Terminal 1: B1F, 1F, 1F Bus Departure Lounge, 2F (\"Some baby nurseries\n  are only available for women.\"). Terminal 2: 1F, 1F Bus Departure Lounge, 1F international, 2F (Domestic Departure\n  Lobby/International Arrival Lobby), 3F, 4F. Terminal 3: 1F, 2F, 3F, 4F, 5F. (Source:\n  https://tokyo-haneda.com/en/service/facilities/baby_nurseries.html , read 2 Dec 2026)",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/baby_nurseries.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, kids' spaces, stroller rental and drugstores at Haneda Airport (Haneda Airport, read 2 Dec 2026)",
+"x": "- Stroller rental for use inside the airport: \"Strollers can be rented at Information Counter for customers who are\n  visiting or seeing off.\" T1 2F, T2 2F; Terminal 3 1F, 2F and 3F: \"Strollers are available to rent in various places\n  within the airport, such as Information Counters and close to check-in counters.\" (Source:\n  https://tokyo-haneda.com/en/service/facilities/stroller_rentals.html , read 2 Dec 2026)",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/stroller_rentals.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, kids' spaces, stroller rental and drugstores at Haneda Airport (Haneda Airport, read 2 Dec 2026)",
+"x": "- Paid stroller rental for use outside the airport: \"We offer a stroller rental service that can be used outside the\n  airport.\" Terminal 1, 1F, 10:00-18:00, phone 090-1940-9578 (\"Phone support is available in Japanese only\"; other\n  languages by email through the link on the page). Terminal 2, 1F, 10:00-18:00, \"Implementation Period June 15, 2026\n  (Mon) to December 31, 2026 (Thu)\". \"Paid Stroller Rental (for use outside the airport) are not available at Terminal 3.\"\n  The fee is not on the page. (Source: https://tokyo-haneda.com/en/service/facilities/stroller_rentals_fees.html , read 2 Dec 2026)",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/stroller_rentals_fees.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, kids' spaces, stroller rental and drugstores at Haneda Airport (Haneda Airport, read 2 Dec 2026)",
+"x": "- Kid's Space: \"Kid's Space can be found in the departure lobby and departure gate lounge. Please ensure that an adult\n  guardian remains with the child for their safety.\" T1 2F (general area and airside north and south); T2 1F Bus\n  Departure Lounge, 2F general area, airside north and international; T3 3F airside north and south. (Source:\n  https://tokyo-haneda.com/en/service/facilities/kids_space.html , read 2 Dec 2026)\n- Drugstores in all three terminals: T1 9:00-17:30; T2 7:30-20:00; T3 from 6:30 to 24:00 (several shops). (Source:\n  https://tokyo-haneda.com/en/service/facilities/pharmacy_and_drugstore.html , read 2 Dec 2026)\n- Day nursery (childcare): Terminal 1 only, 7:00-20:00 (extended 20:00-23:00); \"Temporary childcare must be booked at\n  least 2 days in advance.\" None in Terminals 2 and 3. (Source: https://tokyo-haneda.com/en/service/facilities/nursery.html , read 2 Dec 2026)",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/kids_space.html",
+"https://tokyo-haneda.com/en/service/facilities/pharmacy_and_drugstore.html",
+"https://tokyo-haneda.com/en/service/facilities/nursery.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, baby food and family tips across Japan (JNTO, read 2 Dec 2026)",
+"x": "- \"You'll find nursing rooms in all the right places—department stores, stations, malls, and beyond.\" \"While\n  breastfeeding discreetly in public is accepted in Japan (most moms use a cover), sometimes it's more comfortable to\n  retreat to a calm, air-conditioned space\". Many nursing rooms have \"hot water dispensers, microwaves for baby food,\n  private nursing cubicles, soft changing mats\".\n- Stroller rental: JNTO says many major sightseeing spots, \"like theme parks, large parks, museums, aquariums, airports,\n  and even some train stations\", rent out strollers to families at no cost or a low cost.\n- \"Most restaurants in Japan (as long as they're not upscale or highly formal) tend to be welcoming toward children\".\n  \"Baby food is also easy to find at most convenience stores.\"",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Nursing rooms, baby food and family tips across Japan (JNTO, read 2 Dec 2026)",
+"x": "- \"Outside of major cities, older infrastructure means more walking and stairs\". At a ryokan, \"check ahead about bedding\n  options ... Western-style beds or travel cribs might not always be available.\" \"Avoiding trains and popular spots\n  during busy hours will help keep your kids happy and comfortable.\"\n  (Source: JNTO, Traveling With Children, https://www.japan.travel/en/plan/traveling-with-children/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/traveling-with-children/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child seats in cars and taxis: the law and the exemptions (NPA 警察庁, Kanagawa Prefectural Police, JNTO, read 2 Dec 2026)",
+"x": "- NPA (警察庁), translated: \"Drivers must not drive with a child under 6 who is not using a child seat\" (Road\n  Traffic Act, article 71-3, paragraph 3). It also advises: \"Even for children aged 6 and over, use a child seat if their\n  build means the seat belt cannot be worn properly.\" (Source: 警察庁, 子供を守るチャイルドシート,\n  https://www.npa.go.jp/bureau/traffic/anzen/childseat.html , read 2 Dec 2026)",
+"u": [
+"https://www.npa.go.jp/bureau/traffic/anzen/childseat.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child seats in cars and taxis: the law and the exemptions (NPA 警察庁, Kanagawa Prefectural Police, JNTO, read 2 Dec 2026)",
+"x": "- Kanagawa Prefectural Police, translated: child seats have been compulsory for children under 6 since 1 April 2000.\n  Exemptions (Road Traffic Act Enforcement Order, article 26-3-2 (3)) include: the seat cannot be fitted because of the\n  seat design; too many children to fit everyone within the car's capacity if each had a seat (\"use as many child seats\n  as possible\"); injury or illness; the child's body cannot fit a seat properly; feeding or diaper changing that cannot\n  be done in the seat (\"stop the car if you can\"); \"buses and taxis, when the child is a passenger of a passenger transport\n  business\"; and taking a child urgently to hospital or a public office.\n- Q9, translated: \"Do you need a child seat on buses and taxis? The obligation is exempted.\"",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Child seats in cars and taxis: the law and the exemptions (NPA 警察庁, Kanagawa Prefectural Police, JNTO, read 2 Dec 2026)",
+"x": "- Q11, translated: breaking the child seat rule costs the driver 1 point, with no fine (反則金).\n  (Source: 神奈川県警察, チャイルドシートQ&A, https://www.police.pref.kanagawa.jp/kotsu/jiko_boshi/kodomo/mesf2012.html , read 2 Dec 2026)\n- JNTO: \"Rental car companies often offer child seats as an optional extra, making travel with little ones much safer.\"\n  (Source: JNTO, Traveling With Children, https://www.japan.travel/en/plan/traveling-with-children/ , read 2 Dec 2026)",
+"u": [
+"https://www.police.pref.kanagawa.jp/kotsu/jiko_boshi/kodomo/mesf2012.html",
+"https://www.japan.travel/en/plan/traveling-with-children/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Bringing baby food, milk and meat through customs into Japan (MAFF Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- Dairy: \"The following dairy products are exempted from animal quarantine requirements. Those imported ... as personal\n  baggage accompanying a person who arrives from a foreign country ... in a vessel or aircraft.\" Also exempt: \"Canned\n  products, bottled products, and retort products (only products that are heat-sterilised after being packaged in\n  containers.)\" (Source: MAFF Animal Quarantine Service, Animal quarantine inspection for dairy products,\n  https://www.maff.go.jp/aqs/topix/dairy_products_en.html , update 17 Apr 2026, read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/aqs/topix/dairy_products_en.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Bringing baby food, milk and meat through customs into Japan (MAFF Animal Quarantine Service, read 2 Dec 2026)",
+"x": "- Meat: \"It is illigal to bring fruits, veretables, etc. and meat and meat products into Japan\" (sic). \"Above rules apply\n  if they're for yourself, gifts, bought in a shop (including at an airport), home grown, home made, heat processed or\n  vacuum packed.\" \"If you bring meat or animal products, you would be punishable with a custodial sentence of up to 3\n  years or a fine of up to 3 million yen\". No official page read says whether jars or pouches of baby food that contain\n  meat are allowed; declare them or leave them at home. (Source: MAFF Animal Quarantine Service, Bringing animal products\n  into Japan from overseas, https://www.maff.go.jp/aqs/english/product/import.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/aqs/english/product/import.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Vegetarian and vegan food in Japan (JNTO vegetarian and vegan guide, read 2 Dec 2026)",
+"x": "- \"Being a vegetarian or vegan in Japan is a challenge, but veggie travelers shouldn't be deterred because there is plenty\n  to keep you well-fed\". \"Japanese cuisine is known for its heavy use of meat and fish, and even stocks and sauces usually\n  have some ingredients containing meat.\" \"Even when meat or fish isn't immediately evident in a dish, there's often hidden\n  ingredients such as meat or bonito flakes that render a dish vegan unfriendly.\"\n- Shojin ryori (Buddhist temple food): \"found almost exclusively in Buddhist temples\". \"Traditionally, shojin ryori is\n  vegan—and even omits pungent flavors like garlic and onion—but the use of dairy is not considered harmful to animals by\n  modern monks, so it is occasionally used. Check ahead\".",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Vegetarian and vegan food in Japan (JNTO vegetarian and vegan guide, read 2 Dec 2026)",
+"x": "- Certification: \"many veggie restaurants are displaying an official vegan or vegetarian sticker of approval issued by\n  The Japan Vegan Society, VegeProject Japan or The Japan Vegetarian Association.\" JNTO names restaurant search sites:\n  HappyCow, Vegewel (JNTO's link title: \"Japan's Vegetarian, Vegan, and Gluten-Free Restaurants\") and Japan VegeMap.\n- Convenience stores: \"Onigiri (rice balls) can be found in the fridge sections. Many will be filled with fish, but there\n  are usually some umeboshi (sour pickled plum) and kombu (dried kelp) options.\" \"Natto (fermented soybean) is available\n  in ready-to-eat packages, but, be warned, the accompanying sauce is often dashi (fish stock).\" Also \"packaged beans,\n  edamame, simple garden salads and inarizushi (rice in a tofu pocket)\". JNTO also suggests carrying your own soy sauce for\n  flavour without fish.",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Vegetarian and vegan food in Japan (JNTO vegetarian and vegan guide, read 2 Dec 2026)",
+"x": "- Dishes JNTO suggests: vegetable tempura, tsukemono (pickles), tofu and tofu skin, nasu dengaku (miso-grilled\n  eggplant), zaru soba, kappa maki (cucumber rolls), takuan maki (daikon rolls), and \"vegetarian (though not vegan due to\n  egg) okonomiyaki\".",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Vegetarian and vegan food in Japan (JNTO vegetarian and vegan guide, read 2 Dec 2026)",
+"x": "- How to say you are vegetarian or vegan so the restaurant understands (JNTO's tips): \"Vegetarian is an import word and, though widely understood, can be a more flexible in\n  definition than in English.\" \"Be specific about what you cannot eat. Say no meats, seafoods, or animal products\n  including dashi or stocks.\" \"If the waiter seems unsure, reiterate that no meat also includes chicken, pork, and fish\".\n  \"Print out a written explanation or card detailing your dietary requirements in Japanese.\" \"Restaurants and izakayas\n  with photo menus can be very helpful. But be sure to check the dashi and base ingredients for fish or animal\n  products.\" \"Notify establishments of dietary requirements in advance when making reservations, particularly if it's a\n  set menu.\" \"Translation apps ... can also be a great tool\".",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Vegetarian and vegan food in Japan (JNTO vegetarian and vegan guide, read 2 Dec 2026)",
+"x": "- Kosher: \"there are almost no restaurants in Japan that specialize in Kosher food.\" \"If you adhere to Kosher diet, be\n  sure to look carefully at the menu list and choose dishes that do not contain prohibited foods when eating out.\" JNTO\n  names Kosher Japan, a certification body with mail order (Japanese only).\n  (Source: JNTO, A Vegetarian and Vegan Guide to Japan, https://www.japan.travel/en/guide/vegetarian-guide/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/vegetarian-guide/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Halal food, alcohol in food and seasonings, pork, and prayer rooms (JNTO Muslim Travelers, Narita, Haneda, read 2 Dec 2026)",
+"x": "- JNTO: \"Muslim travelers should be aware, however, there is no central agency for halal accreditation. That said, many\n  Muslim-friendly resources exist.\" JNTO names the Japan Welcome Guide for Muslim Travelers, Japan Guide for Muslim\n  Visitors, Halal Gourmet Japan, Food Diversity Today and HalalJapan.jp. Its vegetarian guide adds: \"You can find\n  restaurants with official Halal certificate of recognition issued by the Halal Japan Business Association or Japan\n  Muslim Association.\"\n- Hotels: \"An increasing number of hotels in Japan offer facilities and services for Muslim visitors. These range from\n  halal restaurants, to prayer mats and Mecca-facing spaces in individual rooms or common areas.\" \"Most of these services\n  and facilities are in major cities.\" Rental apartments or rooms with kitchenettes are \"further Muslim-friendly options\".",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Halal food, alcohol in food and seasonings, pork, and prayer rooms (JNTO Muslim Travelers, Narita, Haneda, read 2 Dec 2026)",
+"x": "- Shops: \"halal-certified groceries and food products in Japan refer to (mostly frozen) meat, spices and other singular\n  products as opposed to ready-to-eat-meals. The average supermarket does not stock halal products, but some so-called\n  \"ethnic\" grocery stores have prepared Indian or other halal curry meals.\"\n- Hidden alcohol and animal products: \"cooking sake and a sweetened rice cooking wine known as mirin, along with soy\n  sauce, form the basis of many widely-used Japanese seasonings such as mentsuyu, a common noodle broth. Such alcohol can\n  also be found in some kinds of miso unless it is additive-free and labeled 'mu-ten-ka' (無添加). Gelatin and animal fats\n  such as butter may also be present in breads, snacks, and sweets.\"",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Halal food, alcohol in food and seasonings, pork, and prayer rooms (JNTO Muslim Travelers, Narita, Haneda, read 2 Dec 2026)",
+"x": "- Restaurants: \"While some restaurants call themselves halal-friendly, food may not be prepared in a separate halal-only\n  kitchen. Also, be aware that alcohol is served in the majority of Japanese restaurants.\" Muslims looking for\n  halal-certified food \"are best advised to consult a local restaurant guide catering specifically to Muslim visitors.\"\n- Prayer: \"Prayer rooms and mosques are mostly found in Japan's larger cities. Most major airports, tourist hotspots and\n  Muslim-friendly hotels are increasingly offering designated spaces for Muslims to pray.\"\n  (Source: JNTO, Muslim Travelers, https://www.japan.travel/en/plan/muslim-travelers/ , read 2 Dec 2026; JNTO vegetarian\n  guide, URL above)",
+"u": [
+"https://www.japan.travel/en/plan/muslim-travelers/"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Halal food, alcohol in food and seasonings, pork, and prayer rooms (JNTO Muslim Travelers, Narita, Haneda, read 2 Dec 2026)",
+"x": "- Narita Airport: \"Prayer Rooms are available for all prayer, devotions, meditation, contemplation, reflection, silent\n  thought or any spiritual activity in tranquil surroundings.\" The exact rooms are on the airport's floor maps (not read).\n  (Source: https://www.narita-airport.jp/en/service/other/prayer/ , read 2 Dec 2026)\n- Haneda Airport: \"Prayer rooms can be found in the Departure Lobby of Terminal 3 and the International Departure Lobby\n  and the Airside Area of Terminal 2. These rooms have purification facilities for physical cleansing before worship.\"\n  Listed: Terminal 2, 3F International and 2F International; Terminal 3, 3F. \"There is no prayer room in Terminal 1.\"\n  (Source: https://tokyo-haneda.com/en/service/facilities/prayer_room.html , read 2 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/other/prayer/",
+"https://tokyo-haneda.com/en/service/facilities/prayer_room.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Food allergy labelling in Japan: the mandatory allergens (Consumer Affairs Agency, read 2 Dec 2026)",
+"x": "- Translated: \"A food allergy is when the body treats proteins in a food (allergens) as foreign and over-defends itself,\n  causing harmful symptoms.\" Based on a nationwide survey of allergy doctors about every three years, the agency names\n  \"specified ingredients\" and \"requires packaged processed foods (容器包装された加工食品) to state that they contain them\".\n- Mandatory (特定原材料, 9 items, as of April 2026), translated: shrimp (えび), cashew nuts (カシューナッツ), crab (かに),\n  walnuts (くるみ), wheat (小麦), buckwheat (そば), egg (卵), milk (乳) and peanuts (落花生). Milk is written\n  \"乳成分を含む\" (contains milk ingredients).",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Food allergy labelling in Japan: the mandatory allergens (Consumer Affairs Agency, read 2 Dec 2026)",
+"x": "- Recommended only (特定原材料に準ずるもの, 20 items), translated: almonds, abalone, squid, salmon roe (ikura), orange, kiwi\n  fruit, beef, sesame, salmon, mackerel, soybeans, chicken, banana, pistachio, pork, macadamia nuts, peach, yam\n  (yamaimo), apple and gelatin. Makers \"should try to label them as far as possible\".\n- Cashew nuts became mandatory on 1 April 2026 with \"a two-year transition period\" (so older packs may not show it yet);\n  pistachio was added to the recommended list at the same time. Walnuts became mandatory in March 2023.",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Food allergy labelling in Japan: the mandatory allergens (Consumer Affairs Agency, read 2 Dec 2026)",
+"x": "- How it looks on a pack, translated: allergens follow the ingredient in brackets, \"(○○を含む)\" (\"contains ○○\"), or are\n  listed together at the end, \"(一部に卵・豚肉・大豆…を含む)\" (\"partly contains egg, pork, soy...\"). Other spellings may\n  replace the standard word, for example 玉子 or たまご for egg. A precautionary line such as \"this factory also makes\n  products containing ○○\" is recommended where cross-contact cannot be ruled out; a vague \"may contain\" alone is not\n  allowed.\n  (Sources: Consumer Affairs Agency, 食物アレルギー表示に関する情報, https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/ ;\n  アレルギー表示について (PDF, April 2026), https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_01.pdf ;\n  notice of 1 April 2026, https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_03.pdf ;\n  all read 2 Dec 2026)",
+"u": [
+"https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/",
+"https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_01.pdf",
+"https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_03.pdf"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Food allergy labelling in Japan: the mandatory allergens (Consumer Affairs Agency, read 2 Dec 2026)",
+"x": "- Restaurants are not covered, translated: \"Food sold without a container or package, and food sold by the restaurant\n  and food-service industry, carry no obligation to label the specified allergens\", though voluntary allergen\n  information on menus is encouraged. (Source: Consumer Affairs Agency, 別添 アレルゲン関係,\n  https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_261001_07.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_261001_07.pdf"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Food allergy labelling in Japan: the mandatory allergens (Consumer Affairs Agency, read 2 Dec 2026)",
+"x": "- Telling a restaurant about an allergy: no official allergy card from JNTO or a prefecture was found (see the last\n  section). JNTO's advice for special diets is to be specific, carry \"a written explanation or card detailing your\n  dietary requirements in Japanese\" and tell the restaurant when booking (vegetarian section above). JNTO also says\n  to \"be sure to check the dashi and base ingredients\". Restaurants have no legal duty to label allergens (above).",
+"u": []
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Raw egg and raw fish: food safety (Tokyo Metropolitan Government, MHLW, read 2 Dec 2026)",
+"x": "- Tokyo's Bureau of Public Health: \"When eating dishes with a raw egg on top such as tamagokakegohan (rice with a raw\n  egg), sukiyaki, or natto, avoid using eggs with cracks in the shell and only crack eggs open immediately prior to\n  eating.\" \"Do not serve raw eggs to persons with weak immune systems such as senior citizens, infants aged two years and\n  under, pregnant women, and individuals with compromised immune systems; strive to give such persons only foods made with\n  eggs which have been sufficiently heated.\" (Source: Tokyo Metropolitan Government, Hygienic egg handling,\n  https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/eng/tamago/tama01.html , read 2 Dec 2026)",
+"u": [
+"https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/eng/tamago/tama01.html"
+]
+},
+{
+"t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy) > Raw egg and raw fish: food safety (Tokyo Metropolitan Government, MHLW, read 2 Dec 2026)",
+"x": "- MHLW on anisakis (a parasite in raw fish), translated: the larvae, \"2-3 cm long\", live in fish and squid such as\n  \"mackerel, horse mackerel, saury, bonito, sardine, salmon, flounder, tuna and squid\". Eating them raw \"(including not\n  frozen or cooked enough)\" can cause anisakiasis: \"severe pain in the pit of the stomach, nausea and vomiting within 12\n  hours\"; \"if you have severe stomach pain and suspect anisakis, see a doctor promptly\". \"Ordinary cooking vinegar,\n  salting, soy sauce or wasabi do not kill anisakis larvae.\" What kills them: freezing \"at -20°C for 24 hours or more\" or\n  heating \"to 70°C or more, or 60°C for 1 minute\". (Source: 厚生労働省, アニサキスによる食中毒を予防しましょう,\n  https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html"
+]
+},
+{
 "t": "japan health > Japan health, doctors and travel insurance: official sources (for Packy)",
 "x": "(https://www.jnto.go.jp/emergency/eng/mi_guide.html), which the cloud session cannot open directly. Quotes are exact.\nInsurance companies named on that page are left out on purpose (Packy names no insurance company except SafetyWing).",
 "u": [
@@ -4771,10 +6147,15 @@ export default [
 },
 {
 "t": "japan health > Japan health, doctors and travel insurance: official sources (for Packy) > If you feel ill or need a doctor",
-"x": "Source: https://www.jnto.go.jp/emergency/eng/mi_guide.html (\"How to use Medical institutions\", checked 26 Nov 2026)\n- \"The type of medical institution you need differs between time of use, if it is an emergency, and the level of\n  severity.\"\n- Emergency hospital: \"Available 24 hours a day, 365 days a year.\" \"Accepts emergency care patients.\"\n- \"If you need doctors' assistance\": \"Visit a clinic or general hospital during regular hours.\" \"Otherwise, go to\n  after-hours reception (varies by region).\"\n- \"If you do not need doctors' assistance\": a nearby pharmacy or drugstore; JNTO links an English-only search for\n  over-the-counter medicines. \"Consult a pharmacist or a registered sales clerk, if necessary.\" \"Some types of\n  medicines cannot be purchased when the pharmacist is not there.\"",
+"x": "Source: https://www.jnto.go.jp/emergency/eng/mi_guide.html (\"How to use Medical institutions\", checked 26 Nov 2026)\n- \"The type of medical institution you need differs between time of use, if it is an emergency, and the level of\n  severity.\"\n- Emergency hospital: \"Available 24 hours a day, 365 days a year.\" \"Accepts emergency care patients.\"\n- \"If you need doctors' assistance\": \"Visit a clinic or general hospital during regular hours.\" \"Otherwise, go to\n  after-hours reception (varies by region).\"\n- Buying medicine for a cold, a headache or a stomach upset, in short: go to a nearby pharmacy or drugstore and\n  \"Consult a pharmacist or a registered sales clerk, if necessary\"; some medicines are sold only while the pharmacist\n  is there. (Source: JNTO, as below)",
 "u": [
 "https://www.jnto.go.jp/emergency/eng/mi_guide.html"
 ]
+},
+{
+"t": "japan health > Japan health, doctors and travel insurance: official sources (for Packy) > If you feel ill or need a doctor",
+"x": "- \"If you do not need doctors' assistance\": a nearby pharmacy or drugstore; JNTO links an English-only search for\n  over-the-counter medicines. \"Consult a pharmacist or a registered sales clerk, if necessary.\" \"Some types of\n  medicines cannot be purchased when the pharmacist is not there.\"",
+"u": []
 },
 {
 "t": "japan health > Japan health, doctors and travel insurance: official sources (for Packy) > Finding an English-speaking doctor or hospital",
@@ -5163,6 +6544,481 @@ export default [
 {
 "t": "japan prices > Japan prices: official sources (for Packy) > Cars added 28 Nov 2026",
 "x": "- Rental car: since 29 Nov 2026 the budget calculator uses the prices found on our car rental partner's own search (8 days from Narita, by car class; recorded in `tools/w86_japan_budget.py`). Not given to Packy, because car hire is booked through the compare-car-hire search on our guides.",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy)",
+"x": "How this note was made: written 2 Dec 2026 for Packy's answers on personal safety and natural hazards. Every fact below\nwas read on 2 Dec 2026 from an official or primary source, fetched directly that day: the Tokyo Metropolitan Police\nDepartment (keishicho.metro.tokyo.lg.jp, its English \"Multilingual\" pages and two Japanese pages), the Japan Tourism\nAgency's \"Safety tips for travelers\" site (jnto.go.jp/safety-tips), JNTO (japan.travel), the Japan Meteorological Agency\n(jma.go.jp, English pages), the Ministry of the Environment's heat illness site (wbgt.env.go.jp) and its bear pages\n(env.go.jp), the Ministry of Health, Labour and Welfare and its Narcotics Control Department (mhlw.go.jp, ncd.mhlw.go.jp),\nthe Casino Regulatory Commission (jcrc.go.jp), Osaka City's IR pages, Japan's official law database (e-Gov, laws.e-gov.go.jp),\nHokkaido Prefecture, the Hokkaido Regional Forest Office (Forestry Agency), Sapporo City, the Ministry of the Environment's\nKinki office, Nara Prefecture, Nagano Prefecture and JR Central. Quotes are exact; Japanese pages are translated faithfully\nand marked \"(translated)\". Where a page is old or two official pages differ, that is said. Medical emergencies (119,\nambulances, English-speaking doctors, the Japan Visitor Hotline 050-3816-2787, insurance) are in `japan-health-sources.md`;\nthe touting ban and the Shinjuku police drinking flyer for Kabukicho are in `golden-gai-sources.md`; women-only train cars\nare in `etiquette-sources.md`; drinking age, drinking in public and smoking are in `japan-daily-life-sources.md`; customs\nrules and typhoon and rainy-season averages are in `japan-basics-sources.md`; bringing controlled prescription drugs is in\n`japan-customs-medicines-sources.md`; Mt Fuji climbing rules are in `fuji-sources.md`. They are only pointed to here.",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Is Japan safe, in short: JNTO says \"In short, Japan is very safe and the crime rate is quite low. Like any other\n  destination, though, travelers should be aware of their surroundings and know what to do in case something does\n  happen.\" (Source: JNTO, Staying Safe in Japan)\n- Is it safe to walk alone at night or as a solo woman, in short: no official page gives a yes or no. Tokyo police\n  advice (translated): walk on busy, well-lit streets, do not walk while using your phone or listening to music, and if you\n  feel you are being followed, go into a nearby convenience store and ask for help, or call 110. (Source: Tokyo\n  Metropolitan Police Department, anti-groping and sex crime prevention page)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Someone is following me or groping me, in short: call 110 (police); raise your voice or sound an alarm; on trains,\n  Tokyo police suggest women-only cars and avoiding the most crowded spots by the doors. (Source: Tokyo Metropolitan\n  Police Department)\n- Police numbers, in short: 110 for crime or accidents; #9110 for non-emergency police advice (\"English is available\");\n  03-3501-0110 is the Tokyo police General Advisory Center (Japanese, English, Chinese, Korean); a koban (police box)\n  \"can handle all kinds of issues\". (Source: Tokyo Metropolitan Police Department; JNTO)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Are Kabukicho bars and touts a scam, in short: Tokyo police say \"Do not follow street touts under any circumstance\":\n  some lure people \"to their partner bars, and while you are drunk, charge excessive fees or use your credit card without\n  your knowledge\". (Source: Tokyo Metropolitan Police Department, For Visitors to Tokyo)\n- Pickpocketing, in short: Tokyo police: \"Keep your belongings close to you. Don't take your eyes off your bags.\" (Source:\n  Tokyo Metropolitan Police Department)\n- Do police check passports, in short: \"All foreigners in Japan must carry proper documentations at all times. Always\n  carry your passport, and present it when asked by police officers.\" (Source: Tokyo Metropolitan Police Department)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Cannabis and CBD, in short: cannabis \"is categorised as 'narcotics' starting 12 December 2024\" and using it is now an\n  offence; CBD products are legal only if their THC is at or below Japan's residue limits (10 ppm in oils and powders,\n  0.1 ppm in water-based liquids, 1 ppm in other products); CBN products are banned from 1 June 2026. (Sources: Tokyo\n  Metropolitan Police Department; Ministry of Health, Labour and Welfare; Narcotics Control Department)\n- Pachinko, in short: pachinko parlours are a licensed business under Japan's amusement business law, which forbids\n  them to give cash as prizes or to buy prizes back, and forbids letting under-18s in as customers. (Source: e-Gov, Act on\n  Control and Improvement of Amusement Business, etc., translated)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Are there casinos in Japan, in short: the Osaka IR, a resort with a casino on Yumeshima, is \"aiming to open around\n  autumn 2030\" (translated); casinos are allowed only inside licensed integrated resorts. (Source: Osaka City; Casino\n  Regulatory Commission)\n- Earthquake, in short: \"First, secure your safety\"; indoors, \"Protect your head and take shelter under a durable table\"\n  and do not rush outside; by the coast, go to higher ground. (Source: Japan Tourism Agency, Safety tips)\n- Safety Tips app, in short: the Japan Tourism Agency's push-alert app for visitors sends \"earthquake early warnings,\n  tsunami warnings, and other weather warnings\" in 15 languages including English. The page gives no price. (Source:\n  Japan Tourism Agency, The App \"Safety tips\")",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Tsunami, in short: JMA issues a Tsunami Warning/Advisory \"within around two to three minutes of the quake\"; \"do not\n  evaluate the safety situation yourself but evacuate to a more elevated place regardless\". (Sources: JMA; Japan Tourism\n  Agency)\n- Megaquake risk, in short: JMA: along the Nankai Trough \"megathrust earthquakes with a magnitude 8 or more occur\n  repeatedly\"; they \"are difficult to accurately predict\" and one \"could occur ... at any time\". (Source: JMA)\n- Heatstroke, in short: a Heat Stroke Alert (熱中症警戒アラート) is issued when the heat index (WBGT) is forecast at 33\n  or higher; then \"Avoid going out as much as possible\", keep cool with air conditioning and drink before you get\n  thirsty. Alerts run from late April to late October. (Source: Ministry of the Environment)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Typhoon or heavy rain warning, in short: JMA warnings run from Level 2 Advisory to Level 5 Emergency Warning; at Level\n  4, \"All persons should evacuate from dangerous areas\"; at Level 5, \"Your life is in danger! Protect yourself\n  immediately!\" (Source: Japan Tourism Agency, Safety tips; JMA)\n- Bears, in short: Hokkaido Prefecture: \"In Hokkaido, there is a possibility of encountering a brown bear anywhere in\n  the wild.\" Make noise, go in a group and in daylight, take food and rubbish home, turn back at droppings or\n  footprints. (Source: Hokkaido Prefecture, Beware of brown bears)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Safety in Japan, in short: what travellers ask (from the sections below, read 2 Dec 2026)",
+"x": "- Hornets, snakes, ticks, in short: the Forestry Agency's Hokkaido office warns of hornets (avoid black clothes and\n  scents, keep low if attacked), the venomous mamushi snake, ticks and poisonous plants, and says not to drink raw\n  stream water (echinococcus from foxes). (Source: Hokkaido Regional Forest Office)\n- Do I need to file a hiking plan, in short: in Nagano Prefecture a climbing plan (登山計画書, tozan keikakusho) must be\n  filed to use its designated mountain trails (Northern, Central and Southern Alps, Yatsugatake and others); online is\n  recommended. Gifu requires one in the Northern Alps, Ontake, Yakedake and Hakusan, with a fine. (Source: Nagano\n  Prefecture)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Police help, police numbers and koban (Tokyo Metropolitan Police Department, JNTO, read 2 Dec 2026)",
+"x": "- \"Call '110' to report a crime or accident. Call '#9110' to find who to contact in a non-emergency.\" (Source: Tokyo\n  Metropolitan Police Department, English home page,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/index.html , read 2 Dec 2026)\n- \"In case of any accident or crime, do not hesitate to dial 110. If it's not an emergency, you can consult with the police\n  by dialing #9110. English is available.\" (Source: Tokyo Metropolitan Police Department, \"For Visitors to Tokyo\",\n  updated 22 May 2026,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/ninpo.html , read 2 Dec 2026)\n- Police box (koban): \"If you have lost or left your belongings somewhere, get lost or fall victim to theft, head to the\n  nearest police box (koban). They can handle all kinds of issues. Feel free to count on them.\" (Same page)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/index.html",
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/ninpo.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Police help, police numbers and koban (Tokyo Metropolitan Police Department, JNTO, read 2 Dec 2026)",
+"x": "- General Advisory Center: \"#9110 (connects to the General Advisory Center when dialed within Tokyo) Note: At a\n  prefectural border, the number may connect to other prefectural police headquarters.\" \"03-3501-0110 (connects to the\n  General Advisory Center that has jurisdiction over Tokyo)\". It gives advice on \"trouble in your immediate environment,\n  malicious business practices, stalkers, and DV\". \"This service is available only in Japanese, English, Chinese, and\n  Korean.\" \"However, if you have just been victimized or been in an accident, or have witnessed a crime or traffic\n  accident, then dial the emergency contact number 110.\" (Source: Tokyo Metropolitan Police Department, \"Help hotline\n  information\", updated 30 Mar 2017,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/finding_services/help_desk/hotline_info.html , read 2 Dec\n  2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/finding_services/help_desk/hotline_info.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Police help, police numbers and koban (Tokyo Metropolitan Police Department, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"If you need help, head to a local koban—the small police boxes dotted throughout Japanese neighborhoods. If you\n  don't know where one is, just ask.\" \"If you need to have your passport reissued or receive an insurance payment due to\n  theft, loss, traffic or other incident, a police report will be required. A local police station can create this for\n  you. Visit your nearest koban, and if you are staying at a hotel, ask the front desk to give you a hand.\" (Source: JNTO,\n  \"Staying Safe in Japan\", https://www.japan.travel/en/plan/emergencies/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/emergencies/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Police help, police numbers and koban (Tokyo Metropolitan Police Department, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"In addition to the emergency number of 110, the Metropolitan Police in Tokyo has an English helpline available 24\n  hours a day, 365 days a year.—Dial 03-3501-0110 for this service.\" Note: JNTO says 24 hours; the police page itself\n  does not state hours. Mental health: \"Tokyo English Life Line (TELL) has a hotline open on 03-5774-0992 Monday through\n  Thursday 9 a.m. to 11 p.m. and Friday through Sunday 9 a.m. to 2 a.m.\" \"The JNTO TIC Call Center 050-3416-0010,\n  provides tourist information throughout Japan, every day 9 a.m. to 5 p.m.\" (Same JNTO page)\n- JNTO's useful numbers: Police \"110\"; Lost & Found \"0570-550-142\"; General Information \"(03) 3503-8484 (English & Several\n  Other Foreign Languages)\"; Fire/Ambulance \"119\". (Source: JNTO, Japan Visitor Hotline,\n  https://www.japan.travel/en/plan/hotline/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/hotline/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Police help, police numbers and koban (Tokyo Metropolitan Police Department, JNTO, read 2 Dec 2026)",
+"x": "- Victims of crime: the Tokyo police give \"information and consultation to help victims and family members\", including\n  escorts to hospital, interviews and counselling \"primarily to victims of sexual crimes\". The national compensation\n  benefits do not apply \"if the victim neither possessed Japanese nationality nor resided in Japan at the moment of the\n  crime\". (Source: Tokyo Metropolitan Police Department, \"If You Become a Victim\", updated 27 Feb 2026,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/become_a_victim/you_victim.html , read 2 Dec\n  2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/become_a_victim/you_victim.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > If you are followed, groped or harassed (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- The Tokyo police page on groping (chikan) and sex crime prevention is in Japanese; translated: \"Sex crimes, starting\n  with groping, are serious crimes that trample on personal dignity and can never be tolerated.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > If you are followed, groped or harassed (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- Prevention (translated): \"When walking at night, walk on busy and bright streets, and stop 'while-doing' walking such\n  as 'while using a smartphone' or 'while listening to music', because it makes it hard to see what is around you.\"\n  \"Even near home, do not let your guard down; if you feel uneasy, for example that you are being followed, run into a\n  nearby convenience store or similar and ask for help, or call 110.\" \"In a lift, stand where you can press the\n  emergency bell and other buttons.\" \"When taking a train, use the women-only cars, and avoid very crowded places such as\n  near the doors.\" Against hidden-camera filming: on escalators, watch for \"anyone who comes unnaturally close behind you\n  and is using a smartphone\".\n- If it happens (translated): \"Call for help from people around you by sounding a crime-prevention buzzer or shouting.\n  Call 110 at once, without hesitating.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > If you are followed, groped or harassed (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- The Tokyo police app \"Digi Police\" (デジポリス) has an anti-groping function (translated): if you cannot speak up, play\n  its voice message or show people the screen that says \"痴漢です　助けてください\" (\"I'm being groped, please help\").\n  Bystanders who see it should speak to the victim and help. The page does not say which languages the app supports.\n- Where it happens (translated): groping-type offences under the nuisance ordinance happen most \"from 7 to 9 a.m. at\n  commuting and school times and from 6 to 7 p.m.\", and \"on trains, more than half of the total\". For help after it\n  happens: the community safety section of each police station, and the Railway Police Unit's four posts inside major\n  stations, take reports of groping.",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > If you are followed, groped or harassed (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- (Source: Tokyo Metropolitan Police Department, \"痴漢等の性犯罪被害防止対策\", updated 15 Oct 2026,\n  https://www.keishicho.metro.tokyo.lg.jp/kurashi/higai/koramu2/koramu8.html , read 2 Dec 2026)\n- Women-only cars, how they work (which lines, which hours, who may ride): see `etiquette-sources.md` (JNTO).\n- Drinking and contact: \"It's not Japanese custom to hug or kiss in public. When you are drunk, avoid hugging people\n  without their consent.\" (Source: Tokyo Metropolitan Police Department, \"For Visitors to Tokyo\", ninpo.html above)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/kurashi/higai/koramu2/koramu8.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Pickpocketing, bags and carrying your passport (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- \"Luggage Theft and Pick-pocketing: Keep your belongings close to you. Don't take your eyes off your bags. Don't leave\n  your bags open. It's a good idea to use bags with zippers or to carry your backpack in front of you on trains.\"\n- \"Carry Your Passport at All Times: All foreigners in Japan must carry proper documentations at all times. Always carry\n  your passport, and present it when asked by police officers.\"\n- \"Abandoning suitcases can be considered a crime in some cases. Please be respectful and take your suitcases home with\n  you.\" \"Flying drones is prohibited in most areas of Tokyo. A permit or a special approval is required to operate a\n  drone.\"\n- (Source: Tokyo Metropolitan Police Department, \"For Visitors to Tokyo\", updated 22 May 2026,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/ninpo.html , read 2 Dec 2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/ninpo.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Pickpocketing, bags and carrying your passport (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- JNTO: \"There is always a possibility, however unlikely, that you might fall victim to a form of petty crime during your\n  stay in Japan.\" \"If you should find yourself without your credit cards, airline tickets or passports due to theft,\n  contact the issuers to arrange for replacements. Keep a list of relevant numbers.\" \"You will need to get in touch with\n  your embassy if you need a replacement passport. Just in case, make a couple of copies of your passport and keep one\n  with you and leave one at home.\" (Source: JNTO, Staying Safe in Japan, https://www.japan.travel/en/plan/emergencies/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/emergencies/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nightlife scams: touts, rip-off bars, dating apps (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- \"Street touts and rip-offs targeting foreigners are on the rise. Some of them lure you to their partner bars, and while\n  you are drunk, charge excessive fees or use your credit card without your knowledge. Do not follow street touts under\n  any circumstance.\" (Source: Tokyo Metropolitan Police Department, \"For Visitors to Tokyo\", ninpo.html, updated 22 May\n  2026, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nightlife scams: touts, rip-off bars, dating apps (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- \"In nightlife districts, you often find non-Japanese touts or women seducing men, who solicit passersby to enter a\n  particular establishment. Some people use SNS or dating service websites to lure customers.\" \"In many cases, the victim\n  becomes dazed after drinking hard liquor, and he/she is charged exorbitant bar tabs or his/her credit card is used for\n  large purchases.\" \"Don't go with the touts or anyone who tries to take you to somewhere. Keep an eye on your\n  belongings.\" (Source: Tokyo Metropolitan Police Department, \"Crimes against foreigners in entertainment and nightlife\n  districts\", updated 1 Apr 2022,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/hankagai.html , read 2 Dec\n  2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/hankagai.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nightlife scams: touts, rip-off bars, dating apps (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- Dating app rip-off: a person met on a dating app says \"I know where to go\"; \"she might be trying to take you to a rip-off\n  bar ... after a few hours, she quietly disappears and the next thing you know, you are slapped with inexplicably huge\n  bills.\" \"Blackout and credit card fraud\": \"No sooner you finish the first (and very strong) drink, than you fall asleep.\n  When you wake up in the morning, you have no money in your wallet, no memory of what happened, and to make matters\n  worse, you find out that somebody misused your credit card.\" Another trick: street offers of \"pornstars or underage\n  girls\" with a \"deposit\" or \"advance payment\" up front, then demands for \"compensation, cancellation fee or hush-money\".",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nightlife scams: touts, rip-off bars, dating apps (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- Areas the Tokyo police name, with their maps of illegal street hawkers and scouts: Shinjuku Kabukicho (\"Some of these\n  places are notorious for trying to rip you off, or may even be illegal, such as casino gambling houses\"), Kinshicho\n  (fraudulent card charges \"from around 2018\"), Shimbashi (\"In some cases, bars intoxicated customers with spiked drinks,\n  before taking them to an ATM, and made them withdraw money to settle their bills\"), Shibuya, Ikebukuro (\"rip-off bars\n  and illegal underground casinos\"; \"dating app fraud\"), Ueno and Yushima (Nakamachi Dori and Kasuga Dori) and Tachikawa\n  (Suzuran Dori). Scouts approach women: \"They usually ask if you are interested in working for a hostess bar, but in fact,\n  some of them are intending to make you work in the sex industry.\" Each area's advice: \"DO NOT follow street hawkers.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nightlife scams: touts, rip-off bars, dating apps (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- (Source: Tokyo Metropolitan Police Department, \"Crime prevention tips in entertainment and nightlife districts\",\n  updated 13 Feb 2026,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/sakariba_topics.html , read 2\n  Dec 2026)\n- Host and hostess bars: no official page read rates host or hostess clubs as such; the police warnings above are about\n  being taken to a bar by a tout, a scout or someone met online. The Shinjuku police flyer \"Tips for Safe Drinking in\n  Shinjuku\" (check all-you-can-drink menus, read reviews, call 110 or Shinjuku Police Station 03-3346-0110) and Shinjuku\n  City's anti-touting ordinance are in `golden-gai-sources.md`.",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/sakariba_topics.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nightlife scams: touts, rip-off bars, dating apps (Tokyo Metropolitan Police Department, read 2 Dec 2026)",
+"x": "- Paid sex and \"badger game\": \"In Japan, any act of soliciting sex for payment is illegal. 'Badger game' type activity has\n  been reported in Japan. This involves luring unsuspecting victims with promises of sex, only to then be accosted by\n  other parties demanding payment or other type of blackmail.\" (Source: Tokyo Metropolitan Police Department, \"For\n  Visitors to Tokyo\", ninpo.html, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Illegal drugs, cannabis and CBD (Tokyo Metropolitan Police Department, MHLW, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- \"In Japan, possession and use of illegal drugs are crimes. If you smuggle stimulants or other narcotics into Japan, you\n  may possibly be imprisoned for life. Cannabis is categorised as 'narcotics' starting 12 December 2024, and the\n  punishment is heavier than it used to be.\" Penalties listed: stimulants (possession/use) \"Imprisonment for up to 10\n  yrs\"; heroin \"Imprisonment for up to 10 yrs\"; \"Cannabis・Cocaine・MDMA・Ketamine・LSD Imprisonment for up to 7 yrs\".\n  (Source: Tokyo Metropolitan Police Department, \"WARNING (DRUG VIOLATIONS)\", updated 17 Feb 2025,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/law_violations/warning.html , read 2 Dec 2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/law_violations/warning.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Illegal drugs, cannabis and CBD (Tokyo Metropolitan Police Department, MHLW, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- \"Marijuana, cocaine, and stimulants are considered illegal substances in Japan. Drug dealers have been known to target\n  overseas tourists. Never possess any illegal substance. Never bring them into Japan. You can be arrested for possessing\n  even a small amount of illegal substances.\" (Source: Tokyo Metropolitan Police Department, ninpo.html, read 2 Dec 2026)\n  In nightlife districts: \"Drug dealers think that foreign tourists are their possible customers. Don't buy, Don't\n  possess, Don't use.\" (hankagai.html, read 2 Dec 2026)\n- JNTO: \"Be aware that cannabis is treated in the same way as other drugs. Possession of a small amount can lead to a\n  prison sentence, so please don't bring cannabis into the country; even if it is prescribed in your country of origin.\"\n  (Source: JNTO, Local Laws, https://www.japan.travel/en/plan/local-laws/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/local-laws/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Illegal drugs, cannabis and CBD (Tokyo Metropolitan Police Department, MHLW, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- Using cannabis (translated): since 12 Dec 2024, \"the prohibitions and penalties (the offence of use) of the Narcotics\n  and Psychotropics Control Act as 'narcotics' also apply to the illicit use of cannabis and the like.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Illegal drugs, cannabis and CBD (Tokyo Metropolitan Police Department, MHLW, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- THC in CBD and other products (translated): residue limits were set for Δ9-THC, and \"products containing Δ9-THC above\n  these values fall under 'narcotics'. (Products whose Δ9-THC content is at or below the limit are not subject to narcotics\n  control.)\" The limits: \"(a) oils and fats (only those liquid at room temperature) and powders: 10 ppm (10 mg/kg,\n  0.0010%)\"; \"(b) aqueous solutions: 0.10 ppm (0.10 mg/kg, 0.000010%)\"; \"(c) anything other than (a) and (b): 1 ppm\n  (1 mg/kg, 0.0001%)\". The ministry \"cannot answer\" questions about a particular product and tells people to check with\n  the product's maker or seller. (Source: Ministry of Health, Labour and Welfare, \"令和6年12月12日に「大麻取締法及び麻薬及び\n  向精神薬取締法の一部を改正する法律」の一部が施行されます\", https://www.mhlw.go.jp/stf/newpage_43079.html , read 2 Dec 2026)",
+"u": [
+"https://www.mhlw.go.jp/stf/newpage_43079.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Illegal drugs, cannabis and CBD (Tokyo Metropolitan Police Department, MHLW, Narcotics Control Department, read 2 Dec 2026)",
+"x": "- CBD products, bringing them in (translated): the Narcotics Control Department offers a check before customs for people\n  \"considering importing CBD-related products who cannot judge whether the product is a narcotic\"; \"This prior check is\n  not a procedure required by law for importing the product.\" CBD-related products are \"products containing CBD\n  (cannabidiol) or CBG (cannabigerol)\".\n- CBN (translated): \"CBN (cannabinol) ... has been designated a designated substance from Monday 1 June 2026, and the\n  manufacture, import, sale, possession, use etc. of products containing CBN are prohibited.\" (Source: MHLW Narcotics\n  Control Department, \"CBDオイル等のCBD関連製品の輸入について\", https://www.ncd.mhlw.go.jp/cbd.html , read 2 Dec 2026)\n- Bringing prescription drugs that are controlled in Japan (ADHD and strong painkiller prescriptions and the like):\n  see `japan-customs-medicines-sources.md`.",
+"u": [
+"https://www.ncd.mhlw.go.jp/cbd.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Gambling: pachinko and casinos (e-Gov law texts, Casino Regulatory Commission, Osaka City, read 2 Dec 2026)",
+"x": "- Gambling in general (translated): \"A person who gambles is punished by a fine of not more than 500,000 yen or a petty\n  fine. However, this does not apply when the stake is only something offered for momentary entertainment.\" (Source:\n  Penal Code, Article 185, e-Gov law database, https://laws.e-gov.go.jp/api/1/lawdata/140AC0000000045 , read 2 Dec 2026)",
+"u": [
+"https://laws.e-gov.go.jp/api/1/lawdata/140AC0000000045"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Gambling: pachinko and casinos (e-Gov law texts, Casino Regulatory Commission, Osaka City, read 2 Dec 2026)",
+"x": "- Pachinko (translated): the Act on Control and Improvement of Amusement Business, etc. lists among licensed \"adult\n  entertainment businesses\" (風俗営業) \"mahjong parlours, pachinko parlours and other businesses that have equipment and\n  let customers play games that may arouse a gambling spirit\" (Article 2(1)(4)). A pachinko parlour must not, in its\n  business, \"offer cash or securities as prizes\" or \"buy back prizes given to customers\" (Article 23). Licensed businesses\n  must not \"let persons under 18 into the premises as customers\" (Article 22). The articles read set no rule by\n  nationality. (Source: e-Gov law database, 風俗営業等の規制及び業務の適正化等に関する法律,\n  https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000122 , read 2 Dec 2026)\n- No official English page read explains pachinko for visitors (JNTO's Local Laws page does not mention it).",
+"u": [
+"https://laws.e-gov.go.jp/api/1/lawdata/323AC0000000122"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Gambling: pachinko and casinos (e-Gov law texts, Casino Regulatory Commission, Osaka City, read 2 Dec 2026)",
+"x": "- Casinos, the law (translated): under the Integrated Resort (IR) Area Development Act (promulgated 27 July 2018), an IR\n  operator licensed by the Casino Regulatory Commission may run a casino, and the Penal Code's gambling articles (185\n  and 186) \"do not apply\" to licensed casino gaming in its licensed area; \"the maximum number of certified area development\n  plans is 3\"; one casino per IR. Entry for \"Japanese nationals etc.\" (日本人等) is limited to \"3 times in 7 consecutive days\n  and 10 times in 28 consecutive days\", checked with the My Number card, and they pay an entry charge of \"3,000 yen per\n  entry (per 24 hours)\" each to the state and to the prefecture. \"Persons under 20\" may not enter. (Source: Casino\n  Regulatory Commission, 特定複合観光施設区域整備法の概要, https://www.jcrc.go.jp/content/000001099.pdf , read 2 Dec 2026)",
+"u": [
+"https://www.jcrc.go.jp/content/000001099.pdf"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Gambling: pachinko and casinos (e-Gov law texts, Casino Regulatory Commission, Osaka City, read 2 Dec 2026)",
+"x": "- Osaka IR (translated): \"Osaka IR is a facility combining hotels, an international conference centre, exhibition halls,\n  restaurants, entertainment facilities, a casino and more\"; it is on Yumeshima, \"aiming to open around autumn 2030\".\n  (Source: Osaka City, 統合型リゾート 大阪IR, https://www.city.osaka.lg.jp/contents/wdu220/osakair/ , read 2 Dec 2026)\n- No official page read lists a casino open in Japan now. The Tokyo police warn that Kabukicho and Ikebukuro have\n  illegal \"casino gambling houses\" and \"illegal underground casinos\" (see the nightlife section).",
+"u": [
+"https://www.city.osaka.lg.jp/contents/wdu220/osakair/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquakes: what to do (Japan Tourism Agency Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- The Safety tips site's earthquake flowchart starts: \"Earthquake has occurred. First, secure your safety. Where are you\n  now?\"\n- At a hotel: \"Protect your head and take shelter under a durable table.\" After the shaking: \"Open the door and check for\n  entrance/exit ways. Follow instructions given by your lodging facility. Indoors may be safer at times. Try not to\n  hastily run outside. Regularly check for emergency exits.\"\n- Sightseeing, cultural or shopping places, \"Includes airports and stations\": \"Protect your head and stay safe in an open\n  hall space or near a pillar that will not move or have fallen objects.\" Then: \"Follow staff instructions. Act calmly.\n  Avoid evacuating by elevators that have not been ensured safety.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquakes: what to do (Japan Tourism Agency Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- Underground (stations, shopping centres, passages): \"Stay calm, protect your head, and wait for tremor to stop. If there\n  are no fire risks, undergrounds are relatively safe.\" Then: \"If emergency lights turn on, evacuate by walking along the\n  walls and follow staff instructions.\"\n- In a lift: \"Press all floor buttons and get off at the floor where elevator stops.\" \"If you are stuck inside, make\n  contact with the outside by pressing the 'Emergency Call Button'.\" \"Disaster prevention stockpiles may be stored inside\n  the elevator. Calmly wait for rescue.\"\n- In town or among office buildings, or at a sightseeing area outdoors: \"Protect your head with a bag and be careful of\n  falling objects. Try to stay away from building structures.\" Then: \"Evacuate to an open space along with others.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquakes: what to do (Japan Tourism Agency Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- At the coast or a riverside: \"Tsunami may occur. Tsunami may occur in rivers as well.\" \"Watch the actions of those\n  around you and evacuate to higher grounds or tsunami shelters.\"\n- On a train or other vehicle: \"Hold onto handrails and protect your head. When an earthquake is detected, an emergency\n  stop or emergency brake may be activated.\" \"If you are on a train or a subway ride, it is very dangerous to step down\n  onto the tracks on your own. Act calmly.\"\n- Driving a rental car: \"Avoid sudden braking, park the car on the left side of the road, and stop the engine.\" If you\n  evacuate: \"leave the car keys in ignition, close all windows and doors but keep them unlocked and evacuate on foot.\"\n  Later: \"call the rental car agent and ask for instructions.\"\n- After every case: \"Pay attention to aftershocks and secondary disasters and return to your lodging facility.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquakes: what to do (Japan Tourism Agency Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- (Source: Japan Tourism Agency, Safety tips for travelers, \"When an earthquake occurs\",\n  https://www.jnto.go.jp/safety-tips/eng/emergency/earthquake/e01.html and pages e02 to e12, read 2 Dec 2026)\n- Buildings: \"In Japan, earthquake resistant structures have widely been deployed for houses and buildings, and most\n  buildings are fairly resistant to earthquakes. If you are in such a building during an earthquake, do not go outside\n  until it is safe.\" Shelters: \"Public facilities, including schools and community centers, will be designated as\n  evacuation shelters by local governments in the area. Some hotels or Japanese inns are designated to accept evacuated\n  residents during a disaster. Please confirm with your accommodation.\" (Source: Japan Tourism Agency, Safety tips home,\n  https://www.jnto.go.jp/safety-tips/eng/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/emergency/earthquake/e01.html",
+"https://www.jnto.go.jp/safety-tips/eng/index.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquakes: what to do (Japan Tourism Agency Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"If you are inside during a larger earthquake, remember to stay calm and follow any instructions staff might give.\n  When you check into a hotel, double-check where the evacuation routes are\". \"Fire is the most dangerous secondary\n  disaster, so extinguish any naked flames as quickly as possible during an earthquake. Make sure to keep your phone and\n  devices fully charged.\" \"If you are by the coast when a large earthquake strikes, head for higher ground in case of a\n  tsunami.\" (Source: JNTO, Staying Safe in Japan, https://www.japan.travel/en/plan/emergencies/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/emergencies/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquakes: what to do (Japan Tourism Agency Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"Japan is located on the fault lines of four tectonic plates, making earthquakes a common occurrence.\"\n  \"familiarize yourself with earthquake preparedness and make sure to locate the designated evacuation area for the\n  buildings where you stay.\" (Source: JNTO, Weather in Japan, https://www.japan.travel/en/plan/weather/ , read 2 Dec 2026)\n- The Tokyo police publish an English PDF, \"WHAT TO DO BEFORE, DURING, AND AFTER A MAJOR EARTHQUAKE!\" (Source: Tokyo\n  Metropolitan Police Department,\n  https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/natural_disasters/respond_to_eq/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/weather/",
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/natural_disasters/respond_to_eq/index.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquake early warnings, the shaking scale and the Shinkansen (JMA, Safety tips, JR Central, read 2 Dec 2026)",
+"x": "- Early warning: \"When the Japan Meteorological Agency expects a strong vibration to occur immediately after an earthquake,\n  it issues advance warnings as quickly as possible\". \"The Earthquake Early Warning alarm, along with special sound, is\n  broadcasted on TV, radio, cell phones, and smartphones. When you see or hear an Earthquake Early Warning, you should\n  remain calm and ensure your safety first depending on the situation, even if you do not feel the vibrations.\" (Source:\n  Japan Tourism Agency, Safety tips home, https://www.jnto.go.jp/safety-tips/eng/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/index.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquake early warnings, the shaking scale and the Shinkansen (JMA, Safety tips, JR Central, read 2 Dec 2026)",
+"x": "- JMA: early warnings give \"valuable seconds for people to protect themselves before strong tremors arrive\"; they allow\n  \"promptly slowing down trains, controlling elevators\". \"If the seismic intensity is 3 or greater, the Agency issues a\n  Seismic Intensity Information report within one and a half minutes.\"\n- Shaking scale: \"JMA's seismic intensity scale has 10 degrees (0 (imperceptible), 1, 2, 3, 4, 5 lower, 5 upper, 6 lower,\n  6 upper, 7).\" It \"varies with the distance from the epicenter and the surface geology at each point.\" (It is not the\n  magnitude.) (Source: JMA, Monitoring of Earthquakes, Tsunamis and Volcanic Activity,\n  https://www.jma.go.jp/jma/en/Activities/earthquake.html , read 2 Dec 2026; early warning page\n  https://www.jma.go.jp/jma/en/Activities/eew.html , read 2 Dec 2026)",
+"u": [
+"https://www.jma.go.jp/jma/en/Activities/earthquake.html",
+"https://www.jma.go.jp/jma/en/Activities/eew.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Earthquake early warnings, the shaking scale and the Shinkansen (JMA, Safety tips, JR Central, read 2 Dec 2026)",
+"x": "- Shinkansen: \"JR Central adopts an earthquake disaster prevention system that detects tremors, automatically stops power\n  transmission, and issues orders to moving trains to make an emergency stop.\" On the Tokaido Shinkansen, \"derailment\n  prevention guards\" are being installed, to be completed \"on the entire line by FY2028\". (Source: JR Central, Annual\n  Report 2025, https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-11.pdf , read 2 Dec 2026)\n  What to do on board: see the \"On a train\" line in the section above.",
+"u": [
+"https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-11.pdf"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Tsunami warnings (JMA, Safety tips, read 2 Dec 2026)",
+"x": "- \"If a damaging tsunami is expected in coastal regions, JMA issues a Tsunami Warning/Advisory for each region within\n  around two to three minutes of the quake.\" (Source: JMA, https://www.jma.go.jp/jma/en/Activities/earthquake.html , read\n  2 Dec 2026)\n- \"When there is a strong or weak but long-lasting vibration, you should start evacuating. Also, do not evaluate the\n  safety situation yourself but evacuate to a more elevated place regardless. Remain in a safe location until the Tsunami\n  Warning is cancelled because tsunamis strike repeatedly over a long period.\" (Source: Japan Tourism Agency, Safety tips\n  home, https://www.jnto.go.jp/safety-tips/eng/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.jma.go.jp/jma/en/Activities/earthquake.html",
+"https://www.jnto.go.jp/safety-tips/eng/index.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Tsunami warnings (JMA, Safety tips, read 2 Dec 2026)",
+"x": "- The three levels: \"Tsunami Advisory\": \"If you are in the ocean, immediately get out of the water and evacuate away from\n  the shores.\" \"Tsunami Warning\": \"Watch the actions of those around you and evacuate to higher grounds or tsunami\n  shelters.\" \"Major Tsunami Warning\": \"A mega-tsunami may occur.\" For all: \"Tsunami may occur in rivers as well.\" \"Tsunami\n  waves are expected to hit repeatedly. Do not go near waterfronts until warning is lifted.\" (Source: Japan Tourism Agency,\n  Safety tips, https://www.jnto.go.jp/safety-tips/eng/emergency/tsunami/t01.html and t02 to t04, read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/emergency/tsunami/t01.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Megaquake risk: Nankai Trough and the northern trenches (JMA, read 2 Dec 2026)",
+"x": "- \"Located in one of the most active seismic and volcanic zones in the world, Japan is frequently affected by earthquakes\n  and volcanic disasters.\"\n- \"Along the Nankai Trough, megathrust earthquakes with a magnitude 8 or more occur repeatedly.\" \"Although Nankai Trough\n  Earthquakes occurred with a roughly 100 - 150 year cycle, they have various repetition intervals and source regions.\n  They are difficult to accurately predict in terms of timing, location and scale.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Megaquake risk: Nankai Trough and the northern trenches (JMA, read 2 Dec 2026)",
+"x": "- \"An earthquake could occur in the Nankai Trough at any time without the opportunity for issuance of related information\n  in advance. Accordingly, it is important to prepare for major earthquakes as part of daily life. It should be noted that\n  the issuance of information indicating elevated potential for a Nankai Trough earthquake does not necessarily mean that\n  one will actually strike.\" JMA issues \"Nankai Trough Earthquake Extra Information\" on its website, TV and radio when it\n  sees anomalies.",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Megaquake risk: Nankai Trough and the northern trenches (JMA, read 2 Dec 2026)",
+"x": "- Japan and Chishima Trenches (off the Pacific coast from the Boso Peninsula to eastern Hokkaido): \"A large earthquake\n  which causes a massive tsunami and strong ground motions could well happen in the area in the future.\" After an M7.0 or\n  greater quake there, JMA issues an \"Off the Coast of Hokkaido and Sanriku Subsequent Earthquake Advisory ... even though\n  probability based on actual worldwide records is only about 1/100.\"\n- (Source: JMA, Monitoring of Earthquakes, Tsunamis and Volcanic Activity,\n  https://www.jma.go.jp/jma/en/Activities/earthquake.html , read 2 Dec 2026)",
+"u": [
+"https://www.jma.go.jp/jma/en/Activities/earthquake.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Volcanoes (JMA, Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- \"There are 111 active volcanoes in Japan; on average, a total of 15 volcanic events (including eruptions) occur every\n  year\". \"Volcanic Warnings are issued in relation to expected volcanic disasters, and specify the municipalities where\n  people need to take action.\" (Source: JMA, https://www.jma.go.jp/jma/en/Activities/earthquake.html , read 2 Dec 2026)\n- JMA \"issues Eruption Notices to immediately announce that a volcano has erupted and to encourage people to take the\n  necessary action to protect themselves.\" (Source: Japan Tourism Agency, Safety tips home, read 2 Dec 2026)\n- JNTO: \"Japan has over 100 active volcanos. Most of them are not a threat to human activity, but it is best to check the\n  latest news and warnings about volcanic activity in the areas where you may be traveling.\" (Source: JNTO, Weather in\n  Japan, https://www.japan.travel/en/plan/weather/ , read 2 Dec 2026)",
+"u": [
+"https://www.jma.go.jp/jma/en/Activities/earthquake.html",
+"https://www.japan.travel/en/plan/weather/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > The Safety Tips app and where to see alerts (Japan Tourism Agency, JNTO, read 2 Dec 2026)",
+"x": "- \"'Safety tips': the push-enabled information alert app for foreign tourists\". \"This push-enabled app pushes alerts about\n  earthquake early warnings, tsunami warnings, and other weather warnings within Japan in English, Japanese, Hangul,\n  Traditional Chinese, Simplified Chinese, Vietnamese, Spanish, Portuguese, Thai, Indonesian, Tagalog, Nepali, Khmer,\n  Burmese, and Mongolian.\" It also has \"an evacuation flowchart showing actions to be taken in the light of surrounding\n  circumstances, helpful phrases for obtaining information from the people around, and website links\". Needs \"iOS 13.0 or\n  later\" or \"Android 5.0 or later\"; on the App Store and Google Play. The page states no price. It is run by the Japan\n  Tourism Agency (\"Copyright © Japan Tourism Agency\"). (Source: Japan Tourism Agency, The App \"Safety tips\",\n  https://www.jnto.go.jp/safety-tips/eng/app.html , read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/app.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > The Safety Tips app and where to see alerts (Japan Tourism Agency, JNTO, read 2 Dec 2026)",
+"x": "- The Safety tips website itself has the same flowcharts for earthquakes, tsunami warnings, civil protection alerts,\n  evacuation information, weather warnings, volcanic warnings and Heat Stroke Alerts, a \"Helpful Phrases\" card, embassy\n  and news contacts, and a \"Transportation\" page listing regional rail operators and airlines. (Source:\n  https://www.jnto.go.jp/safety-tips/eng/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/index.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > The Safety Tips app and where to see alerts (Japan Tourism Agency, JNTO, read 2 Dec 2026)",
+"x": "- JNTO's \"Japan Safe Travel Information\" page posts: earthquakes of \"Seismic intensity of 5-lower or stronger\"; \"All\n  tsunami warnings and advisories\"; eruption warnings at level 3 or higher (2 or higher for Fuji, Hakone, Miyakejima,\n  Kusatsu-Shiranesan, Ontake, Unzendake, Fugendake, Aso, Kirishima, Sakurajima and Usu); \"All emergency warnings (heavy\n  rain (Level5), landslide (Level5), storm, high wave, storm surge (Level5), snowstorm and heavy snow)\"; \"J-alerts related\n  to missile launches\"; large-scale fires. Its X account is @JapanSafeTravel. (Source: JNTO,\n  https://www.japan.travel/en/japan-safe-travel-information/ , read 2 Dec 2026)\n- JNTO also points to NHK WORLD-JAPAN (web and app) for disaster news. (Source: JNTO, Staying Safe in Japan, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/japan-safe-travel-information/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Typhoons, heavy rain and heavy snow: warning levels (Safety tips, JMA, read 2 Dec 2026)",
+"x": "- \"The Japan Meteorological Agency issues 'Advisories' when heavy rain or strong winds may cause damage and 'Warnings'\n  when a serious disaster may occur. Also, the Agency issues 'Emergency Warnings' to alert the public to the strong\n  possibility of a devastating disaster, one that occurs every several decades.\" (Source: Japan Tourism Agency, Safety\n  tips home, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Typhoons, heavy rain and heavy snow: warning levels (Safety tips, JMA, read 2 Dec 2026)",
+"x": "- Levels for flood, heavy rain, landslides and storm surges (Safety tips flowchart): \"Level 2 Advisory\": \"Weather\n  conditions are deteriorating. Check your own evacuation procedure.\" \"Level 3 Warning\": \"There is currently a risk of\n  disaster.\" \"Elderly people and others who require more time to evacuate ... should evacuate from dangerous areas.\"\n  \"Level 4 Urgent Warning\": \"There is currently a high risk of disaster. All persons should evacuate from dangerous areas\n  while also paying attention to evacuation information issued by your local government.\" \"Level 5 Emergency Warning\": \"A\n  disaster has already occurred or is imminent. Your life is in danger! Protect yourself immediately!\" At Levels 3 to 5:\n  \"check with staff at a nearby facility to confirm the situation.\" (Source: Japan Tourism Agency, Safety tips, \"When a\n  weather warning is issued\", https://www.jnto.go.jp/safety-tips/eng/emergency/weather/w01.html and w02 to w06, read 2\n  Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/emergency/weather/w01.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Typhoons, heavy rain and heavy snow: warning levels (Safety tips, JMA, read 2 Dec 2026)",
+"x": "- JMA: Emergency Warnings mean \"a level of exceptional risk of a magnitude observed only once every few decades\"; JMA's\n  examples include \"the 1959 storm surge in Ise Bay caused by Typhoon Vera\" and \"the 2011 heavy rain caused by Typhoon\n  Talas\". Emergency Warnings also exist for \"Storm\", \"Snow-storm\", \"Heavy snow\" and \"High waves\"; Advisories include\n  \"Heavy snow\", \"Avalanche\", \"Ice (snow) accretion\" and \"Low temperature\". \"Residents should not let down their guard even\n  if no Emergency Warning is currently in effect in the area.\" For heavy rain or tsunami Emergency Warnings: \"Evacuate\n  immediately to a safer place such as high ground or a tall building designated as an evacuation center.\" \"In 2026, JMA\n  reorganized Warnings and Advisories by specific disaster type (Heavy rain, Flood, Landslide, Storm surge), classifying\n  them into five Alert levels.\" (Source: JMA, Emergency Warning System,\n  https://www.jma.go.jp/jma/en/Emergency_Warning/ew_index.html , read 2 Dec 2026)",
+"u": [
+"https://www.jma.go.jp/jma/en/Emergency_Warning/ew_index.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Typhoons, heavy rain and heavy snow: warning levels (Safety tips, JMA, read 2 Dec 2026)",
+"x": "- Live warnings: JMA's English map of current warnings, tsunami and earthquake information is linked from the Safety tips\n  home page (JMA \"bosai\" map, English). (Source: https://www.jnto.go.jp/safety-tips/eng/index.html , read 2 Dec 2026)\n- JNTO: \"Be aware that August and September may bring typhoons that can thwart your travel plans.\" (Source: JNTO, Weather\n  in Japan, https://www.japan.travel/en/plan/weather/ , read 2 Dec 2026). Typhoon averages by month (JMA) are in\n  `japan-basics-sources.md`.",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/index.html",
+"https://www.japan.travel/en/plan/weather/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Typhoons, heavy rain and heavy snow: warning levels (Safety tips, JMA, read 2 Dec 2026)",
+"x": "- Trains: JR Central says \"the prevention of accidents caused by natural disasters such as tsunamis, heavy rain, typhoons\n  and snowfall is one of the important pillars of our safety measures\"; when rainfall \"exceeds the regulation value, a\n  warning is automatically issued ... and operation regulations such as stopping or slowing down trains are carried out.\"\n  (Source: JR Central, Annual Report 2025, read 2 Dec 2026). No official page read says how refunds or rebooking work in a\n  typhoon.",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Heatstroke and the Heat Stroke Alert (Ministry of the Environment, Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- \"'Heat Stroke Alert' is information that calls attention to dangerous heat and encourages people to take actions to\n  prevent heat illness.\" In Japanese: 熱中症警戒アラート (nesshōshō keikai arāto). \"The Heat Stroke Alert is issued by the\n  Ministry of the Environment (MoE) and the Japan Meteorological Agency (JMA) when the risk of heat illness is predicted\n  to be extremely high based on the WBGT heat stress index forecast.\"\n- How it works: \"Japan is divided into 58 regions\"; \"The Heat Stroke Alert will be announced when the WBGT index is 33 or\n  higher.\" \"announced at 5:00 pm the previous day, and again at 5:00 am the following day\". Season: \"from the fourth\n  Wednesday of April to the fourth Wednesday of October\". In 2026: \"This year's Heat Stroke Alert operation ended on\n  October 21, 2026\"; the Japanese page says next year's information is planned to start in late April.",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Heatstroke and the Heat Stroke Alert (Ministry of the Environment, Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- \"When the Heat Stroke Alert is issued: Avoid going out as much as possible and keep the room cool with an air\n  conditioner and the like. Avoid exercising as a general rule. Check the heat index in your immediate surroundings and\n  take action to prevent heat illness.\" \"Children, people with chronic illnesses, obese people, and people with\n  disabilities are more susceptible to heat illness in addition to the elderly.\" \"Before you get thirsty, be proactive and\n  set fixed times for taking frequent breaks and stay hydrated (1.2L per day).\" (Source: Ministry of the Environment,\n  Heat Stroke Alert, https://www.wbgt.env.go.jp/en/alert.php , read 2 Dec 2026)",
+"u": [
+"https://www.wbgt.env.go.jp/en/alert.php"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Heatstroke and the Heat Stroke Alert (Ministry of the Environment, Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- Special Heat Stroke Alert (熱中症特別警戒アラート), key message (translated): \"Dangerous heat without precedent over a wide\n  area may cause serious harm to people's health!\" \"Responses like the heat-illness prevention you usually practise may\n  not be enough\". Heat Stroke Alert key message (translated): \"First, indoors, use air conditioning and the like properly\n  and stay in a cool place. Then take frequent breaks and replace water and salt.\" (Source: Ministry of the Environment,\n  熱中症警戒アラート, https://www.wbgt.env.go.jp/alert.php , read 2 Dec 2026)\n- Heat index (WBGT) bands on the ministry's English site: below 21 \"Almost safe\"; 21 to 25 \"Caution\"; 25 to 28 \"Warning\";\n  28 to 31 \"Severe Warning\" (\"heavy exercise prohibited\"); 31 or more \"Danger\" (\"exercise prohibited\"). The daily WBGT\n  figures stopped for the season on 21 Oct 2026. (Source: https://www.wbgt.env.go.jp/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.wbgt.env.go.jp/alert.php",
+"https://www.wbgt.env.go.jp/en/"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Heatstroke and the Heat Stroke Alert (Ministry of the Environment, Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- What to do (Safety tips, citing the Fire and Disaster Management Agency): indoors, \"Turn on the air conditioner. Heat\n  stroke can also occur indoors. Close the curtains and use the air conditioner and fan to control the temperature of the\n  room.\" Outdoors, \"Go to a shady place. Do not overdo it; try to avoid direct sunlight as much as possible, wear a hat,\n  take a break, etc.\" Both: \"Drink water and replenish salt frequently before you get thirsty.\" (Source: Japan Tourism\n  Agency, Safety tips, https://www.jnto.go.jp/safety-tips/eng/emergency/heat/h01.html , h02, h03, read 2 Dec 2026)\n- \"Prevention: Avoid overexertion and acclimatize yourself gradually. Keep an eye on the indoor temperature. Be\n  especially careful if you are unwell anyway.\" (Source: Ministry of the Environment, About heat illness,\n  https://www.wbgt.env.go.jp/en/doc_prevention.php , read 2 Dec 2026)",
+"u": [
+"https://www.jnto.go.jp/safety-tips/eng/emergency/heat/h01.html",
+"https://www.wbgt.env.go.jp/en/doc_prevention.php"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Heatstroke and the Heat Stroke Alert (Ministry of the Environment, Safety tips, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"Summer throughout Japan is stiflingly hot and intensely humid—make sure to keep hydrated.\" (Source: JNTO, Weather\n  in Japan, read 2 Dec 2026). If someone collapses, call 119 (see `japan-health-sources.md`).",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Bears in Hokkaido and Tohoku (Hokkaido Prefecture, Hokkaido Regional Forest Office, Sapporo City, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- \"In Hokkaido, there is a possibility of encountering a brown bear anywhere in the wild. Many of the injuries caused by\n  brown bears occur in mountains and fields.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Bears in Hokkaido and Tohoku (Hokkaido Prefecture, Hokkaido Regional Forest Office, Sapporo City, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- \"Make noise\": \"Wear something that makes noise, such as a bear bell. In areas with poor visibility, let brown bears know\n  of your presence by clapping your hands or blowing a whistle.\" \"Go with other people.\" \"Go in bright daylight\": \"Be\n  especially careful in the early morning and evening when brown bears are most active\", and in heavy fog or rain.\n  \"Always take your food and garbage home with you.\" \"Feeding brown bears is prohibited under the Hokkaido Ordinance on\n  Conservation of Biodiversity.\" \"If you see bear droppings or footprints, turn back\". \"Check with the local municipality\n  about the brown bear situation before heading out.\" (Source: Hokkaido Prefecture, \"Beware of brown bears\", 13 Mar 2025,\n  https://www.pref.hokkaido.lg.jp/ks/skn/higuma/english.html , read 2 Dec 2026)",
+"u": [
+"https://www.pref.hokkaido.lg.jp/ks/skn/higuma/english.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Bears in Hokkaido and Tohoku (Hokkaido Prefecture, Hokkaido Regional Forest Office, Sapporo City, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- If you meet one (translated): \"never make a commotion. Watching it, leave the spot quietly and slowly.\" In places with\n  many bears, \"also carry bear spray, to be ready for the worst.\" (Source: Hokkaido Regional Forest Office, Forestry\n  Agency, \"危険な動植物に注意\",\n  https://www.rinya.maff.go.jp/hokkaido/policy/system/rekumori/0-2anzen/2-5kiken.html , read 2 Dec 2026)\n- Sapporo: the city keeps a list and map of bear reports (translated: \"Sapporo City brown bear sighting information\") and\n  sends LINE alerts. Its FY2026 list had 63 reports from 14 Apr to 10 Nov 2026, 30 of them in Minami-ku and the rest\n  mainly in Toyohira-ku and Chuo-ku; for example a bear seen on 23 Oct 2026 on the Moiwa-yama nature trail (about 600 m from the Jikeikai Hospital entrance).\n  (Source: Sapporo City, 札幌市ヒグマ出没情報, updated 10 Nov 2026, https://www.city.sapporo.jp/s075/50107.html , read 2 Dec\n  2026)",
+"u": [
+"https://www.rinya.maff.go.jp/hokkaido/policy/system/rekumori/0-2anzen/2-5kiken.html",
+"https://www.city.sapporo.jp/s075/50107.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Bears in Hokkaido and Tohoku (Hokkaido Prefecture, Hokkaido Regional Forest Office, Sapporo City, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- Tohoku and nationwide: the Ministry of the Environment's FY2026 summary of fatal bear accidents, \"as of 10 July 2026\",\n  lists six deaths: Shiwa, Hachimantai and Nishiwaga (Iwate), Sakata (Yamagata), Akita City (Akita) and Aomori City\n  (Aomori). The ministry links each prefecture's bear sighting information from its page for the public. (Source:\n  Ministry of the Environment, クマに関する各種情報・取組, page updated 1 Dec 2026,\n  https://www.env.go.jp/nature/choju/effort/effort12/effort12.html and r08jiko-gaiyo.pdf, read 2 Dec 2026)",
+"u": [
+"https://www.env.go.jp/nature/choju/effort/effort12/effort12.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hornets, snakes, ticks, foxes and stream water (Hokkaido Regional Forest Office, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- Hornets (translated): \"If bees are going in and out often, there may be a nest nearby. Do not go near.\" \"Bees react\n  strongly to black. Avoid black clothes as far as possible and wear a hat.\" \"Bees also react sensitively to the smell of\n  hair spray, perfume and cosmetics.\" \"If you see a hornet, do not swat at it; wait for it to fly away.\" \"If attacked by\n  hornets, keep your body as low as possible.\" \"For people with allergies, hornet stings are very dangerous.\"\n- Mamushi (translated): \"Watch out for the mamushi, which is highly venomous. If you see a snake, do not go near it, as it\n  may be a mamushi.\"\n- Ticks (translated): \"Watch out for tick bites.\" Poisonous plants: \"wear clothes that leave as little skin bare as\n  possible\"; do not touch plants such as poison ivy (ツタウルシ); do not eat plants such as aconite (トリカブト) or lily of the\n  valley; \"Do not pick mushrooms you cannot name.\"",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hornets, snakes, ticks, foxes and stream water (Hokkaido Regional Forest Office, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- Foxes and stream water (translated): you can be infected with echinococcus by touching an infected fox or its droppings,\n  eating with hands that touched contaminated wild plants or soil, or \"drinking stream water without heating it\". \"Never\n  feed, call or touch foxes because they are cute.\" \"Do not drink raw water from streams or brooks.\" The eggs \"die when\n  heated for 1 minute or more\".\n- (Source: Hokkaido Regional Forest Office, Forestry Agency, \"危険な動植物に注意\",\n  https://www.rinya.maff.go.jp/hokkaido/policy/system/rekumori/0-2anzen/2-5kiken.html , read 2 Dec 2026)",
+"u": [
+"https://www.rinya.maff.go.jp/hokkaido/policy/system/rekumori/0-2anzen/2-5kiken.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hornets, snakes, ticks, foxes and stream water (Hokkaido Regional Forest Office, Ministry of the Environment, read 2 Dec 2026)",
+"x": "- A Ministry of the Environment ranger in Yoshino-Kumano National Park (Nara) describes the mamushi as \"famous as a\n  venomous snake\", with a \"triangular head and flat body\", coloured like fallen leaves and soil, and says (translated): \"Do\n  not carelessly put your hands into fallen leaves or holes\"; if bitten, first aid is only first aid, \"get treatment at a\n  hospital promptly\". (Source: Ministry of the Environment Kinki office, Active Ranger diary, \"山野のマムシにご用心\", 23 May\n  2017, https://kinki.env.go.jp/blog/2017/05/post-57.html , read 2 Dec 2026)",
+"u": [
+"https://kinki.env.go.jp/blog/2017/05/post-57.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Nara Park deer (Nara Prefecture, read 2 Dec 2026)",
+"x": "- (translated) \"Nara's deer are used to people, but they are wild animals.\" \"Because they are wild animals, they sometimes\n  attack. You can be hurt by a deer charging, butting with its antlers, biting or kicking, so do not touch deer carelessly\n  or let children approach deer on their own.\"\n- \"Give them nothing but deer crackers (shika senbei)!\" Deer \"may eat plastic bags, maps or leaflets that people hold\";\n  \"they can also catch a bag on their antlers\", so hold your things firmly. \"There are no rubbish bins in Nara Park\";\n  take rubbish home. \"Deer are a national natural monument. Do not hit or chase them.\"\n- (Source: Nara Prefecture, Nara Park quick guide, \"奈良公園のシカとの接し方｜How to treat the deer in Nara Park\",\n  https://www.pref.nara.lg.jp/site/park/1232.html , read 2 Dec 2026). More on the deer in `nara-sights-sources.md`.",
+"u": [
+"https://www.pref.nara.lg.jp/site/park/1232.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hiking: climbing plans (tozan keikakusho / tozan todoke) (Nagano Prefecture, read 2 Dec 2026)",
+"x": "- Nagano (translated): \"When using designated mountain trails in Nagano Prefecture, you must file a climbing plan\n  (登山計画書).\" This is the Nagano Prefecture Mountain Climbing Safety Ordinance; filing became required on 1 July 2016.\n  It also applies to variation routes and when entering from a neighbouring prefecture onto a designated trail. (Source:\n  Nagano Prefecture, 長野県登山安全条例について, updated 11 Sep 2026,\n  https://www.pref.nagano.lg.jp/kankoki/tozanjorei/tozanjorei.html , read 2 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/kankoki/tozanjorei/tozanjorei.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hiking: climbing plans (tozan keikakusho / tozan todoke) (Nagano Prefecture, read 2 Dec 2026)",
+"x": "- Areas (translated): Northern Alps (Shirouma-dake, Karamatsu-dake, Kashimayari-ga-take, Tsubakuro-dake, Jonen-dake,\n  Yari-ga-take, Hotaka-dake, Norikura-dake, Yake-dake and others), Central Alps (Kiso-Komagatake, Hoken-dake,\n  Utsugi-dake, Ena-san), Southern Alps (Kaikoma-ga-take, Senjo-ga-take and others), Yatsugatake (Tateshina-yama,\n  Aka-dake and others), Shiga and Naeba, Togakushi (Takatsuma-yama, Togakushi-yama, Iizuna-yama, Kurohime-yama).",
+"u": []
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hiking: climbing plans (tozan keikakusho / tozan todoke) (Nagano Prefecture, read 2 Dec 2026)",
+"x": "- How to file (translated): \"Nagano recommends filing online\"; ways: the prefecture's online application service\n  (Nagano e-application), or a body treated as a filing point (the \"Compass\" mountain network or the YAMAP app), or fax\n  03-6862-5035, post, or the climbing post box at the trailhead (\"some trailheads have no post box\"). \"On the day of the\n  climb, carry the climbing plan you made.\" If you cancel, nothing more is needed, \"and no descent report is needed\n  either\". The prefecture also says (translated) \"Mountain accidents are increasing in Nagano's mountains\" and recommends\n  mountain insurance. (Source: Nagano Prefecture, 長野県での登山は「登山計画書」の届出が必要です！, updated 9 Oct 2026,\n  https://www.pref.nagano.lg.jp/kankoki/smartphone/tozankeikakusho.html , read 2 Dec 2026)",
+"u": [
+"https://www.pref.nagano.lg.jp/kankoki/smartphone/tozankeikakusho.html"
+]
+},
+{
+"t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hiking: climbing plans (tozan keikakusho / tozan todoke) (Nagano Prefecture, read 2 Dec 2026)",
+"x": "- Gifu (as stated on Nagano's page, translated): Gifu's ordinance makes climbing notifications compulsory \"in the Northern\n  Alps area, Ontake, Yakedake and Hakusan\"; for the Northern Alps, Ontake and Yakedake, a plan filed with Nagano counts as\n  filed with Gifu; \"※There are penalty (non-penal fine) provisions.\" (Source: Nagano Prefecture, tozanjorei.html above)\n- Mt Fuji season, trails and rules: see `fuji-sources.md`.",
 "u": []
 },
 {
@@ -11662,6 +13518,423 @@ export default [
 "x": "- Access (GO TOKYO): \"You can reach Odaiba on the Yurikamome and Rinkai lines, or by water bus from Hinode Pier and other\n  waterfront locations.\" From Tokyo Station: JR Yamanote Line to Shimbashi, then the Yurikamome Line to\n  Odaiba-Kaihinkoen Station (\"around 30 minutes\"). From Shinjuku: the JR Saikyo Line direct to Tokyo Teleport Station\n  (\"22 minutes\"). Water buses run from the pier at Odaiba Marine Park to Hinode Pier or Asakusa. (Source: GO TOKYO, \"A\n  guide to Odaiba - Tokyo's entertainment island\",\n  https://www.gotokyo.org/en/destinations/southern-tokyo/odaiba/index.html , page updated 1 Sep 2026, read 2 Dec 2026)",
 "u": [
 "https://www.gotokyo.org/en/destinations/southern-tokyo/odaiba/index.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources",
+"x": "How this note was made: written 2 Dec 2026 for Packy's Toyama answers. Every fact below was read on 2 Dec 2026 from an\nofficial or primary source: the Tateyama Kurobe Alpine Route's own site (alpen-route.com, Japanese and English pages),\nKurobe Gorge Railway (kurotetu.co.jp, Japanese and English pages and its scanned timetable PDF, read visually), Toyama\nPrefecture's Kurobe-Unazuki Canyon Route site (canyon-route.jp, run by the prefecture's Tourism Promotion Bureau), the\nToyama Tourism Organization (visit-toyama-japan.com, the English site of info-toyama.com), Toyama Chihou Railway\n(chitetsu.co.jp, Japanese and English pages), Toyama Airport (toyama-airport.jp, its route images read visually), the\nToyama Glass Art Museum (toyama-glass-art-museum.jp, run by Toyama City), JR East's timetable site (December 2026\ntimetables), JR Central's Tourist Pass site (touristpass.jp) and JNTO. Japanese pages are translated faithfully. Where two\nofficial pages disagree, both are given. Rail passes for the Hokuriku Shinkansen (Hokuriku Arch Pass, Hokuriku Area Pass\nand others) are in `kanazawa-sources.md`; the Hida line between Toyama and Takayama is in `takayama-sources.md`; Gokayama\nand the Toyama - Shirakawa-go buses are in `shirakawago-sources.md`; the Nagano side near Shinano-Omachi (Hakuba trains)\nis in `hakuba-sources.md`. National basics (Japan Visitor Hotline, 110 and 119, ATMs) are in `japan-basics-sources.md`\nand `station-atm-exits-sources.md` and are only pointed to here. Some pages could not be read; see the last section.",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > What to see in Toyama: the main sights, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Things to do and places to visit in Toyama, as covered in these notes: the Tateyama Kurobe Alpine Route, a chain of\n  trains, cable cars, buses and a ropeway across the North Japan Alps from Tateyama Station (Toyama) to Ogizawa (Nagano),\n  open from mid-April to 30 November (2027 season planned 15 April to 30 November 2027), with the spring snow walls\n  (\"Yuki-no-Otani\") at Murodo, Mikurigaike pond, the Midagahara wetlands, the Bijodaira cedar forest and Kurobe Dam,\n  Japan's tallest dam; the Kurobe Gorge Railway's open-air trolley trains from Unazuki along the Kurobe River (full line\n  to Keyakidaira again since 1 October 2026; closed in winter); the new Kurobe-Unazuki Canyon Route between Keyakidaira\n  and Kurobe Dam (guided package tours only); Shomyo Falls, \"the tallest waterfall in Japan\"; and in Toyama City the\n  Toyama Glass Art Museum (Dale Chihuly's Glass Art Garden), Fugan Canal Kansui Park and Toyama Castle Ruins Park, all\n  reached by tram or bus from Toyama Station. Toyama is about 2 hours from Tokyo and about 20 minutes from Kanazawa by the\n  Hokuriku Shinkansen. (Sources: as in each section below)",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Tateyama Kurobe Alpine Route: what it is (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- Official site: \"Experience various modes of transportation and enjoy the diverse scenery across an elevation change of\n  2,000 m.\" The starting points: \"Tateyama Station (Toyama Prefecture, west side) and Ogizawa (Nagano Prefecture, east\n  side).\" \"Private vehicles are not permitted between Tateyama Station and Ogizawa.\" \"The Tateyama Kurobe area is\n  designated as a national park\". (Sources: Tateyama Kurobe Alpine Route,\n  https://www.alpen-route.com/en/transportation/ , https://www.alpen-route.com/en/faq/ ,\n  https://www.alpen-route.com/en/getting-here/ , https://www.alpen-route.com/en/rules-etiquette/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/transportation/",
+"https://www.alpen-route.com/en/faq/",
+"https://www.alpen-route.com/en/getting-here/",
+"https://www.alpen-route.com/en/rules-etiquette/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Tateyama Kurobe Alpine Route: what it is (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- Toyama Tourism Organization: \"This alpine sightseeing route runs for roughly 90 kilometers eastward through the North\n  Japan Alps, a mountain range of such heights that it is dubbed the \"Roof of Japan.\"\" \"The majority of the Alpine\n  Route's sights are on the Toyama side of the border.\" \"The journey along the Tateyama Kurobe Alpine Route is undertaken\n  via a succession of public transport services as the trip is not possible by private vehicle.\" \"The Tateyama Kurobe\n  Alpine Route is typically open from mid-April through to late November.\" (Source: Toyama Tourism Organization,\n  \"Tateyama Kurobe Alpine Route: A Spectacle-Studded Journey Across the North Japan Alps\",\n  https://visit-toyama-japan.com/en/travel-inspiration/tateyama-kurobe-alpine-route , read 2 Dec 2026)",
+"u": [
+"https://visit-toyama-japan.com/en/travel-inspiration/tateyama-kurobe-alpine-route"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Tateyama Kurobe Alpine Route: what it is (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- Highlights named on that page: the \"Snow Walls\" of Murodo; \"Shomyo Falls, some 350 meters high, is the tallest\n  waterfall in Japan\"; \"Mikurigaike is the largest of the volcanic ponds dotted around Murodo ... at an altitude of 2,405\n  meters\", \"typically free of snow and ice between July and October\"; Bijodaira, where \"Some of the giant \"Tateyama\n  Cedar\" trees are over 1,000 years old\"; Midagahara, \"recognized by the Ramsar Convention as a Wetland of International\n  Importance\", a plateau \"between 1,600 and 2,100 meters in elevation\". (Same source.)\n- JNTO's Toyama page: \"Kurobe Dam, an impressive feat of engineering and Japan's tallest dam\"; \"The enormous towering snow\n  walls of the alpine route's snow corridor, open in spring\". (Source: JNTO, Toyama,\n  https://www.japan.travel/en/destinations/hokuriku-shinetsu/toyama/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/hokuriku-shinetsu/toyama/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Tateyama Kurobe Alpine Route: what it is (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- The official site's recommendation: \"To fully enjoy the nature of Tateyama Kurobe, we recommend taking a one-way trip.\"\n  (Source: https://www.alpen-route.com/en/how-to-enjoy/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/how-to-enjoy/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route season 2027 and winter closure (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- 2026 has ended: \"Our wonderful 2026 season ended on November 30.\" Japanese top page: \"立山黒部アルペンルートは2026年度の\n  営業を終了しました\" (the Alpine Route has closed for the 2026 season). (Sources: https://www.alpen-route.com/en/2026end ,\n  https://www.alpen-route.com/ , read 2 Dec 2026)\n- 2027 season, notice dated 1 Dec 2026: \"Operations for the 2027 season are scheduled to run from April 15 to November 30,\n  2027.\" Japanese: \"2027年の営業は、2027年4月15日（木）～11月30日（火）を予定しております\" (planned 15 April (Thursday) to 30\n  November (Tuesday) 2027). (Sources: https://www.alpen-route.com/en/2027info and\n  https://www.alpen-route.com/_wp/information/154483 , read 2 Dec 2026)\n- So the route is closed in winter: from 1 December 2026 until the planned opening on 15 April 2027 there is no\n  service between Tateyama and Ogizawa. (Same sources: the season dates above.)",
+"u": [
+"https://www.alpen-route.com/en/2026end",
+"https://www.alpen-route.com/",
+"https://www.alpen-route.com/en/2027info",
+"https://www.alpen-route.com/_wp/information/154483"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route season 2027 and winter closure (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Late-season warning on the 2026 winter-schedule notice (for planning next November): \"In November, the Tateyama\n  Highland Bus on the Tateyama (Toyama Prefecture) side may be suspended due to snowfall. Please note that this is highly\n  likely, especially from mid-November onward. When visiting, we recommend entering from the Ogizawa (Nagano Prefecture)\n  side.\" In 2026 the Murodo-daira mountain lodges closed after the last stays on 24 November, so \"from November 25\n  through November 30, the Alpine Route may only be used for day trips.\" The winter schedule from 4 November changed the\n  first and last departures \"significantly\". (Source: https://www.alpen-route.com/en/winter-schedule , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/winter-schedule"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route season 2027 and winter closure (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Seasons calendar (Japanese): \"全線開通(4月中旬）\" (whole route opens mid-April), \"立山夏山開き(7月上旬）\" (summer mountain\n  season opens early July), \"営業終了(11月末）\" (closes end of November). Murodo is about 15°C colder than the plains:\n  \"平地と比べて15℃ほど気温が低く天候も急変しやすい\" (about 15°C lower than flat land, and the weather changes suddenly).\n  (Source: https://www.alpen-route.com/enjoy_navi/seasons_highlight/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/enjoy_navi/seasons_highlight/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Snow walls (Yuki-no-Otani) at Murodo (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Official FAQ: \"After getting off the bus at Murodo Station, the highest point of the snow wall is a 15 min walk from the\n  designated entrance. Snow wall touring can be enjoyed from mid-April till late June.\" (Source:\n  https://www.alpen-route.com/en/faq/ , read 2 Dec 2026)\n- The 2027 snow wall walk dates are not announced yet. For reference, the 2026 page \"雪の大谷を楽しむ\" (enjoying\n  Yuki-no-Otani) gave \"大迫力！雪の大谷ウォーク\" (the Yuki-no-Otani Walk) 4月15日～6月25日 (15 April to 25 June 2026),\n  9:30-15:00, in the walking zone of the Murodo area; other 2026 snow events (Yuki! play area, Panorama Road) ran 15\n  April to 6 May. (Source: Tateyama Kurobe Alpine Route, https://www.alpen-route.com/enjoy_navi/snow_otani/ , read 2 Dec\n  2026; this page still shows the 2026 programme)",
+"u": [
+"https://www.alpen-route.com/en/faq/",
+"https://www.alpen-route.com/enjoy_navi/snow_otani/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Snow walls (Yuki-no-Otani) at Murodo (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Height: the Toyama Tourism Organization says the snow banks \"can reach heights of up to 20 meters\" and the path is\n  \"typically open to visitors to walk through from mid-April until late June. Towards the end of this period the walls\n  diminish in height as the temperature rises.\" JNTO: \"20-meter tall snow walls in the Tateyama Mountains\". The\n  official route site read here gives no height. (Sources: Toyama Tourism Organization page above; JNTO Toyama page\n  above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Snow walls (Yuki-no-Otani) at Murodo (Tateyama Kurobe Alpine Route, Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Busy times (Same-Day Ticket page): \"Due to increased numbers of passengers at the opening of the Alpine Route in early\n  May, and during mid-August and early October, sales of some tickets may be restricted.\" The FAQ: the full crossing\n  \"is expected to be particularly busy during the snow wall season and on Japanese holidays\". (Sources:\n  https://www.alpen-route.com/en/same-day-tickets/ , https://www.alpen-route.com/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/same-day-tickets/",
+"https://www.alpen-route.com/en/faq/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: the vehicles in order, Toyama to Nagano, and journey times (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- In order from the Toyama side, with the official \"Time required\":\n  1. Toyama Chihou Railway (Dentetsu Toyama - Tateyama Station): 65 mins, 34 km.\n  2. Tateyama Cable Car (Tateyama Station - Bijodaira): 7 mins, 1.3 km, 502 m climb; \"average gradient here is 24\n     degrees\".\n  3. Tateyama Highland Bus (Bijodaira - Murodo): 50 mins, 23 km, 1,473 m; \"You can get off at Midagahara or Tengudaira.\n     Reservation is required at each station to get on the bus again.\"\n  4. Tateyama Tunnel Electric Bus (Murodo - Daikanbo): 10 mins, 3.7 km; \"The highest altitude Electric bus in Japan (2450\n     m)\", running \"inside a tunnel, piercing through the heart of Mt. Tateyama(3015 m high)\".\n  5. Tateyama Ropeway (Daikanbo - Kurobedaira): 7 mins, 1.7 km; \"the only ropeway in Japan without pylons along its span\".\n  6. Kurobe Cable Car (Kurobedaira - Kurobeko): 5 mins, 0.8 km; \"the only underground cable car in Japan\".\n  7. Kurobe Dam: the fare search lists \"Kurobeko / Kurobe Dam\" as one stop between the Kurobe Cable Car and the Kanden\n     Tunnel Electric Bus.\n  8. Kanden Tunnel Electric Bus (Kurobe Dam - Ogizawa): 16 mins, 6.1 km; it \"crosses the border between Toyama and Nagano\n     Prefectures\".\n  9. From Ogizawa: Local Bus to Shinano Omachi, 40 mins, 18 km; or Express Bus to Nagano, 100 mins, 61 km (\"Nagano\n     Station is connected to the Hokuriku Shinkansen\").\n  Side trip: Shomyo Bus (Tateyama Station - Shomyo Falls), 15 mins; \"the observation deck is approximately 30 mins walk\n  from the bus stop\". (Source: Tateyama Kurobe Alpine Route, Modes of Transportation,\n  https://www.alpen-route.com/en/transportation/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/transportation/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: the vehicles in order, Toyama to Nagano, and journey times (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Whole crossing: \"The journey from Tateyama Station to Ogizawa usually takes 6-8 hours, including transfers and\n  sightseeing time.\" The Same-Day Ticket page gives \"Dentetsu Toyama → Ogizawa (one way) ... 7-8hrs\" and \"Tateyama\n  Station → Ogizawa (one way) ... 6-7hrs\". (Sources: https://www.alpen-route.com/en/faq/ ,\n  https://www.alpen-route.com/en/same-day-tickets/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/faq/",
+"https://www.alpen-route.com/en/same-day-tickets/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: the vehicles in order, Toyama to Nagano, and journey times (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Dentetsu Toyama to Tateyama, the times differ between official pages: Alpine Route \"65 mins\"; Toyama Chihou Railway FAQ\n  \"about one hour\" (\"Get off the train and head to the second floor to board the cable car\"); Toyama Tourism Organization\n  \"around 1 hour and 15 minutes\" on its Alpine Route story and \"Approx. 1 hr 10 min\" on its Getting Around page; Toyama\n  Airport's route image \"約60分\" (about 60 min). (Sources: pages above; https://www.chitetsu.co.jp/english/questions.html ;\n  https://visit-toyama-japan.com/en/getting-around-toyama ; https://www.toyama-airport.jp/access , read 2 Dec 2026)",
+"u": [
+"https://www.chitetsu.co.jp/english/questions.html",
+"https://visit-toyama-japan.com/en/getting-around-toyama",
+"https://www.toyama-airport.jp/access"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: the vehicles in order, Toyama to Nagano, and journey times (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Boarding times: \"Only the Tateyama Cable Car departing Tateyama Station, and the Kanden Tunnel Electric Bus departing\n  Ogizawa, require a designated boarding time.\" Elsewhere \"Reservations are not required ... please check the timetable\n  and head to the boarding gate accordingly.\" (Source: https://www.alpen-route.com/en/faq/ , read 2 Dec 2026)\n- Timetables: the 2026 timetables (15 April - 3 November, and 4 - 30 November) are PDFs on the timetable page; 2027\n  timetables are not posted yet. (Source: https://www.alpen-route.com/en/timetable/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/faq/",
+"https://www.alpen-route.com/en/timetable/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Fares on the Japanese fare page, \"2026年2月27日現在\" (as of 27 Feb 2026; \"運賃は今後変更となる可能性がございます\", fares\n  may change): Tateyama Station → Ogizawa one way adult 10,940 yen, child 5,480; round trip adult 19,680, child 9,840.\n  Tateyama Station - Kurobeko one way adult 9,140, child 4,580; round trip 16,480 / 8,240. Ogizawa - Murodo one way\n  adult 6,850, child 3,430; round trip 12,300 / 6,150. \"こども運賃は小学生に適用します。未就学児は無賃です\" (child fares for\n  elementary school pupils; preschool children travel free). English page: \"Adult: 12 years old and above／Child: 6 to 11\n  years old／Infant: under 6 years old (no fare)\". (Sources: https://www.alpen-route.com/access_new/fare/person/ ,\n  https://www.alpen-route.com/en/fare/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/access_new/fare/person/",
+"https://www.alpen-route.com/en/fare/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Same-day ticket prices (English page): Dentetsu Toyama → Ogizawa 12,360 JPY; Dentetsu Toyama ⇔ Kurobeko round trip\n  19,320 JPY; Dentetsu Toyama ⇔ Murodo round trip 10,220 JPY; Tateyama Station → Ogizawa 10,940 JPY; Tateyama Station ⇔\n  Murodo round trip 7,380 JPY. Payment \"Cash or credit cards\". (Source: https://www.alpen-route.com/en/same-day-tickets/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/same-day-tickets/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Three ways to buy (FAQ): \"1. Purchase your web ticket in advance through the official website. (You must collect your\n  ticket from the ticket machine before boarding.) 2. Purchase tickets in advance through a travel agency. Tickets must\n  be exchanged, and departure times reserved, on the day of travel. 3. Purchase same-day tickets at Alpine Route\n  stations. (Tickets cannot be purchased the day before travel.)\" \"Even when web tickets are sold out, same day tickets\n  will remain available, but your desired departure time may be fully booked\". \"Your ticket is valid for 5 days from the\n  first day of use, for both one-way & round-trip travel.\" (Source: https://www.alpen-route.com/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/faq/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- 2027 booking (notice of 1 Dec 2026): \"Online ticket bookings for the 2027 season are scheduled to open around early\n  March 2027. Details regarding the offerings and the schedule will be announced on our official website and the online\n  ticketing portal by mid-February.\" \"Groups of 15 or more must submit their requests through the dedicated group\n  reservation channel.\" (Source: https://www.alpen-route.com/en/2027info , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/2027info"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Web ticket rules (Japanese guide): membership registration with an email address is required; payment by credit card\n  only, \"VISA、Mastercard、JCB、AMERICAN EXPRESS、Diners Club\"; \"デビットカード、プリペイド式・チャージ式のクレジットカード\n  などはご利用いただけません\" (debit and prepaid cards cannot be used). The boarding time booked is \"富山県側は立山駅発時間、\n  長野県側は扇沢発時間\" (the Tateyama Station departure on the Toyama side, the Ogizawa departure on the Nagano side). Collect\n  the ticket from the machines at Ogizawa, Tateyama or Dentetsu Toyama, \"乗車予約日前日の正午（午後0時）より\" (from noon the\n  day before); in busy periods arrive at the departure station 30 minutes early and finish collection 15 minutes before\n  the boarding time. (Source: https://www.alpen-route.com/information/web_ticket.html , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/information/web_ticket.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Ticket windows: \"At Tateyama Station it opens 20 min before the first departure time, and at Ogizawa Station it is 40\n  min in advance.\" The Dentetsu Toyama window \"usually opens at 7:30 but may open as early as 5:00 on certain days\"; the\n  Same-Day page gives \"7:30 to 11:00\" there and \"Closed after the winter schedule\". Cards are accepted at the stations\n  from Dentetsu Toyama to Ogizawa listed in the FAQ. (Sources: FAQ and Same-Day Ticket pages above, read 2 Dec 2026)\n- Toyama Chihou Railway: through Alpine Route tickets \"are available to those departing from Dentetsu-Toyama Sta.\" from\n  \"the Alpine Route sales counter next to Dentetsu-Toyama Sta.\"; online tickets \"can be issued from the ticket machine in\n  the station\"; \"Only same-day tickets may be purchased.\" (Source: Toyama Chihou Railway,\n  https://www.chitetsu.co.jp/english/questions.html , read 2 Dec 2026)",
+"u": [
+"https://www.chitetsu.co.jp/english/questions.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route tickets, fares and online booking (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Alpine-Takayama-Matsumoto Area Tourist Pass (JR Central's Tourist Pass site): \"Adult: ¥24,500 / Child: ¥12,250\",\n  \"5 consecutive days\"; JR trains Nagoya - Toyama (via the Takayama line) and Shinano-Omachi - Nagoya, plus the Alpine\n  Route \"Between Dentetsu-Toyama and Shinano-Omachi\" including Toyama Chiho Railway limited express non-reserved seats.\n  2026 usage period \"from April 15th, 2026 to November 10th, 2026\"; sales for 2026 have ended and 2027 dates were not on\n  the page. \"When taking any form of transport between Tateyama and Ogizawa, take this ticket to the counter at Tateyama\n  or Ogizawa Station and receive a \"boarding pass\".\" (Source: JR Central, https://touristpass.jp/en/alpine/ , read 2 Dec\n  2026)",
+"u": [
+"https://touristpass.jp/en/alpine/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route same-day luggage forwarding (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- \"Enjoy sightseeing along the Alpine Route without the burden of carrying your luggage by using our same-day baggage\n  forwarding service.\" Service period in 2026: \"April 15 to November 8 (2026)\"; 2027 dates not posted.\n- Fees (2026): \"Dentetsu Toyama Station/Hotels near Tateyama Station ⇆ Shinano Omachi Station/Omachi Hot Springs: 4,000\n  yen per item (tax included)\"; Dentetsu Toyama Station ⇆ hotels near Tateyama Station 2,000 yen per item; Shinano Omachi\n  Station ⇆ Omachi Hot Spring 2,000 yen per item. \"Services are not available on routes other than those listed above.\"\n  \"Payment method: Cash only.\"",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route same-day luggage forwarding (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- \"Reservations are not required, but please arrive at the reception counter 20–30 minutes before departure.\" Dentetsu\n  Toyama Station: receiving 5:00 to 10:00, pick-up 15:30-18:00. Shinano Omachi Station: receiving 7:40-10:30, pick-up\n  15:00-17:45. Listed hotels: hand in by 8:30, collect after 16:30. Bags can be collected \"on the same day or the next\n  day\". \"Cash, valuables, and baggage that may be damaged cannot be accepted.\" Operator: \"Tateyama Kurobe Service Co.,\n  Ltd. / Alpine Porter Service\". (Source: Tateyama Kurobe Alpine Route, Baggage Forwarding Service,\n  https://www.alpen-route.com/en/baggage/ , read 2 Dec 2026)\n- Toyama Chihou Railway: the service \"is available from the Dentetsu-Toyama Sta. ticket gate from the time of the first\n  train's departure to 10:00 a.m.\" (Source: https://www.chitetsu.co.jp/english/questions.html , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/baggage/",
+"https://www.chitetsu.co.jp/english/questions.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route same-day luggage forwarding (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Car forwarding: \"Since private vehicles are not permitted between Tateyama Station and Ogizawa, visitors traveling\n  through the route are encouraged to use the vehicle transfer service.\" (Source:\n  https://www.alpen-route.com/en/getting-here/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/getting-here/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: weather, facilities and rules (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- \"At the highest point on the Alpine Route (Murodo 2,450 m), temperatures are about 15℃ (60℉) lower than at sea level.\"\n  Average Murodo highs and lows: April 6°C / -3°C; May 10 / 3; June 14 / 7; July 16 / 11; August 18 / 12; September 15\n  / 9; October 10 / 3; November 2 / -5.\n- \"Coin lockers are available at Tateyama, Bijodaira, Midagahara, Murodo, Kurobe Dam, and Ogizawa stations.\" \"Water is\n  available at Tateyama, Murodo, Kurobedaira, and Kurobe Dam stations.\" \"Elevators are only in operation at Ogizawa\n  Station and Tateyama Nature Conservation Center (Murodo).\"",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: weather, facilities and rules (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Mikurigaike: \"Go up the stairs at Murodo Station and turn left from the rooftop. You will reach the photo spot in about\n  15 min.\" Kurobe Dam water release: \"Water sprays continuously throughout the day from June 26 to October 15.\" Autumn\n  leaves: \"Mid-September till early November is considered the best viewing time.\" Places to stay before or after:\n  \"Toyama City, around Tateyama Station, Matsumoto City, Omachi City, Omachi Onsenkyo(Omachi Hot Springs) and Nagano\n  City\". (Source: https://www.alpen-route.com/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/faq/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Alpine Route: weather, facilities and rules (Tateyama Kurobe Alpine Route, read 2 Dec 2026)",
+"x": "- Rules: \"Please walk only on designated paths.\" \"Please do not collect plants.\" \"Please take all your litter with you.\"\n  \"Please do not bring any pets.\" \"Please do not use unmanned aerial vehicles (drones).\" Altitude: \"some visitors may\n  experience symptoms such as headaches or ringing in the ears. If you begin to feel unwell, please inform a staff\n  member.\" \"When boarding with a wheelchair, assistance from a companion or staff member will be required.\" (Source:\n  https://www.alpen-route.com/en/rules-etiquette/ , read 2 Dec 2026)",
+"u": [
+"https://www.alpen-route.com/en/rules-etiquette/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- What it is: the \"Torokko Electric Railway's open carriage with its four-person bench seat is a great way to see the\n  Kurobe Gorge\"; \"The windows of the First Class coach provide protection from the weather\" (the Japanese site calls this\n  the \"リラックス客車\", relax car, with windows, heated in cold weather; extra \"リラックス車両券\" 600 yen per ride). Stations:\n  Unazuki, Kuronagi, Kanetsuri, Keyakidaira. (Sources: Kurobe Gorge Railway, https://www.kurotetu.co.jp/en/timetable/ ,\n  https://www.kurotetu.co.jp/en/route_guide/ , https://www.kurotetu.co.jp/qa/ , https://www.kurotetu.co.jp/fare/ , read\n  2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/en/timetable/",
+"https://www.kurotetu.co.jp/en/route_guide/",
+"https://www.kurotetu.co.jp/qa/",
+"https://www.kurotetu.co.jp/fare/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- Earthquake damage and reopening: on 27 May 2024 the railway said the \"鐘釣橋\" (Kanetsuri bridge) was damaged by rockfall\n  on Mt Higashi-Kanetsuri in the \"令和６年能登半島地震\" (2024 Noto Peninsula Earthquake), and in 2024 it ran only Unazuki -\n  Nekomata. In 2026 it ran Unazuki - Nekomata (shuttle) from 20 April to 30 September, then: \"２０２６年１０月１日（木）宇奈月\n  発・欅平行きの始発便より宇奈月駅～欅平駅間で全線運行を再開いたします\" (from the first train on Thursday 1 October 2026 the\n  full line Unazuki - Keyakidaira reopened). (Sources: Kurobe Gorge Railway notices\n  https://www.kurotetu.co.jp/news-detail/?post=457 , https://www.kurotetu.co.jp/news-detail/?post=582 and its PDF,\n  https://www.kurotetu.co.jp/news-detail/?post=616 , read 2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/news-detail/?post=457",
+"https://www.kurotetu.co.jp/news-detail/?post=582",
+"https://www.kurotetu.co.jp/news-detail/?post=616"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- Still limited at Keyakidaira (notices of July 2026 and the FAQ): recovery work continues, so \"欅平駅および欅平ビジター\n  センター以外にはお進みいただくことができません\" (you cannot go beyond Keyakidaira Station and the Keyakidaira Visitor\n  Center); you can see part of the station square, the view from the roof and the visitor centre. Trains to Keyakidaira\n  have a limited number of places. \"１０月１日以降は、猫又駅での乗降はできません\" (since 1 October you cannot get on or off at\n  Nekomata). (Sources: https://www.kurotetu.co.jp/news-detail/?post=616 ,\n  https://www.kurotetu.co.jp/news-detail/?post=624 , https://www.kurotetu.co.jp/qa/ , read 2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/news-detail/?post=616",
+"https://www.kurotetu.co.jp/news-detail/?post=624",
+"https://www.kurotetu.co.jp/qa/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- 2026 season end: the season was extended to 1-6 December 2026, Unazuki - Sasadaira shuttle only (\"宇奈月駅～笹平駅\n  （折返し運行）\"), four trains a day from Unazuki at 9:42, 11:27, 13:11 and 14:56, round trip about 80 minutes; round-trip\n  fare adult 2,260 yen, child 1,440 (relax car ticket included); bookable by phone only. The extension ends on 6\n  December 2026. \"Trains are operating as scheduled. From December 1 to 6, services run between Unazuki and\n  Sasadaira stations, turning back at Sasadaira.\" (Sources: https://www.kurotetu.co.jp/news-detail/?post=650 ,\n  https://www.kurotetu.co.jp/en/ , https://www.kurotetu.co.jp/fare/ , https://www.kurotetu.co.jp/ , read 2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/news-detail/?post=650",
+"https://www.kurotetu.co.jp/en/",
+"https://www.kurotetu.co.jp/fare/",
+"https://www.kurotetu.co.jp/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- 2027 season: not announced on the site on 2 Dec 2026 (the 2026 dates were first given in a notice of 19 Dec 2025).\n  Seat booking rule (FAQ): \"予約の受付は乗車日の3ヶ月前から前日15:00までです\" (from three months before until 15:00 the\n  day before); \"4～6月分のご乗車については、4月1日から受付となります\" (bookings for April to June open on 1 April). Same-day\n  tickets at Unazuki Station \"午前7時40分より\" (from 7:40). (Source: https://www.kurotetu.co.jp/qa/ , read 2 Dec 2026)\n- Full-line timetable as run in autumn 2026 (scanned PDF, read visually), for an idea of times: first train Unazuki 8:17,\n  Keyakidaira arr. 9:33; last 14:56 (16:18). \"鐘釣駅および欅平駅ですぐお帰りになる場合でも最低20分の時間を必要とします\" (allow\n  at least 20 minutes at Kanetsuri or Keyakidaira even if you come straight back). The 2027 timetable may differ.\n  (Source: PDF attached to https://www.kurotetu.co.jp/news-detail/?post=616 , read 2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/qa/",
+"https://www.kurotetu.co.jp/news-detail/?post=616"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- Fares for the full line: the Japan Rail Pass discount notice gave 10%-off round trips \"宇奈月駅～鐘釣駅往復運賃 ... おとな\n  3,220円\" and \"宇奈月駅～欅平駅往復運賃 ... おとな4,480円、こども2,240円\", same-day only, shown at the Unazuki window, valid 1\n  Oct - 30 Nov 2026. Undiscounted full-line fares were not on the fare page on 2 Dec (it shows only the December shuttle).\n  (Source: https://www.kurotetu.co.jp/news-detail/?post=637 , read 2 Dec 2026)\n- On board: \"There are no toilet facilities on the train\"; no smoking; no pets except guide dogs. Coin lockers (FAQ,\n  Japanese): Unazuki or Keyakidaira, \"1回500円\", up to 80 × 35 × 48 cm; bags too big for lockers can be left at Unazuki,\n  Kanetsuri or Keyakidaira stations for \"1,000円／個\". Autumn colours \"例年10月中旬から11月中旬\" (usually mid-October to\n  mid-November). (Sources: https://www.kurotetu.co.jp/en/information/ , https://www.kurotetu.co.jp/qa/ , read 2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/news-detail/?post=637",
+"https://www.kurotetu.co.jp/en/information/",
+"https://www.kurotetu.co.jp/qa/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe Gorge Railway: the trolley train, season and route status (Kurobe Gorge Railway, read 2 Dec 2026)",
+"x": "- Getting there: \"If you use the Toyama Chiho Railway to reach Unazuki, give yourself at least 20 minutes to complete the\n  change\". By train from Toyama Airport via JR Toyama, the Hokuriku Shinkansen to Kurobe-Unazukionsen and the Toyama\n  Chihou Railway from Shin-Kurobe \"around 1hr.40min\"; via Dentetsu-Toyama \"around 2hr.10min\". Toyama Chihou Railway FAQ:\n  \"about 90 minutes to Unazuki-Onsen Station and a 10 minute walk after that.\" (Sources:\n  https://www.kurotetu.co.jp/en/timetable/ , https://www.kurotetu.co.jp/en/access/ ,\n  https://www.chitetsu.co.jp/english/questions.html , read 2 Dec 2026)",
+"u": [
+"https://www.kurotetu.co.jp/en/timetable/",
+"https://www.kurotetu.co.jp/en/access/",
+"https://www.chitetsu.co.jp/english/questions.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe-Unazuki Canyon Route (Toyama Prefecture, Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- What it is (prefecture site): \"A route connecting the Kurobe Dam and Keyakidaira in the Kurobe Gorge\", built for the\n  Kurobe River power stations; highlights a 200 m vertical shaft elevator, the High Temperature Tunnel (\"even now the\n  temperature of the rock is some 40°C\"), Sennindani and a funicular (34°, 815 m, \"about 20 minutes\"). (Source: Toyama\n  Prefecture Tourism Promotion Bureau, https://canyon-route.jp/en , read 2 Dec 2026)",
+"u": [
+"https://canyon-route.jp/en"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe-Unazuki Canyon Route (Toyama Prefecture, Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Opening: \"Tours for the Kurobe-Unazuki Canyon Route ... are finally set to begin on Fri., Oct. 2, 2026. The route's\n  opening had been postponed because the 2024 Noto Peninsula Earthquake prevented the Kurobe Gorge Railway from fully\n  reopening its line.\" Packages were sold through travel agencies in Japan from 23 July 2026. The same English page still\n  carries an older line that the route \"will open to the public in 2024\"; the 2026 notice is the current one. (Sources:\n  https://canyon-route.jp/en , https://canyon-route.jp/news/news-744/ , read 2 Dec 2026)",
+"u": [
+"https://canyon-route.jp/en",
+"https://canyon-route.jp/news/news-744/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Kurobe-Unazuki Canyon Route (Toyama Prefecture, Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- How to go (Toyama Tourism Organization): \"Travel on the Kurobe Unazuki Canyon Route is strictly controlled and cannot be\n  undertaken independently. Visitors must join a guided package tour booked in advance, and walk-in participation is not\n  possible. Travelers must generally be at least 11 years old\"; \"Luggage is restricted to roughly one backpack\". \"The 2026\n  season should be considered unavailable for new inbound bookings, and the start date for the 2027 season has not yet\n  been announced. More full-scale operations for international visitors are expected to begin from 2028.\" (Source:\n  Toyama Tourism Organization, \"Inside Kurobe Gorge: Exploring Toyama's New Kurobe Unazuki Canyon Route\",\n  https://visit-toyama-japan.com/en/travel-inspiration/Inside_Kurobe_Gorge , read 2 Dec 2026)",
+"u": [
+"https://visit-toyama-japan.com/en/travel-inspiration/Inside_Kurobe_Gorge"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting to Toyama by Hokuriku Shinkansen from Tokyo and Kanazawa (JR East, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- JR East December 2026 train pages (weekday timetable \"2612\"):\n  - Kagayaki 501: Tokyo 06:16, Nagano 07:36, Toyama arr. 08:23, Kanazawa 08:43 (2 h 07 min Tokyo to Toyama).\n  - Hakutaka 551: Tokyo 06:28, Nagano 08:03, Toyama arr. 09:08 (2 h 40 min; more stops).\n  - Last down: Kagayaki 519, Tokyo 21:04, Toyama arr. 23:10, Kanazawa 23:30.\n  - Up: Kagayaki 500, Kanazawa 06:02, Toyama 06:21 arr. / 06:22 dep., Nagano 07:08, Tokyo arr. 08:29.\n  (Sources: JR East, https://www.jreast-timetable.jp/2612/train/095/098471.html ,\n  https://www.jreast-timetable.jp/2612/train/035/038631.html , https://www.jreast-timetable.jp/2612/train/035/038721.html ,\n  https://www.jreast-timetable.jp/2612/train/035/038901.html , read 2 Dec 2026)",
+"u": [
+"https://www.jreast-timetable.jp/2612/train/095/098471.html",
+"https://www.jreast-timetable.jp/2612/train/035/038631.html",
+"https://www.jreast-timetable.jp/2612/train/035/038721.html",
+"https://www.jreast-timetable.jp/2612/train/035/038901.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting to Toyama by Hokuriku Shinkansen from Tokyo and Kanazawa (JR East, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- Kagayaki trains are all reserved; Hakutaka have non-reserved cars. The Tokyo timetable, the full list of Kagayaki and\n  Hakutaka runs, the last trains from Kanazawa to Tokyo (which also call at Toyama) and the passes are in\n  `kanazawa-sources.md`.",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting to Toyama by Hokuriku Shinkansen from Tokyo and Kanazawa (JR East, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- Toyama Tourism Organization, Getting to Toyama: \"Tokyo Hokuriku Shinkansen Approx. 2 hr 10 min Toyama\"; \"Kanazawa\n  Hokuriku Shinkansen Approx. 20 min Toyama\"; Kanazawa to Takaoka by Ainokaze Toyama Railway \"Approx. 40 min\"; Kanazawa\n  to Kurobe Unazukionsen by Shinkansen \"Approx. 35 min\"; by air \"Haneda Airport ... Approx. 1 hr Toyama Airport ...\n  Approx. 30 min Toyama\". From Kyoto: Thunderbird to Tsuruga \"55 min\", then Hokuriku Shinkansen to Toyama \"Approx. 1 hour\n  20 min\"; from Osaka the same leg is given as \"Approx. 1 hr 15 min\" on the same page. (Source: Toyama Tourism\n  Organization, https://visit-toyama-japan.com/en/getting-to-toyama , read 2 Dec 2026)\n- JNTO: \"From Tokyo: About 2 hours to Toyama Station via Hokuriku Shinkansen.\" (Source: JNTO Toyama page above, read 2 Dec\n  2026)",
+"u": [
+"https://visit-toyama-japan.com/en/getting-to-toyama"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting to Toyama by Hokuriku Shinkansen from Tokyo and Kanazawa (JR East, Toyama Tourism Organization, JNTO, read 2 Dec 2026)",
+"x": "- From Takayama by the JR Hida line: \"Approx. 1 hr 40 min\" (Toyama Tourism Organization); JNTO \"around 1 hour 30\n  minutes\"; train times in `takayama-sources.md`.",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Station: help desks, lockers, money (Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Two help desks for visitors at Toyama (Toyama Tourism Organization, \"Toyama, Made Easy!\"): one on \"1F, Toyama Station\n  Clarté\": sightseeing help \"9:00 AM – 8:00 PM\", ticket sales \"9:00 AM – 4:00 PM\", open year-round (ticket sales closed\n  at New Year); languages \"Japanese, Chinese, English, Korean\". The other on the \"South–North Free Passage Side\", \"just\n  outside the JR ticket gates\": \"8:00 AM – 8:00 PM\", open year-round, \"Japanese, Chinese, English, Korean, German\". In\n  town, the desk in Toyama Castle Ruins Park: \"9:00 AM – 5:30 PM (9:00 AM – 5:00 PM from December 1 to March 15)\",\n  closed \"December 29 – January 3\".",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Station: help desks, lockers, money (Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Coin lockers: \"Just outside the ticket gates ... along the passageway leading toward Toyamarché and Noren Yokocho\",\n  small to large sizes, cash or IC cards such as Suica and ICOCA, \"4:30 AM – 1:30 AM (next day)\"; cash-only lockers near\n  the Toyamarché entrance (same hours) and near the general drop-off and pick-up zone past the tram platform (\"24 hours a\n  day\"). Staffed luggage counter in Toyamarché: \"9:00 AM – 8:30 PM (shortened to 9:00 AM – 8:00 PM from December to\n  February)\".",
+"u": []
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Station: help desks, lockers, money (Toyama Tourism Organization, read 2 Dec 2026)",
+"x": "- Two foreign currency exchange machines: one in the Clarté help desk and one outside Noren Yokocho in Toyamarché. \"Free\n  Wi-Fi is available at Toyama Station\". City bike share: \"around 30 rental stations across Toyama City - including prime\n  spots like the south exit\"; single-day passes \"Cash-only\" at the Clarté desk. (Source: Toyama Tourism Organization,\n  https://visit-toyama-japan.com/en/travel-inspiration/toyamastation-info , read 2 Dec 2026)\n- Station names: the Toyama Chihou Railway's train terminal is \"Dentetsu-Toyama Station\" (\"電鉄富山駅\"); the Alpine\n  Route's ticket counter is \"next to Dentetsu-Toyama Sta.\". Coin lockers and Wi-Fi also at Dentetsu-Toyama. (Source:\n  Toyama Chihou Railway, https://www.chitetsu.co.jp/english/questions.html , read 2 Dec 2026)",
+"u": [
+"https://visit-toyama-japan.com/en/travel-inspiration/toyamastation-info",
+"https://www.chitetsu.co.jp/english/questions.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting around Toyama City: trams and Toyama Chihou Railway (Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- Trams (\"Shiden\"): \"The tram service that conveniently connects the south and north sides of Toyama Station\". \"This\n  tram service, called \"Shiden\" by the locals, connects the downtown area and Iwasehama Beach via Toyama Station.\" A\n  2026 news item marks \"富山港線路面電車化20周年\" (20 years since the Toyama Port line became a tram line). (Sources:\n  Toyama Chihou Railway, https://www.chitetsu.co.jp/english/trams/ ; https://www.chitetsu.co.jp/ news list, read 2 Dec\n  2026)\n- Tram fare (Japanese fare page, flat fare): adult 240 yen, child 120 yen, cash or a nationwide transport IC card\n  (\"全国交通系ＩＣカード\"); \"市内電車では全国交通系ＩＣカードがご利用いただけます\". (Source:\n  https://www.chitetsu.co.jp/?page_id=656 , read 2 Dec 2026)",
+"u": [
+"https://www.chitetsu.co.jp/english/trams/",
+"https://www.chitetsu.co.jp/",
+"https://www.chitetsu.co.jp/?page_id=656"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting around Toyama City: trams and Toyama Chihou Railway (Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- How to ride (English page): \"use the entrance door in the middle or rear of the car\"; press the \"降車\" button; \"Use the\n  exit door in the front when disembarking. Fares are paid when disembarking.\" \"Please note that fare boxes cannot\n  produce change.\" \"¥10,000, ¥5,000, and ¥2,000 bills are not accepted.\" (Source:\n  https://www.chitetsu.co.jp/english/trams/ , read 2 Dec 2026)",
+"u": [
+"https://www.chitetsu.co.jp/english/trams/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting around Toyama City: trams and Toyama Chihou Railway (Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- Toyama Chihou Railway trains: fares from Dentetsu-Toyama: to Tateyama ¥1,420, to Unazuki-Onsen ¥2,160, to Shin-Kurobe\n  ¥1,300 (English page); \"When traveling on a limited express train, you need to purchase a limited express ticket in\n  addition to a basic fare ticket.\" \"All standard tickets and special base fare tickets (reduced-fare tickets) must be\n  paid for in cash.\" Japan Rail Pass \"may not be used\"; \"those with a JR West Pass will receive a 10% discount for travel\n  between Dentetsu-Toyama and Tateyama\". No restrooms on trains except the Alps Express and Canyon Express scenic\n  trains. (Sources: https://www.chitetsu.co.jp/english/railways/ , https://www.chitetsu.co.jp/english/questions.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.chitetsu.co.jp/english/railways/",
+"https://www.chitetsu.co.jp/english/questions.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Getting around Toyama City: trams and Toyama Chihou Railway (Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- Passes (English page): one-day rail and tram pass 3,400 yen (child 1,700) and two-day 6,000 yen (child 3,000), \"All rail\n  and tram lines (limited express non-reserved seat fare included)\", sold at Dentetsu-Toyama, Tateyama, Unazuki-Onsen and\n  others; Tram & Bus One-Day Pass adult 750 yen, child 380. (Source:\n  https://www.chitetsu.co.jp/english/info-for-travelers/tickets.html , read 2 Dec 2026; the English page has no date)",
+"u": [
+"https://www.chitetsu.co.jp/english/info-for-travelers/tickets.html"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Airport to Toyama Station by bus (Toyama Airport, Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- Name: the airport now calls itself \"富山高山すし空港\" (\"Toyama-Takayama Sushi Airport\"); it is Toyama Airport.\n  \"富山高山すし空港からは、富山駅への連絡バスが定期運行しており、富山駅からは、飛行機の発着時間に合わせて運行しています\"\n  (regular buses run to Toyama Station, and from the station they run to match flight times). Route: Toyama Airport ⇔\n  Toyama Station (Toyama-ekimae), one-way fare 470 yen, operator Toyama Chihou Railway, TEL 076-432-3456 (weekdays\n  8:30-17:30). Time: \"JR富山駅からバスで約20分\" (about 20 minutes from JR Toyama Station by bus); the Toyama Tourism\n  Organization says \"Approx. 30 min\". (Sources: Toyama Airport, https://www.toyama-airport.jp/access/bus and\n  https://www.toyama-airport.jp/access , route image access-route-1.jpg read visually; Toyama Tourism Organization,\n  https://visit-toyama-japan.com/en/getting-to-toyama , read 2 Dec 2026)",
+"u": [
+"https://www.toyama-airport.jp/access/bus",
+"https://www.toyama-airport.jp/access",
+"https://visit-toyama-japan.com/en/getting-to-toyama"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Airport to Toyama Station by bus (Toyama Airport, Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- Toyama Chihou Railway (Japanese): \"一律470円(富山駅⇔富山空港)\" (flat 470 yen). \"バス車内及び富山空港設置の自動券売機では、\n  2,000円以上の高額紙幣はご利用いただけません\" (no notes of 2,000 yen or more on the bus or at the airport ticket machine).\n  \"着席定員制のため、満席の場合は乗車できない場合がございます\" (seated capacity only; you may not board if it is full). Contactless\n  credit card payment (Visa, Mastercard, JCB, American Express, Diners, Discover, UnionPay) on the direct airport bus\n  only, touched when getting off. \"富山駅前行き直行バスは航空便の到着に合わせて運行しております。航空便到着後、目安として約10分\n  後に乗車客の有無を確認し発車いたします\" (the direct bus to Toyama Station runs to meet flights and leaves about 10 minutes\n  after arrival). Toward the airport the bus leaves from \"富山駅前6番\" (Toyama-ekimae stop 6). Current timetables: \"令和8年\n  10月25日～令和9年3月27日\" (25 Oct 2026 - 27 Mar 2027), PDFs on the page. (Source: Toyama Chihou Railway,\n  https://www.chitetsu.co.jp/?page_id=733 , read 2 Dec 2026)",
+"u": [
+"https://www.chitetsu.co.jp/?page_id=733"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Airport to Toyama Station by bus (Toyama Airport, Toyama Chihou Railway, read 2 Dec 2026)",
+"x": "- Glass Art Museum by bus from the airport: \"take a local bus called Toyama Airport Line (Toyama Kuko-sen) and get off at\n  \"Sogawa\". 4 minutes walk.\" (Source: https://toyama-glass-art-museum.jp/en/visitor/ , read 2 Dec 2026)\n- Airport to Tateyama Station: bus to Toyama Station about 20 min, then Toyama Chihou Railway Tateyama line about 60 min\n  (airport route image). (Source: https://www.toyama-airport.jp/access , access-route-9.jpg, read 2 Dec 2026)",
+"u": [
+"https://toyama-glass-art-museum.jp/en/visitor/",
+"https://www.toyama-airport.jp/access"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Glass Art Museum (Toyama Glass Art Museum, Toyama City's museum, read 2 Dec 2026)",
+"x": "- Hours: permanent exhibition \"9:30-18:00\"; \"Last admission is 30 minutes before closing time.\" Closed \"First and Third\n  Wednesdays, Year-end & New Year holidays\"; \"If a closing date is a national holiday, the following day will be closed.\"\n  Café 10:00-18:00, closed every Wednesday and New Year. (Source: Toyama Glass Art Museum,\n  https://toyama-glass-art-museum.jp/en/visitor/ , read 2 Dec 2026)\n- Admission: permanent exhibition \"General Public, College Student ¥200 (¥170)\" (groups of 20+ in brackets); it covers\n  \"the Collection Exhibition and the Glass Art Garden\"; special exhibitions are priced separately. Japanese page:\n  \"高校生以下の方\" (high school students and younger) enter free. (Sources: same page;\n  https://toyama-glass-art-museum.jp/visitor/ , read 2 Dec 2026)",
+"u": [
+"https://toyama-glass-art-museum.jp/en/visitor/",
+"https://toyama-glass-art-museum.jp/visitor/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama Glass Art Museum (Toyama Glass Art Museum, Toyama City's museum, read 2 Dec 2026)",
+"x": "- What is there: the Glass Art Garden on 6F with installations \"by the great master of contemporary glass art, Dale\n  Chihuly\", five pieces such as the \"Persian Ceiling\" and \"Mille Fiori\"; the Collection Exhibition on 4F; the Glass Art\n  Passage on 2F-4F (\"[Admission:Free]\"). Now showing: \"The Secret of Finnish Sauna\" (31 Oct 2026 - 24 Jan 2027) and the\n  collection exhibition \"Garden of Reverie\" (5 Dec 2026 - 6 Jun 2027). (Sources:\n  https://toyama-glass-art-museum.jp/en/collection/ , https://toyama-glass-art-museum.jp/en/exhibition/ , read 2 Dec 2026)\n- Access: \"5-1 Nishicho, Toyama City\". \"From Toyama St., take the City Loop Line(Shinai-densha Kanjo-sen) and get off at\n  \"Grand Plaza Mae\". 2 minutes walk.\" Or the tram for Minami-Toyama-Eki-Mae to \"Nishicho\", \"1 minutes walk\". \"There is no\n  visitor's parking.\" (Source: https://toyama-glass-art-museum.jp/en/visitor/ , read 2 Dec 2026)",
+"u": [
+"https://toyama-glass-art-museum.jp/en/collection/",
+"https://toyama-glass-art-museum.jp/en/exhibition/",
+"https://toyama-glass-art-museum.jp/en/visitor/"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama in winter and the 2024 Noto earthquake (Toyama Prefecture, Kurobe Gorge Railway, JNTO, read 2 Dec 2026)",
+"x": "- In winter the Alpine Route is closed until its planned opening on 15 April 2027; the Kurobe Gorge Railway's 2026\n  season ends on 6 December 2026 and its 2027 start is not announced (sections above). JNTO:\n  \"Winter is severe in Toyama with Siberian winds and blankets of snow.\" (Source: JNTO Toyama page above, read 2 Dec 2026)\n- Buses between Kanazawa and Gokayama Suganuma: \"suspended from December to March\" (Toyama Tourism Organization,\n  https://visit-toyama-japan.com/en/getting-to-toyama , read 2 Dec 2026); details in `shirakawago-sources.md`.\n- Current effects of the 2024 Noto Peninsula Earthquake stated by official Toyama sources: the Kurobe Gorge Railway's\n  recovery work at Kanetsuri and Keyakidaira (Keyakidaira area restricted, no stops at Nekomata) and the Canyon Route's\n  delayed opening (sections above). No other current effect on visitors was found on the Toyama pages read.",
+"u": [
+"https://visit-toyama-japan.com/en/getting-to-toyama"
 ]
 },
 {

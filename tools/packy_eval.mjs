@@ -217,6 +217,10 @@ const CASES = [
   ['Do I need to book the bus to Shirakawa-go?', 'kanazawa', /reservation required|reservation only|予約制/i],
   ['Can I go to the Shirakawa-go light-up without a booking?', 'kanazawa', /advance reservation only|will NOT be permitted/],
   ['How long is the bus from Kanazawa to Shirakawa-go?', 'kanazawa', /1 h 15 min to 1 h 25 min|1 hr 15 min|1 hours 20 minutes/],
+  // 2 Dec 2026 (w130): the opening questions on the Fukui Dinosaur Museum article (page topic kanazawa)
+  ['Do I need to book tickets for the Fukui Dinosaur Museum?', 'kanazawa', /日時指定|set date and time|60日前/],
+  ['How do I get from Kanazawa to the Fukui Dinosaur Museum?', 'kanazawa', /Katsuyama|勝山/],
+  ['When is the Fukui Dinosaur Museum closed in January?', 'kanazawa', /25-28 Jan|休館日/],
   ['Do I need to book the bus to Shirakawa-go?', '', /reservation required|reservation only|予約制/i],
   ['How much is the bus from Takayama to Shirakawa-go?', '', /Takayama - Shirakawa-go 2,900 yen/],
   ['Is there an ATM in Shirakawa-go?', '', /JA Hida Shirakawa|exchange machine/],
@@ -311,6 +315,70 @@ const CASES = [
   ['How much are LEGOLAND Japan tickets?', 'nagoya', /from 3,700 yen/],
   // 2 Dec 2026: a new place after a Ueno question must not bring back Ueno or Narita notes
   ['what can we visit in Kanazawa?', 'japan', /Kenrokuen/, /ueno|narita|skyliner/i, ['How do I get from Ueno to Narita Airport?']],
+  // 2 Dec 2026: the owner's question bank (packy_japan_questions.csv), the gaps filled by the customs, accessibility,
+  // safety and family/dietary notes; each looks for a phrase from the official note that answers it
+  ["Do I have to use Visit Japan Web?", '', /Visit\ Japan\ Web/i],   // PK056
+  ["Can I use the customs e-gate?", '', /IC\ passport\ for\ the\ e\-Gate/i],   // PK057
+  ["How much alcohol and how many cigarettes can I bring in duty free?", '', /Duty-free allowance|3 bottles/i],   // PK058
+  ["Do I need to declare cash? How much is too much?", '', /more\ than\ 1\ million\ yen/i],   // PK059
+  ["Can I bring my Sudafed or other pseudoephedrine cold medicine?", '', /pseudoephedrine/i],   // PK060
+  ["Can I bring Adderall or Vyvanse for ADHD?", '', /Adderall|ADHD/i],   // PK061
+  ["What is a Yakkan Shoumei and do I need one?", '', /Yakkan\ Shoumei/i],   // PK062
+  ["Can I bring my insulin pens or an EpiPen?", '', /including\ a\ spare/i],   // PK063
+  ["Can I bring CBD oil or gummies?", '', /CBN\ products/i],   // PK065
+  ["Can I bring my nicotine vape into Japan?", '', /120\ ml/i],   // PK066
+  ["Can I bring dried meats, fruit or snacks from home?", '', /any\ meat\ at\ all/i],   // PK067
+  ["Can I open and use things I bought tax-free?", '', /Do\ not\ transfer\ or\ consume\ the\ tax\-free\ goods/i],   // PK094
+  ["Can I bring my dog or cat to Japan?", '', /40\ days\ before\ arrival/i],   // PK346
+  ["Can I carry a pocket knife in Japan?", '', /longer\ than\ 6\ cm/i],   // PK348
+  ["Can I bring back antiques, ceramics or art?", '', /antique\ export/i],   // PK350
+  ["Can I bring a service animal?", '', /service animal|assistance dog|guide dogs/i],   // PK351
+  ["Can I rent a wheelchair at the airport?", '', /wheelchair rental|wheelchairs can be borrowed|free of charge at any of the information counters/i],   // PK276
+  ["Are Japanese stations wheelchair accessible?", '', /95 percent|accessible travel/i],   // PK277
+  ["Are toilets accessible and where do I find them?", '', /multipurpose\ toilet/i],   // PK278
+  ["Can I bring my guide dog?", '', /Assistance\ Dog/i],   // PK279
+  ["How can I get assistance on the train?", '', /station staff|Getting help at stations/i],   // PK280
+  ["Is Japan good for older travellers who don\'t want to walk a lot?", '', /priority\ seat/i],   // PK281
+  ["Do ryokan have beds for people who can\'t sit on the floor?", '', /futon/i],   // PK282
+  ["Are there seats for the elderly on buses and trains?", '', /Priority\ Seating/i],   // PK283
+  ["How do I get around if I\'m blind or low vision?", '', /tenji\ burokku/i],   // PK284
+  ["I\'m Deaf - how do I communicate?", '', /NET119/i],   // PK285
+  ["Is Japan safe for a solo woman traveller?", '', /busy and bright streets|Safety in Japan, in short|followed/i],   // PK264
+  ["Which numbers do I call for the police, ambulance or help in English?", '', /9110|110/i],   // PK265
+  ["Are the bars in Kabukicho safe?", '', /street\ touts/i],   // PK269
+  ["Is it safe to walk alone at night?", '', /while-doing|busy and bright|Safety in Japan, in short/i],   // PK270
+  ["What should I do if someone is following me or I feel unsafe?", '', /Digi Police|being followed|call 110/i],   // PK271
+  ["Is pickpocketing a problem?", '', /backpack\ in\ front/i],   // PK272
+  ["Do police stop foreigners and check ID?", '', /when\ asked\ by\ police\ officers/i],   // PK273
+  ["What should I do during a typhoon warning?", '', /Your\ life\ is\ in\ danger/i],   // PK299
+  ["What do I do in an earthquake?", '', /durable table|earthquake/i],   // PK301
+  ["Is the Safety tips app free and what does it do?", '', /information\ alert\ app/i],   // PK302
+  ["Is there any risk of tsunami or a megaquake?", '', /magnitude\ 8/i],   // PK311
+  ["What\'s the heatstroke risk and how do I avoid it?", '', /WBGT/i],   // PK312
+  ["Will earthquakes stop the Shinkansen and what happens if I\'m on board?", '', /emergency\ stop/i],   // PK314
+  ["What do I do if I\'m in a lift or on a train during an earthquake?", '', /all\ floor\ buttons/i],   // PK315
+  ["Are there bears near Sapporo and what should I do?", '', /brown\ bear/i],   // PK355
+  ["Do the Nara deer bite?", '', /antlers/i],   // PK356
+  ["Can I drink water from streams in Hokkaido?", '', /raw\ water\ from\ streams/i],   // PK357
+  ["Are there venomous snakes or hornets?", '', /mamushi/i],   // PK359
+  ["Do I need to file a hiking plan?", '', /climbing\ plan/i],   // PK362
+  ["Can foreigners play pachinko?", '', /cash\ or\ securities\ as\ prizes/i],   // PK370
+  ["Are there casinos in Japan?", '', /autumn\ 2030/i],   // PK371
+  ["Are host/hostess club offers a scam?", '', /inexplicably\ huge/i],   // PK373
+  ["Can I eat vegan in Japan?", '', /vegan/i],   // PK206
+  ["How do I say I\'m vegetarian and have them understand?", '', /including\ dashi/i],   // PK207
+  ["Is there halal food in Japan and prayer rooms?", '', /halal\ accreditation/i],   // PK209
+  ["Are packaged foods labelled for allergens?", '', /cashew/i],   // PK211
+  ["I can\'t eat pork - is dashi or ramen broth safe?", '', /bonito flakes|dashi/i],   // PK212
+  ["Can I find kosher food?", '', /Kosher/i],   // PK214
+  ["Is there a way to avoid fish sauce/dashi in a konbini onigiri?", '', /umeboshi/i],   // PK215
+  ["I have a peanut or walnut allergy - are soup curry and ramen sauces safe?", '', /walnut/i],   // PK218
+  ["Can I eat raw eggs and fish safely?", '', /anisakis/i],   // PK203
+  ["Where are the baby rooms and nursing rooms at the airport?", '', /breastfeeding/i],   // PK252
+  ["Can I rent a stroller at the airport?", '', /Strollers\ can\ be\ borrowed/i],   // PK253
+  ["Can I take a stroller on the train and subway?", '', /do\ not\ apply\ to\ strollers/i],   // PK254
+  ["Do kids need their own train seat and ticket?", '', /under\ 6/i],   // PK255
+  ["Can my toddler ride in a taxi without a car seat?", '', /child\ seat/i],   // PK258
   // 2 Dec 2026: sights questions find that place's overview, and never another place's
   ['What can we visit in Takayama?', '', /What to see in Takayama/, /what to see (in|on|around|from) (?!takayama)/i],
   ['Things to do in Nagoya?', '', /What to see in Nagoya/, /what to see (in|on|around|from) (?!nagoya)/i],
