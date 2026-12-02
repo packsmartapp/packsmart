@@ -46,7 +46,7 @@ export const TOUR_PLACES = ['hakuba', 'niseko', 'otaru', 'noboribetsu', 'furano'
 const GYG = /^https:\/\/www\.getyourguide\.com\/s\/\?q=[a-z0-9%]+&partner_id=D7IXONS&cmp=ps-packy-[a-z]+$/;
 export function knownOffer(o) {
   if (!o || typeof o.url !== 'string') return null;
-  if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|nf|nhr|nkz|nty|nhk|dn|ds|ns|bp|pk|yt|sg|kr|jy|hn|hb)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
+  if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|dn|ds|ns|bp|pk|yt|sg|kr|jy|hn|hb|gp|lj|nc|mg)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
   if (GYG.test(o.url)) {
     const label = String(o.label || '');
     return /^Compare [a-z ]{3,60}$/i.test(label) ? { label, url: o.url, partner: true } : null;
