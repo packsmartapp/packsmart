@@ -40,7 +40,7 @@ export const OFFERS = [
   { id: 'hotel', rx: /hotel|\bstay\b|accommodation|where to sleep/, regions: ['hokkaido'], label: 'Hotels by Sapporo Station', url: '/blog/sapporo-station-guide#hotels', partner: false },
   { id: 'tour', rx: /\btours?\b|day trip|guided|excursion|ski (lesson|tour|pass)|lift ticket/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
 ];
-export const TOUR_PLACES = ['hakuba', 'niseko', 'otaru', 'noboribetsu', 'furano', 'biei', 'asahikawa', 'sapporo', 'hakodate', 'kyoto', 'osaka', 'nara', 'tokyo', 'hakone', 'fuji', 'nikko', 'miyajima', 'hiroshima', 'fukuoka', 'kanazawa', 'takayama'];
+export const TOUR_PLACES = ['hakuba', 'niseko', 'otaru', 'noboribetsu', 'furano', 'biei', 'asahikawa', 'sapporo', 'hakodate', 'kyoto', 'osaka', 'nara', 'tokyo', 'hakone', 'fuji', 'nikko', 'miyajima', 'hiroshima', 'fukuoka', 'kanazawa', 'takayama', 'nagoya'];
 
 // The emailed chat may show only buttons from this list (the email form is public, so it must not carry other links).
 const GYG = /^https:\/\/www\.getyourguide\.com\/s\/\?q=[a-z0-9%]+&partner_id=D7IXONS&cmp=ps-packy-[a-z]+$/;

@@ -55,6 +55,7 @@ What it does (idempotent):
   5. Adds the page to public/sitemap.xml (and moves the Japan guide's lastmod forward, never back).
 It does NOT touch public/travel-essentials.html (the card comes from w59) or public/blog.html (station guides have no
 blog card; they are listed on Travel Essentials and the Japan hub).
+Since 2 Dec 2026 (w123) the Hida section and the Pocket Guide's "To Nagoya" sheet link to the Nagoya Station guide.
 Aborts without writing anything if an expected anchor is missing.
 """
 import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
@@ -595,6 +596,7 @@ THERE = """<h2 id="getting-there">Getting to Takayama: the Hida, buses, passes</
 <li>The Hida stops at Gifu, Mino-Ota, Gero, Takayama, Hida-Furukawa, Inotani, Etchu-Yatsuo and Toyama (some trains differ). Arrival times at Takayama were not on the pages we could read: plan on about 2 hours 20 minutes.</li>
 <li>The trains are JR Central&rsquo;s HC85 hybrids (on the Hida since July 2022), with three wheelchair spaces per train and free JR-Central Wi-Fi in every car.</li>
 <li><strong>Not confirmed:</strong> the fare from Nagoya, and which cars are reserved or non-reserved outside the New Year period. Ask at a JR ticket office.</li>
+<li>Changing at Nagoya? The Shinkansen gates, track 11, lockers and the train from Centrair Airport are in our <a href="/blog/nagoya-station-guide?src=art_takayama">Nagoya Station guide</a>.</li>
 </ul>
 
 <h3>Osaka, Kyoto and Toyama by train</h3>
@@ -1880,7 +1882,8 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li>First train south: 5:23, a local to Gifu. Last: 21:50, a local to Mino-Ota.</li>'
       +'<li>Fares, arrival times and the reserved and non-reserved cars were not on the pages we read: ask at the ticket office (6:00 to 20:50).</li>'
       +'<li>Free JR-Central Wi-Fi in every car; three wheelchair spaces per train.</li></ul>'
-      +src('JR Central and JNTO')+more('#getting-there');
+      +src('JR Central and JNTO')+more('#getting-there')
+      +'<p class="sm"><a href="/blog/nagoya-station-guide?src=pk_takayama">Our Nagoya Station guide</a> (needs internet)</p>';
   }
   function newYearHTML(){
     return '<p class="n2"><b>25 December 2026 to 5 January 2027: every seat on the Hida is reserved.</b></p>'

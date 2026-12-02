@@ -6844,6 +6844,535 @@ export default [
 "u": []
 },
 {
+"t": "nagoya > Nagoya Station and Nagoya: official sources",
+"x": "How this note was made: written 2 Dec 2026 for the Nagoya Station guide article and its Pocket Guide. Every fact\nbelow was read on 2 Dec 2026 from an official or primary source: JR Central (its English site global.jr-central.co.jp:\nthe Nagoya station map, Wi-Fi, luggage, TOICA and Nozomi peak-period pages, and the Tokaido-Sanyo-Kyushu Shinkansen\ntimetable PDFs for the timetable from 14 March 2026; its Japanese station guide for Nagoya), the Japan Rail Pass site of\nthe JR Group, Meitetsu (meitetsu.co.jp English pages, including its airport-access diagram, read as an image),\nKintetsu (its English foreign-visitor pages and time chart image), the Nagoya City Transportation Bureau (its\nmultilingual \"City Bus & Subway Guide\" PDF dated 2026-12), Aichi Rapid Transit (linimo.jp), Nagoya Rinkai Rapid Transit\n(aonamiline.co.jp, Japanese only), Ghibli Park (ghibli-park.jp, English and Japanese), Nagoya Castle\n(nagoyajo.city.nagoya.jp, run by Nagoya City), Inuyama Castle (inuyama-castle.jp, Inuyama Castle Management Office),\nthe Port of Nagoya Public Aquarium (nagoyaaqua.jp), JR Central's SCMAGLEV and Railway Park (museum.jr-central.co.jp),\nthe Toyota Commemorative Museum of Industry and Technology (tcmit.org), the Toyota Automobile Museum\n(toyota-automobile-museum.jp), Toyota Motor Corporation (global.toyota and toyota.co.jp, Toyota Kaikan page), the\nNagoya Convention & Visitors Bureau (nagoya-info.jp: tourist information centres, Me~guru, spot pages, food digest,\ntravel tips), MAFF \"Our Regional Cuisines\" (Aichi), JMA (Nagoya normals 1991-2020, Tokai rainy season, typhoon\napproach normals), the Nagoya International Center (nic-nagoya.or.jp) and Aichi Prefecture's emergency medical guide\n(qq.pref.aichi.jp). Japanese pages are translated faithfully; quotes in Japanese are followed by a translation.\nSeveral official sites could not be read: LEGOLAND Japan and Chubu Centrair airport (both \"Just a moment...\" bot walls,\nHTTP 403), Atsuta Jingu (its own site says it is \"temporarily stopped for system maintenance\"), the Seven Bank ATM\nlocator's list view (JavaScript only), the Aichi Prefectural Police English page (empty) and some Nagoya City pages\n(404 after the city site's 30 Oct 2025 renewal); see the last section. Where the Nagoya Convention & Visitors Bureau's\nEnglish page differs from its Japanese page, both are given: its English site carries the notice \"100% accuracy cannot\nbe guaranteed as this site uses machine translation\", so the Japanese page is the one to follow. National basics\n(110 and 119, the Japan Visitor Hotline, Seven Bank and Japan Post Bank card rules) are in `japan-basics-sources.md`,\n`japan-health-sources.md` and `station-atm-exits-sources.md`; the Limited Express Hida timetable and Takayama side are\nin `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. They are only pointed to here.",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- JR Central's English station map of Nagoya (\"Platform Guide\", read from the map image) names two street sides:\n  \"Sakura-Dori Gate\" (east side, towards the towers, the subway Higashiyama Line, Meitetsu Nagoya Station and Kintetsu\n  Nagoya Station) and \"Taiko-Dori Gate\" (west side, with the \"JR Bus\" stop, \"JR Expressway Bus Tickets\" and taxis). A\n  \"Central Walkway\" (the central concourse) runs between them, with a \"North Walkway\" and a \"South Walkway\". Meeting\n  points marked: \"Clock(Gold)\" on the Sakura-dori side and \"Clock(Silver)\" on the Taiko-dori side. (Source: JR Central,\n  Maps of station layouts, https://global.jr-central.co.jp/en/info/station/_img/nagoya.jpg (linked from\n  https://global.jr-central.co.jp/en/info/station/ ) , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/station/_img/nagoya.jpg",
+"https://global.jr-central.co.jp/en/info/station/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- JR conventional-line ticket gates on the same map: \"Sakura-Dori Ticket Gate\", \"Central Ticket Gate\", \"Hirokoji Ticket\n  Gate\" (Sakura-dori side), \"Central North Ticket Gate\" and \"Taiko-Dori South Ticket Gate\" (Taiko-dori side).\n  Shinkansen gates: \"Shinkansen North Ticket Gate\" and \"Shinkansen South Ticket Gate\" on the Taiko-dori side, and\n  \"Shinkansen North Transfer Gate\" and \"Shinkansen South Transfer Gate\" from the JR concourse. The Shinkansen tracks\n  are on the Taiko-dori (west) side of the station. (Source: JR Central, map image above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- Platforms on the JR map's \"Platform Guide\": tracks 2-3 Tokaido Line (up) for Toyohashi; 4 Tokaido Line (up and down);\n  5-6 Tokaido Line (down) for Gifu; 7-8-10 Chuo Main Line for Tajimi; 11-13 Kansai Main Line for Kameyama; 14-15\n  \"Tokaido&Sanyo Shinkansen(Up Line) for Tokyo\"; 16-17 \"Tokaido&Sanyo Shinkansen(Down Line)for Shin-Osaka\". \"Track #1\n  has been closed since 10/1/2019 due to constructions.\" Note: the Limited Express Hida leaves from track 11\n  (`takayama-sources.md`), which the map's guide lists under the Kansai Main Line colour; follow the departure\n  boards. (Source: JR Central, map image above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- The map marks: \"Tourist Information\" on the central walkway next to the Central Ticket Gate; \"JR Information center\"\n  and a \"JR Tickets office\" on the central walkway; \"Lost & Found\" and \"JR TOKAI TOURS\" near the Sakura-dori gates;\n  coin-locker symbols at several points; toilets, waiting rooms, elevators and AEDs; the \"to Aonami Line\" passage at\n  the south end of the Taiko-dori side next to the Taiko-Dori South Ticket Gate; \"to Subway (Sakuradori Line)\" from\n  the central walkway; \"to Subway (Higashiyama Line)\" from the Sakura-Dori Gate; \"to Meitetsu & Kintetsu Line\" and \"to\n  Kintetsu Line\" from the Sakura-dori side. (Source: JR Central, map image above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- JR Central's Japanese station page: lines \"東海道新幹線/東海道本線/中央本線/関西本線\" (Tokaido Shinkansen, Tokaido Main\n  Line, Chuo Main Line, Kansai Main Line); address 名古屋市中村区名駅一丁目1番4号; ticket office hours \"5:30～23:00\";\n  lost property office \"9：00～20：00\"; connections listed: Meitetsu, Kintetsu, Nagoya City Transportation Bureau\n  (subway and city buses), Nagoya Rinkai Rapid Transit (Aonami line), JR Tokai Bus (highway buses), Meitetsu Bus.\n  Recommended meeting spot: \"モニュメント（中央コンコース桜通側）\" (the monument, central concourse, Sakura-dori side),\n  a gold clock with the letters TOWERS in front of the Towers 1F escalator. (Source: JR Central, 名古屋駅｜ＪＲ東海,\n  https://railway.jr-central.co.jp/station-guide/shinkansen/nagoya/index.html (Shift-JIS page, translated) , read\n  2 Dec 2026)",
+"u": [
+"https://railway.jr-central.co.jp/station-guide/shinkansen/nagoya/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- Meitetsu to Kintetsu (Kintetsu's own directions): \"Exit from the west ticket gates of 'MEITETSU NAGOYA Sta.,' then\n  proceed to 'Kintetsu-Nagoya Sta.' on the 1st basement floor.\" \"The west ticket gates are smaller than the central\n  ticket gates. The west ticket gates are the easiest access to the Kintetsu Line!\" With large luggage: up the\n  escalator to ground level, left to the JR station building, right inside it \"along coin lockers\", then an elevator\n  down to the Kintetsu gates on B1F. Kintetsu's \"Limited Express Ticket Office\" is at its gates. (Source: Kintetsu\n  Railway, From CHUBU CENTRAIR INTERNATIONAL AIRPORT,\n  https://www.kintetsu.co.jp/foreign/english/access/ngo.html , read 2 Dec 2026)",
+"u": [
+"https://www.kintetsu.co.jp/foreign/english/access/ngo.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- Meitetsu Nagoya gates named on Meitetsu's Tap to Ride page: \"Central Gates (entrance only), Central Gates (exit\n  only), West Gates\". (Source: Meitetsu, Tap to Ride, https://www.meitetsu.co.jp/eng/train/Ticket/tap/index.html ,\n  read 2 Dec 2026)\n- Subway at Nagoya Station: the JR map shows the Higashiyama Line reached from the Sakura-Dori Gate side and the\n  Sakura-dori Line from the central walkway (see above). Subway station numbers and exits at Nagoya were not read.\n  (Source: JR Central, map image above , read 2 Dec 2026)",
+"u": [
+"https://www.meitetsu.co.jp/eng/train/Ticket/tap/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Tourist information at the station (Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- 名古屋駅観光案内所 (Nagoya Station Tourist Information Center): \"名古屋市中村区名駅一丁目1-4（JR名古屋駅構内）\" (inside\n  JR Nagoya Station; English page: \"JR Nagoya Station Central Concourse\"); hours \"8:30～19:00\", \"※1月2・3日は8:30～\n  17:00\" (2 and 3 Jan 8:30-17:00); closed \"12月29日～1月1日\" (29 Dec - 1 Jan). Services shown on the page:\n  sightseeing information, tourism-related ticket sales, pamphlets, English, free Wi-Fi (baggage storage is not shown\n  for this centre). \"土日・休日の9:00～15:00は、ボランティアの方に案内のサポートをして頂いています\" (volunteers help\n  on weekends and holidays 9:00-15:00). Phone (+81)52-541-4301 (travel tips page). (Sources: Nagoya Convention &\n  Visitors Bureau, 観光案内所, https://www.nagoya-info.jp/useful/guide/ , and Tourist Information Center,\n  https://www.nagoya-info.jp/en/useful/guide/ ; Travel Tips, https://www.nagoya-info.jp/en/useful/traveltips/ , read\n  2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/useful/guide/",
+"https://www.nagoya-info.jp/en/useful/guide/",
+"https://www.nagoya-info.jp/en/useful/traveltips/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Tourist information at the station (Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- 名古屋駅観光案内所（太閤通口） (Nagoya Station Tourist Information Center, Taiko-dori Exit): \"アジア・アジアパラ競技\n  大会開催を機に新たにできた案内所\" (newly opened for the Asian Games and Asian Para Games); \"新幹線を降りてすぐの太閤\n  通口\" (at the Taiko-dori Exit right after getting off the Shinkansen); touch panels, sightseeing videos, Nagoya craft\n  displays; address \"名古屋市中村区椿町地 名古屋駅西側前広場内\" (in the west station square); hours \"9:00～17:00\"; closed\n  \"12月29日～1月1日\". Services shown: sightseeing information, pamphlets, English, touchscreen. (Source: as above ,\n  read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Tourist information at the station (Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- The same page lists the Oasis 21 i Center (Sakae) as the city centre that shows \"Baggage Storage\", and the Kanayama\n  Tourist Information Center (Kanayama Station North Exit, 9:00-19:00, closed 29 Dec - 1 Jan). Nagoya International\n  Center (address Nagono 1-47-1, Nakamura-ku, 3F) is listed with \"English Language Support\".\n  (Source: Nagoya Convention & Visitors Bureau, Tourist Information Center,\n  https://www.nagoya-info.jp/en/useful/guide/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/en/useful/guide/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Lockers, left luggage, ATMs and Wi-Fi at the station (JR Central, Nagoya Convention & Visitors Bureau, Meitetsu, read 2 Dec 2026)",
+"x": "- Lockers: JR Central's station map shows coin-locker symbols inside and outside the gates; Kintetsu's directions\n  mention coin lockers in the JR station building. No official page read gives locker sizes, prices, a locker company\n  or a staffed left-luggage counter at Nagoya Station. The station tourist information centre does not list baggage\n  storage; the Oasis 21 i Center in Sakae does. (Sources: JR Central map image above; Kintetsu ngo.html above; Nagoya\n  Convention & Visitors Bureau guide page above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Lockers, left luggage, ATMs and Wi-Fi at the station (JR Central, Nagoya Convention & Visitors Bureau, Meitetsu, read 2 Dec 2026)",
+"x": "- Shinkansen luggage (JR Central): up to 160 cm total \"at your feet or in the overhead baggage racks\"; 161-250 cm\n  \"must be placed in the baggage space located behind seats with an oversized baggage space. If you wish to use this\n  space, a reservation is required\"; \"Passengers traveling with oversized baggage without a reservation will be\n  charged a baggage fee (1,000 yen including tax)\"; over 250 cm \"cannot be brought on board\". (Source: JR Central,\n  Luggage information, https://global.jr-central.co.jp/en/info/oversized-baggage/ , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/oversized-baggage/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Lockers, left luggage, ATMs and Wi-Fi at the station (JR Central, Nagoya Convention & Visitors Bureau, Meitetsu, read 2 Dec 2026)",
+"x": "- ATMs: the Nagoya Convention & Visitors Bureau says \"Seven Bank ATMs are installed at 7-Eleven stores as well as many\n  other locations\" and \"Japan Post Bank ATMs can also be found in post offices\", \"Depending on the location, some ATMs\n  may not be able to assist your requests.\" No official list of ATMs inside Nagoya Station was readable (Seven Bank's\n  locator list loads by script). (Source: Nagoya Convention & Visitors Bureau, Travel Tips,\n  https://www.nagoya-info.jp/en/useful/traveltips/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/en/useful/traveltips/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Lockers, left luggage, ATMs and Wi-Fi at the station (JR Central, Nagoya Convention & Visitors Bureau, Meitetsu, read 2 Dec 2026)",
+"x": "- Wi-Fi (JR Central): \"JR-Central Wi-Fi\" at all Tokaido Shinkansen stations including Nagoya \"near the access points\n  ... around the ticket gate or waiting room\", also \"on the platform near the access point\" at Nagoya, and \"around\n  'JR Information Center' and 'Tourist Information' at Nagoya Station\". Conventional-line stations: \"Nagoya,\n  Takayama\". Network \"JR-Central_Free\", \"re-login every 60 minutes\". On trains: \"Shinkansen_Free_Wi-Fi\", re-login\n  every 30 minutes. (Source: JR Central, JR-Central Free Wi-Fi Service,\n  https://global.jr-central.co.jp/en/info/wireless/ , read 2 Dec 2026)\n- Meitetsu: \"Meitetsu Free Wi-Fi is available\" on the μSKY (2000 series) and the 2200 series. (Source: Meitetsu, First\n  Class Car Ticket (μticket), https://www.meitetsu.co.jp/eng/train/Ticket/first_class/index.html , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/wireless/",
+"https://www.meitetsu.co.jp/eng/train/Ticket/first_class/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "- Centrair's own access page could not be read (403, bot wall). Facts below come from the railway operator.\n- Meitetsu's diagram \"From Central Japan International Airport\" (read as an image, file dated 2026/03/12): to Meitetsu\n  Nagoya (NH36) \"980yen\", \"μSKY Ltd.Exp. 29 minutes / Limited Express 38 minutes\"; to Kanayama (NH34) 910 yen, 24 / 32\n  minutes; to Jingu-mae (NH33, for Atsuta Jingu) 830 yen, 21 / 29 minutes; to Inuyama (IY15) 1,510 yen, \"μSKY Ltd.Exp.\n  57 minutes / Semi Express 84 minutes\"; to Meitetsu Gifu 1,510 yen, 58 / 67 minutes. \"The travel times indicate the\n  shortest times including transfer times.\" (Source: Meitetsu, From & To The Airport,\n  https://www.meitetsu.co.jp/eng/airport-access/index.html (image\n  https://www.meitetsu.co.jp/eng/airport-access/__icsFiles/afieldfile/2026/03/12/airport_access_pic_01.svg ) , read\n  2 Dec 2026)",
+"u": [
+"https://www.meitetsu.co.jp/eng/airport-access/index.html",
+"https://www.meitetsu.co.jp/eng/airport-access/__icsFiles/afieldfile/2026/03/12/airport_access_pic_01.svg"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "- Airport station: \"Tickets and μtickets can be purchased at the left of the gate\"; μSKY boards from \"platform 1\";\n  other trains from platform 2 or 3. (Source: Meitetsu, From & To The Airport, as above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "- μSKY seats: \"All cars are first class cars. A first class car ticket (μticket) is required in addition to the regular\n  train ticket.\" μticket \"450 yen\"; \"All seats for First class cars are reserved\"; buying on board costs \"a surcharge\n  of 500 yen\" and \"if the seats are fully booked, standing will be required\"; on sale \"from a month prior\";\n  \"not valid after the train specified on the ticket has departed. Changes or refunds cannot be made if you miss\n  boarding a train.\" Rapid Limited Express and Limited Express (2200 series): \"Cars 1 and 2 are first class cars ...\n  Ordinary cars require only the regular train ticket.\" (Source: Meitetsu, First Class Car Ticket (μticket),\n  https://www.meitetsu.co.jp/eng/train/Ticket/first_class/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.meitetsu.co.jp/eng/train/Ticket/first_class/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "- Kintetsu's page gives \"approx. 30 minutes\" by μSKY, and \"By Express train (running in the early morning and late at\n  night only), it takes approx. 45 minutes\". (Source: Kintetsu Railway,\n  https://www.kintetsu.co.jp/foreign/english/access/ngo.html , read 2 Dec 2026)\n- Tap to Ride (contactless credit card) works at \"Central Japan International Airport\" and \"Meitetsu Nagoya\" among 16\n  Meitetsu stations: \"Fares collected will be based on adult fares\", \"One card cannot be used for multiple\n  individuals\". The page does not say whether a μticket can be paid this way. (Source: Meitetsu, Tap to Ride,\n  https://www.meitetsu.co.jp/eng/train/Ticket/tap/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.kintetsu.co.jp/foreign/english/access/ngo.html",
+"https://www.meitetsu.co.jp/eng/train/Ticket/tap/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "- Buses: Ghibli Park's Japanese access page lists a Meitetsu Bus from \"中部国際空港第一ターミナル\" (Centrair Terminal 1)\n  \"『藤が丘』経由\" (via Fujigaoka) to Expo 2005 Aichi Commemorative Park (Ghibli Park). No airport-to-Nagoya Station bus\n  timetable was read. (Source: Ghibli Park, アクセス, https://ghibli-park.jp/access/ , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/access/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
+"x": "- Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as\n  printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo\n  6:15 - Nagoya 7:50 - Kyoto 8:26 - Shin-Osaka 8:39; Hikari 631 Tokyo 6:21 - Nagoya 8:08 (track 16), Nagoya 8:13 -\n  Kyoto 9:08 - Shin-Osaka 9:21; Kodama 861 Nagoya 6:51 - Kyoto 7:38 - Shin-Osaka 7:51. That is about 1 h 34-35 min\n  Tokyo-Nagoya and 34 min Nagoya-Kyoto by Nozomi; about 1 h 47 min Tokyo-Nagoya by Hikari. Eastbound, Tokyo-bound\n  trains use tracks 14 and 15 at Nagoya. \"Please note that this is a basic timetable and not all trains are listed.\"\n  (Source: JR Central, Timetable, https://global.jr-central.co.jp/en/info/timetable/ (PDFs\n  https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf and\n  .../shinkansen_east_bound2603.pdf ) , read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/info/timetable/",
+"https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
+"x": "- JNTO's round figures (already in `japan-basics-sources.md`): Tokyo-Nagoya \"an hour and 40 minutes\", Kyoto 35 minutes,\n  Osaka 50 minutes. Use the timetable sample above for \"about\".\n- Nozomi peak periods (all seats reserved): JR Central's image for 2026/27: 24 Apr - 6 May 2026; 7-16 Aug 2026; 18-23\n  Sep 2026; 10-12 Oct 2026; 21-23 Nov 2026; 25 Dec 2026 - 5 Jan 2027; 9-11 Jan 2027; 20-22 Mar 2027. \"During the peak\n  periods, Nozomi trains do not have non-reserved seat setting available\"; holders of a non-reserved ticket may board\n  \"standing on the passageway, excluding Green Cars (Car No.8 to 10)\". \"Reserved seats go on sale from 10:00 AM one\n  month before the departure date\". (Source: JR Central, Nozomi trains are all reserved seating during the peak\n  periods, https://global.jr-central.co.jp/en/nozomi/ (dates image .../nozomi/img/img_date01_pc.png ) , read\n  2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/nozomi/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
+"x": "- Japan Rail Pass: \"'NOZOMI' and 'MIZUHO' trains on the Tokaido and Sanyo Shinkansen Lines are not covered by the\n  JAPAN RAIL PASS. However, if a JAPAN RAIL PASS holder additionally purchases an [ONLY WITH JAPAN RAIL PASS] NOZOMI\n  MIZUHO Ticket before boarding the train, the PASS holder may use a 'NOZOMI' or 'MIZUHO'\". \"Please purchase ... each\n  time\". Tokyo-Nagoya 4,180 yen (tax included; same price for Green, reserved and non-reserved). Sold \"From one month\n  prior to the day of boarding\". (Source: Japan Rail Pass (JR Group), Use of NOZOMI/MIZUHO trains,\n  https://japanrailpass.net/en/use/special-ticket/ , read 2 Dec 2026)",
+"u": [
+"https://japanrailpass.net/en/use/special-ticket/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
+"x": "- Limited Express Hida to Takayama: cross-checked with `takayama-sources.md` (JR Central timetable from March 2026):\n  10 Hida a day from Nagoya, all from track 11, first 7:43, last 20:17; JNTO \"about 2 hours 20 minutes\"; \"From\n  December 25, 2026, to January 5, 2027, all seats on the Limited Express 'Hida' trains will be reserved only\" (JR\n  Central Tourist Pass site). JR-Central Wi-Fi: \"Limited Express Hida, Nanki: All cars\". Nothing new was read today.",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
+"x": "- Kintetsu from Kintetsu-Nagoya (Kintetsu time chart, undated image): to Osaka-Namba \"Limited express: About 130\n  minutes\", basic fare 2,860 yen + limited express ticket 1,900 yen; to Iseshi / Ujiyamada \"About 85 minutes\", 1,740 +\n  1,320 yen; to Kashikojima \"About 125 minutes\", 2,370 + 1,610 yen; to Kyoto (via Yamato-Yagi) \"About 165 minutes\",\n  3,130 + 1,900 yen; to Kintetsu-Nara \"About 155 minutes\", 2,710 + 1,610 yen. (Source: Kintetsu Railway, Approximate\n  time required to each tourist spot, https://www.kintetsu.co.jp/foreign/english/access/major_sightseeing_spots.html\n  (image .../mss_time_nagoya.png ) , read 2 Dec 2026)\n- KINTETSU RAIL PASS: digital only since 1 April 2025; 1day 1,900, 2day 3,700, 5day 4,900, 5day plus 6,700 yen (Kintetsu\n  English top page). (Source: Kintetsu Railway, https://www.kintetsu.co.jp/foreign/english/ , read 2 Dec 2026)",
+"u": [
+"https://www.kintetsu.co.jp/foreign/english/access/major_sightseeing_spots.html",
+"https://www.kintetsu.co.jp/foreign/english/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- What it is: \"Ghibli Park is a park that represents the world of Studio Ghibli, and the five areas are spread out\n  across the massive grounds of Expo 2005 Aichi Commemorative Park (Moricoro Park).\" The five areas: Ghibli's Grand\n  Warehouse (indoor), Hill of Youth, Dondoko Forest (Satsuki and Mei's House), Mononoke Village, Valley of Witches.\n  \"This is a website for Ghibli Park in Aichi, not for Ghibli Museum, Mitaka (Tokyo).\" \"Ghibli Park tickets are not\n  valid at Ghibli Museum, Mitaka, and vice versa.\" (Source: Ghibli Park, What is Ghibli Park?,\n  https://ghibli-park.jp/en/about/ , and Tickets (Overseas Purchase), https://ghibli-park.jp/en/ticket/ , read\n  2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/about/",
+"https://ghibli-park.jp/en/ticket/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- CLOSED NOW: \"Ghibli Park and Rotunda Kazegaoka ... will be closed for maintenance from November 30th through December\n  8th, 2026 ... We look forward to welcoming you again from December 9th.\" (Source: Ghibli Park, notice of 24 Nov 2026,\n  https://ghibli-park.jp/en/info/info20261124.html , read 2 Dec 2026)\n- Earthquake notice: \"Due to an earthquake that occurred early this morning, Expo 2005 Aichi Commemorative Park, where\n  Ghibli Park is located, is closed\" (8 Nov 2026); the park later \"opened following safety checks\". (Source: Ghibli\n  Park, https://ghibli-park.jp/en/info/info20261108.html and .../info20261108-2.html , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/info/info20261124.html",
+"https://ghibli-park.jp/en/info/info20261108.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Hours (calendar): \"Weekdays 10:00 a.m. to 5:00 p.m.\"; \"Weekends and Holidays 9:00 a.m. to 5:00 p.m.\" Scheduled\n  closures read from the calendar markup: December 2026: 1-8, 15, 22, 28-31; January 2027: 1-3, 5, 12, 19, 26;\n  February 2027: 2, 9, 16, 24; March 2027: 2, 9, 16, 23, 30. These are Tuesdays, plus the maintenance closure, the New\n  Year closure and a Wednesday after a Tuesday holiday (24 Feb). \"Calendar updated May 1st, 2026. Dates and hours of\n  operation are subject to change\". (Source: Ghibli Park, Ghibli Park Calendar, https://ghibli-park.jp/en/calendar/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/calendar/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Tickets: \"Advanced reservations are required.\" \"Advanced reservation specific to the date of entry is required.\"\n  \"Please note that park tickets cannot be purchased at any area of Ghibli Park.\" Day passes (overseas purchase) go on\n  sale \"two months in advance, on the 10th at 2 p.m. (Japan time)\"; next: \"Reservations for February 2027 go on sale\n  December 10th 2026 at 2 p.m. (Japan time)\". Official overseas sellers linked from the page: \"LAWSON TICKET\" and\n  \"Klook\". Domestic purchase: Japanese-only page. (Source: Ghibli Park, Tickets (Overseas Purchase),\n  https://ghibli-park.jp/en/ticket/ , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/ticket/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- O-Sanpo Day Pass Premium (all five areas, all buildings): adults 7,300 yen weekdays / 7,800 yen weekends and\n  holidays; children (4-12) 3,650 / 3,900 yen; 0-3 free; \"a service charge will be applied when tickets are issued\".\n  O-Sanpo Day Pass Standard (Grand Warehouse, Mononoke Village, Valley of Witches): adults 3,300 / 3,800 yen, children\n  1,650 / 1,900 yen. Grand Warehouse entry times \"9 a.m. (*) / 10 a.m. / 11 a.m. / 12 p.m. / 1 p.m. / 2 p.m.\"; \"enter\n  ... no later than one hour after your reservation time. Early entry is not allowed.\" Other areas: \"Final entry ... is\n  at 4:30 p.m.\" (Source: as above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Valley of Witches buildings for Standard holders: same-day tickets via exchange vouchers handed out at 10:00 (9:00 on\n  weekends and holidays) near the Ticket Truck, limited, Okino Residence 400 yen, Howl's Castle 1,000 yen, The House of\n  Witches 400 yen (adults). (Source: as above , read 2 Dec 2026)\n- Re-entry: Premium \"Re-entry to each area is possible. (Re-entry to Ghibli's Grand Warehouse is available after 3:00\n  p.m. only.)\"; Standard \"Re-entry is possible only for Valley of Witches.\" Premium wristband \"pickup must be completed\n  by 12:00 p.m.\" (Source: as above, and FAQs, https://ghibli-park.jp/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/faq/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Rules: limit \"once per month\" per ticket type, \"a maximum of six tickets\"; tickets are in one name, \"All members of\n  your party must enter each area at the same time as the person whose name is on the tickets\"; \"Please bring your\n  passport\"; \"no refunds or changes to dates, times, ticket types, or the number of tickets\"; resale and gift purchase\n  \"strictly prohibited\"; \"Discounted tickets are not available\". (Source: Ghibli Park, ticket page above , read\n  2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- On the day: \"Large bags and suitcases are not allowed\", \"Ghibli Park does not provide storage services\"; lockers\n  (limited) at the North Gate Information Center, Global Center and West Gate; photography \"prohibited except for some\n  locations\", no tripods or selfie sticks; \"you may only eat food purchased inside Ghibli Park\"; no pets; some rides\n  closed in rain; \"In case of inclement weather, the park may close without prior notice.\" Help line +81 50 3626 2455\n  (international; in Japan 0570 089 154) \"During Ghibli Park operating hours\"; \"Ticket reservations/purchases cannot be\n  made over the phone.\" (Source: Ghibli Park, FAQs, https://ghibli-park.jp/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/faq/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Access: \"Take Linimo (Aichi Rapid Transit Co., Ltd Tobu Kyuryo Line) to Ai-Chikyuhaku Kinen Koen. The park is just\n  outside the station from Exit 2.\" No parking for Ghibli Park. Bus: Meitetsu Bus from the Meitetsu Bus Center\n  (Nagoya Station) \"4階24番のりば\" (4F, stand 24): weekdays 9 a day (7 non-stop), weekends and holidays 10 (all\n  non-stop), \"Operates only on Ghibli Park opening days\"; some runs are cashless trial buses (\"Cash payments are not\n  accepted as a general rule\"). Note: the English directions page still reads \"will begin November 1st when Ghibli\n  Park opens\" (2022 text). (Sources: Ghibli Park, Directions, https://ghibli-park.jp/en/directions/ , and アクセス,\n  https://ghibli-park.jp/access/ , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/directions/",
+"https://ghibli-park.jp/access/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Linimo: Fujigaoka (L01, where the subway Higashiyama Line ends, per Linimo's line diagram) to Ai-Chikyuhaku-kinen-koen\n  (L07): 3+2+2+2+2+2 minutes on the diagram, i.e. 13 minutes; whole line Fujigaoka-Yakusa 8.9 km, 17 minutes. The\n  subway Nagoya-Fujigaoka time was not read. Year-end: 29 Dec 2026 - 3 Jan 2027 Linimo runs the weekend/holiday\n  timetable. (Sources: Linimo (Aichi Rapid Transit), 駅一覧・距離・時間,\n  https://www.linimo.jp/station/2018021415130880.html (image .../images/2018021415130880_91.jpg), and 年末年始のダイヤ\n  について, https://www.linimo.jp/news/2026120215505216.html , read 2 Dec 2026)",
+"u": [
+"https://www.linimo.jp/station/2018021415130880.html",
+"https://www.linimo.jp/news/2026120215505216.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- No ticket needed for the surrounding park: \"No tickets or entry fees are required for Expo 2005 Aichi Commemorative\n  Park\" (Rotunda Kazegaoka café and shop 10:00-18:00, Cat Castle Playground, APM Cat Bus 1,000 yen adults one way).\n  (Source: Ghibli Park, Ghibli in the Park, https://ghibli-park.jp/en/park/ , read 2 Dec 2026)",
+"u": [
+"https://ghibli-park.jp/en/park/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"x": "- LEGOLAND's own site (legoland.jp) was blocked (403). Only the city bureau's spot page was read; check every figure\n  on legoland.jp before publishing.\n- English page: \"Opened in April 2017, LEGOLAND® Japan is an outdoor theme park for kids ages two to twelve\"; \"over 40\n  rides, attractions, and shows in eight different areas\"; SEA LIFE Nagoya and the LEGOLAND® Japan Hotel are part of\n  the resort. Address 2-2-1 Kinjo-futo, Minato-ku. Hours \"From 10:00. Closing time differs depending on the day (see\n  the website).\" Closed \"Irregular (see the website).\" 1 Day Pass \"Children: 3,700-5,200 yen\", \"Adults: 4,900-7,800\n  yen\" (tax included), \"Varies depending on the season\". (Source: Nagoya Convention & Visitors Bureau, LEGOLAND® JAPAN\n  RESORT, https://www.nagoya-info.jp/en/spot/detail/17/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/en/spot/detail/17/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"x": "- Conflicts between the bureau's English and Japanese pages: access \"Just outside of Kinjo-futo Station\" (EN) vs\n  \"あおなみ線「金城ふ頭」駅下車。徒歩10分\" (10 minutes' walk, JA); child ages \"Ages 3–12\" (EN) vs \"こどもは3歳～18歳、\n  おとなは19歳以上\" (child 3-18, adult 19+, JA). Use neither without LEGOLAND's own page. (Source: Nagoya Convention &\n  Visitors Bureau, レゴランド, https://www.nagoya-info.jp/spot/detail/17/ , read 2 Dec 2026)\n- Height or age rules per ride: not read (LEGOLAND site blocked).\n- SEA LIFE Nagoya: \"a hands-on aquarium located in the LEGOLAND® Japan Hotel\"; 2-7-1 Kinjo-futo; hours \"Differs\n  depending on the day\"; \"Open year-round\"; 1 Day Pass children 1,500 yen, adults 1,900 yen. (Source: Nagoya Convention\n  & Visitors Bureau, SEA LIFE Nagoya, https://www.nagoya-info.jp/en/spot/detail/3/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/spot/detail/17/",
+"https://www.nagoya-info.jp/en/spot/detail/3/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"x": "- Aonami line: Nagoya to Kinjofuto \"about 24 minutes\" (JR Central's SCMaglev page, below). The Aonami line's own site\n  (Japanese) gives fares by distance from 210 yen; no Nagoya-Kinjo-futo time on its pages read. manaca works on the\n  Aonami Line (Meitetsu manaca page). (Sources: JR Central, https://museum.jr-central.co.jp/en/access/ ; Nagoya Rinkai\n  Rapid Transit, 割引乗車券, https://www.aonamiline.co.jp/ticket/discount ; Meitetsu, IC Card \"manaca\",\n  https://www.meitetsu.co.jp/eng/train/Ticket/manaca/index.html , read 2 Dec 2026)",
+"u": [
+"https://museum.jr-central.co.jp/en/access/",
+"https://www.aonamiline.co.jp/ticket/discount",
+"https://www.meitetsu.co.jp/eng/train/Ticket/manaca/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Port of Nagoya Public Aquarium: open (Port of Nagoya Public Aquarium / Nagoya Port Foundation, read 2 Dec 2026)",
+"x": "- It is open: the site posts news dated 1 Dec 2026 (a new mini exhibition; \"新潟市水族館 マリンピア日本海から来館した\n  バンドウイルカ2頭を本日より展示開始しました\" - two bottlenose dolphins from Niigata on show from today). No closure or\n  renovation notice was found on the top page, news list or FAQ. (Source: 名古屋港水族館, https://nagoyaaqua.jp/ and\n  https://nagoyaaqua.jp/news/ , read 2 Dec 2026)\n- Closed days (FAQ, translated): \"休館日は、毎週月曜日です。ただし、祝日の場合は翌日が休館日となります。また、\n  ゴールデンウィークや7～9月・年末年始・春休み期間は無休です。\" (Closed Mondays, or the next day when Monday is a\n  holiday; open every day in Golden Week, July-September, the New Year period and spring holidays.) Maintenance\n  closures are posted on the calendar. (Source: 名古屋港水族館, よくある質問, https://nagoyaaqua.jp/faq/ , read\n  2 Dec 2026)",
+"u": [
+"https://nagoyaaqua.jp/",
+"https://nagoyaaqua.jp/news/",
+"https://nagoyaaqua.jp/faq/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Port of Nagoya Public Aquarium: open (Port of Nagoya Public Aquarium / Nagoya Port Foundation, read 2 Dec 2026)",
+"x": "- Hours (FAQ, translated): normal 9:30-17:30; Golden Week and summer (late July-August) 9:30-20:00; \"冬期（12月〜3月\n  中旬）は9:30〜17:00\" (winter, December to mid-March, 9:30-17:00); last entry one hour before closing. (Source: as\n  above , read 2 Dec 2026)\n- Tickets (Japanese ticket page): adults and high-school students 2,030 yen, primary and junior-high 1,010 yen, children\n  4+ 500 yen; \"当日であれば、水族館に何度でも再入館できます\" (same-day re-entry allowed, hand stamp at the exits). A\n  4-facility combined ticket with the Fuji Antarctic Museum, Port Building observation deck and Maritime Museum exists.\n  (Sources: 名古屋港水族館, 入館チケット, https://nagoyaaqua.jp/fee/ , and 館内案内, https://nagoyaaqua.jp/floormap/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://nagoyaaqua.jp/fee/",
+"https://nagoyaaqua.jp/floormap/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Port of Nagoya Public Aquarium: open (Port of Nagoya Public Aquarium / Nagoya Port Foundation, read 2 Dec 2026)",
+"x": "- Access (translated): \"地下鉄名港線「名古屋港」駅下車 3番出口より徒歩5分\" (subway Meiko Line, Nagoyako Station, exit 3, 5\n  minutes' walk). From Nagoya Station area: Higashiyama Line to Sakae, change to the Meijo Line towards Kanayama, to the\n  terminus Nagoyako; from Meitetsu or JR, change at Kanayama to the Meiko Line. (Source: 名古屋港水族館, 交通アクセス,\n  https://nagoyaaqua.jp/access/ , read 2 Dec 2026)\n- The orca is still listed on the floor guide (\"シャチとバンドウイルカ、カマイルカを展示\"); the English events page lists\n  \"Orca Training\" and a Dolphin Performance. Do not promise specific animals or show times; the site says events \"are\n  subject to cancellation or changes due to weather or the conditions of the animals\". (Sources: floormap above;\n  English, https://nagoyaaqua.jp/english/ , read 2 Dec 2026)",
+"u": [
+"https://nagoyaaqua.jp/access/",
+"https://nagoyaaqua.jp/english/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Toyota: museums near Nagoya and plant tours (TCMIT, Toyota Automobile Museum, Toyota Motor Corporation, read 2 Dec 2026)",
+"x": "- Toyota Commemorative Museum of Industry and Technology: hours \"9:30 am to 5:00 pm (Admission until 4:30 pm)\"; closed\n  \"Monday (Tuesday, if Monday is a holiday), Year-end, and New Year's Holidays\". Unscheduled closures when a storm\n  warning is in effect for Owari, or after an earthquake of \"upper 5 or higher\" in Nagoya. (Sources: TCMIT, home and\n  Museum Calendar, https://www.tcmit.org/english/ and https://www.tcmit.org/english/visit/openinghour/ , read\n  2 Dec 2026)\n- TCMIT location and access: \"It is located near Nagoya station\"; 1-35 Noritake Shinmachi 4-chome, Nishi-ku; \"3\n  minutes walk from Sako Station on the Nagoya Line\" (Meitetsu); Me~guru from \"Nagoya Station Bus Terminal Platform\n  No.11\", stop in front of the main entrance; \"Taxi: Five minutes from Nagoya Station\". (Source: TCMIT, Location,\n  https://www.tcmit.org/english/visit/access/ , read 2 Dec 2026)",
+"u": [
+"https://www.tcmit.org/english/",
+"https://www.tcmit.org/english/visit/openinghour/",
+"https://www.tcmit.org/english/visit/access/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Toyota: museums near Nagoya and plant tours (TCMIT, Toyota Automobile Museum, Toyota Motor Corporation, read 2 Dec 2026)",
+"x": "- TCMIT admission: adults (18+) 1,000 yen, university 600, junior and senior high 500, primary 300, seniors (65+) 200;\n  combined ticket with the Toyota Automobile Museum: adults 1,800 yen (\"Cash Payment Only\"). 20% off with a subway 1-Day\n  ticket, Donichi Eco Kippu or Me~guru One-Day Pass. (Source: TCMIT, Admission,\n  https://www.tcmit.org/english/visit/admission/ , read 2 Dec 2026)\n- Conflict: the Nagoya Convention & Visitors Bureau's Me~guru pages show different TCMIT prices (seniors 600, university\n  500, junior/senior high 300, primary 200 yen before discount). Use the museum's own page. TCMIT phone: 052-551-6115 in\n  the site footer, 052-551-6111 on the Location page. (Source: Nagoya Convention & Visitors Bureau,\n  https://www.nagoya-info.jp/en/useful/meguru/ , read 2 Dec 2026)",
+"u": [
+"https://www.tcmit.org/english/visit/admission/",
+"https://www.nagoya-info.jp/en/useful/meguru/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Toyota: museums near Nagoya and plant tours (TCMIT, Toyota Automobile Museum, Toyota Motor Corporation, read 2 Dec 2026)",
+"x": "- Toyota Automobile Museum (Nagakute): hours \"9:30-17:00 (Last admission is at 16:30.)\"; closed \"Monday (or Tuesday when\n  Monday falls on a public holiday), the Year-end and New Year holidays\"; \"the museum may be closed due to inclement\n  weather\". Special exhibition \"Japan's Motorization Journey\" 11 Sep 2026 - 28 Feb 2027. (Sources: Toyota Automobile\n  Museum, https://toyota-automobile-museum.jp/en/ and Museum Calendar,\n  https://toyota-automobile-museum.jp/en/visit/calendar/ , read 2 Dec 2026)",
+"u": [
+"https://toyota-automobile-museum.jp/en/",
+"https://toyota-automobile-museum.jp/en/visit/calendar/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Toyota: museums near Nagoya and plant tours (TCMIT, Toyota Automobile Museum, Toyota Motor Corporation, read 2 Dec 2026)",
+"x": "- Access: \"A five-minute walk from 'Geidai-dori Station (Toyota Automobile Museum)' on the Linimo (Tobu Kyuryo) Line\n  [Exit 1]\", or Meitetsu Bus \"Toyota Hakubutsukan-mae\". Linimo Fujigaoka to Geidai-dori: 3+2+2+2 = 9 minutes on\n  Linimo's diagram. Admission adults 1,200 yen, seniors 700, junior and senior high 600, primary 400. (Sources: Toyota\n  Automobile Museum, Access, https://toyota-automobile-museum.jp/en/visit/access/ , and Admission Fees,\n  https://toyota-automobile-museum.jp/en/visit/admission/ ; Linimo diagram above , read 2 Dec 2026)",
+"u": [
+"https://toyota-automobile-museum.jp/en/visit/access/",
+"https://toyota-automobile-museum.jp/en/visit/admission/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Toyota: museums near Nagoya and plant tours (TCMIT, Toyota Automobile Museum, Toyota Motor Corporation, read 2 Dec 2026)",
+"x": "- Plant tours are suspended: \"Please note we have suspended plant tours (Motomachi, Takaoka and Tsutsumi Plants) offered\n  at Toyota Motor Corporation headquarters area. Period of suspension: from July 12, 2021 until further notice.\"\n  Toyota offers a \"Toyota Virtual Plant Tour\" online. The Toyota Kaikan Museum itself is open (new 2F exhibition from 5\n  June 2026). (Source: Toyota Motor Corporation, Toyota Kaikan Museum,\n  https://www.toyota.co.jp/en/about_toyota/facility/toyota_kaikan/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.toyota.co.jp/en/about_toyota/facility/toyota_kaikan/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Castle (Nagoya City, Nagoya Castle official site, read 2 Dec 2026)",
+"x": "- Main keep closed: \"Nagoya Castle is open today.（The tower keep and some other structures cannot be entered.）\"\n  Japanese guide page: \"名古屋城天守閣 (再建) 閉館中\" (the 1959 reconstructed keep is closed); \"耐震性が低いことに対応する\n  ため、天守閣を閉館しました\" (closed because of low earthquake resistance). (Sources: Nagoya Castle,\n  https://www.nagoyajo.city.nagoya.jp/en/ and 天守閣, https://www.nagoyajo.city.nagoya.jp/guide/tenshu/ , read\n  2 Dec 2026)",
+"u": [
+"https://www.nagoyajo.city.nagoya.jp/en/",
+"https://www.nagoyajo.city.nagoya.jp/guide/tenshu/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Castle (Nagoya City, Nagoya Castle official site, read 2 Dec 2026)",
+"x": "- Wooden reconstruction: \"Nagoya City is planning to rebuild the tower keeps\" in wood; the Japanese page says\n  \"現在、この天守の木造復元事業を進めています\" (the wooden restoration project is in progress). No completion date is\n  given on any page read. A full-size staircase model (\"ステップなごや\") and VR video can be seen. Do not give a reopening\n  year. (Sources: Nagoya Castle, Tower Keep Restoration, https://www.nagoyajo.city.nagoya.jp/en/tenshu/ , and 天守閣の\n  整備, https://www.nagoyajo.city.nagoya.jp/save/tenshu/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoyajo.city.nagoya.jp/en/tenshu/",
+"https://www.nagoyajo.city.nagoya.jp/save/tenshu/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Castle (Nagoya City, Nagoya Castle official site, read 2 Dec 2026)",
+"x": "- Open: the Hommaru Palace, \"9am until 4pm\", \"Free, however a ticket to Nagoya Castle is required\"; \"No food or drink\",\n  \"Mobile phone use is prohibited\", \"lighting is kept to a minimum, air conditioning and toilets are not installed\";\n  suitcases in \"the free use lockers inside the entrance\". (Source: Nagoya Castle, Hommaru Palace,\n  https://www.nagoyajo.city.nagoya.jp/en/nagoyajo/honmarugoten/ , read 2 Dec 2026)\n- Hours: \"9:00 a.m. - 4:30 p.m. (Entrance to Nagoya Castle until 4:00 p.m.)\"; last admission to the Hommaru Palace and\n  Nishinomaru Okura Museum 4:00 pm; \"about 10 minutes walk from the Main or East Gates to the Hommaru Palace\". Closed\n  \"December 29 - January 1\". (Source: Nagoya Castle, Visitor Information,\n  https://www.nagoyajo.city.nagoya.jp/en/information/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoyajo.city.nagoya.jp/en/nagoyajo/honmarugoten/",
+"https://www.nagoyajo.city.nagoya.jp/en/information/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Nagoya Castle (Nagoya City, Nagoya Castle official site, read 2 Dec 2026)",
+"x": "- Admission (new from 1 October 2026): adults 1,000 yen (was 500); junior high and younger free; cash, credit cards and\n  IC cards (manaca, TOICA, Suica and others) at the counter; the Tokugawaen combination ticket 1,040 yen, cash only.\n  \"改定前に購入された観覧券についてはそのままお使いいただけます\" (tickets bought before the change stay valid).\n  (Sources: Visitor Information above; 名古屋城観覧料・駐車場料金の改定について,\n  https://www.nagoyajo.city.nagoya.jp/topics/2026/06/20260601_4849.html , read 2 Dec 2026)\n- Free English guided tours by AGGN: \"Everyday (except Dec. 29 through Jan. 4) at 12:30 from the Main Gate and East\n  Gate\", no reservation; \"subject to cancel\". (Source: Visitor Information above , read 2 Dec 2026)\n- Access: subway Meijo Line \"Nagoyajo\" (M07) or Tsurumai Line \"Sengencho\" (T05); Meitetsu Seto Line \"Higashi-ote\";\n  Me~guru; city bus. (Source: Visitor Information above , read 2 Dec 2026)",
+"u": [
+"https://www.nagoyajo.city.nagoya.jp/topics/2026/06/20260601_4849.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Atsuta Jingu (Atsuta Jingu notice; Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- The shrine's own site is down: \"現在、熱田神宮公式ホームページは、システムメンテナンスのため一時停止しております\"\n  (the official website is temporarily stopped for system maintenance). Enquiries 052-671-4151, \"月～日 8:30～16:30\".\n  (Source: Atsuta Jingu, https://www.atsutajingu.or.jp/en/ , read 2 Dec 2026)\n- Access (Japanese bureau page, translated): main (south) gate: subway Meijo Line \"熱田神宮伝馬町\" (Atsuta Jingu\n  Temmacho) exit 1, 7 minutes; west gate: subway Meijo Line \"熱田神宮西\" (Atsuta Jingu Nishi) exit 2, 7 minutes; east\n  gate: Meitetsu Nagoya Line \"神宮前\" (Jingu-mae), 3 minutes; JR Tokaido Line \"熱田\" (Atsuta), 8 minutes. (Source: Nagoya\n  Convention & Visitors Bureau, 熱田神宮, https://www.nagoya-info.jp/spot/detail/11/ , read 2 Dec 2026)",
+"u": [
+"https://www.atsutajingu.or.jp/en/",
+"https://www.nagoya-info.jp/spot/detail/11/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Atsuta Jingu (Atsuta Jingu notice; Nagoya Convention & Visitors Bureau, read 2 Dec 2026)",
+"x": "- Hours: \"Shrine is open for 24 hours to pray\" (EN); JA \"【神宮】無し\" (no set hours). Treasure Hall and Kusanagi-kan\n  9:00-16:30, entry until 16:00 (JA; EN says 16:10); Treasure Hall closed \"原則、最終木曜とその前日 12/25～12/31\"\n  (as a rule the last Thursday and the day before, and 25-31 Dec; EN says \"Final Wednesday and following day\"). Treasure\n  Hall adults 500 yen (EN). Use the Japanese page and recheck on the shrine's site when it is back. (Sources:\n  https://www.nagoya-info.jp/spot/detail/11/ and https://www.nagoya-info.jp/en/spot/detail/11/ , read 2 Dec 2026)\n- \"TEL 052-671-4151 (英語での問い合わせ否)\" (no English enquiries). No official etiquette rules were read.\n- Getting there from the airport: Meitetsu Jingu-mae is on the μSKY line, 21 minutes by μSKY (Meitetsu diagram above).",
+"u": [
+"https://www.nagoya-info.jp/spot/detail/11/",
+"https://www.nagoya-info.jp/en/spot/detail/11/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Inuyama Castle (Inuyama Castle Management Office, read 2 Dec 2026)",
+"x": "- \"天守は現存する日本最古のものです\" (its keep is the oldest surviving in Japan); built around 1537 (\"天文6年（1537）頃\").\n  (Source: 国宝犬山城, https://inuyama-castle.jp/ , read 2 Dec 2026)\n- Hours \"9:00～17:00 最終入場は16:30\"; \"混雑状況により入場を制限させていただく場合がございます\" (entry may be limited when\n  crowded); closed \"12月29日～31日\". Admission adults 1,000 yen, primary and junior high 200 yen. Visit \"30～40分程\";\n  at weekends and peak seasons \"1時間以上お待ちいただくこともございます\" (waits of over an hour); no reservations; live\n  wait time on the site. (Sources: 国宝犬山城, top page and よくある質問, https://inuyama-castle.jp/faq/ , read\n  2 Dec 2026)\n- Inside the keep: no toilets or rest areas; \"国宝に指定された文化財であるため、エレベーター等昇降用設備はございません\"\n  (no lifts); not wheelchair accessible; pamphlets in English, Chinese and Korean at the gate. (Source: FAQ above , read\n  2 Dec 2026)",
+"u": [
+"https://inuyama-castle.jp/",
+"https://inuyama-castle.jp/faq/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Inuyama Castle (Inuyama Castle Management Office, read 2 Dec 2026)",
+"x": "- Works: \"令和9年1月4日（月）～2月28日（日）\" (4 Jan - 28 Feb 2027) repair of the 4th-floor railing and veranda; \"天守内部\n  には入場可能です\" (the keep stays open) but \"4階の廻縁を1周することはできません\" (you cannot walk round the 4th-floor\n  veranda); admission unchanged; no scaffolding outside. (Source: 国宝犬山城, 犬山城天守高欄等修理工事に伴う一部入場制限\n  について, https://inuyama-castle.jp/news/detail/256/ , read 2 Dec 2026)\n- Access (castle site, translated): \"名古屋駅から犬山駅まで、名鉄電車（直通）で約25分\" (about 25 minutes from Nagoya to\n  Inuyama by direct Meitetsu train); from Meitetsu Nagoya \"名鉄犬山線急行または準急 新鵜沼行 → 犬山駅\" (Inuyama Line\n  Express or Semi Express for Shin-Unuma), \"約25分～\"; from Centrair by μSKY for Shin-Unuma, no change, \"約55分～\";\n  Inuyama Station (west exit) to the castle on foot \"約 20 分\". Inuyama-yuen Station is not mentioned on the castle's\n  access page. (Source: 国宝犬山城, 交通案内, https://inuyama-castle.jp/access/ , read 2 Dec 2026)",
+"u": [
+"https://inuyama-castle.jp/news/detail/256/",
+"https://inuyama-castle.jp/access/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Inuyama Castle (Inuyama Castle Management Office, read 2 Dec 2026)",
+"x": "- Notice of 22 Oct 2026 \"多言語サービスの一時停止について\" (multilingual service temporarily suspended) was listed but not\n  opened. (Source: top page , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > SCMAGLEV and Railway Park (JR Central, read 2 Dec 2026)",
+"x": "- \"We have 39 rolling stock displays, which include Maglev and conventional rolling stock\"; \"the largest diorama in\n  Japan\"; simulators. Address 3-2-2 Kinjofuto, Minato-ku. (Source: JR Central, SCMAGLEV and Railway Park,\n  https://museum.jr-central.co.jp/en/ , read 2 Dec 2026)",
+"u": [
+"https://museum.jr-central.co.jp/en/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > SCMAGLEV and Railway Park (JR Central, read 2 Dec 2026)",
+"x": "- Hours \"10:00~17:30 (last admission 30 minutes before closing)\". Closed \"Tuesday*\" (\"When a National Holiday falls on a\n  Tuesday, the museum is open on a Tuesday and closed on the following day\") and \"Dec 28th - Jan 1st\"; Japanese page\n  adds \"ゴールデンウィーク、お盆、年始期間等は一部火曜日も開館します\" (some Tuesdays open in Golden Week, Obon, early\n  January) and closures for weather. Admission adults 1,200 yen, school children 500, children 3+ 200. Shinkansen\n  driving simulator 500 yen and conventional simulator 100 yen, first come first served, same-day admission ticket\n  needed. Free audio guide in 8 languages via the museum's free Wi-Fi. (Sources: JR Central, Facilities,\n  https://museum.jr-central.co.jp/en/facilities/ and https://museum.jr-central.co.jp/facilities/ , read 2 Dec 2026)",
+"u": [
+"https://museum.jr-central.co.jp/en/facilities/",
+"https://museum.jr-central.co.jp/facilities/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > SCMAGLEV and Railway Park (JR Central, read 2 Dec 2026)",
+"x": "- Access: \"Just a short walk (about two minutes) from Kinjofuto Station on the Aonami Line\"; \"Take Aonami Line to\n  Kinjofuto Station (It takes about 24 minutes to Kinjofuto Station)\"; \"There is no parking lot at the museum.\"\n  (Source: JR Central, Access Information, https://museum.jr-central.co.jp/en/access/ , read 2 Dec 2026)",
+"u": [
+"https://museum.jr-central.co.jp/en/access/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > What to eat in Nagoya (Nagoya Convention & Visitors Bureau, MAFF, read 2 Dec 2026)",
+"x": "- \"なごやめし\" defined (the bureau quoting the Nagoya-meshi promotion council): \"みそかつ、手羽先、ひつまぶしなど名古屋及び\n  近郊で広く受け入れられ、愛されてきた地域独特のメニュー\" (dishes unique to the area, such as miso katsu, tebasaki and\n  hitsumabushi, widely loved in and around Nagoya). (Source: Nagoya Convention & Visitors Bureau, なごやめしダイジェスト,\n  https://www.nagoya-info.jp/gourmet/digest/ , read 2 Dec 2026)\n- Hitsumabushi (translated): grilled eel cut into strips on hot rice in a wooden tub; \"１杯目はそのまま、2杯目は薬味を散ら\n  し、3杯目はダシ（またはお茶）をかけてさらさらと。1品で3つの味を楽しめる\" (first bowl as it is, second with condiments,\n  third with dashi or tea poured over: three tastes from one dish); Aichi uses a rich tamari-based sauce. English page:\n  \"A gourmet dish in which a single serve is enjoyed in three different ways.\" (Sources: as above, and\n  https://www.nagoya-info.jp/en/gourmet/digest/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/gourmet/digest/",
+"https://www.nagoya-info.jp/en/gourmet/digest/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > What to eat in Nagoya (Nagoya Convention & Visitors Bureau, MAFF, read 2 Dec 2026)",
+"x": "- Miso katsu (translated): \"豆味噌ベースのタレをかけたトンカツ。串カツも含む\" (pork cutlet with a bean-miso-based sauce,\n  skewers included); some shops pour the sauce over, some dip the cutlet in a pot of sauce. (Source: JA digest above ,\n  read 2 Dec 2026)\n- Tebasaki (translated): properly \"手羽先唐揚げ\"; wing tips fried plain, brushed with a sweet-salty sauce and sprinkled\n  with spices and sesame. (Source: JA digest above , read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > What to eat in Nagoya (Nagoya Convention & Visitors Bureau, MAFF, read 2 Dec 2026)",
+"x": "- Kishimen: MAFF: \"Flat udon (thick Japanese noodles) about 1 mm thick and 7 to 8 mm wide are called 'Kishimen'. It is\n  the soul food of Aichi Prefecture\"; cold version \"Koro\" in summer. Bureau: dried kishimen is defined by JAS as \"幅\n  4.5mm以上、厚さ2mm未満\" (at least 4.5 mm wide, under 2 mm thick). The two widths differ because one is MAFF's description\n  and one the JAS rule for dried noodles; quote each with its source. (Sources: MAFF, Kishimen,\n  https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/454/index.html ; JA digest above , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/454/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > What to eat in Nagoya (Nagoya Convention & Visitors Bureau, MAFF, read 2 Dec 2026)",
+"x": "- Miso-nikomi udon: MAFF: \"prepared by simmering Hatcho-miso soup and chewy 'udon'\"; \"made in an earthenware pot\";\n  noodles made \"from wheat and water only without salt\"; \"Cooked rice can be added to make 'ojiya' ... after eating\n  noodles.\" (Source: MAFF, Miso-nikomi Udon,\n  https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/5675/index.html , read 2 Dec 2026)\n- Morning service (translated): \"主に朝の時間帯、ドリンクをオーダーするとトーストやゆで玉子が無料で付く喫茶店の\n  サービス\" (in the morning, order a drink at a coffee shop and toast or a boiled egg comes free). Ogura toast: toast with\n  butter or margarine and sweet red bean paste, \"和洋折衷スイーツ\" (a Japanese-Western sweet). (Source: JA digest above ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/5675/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > What to eat in Nagoya (Nagoya Convention & Visitors Bureau, MAFF, read 2 Dec 2026)",
+"x": "- Tenmusu (translated): \"小エビの天ぷらを具にして海苔をまいた小ぶりのおむすび\" (small rice balls with a small shrimp\n  tempura inside, wrapped in nori), about half the size of a usual rice ball. English page: \"Originally from Tsu City,\n  it became a Nagoya staple\". (Sources: JA and EN digest above , read 2 Dec 2026)\n- Also on the bureau's list: Nagoya Cochin chicken, ankake spaghetti, miso oden, dote-ni, Taiwan ramen, ebi-furai,\n  curry udon. MAFF's Aichi list includes Miso-nikomi Udon, Kishimen and Miso Oden. (Sources: digest pages above; MAFF,\n  Aichi, https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/pref/aichi/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/pref/aichi/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Getting around: subway passes, Me~guru, IC cards (Nagoya City Transportation Bureau, Nagoya Convention & Visitors Bureau, JR Central, Meitetsu, read 2 Dec 2026)",
+"x": "- Subway single fares: adults 210 / 240 / 270 / 310 / 340 yen (zones 1-5), children 100-170 yen. City bus flat fare 210\n  yen adults, 100 children; board at the front, pay when boarding (Key Route Bus 2 the other way round). (Source: Nagoya\n  City Transportation Bureau, City Bus & Subway Guide (PDF, dated 2026-12),\n  https://www.kotsu.city.nagoya.jp/rp/Jassets/pdf/lang/city_bus_subway_guide_202612.pdf , read 2 Dec 2026)\n- Passes (same PDF): \"City Bus & Subway 1-Day Ticket\" 870 yen adults, 430 children; \"City Bus 1-Day Ticket\" 620 / 310;\n  \"Subway 24-Hour Ticket\" 760 / 380; \"The Weekend Eco Ticket (Donichi Eco Kippu) is a 1-Day Ticket available only on\n  Saturdays, Sundays, and national holidays ... and the 8th day of each month (Environment Conservation Day) for use\n  with the city buses and subways. Fee for adults: 620 yen: children 310 yen\". (Source: as above , read 2 Dec 2026)",
+"u": [
+"https://www.kotsu.city.nagoya.jp/rp/Jassets/pdf/lang/city_bus_subway_guide_202612.pdf"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Getting around: subway passes, Me~guru, IC cards (Nagoya City Transportation Bureau, Nagoya Convention & Visitors Bureau, JR Central, Meitetsu, read 2 Dec 2026)",
+"x": "- Me~guru sightseeing bus (Japanese bureau page, translated): runs \"火曜～日曜\" (Tuesday to Sunday); no service \"月曜\n  （休日の場合は直後の平日）および年末年始（12月29日～1月3日）\" (Mondays, or the next weekday after a Monday holiday, and\n  29 Dec - 3 Jan); every 20-40 minutes on weekends and holidays, every 30-60 minutes on weekdays; single ride adults 210\n  yen, children 100; the Donichi Eco Kippu, 1-Day Ticket and manaca are accepted, the Subway 24-Hour Ticket is not;\n  \"メーグル1DAYチケット 大人 500円 小児 250円\", sold on the bus. (Source: Nagoya Convention & Visitors Bureau, 運行日・料金・\n  チケット取扱所, https://www.nagoya-info.jp/useful/meguru_guide/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/useful/meguru_guide/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Getting around: subway passes, Me~guru, IC cards (Nagoya City Transportation Bureau, Nagoya Convention & Visitors Bureau, JR Central, Meitetsu, read 2 Dec 2026)",
+"x": "- Me~guru route (English page): from Nagoya Station \"bus stop no. 11\"; stops include the Toyota Commemorative Museum,\n  Noritake Garden, Shikemichi, Nagoya Castle, the Tokugawa area and Sakae; \"Buses departing Nagoya Station at 8:30 and\n  9:00 are direct services with Nagoya Castle as the final destination\"; the 17:00 from Nagoya Station runs a short\n  route. (Source: Nagoya Convention & Visitors Bureau, Route Bus Me~guru,\n  https://www.nagoya-info.jp/en/useful/meguru/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/en/useful/meguru/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Getting around: subway passes, Me~guru, IC cards (Nagoya City Transportation Bureau, Nagoya Convention & Visitors Bureau, JR Central, Meitetsu, read 2 Dec 2026)",
+"x": "- manaca: \"manaca can be used on Meitetsu trains & buses, the Toyohashi Railway, Nagoya city transportation (subways and\n  buses), the Aonami Line, and the Yutorito Line\"; \"In addition to the TOICA areas of the Central Japan Railway\n  Company, manaca cards can be used in other transportation IC card areas nationwide\"; \"Other companies' IC cards can\n  be used in the manaca area.\" The Transportation Bureau's guide adds Linimo to the manaca network. (Sources: Meitetsu,\n  IC Card \"manaca\", https://www.meitetsu.co.jp/eng/train/Ticket/manaca/index.html ; subway guide PDF above , read\n  2 Dec 2026)",
+"u": [
+"https://www.meitetsu.co.jp/eng/train/Ticket/manaca/index.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Getting around: subway passes, Me~guru, IC cards (Nagoya City Transportation Bureau, Nagoya Convention & Visitors Bureau, JR Central, Meitetsu, read 2 Dec 2026)",
+"x": "- TOICA (JR Central): 2,000 yen including a 500 yen deposit, \"Only cash is accepted\"; \"It is not possible to use toica\n  card to travel between disjoined IC card areas\"; usable in the Kitaca, PASMO, Suica, manaca, PiTaPa, ICOCA, HAYAKAKEN,\n  nimoca and SUGOCA areas, but \"TOICA cannot be used for some transportation companies in PASMO and PiTaPa area\".\n  (Source: JR Central, Tokai IC Card (TOICA), https://global.jr-central.co.jp/en/tickets/buy/toica/ , read 2 Dec 2026)\n- Nagoya Castle accepts IC cards (manaca, TOICA, Kitaca, PASMO, Suica, ICOCA, HAYAKAKEN, nimoca, SUGOCA) for admission;\n  Ghibli Park shops take \"prepaid transportation cards\". (Sources: Nagoya Castle Visitor Information; Ghibli Park FAQs ,\n  read 2 Dec 2026)",
+"u": [
+"https://global.jr-central.co.jp/en/tickets/buy/toica/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Weather (JMA, read 2 Dec 2026)",
+"x": "- Nagoya normals 1991-2020, monthly mean temperature (°C): Jan 4.8, Feb 5.5, Mar 9.2, Apr 14.6, May 19.4, Jun 23.0,\n  Jul 26.9, Aug 28.2, Sep 24.5, Oct 18.6, Nov 12.6, Dec 7.2; year 16.2. Daily maximum: Jan 9.3, Aug 33.2. Daily\n  minimum: Jan 1.1, Aug 24.7. Precipitation (mm): Jan 50.8, Jun 186.5, Jul 211.4, Sep 231.6 (wettest), Dec 56.6; year\n  1578.9. Snow-depth totals Jan 4 cm, Feb 5 cm, Dec 3 cm. (Source: JMA, 名古屋 平年値（年・月ごとの値）,\n  https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=51&block_no=47636&year=&month=&day=&view= , read\n  2 Dec 2026)\n- Rainy season, Tokai region: normal start \"6月6日頃\" (around 6 June), end \"7月19日頃\" (around 19 July) (1991-2020); 2026:\n  around 2 June to around 9 July. (Source: JMA, 過去の梅雨入りと梅雨明け（東海）,\n  https://www.data.jma.go.jp/cpd/baiu/kako_baiu08.html , read 2 Dec 2026)",
+"u": [
+"https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=51&block_no=47636&year=&month=&day=&view=",
+"https://www.data.jma.go.jp/cpd/baiu/kako_baiu08.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Weather (JMA, read 2 Dec 2026)",
+"x": "- Typhoons approaching the Tokai region, normal per month: May 0.1, Jun 0.2, Jul 0.6, Aug 0.8, Sep 1.2, Oct 0.7; year\n  3.5. (Source: JMA, 台風の平年値 (地方ごとの台風接近数),\n  https://www.data.jma.go.jp/typhoon/statistics/average/average.html , read 2 Dec 2026)\n- Ghibli Park's own advice: summer \"(May through the middle of October)\" heat, bring water and sun protection; winter\n  \"Temperatures may fall below 0℃, and it may snow.\" (Source: Ghibli Park FAQs , read 2 Dec 2026)",
+"u": [
+"https://www.data.jma.go.jp/typhoon/statistics/average/average.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Help: emergencies, medical information, multilingual support (Nagoya International Center, Aichi Prefecture, read 2 Dec 2026)",
+"x": "- 110 police, 119 ambulance and fire, Japan Visitor Hotline 050-3816-2787 (24 hours): use `japan-basics-sources.md`\n  and `japan-health-sources.md`. Warning: the Nagoya Convention & Visitors Bureau's Travel Tips page prints the hotline\n  as \"050-3816-3787\" and a \"Police Department ENGLISH Hotline call 3510-0110\"; both differ from JNTO's own number and\n  from the Tokyo police line in our notes. Do not copy them. (Source: Nagoya Convention & Visitors Bureau, Travel\n  Tips, https://www.nagoya-info.jp/en/useful/traveltips/ , read 2 Dec 2026)",
+"u": [
+"https://www.nagoya-info.jp/en/useful/traveltips/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Help: emergencies, medical information, multilingual support (Nagoya International Center, Aichi Prefecture, read 2 Dec 2026)",
+"x": "- Nagoya International Center (NIC) Information Counter: (+81)52-581-0100; \"9:00~19:00 (Tues. to Sun.)\"; \"Closed :\n  Mondays, Dec. 29 through Jan. 3, the 2nd Sunday of Aug. and Feb.\"; English 9:00-19:00, other languages at set times;\n  covers medical services in foreign languages, travel and tourist information (bureau's page). NIC's own notice: \"NIC\n  will be closed from Monday, December 28th, 2026 to Monday, January 4th, 2027\" (reopens 5 Jan 2027, 9:00). (Sources:\n  Nagoya Convention & Visitors Bureau, Travel Tips, as above; Nagoya International Center, Notice of Year-End and New\n  Year Holidays, https://www.nic-nagoya.or.jp/en/news-events/notice/2027/01042359.html , read 2 Dec 2026)",
+"u": [
+"https://www.nic-nagoya.or.jp/en/news-events/notice/2027/01042359.html"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Help: emergencies, medical information, multilingual support (Nagoya International Center, Aichi Prefecture, read 2 Dec 2026)",
+"x": "- Aichi Emergency Medical Guide (あいち救急医療ガイド, Aichi Prefecture): \"Search for hospitals/clinics in Aichi Prefecture\n  (Emergency medical care, foreign language support, etc.)\"; \"Information of medical institutions 050-5810-5884 - For\n  information on medical institutions, you can use our automated phone & fax service.\" \"救急医療情報センターでは医療相談は\n  行っておりません\" (the centre gives no medical advice). NIC's home page links it as \"Aichi Medical Information Guide\".\n  (Sources: Aichi Prefecture, あいち救急医療ガイド, https://www.qq.pref.aichi.jp/ ; Nagoya International Center,\n  https://www.nic-nagoya.or.jp/en/ , read 2 Dec 2026)\n- JR Central lost property at Nagoya: 9:00-20:00 (JR station page above). Subway lost and found: \"Next to the\n  Transportation Bureau Sakae Service Center (in front of the Sakae Station southwest gate)\", \"9:00~20:00\", closed 1-2\n  Jan, 052-959-3847 (subway guide PDF above).",
+"u": [
+"https://www.qq.pref.aichi.jp/",
+"https://www.nic-nagoya.or.jp/en/"
+]
+},
+{
 "t": "narita > Narita Airport: sources and facts (research for Packy, B54)",
 "x": "Read 25 Nov 2026 from Narita Airport's official English site (https://www.narita-airport.jp/en/), which the cloud\nsession can reach. Each section names its page. Locations are as the site gives them: terminal, building or wing,\nfloor, and \"Before Security Check\" (open to everyone, including arrivals) or \"After Security Check\" (departures only).",
 "u": [

@@ -63,6 +63,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/kanazawa-station-guide.html": ("japan", "kanazawa", ""),   # 1 Dec 2026 (w109), its own topic and opening questions
     "blog/shirakawa-go.html": ("japan", "kanazawa", ' data-starters="shirakawago"'),   # 1 Dec 2026 (w110)
     "blog/takayama-station-guide.html": ("japan", "takayama", ""),   # 1 Dec 2026 (w111), its own topic and opening questions
+    "blog/nagoya-station-guide.html": ("japan", "nagoya", ' data-starters="nagoya"'),   # 2 Dec 2026 (w123), its own topic and opening questions
     "blog/hakuba.html": ("japan", "japan", ' data-starters="hakuba"'),   # 1 Dec 2026 (w112): no Pocket Guide of its own, so the Japan topic
     "blog/dazaifu.html": ("japan", "fukuoka", ' data-starters="dazaifu"'),   # 1 Dec 2026 (w113)
     "blog/kumamoto.html": ("japan", "fukuoka", ' data-starters="kumamoto"'),   # 2 Dec 2026 (w114)

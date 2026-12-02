@@ -29,7 +29,7 @@ JAPAN = {  # the w77 pages
     "sapporo-station-guide", "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide",
     "new-chitose-airport-guide", "kyoto-travel-guide", "osaka-travel-guide", "japan-travel-packing-guide",
     "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget",
-    "hiroshima-station-guide", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide",
+    "hiroshima-station-guide", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide",
     "osaka-to-fukuoka",
     "beppu-hells",
     "nagasaki-day-trip",

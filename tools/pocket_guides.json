@@ -145,6 +145,15 @@
       "stop": "Takayama"
     },
     {
+      "key": "nagoya",
+      "name": "Nagoya Station",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "nagoya-icon-v2-192.png",
+      "blurb": "Shinkansen gates, Centrair trains, Ghibli Park, lockers",
+      "stop": "Nagoya"
+    },
+    {
       "key": "miyajima",
       "name": "Miyajima",
       "country": "Japan",
@@ -162,6 +171,7 @@
       "Osaka",
       "Kanazawa",
       "Takayama",
+      "Nagoya",
       "Hiroshima",
       "Fukuoka",
       "Sapporo"

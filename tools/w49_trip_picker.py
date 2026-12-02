@@ -117,6 +117,9 @@ PAGES = {
     # 1 Dec 2026 (w111): Takayama Station; Takayama ticked, Kanazawa next (the bus by Shirakawa-go)
     "takayama-station-guide": dict(tag="takayama-station", pre=["Takayama", "Kanazawa"], exclude=["takayama"],
                                    title="Heading on from Takayama? Get the next guides on your phone."),
+    # 2 Dec 2026 (w123): Nagoya Station; Nagoya ticked, Kyoto next (the Shinkansen west)
+    "nagoya-station-guide": dict(tag="nagoya-station", pre=["Nagoya", "Kyoto"], exclude=["nagoya"],
+                                 title="Heading on from Nagoya? Get the next guides on your phone."),
     # 1 Dec 2026 (w110): Shirakawa-go, Kanazawa ticked (most visitors take the bus from Kanazawa Station); Takayama too since w111
     "shirakawa-go": dict(tag="shirakawa-go", pre=["Kanazawa", "Takayama"],
                          title="Going to Shirakawa-go? Get the guides on your phone."),

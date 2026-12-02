@@ -6,7 +6,8 @@ article) at the end of Stations, tagged Island Guide; Hiroshima Station (30 Nov 
 dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no photo); Hakata Station (30 Nov 2026,
 w98) after it, with its title card public/images/hakata-station-card-680.webp (made by w98); Kanazawa Station (1 Dec 2026,
 w109) after it, with its title card public/images/kanazawa-station-card-680.webp (made by w109); Takayama Station (1 Dec 2026,
-w111) after it, with its title card public/images/takayama-station-card-680.webp (made by w111).
+w111) after it, with its title card public/images/takayama-station-card-680.webp (made by w111); Nagoya Station (2 Dec 2026,
+w123) after it, with its title card public/images/nagoya-station-card-680.webp (made by w123).
 Run from the repo root:  python3 tools/w59_shinjuku_station_card.py   (after w58, w68, w70 and w71 have built the articles)
 Idempotent: a card whose link is already on the page is skipped.
 Needs public/images/shinjuku-station-card-680.webp (crop of the PAKUTASO photo of the Shinjuku Ogado bridge) and
@@ -66,6 +67,11 @@ CARDS = [
      "Takayama Station Guide 2026: Hida Train, Bus Center, Old Town, Morning Markets &amp; Lockers",
      "Which exit, lockers and the Nohi Bus Center, the buses to Shirakawa-go and Kanazawa, the Hida trains and the New Year reserved seats, the old town and the morning markets.",
      "December 1, 2026 &middot; 15 min read", "Takayama Station"),
+    ("nagoya-station-guide", "nagoya-station-card-680.webp",
+     "PackSmart title card: Nagoya Station, with Nagoya Castle and its golden shachihoko",
+     "Nagoya Station Guide 2026: Ghibli Park, Shinkansen, Exits, Lockers &amp; Day Trips",
+     "Which side of the station, the Shinkansen gates, lockers, the train from Centrair, and how to reach Ghibli Park, LEGOLAND, Nagoya Castle and Inuyama Castle.",
+     "December 2, 2026 &middot; 18 min read", "Nagoya Station"),
 ]
 if not os.path.exists(PAGE):
     sys.exit("run this from the repo root (cannot find " + PAGE + ")")

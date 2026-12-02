@@ -1,0 +1,31 @@
+{
+  "name": "Nagoya Station Pocket Guide",
+  "short_name": "Nagoya",
+  "description": "A simple Nagoya Station helper that works offline: which side, the Shinkansen gates, lockers, the train from Centrair, and the lines to Ghibli Park, LEGOLAND and Takayama.",
+  "start_url": "/nagoya-pocket",
+  "scope": "/nagoya-pocket",
+  "display": "standalone",
+  "background_color": "#2f6f62",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/nagoya-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/nagoya-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/nagoya-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -16,7 +16,9 @@ with a ski run and lit lift towers, kind "alps-snow") and w113 (Dazaifu, 1 Dec 2
 over a pond with plum blossom in front, kind "plum-shrine") and w114 (Kumamoto, 2 Dec 2026: the castle keep on its
 stone walls at dawn, quiet colours, Aso behind, kind "castle-dawn") and w115 (Japanese etiquette, 2 Dec 2026: a house
 entrance with a lit shoji, a noren curtain and shoes left neatly on the floor, kind "genkan") and w122 (Mt Fuji day trips, 2 Dec 2026:
-Mt Fuji with its snow cap over a lake at dawn, a pale sun, pines on the shore and the mountain's reflection, kind "fuji-lake").
+Mt Fuji with its snow cap over a lake at dawn, a pale sun, pines on the shore and the mountain's reflection, kind "fuji-lake") and
+w123 (Nagoya Station, 2 Dec 2026: Nagoya Castle's keep with its green roofs and the two golden shachihoko at dusk, kind
+"nagoya-castle-dusk").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -535,11 +537,50 @@ def _fuji_lake():
              + pine(960, 176, 54) + pine(918, 178, 40) + pine(884, 182, 28) + pine(1020, 174, 46) + pine(1080, 174, 58))
     return defs + sky + sun + clouds + hills + cone + snow + shade + gullies + lake + refl + ripples + shore + pines
 
+def _nagoya_castle_dusk():
+    # Nagoya Castle at dusk (w123, Nagoya Station guide, 2 Dec 2026): the big keep's five tiers of green copper roofs and
+    # white walls on its sloping stone base, the two golden shachihoko (tiger-headed fish, tails up) on the ends of the top
+    # ridge catching the last light, a low moat wall and a few round trees. The castle stays centred; the sky glow, the wall
+    # and the trees run past both edges.
+    glow = '<ellipse cx="500" cy="190" rx="900" ry="70" fill="#f29e6b" opacity=".10"/><ellipse cx="500" cy="186" rx="500" ry="40" fill="#f6b37a" opacity=".10"/>'
+    star = "".join('<circle cx="%d" cy="%d" r="1.4" fill="#fff" opacity=".55"/>' % (x, y) for x, y in ((140, 30), (230, 52), (320, 22), (690, 34), (780, 58), (870, 26), (60, 64), (940, 70)))
+    moon = '<circle cx="806" cy="44" r="12" fill="#fff3c4" opacity=".85"/><circle cx="811" cy="40" r="11" fill="#1f2252"/>'
+    base = ('<path d="M372 176 Q392 150 404 132 H596 Q608 150 628 176Z" fill="#8a8aa6"/>'
+            + "".join('<path d="M%d 174 Q%d 150 %d 134" stroke="#6f7090" stroke-width="1.2" fill="none"/>' % (x, x + 6, x + 12) for x in range(410, 594, 16)))
+    def tier(y, w, h):
+        x0 = 500 - w // 2
+        wall = '<rect x="%d" y="%d" width="%d" height="%d" fill="#eef0f6"/>' % (x0 + 10, y, w - 20, h)
+        wins = "".join('<rect x="%d" y="%d" width="6" height="5" fill="#2b3150"/>' % (x, y + h // 2 - 2) for x in range(x0 + 22, x0 + w - 22, 18))
+        roof = ('<path d="M%d %d Q500 %d %d %d L%d %d Q500 %d %d %d Z" fill="#4f8a7a"/>'
+                % (x0 - 10, y + 2, y - 8, x0 + w + 10, y + 2, x0 + w - 6, y - 8, y - 20, x0 + 6, y - 8))
+        edge = '<path d="M%d %d Q500 %d %d %d" stroke="#2f5c51" stroke-width="2" fill="none"/>' % (x0 - 10, y + 2, y - 8, x0 + w + 10, y + 2)
+        return wall + wins + roof + edge
+    keep = tier(116, 196, 18) + tier(94, 172, 18) + tier(72, 146, 18) + tier(52, 118, 16) + tier(34, 92, 14)
+    gable = '<path d="M470 30 L500 18 L530 30Z" fill="#4f8a7a"/><path d="M482 28 L500 20 L518 28" stroke="#eef0f6" stroke-width="1.5" fill="none"/>'
+    ridge = '<path d="M458 22 H542" stroke="#2f5c51" stroke-width="4" stroke-linecap="round"/>'
+    def shachi(x, d):
+        # a tiger-headed fish on its head at the ridge end, facing in (d = +1 faces right), its body arching up into a forked
+        # tail fin: gold, with a darker outline and a small glow
+        def P(px, py):
+            return "%d %d" % (x + px * d, py)
+        body = ('<path d="M%s Q%s %s Q%s %s L%s L%s L%s Q%s %s Q%s %s Z" fill="#f5c542" stroke="#9a6d0b" stroke-width="1.2"/>'
+                % (P(10, 21), P(8, 10), P(0, 6), P(-6, 2), P(-4, -6), P(-12, -14), P(-4, -10), P(2, -15), P(2, -4), P(4, 2), P(14, 8), P(12, 21)))
+        head = '<ellipse cx="%d" cy="17" rx="6" ry="4.6" fill="#f5c542" stroke="#9a6d0b" stroke-width="1.2"/>' % (x + 10 * d)
+        eye = '<circle cx="%d" cy="15.5" r="1.3" fill="#5a3d05"/>' % (x + 12 * d)
+        fin = '<path d="M%s L%s L%s Z" fill="#e0a92a"/>' % (P(2, 8), P(-6, 12), P(3, 13))
+        return '<circle cx="%d" cy="6" r="14" fill="#ffd98a" opacity=".12"/>' % (x + 2 * d) + body + fin + head + eye
+    fish = shachi(458, 1) + shachi(542, -1)
+    trees = "".join('<circle cx="%d" cy="%d" r="%d" fill="#1f3a3a"/>' % (x, y, r) for x, y, r in
+                    ((300, 160, 26), (338, 166, 20), (262, 168, 22), (690, 160, 26), (654, 168, 20), (728, 166, 22), (-80, 170, 30), (1080, 170, 30)))
+    wall = ('<path d="M-600 176 H1800 V200 H-600Z" fill="#2a2d55"/><path d="M-600 176 H1800" stroke="#6f7090" stroke-width="2"/>'
+            '<path d="M-600 186 H1800" stroke="#5e6ab0" stroke-width="1.2" opacity=".35" stroke-dasharray="36 26"/>')
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#1f2252"/>' + glow + star + moon + base + keep + gable + ridge + fish + trees + wall)
+
 
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

@@ -27,7 +27,7 @@ HAS = 'class="safetywing-price-widget" data-safetywingaffiliateid'   # the widge
 TARGETS = [
     "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide",
     "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
-    "new-chitose-airport-guide", "sapporo-station-guide", "hiroshima-to-miyajima", "hiroshima-station-guide", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide",
+    "new-chitose-airport-guide", "sapporo-station-guide", "hiroshima-to-miyajima", "hiroshima-station-guide", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide",
     "osaka-to-hiroshima",   # 30 Nov 2026 (w96)
     "osaka-to-fukuoka",   # 30 Nov 2026 (w99)
     "beppu-hells",   # 30 Nov 2026 (w100)
