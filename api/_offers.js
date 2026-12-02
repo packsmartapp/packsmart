@@ -47,7 +47,10 @@ export const OFFERS = [
   // tickets in the place asked about; not for train, bus or ferry tickets (their own buttons above, or none)
   { id: 'sights', rx: /what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)|\btickets?\b|admission|entry fee/, not: /train|shinkansen|\bbus|ferry|subway|metro|\brail|\bjr\b|flight|plane|skyliner|express|\bpass\b|ghibli/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
 ];
-// [what the question says, the search on the tours partner, the name on the button, the campaign tag (letters only)]
+// [what the question says, the search on the tours partner, the name on the button, the campaign tag (letters only),
+//  viator: true only once the owner has checked that Viator's 4.5-star search for it shows the real ticket or a fitting
+//  tour with plenty of reviews (2 Dec 2026: Kaiyukan's filtered search showed one unrelated private car tour); without
+//  it the button goes to GetYourGuide only]
 export const ATTRACTIONS = [
   [/sky ?tree/, 'tokyo skytree', 'Tokyo Skytree', 'skytree'],
   [/tokyo tower/, 'tokyo tower', 'Tokyo Tower', 'tokyotower'],

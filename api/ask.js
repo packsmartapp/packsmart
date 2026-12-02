@@ -311,12 +311,12 @@ function offerFor(q, prev, topic) {
       const Place = place.charAt(0).toUpperCase() + place.slice(1);
       // the two tours partners, 50/50 per answer (owner, 2 Dec 2026: Viator joined directly, D63), each with a tag per
       // place so its own report shows which places book: GetYourGuide cmp=ps-packy-<tag>, Viator campaign=packy-<tag>
-      const tours = (q, tag) => Math.random() < 0.5
+      const tours = (q, tag, viator = true) => !viator || Math.random() < 0.5
         ? 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(q) + '&partner_id=D7IXONS&cmp=ps-packy-' + tag
         : 'https://www.viator.com/searchResults/all?text=' + encodeURIComponent(q) + '&rating=4.5&pid=P00334585&mcid=42383&medium=link&campaign=packy-' + tag;   // 4.5 stars and up only (owner, 2 Dec 2026)
       if (attr) {   // that attraction's tickets (2 Dec 2026)
         label = 'Compare ' + attr[2] + ' tickets';
-        url = tours(attr[1], attr[3]);
+        url = tours(attr[1], attr[3], attr[4] === true);   // Viator only where the owner checked its search (ATTRACTIONS)
       } else if (o.id === 'sights') {   // tours and sight tickets in the place (2 Dec 2026)
         if (place === 'japan') continue;   // no place named: no button
         label = 'Compare tours and tickets in ' + Place;
