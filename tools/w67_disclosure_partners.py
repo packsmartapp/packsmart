@@ -60,6 +60,7 @@ DOMAIN_TO_PARTNER = {
     "airalo.tpo.lu": "Airalo", "gigsky.tpo.lu": "GigSky", "yesim.tpo.lu": "Yesim", "saily.tpo.lu": "Saily", "radicalstorage.tpo.lu": "Radical Storage", "discovercars.tpo.lu": "DiscoverCars", "tpo.lu": "Welcome Pickups",   # newer Travelpayouts short links (27 Nov: Packy's own, with Sub IDs)
     "tpx.li": "Welcome Pickups", "welcomepickups.com": "Welcome Pickups", "tourradar.com": "TourRadar", "tours.arigatojapan.co.jp": "Arigato Travel", "mayamobile.pxf.io": "Maya Mobile",   # https://tpx.li/qYFLwgZ8 (Welcome Pickups); widgets load from tp.media/tpwdg.com (scripts, not links)
     "aviasales.tpo.lu": "Aviasales", "airalo.tpo.lu": "Airalo", "gigsky.tpo.lu": "GigSky", "yesim.tpo.lu": "Yesim", "saily.tpo.lu": "Saily", "radicalstorage.tpo.lu": "Radical Storage", "discovercars.tpo.lu": "DiscoverCars", "tpo.lu": "Welcome Pickups",   # newer Travelpayouts short links (27 Nov: Packy's own, with Sub IDs)
+    "kiwitaxi.tpo.lu": "Kiwitaxi",   # 2 Dec 2026: the Hiroshima Station guide's private transfer line
     "tpx.li": "Welcome Pickups", "welcomepickups.com": "Welcome Pickups",   # https://tpx.li/qYFLwgZ8 (Welcome Pickups); widgets load from tp.media/tpwdg.com (scripts, not links)
 }
 PARTNER_HOSTS = re.compile(r"tpx\.li|tpo\.lu|tp\.media|safetywing|getyourguide|klook|welcomepickups|discovercars|airalo|yesim|"

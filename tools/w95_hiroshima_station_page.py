@@ -883,7 +883,13 @@ def pickups_block(pid, heading, local):
     return b[:k] + h3 + b[k:]
 
 
-PICKUPS = pickups_block("pickups-hiroshima-station", "Your Driver at Hiroshima Airport, to Your Hiroshima Hotel", ["Hiroshima"])
+# the private transfer line (owner, 2 Dec 2026): the first transfer partner does not serve Hiroshima, so a quiet line for
+# the second one, whose own page lists Hiroshima Airport (HIJ) to Hiroshima (about 1 h 20 min, checked by the owner).
+# Short link made through the Travelpayouts links API with this page's Sub ID (registered in tools/tp_subid_links.json).
+TRANSFER_LINE = ('<p data-ps-placement="kiwitaxi-hiroshima-station" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;'
+                 'border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">&#128661; Arriving late, or travelling with family and a lot of luggage? '
+                 '<a href="https://kiwitaxi.tpo.lu/FScnG3Z7" target="_blank" rel="nofollow noopener sponsored" style="color:#00C9A7;text-decoration:underline;">'
+                 'Book a private transfer from Hiroshima Airport to your hotel</a> (partner link). It costs far more than the limousine bus; book it before you fly.</p>')
 
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
@@ -922,6 +928,7 @@ BODY = "\n\n".join([
     JB_BOX,
     MIYAJIMA,
     AIRPORT,
+    TRANSFER_LINE,
     STATION,
     airalo,
     STATION2,
@@ -1060,7 +1067,7 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-hiroshima-station", "arigato-hiroshima-station", "gyg-hiroshima-station-picks",
+for _pid in ("jw-shinkansen-hiroshima-station", "kiwitaxi-hiroshima-station", "arigato-hiroshima-station", "gyg-hiroshima-station-picks",
              "airalo-hiroshima-station", "hiroshima-station-luggage"):
     if len(re.findall(r'(?<!\[)data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # not the box's own querySelector
         die("placement %s not on the page exactly once" % _pid)
