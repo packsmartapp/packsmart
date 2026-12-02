@@ -5,9 +5,9 @@ article for SafetyWing's ambassador Growth bonus (Option 2: a dedicated article,
 real travel moment, the price early and per day, Essential, Essential Annual and Complete compared, a cons section,
 an FAQ, a unique campaign link throughout and the reward code with how to claim it; no other brands on the page).
 
-DRAFT: SafetyWing reviews it before it is published, so it is built on a side branch, not on main, and it is not
-yet in public/blog.html or sitemap.xml. When SafetyWing approves it: set CAMPAIGN to the campaign made for this
-article in the Ambassador dashboard, re-run, add the card and the sitemap URL, then the usual checks.
+PUBLISHED 2 Dec 2026 (owner): SafetyWing approved it for the Growth bonus, so the noindex tag is gone and this script
+also adds its card to public/blog.html (after the Japanese etiquette card) and its URL to public/sitemap.xml (both
+idempotent). CAMPAIGN is the article's own campaign from the Ambassador dashboard.
 
 Facts, and only these, with where they come from:
   * SafetyWing's own figures: the ambassador Growth bonus page and its plan cards (owner's screenshots, checked
@@ -307,7 +307,6 @@ HEAD = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
     <title>""" + TITLE.replace("&", "&amp;") + """ | PackSmart</title>
     <meta name="description" content=\"""" + DESC + """">
     <meta name="keywords" content="Japan travel insurance, travel medical insurance Japan, SafetyWing Japan, SafetyWing Essential, doctor in Japan tourist, buy travel insurance in Japan">
@@ -363,5 +362,31 @@ HEAD = """<!DOCTYPE html>
 
 page = HEAD + TAIL
 open(OUT, "w", encoding="utf-8").write(page)
+
+# ---- published (2 Dec 2026): a card on /blog after the Japanese etiquette card, and the sitemap URL (idempotent)
+BL = os.path.join(ROOT, "public", "blog.html")
+bl = open(BL, encoding="utf-8").read()
+if ('href="/blog/%s"' % SLUG) not in bl:
+    m = re.search(r'(        <a href="/blog/japan-etiquette" class="blog-card".*?        </a>\n)', bl, re.S)
+    if not m:
+        sys.exit("w90: the Japanese etiquette card (anchor for the new card) was not found on blog.html")
+    card = ('\n        <a href="/blog/%s" class="blog-card" data-region="Asia" data-country="japan">\n'
+            '            <img class="blog-card-img" src="/images/hakuba-valley-road.webp" alt="A quiet road through farmland in Hakuba with the Japanese Alps behind" loading="lazy">\n'
+            '            <div class="blog-card-body">\n'
+            '                <span class="tag">Travel Insurance</span>\n'
+            '                <h2>Travel Medical Insurance for Japan: SafetyWing Essential Explained for Visitors (2026)</h2>\n'
+            '                <p>How travel medical insurance works for visitors to Japan, what SafetyWing&rsquo;s plans cover and don&rsquo;t, and what to do if you need a doctor.</p>\n'
+            '                <span class="meta">November 29, 2026 &middot; 12 min read</span>\n'
+            '                <br><span class="read-more">Read more &rarr;</span>\n'
+            '            </div>\n'
+            '        </a>\n') % SLUG
+    open(BL, "w", encoding="utf-8").write(bl.replace(m.group(1), m.group(1) + card, 1))
+SM = os.path.join(ROOT, "public", "sitemap.xml")
+sm = open(SM, encoding="utf-8").read()
+if ("/blog/%s</loc>" % SLUG) not in sm:
+    entry = "  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-02</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n" % URL
+    if "</urlset>" not in sm:
+        sys.exit("w90: sitemap has no </urlset>")
+    open(SM, "w", encoding="utf-8").write(sm.replace("</urlset>", entry + "</urlset>", 1))
 words = len(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", BODY, flags=re.S)).split())
-print("w90 done. Draft written: %s (%d words of article text; campaign link %s)." % (os.path.relpath(OUT, ROOT), words, "set" if CAMPAIGN else "NOT set yet"))
+print("w90 done. Written: %s (%d words of article text; campaign link %s)." % (os.path.relpath(OUT, ROOT), words, "set" if CAMPAIGN else "NOT set yet"))
