@@ -6977,6 +6977,11 @@ export default [
 },
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- Taxi from Centrair airport to Nagoya Station: about 50 minutes, 16,000 yen, from the Terminal 1 pick-up zone by Access\n  Plaza (Source: Centrair, Taxi, as below).\n- Terminal 2 at Centrair from the train station: a 7-minute walk via the P1 parking lot passage, through Access Plaza,\n  the moving walkway and FLIGHT OF DREAMS (Source: Centrair, Getting to T2, as below).",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)",
 "x": "- Bus from Centrair airport to Nagoya Station: when checked, the daytime bus to Nagoya Station (Meitetsu Bus Center) was\n  suspended; a late-night/early-flight bus runs to Nagoya Station West Gate (55 min, Nagoya Bus). By day, take the\n  Meitetsu train. (Source: Centrair, Bus, as below)\n  stops Nagoya sta. West Gate (NW1), Sakae·Fushimi (NE2), Fujigaoka sta. (FJ1), Ai-Chikyuhaku Kinen Koen (GHIBLI PARK)\n  (FJ2), Toyota-shi sta. (TY1), Toyama (TK2) and Kanazawa (TK3), Kariya, Chiryu, Chita Handa, the Tomei expressway to\n  Hamamatsu and Kakegawa; \"All suspended\" on In-front-of Kuwana sta., Nagashima Onsen, Kinjofuto sta. and\n  Kintetsu-Yokkaichi. Table (Area / Transit Time / Fare / operator): \"Nagoya sta.(Meitetsu Bus Center)\" 1h25m, \"*All bus\n  services are suspended.\"; \"Sakae・Fushimi\" 55m, 2,000 yen, Meitetsu Bus; \"Fujigaoka\" 55m, 1,800 yen, Meitetsu Bus;\n  \"Aichi Commemorative Park(Ghibli Park)\" 85m, 2,000 yen, Meitetsu Bus; \"Kinjo-futo(To the LEGOLAND Japan Resort・SCMAGLEV\n  and Railway Park)\" 40m, 1,000 yen, Mie Kotsu, \"*All bus services are suspended.\"; \"Nagoya sta. West Gate(Late\n  night/early flight)\" 55m, 1,500 yen, Nagoya Bus. Timetables are on each operator's site (not read). (Source: Chubu",
 "u": []
 },
@@ -6987,7 +6992,17 @@ export default [
 },
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)",
-"x": "- Centrair's \"Getting to T2\" page: \"Terminal 2 is located near P3 & P4 parking lots.\" From Terminal 1: \"Go through FLIGHT\n  OF DREAMS\" (step 1 on the map); by car, P3 \"Take the connecting passage and head towards FLIGHT OF DREAMS\", P4 \"Head to\n  Terminal 2, 1st floor\"; arrival point \"the entrance to the 2nd floor of the departures lobby in Terminal 2\". \"P3 & P4\n  parking lots are located 250-300m away, about a 3-4-minute walk.\" Which airlines use Terminal 2 and the walking time\n  from the train station are not on the screenshots. (Source: Chubu Centrair International Airport, Getting to T2, read\n- Still not read: which airlines fly from Terminal 2; the walking time from Terminal 1 to Terminal 2; the bus timetables.",
+"x": "- Centrair's \"Getting to T2\" page: \"Terminal 2 is located near P3 & P4 parking lots.\" From Terminal 1: \"Go through FLIGHT\n  OF DREAMS\" (step 1 on the map); by car, P3 \"Take the connecting passage and head towards FLIGHT OF DREAMS\", P4 \"Head to\n  Terminal 2, 1st floor\"; arrival point \"the entrance to the 2nd floor of the departures lobby in Terminal 2\". \"P3 & P4\n  parking lots are located 250-300m away, about a 3-4-minute walk.\" Which airlines use Terminal 2 and the walking time\n  from the train station are not on the screenshots. (Source: Chubu Centrair International Airport, Getting to T2, read",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- Centrair's \"Getting to T2\" page, Train tab: \"It is a 7-minute walk from Meitetsu Central Japan International Airport\n  Station via the P1 parking lot passage.\" Steps: \"After passing through the ticket gate at Central Japan International\n  Airport please proceed to your left, through Access Plaza\"; \"Take the moving walkway and head towards FLIGHT OF\n  DREAMS\"; \"Go through FLIGHT OF DREAMS\"; \"Arrive at the entrance to the 2nd floor of the departures lobby in Terminal 2.\"\n  Bus tab: \"Depending on what route is used the bus may not stop at Terminal 2.\" \"The Terminal 2 airport bus drop-off zone\n  is located on the first floor. For departing customers please take the elevator to the 2nd-floor departures lobby\";\n  \"Terminal 1 bus drop-off zone is located on the 1st floor. For departing customers please proceed to Terminal 2 via\n  Centrair Garden.\" High-Speed Boat tab: \"It is a 10-minutes walk from the high-speed boat platform via the P1 parking lot",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- Still not read: which airlines fly from Terminal 2; the arrival procedure pages; the bus timetables.",
 "u": []
 },
 {

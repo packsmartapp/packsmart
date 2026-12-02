@@ -155,6 +155,10 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
 
 
 ## Centrair airport: buses, taxis and Terminal 2 (Centrair, via the owner's screenshots, read 2 Dec 2026)
+- Taxi from Centrair airport to Nagoya Station: about 50 minutes, 16,000 yen, from the Terminal 1 pick-up zone by Access
+  Plaza (Source: Centrair, Taxi, as below).
+- Terminal 2 at Centrair from the train station: a 7-minute walk via the P1 parking lot passage, through Access Plaza,
+  the moving walkway and FLIGHT OF DREAMS (Source: Centrair, Getting to T2, as below).
 - Bus from Centrair airport to Nagoya Station: when checked, the daytime bus to Nagoya Station (Meitetsu Bus Center) was
   suspended; a late-night/early-flight bus runs to Nagoya Station West Gate (55 min, Nagoya Bus). By day, take the
   Meitetsu train. (Source: Centrair, Bus, as below)
@@ -181,7 +185,16 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   parking lots are located 250-300m away, about a 3-4-minute walk." Which airlines use Terminal 2 and the walking time
   from the train station are not on the screenshots. (Source: Chubu Centrair International Airport, Getting to T2, read
   2 Dec 2026 via the owner's screenshots)
-- Still not read: which airlines fly from Terminal 2; the walking time from Terminal 1 to Terminal 2; the bus timetables.
+- Centrair's "Getting to T2" page, Train tab: "It is a 7-minute walk from Meitetsu Central Japan International Airport
+  Station via the P1 parking lot passage." Steps: "After passing through the ticket gate at Central Japan International
+  Airport please proceed to your left, through Access Plaza"; "Take the moving walkway and head towards FLIGHT OF
+  DREAMS"; "Go through FLIGHT OF DREAMS"; "Arrive at the entrance to the 2nd floor of the departures lobby in Terminal 2."
+  Bus tab: "Depending on what route is used the bus may not stop at Terminal 2." "The Terminal 2 airport bus drop-off zone
+  is located on the first floor. For departing customers please take the elevator to the 2nd-floor departures lobby";
+  "Terminal 1 bus drop-off zone is located on the 1st floor. For departing customers please proceed to Terminal 2 via
+  Centrair Garden." High-Speed Boat tab: "It is a 10-minutes walk from the high-speed boat platform via the P1 parking lot
+  passage." (Source: Chubu Centrair International Airport, Getting to T2, read 2 Dec 2026 via the owner's screenshots)
+- Still not read: which airlines fly from Terminal 2; the arrival procedure pages; the bus timetables.
 
 ## Centrair airport: ATMs, currency exchange, lockers and bags (Centrair floor guide, via the owner's screenshots, read 2 Dec 2026)
 - ATMs at Centrair airport: 2F Arrival Lobby (Seven Bank, AEON Bank), 2F Access Plaza (E-Net ATM in the FamilyMart,

@@ -497,7 +497,7 @@ QUICK = """<div class="ps-card" id="quick">
 </div>"""
 
 CENTRAIR = """<h2 id="centrair">Arriving from Chubu Centrair Airport</h2>
-<p><strong>Before the train:</strong> Centrair&rsquo;s floor guide lists ATMs in the 2F Arrival Lobby (Seven Bank, whose ATMs take cards issued abroad, and AEON Bank) and in the Access Plaza on the way to the trains (an E-Net ATM in the FamilyMart, 7:00&ndash;23:00, and MUFG Bank), left luggage on 2F and 3F, and a counter in the 2F Arrival Lobby that sends bags on. <strong>Terminal 2</strong> is near the P3 and P4 car parks: from Terminal 1 and the station you walk through FLIGHT OF DREAMS. <strong>Buses:</strong> when we checked, the daytime bus to Nagoya Station and the bus to Kinjo-futo (LEGOLAND) were suspended; a late-night and early-flight bus runs to Nagoya Station&rsquo;s West Gate (about 55 minutes), and Meitetsu Buses run to Ghibli Park (about 85 minutes). A <strong>taxi</strong> to Nagoya Station takes about 50 minutes, from the pick-up zone by the Access Plaza. The trains below come from the railway companies. The train from the airport is <strong>Meitetsu</strong>; it arrives at <strong>Meitetsu Nagoya</strong>, on the Sakura-dori side of the JR station.</p>
+<p><strong>Before the train:</strong> Centrair&rsquo;s floor guide lists ATMs in the 2F Arrival Lobby (Seven Bank, whose ATMs take cards issued abroad, and AEON Bank) and in the Access Plaza on the way to the trains (an E-Net ATM in the FamilyMart, 7:00&ndash;23:00, and MUFG Bank), left luggage on 2F and 3F, and a counter in the 2F Arrival Lobby that sends bags on. <strong>Terminal 2</strong> is about a 7-minute walk from the airport&rsquo;s train station: left after the ticket gate through the Access Plaza, the moving walkway, then through FLIGHT OF DREAMS. Some bus routes do not stop at Terminal 2. <strong>Buses:</strong> when we checked, the daytime bus to Nagoya Station and the bus to Kinjo-futo (LEGOLAND) were suspended; a late-night and early-flight bus runs to Nagoya Station&rsquo;s West Gate (about 55 minutes), and Meitetsu Buses run to Ghibli Park (about 85 minutes). A <strong>taxi</strong> to Nagoya Station takes about 50 minutes, from the pick-up zone by the Access Plaza. The trains below come from the railway companies. The train from the airport is <strong>Meitetsu</strong>; it arrives at <strong>Meitetsu Nagoya</strong>, on the Sakura-dori side of the JR station.</p>
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>From the airport to</th><th>μSKY limited express</th><th>Other trains</th></tr></thead>
 <tbody>
@@ -1920,10 +1920,11 @@ POCKET_HTML = """<!DOCTYPE html>
       +src('Centrair');
   }
   function t2HTML(){
-    return '<p class="n2"><b>Terminal 2</b> is near the P3 and P4 car parks, away from the station.</p>'
-      +'<ul class="pl"><li><b>From Terminal 1 and the train:</b> go through <b>FLIGHT OF DREAMS</b> to reach Terminal 2.</li>'
+    return '<p class="n2"><b>Terminal 2</b> is about a <b>7-minute walk</b> from the airport&rsquo;s train station.</p>'
+      +'<ul class="pl"><li><b>From the train:</b> after the ticket gate turn <b>left</b> through the Access Plaza, take the <b>moving walkway</b> towards FLIGHT OF DREAMS, and go through FLIGHT OF DREAMS.</li>'
       +'<li>You arrive at the 2nd-floor entrance of the Terminal 2 departures lobby.</li>'
-      +'<li>Leave extra time: check your airline&rsquo;s terminal before you set out.</li></ul>'
+      +'<li><b>By bus:</b> some routes do not stop at Terminal 2. From the Terminal 1 bus stop (1F), walk to Terminal 2 through Centrair Garden.</li>'
+      +'<li>Check which terminal your airline uses before you set out.</li></ul>'
       +src('Centrair');
   }
   function arriveHTML(){
