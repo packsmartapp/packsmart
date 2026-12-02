@@ -13,7 +13,8 @@ front of the glass Motenashi Dome at dusk, kind "tsuzumi-dusk") and w110 (Shirak
 farmhouses under snow with lit windows, kind "gassho-snow") and w111 (Takayama, 1 Dec 2026: the old town's dark-wood
 merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, kind "old-town-dusk") and w112 (Hakuba, 1 Dec 2026: the snowy Northern Alps at dusk
 with a ski run and lit lift towers, kind "alps-snow") and w113 (Dazaifu, 1 Dec 2026: the shrine's red arched bridge
-over a pond with plum blossom in front, kind "plum-shrine").
+over a pond with plum blossom in front, kind "plum-shrine") and w114 (Kumamoto, 2 Dec 2026: the castle keep on its
+stone walls at dawn, quiet colours, Aso behind, kind "castle-dawn").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -426,10 +427,25 @@ def _plum_shrine():
     moon = '<circle cx="610" cy="30" r="14" fill="#f6e7b0" opacity=".14"/><circle cx="610" cy="30" r="8" fill="#f6e7b0"/>'
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#202655"/>' + moon + trees + roof + pond + bridge + plum)
 
+def _castle_dawn():
+    # Kumamoto at dawn (w114, 2 Dec 2026): the castle keep's tiered black roofs on its curved stone walls, in quiet dawn
+    # colours with a pale sun (a city still recovering: no bright reds), and Aso's long ridge far behind. The castle stays
+    # centred; the ridge and the trees run past both edges.
+    ridge = '<path d="M-600 110 Q-200 70 200 96 Q520 60 860 92 Q1200 70 1800 104 V200 H-600Z" fill="#3b4270" opacity=".85"/>'
+    sun = '<circle cx="780" cy="64" r="26" fill="#f6e7b0" opacity=".18"/><circle cx="780" cy="64" r="15" fill="#f6e7b0" opacity=".8"/>'
+    wall = '<path d="M320 172 Q350 128 380 118 H620 Q650 128 680 172Z" fill="#7a7f9c"/>' + "".join(
+        '<path d="M%d 168 Q%d 132 %d 120" stroke="#666b88" stroke-width="1.2" fill="none"/>' % (x, x + 8, x + 16) for x in range(372, 620, 22))
+    def tier(y, w, h):
+        return ('<rect x="%d" y="%d" width="%d" height="%d" fill="#2b2e48"/><rect x="%d" y="%d" width="%d" height="3" fill="#eef0f6"/>' % (500 - w // 2 + 10, y, w - 20, h, 500 - w // 2 + 10, y + 2, w - 20)
+                + '<path d="M%d %d Q500 %d %d %d L%d %d Q500 %d %d %d Z" fill="#1f2238"/>' % (500 - w // 2 - 8, y + 2, y - 10, 500 + w // 2 + 8, y + 2, 500 + w // 2 - 4, y - 6, y - 18, 500 - w // 2 + 4, y - 6))
+    keep = tier(100, 210, 18) + tier(76, 168, 18) + tier(52, 124, 18) + tier(30, 84, 16)
+    trees = '<path d="M-600 172 Q-300 150 0 166 Q200 150 340 168 L660 168 Q800 150 1000 166 Q1300 150 1800 172 V200 H-600Z" fill="#20283f"/>'
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#2a2f5f"/>' + sun + ridge + wall + keep + trees)
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
