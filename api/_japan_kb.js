@@ -6976,6 +6976,16 @@ export default [
 ]
 },
 {
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "Arrival ...\" (name cut off on the screenshot), \"[ATM] E-Net ATM (Access Plaza)\" \"Available at FamilyMart: 7:00-23:00\",\n  \"[ATM] MUFG Bank (Access Plaza)\"; 3F: \"[ATM] MUFG Bank (Terminal 1)\", Mitsubishi UFJ Bank (\"Banking services are\n  available. An ATM is also available.\"), \"Centrair Currency Exchange (Directly Operated), Departure...\" and foreign\n  currency exchange machines (T1-3F, including near Gate 18 and near Gate 20), \"Cash Japan Tax Refund (Staffed\n  Counter)\", \"TAX REFUND CUSTOMS KIOSK TERMINAL\". Lockers and bags: 4F \"Coin Locker (T1-4 Floor, Brick Side)\", 4F East;\n  3F \"Baggage Storage (T1-3F)\" 3F Southeast, \"Baggage Wrapping Service\" 3F Southeast, \"Coin Locker (T1, 3F, Domestic\n  Security Checkpoint Side)\" 3F Center, \"Coin Lockers (T1-3F, International Departures Immigration Side)\" 3F South,\n  \"Delivery and Baggage Services (3F Departure Lobby; Pickup Only)\" 3F Southeast; 2F \"Baggage Storage (T1-2F)\" 2F\n  Northeast, \"Baggage Storage for Tax-Free Items\" 2F Northeast, \"Baggage Wrapping Service\" 2F Southeast, \"Coin Locker\n  (Flight of Dreams, 3rd Floor)\" listed under 2F Southeast, \"Delivery and Baggage Services (2F, Arrival Lobby; Shipping\n  Only)\" 2F Northeast. Relaxation: \"SOLA SPA Kaze no Yu\" (\"Japan's first open-air bath with views of the runway\") and a\n  spa on 4F; massage chairs on 3F; \"Capsule Hotel TUBE Sq\" on 1F. Hours of the counters and lockers, and prices, are not\n  screenshots)",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Arriving from Chubu Centrair International Airport (Meitetsu, Kintetsu, Ghibli Park, read 2 Dec 2026)",
+"x": "- Still not read: Centrair's access page (airport buses and taxis to Nagoya Station).",
+"u": []
+},
+{
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
 "x": "- Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as\n  printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo\n  6:15 - Nagoya 7:50 - Kyoto 8:26 - Shin-Osaka 8:39; Hikari 631 Tokyo 6:21 - Nagoya 8:08 (track 16), Nagoya 8:13 -\n  Kyoto 9:08 - Shin-Osaka 9:21; Kodama 861 Nagoya 6:51 - Kyoto 7:38 - Shin-Osaka 7:51. That is about 1 h 34-35 min\n  Tokyo-Nagoya and 34 min Nagoya-Kyoto by Nozomi; about 1 h 47 min Tokyo-Nagoya by Hikari. Eastbound, Tokyo-bound\n  trains use tracks 14 and 15 at Nagoya. \"Please note that this is a basic timetable and not all trains are listed.\"\n  (Source: JR Central, Timetable, https://global.jr-central.co.jp/en/info/timetable/ (PDFs\n  https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf and\n  .../shinkansen_east_bound2603.pdf ) , read 2 Dec 2026)",
 "u": [

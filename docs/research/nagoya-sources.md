@@ -150,6 +150,24 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   "『藤が丘』経由" (via Fujigaoka) to Expo 2005 Aichi Commemorative Park (Ghibli Park). No airport-to-Nagoya Station bus
   timetable was read. (Source: Ghibli Park, アクセス, https://ghibli-park.jp/access/ , read 2 Dec 2026)
 
+- Centrair's own facility map (the airport's floor guide), read from the owner's screenshots on 2 Dec 2026 (centrair.jp
+  blocks the sandbox). Bank, ATM and currency exchange: 2F: "[ATM] AEON Bank (2F Arrival Lobby)", "[ATM] Seven Bank (2F
+  Arrival ..." (name cut off on the screenshot), "[ATM] E-Net ATM (Access Plaza)" "Available at FamilyMart: 7:00-23:00",
+  "[ATM] MUFG Bank (Access Plaza)"; 3F: "[ATM] MUFG Bank (Terminal 1)", Mitsubishi UFJ Bank ("Banking services are
+  available. An ATM is also available."), "Centrair Currency Exchange (Directly Operated), Departure..." and foreign
+  currency exchange machines (T1-3F, including near Gate 18 and near Gate 20), "Cash Japan Tax Refund (Staffed
+  Counter)", "TAX REFUND CUSTOMS KIOSK TERMINAL". Lockers and bags: 4F "Coin Locker (T1-4 Floor, Brick Side)", 4F East;
+  3F "Baggage Storage (T1-3F)" 3F Southeast, "Baggage Wrapping Service" 3F Southeast, "Coin Locker (T1, 3F, Domestic
+  Security Checkpoint Side)" 3F Center, "Coin Lockers (T1-3F, International Departures Immigration Side)" 3F South,
+  "Delivery and Baggage Services (3F Departure Lobby; Pickup Only)" 3F Southeast; 2F "Baggage Storage (T1-2F)" 2F
+  Northeast, "Baggage Storage for Tax-Free Items" 2F Northeast, "Baggage Wrapping Service" 2F Southeast, "Coin Locker
+  (Flight of Dreams, 3rd Floor)" listed under 2F Southeast, "Delivery and Baggage Services (2F, Arrival Lobby; Shipping
+  Only)" 2F Northeast. Relaxation: "SOLA SPA Kaze no Yu" ("Japan's first open-air bath with views of the runway") and a
+  spa on 4F; massage chairs on 3F; "Capsule Hotel TUBE Sq" on 1F. Hours of the counters and lockers, and prices, are not
+  on the screenshots. (Source: Chubu Centrair International Airport, floor guide, read 2 Dec 2026 via the owner's
+  screenshots)
+- Still not read: Centrair's access page (airport buses and taxis to Nagoya Station).
+
 ## Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)
 - Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as
   printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo
