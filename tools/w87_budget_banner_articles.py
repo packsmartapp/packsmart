@@ -40,6 +40,7 @@ JAPAN = {  # the w77 pages
     "hakuba",   # 1 Dec 2026 (w112)
     "dazaifu",   # 1 Dec 2026 (w113)
     "kumamoto",   # 2 Dec 2026 (w114)
+    "mt-fuji-day-trip",   # 2 Dec 2026 (w122)
 }
 BLOCK = re.compile(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->\n", re.S)
 CSSBLOCK = re.compile(r'<style id="ps-bud-css">.*?</style>\n', re.S)

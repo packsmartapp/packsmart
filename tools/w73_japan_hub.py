@@ -39,7 +39,10 @@ PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-tra
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
 # articles shown as a ticket card right after their station's card (owner, 1 Dec 2026: Golden Gai on the hub)
 STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街", "In Shinjuku, 2 to 5 min on foot", "golden-gai-omoide-yokocho",
-                                              "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?")],
+                                              "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?"),
+                                             # Mt Fuji day trips (w122, 2 Dec 2026): the bus and trains leave from Shinjuku, so after Golden Gai
+                                             ("fuji", "富士山", "From Shinjuku, about 1 h 45 by bus", "mt-fuji-day-trip",
+                                              "Mt Fuji day trips", "How do I get from Shinjuku to Kawaguchiko by bus?")],
                   # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
                   "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
                                               "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?")],
@@ -882,6 +885,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
                  "hakuba": {"name": "Hakuba", "blurb": "The ski valley in the Northern Alps: the Shinkansen and bus from Tokyo, the shuttle buses, the All-Mountain Pass and the official snow safety rules.",
                             "checked": "1 DEC<br>2026", "top": "リフト券</span> · Lift ticket", "stub": "雪山</span> · SNOW", "note": "Buses, passes<br>Snow safety", "ask": "Hakuba"},
+                 "fuji": {"name": "Mt Fuji day trips", "blurb": "The bus and trains from Shinjuku, Fuji-Q Highland's winter closed days, Lake Kawaguchi, the Chureito Pagoda, Gotemba and Fuji Safari Park.",
+                          "checked": "2 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "富士山</span> · FUJI", "note": "Bus, train<br>Fuji-Q, Gotemba", "ask": "Mt Fuji"},
                  "dazaifu": {"name": "Dazaifu", "blurb": "Dazaifu Tenmangu by train from Tenjin or the Tabito bus from Hakata: fares, last trains back, the museums and New Year 2026/27.",
                              "checked": "1 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "天満宮</span> · SHRINE", "note": "Train, bus<br>Shrine, New Year", "ask": "Dazaifu"},
                  "kumamoto": {"name": "Kumamoto", "blurb": "The Shinkansen from Hakata, the trams and loop bus, Kumamoto Castle, Suizenji and Mount Aso, with what reopened after the July 2026 earthquake.",

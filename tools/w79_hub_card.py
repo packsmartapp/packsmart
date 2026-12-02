@@ -43,6 +43,7 @@ JAPAN = {  # the w77 pages
     "dazaifu",   # 1 Dec 2026 (w113)
     "kumamoto",   # 2 Dec 2026 (w114)
     "japan-etiquette",   # 2 Dec 2026 (w115)
+    "mt-fuji-day-trip",   # 2 Dec 2026 (w122)
     "japan-travel-medical-insurance",   # 2 Dec 2026 (w90, published)
 }
 WAVE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' "

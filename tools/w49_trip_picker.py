@@ -129,6 +129,9 @@ PAGES = {
     # 2 Dec 2026 (w114): Kumamoto day trip, Fukuoka ticked (the Shinkansen from Hakata)
     "kumamoto": dict(tag="kumamoto", pre=["Fukuoka"],
                      title="Going to Kumamoto? Get the guides on your phone."),
+    # 2 Dec 2026 (w122): Mt Fuji day trips, Tokyo ticked (the bus and the trains leave from Shinjuku); Narita and Haneda
+    "mt-fuji-day-trip": dict(tag="mt-fuji", pre=["Tokyo"], arrivals=["narita", "haneda"],
+                             title="Going to Mt Fuji? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

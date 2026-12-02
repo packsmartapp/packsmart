@@ -141,6 +141,9 @@ ARTICLES = {
     # 2 Dec 2026 (w114): Kumamoto day trip; the card sits after the Shinkansen section, before Kumamoto Station
     "kumamoto": ("kumamoto", ["hakata", "hiroshima"], "Coming from Fukuoka? Get the guides on your phone.", SUB_NEXT,
                  "before", '<h2 id="station">'),
+    # 2 Dec 2026 (w122): Mt Fuji day trips; the card sits after the bus and the trains from Shinjuku, before Fuji-Q Highland
+    "mt-fuji-day-trip": ("mt-fuji", ["shinjuku", "tokyo"], "Going to Mt Fuji? Get the guides on your phone.", SUB_NEXT,
+                         "before", '<h2 id="fujiq">'),
 }
 
 CSS = """<style id="pga-css">

@@ -67,6 +67,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "dazaifu": ("太宰府", "Dazaifu", "beyond"),   # 1 Dec 2026 (w113)
     "kumamoto": ("熊本", "Kumamoto", "beyond"),   # 2 Dec 2026 (w114)
     "japan-etiquette": ("日本のマナー", "Japanese etiquette", "trip"),   # 2 Dec 2026 (w115)
+    "mt-fuji-day-trip": ("富士山", "Mt Fuji day trips", "central"),   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)
     "japan-travel-medical-insurance": ("日本の旅行医療保険", "Travel medical insurance for Japan", "trip"),   # 2 Dec 2026 (w90, published)
 }
 # pages that load Packy but have no section tiles to put the "Ask Packy" box after: the band only, no box
@@ -409,7 +410,7 @@ for slug, (ja, en, kind) in GUIDES.items():
     old_tint = next((t for t in OLD_TINTS if t in hero_old), None)
     if old_tint:
         new = new[:hero.start()] + hero_old.replace(old_tint, NEW_TINT, 1) + new[hero.end():]
-    elif NEW_TINT not in hero_old and "url(" in hero_old:   # a hero without a photo (New Chitose) keeps its own colour
+    elif NEW_TINT not in hero_old and re.search(r"url\((?!#)", hero_old):   # a hero without a photo (New Chitose) keeps its own colour; url(#..) is a drawn scene's own SVG gradient (w122), not a photo
         problems.append(slug + " (hero tint not recognised)")
         continue
     new = BG.sub("", new)

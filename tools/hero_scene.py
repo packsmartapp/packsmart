@@ -15,7 +15,8 @@ merchant houses with a sake brewery's cedar ball and the red Nakabashi bridge, k
 with a ski run and lit lift towers, kind "alps-snow") and w113 (Dazaifu, 1 Dec 2026: the shrine's red arched bridge
 over a pond with plum blossom in front, kind "plum-shrine") and w114 (Kumamoto, 2 Dec 2026: the castle keep on its
 stone walls at dawn, quiet colours, Aso behind, kind "castle-dawn") and w115 (Japanese etiquette, 2 Dec 2026: a house
-entrance with a lit shoji, a noren curtain and shoes left neatly on the floor, kind "genkan").
+entrance with a lit shoji, a noren curtain and shoes left neatly on the floor, kind "genkan") and w122 (Mt Fuji day trips, 2 Dec 2026:
+Mt Fuji with its snow cap over a lake at dawn, a pale sun, pines on the shore and the mountain's reflection, kind "fuji-lake").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -464,10 +465,81 @@ def _genkan():
     shoes = shoe(458) + shoe(504)
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#1d1f4d"/>' + wall + shoji + noren + step + floor + shoes)
 
+def _fuji_lake():
+    # Mt Fuji day trips (w122, 2 Dec 2026): Mt Fuji at dawn over a lake (the Fuji Five Lakes side): the wide concave cone
+    # with its flat top and a snow cap whose lower edge runs down the gullies, a soft dawn sky, a pale sun, low hills at the
+    # foot, the mountain's reflection in the still lake and a few pines on the shore. Fuji stays centred; the sky, hills,
+    # lake and shore run past both edges.
+    def slope(t, side):
+        # one side of the cone as a quadratic curve: summit corner -> control -> foot (steep near the top, gentle below)
+        p0, p1, p2 = ((452, 30), (392, 96), (150, 150)) if side < 0 else ((548, 30), (608, 96), (850, 150))
+        u = 1 - t
+        return (u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1])
+    cone = ('<path d="M150 150 Q392 96 452 30 Q476 25 500 27 Q524 25 548 30 Q608 96 850 150Z" fill="url(#psFujiRock)"/>')
+    # the snow cap: down the slopes to about a quarter of the way, its lower edge running down the gullies in long and
+    # short tongues; every point of the edge stays inside the cone
+    T = .27
+    lx, ly = slope(T, -1)
+    rx, ry = slope(T, 1)
+    def inner(x):
+        # the cone's top edge at x (sampled), so the snow never pokes out past the slope
+        side = -1 if x < 500 else 1
+        best = min((abs(slope(t / 200, side)[0] - x), slope(t / 200, side)[1]) for t in range(0, 201))
+        return best[1] if abs(x - 500) > 48 else 27
+    tongues = (0, 12, 2, 20, 4, 14, 1, 24, 3, 16, 0, 22, 5, 15, 2, 11, 0)
+    edge = []
+    for k, d in enumerate(tongues):
+        f = k / (len(tongues) - 1)
+        x = lx + (rx - lx) * f
+        y = ly + (ry - ly) * f + d
+        edge.append("%.1f %.1f" % (x, max(y, inner(x) + 3)))
+    edge[0], edge[-1] = "%.1f %.1f" % (lx, ly), "%.1f %.1f" % (rx, ry)
+    right = " L".join("%.1f %.1f" % slope(t, 1) for t in (.05, .1, .15, .2, T))
+    left = " L".join("%.1f %.1f" % slope(t, -1) for t in (T, .2, .15, .1, .05))
+    cap = 'M452 30 Q476 25 500 27 Q524 25 548 30 L' + right + " L" + " L".join(reversed(edge)) + " L" + left + "Z"
+    snow = '<path d="%s" fill="#f4f5fb"/>' % cap
+    half = len(edge) // 2
+    shade = ('<path d="M500 27 Q524 25 548 30 L' + right + " L" + " L".join(reversed(edge[half:])) + 'Z" fill="#c9cfe8" opacity=".75"/>')   # the side away from the sun
+    gullies = "".join('<path d="M%d %d L%d %d" stroke="#9aa3d8" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>' % (x0, y0, x1, y1)
+                      for x0, y0, x1, y1 in ((478, 36, 466, 70), (522, 36, 534, 72)))
+    defs = ('<defs><linearGradient id="psFujiSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="152">'
+            '<stop offset="0" stop-color="#2b2a5c" stop-opacity="0"/><stop offset=".3" stop-color="#2b2a5c"/><stop offset=".55" stop-color="#3a3a72"/>'
+            '<stop offset=".78" stop-color="#6f6aa6"/><stop offset=".93" stop-color="#e8b4b0"/><stop offset="1" stop-color="#f6d6b8"/></linearGradient>'
+'<linearGradient id="psFujiRock" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="#6a73b4"/><stop offset=".55" stop-color="#535c9c"/><stop offset="1" stop-color="#424a86"/></linearGradient>'
+            '<linearGradient id="psFujiLake" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#8b86bd"/><stop offset="1" stop-color="#2f3567"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="302" fill="url(#psFujiSky)"/>'   # reaches above the band's top on phones, fading into the hero
+    sun = '<circle cx="300" cy="104" r="34" fill="#fbe3c4" opacity=".25"/><circle cx="300" cy="104" r="15" fill="#fff1dc" opacity=".95"/>'
+    clouds = ('<g fill="#fbe9e4" opacity=".45"><ellipse cx="180" cy="58" rx="70" ry="5"/><ellipse cx="236" cy="66" rx="46" ry="4"/>'
+              '<ellipse cx="770" cy="50" rx="80" ry="5"/><ellipse cx="830" cy="60" rx="50" ry="4"/></g>')
+    hills = ('<path d="M-600 152 Q-300 118 0 136 Q120 126 220 140 Q300 132 380 146 L620 146 Q720 130 820 140 Q1000 120 1200 138 Q1500 122 1800 150 V160 H-600Z" fill="#3b4278"/>')
+    lake = '<rect x="-600" y="150" width="2400" height="60" fill="url(#psFujiLake)"/>'
+    # the reflection: the cone and its cap mirrored in the lake (y -> 202.5 - 0.35 y keeps the foot on the shoreline), faint
+    refl = ('<g transform="matrix(1 0 0 -.35 0 202.5)" opacity=".3">'
+            '<path d="M150 150 Q392 96 452 30 Q476 25 500 27 Q524 25 548 30 Q608 96 850 150Z" fill="#424a86"/>'
+            '<path d="%s" fill="#f4f5fb"/></g>') % cap
+    ripples = ('<g stroke="#e9e4f6" stroke-width="1.6" opacity=".45" stroke-linecap="round">'
+               '<path d="M-300 168h70M-80 182h50M120 164h60M240 176h40M400 186h80M620 170h50M760 184h60M940 166h70M1120 180h50M1300 170h60"/></g>'
+               '<path d="M284 158 h32 M290 166 h20 M295 173 h10" stroke="#fff1dc" stroke-width="2" opacity=".5" stroke-linecap="round"/>')
+    def pine(x, base, h, c="#1c2342"):
+        w = h * .42
+        return ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z M%.1f %.1f L%.1f %.1f L%.1f %.1f Z M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>'
+                % (x - w, base - h * .2, x, base - h * .62, x + w, base - h * .2,
+                   x - w * .8, base - h * .48, x, base - h * .86, x + w * .8, base - h * .48,
+                   x - w * .55, base - h * .72, x, base - h, x + w * .55, base - h * .72, c)
+                + '<rect x="%.1f" y="%.1f" width="3" height="%.1f" fill="%s"/>' % (x - 1.5, base - h * .22, h * .22, c))
+    shore = ('<path d="M-600 200 V176 Q-300 166 0 172 Q90 168 150 176 Q190 182 214 200Z" fill="#1c2342"/>'
+             '<path d="M1800 200 V172 Q1500 164 1000 170 Q900 168 850 176 Q800 184 784 200Z" fill="#1c2342"/>')
+    pines = (pine(40, 178, 52) + pine(78, 180, 40) + pine(112, 182, 30) + pine(-30, 176, 46) + pine(-90, 176, 56)
+             + pine(960, 176, 54) + pine(918, 178, 40) + pine(884, 182, 28) + pine(1020, 174, 46) + pine(1080, 174, 58))
+    return defs + sky + sun + clouds + hills + cone + snow + shade + gullies + lake + refl + ripples + shore + pines
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

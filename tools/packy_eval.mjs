@@ -280,6 +280,16 @@ const CASES = [
   ['What is obanzai?', 'kyoto', /Obanzai are the everyday dishes|collectively called .Obanzai/],
   ['Can I eat while walking in Nishiki Market?', 'kyoto', /refrain from walking in the market\s+while eating/],
   ['What is kushikatsu?', 'osaka', /double.dipping/],
+  // 2 Dec 2026: Mt Fuji day trips (w122, docs/research/fuji-sources.md); the article's opening questions first (topic japan, starters fuji)
+  ['How do I get from Shinjuku to Kawaguchiko by bus?', 'japan', /1 hour\s+and 45 minutes|4th floor of "Busta Shinjuku/],
+  ['Is Fuji-Q Highland open in January?', 'japan', /13, 14, 20, 21, 27 and 28 January/],
+  ['Can I walk into Fuji Safari Park?', 'japan', /徒歩での入園手続きはできません/],
+  ['Does the Japan Rail Pass cover the Fuji Excursion?', '', /FUJI EXCURSION \/ Shinjuku - Kawaguchiko/],
+  ['Are there unreserved seats on the Fuji Excursion?', '', /自由席の設定はありません/],
+  ['How do I get from Gotemba Station to the Premium Outlets?', '', /乙女口|Otome exit/],
+  ['How long is the walk from Shimoyoshida Station to the Chureito Pagoda?', '', /徒歩約25分|30分ほどで忠霊塔/],
+  ['Can I climb Mt Fuji in December?', '', /currently closed|Outside of the climbing season/],
+  ['Do I need face recognition to enter Fuji-Q Highland?', '', /顔認証/],
   // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
   ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
   ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],

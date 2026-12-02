@@ -52,6 +52,7 @@
         hakuba: ['How do I get from Tokyo to Hakuba?', 'Do I need to book the bus from Nagano to Hakuba?', 'How much is the Hakuba Valley lift pass?'],
         dazaifu: ['How do I get from Hakata to Dazaifu?', 'Is the Dazaifu Tenmangu open on New Year\'s Eve?', 'Does the Tabito bus take cash?'],
         kumamoto: ['How long is the Shinkansen from Hakata to Kumamoto?', 'Can I see the Aso crater now?', 'Is Kumamoto Castle open?'],
+        fuji: ['How do I get from Shinjuku to Kawaguchiko by bus?', 'Is Fuji-Q Highland open in January?', 'Can I walk into Fuji Safari Park?'],
         etiquette: ['Do I need to tip in Japan?', 'Can I go to an onsen with a tattoo?', 'Is there a fine for smoking on the street?'],
         'osaka-city': ['Is Nara a good day trip from Osaka?', 'Is there a day pass for the Osaka subway?', 'How do I get from Osaka to Kyoto?'],
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
@@ -269,7 +270,7 @@
     'kyoto-station-guide': ['kyoto', 'Kyoto Station'], 'osaka-station-guide': ['osaka', 'Shin-Osaka and Umeda'], 'narita-airport-guide': ['narita', 'Narita Airport'],
     'haneda-airport-guide': ['haneda', 'Haneda Airport'], 'kansai-airport-guide': ['kix', 'Kansai Airport'], 'hiroshima-to-miyajima': ['miyajima', 'Miyajima'],
     'hiroshima-station-guide': ['hiroshima', 'Hiroshima Station'], 'hakata-station-guide': ['hakata', 'Hakata Station'],
-    'kanazawa-station-guide': ['kanazawa', 'Kanazawa Station'], 'shirakawa-go': ['kanazawa', 'Kanazawa Station'], 'hakuba': ['tokyo', 'Tokyo Station'], 'dazaifu': ['hakata', 'Hakata Station'], 'kumamoto': ['hakata', 'Hakata Station'],
+    'kanazawa-station-guide': ['kanazawa', 'Kanazawa Station'], 'shirakawa-go': ['kanazawa', 'Kanazawa Station'], 'hakuba': ['tokyo', 'Tokyo Station'], 'dazaifu': ['hakata', 'Hakata Station'], 'kumamoto': ['hakata', 'Hakata Station'], 'mt-fuji-day-trip': ['shinjuku', 'Shinjuku Station'],
     'takayama-station-guide': ['takayama', 'Takayama Station'] };
   var TOPIC_POCKET = { sapporo: 'sapporo-station-guide', 'new-chitose': 'new-chitose-airport-guide', ueno: 'ueno-station-guide', shinjuku: 'shinjuku-station-guide',
     tokyo: 'tokyo-station-guide', kyoto: 'kyoto-station-guide', osaka: 'osaka-station-guide', miyajima: 'hiroshima-to-miyajima', hiroshima: 'hiroshima-station-guide', fukuoka: 'hakata-station-guide', kanazawa: 'kanazawa-station-guide', takayama: 'takayama-station-guide' };
