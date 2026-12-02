@@ -975,7 +975,7 @@ def beyond_html():
             '<h2 id="jpByT">Beyond the Golden Route</h2>'
             '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Kumamoto, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
-            '<p class="jp-esim-line">🧾 Going west? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
+            '<p class="jp-esim-line">🧾 Heading southwest? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
 
 LOWER_CSS = """
 .jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
