@@ -362,6 +362,9 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   (Source: Ghibli Park, Ghibli in the Park, https://ghibli-park.jp/en/park/ , read 2 Dec 2026)
 
 ## LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)
+- LEGOLAND Japan suitcases and food, in short: "Large-sized luggage, including luggage with wheels" is not permitted in
+  the park, and outside food and drinks are prohibited (baby food, allergy lunch boxes and a small water bottle are
+  allowed). (Source: LEGOLAND Japan, FAQ, as below)
 - LEGOLAND's own site (legoland.jp) was blocked (403). Only the city bureau's spot page was read; check every figure
   on legoland.jp before publishing.
 - English page: "Opened in April 2017, LEGOLAND® Japan is an outdoor theme park for kids ages two to twelve"; "over 40
@@ -399,7 +402,45 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   not for Annual Pass admission dates." SEA LIFE: "may ask guests to wait for the admission or restrict admission
   thereto depending on the degree of congestion." (Source: LEGOLAND Japan, Calendar, read 2 Dec 2026 via the owner's
   screenshots; the dates and hours themselves were not on the screenshot)
-- Not on the screenshots: the price for under-3s, the opening hours by date, and ride height rules. Still gaps.
+- LEGOLAND Japan's FAQ: "Over 40 rides, live shows and attractions"; "A park where the whole family can spend a day out
+  having fun together"; "Outdoor attractions you can enjoy all year long"; "7 different lands, each with its own theme";
+  "17 million LEGO bricks and 10,000 LEGO models". "The park can be enjoyed by children from 2 to 12 years of age along
+  with their entire family." (The visitor bureau's "eight areas" differs; use the park's 7.) Opening time shown on the
+  site on 2 Dec 2026: "LEGOLAND Japan: Opening time 10:00 - 17:00". Payment (FAQ): credit cards JCB, American Express,
+  Diners Club, Discover, Visa, Mastercard, UnionPay and contactless; QR/barcode: Alipay+, WeChat Pay, PayPay, Rakuten
+  Pay, d払い, AEON Pay and the Smart Code group. (Source: LEGOLAND Japan, FAQ and home page, read 2 Dec 2026 via the
+  owner's screenshots)
+- Closed days, from LEGOLAND Japan's 2026-2027 Annual Pass Calendar (grey = "休園日 Closed"): 8-10 September 2026;
+  13-14 and 19-21 January 2027; 11-13 May 2027. No closed days shown in December 2026, February or March 2027. "The
+  colored Calendar is subject to change without notice." (Source: LEGOLAND Japan, Annual Pass Calendar 2026-2027, read
+  2 Dec 2026 via the owner's screenshots)
+- Height Restriction List (minimum height / maximum height): must be taller than: Flying NINJAGO "higher than 125cm",
+  Splash Pad water slide "higher than 102cm" (Splash Pad temporarily closed), Beetle Bounce "higher than 90cm". The
+  Dragon: 105-120 cm with an adult, maximum 195 cm. With a responsible adult below the height: Submarine Adventure and
+  Lost Kingdom Adventure under 130 cm; Coast Guard HQ under 125 cm; Kai's Sky Masters 90-125 cm; Cat Cloud Busters,
+  S.Q.U.I.D. Surfer and Merlin's Challenge 100-120 cm; Merlin's Flying Machines 90-120 cm; Splash Battle under 120 cm;
+  Brick Party under 110 cm; Rescue Academy 90-110 cm; Lloyd's Spinjitzu Spinners 105-110 cm (temporarily closed);
+  Cargo Ace, Dragon's Apprentice and Anchors Away! 90-105 cm; LEGO Factory Tour, LEGO NINJAGO Live, DUPLO Express,
+  Palace Cinema and Observation Tower under 100 cm; Imagination Celebration 90-100 cm; City Airport 80-100 cm. No height
+  restrictions: LEGO Creative Workshop, Robotic Play Centre, Rebuild the World Center, DUPLO Play, Pharaoh's Revenge, The
+  Secret Chamber of Amset-ra, Ocean King Games, Kingdom Games, Blue Coat Games, Castaway Camp, Miniland, Rainbow Design
+  Studio, Driving School, Jr. Driving School, Build a Boat, The Wharf, Police Building Experience, Stop&Go Games, Cole's
+  Rock Climbing Wall, Jay's Lightning Drill. (Source: LEGOLAND Japan, Height Restriction List and attraction pages, read
+  2 Dec 2026 via the owner's screenshots)
+- Food and drink (FAQ): "It is prohibited to bring lunch boxes and drinks into the park", including "Drinks in
+  bottles/cans", "Alcoholic beverages", "Foodstuffs including box lunches, rice balls and other kinds of snacks".
+  Exceptions ("please show items at security check, before entering the park"): "Baby food"; "guests with special food
+  allergies are permitted to bring lunch boxes into the park"; "If you have a water bottle or thermos small enough to fit
+  in your bag, you're allowed to bring it." Items not permitted: "Outdoor wagons", "Push tricycles", "Large-sized
+  luggage, including luggage with wheels", rollerblades and skateboards, bats and golf clubs, "Photography equipment,
+  such as tripods (monopods)", musical instruments, toy guns (including water guns), balloons and fireworks, "Pet
+  animals (excluding guide dogs)", transceivers, flags and armbands, and dangerous items ("Food scissors (scissors for
+  baby food) are available at the park restaurants"). Prohibited activities include "Excessively skimpy attire and/or
+  exposure of tattoos, etc.", "Conduct under the influence of alcohol", costumes that "cause a sense of fear in
+  children", flyers and street trading. "The LEGOLAND Discovery Centers in Tokyo and Osaka are indoor attractions";
+  LEGOLAND Japan is the outdoor park with 7 lands. (Source: LEGOLAND Japan, FAQ, read 2 Dec 2026 via the owner's
+  screenshots)
+- Not on the screenshots: the price for under-3s, re-entry, and whether adults may enter without children. Still gaps.
 - SEA LIFE Nagoya: "a hands-on aquarium located in the LEGOLAND® Japan Hotel"; 2-7-1 Kinjo-futo; hours "Differs
   depending on the day"; "Open year-round"; 1 Day Pass children 1,500 yen, adults 1,900 yen. (Source: Nagoya Convention
   & Visitors Bureau, SEA LIFE Nagoya, https://www.nagoya-info.jp/en/spot/detail/3/ , read 2 Dec 2026)

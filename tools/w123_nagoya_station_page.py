@@ -674,18 +674,27 @@ LEGO = """<h2 id="legoland">LEGOLAND Japan and the SCMaglev and Railway Park</h2
 <p>Both are at <strong>Kinjo-futo</strong>, the end of the <strong>Aonami Line</strong>: about 24 minutes from Nagoya Station (JR Central). The Aonami Line starts at the south end of the station&rsquo;s Taiko-dori side, next to the Taiko-Dori South Ticket Gate. manaca and other IC cards work on it.</p>
 <h3>LEGOLAND Japan</h3>
 <ul>
-<li>The city&rsquo;s visitor bureau: &ldquo;an outdoor theme park for kids&rdquo;, opened in April 2017, with over 40 rides, attractions and shows in eight areas. SEA LIFE Nagoya, an aquarium, is in the LEGOLAND Japan Hotel next door.</li>
-<li><strong>Hours:</strong> &ldquo;From 10:00. Closing time differs depending on the day&rdquo;; closed on irregular days. Day pass prices vary by season.</li>
+<li>LEGOLAND Japan: &ldquo;Over 40 rides, live shows and attractions&rdquo; in 7 themed lands, outdoors and open all year; best, in the park&rsquo;s words, for &ldquo;children from 2 to 12 years of age along with their entire family.&rdquo; SEA LIFE Nagoya, an aquarium, is in the LEGOLAND Japan Hotel next door.</li>
+<li><strong>Hours and closed days:</strong> on 2 December 2026 the park showed 10:00&ndash;17:00; hours change by date. Its calendar shows the park <strong>closed on 13&ndash;14 and 19&ndash;21 January 2027</strong> and 11&ndash;13 May 2027, with no closed days in December, February or March (the calendar can change).</li><li><strong>Food and bags:</strong> no outside food or drinks (bottles, cans, lunch boxes, rice balls, snacks). Allowed, shown at the security check: baby food, lunch boxes for food allergies, and a water bottle or thermos small enough to fit in your bag. <strong>No large luggage with wheels</strong>, outdoor wagons, tripods or pets (guide dogs allowed): leave suitcases in a locker or luggage storage first.</li><li><strong>Not the same as the LEGOLAND Discovery Centers</strong> in Tokyo and Osaka, which are indoor attractions.</li><li><strong>Paying:</strong> major credit cards (Visa, Mastercard, JCB, American Express, Diners, Discover, UnionPay), contactless cards, and QR payments including Alipay+, WeChat Pay and PayPay.</li>
 <li><strong>Tickets:</strong> LEGOLAND Japan&rsquo;s own ticket page sells 1-day tickets online, priced by date, with child tickets for ages 3 to 18 and adult tickets from 19. A ticket that adds SEA LIFE Nagoya costs a little more, and there is an overnight plan with the hotel.</li>
 <li><strong>Getting there:</strong> the Aonami Line from Nagoya Station to Kinjo-futo, about 24 minutes (from Sakae, about 5 minutes to Nagoya Station first). From Kinjo-futo Station, follow the pedestrian bridge and walkway past Maker&rsquo;s Pier to the park (LEGOLAND Japan&rsquo;s access page).</li><li><strong>By car:</strong> LEGOLAND Japan has no car park of its own; it points drivers to the city&rsquo;s Kinjo Futo Parking and asks visitors to come by public transport when they can, as the car parks get crowded.</li><li><strong>Opening times</strong> change by date, and on busy days such as weekends and holidays admission may start before the opening time: check LEGOLAND Japan&rsquo;s calendar before you go. Phone: <a href="tel:+815058400505">050-5840-0505</a> from abroad (automated information 24 hours a day).</li>
 </ul>
+<h4>LEGOLAND Japan: height rules</h4>
+<p>From the park&rsquo;s own height list (checked 2 December 2026). Measure your child before you go.</p>
+<div class="ps-scroll"><table class="checklist-table">
+<thead><tr><th>Rule</th><th>Rides</th></tr></thead>
+<tbody>
+<tr><td><strong>Must be taller than</strong></td><td>Flying NINJAGO 125&nbsp;cm; Splash Pad water slide 102&nbsp;cm (Splash Pad temporarily closed); Beetle Bounce 90&nbsp;cm. The Dragon: maximum 195&nbsp;cm.</td></tr>
+<tr><td><strong>With an adult below</strong></td><td>130&nbsp;cm: Submarine Adventure, Lost Kingdom Adventure. 125&nbsp;cm: Coast Guard HQ, Kai&rsquo;s Sky Masters. 120&nbsp;cm: The Dragon (from 105&nbsp;cm), Cat Cloud Busters, S.Q.U.I.D. Surfer, Merlin&rsquo;s Challenge, Merlin&rsquo;s Flying Machines, Splash Battle. 110&nbsp;cm: Brick Party, Rescue Academy. 105&nbsp;cm: Cargo Ace, Dragon&rsquo;s Apprentice, Anchors Away! 100&nbsp;cm: LEGO Factory Tour, LEGO NINJAGO Live, DUPLO Express, Palace Cinema, Observation Tower, Imagination Celebration, City Airport.</td></tr>
+<tr><td><strong>No height limit</strong></td><td>Miniland, DUPLO Play, the Driving School and Jr. Driving School, Build a Boat, The Wharf, LEGO Creative Workshop, Robotic Play Centre, Castaway Camp, the climbing wall and the games.</td></tr>
+</tbody></table></div>
 <h3>SCMaglev and Railway Park (JR Central)</h3>
 <ul>
 <li>&ldquo;We have 39 rolling stock displays, which include Maglev and conventional rolling stock&rdquo;, &ldquo;the largest diorama in Japan&rdquo;, and Shinkansen and conventional train driving simulators (first come, first served, with a same-day admission ticket).</li>
 <li><strong>10:00 to 17:30</strong>, last entry 30 minutes before closing. <strong>Closed on Tuesdays</strong> (when a Tuesday is a national holiday it opens and closes the next day; some Tuesdays open in Golden Week, Obon and early January) and from 28 December to 1 January.</li>
 <li>&ldquo;Just a short walk (about two minutes) from Kinjofuto Station on the Aonami Line.&rdquo; No parking. A free audio guide in 8 languages runs on the museum&rsquo;s Wi-Fi.</li>
 </ul>
-""" + sources(["ncvbspots", "jrcmuseum", "aonami", "manaca", "jrcmap"], "LEGOLAND Japan&rsquo;s ticket page (ages and ticket types), checked 2 December 2026; its calendar and hours were not checked.")
+""" + sources(["ncvbspots", "jrcmuseum", "aonami", "manaca", "jrcmap"], "LEGOLAND Japan&rsquo;s own pages (tickets, access, calendar, FAQ and height list), checked 2 December 2026.")
 
 AQUA = """<h2 id="aquarium">Port of Nagoya Public Aquarium</h2>
 <ul>
@@ -2038,7 +2047,7 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function legoHTML(){
     return '<p class="n2"><b>LEGOLAND Japan</b>: Aonami Line to <b>Kinjo-futo</b>, about 24 min. The line starts at the south end of the Taiko-dori side.</p>'
-      +'<ul class="pl"><li>From Kinjo-futo Station: the pedestrian bridge and walkway past Maker&rsquo;s Pier to the park.</li><li>From 10:00; closing times and closed days vary, and on busy days admission may start earlier: check LEGOLAND Japan&rsquo;s calendar.</li><li>No car park of its own: the park asks visitors to come by train.</li><li>Phone from abroad: <a href="tel:+815058400505">050-5840-0505</a>.</li><li>Tickets online, by date: children 3 to 18, adults from 19.</li>'
+      +'<ul class="pl"><li>From Kinjo-futo Station: the pedestrian bridge and walkway past Maker&rsquo;s Pier to the park.</li><li>From 10:00; closing times and closed days vary, and on busy days admission may start earlier: check LEGOLAND Japan&rsquo;s calendar.</li><li>No car park of its own: the park asks visitors to come by train.</li><li>Phone from abroad: <a href="tel:+815058400505">050-5840-0505</a>.</li><li>Tickets online, by date: children 3 to 18, adults from 19.</li><li><b>Taller than:</b> Flying NINJAGO 125&nbsp;cm, Beetle Bounce 90&nbsp;cm. Many rides need an adult with children under 100&ndash;130&nbsp;cm; Miniland, DUPLO Play and the Driving Schools have no limit.</li><li><b>Closed:</b> 13&ndash;14 and 19&ndash;21 January 2027 (park calendar).</li><li><b>No outside food or drinks</b> (baby food, allergy lunch boxes and a small water bottle are allowed) and <b>no large wheeled luggage</b>: use a locker first.</li><li>Cards, contactless and QR payments (Alipay+, WeChat Pay, PayPay) accepted.</li>'
       +'<li>SEA LIFE Nagoya is in the LEGOLAND Japan Hotel.</li></ul>'
       +src('LEGOLAND Japan (access, calendar and ticket pages), the Nagoya Convention &amp; Visitors Bureau and JR Central')+more('#legoland');
   }
