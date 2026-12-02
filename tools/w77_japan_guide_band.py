@@ -67,7 +67,11 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "dazaifu": ("太宰府", "Dazaifu", "beyond"),   # 1 Dec 2026 (w113)
     "kumamoto": ("熊本", "Kumamoto", "beyond"),   # 2 Dec 2026 (w114)
     "japan-etiquette": ("日本のマナー", "Japanese etiquette", "trip"),   # 2 Dec 2026 (w115)
+    "japan-travel-medical-insurance": ("日本の旅行医療保険", "Travel medical insurance for Japan", "trip"),   # 2 Dec 2026 (w90, published)
 }
+# pages that load Packy but have no section tiles to put the "Ask Packy" box after: the band only, no box
+# (2 Dec 2026: the insurance article, w90, keeps its pop-up Packy)
+NO_ASK = {"japan-travel-medical-insurance"}
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "airport": ("空港", "Airport guide", "Airports", "/japan#arriving"),
@@ -80,7 +84,8 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"
 OLD_TINTS = (OLD_TINT, "linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7))",
-             "linear-gradient(rgba(15,15,35,0.55), rgba(26,26,62,0.7))")  # w94 Miyajima hero
+             "linear-gradient(rgba(15,15,35,0.55), rgba(26,26,62,0.7))",  # w94 Miyajima hero
+             "linear-gradient(rgba(15,15,35,0.3), rgba(15,15,35,0.5))")  # w90 insurance article (Hakuba road photo)
 NEW_TINT = "linear-gradient(rgba(15,15,35,0.14) 0%, rgba(15,15,35,0.32) 45%, rgba(15,15,35,0.66) 100%)"
 BG = re.compile(r'<!-- jp-guide-bg -->.*?<!-- /jp-guide-bg -->\n', re.S)
 _hub = open(os.path.join(ROOT, "public", "japan.html"), encoding="utf-8").read()
@@ -422,7 +427,7 @@ for slug, (ja, en, kind) in GUIDES.items():
         problems.append(slug + " (date line and disclosure not found together)")
         continue
     tm = TOPIC.search(new)
-    if tm:
+    if tm and slug not in NO_ASK:
         bar = new.find('\n<div id="psnBar"')
         if bar < 0:
             problems.append(slug + " (no section bar)")
