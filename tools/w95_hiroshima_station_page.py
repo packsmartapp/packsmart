@@ -31,7 +31,7 @@ the Japan guide (placement airalo-hiroshima-station), and in the Pocket Guide on
 (D51), labelled "(partner link)".
 Added 30 Nov 2026 (owner-approved list): the Shinkansen tickets box copied at build time from the Shin-Osaka guide as
 w96 does (same tracked link, placement jw-shinkansen-hiroshima-station) at the end of the Shinkansen section; the
-airport transfer box copied from the Japan guide's pickups-japan block as w53's pickups_block does (placement
+[removed 2 Dec 2026: the transfer partner's own city list has no Hiroshima, so the box could not be used] airport transfer box copied from the Japan guide's pickups-japan block as w53's pickups_block does (placement
 pickups-hiroshima-station, LOCAL=['Hiroshima'], no fare line) after the airport bus facts (utility first); and a
 "Popular from Hiroshima" row of two tour searches under the tours box (placement gyg-hiroshima-station-picks,
 cmp ps-hiroshima-station-1 and -2). The row sits outside the tours box, so it stays when the widget fails to load.
@@ -922,7 +922,6 @@ BODY = "\n\n".join([
     JB_BOX,
     MIYAJIMA,
     AIRPORT,
-    PICKUPS,
     STATION,
     airalo,
     STATION2,
@@ -1061,12 +1060,12 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-hiroshima-station", "pickups-hiroshima-station", "arigato-hiroshima-station", "gyg-hiroshima-station-picks",
+for _pid in ("jw-shinkansen-hiroshima-station", "arigato-hiroshima-station", "gyg-hiroshima-station-picks",
              "airalo-hiroshima-station", "hiroshima-station-luggage"):
     if len(re.findall(r'(?<!\[)data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # not the box's own querySelector
         die("placement %s not on the page exactly once" % _pid)
-if page.count("var LOCAL=['Hiroshima']") != 1 or "Typical fares" in page:
-    die("airport transfer box not adapted (LOCAL list or fare line)")
+if "pickups-hiroshima-station" in page or "Typical fares" in page:
+    die("the airport transfer box is back: the partner does not serve Hiroshima (owner, 2 Dec 2026)")
 
 # ---- Hiroshima Station Pocket Guide: standalone page + service worker + manifest (works offline once visited)
 POCKET_PATH = "/hiroshima-pocket"
