@@ -28,7 +28,7 @@ its official ticket page is NAMED, and its overseas sellers are not named or lin
 Castle's keep; the Toyota plant tours are suspended; the Port of Nagoya Public Aquarium is open; the Inuyama Castle
 veranda works of January and February 2027; the visitor bureau's phone numbers are never copied (its Travel Tips page
 prints a wrong hotline number): 110, 119 and the Japan Visitor Hotline only, plus numbers from the operators' own pages;
-where pages disagree (LEGOLAND's walk from the station and its ages, Atsuta Jingu's Treasure Hall days) the safer wording
+where pages disagree (Atsuta Jingu's Treasure Hall days) the safer wording
 is given; journey times are "about". No prices in the article's own words (CLAUDE.md): fares and tickets are named, with
 the official page for the current price. Official sources are NAMED in plain text, never linked (D59); partner names
 never appear in our own words (D47).
@@ -677,7 +677,7 @@ LEGO = """<h2 id="legoland">LEGOLAND Japan and the SCMaglev and Railway Park</h2
 <li>The city&rsquo;s visitor bureau: &ldquo;an outdoor theme park for kids&rdquo;, opened in April 2017, with over 40 rides, attractions and shows in eight areas. SEA LIFE Nagoya, an aquarium, is in the LEGOLAND Japan Hotel next door.</li>
 <li><strong>Hours:</strong> &ldquo;From 10:00. Closing time differs depending on the day&rdquo;; closed on irregular days. Day pass prices vary by season.</li>
 <li><strong>Tickets:</strong> LEGOLAND Japan&rsquo;s own ticket page sells 1-day tickets online, priced by date, with child tickets for ages 3 to 18 and adult tickets from 19. A ticket that adds SEA LIFE Nagoya costs a little more, and there is an overnight plan with the hotel.</li>
-<li><strong>Check LEGOLAND&rsquo;s own site</strong> for the opening calendar, hours and ride height rules before you go. The city&rsquo;s English and Japanese pages disagree on the walk from the station (just outside, or about 10 minutes from Kinjo-futo Station).</li>
+<li><strong>Getting there:</strong> the Aonami Line from Nagoya Station to Kinjo-futo, about 24 minutes (from Sakae, about 5 minutes to Nagoya Station first). From Kinjo-futo Station, follow the pedestrian bridge and walkway past Maker&rsquo;s Pier to the park (LEGOLAND Japan&rsquo;s access page).</li><li><strong>By car:</strong> LEGOLAND Japan has no car park of its own; it points drivers to the city&rsquo;s Kinjo Futo Parking and asks visitors to come by public transport when they can, as the car parks get crowded.</li><li><strong>Opening times</strong> change by date, and on busy days such as weekends and holidays admission may start before the opening time: check LEGOLAND Japan&rsquo;s calendar before you go. Phone: <a href="tel:+815058400505">050-5840-0505</a> from abroad (automated information 24 hours a day).</li>
 </ul>
 <h3>SCMaglev and Railway Park (JR Central)</h3>
 <ul>
@@ -2038,9 +2038,9 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function legoHTML(){
     return '<p class="n2"><b>LEGOLAND Japan</b>: Aonami Line to <b>Kinjo-futo</b>, about 24 min. The line starts at the south end of the Taiko-dori side.</p>'
-      +'<ul class="pl"><li>From 10:00; closing times and closed days vary: check LEGOLAND Japan&rsquo;s own site.</li><li>Tickets online, by date: children 3 to 18, adults from 19.</li>'
+      +'<ul class="pl"><li>From Kinjo-futo Station: the pedestrian bridge and walkway past Maker&rsquo;s Pier to the park.</li><li>From 10:00; closing times and closed days vary, and on busy days admission may start earlier: check LEGOLAND Japan&rsquo;s calendar.</li><li>No car park of its own: the park asks visitors to come by train.</li><li>Phone from abroad: <a href="tel:+815058400505">050-5840-0505</a>.</li><li>Tickets online, by date: children 3 to 18, adults from 19.</li>'
       +'<li>SEA LIFE Nagoya is in the LEGOLAND Japan Hotel.</li></ul>'
-      +src('the Nagoya Convention &amp; Visitors Bureau and JR Central')+more('#legoland');
+      +src('LEGOLAND Japan (access, calendar and ticket pages), the Nagoya Convention &amp; Visitors Bureau and JR Central')+more('#legoland');
   }
   function maglevHTML(){
     return '<p class="n2"><b>SCMaglev and Railway Park</b>: about 2 min on foot from Kinjofuto Station (Aonami Line).</p>'

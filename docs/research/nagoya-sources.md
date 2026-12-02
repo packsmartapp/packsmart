@@ -384,8 +384,22 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   the ages: the official page prices children as 3 to 18 and adults as 19 and over (the bureau's English "3-12" is
   wrong). (Source: LEGOLAND Japan, ticket pages, https://www.legoland.jp/en/ , read 2 Dec 2026 via the owner's
   screenshots)
-- Not on the screenshots: the price for under-3s, the opening calendar and hours, the walk from Kinjo-futo Station, and
-  ride height rules. Still gaps.
+- LEGOLAND Japan's access page (owner's screenshots, 2 Dec 2026): "Time required": Nagoya Station to Kinjo Futo Station by
+  the Aonami Line "Approx. 24min"; Sakae to Nagoya Station by the Higashiyama Line "Approx. 5min"; Kanayama to Nagoya
+  Station by the JR Line "Approx. 5min". "Access from Kinjo Futo Station to LEGOLAND Japan": a map with a "Pedestrian
+  Bridge/Deck" from the station past the Furniture Dome and Maker's Pier and a "Pedestrian Walkway" and "passage way" to
+  the park, the LEGOLAND Japan Hotel and SEA LIFE Nagoya Aquarium beside it (no walking time given). "LEGOLAND Japan does
+  not have dedicated parking lots, please use 'Kinjo Futo Parking'" (run by the City of Nagoya); "As the parking lots are
+  expected to be crowded, please use public transportation, whenever possible". Contact: "0570-05-8605", business hours
+  9:00-17:00 (LEGOLAND Japan / SEA LIFE Nagoya Aquarium and the LEGOLAND Japan Hotel, year-round); "The telephone number
+  for international calls is 050-5840-0505"; "Automated information is available 24 hours a day." (Source: LEGOLAND
+  Japan, Access, read 2 Dec 2026 via the owner's screenshots)
+- LEGOLAND Japan's calendar page notes: "Times, schedules and activities are subject to change without notice." "Also,
+  admission may start earlier than the Park opening time on busy days such as weekends and holidays." "This calendar is
+  not for Annual Pass admission dates." SEA LIFE: "may ask guests to wait for the admission or restrict admission
+  thereto depending on the degree of congestion." (Source: LEGOLAND Japan, Calendar, read 2 Dec 2026 via the owner's
+  screenshots; the dates and hours themselves were not on the screenshot)
+- Not on the screenshots: the price for under-3s, the opening hours by date, and ride height rules. Still gaps.
 - SEA LIFE Nagoya: "a hands-on aquarium located in the LEGOLAND® Japan Hotel"; 2-7-1 Kinjo-futo; hours "Differs
   depending on the day"; "Open year-round"; 1 Day Pass children 1,500 yen, adults 1,900 yen. (Source: Nagoya Convention
   & Visitors Bureau, SEA LIFE Nagoya, https://www.nagoya-info.jp/en/spot/detail/3/ , read 2 Dec 2026)
