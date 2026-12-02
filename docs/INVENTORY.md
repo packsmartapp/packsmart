@@ -173,6 +173,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w121_tp_subids.py` | w121: a Travelpayouts Sub ID on every short link, one per page (owner, 2 Dec 2026). Travelpayouts writes a Sub ID into |
 | `w122_mt_fuji_page.py` | w122: new page /blog/mt-fuji-day-trip (2 Dec 2026). Mt Fuji day trips from Tokyo: Fuji-Q Highland, Lake Kawaguchi, |
 | `w123_nagoya_station_page.py` | w123: new page /blog/nagoya-station-guide + offline /nagoya-pocket (2 Dec 2026). Nagoya Station (JR Central, the Tokaido |
+| `w124_winter_tour_rows.py` | w124: winter tour searches (owner, 2 Dec 2026, after the tours partner's advice that the Sapporo Snow Festival and |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
