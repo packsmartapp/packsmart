@@ -31,7 +31,8 @@ for Fukuoka (30 Nov 2026, placement hakata-station-luggage) after the coin locke
 tracked link, placement jw-shinkansen-hakata-station); the airport transfer box from the Japan guide's pickups-japan
 block (placement pickups-hakata-station, LOCAL=['Fukuoka'], no fare line) after the airport facts; a tours box with a
 search for Fukuoka (placement gyg-hakata-station, cmp ps-hakata-station-gyg) after the yatai section, with a "Popular
-from Fukuoka" row of two searches under it (placement gyg-hakata-station-picks, cmp ps-hakata-station-1 and -2); the
+from Fukuoka" row of three searches under it (placement gyg-hakata-station-picks; Takachiho Gorge and Mt Aso day trips
+first, cmp ps-hakata-station-3, added 2 Dec 2026 from GetYourGuide's best-seller list; then -1 and -2); the
 eSIM tiles copied from the Japan guide (placement airalo-hakata-station). The Pocket Guide has one labelled partner
 offer, a yatai food tour search at the end of the Yatai tab, after the utility tiles (D51).
 
@@ -880,14 +881,17 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-hakata-station").replace("__HEAD__",
 # ---- targeted tour searches under the tours box (owner-approved list, 30 Nov 2026). Our own words, no partner name;
 #      outside the box, so the row stays if the widget does not load.
 GYG_PICKS_PID = "gyg-hakata-station-picks"
-GYG_PICKS = [("Yatai food tours in Fukuoka", "fukuoka yatai food tour"),
-             ("Dazaifu day trips from Fukuoka", "dazaifu day trip from fukuoka")]
+#      Takachiho Gorge and Mt Aso first (2 Dec 2026, owner: GetYourGuide's best-seller list for Japan names it their top
+#      seller out of Fukuoka); each pick keeps its own cmp number, so the older links' tags do not change.
+GYG_PICKS = [(3, "Takachiho Gorge and Mt Aso day trips", "takachiho aso day trip from fukuoka"),
+             (1, "Yatai food tours in Fukuoka", "fukuoka yatai food tour"),
+             (2, "Dazaifu day trips from Fukuoka", "dazaifu day trip from fukuoka")]
 GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
                  '<strong style="color:#0f0f23;">Popular from Fukuoka</strong> (partner link): %s</p>') % (
     GYG_PICKS_PID, " &middot; ".join(
         '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
             html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-hakata-station-%d" % (quote(q), GYG_PARTNER, n)), lab)
-        for n, (lab, q) in enumerate(GYG_PICKS, 1)))
+        for n, lab, q in GYG_PICKS))
 
 # ---- the Shinkansen tickets box, as on the Shin-Osaka guide (same tracked link and wording as w96; its own placement id)
 if not os.path.isfile(OSAKA_GUIDE):

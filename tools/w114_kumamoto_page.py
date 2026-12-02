@@ -43,8 +43,8 @@ Dazaifu articles. Food in the official tourism words only, no restaurants.
 Partner blocks (no Klook, no car rental, no luggage storage, no transfer): the Shinkansen tickets box copied from the
 Osaka Station guide (placement jw-shinkansen-kumamoto; its own text says the company's tickets cover the JR Kyushu
 Shinkansen lines) in the Shinkansen section; a tours box after the Mount Aso section with a search for Kumamoto
-(placement gyg-kumamoto, cmp ps-kumamoto-gyg) and a row of two searches under it (placement gyg-kumamoto-picks, cmp
-ps-kumamoto-1 and -2); the eSIM tiles copied from the Japan guide (placement airalo-kumamoto). SafetyWing from w64.
+(placement gyg-kumamoto, cmp ps-kumamoto-gyg) and a row of three searches under it (placement gyg-kumamoto-picks, cmp
+ps-kumamoto-1 to -3; -3, Takachiho Gorge and Mt Aso day trips from Fukuoka, added 2 Dec 2026); the eSIM tiles copied from the Japan guide (placement airalo-kumamoto). SafetyWing from w64.
 
 Hero: a drawn scene of the castle's stone walls at dawn (tools/hero_scene.py, kind "castle-dawn"). The blog card image
 public/images/kumamoto-card-680.webp is drawn here with Pillow in quiet colours (title and a simple castle silhouette);
@@ -801,7 +801,9 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-kumamoto").replace("__HEAD__", "Tour
 #      the row stays if the widget does not load.
 GYG_PICKS_PID = "gyg-kumamoto-picks"
 GYG_PICKS = [("Kumamoto Castle and city tours", "kumamoto castle tour"),
-             ("Mount Aso tours", "mount aso tour")]
+             ("Mount Aso tours", "mount aso tour"),
+             # 2 Dec 2026 (owner): GetYourGuide's best-seller list for Japan, their top seller out of Fukuoka
+             ("Takachiho Gorge and Mt Aso day trips from Fukuoka", "takachiho aso day trip from fukuoka")]
 GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
                  '<strong style="color:#0f0f23;">Tours by theme</strong> (partner link): %s</p>') % (
     GYG_PICKS_PID, " &middot; ".join(
