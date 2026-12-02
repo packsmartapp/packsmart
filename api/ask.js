@@ -313,7 +313,7 @@ function offerFor(q, prev, topic) {
       // place so its own report shows which places book: GetYourGuide cmp=ps-packy-<tag>, Viator campaign=packy-<tag>
       const tours = (q, tag) => Math.random() < 0.5
         ? 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(q) + '&partner_id=D7IXONS&cmp=ps-packy-' + tag
-        : 'https://www.viator.com/searchResults/all?text=' + encodeURIComponent(q) + '&pid=P00334585&mcid=42383&medium=link&campaign=packy-' + tag;
+        : 'https://www.viator.com/searchResults/all?text=' + encodeURIComponent(q) + '&rating=4.5&pid=P00334585&mcid=42383&medium=link&campaign=packy-' + tag;   // 4.5 stars and up only (owner, 2 Dec 2026)
       if (attr) {   // that attraction's tickets (2 Dec 2026)
         label = 'Compare ' + attr[2] + ' tickets';
         url = tours(attr[1], attr[3]);

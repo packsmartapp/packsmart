@@ -68,7 +68,7 @@ export const TOUR_PLACES = ['hakuba', 'niseko', 'otaru', 'noboribetsu', 'furano'
 
 // The emailed chat may show only buttons from this list (the email form is public, so it must not carry other links).
 const GYG = /^https:\/\/www\.getyourguide\.com\/s\/\?q=[a-z0-9%]+&partner_id=D7IXONS&cmp=ps-packy-[a-z]+$/;
-const VIATOR = /^https:\/\/www\.viator\.com\/searchResults\/all\?text=[a-z0-9%]+&pid=P00334585&mcid=42383&medium=link&campaign=packy-[a-z]+$/;   // the second tours partner (D63)
+const VIATOR = /^https:\/\/www\.viator\.com\/searchResults\/all\?text=[a-z0-9%]+&rating=4\.5&pid=P00334585&mcid=42383&medium=link&campaign=packy-[a-z]+$/;   // the second tours partner (D63)
 export function knownOffer(o) {
   if (!o || typeof o.url !== 'string') return null;
   if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|dn|ds|ns|bp|pk|yt|sg|kr|jy|hn|hb|gp|lj|nc|mg)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
