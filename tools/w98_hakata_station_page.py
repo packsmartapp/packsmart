@@ -940,7 +940,12 @@ def pickups_block(pid, heading, local):
     return b[:k] + h3 + b[k:]
 
 
-PICKUPS = pickups_block("pickups-hakata-station", "Your Driver at Fukuoka Airport, to Your Fukuoka Hotel", ["Fukuoka"])
+# 2 Dec 2026 (owner): the first transfer partner's own city list has no Fukuoka, so the second partner's search widget in the
+# same frame (tools/transfer_box.py), the owner's code with Sub ID hakata-station-guide ("Fukouka" in the code corrected).
+from transfer_box import transfer_box
+PICKUPS = transfer_box("kiwitaxi-hakata-station", "Your Driver at Fukuoka Airport, to Your Fukuoka Hotel",
+    "https://tpwdg.com/content?currency=USD&amp;trs=508747&amp;shmarker=711400.hakata-station-guide&amp;language=en&amp;from=Fukuoka%20airport"
+    "&amp;to=Fukuoka&amp;theme=4&amp;powered_by=false&amp;campaign_id=1&amp;promo_id=1486")
 
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
@@ -1124,12 +1129,12 @@ for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:japan-bullettrain\.co
     _rel = re.search(r'rel="([^"]*)"', _a)
     if not _rel or not {"nofollow", "noopener", "sponsored"} <= set(_rel.group(1).split()) or "noreferrer" in _rel.group(1):
         die("partner link without rel=\"nofollow noopener sponsored\": %s" % _a[:160])
-for _pid in ("jw-shinkansen-hakata-station", "pickups-hakata-station", "gyg-hakata-station",
+for _pid in ("jw-shinkansen-hakata-station", "kiwitaxi-hakata-station", "gyg-hakata-station",
              "gyg-hakata-station-picks", "airalo-hakata-station", "hakata-station-luggage"):
     if len(re.findall(r'(?<!\[)data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # not the box's own querySelector
         die("placement %s not on the page exactly once" % _pid)
-if page.count("var LOCAL=['Fukuoka']") != 1 or "Typical fares" in page:
-    die("airport transfer box not adapted (LOCAL list or fare line)")
+if "pickups-hakata-station" in page or "Typical fares" in page:
+    die("the first transfer partner's box is back: it does not serve Fukuoka (owner, 2 Dec 2026)")
 if page.count('<table class="checklist-table">') < 6:
     die("tables must use class checklist-table")
 

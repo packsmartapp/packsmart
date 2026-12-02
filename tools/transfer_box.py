@@ -32,5 +32,5 @@ def transfer_box(pid, heading, widget_src):
         '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:520px;margin:10px auto 14px;">%s</div>\n'
         '<div class="ps-tr-widget"><script async src="%s" charset="utf-8"></script></div>\n'
         '<p style="max-width:520px;margin:14px auto 0;font-size:0.88rem;color:#0f0f23;line-height:1.5;font-weight:600;text-align:center;">'
-        'Best when you arrive late, travel with family, or have a lot of luggage; it costs far more than the airport bus. The search form is our transfer partner&rsquo;s (partner link).</p>\n'
+        'Best when you arrive late, travel with family, or have a lot of luggage; it costs far more than the train or bus. The search form is our transfer partner&rsquo;s (partner link).</p>\n'
         '</div>') % (pid, heading, ticks, widget_src)
