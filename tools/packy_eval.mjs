@@ -309,6 +309,8 @@ const CASES = [
   // 2 Dec 2026: a follow-up after a suggested question had dropped the park's name; and the price itself
   ['what about ticket price and availability?', 'nagoya', /from 3,700 yen/, null, ['Can I bring food into LEGOLAND Japan?', 'Can I bring snacks for toddlers?']],
   ['How much are LEGOLAND Japan tickets?', 'nagoya', /from 3,700 yen/],
+  // 2 Dec 2026: a new place after a Ueno question must not bring back Ueno or Narita notes
+  ['what can we visit in Kanazawa?', 'japan', /Kenrokuen/, /ueno|narita|skyliner/i, ['How do I get from Ueno to Narita Airport?']],
   ['Can I bring baby food to LEGOLAND?', 'nagoya', /Baby food/],
   ['What is hitsumabushi?', '', /three different ways|3つの味/],
   ['Which track does the Hida to Takayama leave from at Nagoya?', '', /track 11/],
@@ -324,7 +326,7 @@ const verbose = process.argv.includes('-v');
 let hit = 0;
 for (const [q, topic, rx, notRx, earlier] of CASES) {
   // earlier: the chat's earlier questions, for follow-ups (ask.js adds their words, as it does the previous question's)
-  const top = search(q, N, (TOPIC_WORDS[topic] || []).concat(...(earlier || []).map(words)), (earlier || []).join(' '));
+  const top = search(q, N, TOPIC_WORDS[topic] || [], (earlier || []).join(' '));
   const rank = top.findIndex(p => rx.test(p.t + ' ' + p.x)) + 1;
   const bad = notRx ? top.find(p => notRx.test(p.t)) : null;   // by the note's title: a shared note (e.g. city transport) may mention both
   if (rank && rank <= 5 && !bad) hit++;

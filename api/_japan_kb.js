@@ -5141,6 +5141,11 @@ export default [
 "u": []
 },
 {
+"t": "kanazawa > Kanazawa Station and Kanazawa: official sources > What to see in Kanazawa: the main sights, in short (from the sections below, read 1 Dec 2026)",
+"x": "- Things to do and places to visit in Kanazawa, as covered in these notes: Kenrokuen garden (open every day; hours by\n  season); Kanazawa Castle Park next to it (the park grounds are free, some rebuilt buildings are paid); the Higashi\n  Chaya district, \"one of Kanazawa's largest geisha districts\", with gold leaf shops; Omicho Market, \"more than 170\n  stores\" and Sea of Japan seafood, a minute from its bus stop; and Shirakawa-go as a day trip by bus. The Loop Bus from\n  the station's East Gate links Omicho Market, Higashi Chaya, Kenrokuen and the castle, the 21st Century Museum and\n  the Nagamachi samurai district. In winter, Kenrokuen's yukitsuri (snow ropes on the pines) and the February\n  light-up. (Sources: Ishikawa Prefecture, Kenrokuen Tourism Association, Kanazawa City Tourism Association, Omicho\n  Market, Nohi Bus; details, hours and fees in the sections below)",
+"u": []
+},
+{
 "t": "kanazawa > Kanazawa Station and Kanazawa: official sources > Getting to Kanazawa: Hokuriku Shinkansen from Tokyo (JR East timetable for December 2026)",
 "x": "- Down trains from Tokyo Station on the Hokuriku Shinkansen, weekday timetable \"2612\" (December 2026). Train codes on\n  the page: \"か=かがやき\" (Kagayaki), \"は=はくたか\" (Hakutaka), \"あ=あさま\" (Asama, to Nagano only); destination\n  \"無印=金沢\" (no mark = Kanazawa), \"敦=敦賀\" (Tsuruga); \"◆=運転日注意\" (check running days). Counted from the\n  weekday page: Kagayaki that run every day without the ◆ mark: 9 to Tsuruga and 1 to Kanazawa; Hakutaka without ◆: 7\n  to Kanazawa and 5 to Tsuruga; plus 18 Kagayaki and 8 Hakutaka marked ◆ (run on set days only). Asama terminate at\n  Nagano and do not reach Kanazawa. (Source: JR East, Tokyo Station Hokuriku Shinkansen timetable, weekdays,\n  https://www.jreast-timetable.jp/2612/timetable/tt1039/1039060.html , read 1 Dec 2026; weekend/holiday page\n  https://www.jreast-timetable.jp/2612/timetable/tt1039/1039061.html , read 1 Dec 2026)",
 "u": [

@@ -92,6 +92,9 @@ const ALIAS = { tourist: ['centre', 'center'], stopover: ['break', 'stop'], doct
 // places the official price sheet does not cover: their own note answers cost questions (30 Nov 2026: Beppu's hells ticket)
 // living in Japan, not visiting (1 Dec 2026, w108): the cost of living note answers these, not the visitor price sheet
 const LIVINGQ = /cost of living|living costs?|cost to live|live in japan|living in japan|move to japan|moving to japan|\brent\b|apartment|salary|\bwages?\b|pension|national health|\bnhi\b|foreign residents?|household|minimum wage|inflation|consumption tax/;
+// A question that names a place starts a new topic: the chat's earlier questions do not steer its notes or its button
+// (2 Dec 2026: "what can we visit in Kanazawa?" after a Ueno-Narita question got Ueno Park and a Skyliner button)
+const PLACE_Q = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|yokohama|kansai|\bkix\b|osaka|kyoto|\bnara\b|kobe|umeda|namba|hokkaido|sapporo|chitose|otaru|niseko|furano|hakodate|kanazawa|takayama|shirakawa|nagoya|centrair|ghibli|legoland|hakuba|nagano|\bfuji\b|kawaguchi|gotemba|toyama|komatsu|hiroshima|miyajima|fukuoka|hakata|nagasaki|beppu|kumamoto|dazaifu|kyushu|okinawa|nikko|kamakura|hakone/;
 const NOSHEET = /beppu|nagasaki|gunkanjima|hashima|glover|dejima|inasa|peace memorial|atomic bomb dome|orizuru|shirakawa|gokayama|gassho|ogimachi|hakuba|happo|goryu|tsugaike|all-mountain|dazaifu|tenmangu|tabito|futsukaichi|kyushu national museum|kanzeonji|kamado|\bfuji\b|fuji-?q|kawaguchi|chureito|gotemba|fujikyu|fuji excursion|jungle bus|ghibli park|legoland|inuyama|nagoya castle|port of nagoya|scmaglev|toyota (automobile|commemorative)/;   // 2 Dec 2026 (w123): and Nagoya's sights. 2 Dec 2026 (w122): and Mt Fuji's. 1 Dec 2026: Shirakawa-go's (and Hakuba's, w112) fares and fees are in their own notes
 // local food questions (2 Dec 2026, w116): dishes, eating out and the food markets of Osaka and Kyoto
 const FOODQ = /\beat\b|\beating\b|\bfood|foodie|dish(es)?\b|cuisine|restaurant|street food|takoyaki|okonomiyaki|kushikatsu|double.dip|\budon\b|kitsune|sushi|battera|kaiseki|kyo-?ryori|washoku|tofu|yudofu|yuba|\bfu\b|obanzai|shojin|vegetarian|vegan|matcha|wagashi|sweets|green tea|\buji\b|nishiki|kuromon|dotonbori|kuidaore|hozenji|shinsekai|nishin|saba|pickles?|kawadoko|toast with sake|kanpai|kampai/;
@@ -100,7 +103,8 @@ function search(q, n, topicWords, chat) {
   const base = words(q);
   // a follow-up ("what about the ticket price?") about a place whose prices are in its own notes: the chat's earlier
   // questions name it, this one names no other big place (2 Dec 2026: LEGOLAND lost to the general price sheet)
-  const chatLow = String(chat || '').toLowerCase();
+  const chatLow = PLACE_Q.test(qLow) ? '' : String(chat || '').toLowerCase();
+  if (chatLow) topicWords = (topicWords || []).concat(words(chatLow));   // a follow-up: the earlier questions' words, a light nudge
   const nosheet = NOSHEET.test(qLow) || (NOSHEET.test(chatLow) && !/\b(tokyo|kyoto|osaka|japan rail|jr pass|shinkansen|hiroshima|sapporo|fukuoka|narita|haneda|kansai)\b/.test(qLow));
   const tw = (topicWords || []).map(stem).filter(w => !base.includes(w));
   // health cost questions: readers say "expensive" or "cost"; JNTO says "medical expenses" and "estimate"
@@ -113,7 +117,8 @@ function search(q, n, topicWords, chat) {
   const cityPass = /day pass|subway|metro|\btram|\bbus pass/.test(qLow);
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
-  if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));   // 2 Dec 2026 (w114): "how long is the Shinkansen" = the notes' "Journey times"
+  if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));
+  if (/what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)/.test(qLow)) qs.push(stem('sights'), stem('see'));   // 2 Dec 2026: "what can we visit in Kanazawa?" = a place's sights overview   // 2 Dec 2026 (w114): "how long is the Shinkansen" = the notes' "Journey times"
   if (/(talk|call|speak|chat)\w*.{0,20}phone|phone calls?/.test(qLow) && /train|bus|subway|shinkansen|metro/.test(qLow)) qs.push(stem('silent'), stem('manners'), stem('frowned'));   // 2 Dec 2026 (w115): phone manners on trains, not SIM cards
   const routeWords = base.concat(...base.map(w => ALIAS[w] || []));
   const scored = KB.map((p, i) => {
@@ -275,14 +280,14 @@ const REGION_WORDS = {
 };
 const TOPIC_REGION = { sapporo: 'hokkaido', 'new-chitose': 'hokkaido', ueno: 'tokyo', shinjuku: 'tokyo', tokyo: 'tokyo', narita: 'tokyo', haneda: 'tokyo', kyoto: 'kansai', osaka: 'kansai', kansai: 'kansai' };
 function regionOf(text) { for (const r in REGION_WORDS) if (REGION_WORDS[r].test(text)) return r; return ''; }
-function regionFor(q, prev, topic) { return regionOf(q.toLowerCase()) || regionOf(prev.toLowerCase()) || TOPIC_REGION[topic] || ''; }
+function regionFor(q, prev, topic) { const now = q.toLowerCase(); return regionOf(now) || (PLACE_Q.test(now) ? '' : regionOf(prev.toLowerCase()) || TOPIC_REGION[topic]) || ''; }
 
 // Each offer (list in _offers.js): rx = what the question is about; regions = where it applies ('' = anywhere); by = a different button per region.
 function offerFor(q, prev, topic) {
   const now = q.toLowerCase(), t = (q + ' ' + prev).toLowerCase(), region = regionFor(q, prev, topic);
   for (const o of OFFERS) {
     if (o.off) continue;
-    if (!o.rx.test(now) && !(o.rx.test(t) && !regionOf(now))) continue;   // follow-ups like "how much is it?" keep the earlier topic
+    if (!o.rx.test(now) && !(o.rx.test(t) && !regionOf(now) && !PLACE_Q.test(now))) continue;   // follow-ups like "how much is it?" keep the earlier topic
     if (o.not && o.not.test(t)) continue;
     if (o.regions && !o.regions.includes(region)) continue;
     let label = o.label, url = o.url, partner = !!o.partner;
@@ -444,7 +449,7 @@ export default async function handler(req, res) {
   const t0 = Date.now();
   // follow-ups: the words of the previous question and of the chat's earlier questions (2 Dec 2026: "what about ticket
   // price?" after a suggested question about snacks had lost "LEGOLAND", asked two questions before)
-  const notes = search(q, 9, (TOPIC_WORDS[topic] || []).concat(words(prev), ...ctx.map(x => words(x.q))), [prev].concat(ctx.map(x => x.q)).join(' '));
+  const notes = search(q, 9, TOPIC_WORDS[topic] || [], [prev].concat(ctx.map(x => x.q)).join(' '));
   const guide = guideFor(q + ' ' + prev, topic);
   const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0] };
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
