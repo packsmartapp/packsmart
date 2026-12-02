@@ -181,6 +181,7 @@ Built by `tools/w73_japan_hub.py`. Top to bottom: a drawn seasonal Mt Fuji (spri
 
 ### F23 Packy, the travel helper (Built 25 Nov, beta)
 `public/packy.js` (pop-up on `/japan` and 8 Japan guides via `w75`), `api/ask.js` (Gemini, answers only from `api/_japan_kb.js`, built by `w74` from `docs/research/*-sources.md`). Each answer: the answer, our guide link, a booking button from `api/_offers.js` (region-aware, labelled partner link), then the official sources in small text; 2–3 follow-up questions; a Pocket Guide card after the 2nd answer; the email card after the 3rd. Approximate prices with the checked date and an official link (D57).
+Since 2 Dec 2026 the pop-up's header has a "Bigger" button (computers and tablets; hidden on phones, where the panel is already full width): the panel grows to about 820 × 900 px, anchored bottom right, and the choice is remembered on that device (`packy_big`); GA4 `ask_japan` status `expand` / `shrink`. Follow-up questions use the words of the chat's last three questions to find notes.
 **Criteria:** official sources only; locked to the site and its previews; rate-limited; the AI never chooses or names a partner.
 
 ### F24 Japan trip cost calculator (Built 27 Nov)

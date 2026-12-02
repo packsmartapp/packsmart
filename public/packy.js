@@ -95,6 +95,10 @@
     '.pk-beta{background:#E94560}' +
     '.pk-hb{margin-left:auto;display:flex;gap:2px}' +
     '.pk-hb button{width:38px;height:38px;border:0;background:none;color:#C9D1F0;cursor:pointer;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0}.pk-hb button:hover{background:rgba(255,255,255,.12);color:#fff}' +
+    // bigger panel (owner, 2 Dec 2026: "a small icon to expand the discussion, for desktop and iPad"): wider and taller,
+    // still anchored bottom right; the choice is remembered on this device
+    '.pk-big .pk-dn,.pk-panel.pk-wide .pk-big .pk-up{display:none}.pk-panel.pk-wide .pk-big .pk-dn{display:inline}' +
+    '.pk-panel.pk-wide{width:min(820px,calc(100vw - 48px));height:min(900px,calc(100vh - 40px))}.pk-panel.pk-wide .pk-msg{max-width:78%}' +
     '.pk-body{position:relative;flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}' +
     '.pk-row{display:flex;gap:8px;align-items:flex-end;animation:pkIn .25s ease}' +
     '.pk-row .pk-face{width:28px;height:28px}' +
@@ -140,7 +144,7 @@
     '@keyframes pkDot{0%,80%,100%{transform:translateY(0);opacity:.6}40%{transform:translateY(-5px);opacity:1}}' +
     '@keyframes pkBounce{0%,100%{transform:none}30%{transform:translateY(-8px)}60%{transform:translateY(0)}80%{transform:translateY(-3px)}}' +
     '@media (prefers-reduced-motion:reduce){.pk-panel,.pk-row,.pk-me,.pk-chips button,.pk-tip,.pk-fab.pk-hello,.pk-fab:after{animation:none!important}.pk-dots i{animation:none}}' +
-    '@media (max-width:600px){.pk-panel{right:0;left:0;bottom:0;width:auto;max-width:none;height:88vh;max-height:none;border-radius:24px 24px 0 0;transform-origin:bottom center}.pk-fab{right:12px}.pk-tip{right:12px}}' +
+    '@media (max-width:600px){.pk-big{display:none!important}.pk-panel.pk-wide{width:auto;height:88vh}.pk-panel{right:0;left:0;bottom:0;width:auto;max-width:none;height:88vh;max-height:none;border-radius:24px 24px 0 0;transform-origin:bottom center}.pk-fab{right:12px}.pk-tip{right:12px}}' +
     '@media print{.pk-fab,.pk-panel,.pk-tip{display:none!important}}';
   var st = document.createElement('style'); st.id = 'packy-css'; st.textContent = css; document.head.appendChild(st);
 
@@ -187,7 +191,7 @@
   var panel = el('div', 'pk-panel');
   panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'pkT');
   panel.innerHTML = '<div class="pk-head"><span class="pk-face">' + FACE + '</span><div><b id="pkT">Packy</b><span class="pk-tag">' + C.flag + ' ' + esc(C.name) + '</span><span class="pk-tag pk-beta">Beta</span><small>Your ' + esc(C.name) + ' travel buddy</small></div>' +
-    '<div class="pk-hb"><button type="button" class="pk-new" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="pk-x" aria-label="Close Packy" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
+    '<div class="pk-hb"><button type="button" class="pk-big" aria-pressed="false" aria-label="Make Packy bigger" title="Bigger"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pk-up" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="pk-dn" d="M19 11h-6V5M5 13h6v6M13 11l7-7M11 13l-7 7"/></svg></button><button type="button" class="pk-new" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="pk-x" aria-label="Close Packy" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
     '<div class="pk-body" aria-live="polite"></div>' +
     '<form class="pk-form" autocomplete="off"><label class="pk-sr" for="pkQ">Your question</label><input id="pkQ" type="text" maxlength="300" placeholder="Ask Packy about ' + esc(C.name) + '…"><button type="submit" class="pk-send" aria-label="Send">&#10148;</button></form>' +
     '<div class="pk-note">Answers come from official sources. Prices and times change, so check before you travel. Booking buttons may be partner links (<a href="/affiliate-disclosure">disclosure</a>). Please don’t type personal details. <a href="/privacy-policy">Privacy</a></div>';
@@ -408,6 +412,17 @@
   fab.addEventListener('click', function () { open(false); });
   panel.querySelector('.pk-x').addEventListener('click', close);
   panel.querySelector('.pk-new').addEventListener('click', reset);
+  // bigger or smaller panel, remembered on this device (owner, 2 Dec 2026)
+  var big = panel.querySelector('.pk-big');
+  function setBig(on, user) {
+    panel.classList.toggle('pk-wide', on);
+    big.setAttribute('aria-pressed', on ? 'true' : 'false');
+    big.setAttribute('aria-label', on ? 'Make Packy smaller' : 'Make Packy bigger');
+    big.title = on ? 'Smaller' : 'Bigger';
+    if (user) { try { localStorage.setItem('packy_big', on ? '1' : '0'); } catch (e) {} track(on ? 'expand' : 'shrink'); }
+  }
+  try { if (localStorage.getItem('packy_big') === '1') setBig(true); } catch (e) {}
+  big.addEventListener('click', function () { setBig(!panel.classList.contains('pk-wide'), true); input.focus(); });
   panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   body.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.pk-offer'); if (a) { try { if (window.gtag) gtag('event', 'ask_' + country, { event_category: 'engagement', status: 'offer_click', offer: a.getAttribute('data-offer'), page_path: location.pathname }); } catch (x) {} } });
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
