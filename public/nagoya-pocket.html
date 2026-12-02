@@ -627,6 +627,14 @@ a.num .ni svg{width:34px;height:34px;display:block}
       +'<li>Prices and stock: ask at each counter. An eSIM set up before you fly avoids the queue.</li></ul>'
       +src('Centrair');
   }
+  function medAirHTML(){
+    return '<p class="n2"><b>Feeling unwell at Centrair?</b></p>'
+      +'<ul class="pl"><li><b>Emergency:</b> tell the nearest airport staff or security guard. There are 74 AEDs around the airport.</li>'
+      +'<li><b>Medical clinic:</b> Terminal 1, 2F, with a doctor on duty. Weekdays 9:00&ndash;17:00 (last reception 16:30); closed Saturdays, Sundays, public holidays and 29 December&ndash;3 January.</li>'
+      +'<li>Phone: <a href="tel:+81569387050">0569-38-7050</a>.</li>'
+      +'<li>The clinic works with various overseas travel insurers: ask your insurer first.</li></ul>'
+      +src('Centrair');
+  }
   function arriveHTML(){
     return '<ul class="pl"><li>Meitetsu Nagoya is on the <b>Sakura-dori side</b> of the JR station.</li>'
       +'<li><b>To the Shinkansen:</b> cross the central concourse to the Taiko-dori side (Shinkansen North or South Ticket Gate).</li>'
@@ -783,7 +791,7 @@ a.num .ni svg{width:34px;height:34px;display:block}
       b.addEventListener('click',function(){ openInfo(n[0],n[1],n[2](),b); }); box.appendChild(b);
     });
   }
-  addTiles('airTiles',[['\uD83D\uDE84','\u03BCSKY to Nagoya',muskyHTML],['\uD83D\uDE86','Other trains',ltdHTML],['\uD83D\uDCB3','Pay by card',tapHTML],['\uD83D\uDCB4','Cash at the airport',cashAirHTML],['\u2139\uFE0F','Tourist information',infoAirHTML],['\uD83D\uDCF6','SIM and Wi-Fi',simAirHTML],['\uD83E\uDDF3','Bags and lockers',bagsAirHTML],['\uD83D\uDE8C','Airport buses',busAirHTML],['\uD83D\uDE95','Taxi',taxiAirHTML],['\u2708\uFE0F','Terminal 2',t2HTML],['\uD83D\uDCCD','Other stops, Ghibli bus',airStopsHTML],['\uD83D\uDEAA','Arriving at Nagoya',arriveHTML]]);
+  addTiles('airTiles',[['\uD83D\uDE84','\u03BCSKY to Nagoya',muskyHTML],['\uD83D\uDE86','Other trains',ltdHTML],['\uD83D\uDCB3','Pay by card',tapHTML],['\uD83D\uDCB4','Cash at the airport',cashAirHTML],['\u2139\uFE0F','Tourist information',infoAirHTML],['\uD83D\uDCF6','SIM and Wi-Fi',simAirHTML],['\uD83C\uDFE5','Feeling unwell',medAirHTML],['\uD83E\uDDF3','Bags and lockers',bagsAirHTML],['\uD83D\uDE8C','Airport buses',busAirHTML],['\uD83D\uDE95','Taxi',taxiAirHTML],['\u2708\uFE0F','Terminal 2',t2HTML],['\uD83D\uDCCD','Other stops, Ghibli bus',airStopsHTML],['\uD83D\uDEAA','Arriving at Nagoya',arriveHTML]]);
   addTiles('trainTiles',[['\uD83D\uDDFC','To Tokyo',tokyoHTML],['\uD83D\uDE85','Kyoto, Shin-Osaka',westHTML],['\u26A0\uFE0F','Nozomi peak days',peakHTML],['\uD83C\uDFAB','JR Pass and Nozomi',jrpHTML],['\u23F0','Hida to Takayama',hidaHTML],['\u26E9\uFE0F','Kintetsu: Ise, Nara',kintetsuHTML],['\uD83E\uDDF3','Big suitcases',bigBagHTML],['\uD83D\uDD22','Tracks',tracksHTML]]);
   addTiles('sightTiles',[['\uD83C\uDF9F\uFE0F','Ghibli Park tickets',ghibliTixHTML],['\uD83C\uDF3F','Ghibli Park: getting there',ghibliGoHTML],['\uD83D\uDCC5','Ghibli Park closed days',ghibliDaysHTML],['\uD83E\uDDF1','LEGOLAND Japan',legoHTML],['\uD83D\uDE84','SCMaglev museum',maglevHTML],['\uD83D\uDC2C','Aquarium',aquaHTML],['\uD83D\uDE97','Toyota museums',toyotaHTML],['\uD83C\uDFEF','Nagoya Castle',castleHTML],['\u26E9\uFE0F','Atsuta Jingu',atsutaHTML],['\uD83C\uDFEF','Inuyama Castle',inuyamaHTML],['\uD83C\uDF71','What to eat',foodHTML],['\uD83D\uDE8C','Buses, passes, IC cards',aroundHTML]]);
   /* tabs */

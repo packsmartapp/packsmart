@@ -7026,6 +7026,16 @@ export default [
 "u": []
 },
 {
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: tourist information, SIM and Wi-Fi rental (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- Medical clinic at Centrair airport: \"Fujita Health University The Chubu International Airport Medical Clinic is located\n  on the second floor of Terminal 1. We perform general medical care, first responder emergency medical care, medical\n  checkups, and vaccination at Centrair.\" \"A doctor is on duty full-time. In addition, we are partnered with various\n  overseas travel insurance companies. Please contact your travel insurance company for more information.\" Hours \"9:00 AM\n  ~ 5:00 PM (Last reception at 16:30)\"; \"Closed on: Saturdays, Sundays, public holidays, and New Year's holidays (December\n  29 ~ January 3)\". TEL +81-569-38-7050. \"Please contact the nearest staff or security guard in case of an emergency.\"",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: tourist information, SIM and Wi-Fi rental (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- AEDs: \"we have set up 74 AED's in locations around the airport. Please use them if necessary. Please contact the\n  nearest staff or security guard in case of an emergency.\" (Source: Chubu Centrair International Airport, AED, read",
+"u": []
+},
+{
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
 "x": "- Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as\n  printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo\n  6:15 - Nagoya 7:50 - Kyoto 8:26 - Shin-Osaka 8:39; Hikari 631 Tokyo 6:21 - Nagoya 8:08 (track 16), Nagoya 8:13 -\n  Kyoto 9:08 - Shin-Osaka 9:21; Kodama 861 Nagoya 6:51 - Kyoto 7:38 - Shin-Osaka 7:51. That is about 1 h 34-35 min\n  Tokyo-Nagoya and 34 min Nagoya-Kyoto by Nozomi; about 1 h 47 min Tokyo-Nagoya by Hikari. Eastbound, Tokyo-bound\n  trains use tracks 14 and 15 at Nagoya. \"Please note that this is a basic timetable and not all trains are listed.\"\n  (Source: JR Central, Timetable, https://global.jr-central.co.jp/en/info/timetable/ (PDFs\n  https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf and\n  .../shinkansen_east_bound2603.pdf ) , read 2 Dec 2026)",
 "u": [

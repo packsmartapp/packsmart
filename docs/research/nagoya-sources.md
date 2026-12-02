@@ -238,6 +238,17 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   no WiFi (T2) and Global WiFi (T2/2F), Terminal 2 2F departures lobby, "In accordance with Terminal 2 operating hours",
   "generally be operated without staff"; Global WiFi (T2/1F), Terminal 2 1F arrivals lobby, 12:00-16:00. (Source: Chubu
   Centrair International Airport, Internet, Wi-Fi, Mobile & Charging Services, read 2 Dec 2026 via the owner's screenshots)
+
+- Medical clinic at Centrair airport: "Fujita Health University The Chubu International Airport Medical Clinic is located
+  on the second floor of Terminal 1. We perform general medical care, first responder emergency medical care, medical
+  checkups, and vaccination at Centrair." "A doctor is on duty full-time. In addition, we are partnered with various
+  overseas travel insurance companies. Please contact your travel insurance company for more information." Hours "9:00 AM
+  ~ 5:00 PM (Last reception at 16:30)"; "Closed on: Saturdays, Sundays, public holidays, and New Year's holidays (December
+  29 ~ January 3)". TEL +81-569-38-7050. "Please contact the nearest staff or security guard in case of an emergency."
+  (Source: Chubu Centrair International Airport, Medical Clinic, read 2 Dec 2026 via the owner's screenshots)
+- AEDs: "we have set up 74 AED's in locations around the airport. Please use them if necessary. Please contact the
+  nearest staff or security guard in case of an emergency." (Source: Chubu Centrair International Airport, AED, read
+  2 Dec 2026 via the owner's screenshots)
 ## Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)
 - Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as
   printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo
