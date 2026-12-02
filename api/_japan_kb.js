@@ -7096,9 +7096,15 @@ export default [
 },
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
-"x": "- Conflicts between the bureau's English and Japanese pages: access \"Just outside of Kinjo-futo Station\" (EN) vs\n  \"あおなみ線「金城ふ頭」駅下車。徒歩10分\" (10 minutes' walk, JA); child ages \"Ages 3–12\" (EN) vs \"こどもは3歳～18歳、\n  おとなは19歳以上\" (child 3-18, adult 19+, JA). Use neither without LEGOLAND's own page. (Source: Nagoya Convention &\n  Visitors Bureau, レゴランド, https://www.nagoya-info.jp/spot/detail/17/ , read 2 Dec 2026)\n- Height or age rules per ride: not read (LEGOLAND site blocked).\n- SEA LIFE Nagoya: \"a hands-on aquarium located in the LEGOLAND® Japan Hotel\"; 2-7-1 Kinjo-futo; hours \"Differs\n  depending on the day\"; \"Open year-round\"; 1 Day Pass children 1,500 yen, adults 1,900 yen. (Source: Nagoya Convention\n  & Visitors Bureau, SEA LIFE Nagoya, https://www.nagoya-info.jp/en/spot/detail/3/ , read 2 Dec 2026)",
+"x": "- Conflicts between the bureau's English and Japanese pages: access \"Just outside of Kinjo-futo Station\" (EN) vs\n  \"あおなみ線「金城ふ頭」駅下車。徒歩10分\" (10 minutes' walk, JA); child ages \"Ages 3–12\" (EN) vs \"こどもは3歳～18歳、\n  おとなは19歳以上\" (child 3-18, adult 19+, JA). Use neither without LEGOLAND's own page. (Source: Nagoya Convention &\n  Visitors Bureau, レゴランド, https://www.nagoya-info.jp/spot/detail/17/ , read 2 Dec 2026)\n  years old\" 4,900 yen (\"Enjoy a full day at LEGOLAND Japan\"); LEGOLAND Japan + SEA LIFE Aquarium, child 4,500 yen,\n  adult 5,700 yen (\"800 more to Enjoy SEA LIFE Nagoya Aquarium\"); SEA LIFE Nagoya Aquarium only, \"Online Saver\", child\n  1,400 yen, adult 1,800 yen; Overnight Plan \"(+TAX) Per Person\" from 16,150 yen, \"Including 2 Day Combo Tickets\",\n  \"Breakfast is included\". Annual passes (online price): Weekday child 7,500 / adult 10,900 yen (\"Admission available\n  on 258 days\"); Standard 13,800 / 19,900 yen and Premium 18,900 / 23,900 yen (both with SEA LIFE Nagoya). This settles\n  the ages: the official page prices children as 3 to 18 and adults as 19 and over (the bureau's English \"3-12\" is\n  screenshots)",
 "u": [
-"https://www.nagoya-info.jp/spot/detail/17/",
+"https://www.nagoya-info.jp/spot/detail/17/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"x": "- Not on the screenshots: the price for under-3s, the opening calendar and hours, the walk from Kinjo-futo Station, and\n  ride height rules. Still gaps.\n- SEA LIFE Nagoya: \"a hands-on aquarium located in the LEGOLAND® Japan Hotel\"; 2-7-1 Kinjo-futo; hours \"Differs\n  depending on the day\"; \"Open year-round\"; 1 Day Pass children 1,500 yen, adults 1,900 yen. (Source: Nagoya Convention\n  & Visitors Bureau, SEA LIFE Nagoya, https://www.nagoya-info.jp/en/spot/detail/3/ , read 2 Dec 2026)",
+"u": [
 "https://www.nagoya-info.jp/en/spot/detail/3/"
 ]
 },

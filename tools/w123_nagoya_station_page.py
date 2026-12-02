@@ -242,7 +242,7 @@ FAQ = [
     ("How do I get to LEGOLAND Japan from Nagoya Station?",
      "Take the Aonami Line to Kinjo-futo, about 24 minutes (JR Central). Its passage is at the south end of the station's Taiko-dori side, by the "
      "Taiko-Dori South Ticket Gate. The city's tourist pages differ on the walk from Kinjo-futo Station (just outside, or about 10 minutes), and "
-     "LEGOLAND's own site could not be read, so check its opening calendar and hours there before you go."),
+     "Check LEGOLAND Japan's own site for its opening calendar and hours before you go."),
     ("How long is the train from Nagoya to Takayama?",
      "About 2 hours 20 minutes on the Limited Express Hida, ten a day from track 11, the first at 7:43 and the last at 20:17 (March 2026 timetable). "
      "From 25 December 2026 to 5 January 2027 every Hida seat is reserved. The Japan Rail Pass covers the Hida."),
@@ -676,7 +676,8 @@ LEGO = """<h2 id="legoland">LEGOLAND Japan and the SCMaglev and Railway Park</h2
 <ul>
 <li>The city&rsquo;s visitor bureau: &ldquo;an outdoor theme park for kids&rdquo;, opened in April 2017, with over 40 rides, attractions and shows in eight areas. SEA LIFE Nagoya, an aquarium, is in the LEGOLAND Japan Hotel next door.</li>
 <li><strong>Hours:</strong> &ldquo;From 10:00. Closing time differs depending on the day&rdquo;; closed on irregular days. Day pass prices vary by season.</li>
-<li><strong>Check LEGOLAND&rsquo;s own site</strong> for the calendar, hours, prices and age or height rules: we could not read it, and the city&rsquo;s English and Japanese pages disagree on the ages and on the walk from the station (just outside, or about 10 minutes from Kinjo-futo Station).</li>
+<li><strong>Tickets:</strong> LEGOLAND Japan&rsquo;s own ticket page sells 1-day tickets online, priced by date, with child tickets for ages 3 to 18 and adult tickets from 19. A ticket that adds SEA LIFE Nagoya costs a little more, and there is an overnight plan with the hotel.</li>
+<li><strong>Check LEGOLAND&rsquo;s own site</strong> for the opening calendar, hours and ride height rules before you go. The city&rsquo;s English and Japanese pages disagree on the walk from the station (just outside, or about 10 minutes from Kinjo-futo Station).</li>
 </ul>
 <h3>SCMaglev and Railway Park (JR Central)</h3>
 <ul>
@@ -684,7 +685,7 @@ LEGO = """<h2 id="legoland">LEGOLAND Japan and the SCMaglev and Railway Park</h2
 <li><strong>10:00 to 17:30</strong>, last entry 30 minutes before closing. <strong>Closed on Tuesdays</strong> (when a Tuesday is a national holiday it opens and closes the next day; some Tuesdays open in Golden Week, Obon and early January) and from 28 December to 1 January.</li>
 <li>&ldquo;Just a short walk (about two minutes) from Kinjofuto Station on the Aonami Line.&rdquo; No parking. A free audio guide in 8 languages runs on the museum&rsquo;s Wi-Fi.</li>
 </ul>
-""" + sources(["ncvbspots", "jrcmuseum", "aonami", "manaca", "jrcmap"], "LEGOLAND&rsquo;s own pages could not be read: check them before you go.")
+""" + sources(["ncvbspots", "jrcmuseum", "aonami", "manaca", "jrcmap"], "LEGOLAND Japan&rsquo;s ticket page (ages and ticket types), checked 2 December 2026; its calendar and hours were not checked.")
 
 AQUA = """<h2 id="aquarium">Port of Nagoya Public Aquarium</h2>
 <ul>
@@ -1974,7 +1975,7 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function legoHTML(){
     return '<p class="n2"><b>LEGOLAND Japan</b>: Aonami Line to <b>Kinjo-futo</b>, about 24 min. The line starts at the south end of the Taiko-dori side.</p>'
-      +'<ul class="pl"><li>From 10:00; closing times and closed days vary: check LEGOLAND&rsquo;s own site (we could not read it).</li>'
+      +'<ul class="pl"><li>From 10:00; closing times and closed days vary: check LEGOLAND Japan&rsquo;s own site.</li><li>Tickets online, by date: children 3 to 18, adults from 19.</li>'
       +'<li>SEA LIFE Nagoya is in the LEGOLAND Japan Hotel.</li></ul>'
       +src('the Nagoya Convention &amp; Visitors Bureau and JR Central')+more('#legoland');
   }
