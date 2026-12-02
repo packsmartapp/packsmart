@@ -6346,6 +6346,419 @@ export default [
 ]
 },
 {
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources",
+"x": "How this note was made: written 2 Dec 2026 for Packy and for the Kyoto pages. Every fact below was read on 2 Dec 2026\nfrom an official or primary source: the Kyoto City Tourism Association's official guide (kyoto.travel, English; the\nsite footer reads \"© City of Kyoto and Kyoto City Tourism Association\") and its Japanese guide \"【京都市公式】京都観光Navi\"\n(ja.kyoto.travel), Fushimi Inari Taisha (inari.jp), Kiyomizu-dera (kiyomizudera.or.jp), the Shokoku-ji temple group\nfor Kinkaku-ji and Ginkaku-ji (shokoku-ji.jp), Tenryu-ji (tenryuji.com), Nijo-jo Castle (nijo-jocastle.city.kyoto.lg.jp,\nrun by the City of Kyoto) and the Imperial Household Agency's Kyoto Office (kyoto-gosho.kunaicho.go.jp). Japanese pages\nare translated faithfully and marked \"(translated)\". Where two official pages disagree, both are given. No prices are\ngiven except admission fees stated by the sight itself or the city. Sanjusangen-do's own site could not be read; see\nthe last section. Food and the Nishiki Market manners are in `osaka-kyoto-food-sources.md`; the full Gion rules, the\ngeiko and maiko photo rules and Kyoto's street-smoking fines are in `etiquette-sources.md`; New Year crowds and hours\nare in `new-year-sources.md`. They are only pointed to here.",
+"u": []
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > What to see in Kyoto: the main sights, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Things to do and places to visit in Kyoto, as covered in these notes: Fushimi Inari Taisha, the head shrine of Inari\n  shrines, with its tunnels of vermilion torii up Mt Inari (no closing gate; the walk round the mountain is about 4 km,\n  about 2 hours); Kiyomizu-dera, the temple with the wooden stage on Mt Otowa (opens 6:00); Kinkaku-ji, the Golden\n  Pavilion (9:00-17:00); Ginkaku-ji, the Silver Pavilion, and the Philosopher's Path, a canal-side walk of about 2 km to\n  the Nanzen-ji area; Arashiyama: Tenryu-ji's 14th-century garden, the Bamboo Grove path (about 400 m) and Togetsu-kyo\n  Bridge; Gion and Hanamikoji, the geiko district by Yasaka Shrine, where photos on private roads and of maiko are not\n  allowed; Nijo-jo Castle, the shoguns' Kyoto residence with the \"nightingale floors\"; Sanjusangen-do, a 120 m hall with a\n  seated Kannon and 1,000 standing Kannon statues; the Kyoto Imperial Palace (no fee, no booking, closed Mondays); and\n  Nishiki Market, \"Kyoto's kitchen\" (eat at the shop, not while walking). (Sources: as in each section below)",
+"u": []
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (shrine's English site): \"Also known as \"O-inari-san\", Inari shrines are the most familiar shrines to\n  Japanese people.\" \"Fushimi Inari Taisha is the head shrine with which all the others are affiliated.\" \"In the 1300\n  years since its establishment in 711AD, people have gathered here to pray for bountiful harvests, business\n  prosperity, the safety of their home and family\". \"Fushimi Inari Taisha is now known worldwide as one of the most\n  iconic sights in Kyoto, and in Japan as a whole.\" Inariyama, the mountain behind it, \"is a 233m-high holy mountain\"\n  and \"The whole of Inariyama ... is considered a precinct of the shrine\". (Source: Fushimi Inari Taisha, home and map\n  pages, https://inari.jp/en/ and https://inari.jp/en/map/ , read 2 Dec 2026)",
+"u": [
+"https://inari.jp/en/",
+"https://inari.jp/en/map/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- The torii: \"Today, there are around 10,000 torii gateways of all sizes along the mountain paths\"; they are offerings\n  that spread from the Edo period \"to symbolize a wish for or acknowledgement of the \"passing\" of prayers\". The Senbon\n  Torii (\"Thousand Torii\") are the famous double row. Foxes: \"Foxes are said to be the messengers (kindreds) of Inari\n  Okami ... Of course, this does not mean that Inari Okami is a fox!\" (Source: Fushimi Inari Taisha, FAQ and Senbon\n  Torii pages, https://inari.jp/en/faq/ and https://inari.jp/en/map/spot_07/ , read 2 Dec 2026)",
+"u": [
+"https://inari.jp/en/faq/",
+"https://inari.jp/en/map/spot_07/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- The Kyoto City Tourism Association's page says \"over 5000 vibrant orange torii gates\" and \"some 40,000 Inari shrines\";\n  the shrine itself says \"around 10,000\" torii and \"around 30,000\" Inari shrines. Use the shrine's figures. The\n  association also says: \"The walk around the upper precincts is a pleasant day hike.\" (Source: Kyoto City Tourism\n  Association, https://kyoto.travel/en/destinations/fushimi-inaritaisha-shrine/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/fushimi-inaritaisha-shrine/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Hours (translated, Kyoto Kanko Navi): \"閉門なし\" (no gate closing time); \"参拝は昼夜参拝可能\" (worship possible day and\n  night); prayers 8:30-16:30; charm office (授与所) 8:00-18:00; \"年中無休\" (open every day); \"見学所要時間120分（お山めぐり\n  を含む）\" (allow 120 minutes, including the mountain walk); \"お山一周4㎞、約2時間\" (round the mountain 4 km, about 2\n  hours). The shrine's own pages give no gate hours. (Source: Kyoto City Tourism Association, Kyoto Kanko Navi,\n  https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=448 , read 2 Dec 2026)\n- Admission: none is stated on the pages read (the grounds have no ticket gate in any official text read).",
+"u": [
+"https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=448"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there (shrine): \"Right next to Inari Station on the JR Nara Line (2 stations/5 minutes from Kyoto Station)\";\n  \"5 minutes' walk to the east of Fushimi-inari Station on the Keihan Main Line\"; \"7 minutes' walk to the east of the\n  Inari Taisha-mae bus stop on the Minami 5 line\". The tourism association: JR Nara Line from Kyoto Station \"takes about\n  9 minutes\"; \"all rapid trains such as \"Miyakoji Rapid\" and \"Regional Rapid Service,\" as well as local trains stop at\n  JR Inari Station\"; \"Try to avoid the City Bus South No. 5, as it is expected to vary in time by more than 24\n  minutes\"; from Keihan Gion-shijo Station about 22 minutes, but \"limited express trains do not stop at Fushimi Inari\n  Station\". (Sources: https://inari.jp/en/access/ ; Kyoto City Tourism Association,\n  https://kyoto.travel/en/getting-around/comfortable-access-to-fushimi-fushimi-inari-taisha-shrine/ , read 2 Dec 2026)",
+"u": [
+"https://inari.jp/en/access/",
+"https://kyoto.travel/en/getting-around/comfortable-access-to-fushimi-fushimi-inari-taisha-shrine/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- The shrine's rules (\"Requests from Fushimi Inari Taisha\", January 1, 2022): prohibited are, among others, \"Smoking or\n  fires\"; \"Flying drones or other aircraft\"; \"Eating or drinking other than in marked areas (free restareas), including\n  eating while walking or standing\"; \"Discarding rubbish\"; \"Approaching or feeding wild birds and animals\"; \"Bringing\n  pets\"; \"Photography for commercial purposes or in prohibited areas\"; \"Walking around the grounds in wedding dresses or\n  other costumes that are inappropriate for worship\"; \"Preventing worshippers from passing by taking\n  photographs/filming on narrow paths\"; \"Shouting, sitting on the ground\". \"Anyone caught performing the actions above\n  will be asked to refrain, or to leave if they do not comply.\" (Source: Fushimi Inari Taisha,\n  https://inari.jp/en/request/ , read 2 Dec 2026)",
+"u": [
+"https://inari.jp/en/request/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Fushimi Inari Taisha (Fushimi Inari Taisha, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Address: 68 Fukakusa Yabunouchi-cho, Fushimi-ku, Kyoto; phone (075) 641-7331. (Source: https://inari.jp/en/ , read\n  2 Dec 2026)",
+"u": [
+"https://inari.jp/en/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (temple): \"Over 1250 years have passed since the foundation of Kiyomizu-dera Temple. Halfway up Mt. Otowa,\n  one of the peaks in Kyoto's Higashiyama mountain range, stands the temple\". The Main Hall \"stands on the steep cliff\n  of Mt. Otowa\" and was \"reconstructed in 1633\"; it was built \"solidly enough to support the stage, which is always\n  bustling with many visitors\". Otowa Waterfall: \"Visitors catch each of the three streams of pure water with ladles\n  and pray\". (Source: Kiyomizu-dera, https://www.kiyomizudera.or.jp/en/ and https://www.kiyomizudera.or.jp/en/visit/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.kiyomizudera.or.jp/en/",
+"https://www.kiyomizudera.or.jp/en/visit/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Tourism association: \"The temple's veranda juts out of the side of a mountain supported by 13-meter-high wooden\n  columns.\" \"From the veranda, one can appreciate fine views facing west over the city of Kyoto.\" \"The expression \"to\n  jump off the stage at Kiyomizu\" is the Japanese equivalent of the English expression \"to take the plunge\".\" (Source:\n  Kyoto City Tourism Association, https://kyoto.travel/en/destinations/kiyomizudera-temple/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/kiyomizudera-temple/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Hours (temple): \"Kiyomizu-dera Temple opens at 6:00 a.m., but the closing time changes depending on the season.\" 2026\n  table: 1 Jan-26 Mar 6:00-18:00; 27 Mar-5 Apr (spring night viewing) to 21:30, last entry 21:00; 6 Apr-30 Jun to 18:00;\n  1 Jul-13 Aug to 18:30; 14-16 Aug (summer night viewing) to 21:30, last entry 21:00; 17-31 Aug to 18:30; 1 Sep-20 Nov to\n  18:00; 21-30 Nov (autumn night viewing) to 21:30, last entry 21:00; 1-31 Dec 6:00-18:00. \"Periods of special night\n  opening change every year\". The charm office and goshuin counter (translated): \"8：00頃から\" (from about 8:00).\n  (Sources: Kiyomizu-dera, https://www.kiyomizudera.or.jp/en/location/ (table data\n  https://www.kiyomizudera.or.jp/en/location/2026.json ) and https://www.kiyomizudera.or.jp/news/open-hour.php , read 2\n  Dec 2026)",
+"u": [
+"https://www.kiyomizudera.or.jp/en/location/",
+"https://www.kiyomizudera.or.jp/en/location/2026.json",
+"https://www.kiyomizudera.or.jp/news/open-hour.php"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Admission: the amount is not stated on the temple pages read (its FAQ covers exemptions only: \"A visitor with a\n  disability along with one companion may enter for free\" with their handbook). (Source:\n  https://www.kiyomizudera.or.jp/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.kiyomizudera.or.jp/en/faq/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Map apps (temple): \"There are only two routes to the temple ground: one route from the Nio-mon Gate on top of the\n  Kiyomizu-zaka hill and the other route from the emergency road entrance on the top pf the Chawan-zaka hill. Please be\n  aware that some online mapping apps, such as Google Maps, may show you a route which doesn't lead to the temple\n  grounds.\" Wheelchairs: \"All public areas throughout the grounds are accessible to wheelchairs by using no-step,\n  barrier-free routes\"; \"Wheelchairs cannot be borrowed in the temple.\" No parking. (Source:\n  https://www.kiyomizudera.or.jp/en/location/ and https://www.kiyomizudera.or.jp/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.kiyomizudera.or.jp/en/location/",
+"https://www.kiyomizudera.or.jp/en/faq/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there (temple, translated): from JR Kyoto Station, City Bus 206 or 100 to \"五条坂\" (Gojo-zaka), 10 minutes'\n  walk; from Keihan Gion-shijo or Hankyu Kyoto-kawaramachi, City Bus 207 to \"清水道\" (Kiyomizu-michi), 10 minutes' walk;\n  from Keihan Kiyomizu-Gojo Station \"約徒歩25分\" (about 25 minutes' walk). (Source:\n  https://www.kiyomizudera.or.jp/access/ , read 2 Dec 2026)",
+"u": [
+"https://www.kiyomizudera.or.jp/access/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Tourism association: the direct City Bus to Gojo-zaka \"is frequently congested\"; on weekends and holidays the express\n  sightseeing buses EX100 and EX101 run between Kyoto Station and Gojo-zaka (\"The bus fare is 500 yen for adults and you\n  can also use the Subway & Bus 1-Day Pass\"); or take the subway to Higashiyama Station and walk about 35 minutes \"via\n  scenic roads such as Nene-no-michi, Ninenzaka, and Sannenzaka\"; from Shijo Kawaramachi \"We highly recommend that you\n  head there on foot\" past Hanamikoji Street and Yasaka Shrine. \"Kiyomizu Temple opens at 6:00 in the morning, and\n  visiting at a time when there are few people is a smart idea.\" (Sources: Kyoto City Tourism Association,\n  https://kyoto.travel/en/getting-around/comfortable-access-to-higashiyama-kiyomizu-dera-temple/ and\n  https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/\n  , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/getting-around/comfortable-access-to-higashiyama-kiyomizu-dera-temple/",
+"https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kiyomizu-dera (Kiyomizu-dera, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Temple rules (\"Notice to visitors\"): \"lower your volume\"; \"Smoking is prohibited throughout the entire temple\";\n  \"Please refrain from eating and drinking outside cafes and tea houses while walking around the grounds\"; \"take all\n  trash with you\"; \"Photo shoots using drones, monopods or tripods are prohibited\"; no wedding, cosplay or model shoots;\n  \"Please do not block the way of other visitors by having a picnic or taking group pictures\". Pets only as service\n  dogs. Address 1-294 Kiyomizu, Higashiyama-ku; phone 075-551-1234. (Source: https://www.kiyomizudera.or.jp/en/faq/ and\n  https://www.kiyomizudera.or.jp/news/open-hour.php , read 2 Dec 2026)",
+"u": [
+"https://www.kiyomizudera.or.jp/en/faq/",
+"https://www.kiyomizudera.or.jp/news/open-hour.php"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kinkaku-ji, the Golden Pavilion (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (temple): \"Its famous Golden Pavilion (Kinkaku)—actually a pagoda made to house the sacred relics of the\n  Buddha—has given this temple the popular name of Kinkaku-ji (\"Temple of the Golden Pavilion\"), however the official\n  name of this branch temple of the Rinzai-sect Zen temple of Shokoku-ji is Rokuon-ji. The temple was designated as a\n  UNESCO World Heritage Site in 1994.\" It was the villa of the third Ashikaga shogun Yoshimitsu (1358-1408). (Source:\n  Shokoku-ji, https://www.shokoku-ji.jp/en/kinkakuji/about/ , read 2 Dec 2026)",
+"u": [
+"https://www.shokoku-ji.jp/en/kinkakuji/about/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kinkaku-ji, the Golden Pavilion (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Tourism association: \"Seen reflected in the adjoining \"mirror pond\" with its small islands of rock and pine,\n  Kinkaku-ji Temple, \"The Golden Pavilion,\" is a breathtaking must-see.\" \"a 21-year-old monk burned Kinkaku-ji Temple\n  down in 1950. The temple was rebuilt in 1955\". (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/ , read 2 Dec 2026)\n- Hours: \"9:00 a.m.-5:00 p.m.\", \"open all year round\", \"Hours may change for special exhibitions.\" Admission: \"General\n  500 yen\", \"Primary and Middle School Students 300 yen\"; Japanese page (translated): adults \"（高校生以上）\" (high school\n  age and up) 500 yen; cash and cashless payment accepted (not for charms and goshuin). No group discount. (Source:\n  Shokoku-ji, https://www.shokoku-ji.jp/en/kinkakuji/access/ and https://www.shokoku-ji.jp/kinkakuji/access/ , read 2\n  Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/",
+"https://www.shokoku-ji.jp/en/kinkakuji/access/",
+"https://www.shokoku-ji.jp/kinkakuji/access/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kinkaku-ji, the Golden Pavilion (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Visitor notes (FAQ): \"The path is wheelchair-accessible up to the Kinkakuji Gold Pavilion. However, the adjacent\n  garden is not barrier-free\"; after the pavilion \"there are steps\", so wheelchair and stroller users turn back to the\n  entrance; wheelchairs for rent. \"We have no luggage storage.\" \"The garden area has no place for eating a meal.\"\n  (Source: Shokoku-ji, https://www.shokoku-ji.jp/en/kinkakuji/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.shokoku-ji.jp/en/kinkakuji/faq/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kinkaku-ji, the Golden Pavilion (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there: City Bus to \"Kinkakuji-michi\" stop: Nos. 12, 59, 205 (the English page adds M1); from Ginkaku-ji Nos.\n  102 or 204 (Japanese page: 204). Kyoto Kanko Navi (translated): \"徒歩3分\" (3 minutes' walk) from Kinkakuji-michi. The\n  tourism association recommends the subway to Kitaoji Station, then bus 204 or 205 from the \"Blue Bus Stop\" (E to G)\n  at Kitaoji Bus Terminal, about 11 minutes to Kinkakuji-michi, \"about a 5 minute walk\" to the entrance; the No. 205 from\n  Kyoto Station \"takes a very long time ... because of the many stops and congestion\". Address 1 Kinkakuji-cho,\n  Kita-ku; phone 075-461-0013 (Japanese only). (Sources: https://www.shokoku-ji.jp/en/kinkakuji/access/ ; Kyoto Kanko\n  Navi, https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=490 ; Kyoto City Tourism Association,\n  https://kyoto.travel/en/getting-around/comfortable-access-to-kinkaku-ji-temple-kinugasa/ , read 2 Dec 2026)",
+"u": [
+"https://www.shokoku-ji.jp/en/kinkakuji/access/",
+"https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=490",
+"https://kyoto.travel/en/getting-around/comfortable-access-to-kinkaku-ji-temple-kinugasa/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Ginkaku-ji and the Philosopher's Path (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (temple): \"Ginkaku-ji's official name is Jisho-ji, an affiliate temple of Shokoku-ji Temple. Ginkaku-ji\n  (Silver Pavilion) was so named in the Edo Period in contrast with Kinkaku-ji (Gold Pavilion).\" It was built by the\n  8th Ashikaga shogun Yoshimasa as the Higashiyama-den palace and became a Zen temple after his death. Tourism\n  association: \"Ginkaku-ji Temple was never plated with silver, and the main temple building remains an unpainted\n  brown\"; the grounds have a sand garden \"with its 2-metre silver cone\". (Sources: Shokoku-ji,\n  https://www.shokoku-ji.jp/en/ginkakuji/about/ ; Kyoto City Tourism Association,\n  https://kyoto.travel/en/destinations/ginkakuji-templethe-silver-pavilion/ , read 2 Dec 2026)",
+"u": [
+"https://www.shokoku-ji.jp/en/ginkakuji/about/",
+"https://kyoto.travel/en/destinations/ginkakuji-templethe-silver-pavilion/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Ginkaku-ji and the Philosopher's Path (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Hours: \"Summer (3/1-11/30): 8:30 a.m.-5:00 p.m.\"; \"Winter (12/1-2/28): 9:00 a.m.-4:30 p.m.\"; \"open all year round\".\n  FAQ: departure by 5:20 PM in summer and 4:50 PM in winter. A visit takes \"About 30 minutes.\" \"Normally, you can only\n  visit the gardens\"; the Togudo, Hojo and Roseitei open only in spring and autumn special openings; \"the Kannonden\n  (pavilion) is not open to the public.\" Admission: \"General 1,000 yen\", \"Primary and Middle School Students 500 yen\";\n  Japanese page (translated): adults \"（高校生以上）\" (high school age and up) 1,000 yen; cash and cashless accepted. \"The\n  admission fee may change for special exhibitions.\" (Source: Shokoku-ji,\n  https://www.shokoku-ji.jp/en/ginkakuji/access/ , https://www.shokoku-ji.jp/en/ginkakuji/faq/ and\n  https://www.shokoku-ji.jp/ginkakuji/access/ , read 2 Dec 2026)",
+"u": [
+"https://www.shokoku-ji.jp/en/ginkakuji/access/",
+"https://www.shokoku-ji.jp/en/ginkakuji/faq/",
+"https://www.shokoku-ji.jp/ginkakuji/access/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Ginkaku-ji and the Philosopher's Path (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there: City Bus to \"Ginkakuji-michi\" (Nos. 5, 7, 32, 102, 203, 204) or to \"Ginkakuji-mae\" (EX100, 105).\n  Tourism association: subway to Imadegawa Station, then bus 203 from Karasuma Imadegawa; \"It takes about 43 minutes to\n  reach Ginkaku-ji Temple (The Silver Pavilion) from Kyoto Station\"; a direct bus from Kyoto Station is not recommended.\n  Address 2 Ginkakuji-cho, Sakyo-ku; phone 075-771-5725 (Japanese only). (Sources:\n  https://www.shokoku-ji.jp/en/ginkakuji/access/ ; Kyoto City Tourism Association,\n  https://kyoto.travel/en/getting-around/comfortable-access-to-ginkaku-ji-temple-philosophers-path/ , read 2 Dec 2026)",
+"u": [
+"https://www.shokoku-ji.jp/en/ginkakuji/access/",
+"https://kyoto.travel/en/getting-around/comfortable-access-to-ginkaku-ji-temple-philosophers-path/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Ginkaku-ji and the Philosopher's Path (Shokoku-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Philosopher's Path (tourism association): \"a pleasant stroll path that runs alongside a canal in the shadow of the\n  eastern mountains between Ginkaku-ji Temple (the Silver Pavilion) and the Nyakuoji Bridge\"; \"renowned across Japan for\n  its beautiful spring cherry blossoms\"; \"a favorite place for ... the famous philosopher Nishida Kitaro\". \"Access: City\n  Bus Stops Eikan-do-mae or Ginkaku-ji\". Kyoto Kanko Navi (translated): \"約2kmに渡る散歩道\" (a walk of about 2 km)\n  between Ginkaku-ji and Nanzen-ji (\"正確には、若王子神社\", strictly, Nyakuoji Shrine); the canal is \"琵琶湖から引かれた\n  疏水\" (a canal drawn from Lake Biwa); from the south end, Keage Station on the Tozai Line, \"徒歩約20分\" (about 20\n  minutes' walk), or City Bus 5 to \"南禅寺永観堂前\". No hours or fee (it is a public path). (Sources: Kyoto City Tourism\n  Association, https://kyoto.travel/en/destinations/philosophers-path-tetsugakunomichi/ ; Kyoto Kanko Navi,\n  https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2684 , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/philosophers-path-tetsugakunomichi/",
+"https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2684"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- The area (tourism association): \"the Saga/Arashiyama area is famous for the Arashiyama Bamboo Forest and Togetsu-kyo\n  Bridge, always crowded with people trying to take the best possible shots.\" (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/areas/saga-arashiyama/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/areas/saga-arashiyama/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Tenryu-ji (temple): \"Tenryu-ji was established in 1339 by the shogun Ashikaga Takauji (1305-1358) in memory of\n  Emperor Go-Daigo\"; \"It was designated first among Kyoto's Five Mountains\". The Sogenchi Garden, \"Laid out nearly seven\n  hundred years ago by Zen master Muso Soseki and still retaining its original appearance\", was \"the first place in the\n  country to win designation by the Japanese Government as a Site of Special Historic and Scenic Importance\"; it uses\n  \"borrowed scenery\" (shakkei). From the North Gate, \"the visitor ... may walk through the famous Sagano bamboo forest.\"\n  (Source: Tenryu-ji, https://www.tenryuji.com/en/about/ and https://www.tenryuji.com/en/precincts/ , read 2 Dec 2026)",
+"u": [
+"https://www.tenryuji.com/en/about/",
+"https://www.tenryuji.com/en/precincts/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Tenryu-ji hours and fees: garden \"8:30am-5:00pm [Last admission 4:50p.m.]\"; garden only, high school age and older\n  ¥500, elementary and middle school ¥300, preschool children no charge; garden plus buildings ¥300 more. Japanese page (translated):\n  the buildings (大方丈・書院・多宝殿) 8:30-16:45, last entry 16:30; \"Cloud Dragon\" painting in the Hatto (Dharma Hall)\n  ¥500 extra, 9:00-16:30 (last entry 16:20), \"Saturdays, Sundays, and holidays only\" plus set spring and autumn\n  periods. Building closures in 2026 are listed on the page; the Hatto is closed on 2 Jan 2027. (Source: Tenryu-ji,\n  https://www.tenryuji.com/en/visit/ and https://www.tenryuji.com/visit/ , read 2 Dec 2026)",
+"u": [
+"https://www.tenryuji.com/en/visit/",
+"https://www.tenryuji.com/visit/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting to Tenryu-ji (temple): Keifuku (Randen) Arashiyama Station \"walk 5 minutes\"; JR Sagano Line Saga-Arashiyama\n  \"walk 13 minutes\"; Hankyu Arashiyama Station \"walk 15 minutes\"; City Bus 11, 28 or 93 or Kyoto Bus 61, 72 or 83 to\n  \"Arashiyama Tenryu-ji Mae\". Address 68 Susukinobaba-cho, Saga-Tenryuji, Ukyo-ku; phone (075) 881-1235. (Source:\n  https://www.tenryuji.com/en/visit/ and https://www.tenryuji.com/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.tenryuji.com/en/visit/",
+"https://www.tenryuji.com/en/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- The Bamboo Grove path, \"竹林の小径\" (translated, Kyoto Kanko Navi): \"野宮神社から天龍寺北門を通り大河内山荘へ抜ける約\n  400メートルの道\" (a path of about 400 m from Nonomiya Shrine past Tenryu-ji's North Gate to the Okochi Sanso villa),\n  \"京都を代表する観光名所\" (one of Kyoto's best-known sights). Access: Randen Arashiyama Station 10 minutes' walk; JR\n  Saga-Arashiyama 13 minutes; Hankyu Arashiyama 21 minutes. No hours or fee listed. (Source: Kyoto City Tourism\n  Association, Kyoto Kanko Navi, https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2683 , read 2\n  Dec 2026)",
+"u": [
+"https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2683"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Do not damage the bamboo: \"Graffiti carved with a knife was discovered on some of the bamboo stalks at one of Kyoto's\n  most popular sites, the Arashiyama Bamboo Grove. Because the damaged bamboo stalks cannot be restored to their\n  original condition, the bamboo must be cut and disposed of.\" (Sources: Kyoto City Tourism Association,\n  https://kyoto.travel/en/areas/saga-arashiyama/ and https://kyoto.travel/en/news/please-do-not-damage-bamboos/ , read 2\n  Dec 2026)",
+"u": [
+"https://kyoto.travel/en/areas/saga-arashiyama/",
+"https://kyoto.travel/en/news/please-do-not-damage-bamboos/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Togetsu-kyo Bridge (tourism association): \"a landmark in Western Kyoto's Arashiyama District for over four hundred\n  years. The wooden bridge spans the Katsura River in front of Arashiyama Mountain\". Kyoto Kanko Navi (translated):\n  Randen Arashiyama 2 minutes' walk, Hankyu Arashiyama 8 minutes, JR 11 minutes. (Sources:\n  https://kyoto.travel/en/destinations/togetsu-kyo-bridge/ ;\n  https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2682 , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/togetsu-kyo-bridge/",
+"https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2682"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there from Kyoto Station (tourism association): the JR Sagano Line to Saga-Arashiyama, \"about 11 minutes (by\n  Rapid Service)\", then about 8 minutes on foot to the bridge area; \"the Sagano Line platform at Kyoto Station is further\n  away than other lines\"; \"since the cars in front of the platform are crowded, please board from the back\". Quieter:\n  subway to Uzumasa Tenjingawa, then Randen to Arashiyama. \"Traveling by bus from Kyoto Station is not only crowded but\n  also time-consuming.\" From Shijo Kawaramachi: Hankyu via Katsura to Arashiyama, or Randen from Shijo-Omiya. (Source:\n  Kyoto City Tourism Association, https://kyoto.travel/en/getting-around/comfortable-access-to-saga-arashiyama/ , read 2\n  Dec 2026)",
+"u": [
+"https://kyoto.travel/en/getting-around/comfortable-access-to-saga-arashiyama/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Arashiyama: Tenryu-ji, the Bamboo Grove and Togetsu-kyo Bridge (Tenryu-ji, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Manners: \"One thing to be especially careful about in Arashiyama is littering\"; \"walking onto the train tracks and\n  smoking on the street are strictly prohibited.\" \"we recommend going there early in the morning and taking the\n  relatively empty route through Kameyama Park to the Bamboo Grove Road.\" (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/\n  , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Gion, Hanamikoji and Yasaka Shrine (Kyoto City Tourism Association, Southern Gionmachi Council, read 2 Dec 2026)",
+"x": "- The area: \"The Gion area developed as a town near the gate of Yasaka-jinja Shrine and is a popular entertainment\n  district where geiko and maiko live.\" \"Gion is a glamorous area, boasting streets lined with tea shops.\" (Sources:\n  Kyoto City Tourism Association, https://kyoto.travel/en/areas/gion-kiyomizu/ and\n  https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/\n  , read 2 Dec 2026)\n- Gion Shinbashi (translated, Kyoto Kanko Navi): a preserved district of \"茶屋様式の町家\" (teahouse-style townhouses)\n  with \"白川、石畳、桜並木\" (the Shirakawa stream, stone paving and rows of cherry trees). Keihan Gion-shijo Station 3\n  minutes' walk. (Source: https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=689 , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/areas/gion-kiyomizu/",
+"https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/",
+"https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=689"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Gion, Hanamikoji and Yasaka Shrine (Kyoto City Tourism Association, Southern Gionmachi Council, read 2 Dec 2026)",
+"x": "- Hanamikoji: \"Hanami-koji Street has a lot of traffic, so please avoid walking in the middle of the road.\" \"There is\n  no specific distinction between the sidewalk and road on Hanamikoji Street, but different types of stones are used\n  for the center and sides of the road to give the appearance of sidewalks\". (Sources: Kyoto City Tourism Association,\n  https://kyoto.travel/en/areas/gion-kiyomizu/ and the \"Things to Keep in Mind\" page above, read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/areas/gion-kiyomizu/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Gion, Hanamikoji and Yasaka Shrine (Kyoto City Tourism Association, Southern Gionmachi Council, read 2 Dec 2026)",
+"x": "- Rules: \"taking pictures of maiko without permission is strictly prohibited.\" The Gion-Machi South District sign: \"1\n  No Photography on private roads (私道での写真撮影は禁止)\", \"2 Do not stop on public roads / Do not walk on the\n  roadway\", \"3 Do not take photos of maiko\". The Southern Gionmachi message: \"This is therefore not a theme park, but a\n  place where people live their daily lives.\" \"**A report by a resident may result in police officers being called to\n  the scene**\". Also avoid \"using a tripod to take photos of the townscape\", \"touching the lanterns outside tea\n  shops, and leaning against fences.\" Fines quoted from existing law, the council's other requests and the Kyomai\n  performances at Gion Corner are in `etiquette-sources.md` (section 7). (Sources: Kyoto City Tourism Association,\n  https://kyoto.travel/en/areas/gion-kiyomizu/ and\n  https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/areas/gion-kiyomizu/",
+"https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Gion, Hanamikoji and Yasaka Shrine (Kyoto City Tourism Association, Southern Gionmachi Council, read 2 Dec 2026)",
+"x": "- Yasaka Shrine (tourism association): \"with its long connection to Kyoto's geiko ... community centered in the nearby\n  Gion District, is a bustling, colorful and pleasant downtown shrine\"; it is where \"the famous Gion Matsuri Festival\"\n  began. Kyoto Kanko Navi (translated): hours \"終日\" (all day); the main hall \"24時間参拝可\" (worship possible 24 hours);\n  City Bus \"祇園\" (Gion) stop, right there; Keihan Gion-shijo Station about 5 minutes' walk; Hankyu Kyoto-kawaramachi\n  about 10 minutes. Phone 075-561-6155. (Sources: https://kyoto.travel/en/destinations/yasakajinja-shrine/ ;\n  https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=474 , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/yasakajinja-shrine/",
+"https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=474"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Gion, Hanamikoji and Yasaka Shrine (Kyoto City Tourism Association, Southern Gionmachi Council, read 2 Dec 2026)",
+"x": "- Getting there (tourism association): from Kyoto Station, subway Karasuma Line then Tozai Line to Higashiyama Station\n  (about 15 minutes), then walk; from Shijo Kawaramachi \"It takes about 13 minutes on foot\" to Yasaka Shrine; \"Riding\n  the bus can take an unexpected amount of time due to traffic congestion on Shijo-dori Street.\" (Source:\n  https://kyoto.travel/en/getting-around/comfortable-access-to-gion-yasaka-jinja-shrine/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/getting-around/comfortable-access-to-gion-yasaka-jinja-shrine/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Nijo-jo Castle (City of Kyoto, Nijo-jo Castle office, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (castle site): \"The castle was completed in 1603 on the orders of Tokugawa Ieyasu, the founder and first\n  Shogun of the Tokugawa Shogunate\". In 1867 the 15th Shogun Tokugawa Yoshinobu \"announced the end of Tokugawa rule\" in\n  the Ohiroma of Ninomaru-goten Palace. \"The entire Nijo-jo Castle complex is a Japanese national Historic Site and is\n  included in the UNESCO World Heritage List\"; Ninomaru-goten Palace (six buildings) is a National Treasure. Tourism\n  association: \"the famous \"nightingale floors,\" which were designed to squeak when steped on and thus alert guards to\n  any intruders.\" (Sources: Nijo-jo Castle,\n  https://nijo-jocastle.city.kyoto.lg.jp/introduction/highlights/overview/?lang=en ; Kyoto City Tourism Association,\n  https://kyoto.travel/en/destinations/nijojo-castle/ , read 2 Dec 2026)",
+"u": [
+"https://nijo-jocastle.city.kyoto.lg.jp/introduction/highlights/overview/?lang=en",
+"https://kyoto.travel/en/destinations/nijojo-castle/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Nijo-jo Castle (City of Kyoto, Nijo-jo Castle office, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Hours: \"Castle opening hours 8:45 a.m. – 4:00 p.m. (castle closes at 5:00 p.m.)\"; Ninomaru-goten Palace reception\n  8:45 a.m.-4:10 p.m.; Honmaru-goten Palace 9:30 a.m.-4:00 p.m., \"Prior reservations are required\" (web tickets, from 30\n  days before). Closed: castle \"Year-end; December 29-31\"; Ninomaru-goten \"Every Tuesday in January, July, August, and\n  December*, December 26-28, and January 1-3\" (*if a public holiday, open and closed the next day); Honmaru-goten \"Third\n  Monday of each month* and the following day*, December 26-28, and January 1-3\". (Source: Nijo-jo Castle,\n  https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en , read 2 Dec 2026)",
+"u": [
+"https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Nijo-jo Castle (City of Kyoto, Nijo-jo Castle office, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- This month: on Sunday 6 December 2026 (400th anniversary event of the 1626 imperial visit), \"Last Admission (Castle\n  Grounds): 12:00 p.m. (Normally 4:00 p.m.)\" and Ninomaru-goten last admission 12:10 p.m.; the castle still closes at\n  5:00 p.m. (Source: https://nijo-jocastle.city.kyoto.lg.jp/news/shortened-admission-hours-on-sunday-december-6-2026/?lang=en\n  , read 2 Dec 2026)",
+"u": [
+"https://nijo-jocastle.city.kyoto.lg.jp/news/shortened-admission-hours-on-sunday-december-6-2026/?lang=en"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Nijo-jo Castle (City of Kyoto, Nijo-jo Castle office, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Admission: castle ticket general 800 yen (group 700), junior high and high school 400 yen, elementary 300 yen; castle\n  plus Ninomaru-goten 1,300 yen (group 1,100); Honmaru-goten (castle ticket needed as well) 1,000 yen general; under\n  elementary school age no charge. The subway and bus one-day passes give \"100 yen less the normal price for individual adult\n  ticket\" on the day of travel. (Sources: https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/?lang=en and\n  https://nijo-jocastle.city.kyoto.lg.jp/access/?lang=en , read 2 Dec 2026)\n- Rules: \"Taking photos and videos is prohibited in the Ninomaru-goten Palace and Honmaru-goten Palace\"; \"No food or\n  drink allowed in the castle (excluding designated locations)\"; \"Drone use prohibited\"; \"Smoking prohibited except in\n  smoking areas\". (Source: https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en , read 2 Dec 2026)",
+"u": [
+"https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/?lang=en",
+"https://nijo-jocastle.city.kyoto.lg.jp/access/?lang=en",
+"https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Nijo-jo Castle (City of Kyoto, Nijo-jo Castle office, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there: \"Please use public transport whenever visiting Nijo-jo Castle.\" Tourism association: Subway Karasuma\n  Line to Karasuma Oike (about 6 minutes), change to the Tozai Line, one stop to Nijojo-mae; \"As you exit Nijojo-mae\n  (Nijo-jo Castle) Station, you will immediately see the moat\"; \"City Bus No. 9 and 50 stop at many bus stops and take a\n  little longer.\" Address 541 Nijojo-cho, Nijo-dori Horikawa Nishi-iru, Nakagyo-ku; phone 075-841-0096. (Sources:\n  https://nijo-jocastle.city.kyoto.lg.jp/access/?lang=en ; Kyoto City Tourism Association,\n  https://kyoto.travel/en/getting-around/comfortable-access-to-nijo-jo-castle/ , read 2 Dec 2026)",
+"u": [
+"https://nijo-jocastle.city.kyoto.lg.jp/access/?lang=en",
+"https://kyoto.travel/en/getting-around/comfortable-access-to-nijo-jo-castle/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Sanjusangen-do (Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (tourism association): \"The temple name means literally \"Hall with thirty three spaces between the\n  columns\", describing the architecture of the 120-meter long (the world's longest wooden building) main hall\"; the main\n  image, a seated Kannon attributed to the sculptor Tankei, is a national treasure, flanked by \"the thousand standing\n  statues of Kannon ... in fifty columns, each ten rows deep\"; \"One hundred and twenty-four of these statues, saved from\n  the fire which claimed the original temple in 1249, date from the temple's founding in 1164.\" Also \"28 statues of\n  guardian deities\". (Source: Kyoto City Tourism Association, https://kyoto.travel/en/destinations/sanjusangendo-temple/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/sanjusangendo-temple/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Sanjusangen-do (Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Kyoto Kanko Navi (translated): official name \"蓮華王院＜三十三間堂＞\" (Rengeo-in); \"南北に120メートル\" (120 m north to\n  south); founded 1164 by the retired emperor Go-Shirakawa with Taira no Kiyomori; \"千体の等身大千手観音立像\" (1,000\n  life-size standing thousand-armed Kannon) around the central seated Kannon, all national treasures; Tendai sect.\n  Hours: \"4/1～11/15 8：30～17：00（受付終了16：30）\" (1 Apr-15 Nov, 8:30-17:00, last entry 16:30); \"11/16～3/31 9：00～\n  16：00（受付終了15：30）\" (16 Nov-31 Mar, 9:00-16:00, last entry 15:30); \"無休\" (open every day). Access: Keihan\n  \"七条\" (Shichijo) Station about 7 minutes' walk; City Bus \"博物館三十三間堂前\" (Hakubutsukan Sanjusangendo-mae), right\n  there. Phone 075-561-0467. Admission is not given on this page. (Source: Kyoto City Tourism Association, Kyoto Kanko\n  Navi, https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=488 , read 2 Dec 2026)",
+"u": [
+"https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=488"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Sanjusangen-do (Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- From Kyoto Station (tourism association): \"can be reached in about 18 minutes on foot\" via Karasuma-dori and\n  Shichijo-dori; \"City Bus 106 (the Rakuraku Higashiyama Line) ... operates year-round. City Bus 206 may be crowded\";\n  from Gion-shijo take the Keihan to Shichijo (\"Limited express trains also stop at Shichijo Station\"), then about 6\n  minutes' walk east. (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/getting-around/comfortable-access-to-higashiyama-sanjusangen-do/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/getting-around/comfortable-access-to-higashiyama-sanjusangen-do/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto Imperial Palace and Kyoto Gyoen (Imperial Household Agency, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (tourism association): \"Kyoto Imperial Palace, which was the residence of the Imperial Family until the\n  capital was moved to Tokyo in 1869, is located in the Kyoto Gyoen park.\" Kyoto Kanko Navi (translated): used as the\n  emperor's residence \"約500年\" (for about 500 years) from the Northern and Southern Courts period to Meiji; most present\n  buildings date from 1855. (Sources: https://kyoto.travel/en/destinations/kyoto-imperial-palace/ ;\n  https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=331 , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/kyoto-imperial-palace/",
+"https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=331"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto Imperial Palace and Kyoto Gyoen (Imperial Household Agency, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Visiting (Imperial Household Agency): \"Kyoto Imperial Palace is open to walk-in visitors all the year round\";\n  \"Registrations or any other prior arrangements are not required\"; \"Admission is free\". Enter by the Seishomon Gate;\n  \"You and your belongings will be subject to security checks\". Guided tours at no charge (about 50 minutes, no registration):\n  English 10:00 and 14:00; Japanese 9:30, 10:30, 13:30, 14:30; Chinese 10:00 and 14:00. \"None of the palace buildings\n  can be entered.\" \"Pets ... and large baggage cannot be taken into the Palace.\" No smoking, alcohol or eating; no\n  drones; photos allowed, but no stands for commercial filming. Gravel paths: wear comfortable shoes. Wheelchairs\n  available. (Source: Imperial Household Agency, https://kyoto-gosho.kunaicho.go.jp/en/visit , read 2 Dec 2026)",
+"u": [
+"https://kyoto-gosho.kunaicho.go.jp/en/visit"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto Imperial Palace and Kyoto Gyoen (Imperial Household Agency, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Closed: Mondays (if the Monday is a public holiday, open that day and closed on the Tuesday) and \"December 28 -\n  January 4\"; it \"may close unexpectedly due to some reasons such as bad weather\n  conditions, court functions, etc.\" (Source: same page, read 2 Dec 2026)\n- Hours (translated, Kyoto Kanko Navi; the Agency's own calendar did not load): April-August 9:00-16:20 (all out by\n  17:00); September and March 9:00-15:50 (out by 16:30); October-February 9:00-15:20 (out by 16:00). (Source: Kyoto City\n  Tourism Association, https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=331 , read 2 Dec 2026)",
+"u": [
+"https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=331"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto Imperial Palace and Kyoto Gyoen (Imperial Household Agency, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Works (Agency notice, 15 Oct 2026): \"Due to large-scale restoration work on the Shishinden, part of the visitor route\n  has been changed ... the Seiryoden, the Shunkoden, and the Kenshunmon Gate are not available for viewing.\n  （Scheduled Completion : March 2035）\" (Source: Imperial Household Agency, https://kyoto-gosho.kunaicho.go.jp/en/notice ,\n  read 2 Dec 2026)\n- Getting there: \"Subway Karasuma Line, Imadegawa Station: 5 minutes walk\"; \"City Bus, Karasuma Imadegawa Bus Stop: 7\n  minutes walk\"; no car or bicycle parking. Information desk 075-211-1215 (8:40-17:00, closed as the palace). (Source:\n  https://kyoto-gosho.kunaicho.go.jp/en/access and https://kyoto-gosho.kunaicho.go.jp/en/visit , read 2 Dec 2026)",
+"u": [
+"https://kyoto-gosho.kunaicho.go.jp/en/notice",
+"https://kyoto-gosho.kunaicho.go.jp/en/access",
+"https://kyoto-gosho.kunaicho.go.jp/en/visit"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto Imperial Palace and Kyoto Gyoen (Imperial Household Agency, Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Kyoto Gyoen, the park around it (tourism association): \"approximately 700 meters east to west and 1,300 meters\n  north to south. Managed by Japan's Ministry of the Environment\"; \"Visitors can freely enter from gates on all sides\".\n  The Nakadachiuri Rest House, \"closest to the visitor entrance to Kyoto Imperial Palace\", has lockers and wheelchairs\n  for rent (closed New Year holidays). (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/destinations/kyoto-gyoen-national-garden/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/destinations/kyoto-gyoen-national-garden/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Nishiki Market (pointer)",
+"x": "- Tourism association: \"Shopkeepers at the Nishiki Food Market rise early to sell fish, meat, dried foods, side dishes,\n  yuba (tofu skin), and Kyoto vegetables\"; \"The market is sometimes known as the \"Kitchen of Kyoto.\"\" \"*Please avoid\n  eating while walking through Nishiki Market.\" (Source: Kyoto City Tourism Association,\n  https://kyoto.travel/en/destinations/kyoto-nishiki-food-market/ , read 2 Dec 2026)\n- The market's own manners, history, length, access and hours (no market-wide hours) are in `osaka-kyoto-food-sources.md`\n  (\"Kyoto: Nishiki Market and its manners\"). The tourism association says \"400 meter path\"; the market association says\n  \"approximately 390 meters\".",
+"u": [
+"https://kyoto.travel/en/destinations/kyoto-nishiki-food-market/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto manners at the sights, in short (Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- \"Rule #1: Don't Block the Road\": at \"Kiyomizudera Monzen, Nishiki Market, and Arashiyama ... try not to get in the way\n  of people by stopping to talk or getting carried away with taking photos.\" \"Rule #2: Don't Litter\": Kyoto City\n  \"designates 43 areas, mainly tourist spots such as Arashiyama and Fushimi Inari Taisha Shrine, as \"Beautification\n  Promotion Areas\", and those who violate the ordinance can face fines of up to 30,000 yen.\" \"Rule #3: Get Permission\n  Before Taking Photos or Videos\": drones are prohibited over \"the vast majority of Kyoto City\". \"please refrain from\n  taking large luggage onto city buses\" (use the luggage counters at Kyoto Station). (Source:\n  https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/\n  , dated 17 Nov 2023, read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/travel-inspiration/things-to-keep-in-mind-while-exploring-kyoto-and-its-kiyomizu-arashiyama-and-gion-areas/"
+]
+},
+{
+"t": "kyoto sights > Kyoto: the main sights for a first visit, official sources > Kyoto manners at the sights, in short (Kyoto City Tourism Association, read 2 Dec 2026)",
+"x": "- Street smoking, geiko and maiko, temple dress and the rest: `etiquette-sources.md`.",
+"u": []
+},
+{
 "t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide)",
 "x": "Started 30 Nov 2026. Facts come from the ferry operators, Hatsukaichi City, the Miyajima Tourist Association, Itsukushima\nShrine, the Miyajima Ropeway, JR West, Hiroden, Setonaikai Kisen, Hiroshima Prefecture, Dive! Hiroshima, Japan Post\nBank and JNTO. Japanese pages were read where the English page lacked a fact,\nand are translated faithfully. Where two official sources disagree, both are given. The direct boat from Peace Park\n(Aqua Net Hiroshima) and JR train fares and times could not be read on the operators' own pages; see Gaps.",
 "u": []
@@ -7524,6 +7937,242 @@ export default [
 ]
 },
 {
+"t": "nara sights > Nara: the main sights for a first visit, official sources",
+"x": "How this note was made: written 2 Dec 2026 for Packy and for the Nara pages. Every fact below was read on 2 Dec 2026\nfrom an official or primary source: Visit Nara (visitnara.jp, \"provided and managed by the Nara Prefectural Government\nTourism Bureau Tourism Promotion Division\"), Nara Prefecture's Nara Park office (pref.nara.lg.jp/site/park), the Nara\nCity Tourism Association (narashikanko.or.jp, English), the Nara Deer Preservation Foundation (naradeer.com, Japanese),\nTodai-ji (todaiji.or.jp), Kasuga Taisha (kasugataisha.or.jp), Isuien Garden (isuien.or.jp) and Kintetsu Railway\n(kintetsu.co.jp, its pass pages for visitors). Japanese pages are\ntranslated faithfully and marked \"(translated)\". Where two official pages disagree, both are given; several Visit Nara\nand Nara City pages carry older fees than the sights' own sites, so the sight's own page comes first. Kofuku-ji's own\nsite and Nara Prefecture's deer-manners page could not be read; see the last section. Shrine and temple etiquette in\ngeneral is in `etiquette-sources.md`; deer on Miyajima are in `miyajima-sources.md`; the Nara day ticket from Osaka is in\n`japan-prices-sources.md`. They are only pointed to here.",
+"u": []
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > What to see in Nara: the main sights, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Things to do and places to visit in Nara, as covered in these notes: Nara Park, open all year with no fee, with Todai-ji,\n  Kofuku-ji and Kasuga Taisha inside it and 1,687 wild deer (July 2026 count), designated a natural monument of Japan (feed them\n  only deer crackers, and give them quickly); Todai-ji and its Great Buddha in the Great Buddha Hall (Daibutsu-den);\n  Kasuga Taisha, the vermilion shrine on a forest path lined with stone lanterns (no fee for the main worship area); Kofuku-ji, the\n  Fujiwara family temple with its five-storied pagoda (under restoration) and its Treasure Hall (Kokuhokan) with the Ashura\n  statue; Naramachi, the old merchant quarter of machiya townhouses around Gango-ji; and Isuien, a strolling garden\n  next to Todai-ji (closed Tuesdays). Most of these are 5 to 25 minutes' walk from Kintetsu Nara Station. (Sources: as\n  in each section below)",
+"u": []
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Getting to Nara Park (Todai-ji, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- By train to Kintetsu Nara Station (Todai-ji's access page): from \"Osaka Namba Station\" \"Approximately 40 minutes\";\n  from Kintetsu \"Kyoto Station\" \"Approximately 50 minutes\"; from Hanshin \"Sannomiya Station\" \"Approximately 80\n  minutes\". (Source: Todai-ji, https://www.todaiji.or.jp/en/access/ , read 2 Dec 2026)\n- Nara Park from the stations: \"Approximately an 8-minute walk from Kintetsu Nara Station\"; \"Approximately a 20-minute\n  walk from JR Nara Station, or a 7-minute ride on the Nara Kotsu Bus (city loop, outer route) to the \"Kencho-mae\"\n  stop.\" Visit Nara: 5 minutes on foot from Kintetsu Nara, 15 minutes from JR Nara. (Sources: Nara City Tourism\n  Association, https://narashikanko.or.jp/en/spot/detail_10089.html ; Visit Nara,\n  https://www.visitnara.jp/venues/A00489/ , read 2 Dec 2026)",
+"u": [
+"https://www.todaiji.or.jp/en/access/",
+"https://narashikanko.or.jp/en/spot/detail_10089.html",
+"https://www.visitnara.jp/venues/A00489/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > A Nara day trip pass from Osaka or Kyoto: KINTETSU RAIL PASS 1day (Kintetsu Railway, read 2 Dec 2026)",
+"x": "- For a day trip from Osaka to Nara or from Kyoto to Nara, Kintetsu sells the \"KINTETSU RAIL PASS 1day\": \"This pass is\n  convenient for travel in Osaka, Nara and Kyoto.\" \"Unlimited rides on Kintetsu lines within designated zones\" and \"on\n  the Nara Kotsu bus lines within designated zones\"; \"Special benefits offered by approx. 40 facilities.\" Price: adult\n  1,900 yen, child 950 yen (\"Adult: age 12 and over, Child: age 6 through 11\"; \"Children under 6 travel free\"); \"Valid\n  for the date of use only\". Zones: Kintetsu \"Osaka-Namba and Kintetsu-Nara, Kyoto and Tsutsui, Nagata and Ikoma, and\n  Toriimae and Ikomasanjo\"; Nara Kotsu buses \"Areas between Nara Park, Nishinokyo, and Horyuji Temple\". (Source:\n  Kintetsu Railway, https://www.kintetsu.co.jp/foreign/english/ticket/krp_1day.html , read 2 Dec 2026)",
+"u": [
+"https://www.kintetsu.co.jp/foreign/english/ticket/krp_1day.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > A Nara day trip pass from Osaka or Kyoto: KINTETSU RAIL PASS 1day (Kintetsu Railway, read 2 Dec 2026)",
+"x": "- Conditions: \"The Kintetsu Rail Pass is a pass exclusively for foreign visitors to Japan.\" \"please be sure to carry\n  your passport\"; \"To board a Limited Express train, please purchase a Limited Express ticket additionally.\" It is a\n  digital ticket bought online (smartphone needed) or at a travel agency outside Japan. (Source: Kintetsu Railway,\n  https://www.kintetsu.co.jp/foreign/english/ticket/conditions.html and\n  https://www.kintetsu.co.jp/foreign/english/ticket/get.html , read 2 Dec 2026)\n- The Osaka Metro version (the \"Nara / Ikaruga 1day Ticket\", which adds Osaka Metro and city buses) is the Nara day trip\n  pass in `japan-prices-sources.md`.",
+"u": [
+"https://www.kintetsu.co.jp/foreign/english/ticket/conditions.html",
+"https://www.kintetsu.co.jp/foreign/english/ticket/get.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- The park (Visit Nara): \"Nara Park is what many think of as \"Nara.\" Stretching over about eight square kilometers, it\n  encompasses major sites like Todaiji Temple, Kohfukuji Temple and Kasugataisha Shrine, along with museums\". Nara City\n  Tourism Association: \"Open year-round\"; admission \"Free\"; contact the Nara Park Office 0742-22-0375. (Sources: Visit\n  Nara, https://www.visitnara.jp/venues/A00489/ ; Nara City Tourism Association,\n  https://narashikanko.or.jp/en/spot/detail_10089.html , read 2 Dec 2026)",
+"u": [
+"https://www.visitnara.jp/venues/A00489/",
+"https://narashikanko.or.jp/en/spot/detail_10089.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- What the deer are (Nara Prefecture, translated): \"奈良公園に生息するシカは国の天然記念物に指定されている野生動物です。\n  決して飼育されている動物ではありません。\" (The deer living in Nara Park are wild animals that the State has designated a\n  natural monument. They are not kept animals.) Catching or hurting them is illegal. Legend: the deity of Kasuga Taisha came\n  riding a white deer. (Source: Nara Prefecture, Nara Park quick guide, \"奈良公園の鹿｜Deer\", updated 11 Sep 2026,\n  https://www.pref.nara.lg.jp/site/park/1003.html , read 2 Dec 2026)",
+"u": [
+"https://www.pref.nara.lg.jp/site/park/1003.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- How many: \"オス411頭、メス990頭、子ども286頭、全部で1,687頭\" (411 stags, 990 does, 286 fawns, 1,687 in all; \"令和8年7月の\n  調査結果\", July 2026 survey). The Nara Deer Preservation Foundation's table gives the same 2026 figures, \"2026年7月16日\n  現在\" (as of 16 July 2026), up 222 on 2025. Visit Nara's park page still says \"almost 1,200 deer\" (older text). (Sources:\n  Nara Prefecture, page above; Nara Deer Preservation Foundation, https://naradeer.com/learning/number.html ; Visit Nara,\n  https://www.visitnara.jp/venues/A00489/ , read 2 Dec 2026)",
+"u": [
+"https://naradeer.com/learning/number.html",
+"https://www.visitnara.jp/venues/A00489/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- The deer's requests (Nara Prefecture, \"奈良公園のシカさんからのお願い\", translated): \"たたいたり、追いかけたりいたずら\n  をしないでください\" (do not hit, chase or tease them); \"野生動物ですので、時として攻撃することもあります。特に小さな\n  お子様連れの方は注意してください\" (they are wild and sometimes attack; take special care with small children);\n  \"鹿せんべい以外の食べ物を与えたりしないでください\" (do not give any food other than deer crackers); \"鹿せんべいはすぐ\n  に与えてください。焦らすと怒ります\" (give the crackers straight away; teasing makes them angry); \"ゴミを捨てないでくだ\n  さい。鹿が食べてしまい、病気になってしまいます\" (do not drop rubbish; the deer eat it and fall ill). Other food: \"虫歯や中毒などの病気\n  になり死んでしまいます\" (they get tooth decay, poisoning and other illness, and die). Deer crackers are \"米ヌカと小麦粉。\n  砂糖も塩も入っていません\" (rice bran and wheat flour, no sugar or salt). Deer injuries: \"奈良公園のシカ相談室\n  0742-26-7755\". (Source: Nara Prefecture, https://www.pref.nara.lg.jp/site/park/1003.html , read 2 Dec 2026)",
+"u": [
+"https://www.pref.nara.lg.jp/site/park/1003.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- Injury warning (Nara Deer Preservation Foundation, translated): \"鹿は人に慣れてはいますが、あくまで野生動物であり、\n  ときに攻撃的な行動をとることがあります\" (the deer are used to people but are wild animals and can act aggressively);\n  visitors who think them \"gentle\" have been \"角で突かれたり、体当たりされて転倒する\" (butted with antlers or knocked down),\n  some badly hurt. \"たとえ鹿が友好的に見えても、むやみに近づかず、触れないようにしてください。もし触れてしまった場合は、\n  すぐに手を洗いましょう\" (even if a deer seems friendly, do not go close or touch it; if you do, wash your hands at once).\n  A deer may bow when you hold crackers: \"その際は、早めに鹿せんべいを与えてください\" (then give the cracker soon);\n  pretending to have crackers stresses them and can make them aggressive. Children are at eye level with deer, so take\n  extra care. (Source: Nara Deer Preservation Foundation, \"鹿による人身事故啓発\",\n  https://naradeer.com/learning/keihatsu.html , read 2 Dec 2026)",
+"u": [
+"https://naradeer.com/learning/keihatsu.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- Nara City Tourism Association (English): \"the male deer can become aggressive since they are wild animals, especially\n  in autumn.\" \"NEVER feed them anything other than deer biscuits.\" \"Deer may also try to eat plastic bags, maps,\n  pamphlets, or other objects that people hold in their hands\". \"The key to feeding biscuits is to give them one by one\n  quickly.\" \"When running out of biscuits, you must spread your arms to the deer to indicate that you have no more.\"\n  Deer cracker vending machines (since 2022) stand at ROKUEN and the rest area in Kasuga Taisha's car park, for buying\n  after the stalls close. Price \"a pack of 10 biscuits costs 200 yen (2024)\" (dated; check locally). (Source: Nara City\n  Tourism Association, https://narashikanko.or.jp/en/feature/deer , read 2 Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/feature/deer"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Nara Park and its deer (Nara Prefecture, Nara Deer Preservation Foundation, Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- Where to see them (same page): around Todai-ji's approach; Tobihino, the lawn on Kasuga Taisha's grounds where the\n  \"Shika Yose (Deer Gathering)\" with a horn is held; Ukigumo-enchi, \"where you can encounter the most deer\". (Source:\n  https://narashikanko.or.jp/en/feature/deer , read 2 Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/feature/deer"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Todai-ji and the Great Buddha (Todai-ji, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (temple): the Great Buddha Hall \"is the Main Hall (kondō) of Tōdai-ji\"; burned in 1180 and 1567, the\n  present hall dates to the Edo period; \"The Great Buddha Hall is the largest wooden structure in the world.\"\n  \"[Dimensions] Width 57.012m, Length 50.480m, Height 48.742m\". The Daibutsu \"is properly known as Vairocana Buddha\".\n  (Source: Todai-ji, https://www.todaiji.or.jp/en/information/daibutsuden/ , read 2 Dec 2026)",
+"u": [
+"https://www.todaiji.or.jp/en/information/daibutsuden/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Todai-ji and the Great Buddha (Todai-ji, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Visit Nara: \"Completed around 752 during the Nara Period, this World Heritage temple was commissioned by Emperor\n  Shomu\"; \"The Daibutsu (Great Buddha) is Japan's largest at 15m high. Cast from over 400 tons of bronze\"; the Nandaimon\n  (Great Southern Gate) has Nio guardian figures \"Carved by famous sculptors Unkei and Kaikei\". Visit Nara calls the hall\n  \"one of the world's largest wooden structures\"; the temple says \"the largest\". Nara City Tourism Association: \"Even if\n  you quickly complete the whole course, it takes 4 hours. If you don't have much time, it's better to focus on the\n  Daibutsu-den Hall first, then the Nigatsu-do Hall\". (Sources: Visit Nara, https://www.visitnara.jp/venues/A00485/ ;\n  Nara City Tourism Association, https://narashikanko.or.jp/en/spot/detail_10001.html , read 2 Dec 2026)",
+"u": [
+"https://www.visitnara.jp/venues/A00485/",
+"https://narashikanko.or.jp/en/spot/detail_10001.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Todai-ji and the Great Buddha (Todai-ji, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Hours (temple): Great Buddha Hall Apr-Oct 7:30-17:30, Nov-Mar 8:00-17:00; Hokke-dō (Sangatsu-dō) and Senju-dō at the\n  Kaidan-in 8:30-16:00; Todai-ji Museum Apr-Oct 9:30-17:30 (last admission 17:00), Nov-Mar 9:30-17:00 (last admission\n  16:30). The home page on 2 Dec showed \"Daibutsu-den Open-Close 8:00 - 17:00\". Closed: \"Open all year\" (Nara City\n  Tourism Association). (Sources: Todai-ji, https://www.todaiji.or.jp/en/information/haikan/ and\n  https://www.todaiji.or.jp/en/ ; https://narashikanko.or.jp/en/spot/detail_10001.html , read 2 Dec 2026)",
+"u": [
+"https://www.todaiji.or.jp/en/information/haikan/",
+"https://www.todaiji.or.jp/en/",
+"https://narashikanko.or.jp/en/spot/detail_10001.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Todai-ji and the Great Buddha (Todai-ji, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Admission (temple): \"Admission fees are charged at the Great Buddha Hall (Daibutsu-den), Hokke-dō, Kaidan-dō and\n  Tōdai-ji Museum.\" Individual: adult ¥800; 16-18 ¥800; 13-15 ¥800; 6-12 ¥400. Great Buddha Hall and Museum joint pass:\n  adult ¥1,200, 6-12 ¥600. Audio guide ¥500 (English and other languages), just past the Great Buddha Hall ticket gate.\n  (Source: Todai-ji, https://www.todaiji.or.jp/en/information/haikan/ , read 2 Dec 2026)\n- Rules in the Great Buddha Hall (temple): \"Sketching and using a flashlight are prohibited in the Great Buddha Hall.\n  Commemorative photos may be taken freely in the corridor and along the approach and inside the Hall but taking group\n  photo and the use of tripod stand are prohibited.\" (Source:\n  https://www.todaiji.or.jp/en/information/daibutsuden/ , read 2 Dec 2026)",
+"u": [
+"https://www.todaiji.or.jp/en/information/haikan/",
+"https://www.todaiji.or.jp/en/information/daibutsuden/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Todai-ji and the Great Buddha (Todai-ji, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there (temple): by city loop bus from JR or Kintetsu Nara Station to \"Tōdai-ji Daibutsuden / Kasuga\n  Taisha-mae\" and \"walk for 5 minutes\"; on foot \"From Kintetsu Nara Station, walk east on Noborioji-cho for about 20\n  minutes\" (Visit Nara: 19 minutes). \"There is no parking lot at Tōdai-ji Temple.\" Address 406-1 Zoshi-cho, Nara; phone\n  0742-22-5511. (Sources: https://www.todaiji.or.jp/en/access/ ; https://www.visitnara.jp/venues/A00485/ , read 2 Dec\n  2026)",
+"u": [
+"https://www.todaiji.or.jp/en/access/",
+"https://www.visitnara.jp/venues/A00485/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kasuga Taisha (Kasuga Taisha, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is (shrine): founded when on \"November 9, 768\" Fujiwara-no-Nagate enshrined the gods here; \"Kasuga Taisha is a\n  distinguished shrine with 3,000 auxiliary shrines across the country and 3,000 donated lanterns\". \"In December 1998,\n  the \"Historic Monuments of Ancient Nara\" including Kasuga Taisha and Kasugayama Primeval Forest were designated as a\n  joint UNESCO World Heritage Site.\" (Source: Kasuga Taisha, https://www.kasugataisha.or.jp/about_en/ , read 2 Dec 2026)\n- Visit Nara: \"The approach to Nara's most famous and impressive Shinto shrine takes you along an atmospheric forest\n  path, lined with hundreds of stone lanterns.\" Nara City Tourism Association: the lanterns hanging in the corridor \"are\n  illuminated twice a year (2/3 and 8/14-15)\". (Sources: https://www.visitnara.jp/venues/A00487/ ;\n  https://narashikanko.or.jp/en/spot/detail_10058.html , read 2 Dec 2026)",
+"u": [
+"https://www.kasugataisha.or.jp/about_en/",
+"https://www.visitnara.jp/venues/A00487/",
+"https://narashikanko.or.jp/en/spot/detail_10058.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kasuga Taisha (Kasuga Taisha, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Hours (shrine, General Information): \"General Worship of Main Sanctuary\" March-October 6:30-17:30, November-February\n  7:00-17:00; \"Special Worship of Main Sanctuary\" 9:00-16:00, closed 8-13 March, 20 December-7 January and the 2nd Monday\n  of January, and closed 9:00-12:00 on the 1st, 11th and 21st of each month and other listed days; Kasugataisha Museum\n  10:00-17:00 (last admission 16:30); Man'yo Botanical Garden 9:00-16:30 (last admission 16:00), closed Tuesdays June\n  to March. \"Due to shrine events, dates and time might change without advance notices.\" Visit Nara gives older hours\n  (Apr-Sep 6:00-18:00, Oct-Mar 6:30-17:00); use the shrine's. (Sources: Kasuga Taisha,\n  https://www.kasugataisha.or.jp/en/about_en/basic/ and https://www.kasugataisha.or.jp/about/basic/ ; Visit Nara,\n  https://www.visitnara.jp/venues/A00487/ , read 2 Dec 2026)",
+"u": [
+"https://www.kasugataisha.or.jp/en/about_en/basic/",
+"https://www.kasugataisha.or.jp/about/basic/",
+"https://www.visitnara.jp/venues/A00487/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kasuga Taisha (Kasuga Taisha, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Admission (shrine): the main worship area needs no fee (Japanese page, translated: \"御本社（大宮）参拝所 不要\"); Special\n  Worship of Main Sanctuary ¥700; Museum adult ¥700, university and high school ¥400, junior high and elementary ¥300;\n  Botanical Garden adult ¥700, children ¥300. The Nara City Tourism Association page lists lower museum and garden fees\n  (older); use the shrine's. (Sources: https://www.kasugataisha.or.jp/en/about_en/basic/ and\n  https://www.kasugataisha.or.jp/about/basic/ ; https://narashikanko.or.jp/en/spot/detail_10058.html , read 2 Dec 2026)\n- Morning prayer (translated): \"朝拝\" daily except on festival days, gather about 8:50 at the 直会殿 beside the worship\n  hall, about 20 minutes, no charge, no sign-up. (Source: Kasuga Taisha, https://www.kasugataisha.or.jp/chohai/ , read 2 Dec\n  2026)",
+"u": [
+"https://www.kasugataisha.or.jp/en/about_en/basic/",
+"https://www.kasugataisha.or.jp/about/basic/",
+"https://narashikanko.or.jp/en/spot/detail_10058.html",
+"https://www.kasugataisha.or.jp/chohai/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kasuga Taisha (Kasuga Taisha, Visit Nara, Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Getting there (shrine): from JR or Kintetsu Nara Station, a bus bound for \"Kasuga Taisha Honden\", then about 3 minutes'\n  walk east along the approach to the Main Sanctuary (Japanese page: about 11-15 minutes by bus); or the City Loop Bus\n  (clockwise) to \"Kasugataisha Omotesando\", about 10 minutes' walk; \"About 25 minutes from Kintetsu Nara Station\" on\n  foot. \"Kasuga Taisha prohibits the following\": \"NO PETS\", \"NO DRONE ZONE\", \"NO SMOKING\". Address 160 Kasugano-cho,\n  Nara; phone 0742-22-7788. (Source: https://www.kasugataisha.or.jp/en/about_en/basic/ , read 2 Dec 2026)",
+"u": [
+"https://www.kasugataisha.or.jp/en/about_en/basic/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kofuku-ji (Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- What it is (Nara City Tourism Association): \"one of the seven most prominent temples of the Nara era and a tutelary\n  temple of the Fujiwara clan\"; \"In 710, the Fujiwara clan transferred the predecessor of the present Kohfukuji Temple\n  from Asuka to the Nara capital.\" The precincts include the Chukon-do, Tokon-do, Hokuen-do and Nan'en-do halls, the\n  Five-storied and Three-storied Pagodas and the Treasure Hall; \"The most famous statue is the Asura Statue.\" On its deer\n  page the association notes the Five-storied Pagoda is \"currently undergoing restoration\". (Sources: Nara City Tourism\n  Association, https://narashikanko.or.jp/en/spot/detail_10029.html and https://narashikanko.or.jp/en/feature/deer ,\n  read 2 Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/spot/detail_10029.html",
+"https://narashikanko.or.jp/en/feature/deer"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kofuku-ji (Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- Visit Nara: \"marked by an impressive five storey pagoda, a symbol of Nara\"; its museum by the entrance \"is home to\n  some of the best Buddhist carvings in Japan including the six-armed Ashura figure\"; \"The five story pagoda next to\n  the hall is the second tallest in Japan.\" (Source: Visit Nara, https://www.visitnara.jp/venues/A00486/ , read 2 Dec\n  2026)",
+"u": [
+"https://www.visitnara.jp/venues/A00486/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kofuku-ji (Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- Hours: Nara City Tourism Association \"open from 9:00 a.m. to 5:00 p.m. (Last entry is at 4:45 p.m.)\", \"Open all\n  year\"; Visit Nara \"9:00 - 17:00 (last admission 16:30)\". Fees differ between the two official pages (the temple's own\n  site could not be read): Nara City: Treasure Hall adults ¥700, junior high and high school ¥600, elementary ¥300;\n  Chukon-do adults ¥500; Tokon-do \"※Closed\". Visit Nara: Treasure Hall adults ¥900, teenagers ¥800, children ¥500;\n  Chukindo and Tokondo ¥500 each; \"Cash only\". Treat both as unconfirmed. (Sources:\n  https://narashikanko.or.jp/en/spot/detail_10029.html ; https://www.visitnara.jp/venues/A00486/ , read 2 Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/spot/detail_10029.html",
+"https://www.visitnara.jp/venues/A00486/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Kofuku-ji (Nara City Tourism Association, Visit Nara, read 2 Dec 2026)",
+"x": "- Getting there: \"5 minute walk from Kintetsu Nara Station\"; from JR Nara Station, city loop bus 5 minutes to\n  \"Kencho-mae\". Address 48 Noborioji-cho, Nara. (Source: https://narashikanko.or.jp/en/spot/detail_10029.html , read 2\n  Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/spot/detail_10029.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Naramachi and Gango-ji (Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- What it is: \"Naramachi is located in the center of Nara, near Gangoji Temple. It is within walking distance of\n  Kintetsu and JR Nara Station. It is adjacent to Nara Park\". \"Houses and temples built from the Edo period to the\n  postwar period are preserved. Some traditional homes have been renovated into modern, stylish cafes and shops\".\n  \"Naramachi's charm lies in its quaint streetscape lined with machiya (traditional townhouses).\" The red hanging dolls\n  are \"migawarizaru (scapegoat monkeys)\", \"a talisman to accept misfortune in your place\". Naramachi Koshi-no-Ie\n  (Lattice House) is a recreated machiya you can look inside. Tourist information: the Naramachi Minami Tourist\n  Information Center \"Shika no Fune\" and the Naramachi Information Center. (Source: Nara City Tourism Association,\n  https://narashikanko.or.jp/en/feature/naramachi , read 2 Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/feature/naramachi"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Naramachi and Gango-ji (Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- Access: \"About 15-minute walk from Kintetsu-Nara Station, or about 20-minute walk from JR Nara Station to Gangoji\n  Temple in the heart of Naramachi\". (Source: same page, read 2 Dec 2026)\n- Gango-ji: \"registered as a World Heritage Site\"; its precursor was \"Hokoji Temple (Asuka-dera), Japan's oldest\n  Buddhist temple\"; the Gokurakudo Hall \"retains the original roof tiles\". Hours 9:00-17:00\n  (last entry 16:30), open all year; adults and university students 500 yen, high school and junior high 300 yen,\n  elementary 100 yen (autumn special exhibitions 600 yen for adults). Address 11 Chuin-cho, Nara; phone 0742-23-1377.\n  (Sources: https://narashikanko.or.jp/en/feature/naramachi and https://narashikanko.or.jp/en/spot/detail_10027.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://narashikanko.or.jp/en/feature/naramachi",
+"https://narashikanko.or.jp/en/spot/detail_10027.html"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Isuien Garden (Isuien, Visit Nara, read 2 Dec 2026)",
+"x": "- What it is (garden): \"situated in an area between the Todai-ji temple famous for a colossal Buddha image and the\n  Kofuku-ji temple. Yet, the garden is so quiet that you feel that the garden is secluded from the outside world\"; it\n  \"consists of two parts designed in the two different time periods\" (Edo and Meiji), with \"a small art museum where\n  excellent collection of early East Asian art is displayed.\" Visit Nara: the garden uses \"shakkei, the traditional\n  concept of borrowed scenery, with Nara's mountains and the Nandaimon (Great South Gate) of Todaiji Temple visible\";\n  \"You can enjoy the gardens in around an hour.\" (Sources: Isuien, https://isuien.or.jp/en/index ; Visit Nara,\n  https://www.visitnara.jp/venues/A00493/ , read 2 Dec 2026)",
+"u": [
+"https://isuien.or.jp/en/index",
+"https://www.visitnara.jp/venues/A00493/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Isuien Garden (Isuien, Visit Nara, read 2 Dec 2026)",
+"x": "- Hours (garden): \"Open from 9:30 to 16:30 (Please enter by 16:00)\". Closed: \"Closed on Tuesday\" (if a public holiday,\n  closed the next day instead) and during maintenance, \"From the end of Dec. to the middle of Jan. and the last third of\n  Sep.\" Visit Nara adds \"open daily in Apr, May, Oct and Nov\"; the garden's own page does not say so. (Sources: Isuien,\n  https://isuien.or.jp/en/access and https://isuien.or.jp/access ; Visit Nara, https://www.visitnara.jp/venues/A00493/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://isuien.or.jp/en/access",
+"https://isuien.or.jp/access",
+"https://www.visitnara.jp/venues/A00493/"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > Isuien Garden (Isuien, Visit Nara, read 2 Dec 2026)",
+"x": "- Admission (garden and museum): adults 1,200 JPY; university and high school students 500 JPY; middle and elementary\n  school students 300 JPY. \"15-minute walk from the Kintetsu Nara Station\"; no parking. \"We regret that the garden is not\n  accessible by wheelchairs.\" \"No smoking in the garden. No foods allowed in the garden.\" Address 74 Suimon-cho, Nara;\n  phone 0742-25-0781. (Source: Isuien, https://isuien.or.jp/en/access , read 2 Dec 2026)",
+"u": [
+"https://isuien.or.jp/en/access"
+]
+},
+{
+"t": "nara sights > Nara: the main sights for a first visit, official sources > At temples and shrines in Nara (Nara City Tourism Association, read 2 Dec 2026)",
+"x": "- \"please remember that shrines and temples are religious places, not sightseeing spots.\" \"when you take photographs,\n  please make sure you are not in an area where photography is prohibited and avoid including other people in your\n  photograph.\" \"Avoid clapping hands in prayer at temples (this is a worship style at Shinto shrines).\" At shrines:\n  \"Bow twice, clap twice, and one bow before leaving\". The World Heritage \"Historic Monuments of Ancient Nara\" (1998)\n  includes Todai-ji, Kofuku-ji, Kasuga Taisha, Gango-ji, Yakushi-ji and Toshodai-ji, plus Mt Kasuga Primeval Forest and\n  the Heijo Palace site. (Source: Nara City Tourism Association, https://narashikanko.or.jp/en/feature/manner , read 2\n  Dec 2026). More in `etiquette-sources.md` (section 5).",
+"u": [
+"https://narashikanko.or.jp/en/feature/manner"
+]
+},
+{
 "t": "narita > Narita Airport: sources and facts (research for Packy, B54)",
 "x": "Read 25 Nov 2026 from Narita Airport's official English site (https://www.narita-airport.jp/en/), which the cloud\nsession can reach. Each section names its page. Locations are as the site gives them: terminal, building or wing,\nfloor, and \"Before Security Check\" (open to everyone, including arrivals) or \"After Security Check\" (departures only).",
 "u": [
@@ -8082,6 +8731,323 @@ export default [
 "t": "osaka kyoto food > Food in Osaka and Kyoto: official sources > Eating out: where the other rules are",
 "x": "- Eating while walking elsewhere, the otoshi cover charge at izakaya, tipping, queues and chopsticks:\n  `etiquette-sources.md` (sections on eating and drinking), used by the article /blog/japan-etiquette.",
 "u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources",
+"x": "How this note was made: written 2 Dec 2026 for Packy and the Osaka pages. Every fact below was read on 2 Dec 2026 from\nan official or primary source: the Osaka Convention & Tourism Bureau (osaka-info.jp, the \"Basic information\" box on\neach spot page), JNTO (japan.travel), Osaka Castle Main Tower (osakacastle.net, Japanese pages), Umeda Sky Building\n(skybldg.co.jp), Tsutenkaku (tsutenkaku.co.jp, Japanese pages), Osaka Aquarium Kaiyukan (kaiyukan.com), Shitennoji\n(shitennoji.or.jp), Sumiyoshi Taisha (sumiyoshitaisha.net, Japanese and English pages; the English text says it \"was\ncreated by the Japan Tourism Agency\"), ABENO HARUKAS and its observatory HARUKAS 300 (abenoharukas-300.jp) and the\ncompany pages of Universal Studios Japan (usj.co.jp/company). Japanese pages are translated faithfully and marked\n\"(translated)\". Where two official pages disagree, both are given. Prices change: each figure is given with the page it\ncomes from and its read date, and the official page is the place to check the current price. Food in Dotonbori and\nKuromon Market is in `osaka-kyoto-food-sources.md`, and Kansai Airport, the Nankai line and Tourist Information Namba\nare in `kansai-sources.md`; they are only pointed to here. The Universal Studios Japan park site, the Osaka Castle Park\nsite and parts of the Kaiyukan site load their content by script and could not be read; see the last section.",
+"u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > What to see in Osaka: the main sights, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Things to do and places to visit in Osaka, as covered in these notes: Osaka Castle Main Tower (rebuilt in 1931, a\n  museum with an 8th-floor observation deck; 9:00-18:00, closed 28 Dec to 1 Jan) inside Osaka Castle Park (always\n  open, free; plum grove and about 300 cherry trees in Nishinomaru Garden); Dotonbori, \"the symbolic business and\n  shopping district of Minami\", by the canal dug from 1612 (food in the food note); Shinsekai, the old downtown of\n  Janjan Yokocho and kushikatsu, with Tsutenkaku Tower and its Billiken statue (entry by time slot); Umeda Sky\n  Building's Kuchu Teien Observatory, a 360-degree open-air rooftop 173 m up, open until 22:30; ABENO HARUKAS, 300 m,\n  with the HARUKAS 300 observatory on floors 58 to 60 above Tennoji Station; Shitennoji, founded by Prince Shotoku in\n  593, \"the first official Buddhist temple in Japan\", with markets on the 21st and 22nd of each month; Sumiyoshi\n  Taisha, head shrine of about 2,300 Sumiyoshi shrines, with National Treasure main halls and the arched Sorihashi\n  Bridge; Osaka Aquarium Kaiyukan by Osakako Station, built around the Pacific Ocean and its whale shark tank;\n  Nakanoshima, the river island of Osaka's first public park (1891) and its rose garden; and Universal Studios Japan\n  (opened March 2001, Super Nintendo World since March 2021). (Sources: as in each section below)",
+"u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Main Tower (Osaka Castle Main Tower, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- What it is (Japanese official page, translated): Osaka Castle stands on the site of the Osaka (Ishiyama) Honganji\n  temple; \"いま見ることができる石垣や堀、大手門・多聞櫓・千貫櫓などといった古建造物はすべて徳川時代以後のもので、一帯は\n  国の特別史跡に、古建造物のほとんどは重要文化財に指定されています\" (the stone walls and moats and old buildings such as the\n  Otemon Gate, Tamon Turret and Sengan Turret that can be seen now all date from the Tokugawa period or later; the\n  whole area is a national Special Historic Site and most of the old buildings are Important Cultural Properties).\n  \"天守閣は、豊臣時代・徳川時代に続く3代目のもので、昭和6年（1931）市民の寄付金によって復興されました\" (the main tower is\n  the third, after the Toyotomi and Tokugawa ones, rebuilt in 1931 with citizens' donations); a national Registered\n  Tangible Cultural Property in 1997 and an Osaka City designated Tangible Cultural Property in 2025. \"大阪城天守閣は、\n  復興時からの博物館施設です\" (the main tower has been a museum since it was rebuilt), with exhibits changed from time to\n  time. (Source: Osaka Castle Main Tower, top page, https://www.osakacastle.net/ , read 2 Dec 2026)",
+"u": [
+"https://www.osakacastle.net/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Main Tower (Osaka Castle Main Tower, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- The tourism bureau: \"The symbol of Osaka. 55 meters above ground, with 5 tiers and 8 floors.\" Construction began in\n  1583 under Toyotomi Hideyoshi; the first main tower burned in 1615 in the Summer Siege of Osaka, the Tokugawa tower\n  was destroyed by lightning in 1665, and the current one was built in 1931, \"Rebuilt after 266 years\"; renovated from\n  1995 to 1997. \"You can get a panoramic view of Osaka from the observation deck on the 8th floor.\" \"Time required:\n  Approximately 60 minutes\"; \"Audio guides available for rental\". (Source: Osaka Convention & Tourism Bureau, Osaka\n  Castle Museum, https://osaka-info.jp/en/spot/osaka-castle-main-keep/ , read 2 Dec 2026)\n- JNTO: \"While its history dates back to 1583, the landmark main tower that is the castle's icon was only\n  re-constructed in 1931.\" (Source: JNTO, Osaka Castle, https://www.japan.travel/en/spot/1087/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/osaka-castle-main-keep/",
+"https://www.japan.travel/en/spot/1087/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Main Tower (Osaka Castle Main Tower, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Hours (translated): \"2025年4月1日（火）から開館時間が変更となりました\" (hours changed from 1 April 2025); \"開館時間\n  9:00～18:00（入館は17:30まで）\" (9:00-18:00, entry until 17:30); \"状況に応じて17：30よりも前にチケット購入列へ制限を\n  かけることがあります\" (depending on the situation the ticket queue may be closed before 17:30). Closed: \"12月28日～1月1日\"\n  (28 Dec to 1 Jan). The bureau gives the same: \"9:00-18:00 (last admission 30 minutes before closing)\", \"New Year\n  holidays (12/28 - 1/1)\". (Sources: Osaka Castle Main Tower, User Guide, https://www.osakacastle.net/guide/ ;\n  Osaka Convention & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://www.osakacastle.net/guide/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Main Tower (Osaka Castle Main Tower, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Admission (from 1 April 2025, translated): adults 1,200 yen; university and high school students 600 yen with\n  student ID (\"海外からお越しの大学生・高校生はISIC（国際学生証）をご提示ください\", students from overseas show an ISIC card;\n  without ID the adult price applies); junior high school age and under free with proof of age (\"海外からお越しの15歳\n  以下の方はパスポートなど\", a passport or similar for visitors from overseas aged 15 and under). Groups of 15 or more:\n  1,080 / 540 yen. Free with a certificate: disability handbooks and one carer, and Osaka City residents aged 65 and\n  over. \"予約サイトを通じて入館券の事前購入が可能です\" (tickets can be bought in advance through a booking site). Payment:\n  cash (yen), credit cards (VISA, MasterCard, AMERICAN EXPRESS, Diners Club, JCB), e-money including\n  \"交通系ICカード\" (transport IC cards) and QR payments. (Source: Osaka Castle Main Tower, User Guide,\n  https://www.osakacastle.net/guide/ , read 2 Dec 2026)",
+"u": [
+"https://www.osakacastle.net/guide/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Main Tower (Osaka Castle Main Tower, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Bags, strollers, lift (translated): \"館内にコインロッカーはありません\" (no coin lockers inside); bags are kept at the\n  ticket office for 100 yen per item, 9:00 to 17:30, to be collected by 18:00. Strollers are as a rule not taken\n  inside (the upper floors are narrow and crowded) and are kept free at the entrance gate. The lift goes up only,\n  direct to the 5th floor; \"5階から8階までののぼりと、8階から1階までのくだりは階段での移動となります\" (from the 5th to the\n  8th floor up, and all the way down from the 8th to the 1st floor, is by stairs); wheelchair users and people who\n  have difficulty walking may use the lift on every floor, up and down. 5 wheelchairs to borrow inside, first come.\n  (Source: Osaka Castle Main Tower, User Guide, https://www.osakacastle.net/guide/ , read 2 Dec 2026)",
+"u": [
+"https://www.osakacastle.net/guide/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Main Tower (Osaka Castle Main Tower, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Access (official, translated): Osaka Metro Tanimachi Line \"谷町4丁目駅\" (Tanimachi 4-chome) Exit 1-B and \"天満橋駅\"\n  (Temmabashi) Exit 3; Chuo Line Tanimachi 4-chome Exit 9 and \"森ノ宮駅\" (Morinomiya) Exits 1 and 3-B; Nagahori\n  Tsurumi-ryokuchi Line Morinomiya Exit 3-B and \"大阪ビジネスパーク駅\" (Osaka Business Park) Exit 1; JR Osaka Loop Line\n  Morinomiya and \"大阪城公園駅\" (Osakajokoen); JR Tozai Line \"大阪城北詰駅\" (Osakajo-kitazume); Keihan Temmabashi;\n  Osaka City Bus route 62 (Osaka Station - Yodoyabashi - Temmabashi - Osakajo Otemae - Bamba-cho - Abenobashi) to\n  \"大阪城大手前\" or \"馬場町\"; the water bus to \"大阪城港\" and \"八軒家浜船着場\". Address 1-1 Osakajo, Chuo-ku. The bureau:\n  \"Roughly a 15- to 20-minute walk from Morinomiya or Osakajokoen Station on the JR Osaka Loop Line\". JNTO: \"From\n  Osaka/Umeda Station, take the JR Osaka Loop Line to Morinomiya Station. You will arrive directly adjacent to Osaka\n  Castle Park.\" Phone 06-6941-3044. (Sources: Osaka Castle Main Tower, Access, https://www.osakacastle.net/access/ ;\n  Osaka Convention & Tourism Bureau, page above; JNTO, Osaka Castle & Around,\n  https://www.japan.travel/en/destinations/kansai/osaka/osaka-castle-and-around/ ; read 2 Dec 2026)",
+"u": [
+"https://www.osakacastle.net/access/",
+"https://www.japan.travel/en/destinations/kansai/osaka/osaka-castle-and-around/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Park (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- \"Located in the center of Osaka, this vast park covers a total area of 105.6 hectares.\" Nishinomaru Garden, \"where\n  you can enjoy approximately 300 cherry trees\", and \"the plum grove, where 1,245 plum trees of 105 varieties bloom\";\n  seasonal flowers \"such as plums, cherry blossoms, and azaleas\"; Osaka Castle Hall and Osaka Castle Music Hall; spring\n  and autumn plant markets and night cherry blossom viewing at Nishinomaru Garden every year. (Source: Osaka Convention\n  & Tourism Bureau, Osaka Castle Park, https://osaka-info.jp/en/spot/osaka-castle-park/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/osaka-castle-park/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Castle Park (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Hours: \"Always open\". Closed: \"None (*However, each facility within the park has its own closing days)\". Price:\n  \"Admission is free (however, there are fees for using each facility within the park)\". Access: \"Tenmabashi\" or\n  \"Tanimachi 4-chome\" on the Osaka Metro Tanimachi Line, \"Morinomiya\" or \"Tanimachi 4-chome\" on the Chuo Line, or\n  \"Morinomiya\" or \"Osaka Castle Park\" on the JR Loop Line. Phone 06-6755-4146 (the Main Tower's guide gives the same\n  number for the Osaka Castle Park Center). (Same source; Osaka Castle Main Tower, https://www.osakacastle.net/guide/ ,\n  read 2 Dec 2026)\n- JNTO: \"Or bring a bento box and enjoy a picnic surrounded by groves of cherry and apricot trees which are amazing in\n  bloom in the spring.\" (Source: JNTO, Osaka Castle & Around,\n  https://www.japan.travel/en/destinations/kansai/osaka/osaka-castle-and-around/ , read 2 Dec 2026)",
+"u": [
+"https://www.osakacastle.net/guide/",
+"https://www.japan.travel/en/destinations/kansai/osaka/osaka-castle-and-around/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Dotonbori (Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- \"Dotonbori is the symbolic business and shopping district of Minami, Osaka, lined with giant three-dimensional\n  signs\". The name comes from \"Doton Yasui,\" the name of a man who devoted his wealth to have this river excavated in\n  1612. \"Dotonbori street is lined on both sides with various genres of restaurants that are crowded throughout the\n  year. In recent years, the Tombori Riverwalk or riverside trail have gained popularity\". Hours and closed days:\n  \"Varies by store\". Access: \"Right outside Namba Station on the Nankai and Kintetsu Railways and Osaka Metro Midosuji,\n  Sennichimae, and Yotsubashi Lines\". Enquiries: Dotonbori Shopping Association Secretariat, 06-6211-4542. (Source:\n  Osaka Convention & Tourism Bureau, Dotonbori, https://osaka-info.jp/en/spot/dotonbori/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/dotonbori/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Dotonbori (Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- What to eat there (kuidaore, takoyaki, okonomiyaki, kushikatsu, Hozenji Yokocho) and Kuromon Market nearby are in\n  `osaka-kyoto-food-sources.md`.",
+"u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Shinsekai (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- \"This downtown area in southern Osaka City is famous for Tsutenkaku Tower, Janjan Yokocho Street, and its giant\n  pufferfish lantern sign. The origins of Shinsekai date back to 1903, when the 5th Domestic Industrial Exposition was\n  held in Tennoji\". \"Janjan Yokocho, a lively street lined with about 50 shops, including kushikatsu restaurants,\n  doteyaki restaurants, and go and shogi clubs, stretches 130 meters from north to south.\" Hours and closed days:\n  \"Varies by store\". Access: \"Directly adjacent to Ebisucho Station on Osaka Metro Sakaisuji Line, a 3-minute walk from\n  Dobutsuenmae Station on Osaka Metro Midosuji Line and Sakaisuji Line\". (Source: Osaka Convention & Tourism Bureau,\n  Shinsekai, https://osaka-info.jp/en/spot/shinsekai/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/shinsekai/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Shinsekai (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"Developed in the early 1900s, Shinsekai offers a glimpse into a Japan from generations past.\" Tennoji and\n  Shinsekai: \"Trying Osaka's famous kushikatsu (fried skewers of meat and vegetables) in Shinsekai\"; tachinomi\n  (standing bars) are \"a particularly common feature of the Tennoji and Shinsekai area\". (Source: JNTO, Tennoji,\n  https://www.japan.travel/en/destinations/kansai/osaka/tennoji/ , read 2 Dec 2026)\n- The kushikatsu sauce rule (no double dipping) is in `osaka-kyoto-food-sources.md`.",
+"u": [
+"https://www.japan.travel/en/destinations/kansai/osaka/tennoji/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Tsutenkaku Tower (Tsutenkaku, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- What it is: \"The \"Tsutenkaku Tower\" is a landmark tower of Osaka and registered as a national tangible cultural\n  property.\" On the golden observation platform \"you will meet the \"Billiken\" statue that is said to bring good fortune\n  to those who touched the soles of his feet.\" The first tower (1912) was \"made to look like the Eiffel Tower was on top\n  of the Arc de Triomphe\"; the second, rebuilt in 1956, \"was 108 meters tall, including the lightning rod\". (Source:\n  Osaka Convention & Tourism Bureau, Tsutenkaku Tower, https://osaka-info.jp/en/spot/tsutenkaku/ , read 2 Dec 2026)\n  JNTO calls it \"The 100-meter steel tower\" and \"the defining landmark\" of Shinsekai. (Source: JNTO, Tsutenkaku Tower,\n  https://www.japan.travel/en/spot/1100/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/tsutenkaku/",
+"https://www.japan.travel/en/spot/1100/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Tsutenkaku Tower (Tsutenkaku, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Floors on the official site: \"5F:黄金の展望台\" (5F golden observation deck), \"4F:光の展望台\" (4F observation deck of\n  light), \"RF:天望パラダイス\" (rooftop: the special outdoor observation deck), \"B1F:わくわくランド\" (basement shop).\n  (Source: Tsutenkaku, https://www.tsutenkaku.co.jp/annai/index.html , read 2 Dec 2026)\n- Entry by time slot (translated): \"通天閣入場時間予約制\" (entry-time reservation system); \"各種ﾁｹｯﾄ購入の際は入場時間予約が\n  必要です。(当日待ち時間が発生する場合があります)\" (an entry time must be booked when buying any ticket; there may be a wait\n  on the day); \"夕方以降はﾁｹｯﾄが完売する場合があります\" (from the evening tickets may sell out); holders of the Osaka Amazing\n  Pass (\"大阪周遊ﾊﾟｽ\") and other passes or vouchers book their entry time at the window on the day. Changes of hours\n  and temporary closures are announced on Tsutenkaku's official X account. (Source: Tsutenkaku, Guide,\n  https://www.tsutenkaku.co.jp/annai/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.tsutenkaku.co.jp/annai/index.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Tsutenkaku Tower (Tsutenkaku, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Hours (official, translated; the first table carries no date): general observation deck 9:00-21:45 (last entry\n  21:15); special outdoor observation deck 9:00-21:45 (last entry 21:35). Further tables headed with a date: \"[2026年\n  12月25日（金）]\" both decks 9:30-21:45; \"[2026年12月31日（木）]\" 9:00-19:00 (last entry 18:30 and 18:50); \"[2027年1月1日\n  （金）]\" 10:00-20:00 (last entry 19:30 and 19:50); \"[2027年2月1日（月）]\" 9:30-21:45. The page does not say whether each\n  dated table is for that day only or from that day on. The bureau gives the general deck 9:00-21:45 (last entry\n  21:15), the outdoor deck 9:00-21:45 \"(last entry 21:45)\", and \"Open year-round\". (Sources: Tsutenkaku, page above;\n  Osaka Convention & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Tsutenkaku Tower (Tsutenkaku, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Observation deck admission (official, translated, general price): adults (15 and over) 1,500 yen, children (5 to\n  14) 800 yen; \"2026年12月30日（水）～2027年1月3日（日）のみ\" (30 Dec 2026 to 3 Jan 2027 only) 1,800 / 900 yen. The top page\n  notes \"2026年3月からの営業時間変更と4月からの利用料金変更\" (hours changed from March and prices from April 2026). The\n  bureau gives \"[Regular price] 1,500 yen\" and \"Admission is free with Osaka e-pass.\" The special outdoor deck's own\n  price was not read. (Sources: Tsutenkaku, https://www.tsutenkaku.co.jp/ and\n  https://www.tsutenkaku.co.jp/annai/index.html ; Osaka Convention & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://www.tsutenkaku.co.jp/",
+"https://www.tsutenkaku.co.jp/annai/index.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Tsutenkaku Tower (Tsutenkaku, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Access (official, translated): Osaka Metro Sakaisuji Line Ebisucho Station Exit 3, 3 minutes' walk; Hankai Line\n  Ebisucho Station, 3 minutes; Osaka Metro Midosuji Line Dobutsuen-mae Station Exit 1, 6 minutes; JR Loop Line\n  Shin-Imamiya Station \"通天閣口出口(東出口)\" (Tsutenkaku exit, east exit), 6 minutes; Nankai Main Line Shin-Imamiya\n  Station west exit, 10 minutes. Address 1-18-6 Ebisuhigashi, Naniwa-ku; phone 06-6641-9555. (Sources: Tsutenkaku,\n  Access, https://www.tsutenkaku.co.jp/access/index.html ; Osaka Convention & Tourism Bureau, page above; read 2 Dec\n  2026)",
+"u": [
+"https://www.tsutenkaku.co.jp/access/index.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Umeda Sky Building Kuchu Teien Observatory (Umeda Sky Building, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- What it is: \"Kuchu Teien Observatory is an observation facility connecting the Tower East and Tower West of the Umeda\n  Sky Building, on the 39th, 40th and rooftop floors. Do not miss the chance to take in the Osaka cityscape with a\n  bird's-eye view from the 360-degree open air rooftop.\" Entrance on 3F (\"Departure gate to the sky\"); 35F-39F; 40F\n  cafe; \"RF Rooftop floor\". The Heart Lock, \"a heart-shaped padlock\", is sold there. (Source: Umeda Sky Building,\n  https://www.skybldg.co.jp/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.skybldg.co.jp/en/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Umeda Sky Building Kuchu Teien Observatory (Umeda Sky Building, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- The bureau: \"One of the landmarks of Umeda, Osaka.\" The rooftop \"offers a panoramic view of Osaka's cityscape from a\n  height of 173 meters above ground.\" \"The see-through escalator that goes from the 35th to the 39th floor is a popular\n  photo spot.\" (Source: Osaka Convention & Tourism Bureau, Umeda Sky Building KUCHU-TEIEN OBSERVATORY,\n  https://osaka-info.jp/en/spot/umeda-sky-building/ , read 2 Dec 2026)\n- Hours: \"AM9:30-PM10:30\", \"Last admission PM10:00\"; special business days with a special ticket (the one listed was\n  the Naniwa Yodogawa Fireworks Festival, 18 October 2025). \"Rooftop may be closed in case of heavy rain.\" The bureau:\n  \"9:30-22:30\", closed days \"Open daily (with special opening days)\". (Sources: Umeda Sky Building, page above; Osaka\n  Convention & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/umeda-sky-building/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Umeda Sky Building Kuchu Teien Observatory (Umeda Sky Building, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- Admission: adults 2,000 yen; age 4-12 500 yen; \"Free entrance for children under 4\"; disability prices 1,000 / 250\n  yen with a certificate, bought at the observatory window. \"Osaka Amazing Pass / Osaka e-Pass: Free admission by\n  presenting the pass from AM9:30 to PM3:00\"; 10% off from 15:00 to 22:00. For wheelchair users: \"Please take the\n  high-floor elevator from the first floor of Tower East.\" (Source: Umeda Sky Building, page above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Umeda Sky Building Kuchu Teien Observatory (Umeda Sky Building, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- Access: the official page gives step-by-step walking routes from JR Osaka Station (via the \"Central North Exit\"),\n  Hankyu Osaka-umeda Station and the Osaka Metro Midosuji Line Umeda Station, each ending with an underground walkway\n  (40 m). The bureau: \"7-minute walk from JR Osaka Station, 9-minute walk from Hankyu Osaka-Umeda Station/ Osaka Metro\n  Umeda Station\". Address 1-1-88 Oyodonaka, Kita-ku; phone 06-6440-3855. (Sources: as above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > ABENO HARUKAS and the HARUKAS 300 observatory (ABENO HARUKAS, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- What it is: \"'Harukas' is an old Japanese expression meaning 'to brighten, to clear up.'\" A building with a\n  station, department store, offices, hotel, art museum and observation deck; \"At 300 meters, ABENO HARUKAS will stand\n  as the tallest building in Japan at that time\" (the page's wording from when it was built); it \"connects directly to\n  a major Osaka terminal linking seven train and subway lines\". Address 1-1-43 Abenosuji, Abeno-ku. (Source: ABENO\n  HARUKAS, project outline, https://www.abenoharukas-300.jp/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.abenoharukas-300.jp/en/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > ABENO HARUKAS and the HARUKAS 300 observatory (ABENO HARUKAS, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- The observatory: \"The observatory occupies the 58th, 59th, and 60th floors and offers panoramic 360° views\", from\n  Kyoto to Kobe and the Rokko mountains; the 58th floor deck \"is completely open to the sky above\"; part of the\n  floor is glass. \"From the entrance on the 16th floor, the elevator ascends to the 60th floor at 288 meters above the\n  ground\" in 50 seconds. FAQ: \"most visitors stay for about one to one and a half hours. There is no time limit\";\n  observatory coin lockers are few and only for use while in the observatory. (Sources: ABENO HARUKAS, Guide,\n  https://www.abenoharukas-300.jp/en/observatory/guide.html and FAQ,\n  https://www.abenoharukas-300.jp/en/observatory/faq.html , read 2 Dec 2026)",
+"u": [
+"https://www.abenoharukas-300.jp/en/observatory/guide.html",
+"https://www.abenoharukas-300.jp/en/observatory/faq.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > ABENO HARUKAS and the HARUKAS 300 observatory (ABENO HARUKAS, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Hours: the Japanese page \"9:00～22:00 （年中無休）\" (9:00-22:00, open all year), last entry 30 minutes before closing,\n  same-day tickets from 10 minutes before opening to 30 minutes before closing; the Japanese top page also says\n  \"通常営業時間 9:00～22:00 （最終入場２１：３０）\" (normal hours 9:00-22:00, last entry 21:30). The English operation page\n  says \"10:00-21:00（OPEN ALL YEAR）\". \"※営業時間は事前の告知なく変更することがあります\" (hours may change without notice).\n  1 January 2027: a special early opening to watch the first sunrise, tickets sold on the official site from 1 Dec\n  2026. (Sources: ABENO HARUKAS, https://www.abenoharukas-300.jp/observatory/information.html ,\n  https://www.abenoharukas-300.jp/observatory/ and https://www.abenoharukas-300.jp/en/observatory/information.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.abenoharukas-300.jp/observatory/information.html",
+"https://www.abenoharukas-300.jp/observatory/",
+"https://www.abenoharukas-300.jp/en/observatory/information.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > ABENO HARUKAS and the HARUKAS 300 observatory (ABENO HARUKAS, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Admission, same-day ticket at the window (Japanese ticket page, translated; the English ticket page gives the same):\n  adults (15 and over, high school and up) 2,200 yen; children (6 to 14) 900 yen; 5 and under free. Same-day tickets\n  only at the 16th-floor ticket counter, first come first served, and numbered tickets may be handed out when busy;\n  \"一度ご退場いただくと、再入場することができません\" (no re-entry once you leave). The English operation page still shows\n  older prices (adults 2,000 yen and four child bands); use the ticket page. (Sources: ABENO HARUKAS,\n  https://www.abenoharukas-300.jp/observatory/ticket/ and https://www.abenoharukas-300.jp/en/observatory/ticket.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.abenoharukas-300.jp/observatory/ticket/",
+"https://www.abenoharukas-300.jp/en/observatory/ticket.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > ABENO HARUKAS and the HARUKAS 300 observatory (ABENO HARUKAS, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Access: the building \"connects directly to a major Osaka terminal linking seven train and subway lines\" (ABENO\n  HARUKAS, page above). JNTO, for Tennoji: \"From Kansai International Airport, take the express train on the JR Line to\n  Tennoji Station. From Osaka/Umeda Station, ride the Midosuji Subway line or JR Osaka Loop Line\". The Osaka Convention\n  & Tourism Bureau's page for the building's department store lists \"JR Tennoji Station, Osaka Metro Tanimachi\n  Line/Midosuji Line Tennoji Station, Kintetsu Minami Osaka Line Osaka Abenobashi Station, Hankai Electric Railway\n  Uemachi Line Tennoji Ekimae Station\". (Sources: JNTO, Tennoji,\n  https://www.japan.travel/en/destinations/kansai/osaka/tennoji/ ; Osaka Convention & Tourism Bureau, Abeno Harukas\n  Kintetsu Main Store page on osaka-info.jp; read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/kansai/osaka/tennoji/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Shitennoji Temple (Shitennoji, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- What it is: the temple's own title \"和宗総本山 四天王寺 - 日本仏法最初の官寺\" (Shitennoji, head temple of the Wa sect: the\n  first official temple of Buddhism in Japan). The bureau: \"Founded by Prince Shotoku in the first year of the Suiko\n  era (593), this is the first official Buddhist temple in Japan.\" The layout of the temple buildings \"has been passed\n  down since the temple was first built\"; a treasure museum; \"numerous stalls that pop up within the premise on\n  festive days such as the 21st and 22nd of every month\" (21st: the Daishi-e for Kobo Daishi; 22nd: the Taishi-e for\n  Prince Shotoku). JNTO: \"the oldest official temple in Japan\", with \"a five-storyed pagoda\"; \"Shitennoji Temple holds\n  a famous flea market on the 21st and 22nd of every month\". (Sources: Shitennoji, https://www.shitennoji.or.jp/ ;\n  Osaka Convention & Tourism Bureau, Shitennoji, https://osaka-info.jp/en/spot/shitennoji/ ; JNTO, Tennoji,\n  https://www.japan.travel/en/destinations/kansai/osaka/tennoji/ ; read 2 Dec 2026)",
+"u": [
+"https://www.shitennoji.or.jp/",
+"https://osaka-info.jp/en/spot/shitennoji/",
+"https://www.japan.travel/en/destinations/kansai/osaka/tennoji/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Shitennoji Temple (Shitennoji, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Hours (official, translated): halls, central precinct (中心伽藍) and garden April to September 8:30-16:30 (on the 21st of\n  each month and festival periods 8:00-17:00); October to March 8:30-16:00 (on the 21st and festival periods 8:00-16:30;\n  21 October and festival periods in October 8:00-17:00). Rokujido hall 8:30-18:00 (21st and festival periods from\n  8:00). \"四天王寺の門は24時間開いておりますので、お堂の外からのお参りはいつでも出来ます\" (the gates are open 24 hours, so you\n  can pray from outside the halls at any time). The Treasure Hall opens only during exhibition periods. Garden closed\n  12-14 Jan and the 1st to 10th of Feb, Mar, May, Jun, Jul, Sep, Oct and Nov, and may close for events. The bureau's\n  hours match and say \"No designated days closed (some temporary closures of gardens)\". (Sources: Shitennoji, Access,\n  https://www.shitennoji.or.jp/access.html ; Osaka Convention & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://www.shitennoji.or.jp/access.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Shitennoji Temple (Shitennoji, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Admission (official, individual): central precinct adults (including university students) 500 yen, high school\n  students 300 yen, elementary and junior high school students free; Treasure Hall the same; garden adults 300 yen,\n  high school 200 yen, elementary and junior high 200 yen; kindergarten children free everywhere. \"毎月21日の大師会と\n  22日の太子会、3月の春季彼岸会と9月の秋季彼岸会は中心伽藍を無料で開放しています\" (the central precinct is open free on the\n  21st and 22nd of every month and during the spring and autumn Higan weeks in March and September). People with a\n  disability handbook and a carer enter free. (Source: Shitennoji, Access, https://www.shitennoji.or.jp/access.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.shitennoji.or.jp/access.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Shitennoji Temple (Shitennoji, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Access (official): \"5-minute walk from Shitennojimae-yuhigaoka Station to the south direction\" (Osaka Metro Tanimachi\n  Line); \"12-minute walk from Tennoji Station to the north direction\" (JR Loop Line and the Midosuji and Tanimachi\n  lines); \"14-minute walk from Abenobashi Station\" (Kintetsu Minami-Osaka Line). Address 1-11-18 Shitennoji,\n  Tennoji-ku; phone 06-6771-0066. (Source: Shitennoji, Access, https://www.shitennoji.or.jp/access.html , read 2 Dec\n  2026)",
+"u": [
+"https://www.shitennoji.or.jp/access.html"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Sumiyoshi Taisha Shrine (Sumiyoshi Taisha, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- What it is: \"the head shrine of the approximately 2,300 Sumiyoshi shrines across the country\"; \"In Osaka, the shrine is\n  affectionately nicknamed \"Sumiyossan,\" with over 2 million worshippers during the three days of the New Year's\n  holidays.\" Worshipped for \"Maritime Safety\" and more. (Source: Osaka Convention & Tourism Bureau, Sumiyoshi Taisha\n  Shrine, https://osaka-info.jp/en/spot/sumiyoshitaisha/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/sumiyoshitaisha/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Sumiyoshi Taisha Shrine (Sumiyoshi Taisha, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- The shrine's English pages: \"Founded by the legendary empress-regent Jingū in the third century, it honors four\n  deities: a trio of sea gods called the Sumiyoshi Sanjin, and Empress Jingū herself\". The three main shrines \"stand in\n  a straight line along an east-west axis\"; \"The current structures date from 1810\"; built in the sumiyoshi-zukuri\n  style; \"All four honden are designated National Treasures.\" The stone stage dates from 1607, and Yododono \"is said to\n  have donated the Sorihashi Bridge at the western entrance to the shrine\". (Source: Sumiyoshi Taisha, English pages,\n  https://www.sumiyoshitaisha.net/en/ , read 2 Dec 2026)",
+"u": [
+"https://www.sumiyoshitaisha.net/en/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Sumiyoshi Taisha Shrine (Sumiyoshi Taisha, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- Hours (official, translated): gates open \"午前6時00分（4月～9月）\" (6:00, April to September) and \"午前6時30分（10月～3月）\"\n  (6:30, October to March; 6:00 on the 1st of each month and on the first Day of the Dragon); closing \"外周門 午後4時00分\"\n  (outer perimeter gates 16:00) and \"御垣内 午後5時00分（1年中）\" (inside the inner fence 17:00, all year), as written on\n  the page. \"正月期間・住吉祭（夏祭り）期間は開閉門時間が異なります\" (times differ at New Year and during the Sumiyoshi summer\n  festival; ask the shrine). Amulet office 9:00-17:00; prayer requests 9:00-15:50. The bureau gives \"April to September\n  6:00 a.m. - 5:00 p.m.\", \"October to March 6:30 a.m. - 5:00 p.m.\", \"Open year-round\". No admission fee is stated on\n  either page. (Sources: Sumiyoshi Taisha, Access, https://www.sumiyoshitaisha.net/access/ ; Osaka Convention &\n  Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://www.sumiyoshitaisha.net/access/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Sumiyoshi Taisha Shrine (Sumiyoshi Taisha, Osaka Convention & Tourism Bureau, read 2 Dec 2026)",
+"x": "- Access (official, translated): Nankai Main Line \"住吉大社駅\" (Sumiyoshitaisha Station), 3 minutes' walk east; Nankai\n  Koya Line \"住吉東駅\" (Sumiyoshihigashi), 5 minutes' walk west; Hankai Line \"住吉鳥居前駅\" (Sumiyoshi-toriimae), right by\n  the shrine. Traffic restrictions around New Year (31 Dec 23:00 to about 19:00 on 1 Jan; 10:00 to about 19:00 on 2 and\n  3 Jan). Address 2-9-89 Sumiyoshi, Sumiyoshi-ku; phone 06-6672-0753. (Source: Sumiyoshi Taisha, Access,\n  https://www.sumiyoshitaisha.net/access/ , read 2 Dec 2026)",
+"u": [
+"https://www.sumiyoshitaisha.net/access/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Aquarium Kaiyukan (Kaiyukan, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- What it is: \"The KAIYUKAN is an aquarium that faithfully recreates the natural environment of the world's largest\n  ocean, the Pacific Ocean, and its surrounding waters.\" Tanks include the \"Pacific Ocean\" tank \"home to the majestic\n  whale shark\", \"Forest of Japan\", \"Tasman Sea\", \"Jellyfish Galaxy\" and \"North Pole\"; \"approximately 30,000 creatures\n  with 620 types of species\". \"Time required: 120 minutes\". (Source: Osaka Convention & Tourism Bureau, KAIYUKAN,\n  https://osaka-info.jp/en/spot/osaka-aquarium-kaiyukan/ , read 2 Dec 2026) JNTO: \"Osaka Aquarium Kaiyukan offers you a\n  chance to marvel at the spectacular marine life of the Pacific Rim\". (Source: JNTO,\n  https://www.japan.travel/en/spot/1113/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/osaka-aquarium-kaiyukan/",
+"https://www.japan.travel/en/spot/1113/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Aquarium Kaiyukan (Kaiyukan, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Hours: the aquarium's page on 2 Dec 2026 showed \"Today's business hours 10:00 〜 20:00\" and \"最終入館は閉館の1時間前まで\"\n  (last entry one hour before closing); its hours page says \"営業時間は季節によって異なりますので、お出かけ前にご確認ください\"\n  (hours differ by season; check before you go) and lists closing days \"in January\". The bureau: \"10:00 AM to 8:00 PM\n  (final admission is allowed an hour before closing time) *Varies per season\"; \"Irregular holidays (total of 2 days\n  closed during January)\". The official home page also shows ticket availability by entry time and warns that the time\n  you want may sell out. (Sources: Kaiyukan, https://www.kaiyukan.com/language/eng/ and\n  https://www.kaiyukan.com/info/hours/ ; Osaka Convention & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://www.kaiyukan.com/language/eng/",
+"https://www.kaiyukan.com/info/hours/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Aquarium Kaiyukan (Kaiyukan, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Admission: the bureau gives \"[Adult] Regular price is 2,700 yen\", \"[Children] Regular price is 1,400 yen\", \"*Prices\n  may vary depending on the season\". The aquarium's own ticket page (translated): \"2歳以下無料\" (2 and under free); credit\n  cards and PayPay at the window and online; iD, PiTaPa and Rakuten Pay at the window only; people with a disability\n  handbook and one carer pay half. Its price table loads by script and was not read. (Sources: Osaka Convention &\n  Tourism Bureau, page above; Kaiyukan, https://www.kaiyukan.com/info/ticket/kaiyukan/ ; read 2 Dec 2026)",
+"u": [
+"https://www.kaiyukan.com/info/ticket/kaiyukan/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Osaka Aquarium Kaiyukan (Kaiyukan, Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Access (official, translated): \"大阪メトロ 中央線 「大阪港駅（海遊館前）」1番出口より徒歩約5分\" (Osaka Metro Chuo Line,\n  Osakako Station (Kaiyukan-mae), about 5 minutes' walk from Exit 1); Osaka City Bus to \"天保山ハーバービレッジ\" (Tempozan\n  Harbor Village), route 88 from Osaka Station or route 60 from Namba, bound for Tempozan. Address 1-1-10 Kaigandori,\n  Minato-ku; phone 06-6576-5501. (Sources: Kaiyukan, Access, https://www.kaiyukan.com/info/access/ ; Osaka Convention\n  & Tourism Bureau, page above; read 2 Dec 2026)",
+"u": [
+"https://www.kaiyukan.com/info/access/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Nakanoshima and Nakanoshima Park (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Nakanoshima: \"a long, narrow island stretching approximately 3km east to west and covering an area of approximately\n  50 hectares, sandwiched between the Dojima River and the Tosabori River\", home to \"convention facilities,\n  international cultural facilities, offices\"; in the Meiji period \"libraries and the Central Public Hall were\n  completed\". Access: \"Right next to Yodoyabashi Station on Osaka Metro Midosuji Line and Keihan Main Line, Right next\n  to Higobashi Station on Osaka Metro Yotsubashi Line\". (Source: Osaka Convention & Tourism Bureau, Nakanoshima,\n  https://osaka-info.jp/en/spot/nakanoshima/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/nakanoshima/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Nakanoshima and Nakanoshima Park (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- Nakanoshima Park: \"Osaka's first public park, it was established in 1891\"; \"about 1.5 km in length and 10.6 ha in\n  area\"; \"a rose garden with approximately 3,700 roses of 310 different varieties\", \"at their peak in mid-May and\n  mid-October\"; \"At the end of every year, the park is illuminated\". Hours: \"Always open\". Access: \"Right outside\n  Yodoyabashi Station on the Osaka Metro Midosuji Line or Keihan Railway, or exit 1 of Kitahama Station on the Osaka\n  Metro Sakaisuji Line or the Keihan Railway\". Phone 06-6312-8121 (Northern Park Office). (Source: Osaka Convention &\n  Tourism Bureau, Nakanoshima Park, https://osaka-info.jp/en/spot/nakanoshima-park/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/nakanoshima-park/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Nakanoshima and Nakanoshima Park (Osaka Convention & Tourism Bureau, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: \"Nakanoshima is home to the city hall, a handful of museums and historically preserved buildings, and a\n  beautiful promenade and park for walking.\" (Source: JNTO, Northern Osaka City,\n  https://www.japan.travel/en/destinations/kansai/osaka/shin-osaka-station-and-umeda/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/destinations/kansai/osaka/shin-osaka-station-and-umeda/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Universal Studios Japan: what it is (Osaka Convention & Tourism Bureau, Universal Studios Japan company pages, JNTO, read 2 Dec 2026)",
+"x": "- The bureau: the park has \"the world's first* Mario area\" (\"*Based on research by USJ\") with \"Mario Kart: Bowser's\n  Challenge\", and \"The Wizarding World of Harry Potter™ and Minions\". Address 2-1-33 Sakurajima, Konohana-ku. Phone\n  0570-20-0606 (\"For some IP phones and international calls, please call 06-6465-4005\"). Ticket: \"1-Day Studio Pass\n  (1-day ticket): Adults from 8,200 yen (12 years and over) Children from 5,400 yen (4-11 years old) *Prices vary\n  depending on the date of entry. Please check the official website for ticket details.\" (Source: Osaka Convention &\n  Tourism Bureau, Universal Studios Japan, https://osaka-info.jp/en/spot/universal-studios-japan/ , read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/spot/universal-studios-japan/"
+]
+},
+{
+"t": "osaka sights > Osaka sights for a first-time visitor: official sources > Universal Studios Japan: what it is (Osaka Convention & Tourism Bureau, Universal Studios Japan company pages, JNTO, read 2 Dec 2026)",
+"x": "- The operator's history page (translated): March 2001 \"テーマパーク「ユニバーサル・スタジオ・ジャパン」開業\" (the theme\n  park opened); March 2021 \"新エリア「スーパー・ニンテンドー・ワールド™」オープン\" (the new Super Nintendo World area\n  opened). (Source: USJ LLC, history, https://www.usj.co.jp/company/about/history/ , read 2 Dec 2026)\n- JNTO places it in the Osaka Bay Area, \"easily accessible from Osaka/Umeda Station via the JR Loop Line and the Chuo\n  Subway Line\" (for the bay area as a whole), and suggests \"spending one day at Universal Studios Japan\". (Source:\n  JNTO, Osaka Bay Area, https://www.japan.travel/en/destinations/kansai/osaka/osaka-bay-area/ , read 2 Dec 2026)\n- Nearest station: not given on any official page that could be read; see the last section.",
+"u": [
+"https://www.usj.co.jp/company/about/history/",
+"https://www.japan.travel/en/destinations/kansai/osaka/osaka-bay-area/"
+]
 },
 {
 "t": "sapporo daytrips > Day trips from Sapporo by train + ski buses from New Chitose Airport: sources and facts",
@@ -10397,6 +11363,305 @@ export default [
 "x": "- Multilingual help: the Hida Takayama Tourist Information Office (English and Japanese, +81-577-32-5328); the\n  association's line \"（一社）飛騨・高山観光コンベンション協会 電話0577-36-1011 ※12/31～1/3は休業します\" (closed 31 Dec to 3\n  Jan); Nohi Bus \"+81-577-32-1160 (English is available)\"; city tourism division \"+81-577-32-3333\" (festival pages).\n  National 24-hour help: Japan Visitor Hotline, see `japan-health-sources.md`. Disasters: hida.jp points to JNTO's\n  \"Important Notice\" pages (https://www.hida.jp/english/traveltips/practicalguide/4001439.html ). (Sources as cited in\n  the sections above, read 1 Dec 2026)\n- Police: the police box (koban) in front of the station, next to the Nohi Bus Center (see Takayama Station). No\n  official page read gives its phone number or hours.",
 "u": [
 "https://www.hida.jp/english/traveltips/practicalguide/4001439.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources",
+"x": "How this note was made: written 2 Dec 2026 so Packy can answer \"what should I see in Tokyo?\" and the basic questions\nabout each main sight (what it is, hours, closed days, admission, nearest station). Every fact below was read on 2 Dec\n2026 from an official source: GO TOKYO, the official Tokyo travel guide of the Tokyo Convention & Visitors Bureau\n(gotokyo.org), JNTO (japan.travel), and each sight's own operator where its site could be read: Senso-ji\n(senso-ji.jp), Meiji Jingu (meijijingu.or.jp), the National Gardens Association and the Ministry of the Environment\n(Shinjuku Gyoen), TOKYO SKYTREE (tokyo-skytree.jp), Tokyo Tower (tokyotower.co.jp), the Imperial Household Agency\n(kunaicho.go.jp), the Tsukiji Outer Market's own site (tsukiji.or.jp, run by the market's shopping street association\nand a local non-profit) and the Tokyo Metropolitan Government's Bureau of Finance (the observatories in its own\nbuilding). Japanese pages are translated faithfully. Where two official pages disagree, both are given. GO TOKYO puts\nthe same line under every sight: \"For updated information on opening hours, closings, prices, and more, please check the\nofficial website or ask the facility directly.\" Hours and fees change: check before you go. Ueno Park is covered in\n`ueno-sources.md`, New Year hours at Meiji Jingu and Senso-ji in `new-year-sources.md`, shrine and temple manners in\n`etiquette-sources.md`, Golden Gai and Omoide Yokocho in `golden-gai-sources.md`, Mt Fuji day trips in\n`fuji-sources.md`; they are only pointed to here. What could not be read is in the last section.",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > What to see in Tokyo: the main sights, in short (from the sections below, read 2 Dec 2026)",
+"x": "- Things to do and places to visit in Tokyo, as covered in these notes: Senso-ji in Asakusa, \"the oldest Buddhist\n  temple in the capital\", through the Kaminarimon (Thunder Gate) and Nakamise shopping street, main hall open from early\n  morning, free; Meiji Jingu, a shrine in a forest of about 70 hectares a minute from Harajuku Station, open sunrise to\n  sunset, free; Takeshita Street in Harajuku, 350 metres of youth fashion and street snacks across from the station;\n  Shibuya Scramble Crossing, \"upwards of 1,000 people crossing\" at a time, free; Shinjuku Gyoen National Garden (paid,\n  closed most Mondays); the free observatories at 202 metres in the Tokyo Metropolitan Government Building in Shinjuku;\n  TOKYO SKYTREE, 634 metres, decks at 350 and 450 metres, by Oshiage Station; Tokyo Tower, 333 metres, Main Deck at 150\n  metres; the East Gardens of the Imperial Palace on the grounds of Edo Castle, free, closed Mondays and Fridays; Tsukiji\n  Outer Market, \"Japan's 'Food Town'\", best in the morning, many shops cash only, no eating while walking; Akihabara for\n  electronics, anime, manga and games; Ginza for department stores and kabuki, with a car-free main street at weekends;\n  and Odaiba on Tokyo Bay, with the Rainbow Bridge and a free nightly fountain show. Ueno Park is in the Ueno note.\n  (Sources: as in each section below)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Senso-ji and Asakusa (Senso-ji, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"Sensoji is perhaps the most famous and photographed of Tokyo's temples. It is the oldest\n  Buddhist temple in the capital, and the five-story pagoda, trails of incense and vast eaves will take you back to a\n  Tokyo of time gone by.\" \"Although Sensoji Temple was founded in 628 the current crimson building is much more modern,\n  as it was rebuilt after being destroyed in WW2.\" Nakamise-dori \"is lined with about 90 shops selling crafts, souvenirs\n  and plenty of sweet and savory snacks\". Seasonal events include \"the hozuki (Chinese lantern plant) market in July and\n  the photogenic hagoita (decorative paddle) market in December\". GO TOKYO tags it \"Free\". (Source: GO TOKYO, \"Sensoji\n  Temple (Asakusa Kannon) - facts & travel tips\", https://www.gotokyo.org/en/spot/15/index.html , page updated 25 Dec\n  2025, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/15/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Senso-ji and Asakusa (Senso-ji, GO TOKYO, read 2 Dec 2026)",
+"x": "- The temple's own English page: Kaminari-mon Gate \"is the main gate of Senso-ji. Statues of Fujin (the god of wind)\n  and Raijin (the god of thunder) were enshrined here to guard the temple from natural disasters\"; the current gate was\n  rebuilt in 1960. \"Nakamise is one of the oldest shopping streets in Japan. Traditional Japanese toys, cakes, and other\n  souvenirs are all sold here.\" The Five-Storied Pagoda was burned in the air raid of 10 March 1945 and \"rebuilt in\n  1973\". The principal image is \"Not open for viewing\". Address: 2-3-1 Asakusa, Taito-ku, Tokyo 111-0032. Yearly\n  events on the same page: Hatsumode 1-7 January; Setsubun \"around February 3rd\"; Hoozuki Market 9-10 July; the Hagoita\n  (battledore) Market 17-19 December. (Source: Senso-ji, English page, https://www.senso-ji.jp/english/ , read 2 Dec\n  2026)",
+"u": [
+"https://www.senso-ji.jp/english/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Senso-ji and Asakusa (Senso-ji, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours (Japanese site, translated): \"本堂の開堂時間は、午前6時～午後5時となっております。（10月～3月の開堂時間は午前6時\n  30分）\" (the Main Hall is open 6:00 to 17:00; from October to March it opens at 6:30); \"その他の諸堂の開堂時間はお問い\n  合わせ下さい\" (for the other halls, ask the temple). Phone 03-3842-0181, answered 9:00 to 16:30 except Sundays and\n  public holidays. The English page gives no hours. (Source: Senso-ji, https://www.senso-ji.jp/ and\n  https://www.senso-ji.jp/about/ , read 2 Dec 2026)\n- Access (Japanese site, translated): Tobu Skytree Line, Asakusa Station, 5 minutes' walk; Tokyo Metro Ginza Line,\n  Asakusa Station, 5 minutes; Tsukuba Express, Asakusa Station, 5 minutes; Toei Asakusa Line, Asakusa Station exit A4,\n  5 minutes. GO TOKYO gives the same. (Sources: Senso-ji, https://www.senso-ji.jp/ ; GO TOKYO, URL above; read 2 Dec 2026)",
+"u": [
+"https://www.senso-ji.jp/",
+"https://www.senso-ji.jp/about/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Senso-ji and Asakusa (Senso-ji, GO TOKYO, read 2 Dec 2026)",
+"x": "- Temple FAQ (translated): the name is read \"せんそうじ\" (Sensoji), \"not Asakusa-dera\"; the goshuin (temple stamp) office\n  is in Yogodo Hall on the west side of the grounds; there is a lift to the left of the Main Hall, and multi-purpose\n  toilets to the right of the Hozomon gate and behind the Main Hall. (Source: Senso-ji, FAQ,\n  https://www.senso-ji.jp/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.senso-ji.jp/faq/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Senso-ji and Asakusa (Senso-ji, GO TOKYO, read 2 Dec 2026)",
+"x": "- The Asakusa area (GO TOKYO): \"an area centered around Sensoji Temple with Kaminarimon (\"Thunder Gate\") and Nakamise\n  shopping street\"; river cruises and waterbuses (\"The boarding pier for the waterbus is just a three-minute walk from\n  Asakusa Station\"). From Tokyo Station: JR Yamanote Line to Kanda, then the Tokyo Metro Ginza Line to Asakusa, \"Travel\n  time: 20 minutes\". From Shinjuku: JR Chuo Line to Kanda, then the Ginza Line, \"35 minutes\". (Source: GO TOKYO, \"A\n  guide to Asakusa\", https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Meiji Jingu (Meiji Shrine) (Meiji Jingu, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"Meiji Jingu Shrine honors Emperor Meiji and Empress Shoken\"; \"The facility's vast forest,\n  which spans approximately 70 hectares, was created by transplanting approximately 100,000 trees donated from all over\n  Japan.\" \"Look for traditional weddings taking place on Sunday mornings\"; \"Head to the Imperial Garden in June, when\n  irises are blooming\". Closing days \"Open daily\"; price \"Free\". Address 1-1 Yoyogi Kamizono-cho, Shibuya City.\n  (Source: GO TOKYO, \"Meiji Shrine (Meiji Jingu) travel guide\", https://www.gotokyo.org/en/spot/76/index.html , page\n  updated 16 Oct 2025, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/76/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Meiji Jingu (Meiji Shrine) (Meiji Jingu, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours (the shrine's own page): \"Meiji Jingu (Naien) is open every day throughout the year. Since Meiji Jingu opens with\n  sunrise and closes with sunset, the opening hours change every month\". Opening / closing by month: January 6:40 am /\n  4:20 pm; February 6:20 / 4:50 pm; March 5:40 / 5:20 pm; April 5:10 / 5:50 pm; May 5:00 / 6:10 pm; June 5:00 / 6:30\n  pm; July 5:00 / 6:20 pm; August 5:00 / 6:00 pm; September 5:20 / 5:20 pm; October 5:40 / 4:40 pm; November 6:10 /\n  4:10 pm; December 6:40 am / 4:00 pm. \"Please note that places and facilities inside Naien may have shorter opening\n  hours (mainly 9:00 am to 16:00 pm)\". Admission charges on the same page: Meiji Jingu Gyoen (the inner garden) 500 yen;\n  Meiji Jingu Museum 500 yen. Entering the shrine itself is not listed as charged. (Source: Meiji Jingu, \"Opening hours &\n  Admission\", https://www.meijijingu.or.jp/en/opening/ , read 2 Dec 2026)",
+"u": [
+"https://www.meijijingu.or.jp/en/opening/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Meiji Jingu (Meiji Shrine) (Meiji Jingu, GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (the shrine's map image, read visually): Harajuku Station (JR Yamanote Line) and Meiji-jingumae Station (Tokyo\n  Metro Chiyoda Line) \"1 min. walk\"; Sangubashi Station (Odakyu Line) \"3 min. walk\"; Yoyogi Station (JR Yamanote Line,\n  JR Chuo and Sobu Line, Toei Oedo Line) \"5 min. walk\"; Kita-sando Station (Tokyo Metro Fukutoshin Line) \"5 min. walk\".\n  \"Please notice that the time shown above is the time to walk from the station to the shrine entrance. It takes at\n  least another ten minutes from the entrance to the main shrine buildings.\" \"Wheelchairs are available at the entrance\n  of the shrine grounds.\" (Source: Meiji Jingu, \"Access\", https://www.meijijingu.or.jp/en/access/ and its image\n  https://www.meijijingu.or.jp/en/access/images/access_map01.jpg , read 2 Dec 2026)",
+"u": [
+"https://www.meijijingu.or.jp/en/access/",
+"https://www.meijijingu.or.jp/en/access/images/access_map01.jpg"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Meiji Jingu (Meiji Shrine) (Meiji Jingu, GO TOKYO, read 2 Dec 2026)",
+"x": "- Etiquette at the shrine (hand washing, photos) and the New Year 2026/27 notes are in `etiquette-sources.md` and\n  `new-year-sources.md`.",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Harajuku and Takeshita Street (GO TOKYO, read 2 Dec 2026)",
+"x": "- Takeshita Street (GO TOKYO): \"a pedestrian shopping jungle that is quite the sensory overload with food and fashion\n  options popular among Tokyo's trend-setting youth\". \"The 350-meter Takeshita-dori Street, starting across the road\n  from JR Harajuku Station, is geared towards Tokyo's fashion and trend-conscious set.\" Tips: \"Snapping goofy pictures\n  at the purikura photo booths\". Access: \"Harajuku Station JR Line Takeshita Exit Beside station\". Hours \"*Varies by\n  floor, store, and/or facility\"; closing days \"Open daily\". (Source: GO TOKYO, \"Takeshita- Street\",\n  https://www.gotokyo.org/en/spot/48/index.html , page updated 25 Dec 2025, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/48/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Harajuku and Takeshita Street (GO TOKYO, read 2 Dec 2026)",
+"x": "- The Harajuku area (GO TOKYO): \"Many people get off the train at Harajuku Station to visit such popular spots as Yoyogi\n  Park, Meiji Shrine and Omotesando, a boulevard of luxury brands\"; \"a birthplace of kawaii (cute) culture\". Cat Street\n  is \"the more grown-up version of Takeshita Street\". Street food named on the page: crepes (\"chocolate banana is a\n  long-time favorite\") and rainbow foods. Access: \"Harajuku Station on the JR Yamanote Line is the main access point,\n  but you can also access the area from Meiji-jingumae Station on Tokyo Metro's Chiyoda and Fukutoshin lines.\" From\n  Shinjuku Station \"Four minutes on the JR Yamanote Line\"; from Tokyo Station \"26 minutes on the JR Yamanote Line\"; \"It\n  takes around 10 minutes to walk from Harajuku Station to Aoyama or Omotesando and 20 minutes to the Shibuya area.\"\n  (Source: GO TOKYO, \"All about visiting Harajuku\",\n  https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/index.html , page updated 19 Dec 2025, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shibuya Scramble Crossing (GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"An iconic landmark in Tokyo, head to Shibuya Scramble Crossing to see upwards of 1,000 people\n  crossing the multi-cornered intersection at a time.\" \"Throw yourself into the action, starting from the Shibuya Station\n  end and heading towards Shibuya Center Gai across the street, which is home to hundreds of shops, bars and\n  restaurants.\" Tagged \"Free\". Access: \"Shibuya Station JR Line Ginza Line Keio Inokashira Line Tokyu Toyoko Line\".\n  (Source: GO TOKYO, \"Shibuya Scramble Crossing: a must-see landmark in Tokyo\",\n  https://www.gotokyo.org/en/spot/78/index.html , page updated 12 Feb 2026, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/78/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shibuya Scramble Crossing (GO TOKYO, read 2 Dec 2026)",
+"x": "- The Shibuya area (GO TOKYO): \"Jostling through the surging wave of people that floods the intersection outside Shibuya\n  Station every two minutes is an experience in itself.\" \"Snap a picture of the iconic crossing from above from one of\n  the surrounding cafes or station buildings, or if you're quick and careful, take a picture from street-level from\n  within the scramble itself.\" Shibuya Station also has the Tokyu Den-en-toshi Line and Tokyo Metro's Hanzomon and\n  Fukutoshin Lines. From Shinjuku Station \"7 minutes on the JR Yamanote Line\"; from Tokyo Station \"23 minutes on the JR\n  Yamanote Line\". (Source: GO TOKYO, \"Shibuya - the epicenter of modern Japanese culture\",\n  https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html , page updated 1 Oct 2026, read 2 Dec 2026)\n- No hours or closed days: it is a public street crossing.",
+"u": [
+"https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shinjuku Gyoen National Garden (National Gardens Association, Ministry of the Environment, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"Once part of an Edo period (1603-1867) feudal lord's home, this massive green space was opened\n  to the public in 1949.\" \"Shinjuku Gyoen combines three distinct types of gardens—Japanese traditional, formal and\n  landscape\". \"In the spring you can admire 900 cherry trees\"; \"During the fall, you can view some of the best autumn\n  colors and the Chrysanthemum Exhibition\". \"Drinking alcohol, smoking cigarettes, using sports equipment and musical\n  instruments in the garden are prohibited\". (Source: GO TOKYO, \"Shinjuku Gyoen National Garden travel guide\",\n  https://www.gotokyo.org/en/spot/75/index.html , page updated 14 Dec 2025, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/75/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shinjuku Gyoen National Garden (National Gardens Association, Ministry of the Environment, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours (the garden's official English page): 1 Oct to 14 Mar 9:00 AM to 4:00 PM, gate closes 4:30 PM, greenhouse 9:30\n  AM to 3:30 PM; 15 Mar to 10 Jun and 1 Aug to 30 Sep 9:00 AM to 5:30 PM, gate closes 6:00 PM, greenhouse 9:30 AM to\n  5:00 PM; 11 Jun to 31 Jul 9:00 AM to 6:30 PM, gate closes 7:00 PM, greenhouse 9:30 AM to 6:00 PM. Closed: \"Mondays (If\n  Monday is a national holiday, closed on the next weekday)\" and \"Year-end & New-year days (Dec.29 to Jan.3)\". \"Special\n  Open Period (Open 7 days a week during the period)\": \"Spring Mar.25 to Apr.24, Autumn Nov.1 to 15\". (Source: The\n  National Gardens Association, Shinjuku Gyoen National Garden, https://fng.or.jp/shinjuku/en/ , read 2 Dec 2026)",
+"u": [
+"https://fng.or.jp/shinjuku/en/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shinjuku Gyoen National Garden (National Gardens Association, Ministry of the Environment, GO TOKYO, read 2 Dec 2026)",
+"x": "- GO TOKYO gives the hours as \"9:00-16:30\", Tuesdays to Sundays and holidays, \"*Changes depending on the season and/or\n  time period\", \"*Last entry 30 minutes before closing\", closed \"Mondays New Year's holidays\". The official page's\n  seasonal table above is more detailed; use it. (Sources: GO TOKYO and the National Gardens Association, URLs above,\n  read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shinjuku Gyoen National Garden (National Gardens Association, Ministry of the Environment, GO TOKYO, read 2 Dec 2026)",
+"x": "- Admission (official page): adults 500 yen; seniors (over 65) 250 yen; students 250 yen; children (junior high school\n  and under, 15 and under) free. Students show a student ID; over-65s a certificate of age. Disabled visitors with a\n  certificate and one carer free. Payment: ticket machines at the Shinjuku, Okido and Sendagaya Gate ticket offices take\n  cash, credit cards (JCB, Visa, Mastercard, Diners Club, American Express), Suica, PASMO and other transport IC cards and\n  e-money, and several QR payments; \"UnionPay cards, UnionPay QR, and J-Coin Pay are accepted only at staffed ticket\n  counters\"; at the entrance gates themselves \"Transportation IC Cards only\". E-tickets can be bought in advance on the\n  booking site the official page names. (Source: National Gardens Association, URL above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shinjuku Gyoen National Garden (National Gardens Association, Ministry of the Environment, GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (Ministry of the Environment, translated). To the Shinjuku Gate: JR, Keio and Odakyu lines, Shinjuku Station\n  South Exit, 10 minutes' walk; Tokyo Metro Fukutoshin Line, Shinjuku-sanchome Station exit E5, 5 minutes; Seibu\n  Shinjuku Line, Seibu-Shinjuku Station, 15 minutes; Tokyo Metro Marunouchi Line, Shinjuku-gyoenmae Station exit 1, 5\n  minutes; Toei Shinjuku Line, Shinjuku-sanchome Station exits C1/C5, 5 minutes. To the Okido Gate: Marunouchi Line,\n  Shinjuku-gyoenmae Station exit 2, 5 minutes. To the Sendagaya Gate: JR Sobu Line, Sendagaya Station, 5 minutes; Toei\n  Oedo Line, Kokuritsu-Kyogijo Station exit A5, 5 minutes; Tokyo Metro Fukutoshin Line, Kitasando Station exit 1, 10\n  minutes. (Source: Ministry of the Environment, Shinjuku Gyoen, \"アクセス\" (Access),\n  https://policies.env.go.jp/national-garden/shinjukugyoen/guide/access/ , read 2 Dec 2026)",
+"u": [
+"https://policies.env.go.jp/national-garden/shinjukugyoen/guide/access/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Shinjuku Gyoen National Garden (National Gardens Association, Ministry of the Environment, GO TOKYO, read 2 Dec 2026)",
+"x": "- Phone (visitor information) +81-(0)3-3350-0151. (Source: National Gardens Association, URL above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tokyo Metropolitan Government Building observatories, Shinjuku (Tokyo Metropolitan Government, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"the building's twin towers each have an observatory located at the whopping height of 202\n  meters. Better yet, they're completely free to visit.\" \"Each has an observatory on the 45th floor.\" \"From the\n  observatories, you can see Tokyo landmarks such as TOKYO SKYTREE, Tokyo Bay, and sometimes as far as Mt. Fuji.\" \"The\n  best views can be had in the early morning in autumn and winter\". On the 1st floor \"a Tokyo tourist information\n  center\". After dark, \"TOKYO Night & Light — a free nightly projection mapping show on the building's facade\"; \"Shows\n  generally run multiple times each evening from after sunset until 21:45\"; \"No tickets or reservations are required\".\n  Access: \"Tochomae Station Toei Oedo Line Exit A4 1 min on foot\". Address 2-8-1 Nishi Shinjuku. (Source: GO TOKYO,\n  \"Tokyo Metropolitan Government No.1 Building\", https://www.gotokyo.org/en/spot/74/index.html , page updated 13 Oct\n  2026, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/74/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tokyo Metropolitan Government Building observatories, Shinjuku (Tokyo Metropolitan Government, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours (the Tokyo Metropolitan Government's own page, Japanese, translated): admission \"入室料金 無料\" (free).\n  South Observatory: entry 9:30 to 21:30; closed the 1st and 3rd Tuesday of each month (if a public holiday, the next\n  weekday). North Observatory: entry 9:30 to 17:00 (open until 17:30; until 22:00 when the South Observatory is closed);\n  closed the 2nd and 4th Monday of each month (if a public holiday, the next weekday). Both close \"年末年始（12月29日～31\n  日、1月2日及び3日）及び都庁舎点検日\" (29-31 Dec, 2 and 3 Jan, and building inspection days). On the first Sunday of\n  March (Tokyo Marathon) they open from about 11:00. Use the \"展望室専用エレベーター\" (observatory lift) from the 1st\n  floor of the No. 1 Main Building. \"天候等の状況により、展望室の開室時間が変更となる場合や、休室となる場合があります\"\n  (hours may change or the observatories may close because of weather and other conditions). Observatory phone\n  03-5320-7890 (weekdays 10:00-17:00, Japanese only). (Source: Tokyo Metropolitan Government, Bureau of Finance,\n  \"展望室のご利用案内\", https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou , read 2 Dec 2026)",
+"u": [
+"https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tokyo Metropolitan Government Building observatories, Shinjuku (Tokyo Metropolitan Government, GO TOKYO, read 2 Dec 2026)",
+"x": "- 1 January 2027 (same page, translated): during first sunrise (6:00 to 7:30) only the South Observatory, and only for\n  people who win a lottery; from 7:30 to 17:00 both observatories are open to everyone. (Same source.)\n- The two pages disagree on the North Observatory: GO TOKYO gives both observatories \"9:30-22:00\" (\"*Last entry 30\n  minutes before closing\"); the Tokyo Metropolitan Government's own page says the North Observatory closes at 17:30\n  except on South Observatory closing days. Use the government's page. (Sources: as above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > TOKYO SKYTREE (TOKYO SKYTREE, GO TOKYO, read 2 Dec 2026)",
+"x": "- TOKYO SKYTREE in short: how tall it is, 634 metres, \"the tallest freestanding broadcasting tower in the world\"; the\n  two decks are at 350 and 450 metres; by Tokyo Skytree and Oshiage stations. (Source: GO TOKYO, as below)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > TOKYO SKYTREE (TOKYO SKYTREE, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"the tallest freestanding broadcasting tower in the world. Exactly 634 meters tall\". Two decks:\n  Tembo Deck at 350 metres (\"via elaborately decorated elevators, which only take 50 seconds\") and Tembo Galleria at 450\n  metres. \"The wide windows of Tembo Deck offer 360-degree vistas stretching all the way out to Mt. Fuji.\" Address 1-1-2\n  Oshiage, Sumida City. Access: \"Tokyo Skytree Station Tobu Skytree Line 1 min on foot\"; \"Oshiage Station (Skytree-mae)\n  Tobu Skytree Line Tokyo Metro Hanzomon Line Toei Asakusa Line Keisei Oshiage Line 1 min on foot\". Hours on GO TOKYO:\n  \"10:00-22:00\" Mondays to Fridays, \"9:00-22:00\" Saturdays, Sundays and holidays, \"*Changes depending on the season\n  and/or time period\", \"*Last entry 60 minutes before closing\"; closing days \"Open daily\". (Source: GO TOKYO, \"TOKYO\n  SKYTREE\", https://www.gotokyo.org/en/spot/6/index.html , page updated 26 Mar 2026, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/6/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > TOKYO SKYTREE (TOKYO SKYTREE, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours (the operator's site): on 2 Dec 2026 (a Wednesday) the home page showed \"Today's Operation Hours 10:00 am ~\n  10:00 pm\", \"final entry 21:00\". The full calendar loads by script and could not be read (see the last section). The\n  home page also announces special opening hours for the first sunrise on 1 January 2027. (Source: TOKYO SKYTREE,\n  https://en.tokyo-skytree.jp/ , read 2 Dec 2026)",
+"u": [
+"https://en.tokyo-skytree.jp/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > TOKYO SKYTREE (TOKYO SKYTREE, GO TOKYO, read 2 Dec 2026)",
+"x": "- Admission (the operator's ticket page, \"Observation deck admission\"): Combo Ticket (Floor 350 & 450) adults (15 and\n  over) \"From JPY 3,000\", children (6-14) \"From JPY 1,500\"; Tembo Deck ticket adults \"From JPY 1,800\", children \"From\n  JPY 900\"; Tembo Galleria ticket (bought on the day at machines inside the Tembo Deck, only with a Tembo Deck ticket)\n  adults \"JPY 1,400\", children \"JPY 700\". \"Admission is free for children 5 years and under.\" \"A 500-yen service fee per\n  ticket will be added for purchases made at the 4th-floor ticket counter or ticket vending machines.\" \"The price on the\n  day of your visit Online reservations Please check.\" Prices vary by day (\"From\"): check before you go. (Source: TOKYO\n  SKYTREE, \"Ticket\", https://en.tokyo-skytree.jp/ticket/ , read 2 Dec 2026)",
+"u": [
+"https://en.tokyo-skytree.jp/ticket/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > TOKYO SKYTREE (TOKYO SKYTREE, GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (operator): \"TOKYO SKYTREE is conveniently located right at Oshiage Station. It's about a 5-minute ride from\n  Asakusa and around 20 minutes from Tokyo Station\". From Asakusa Station, Tobu Skytree Line about 3 minutes to TOKYO\n  SKYTREE Station; from Tokyo Station, JR Sobu Line Rapid about 8 minutes to Kinshicho, then Tokyo Metro Hanzomon Line\n  about 3 minutes to Oshiage (Skytree-mae). (Source: TOKYO SKYTREE, \"Public transport\",\n  https://en.tokyo-skytree.jp/access/public-transport/ , read 2 Dec 2026)",
+"u": [
+"https://en.tokyo-skytree.jp/access/public-transport/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tokyo Tower (Tokyo Tower, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"Tokyo Tower, rising to a height of 333 meters, was built in 1958. Its observation decks and\n  illuminations are a popular draw.\" \"You can choose to take the elevator or walk up 600 steps to the main deck, located\n  150 meters above the ground.\" \"try standing on the glass \"Skywalk Windows\" on the floor\"; \"The very top deck—250\n  meters off the ground\". Address 4-2-8 Shibakoen, Minato City. Closing days \"Open daily\". (Source: GO TOKYO, \"Tokyo\n  Tower\", https://www.gotokyo.org/en/spot/4/index.html , page updated 25 Dec 2025, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/4/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tokyo Tower (Tokyo Tower, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours and admission (the operator's \"Fees / Business hours\" page): Main Deck (150 m) \"9:00-23:00 ・ Last admission\n  22:30\": adult 1,500 yen, high school student 1,200 yen, child (elementary or junior high school) 900 yen, child (age 4\n  or older) 600 yen. Top Deck Tour (150 m and 250 m) \"9:00-22:45 ・ Last Tour 22:15\": adult 3,300 yen online / 3,500 yen\n  at the ticket counter (other ages on the same page). \"* The Top Deck may be closed in the event of poor weather or other\n  operational restrictions.\" \"* Last admission to the Main Deck may be changed to earlier hours, subject to\n  congestion.\" GO TOKYO also gives \"9:00-23:00\" and \"General admission: 1,500 yen\". (Sources: Tokyo Tower,\n  https://en.tokyotower.co.jp/fee/ ; GO TOKYO, URL above; read 2 Dec 2026)",
+"u": [
+"https://en.tokyotower.co.jp/fee/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tokyo Tower (Tokyo Tower, GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (operator): Toei Oedo Line, Akabanebashi Station, Akabanebashi Gate, 5 minute walk; Tokyo Metro Hibiya Line,\n  Kamiyacho Station exit 1, 7 minutes; Toei Mita Line, Onarimon Station exit A1, 6 minutes; Toei Mita Line, Shibakoen\n  Station exit A4, 10 minutes; Toei Asakusa Line, Daimon Station exit A6, 10 minutes; JR Hamamatsucho Station North\n  Exit, 15 minutes. (Source: Tokyo Tower, \"Access\", https://en.tokyotower.co.jp/access/ , read 2 Dec 2026)",
+"u": [
+"https://en.tokyotower.co.jp/access/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > The East Gardens of the Imperial Palace (Imperial Household Agency, JNTO, read 2 Dec 2026)",
+"x": "- What it is (Imperial Household Agency): \"The East Gardens of the Imperial Palace were developed as an attached garden\n  to the palace, utilizing parts of the former Honmaru, Ninomaru, and Sannomaru areas of Edo Castle, and have been open\n  to the public since 1968 (Showa 43).\" Admission \"Free\". Gates in and out: \"Ote-mon Gate, Hirakawa-mon Gate and\n  Kitahanebashi-mon Gate\". Address 1 Chiyoda, Chiyoda-ku. Inside: the Tenshudai (base of the Edo Castle keep), the\n  Ninomaru Garden, the Suwa no Chaya Teahouse, guardhouses and the Plum Tree Slope. (Source: Imperial Household Agency,\n  \"The East Gardens of the Imperial Palace in Tokyo\",\n  https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > The East Gardens of the Imperial Palace (Imperial Household Agency, JNTO, read 2 Dec 2026)",
+"x": "- Closed (same page): \"Every Monday and Friday (open on National Holiday except the Emperor's Birthday, February 23)\";\n  \"In the event that a National Holiday falls on a Monday, the Garden will be closed on the Tuesday immediately\n  following the National Holiday\"; \"From December 28 to January 3\"; and when needed \"due to Imperial Court functions or\n  other occasions\". (Same source.)\n- Hours (same page): 1 Mar to 14 Apr 9:00-17:00 (entry up to 16:30); 15 Apr to 31 Aug 9:00-18:00 (entry up to 17:30);\n  September 9:00-17:00 (entry up to 16:30); October 9:00-16:30 (entry up to 16:00); 1 Nov to end of February 9:00-16:00\n  (entry up to 15:30). (Same source.)\n- \"Baggage inspection is conducted at the entrance. Bring minimum personal effects. Leaving your baggage in a local\n  locker at a train station or at a hotel is recommended.\" (Same source.)",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > The East Gardens of the Imperial Palace (Imperial Household Agency, JNTO, read 2 Dec 2026)",
+"x": "- JNTO: the gardens offer \"seasonal flowers and original moats, walls, entrance gates and guardhouses built by the\n  Tokugawa shoguns. These wonders are free to enter\". \"The Ote-mon gate ... is a five-minute walk from Otemachi Station\n  on the Chiyoda, Tozai, Marunouchi, Hanzomon and Mita subway lines, and a 15-minute walk from Tokyo Station.\"\n  \"In winter, the plum tree slope brings a pop of color to the stone walls, while in fall the Ninomaru Grove glows in\n  gold and scarlet.\" (Source: JNTO, \"The East Gardens of the Imperial Palace\", https://www.japan.travel/en/spot/1726/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/spot/1726/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tsukiji Outer Market (Tsukiji Outer Market, GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (the market's own site): \"Tsukiji Outer Market is Japan's \"Food Town,\" where one can encounter all kinds of\n  traditional Japanese foods. A mixture of wholesale and retail shops, along with numerous restaurants, line the\n  streets\". \"Please note that the Tokyo Central Wholesale Market where fish auctions take place, originally placed in\n  Tsukiji under the Tokyo Municipal Government, has moved to another area within Tokyo. The shops surrounding the Central\n  Wholesale Market have remained in Tsukiji and are referred to as the Tsukiji Outer Market.\" Notice on the home page:\n  \"In December, Tsukiji Outer Market is especially busy with shoppers buying food for new year's feast. For everyone's\n  safety, we kindly ask visitors to refrain from eating while walking and from touring with large groups.\" (Source:\n  Tsukiji Outer Market, https://www.tsukiji.or.jp/english/ , read 2 Dec 2026)",
+"u": [
+"https://www.tsukiji.or.jp/english/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tsukiji Outer Market (Tsukiji Outer Market, GO TOKYO, read 2 Dec 2026)",
+"x": "- Hours (the market's own \"Hints for Shopping\"): \"When and what time of the day is the best to visit the Market? 9:00a.m.\n  – 2:00p.m. Many shops are closed on Sundays and on some Wednesdays\". \"Some of the people working here can speak\n  English. Drop in at the Information \"Plat Tsukiji\" for English language assistance.\" (Source: Tsukiji Outer Market,\n  https://www.tsukiji.or.jp/english/shopping/ , read 2 Dec 2026)\n- Calendar: the market's calendar page (headed \"Tokyo Central Wholesale Market Calender\") marks these December 2026 days\n  as \"Regular closing day\": 2, 6, 9, 13, 16, 20, 23 and 31 December; 27 December (a Sunday) is marked \"Temporary opning\n  day\" [sic]. Read from the page's day markings. (Source: Tsukiji Outer Market, https://www.tsukiji.or.jp/english/calendar/\n  , read 2 Dec 2026)",
+"u": [
+"https://www.tsukiji.or.jp/english/shopping/",
+"https://www.tsukiji.or.jp/english/calendar/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tsukiji Outer Market (Tsukiji Outer Market, GO TOKYO, read 2 Dec 2026)",
+"x": "- GO TOKYO: \"It's home to around 460 shops. You can have fresh sushi for breakfast or buy souvenirs such as seafood,\n  seasonings, kitchen utensils, and tableware.\" \"It's best to visit Tsukiji Outer Market between 9:00 and 13:00, when\n  it's most lively. Most stores close before evening. The market is closed on Wednesdays, Sundays, and national\n  holidays, so many shops are closed on those days as well.\" \"most stores in Tsukiji Outer Market are cash only. It's\n  best to prepare lots of cash in advance when you visit.\" \"Tsukiji Outer Market doesn't allow visitors to eat while\n  walking, so please eat your purchases in designated areas, such as in front of the store where you bought them.\"\n  \"Throw garbage away at garbage cans in the stores.\" \"it's best to visit in small groups.\" (Source: GO TOKYO, \"Tsukiji\n  Outer Market\", https://www.gotokyo.org/en/spot/65/index.html , page updated 20 Aug 2026, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/65/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Tsukiji Outer Market (Tsukiji Outer Market, GO TOKYO, read 2 Dec 2026)",
+"x": "- The two disagree on the best hours (market: 9:00 to 14:00; GO TOKYO: 9:00 to 13:00) and on closing days (market:\n  \"Many shops are closed on Sundays and on some Wednesdays\", with its calendar; GO TOKYO: closed \"on Wednesdays, Sundays,\n  and national holidays\"). Shops set their own hours (\"*Varies by shop\" on GO TOKYO). Check the market calendar.\n- Access (market): \"Toei Oedo Line Tsukijishijo Sta. on 1-minute walk\"; \"Tokyo Metro Hibiya Line Tsukiji Sta. on\n  1-minute walk\"; Toei Asakusa Line and Tokyo Metro Hibiya Line Higashi-ginza Sta., 3-minute walk. GO TOKYO: Tsukijishijo\n  Station exit A1, 1 minute; Tsukiji Station exits 1 and 2, 1 minute; \"within walking distance of Ginza\". (Sources:\n  Tsukiji Outer Market, https://www.tsukiji.or.jp/english/access/ ; GO TOKYO, URL above; read 2 Dec 2026)",
+"u": [
+"https://www.tsukiji.or.jp/english/access/"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Akihabara (GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"Beginning its existence as a center of postwar black-market activity, Akihabara later became\n  the showcase of Japanese tech, jam-packed with shops selling all kinds of electronics and IT to the world. More\n  recently, it has also become the cultural home to the diehard fans of gaming, manga and anime—the otaku.\" \"Many stores\n  offer duty-free shopping\". \"The streets can become crowded on weekends if groups of cosplayers arrive\". Capsule toys\n  and themed cafes are named among things to do.",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Akihabara (GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (GO TOKYO): \"You can get to Akihabara Station easily on the JR Yamanote Line, Keihin-Tohoku Line, Sobu Line,\n  Tokyo Metro's Hibiya Line, or via the Tsukuba Express.\" From Tokyo Station \"Four minutes on the JR Yamanote Line\";\n  from Shinjuku Station \"18 minutes on the JR Sobu Line\". (Source: GO TOKYO, \"A guide to Akihabara - Japan's pop culture\n  paradise\", https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html , page updated 19 Dec 2025, read\n  2 Dec 2026)\n- A district, not a single sight: no area-wide hours; shops set their own.",
+"u": [
+"https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Ginza (GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"Built on the site of a silver coin mint dating back to the Edo era (1603-1867), Ginza is an\n  area steeped in history with an air of self-assured elegance. Its main street houses some of Tokyo's original\n  department stores\". \"The grand house of the traditional Japanese performing art of kabuki— Kabukiza —hosts numerous\n  performances throughout the year\".\n- Car-free main street (GO TOKYO): \"Ginza's main street becomes a pedestrian paradise on weekends and national holidays\n  as the bumper-to-bumper weekday traffic is banned from the main thoroughfare\" (\"from noon till six pm from April to\n  September, and from noon till five pm from October to March\").",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Ginza (GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (GO TOKYO): \"You can get to Ginza Station on the Tokyo Metro's Ginza Line, Marunouchi Line and Hibiya Line.\n  Ginza-Itchome Station on the Yurakucho Line and Higashi-Ginza Station on the Hibiya Line and Toei Asakusa Line will\n  also get you close. You can walk to the Ginza area in five minutes from JR Yurakucho Station, and in around 15 minutes\n  from Tokyo Station.\" (Source: GO TOKYO, \"A guide to Ginza - Tokyo's most glamorous shopping district\",\n  https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html , page updated 27 Mar 2026, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+]
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Odaiba (GO TOKYO, read 2 Dec 2026)",
+"x": "- What it is (GO TOKYO): \"An ultramodern area on Tokyo Bay, the Odaiba district is your go-to place for pleasure\n  cruising, shopping and general seaside fun.\" \"Set aside a full day for maximum enjoyment.\" The National Museum of\n  Emerging Science and Innovation (\"known as Miraikan\") is there. \"The Rainbow Bridge arches over Tokyo Bay, linking\n  Odaiba with the rest of Tokyo.\" \"You can also walk the bridge, but expect it to take a good 30 minutes.\" Odaiba's\n  replica of the Statue of Liberty stands in front of the bridge.",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Odaiba (GO TOKYO, read 2 Dec 2026)",
+"x": "- Tokyo Aqua Symphony (GO TOKYO): \"which opened at Odaiba Seaside Park in March 2026, is an outdoor fountain show set\n  against the backdrop of Tokyo Bay\"; \"can be enjoyed free of charge every day\"; \"No admission ticket or reservation is\n  required, and the venue is conveniently located just a 3-minute walk from Daiba Station on the Yurikamome Line.\" Show\n  times are on its own site (not read).",
+"u": []
+},
+{
+"t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources > Odaiba (GO TOKYO, read 2 Dec 2026)",
+"x": "- Access (GO TOKYO): \"You can reach Odaiba on the Yurikamome and Rinkai lines, or by water bus from Hinode Pier and other\n  waterfront locations.\" From Tokyo Station: JR Yamanote Line to Shimbashi, then the Yurikamome Line to\n  Odaiba-Kaihinkoen Station (\"around 30 minutes\"). From Shinjuku: the JR Saikyo Line direct to Tokyo Teleport Station\n  (\"22 minutes\"). Water buses run from the pier at Odaiba Marine Park to Hinode Pier or Asakusa. (Source: GO TOKYO, \"A\n  guide to Odaiba - Tokyo's entertainment island\",\n  https://www.gotokyo.org/en/destinations/southern-tokyo/odaiba/index.html , page updated 1 Sep 2026, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/destinations/southern-tokyo/odaiba/index.html"
 ]
 },
 {
