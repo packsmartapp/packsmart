@@ -54,6 +54,10 @@ PAGES = [
     ("osaka-to-hiroshima", "hiroshima", "Hiroshima", "Car rental at the Hiroshima end",
      "The Shinkansen is the quick way between the two cities; a car is for the coast and hills once you are there.",
      "Pick up in Hiroshima as you head out of town."),
+    # 2 Dec 2026 (w130): Fukui is served (the widget lists "Fukui Railway Station"); the snow line is the museum's own advice
+    ("fukui-dinosaur-museum", "fukui", "Fukui", "Car rental for the Dinosaur Museum and the Fukui coast",
+     "The museum, Eiheiji and the Tojinbo cliffs are each a train and a bus apart; with your own car you can link them in a day.",
+     "Pick up in Fukui, where the Shinkansen stops. The museum says the area has snow in winter and drivers need studless winter tyres."),
     ("osaka-to-fukuoka", "fukuoka", "Fukuoka", "Car rental at the Fukuoka end",
      "The Shinkansen is the quick way to Kyushu; a car is for the onsen towns and coast once you are there.",
      "Pick up in Fukuoka as you head out of town."),

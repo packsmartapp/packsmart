@@ -18,7 +18,8 @@ stone walls at dawn, quiet colours, Aso behind, kind "castle-dawn") and w115 (Ja
 entrance with a lit shoji, a noren curtain and shoes left neatly on the floor, kind "genkan") and w122 (Mt Fuji day trips, 2 Dec 2026:
 Mt Fuji with its snow cap over a lake at dawn, a pale sun, pines on the shore and the mountain's reflection, kind "fuji-lake") and
 w123 (Nagoya Station, 2 Dec 2026: Nagoya Castle's keep with its green roofs and the two golden shachihoko at dusk, kind
-"nagoya-castle-dusk").
+"nagoya-castle-dusk") and w130 (Fukui Dinosaur Museum, 2 Dec 2026: a dinosaur skeleton under the museum's silver
+egg-shaped dome at dusk, snowy mountains behind, kind "dino-dome").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -577,10 +578,60 @@ def _nagoya_castle_dusk():
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#1f2252"/>' + glow + star + moon + base + keep + gable + ridge + fish + trees + wall)
 
 
+def _dino_dome():
+    # Fukui Dinosaur Museum at dusk (w130, 2 Dec 2026): the museum's silver egg-shaped dome (the official page calls it
+    # "the shining silver dome") with a dinosaur skeleton standing under it, the warm light of the halls inside, snowy
+    # mountains behind and the dark forest of the park at its foot. Dome and skeleton stay centred; the sky, the
+    # mountains and the trees run past both edges.
+    defs = ('<defs><linearGradient id="psDinoSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#1f2252" stop-opacity="0"/><stop offset=".35" stop-color="#1f2252"/>'
+            '<stop offset=".7" stop-color="#3a3670"/><stop offset=".9" stop-color="#8a6a8e"/><stop offset="1" stop-color="#d99a86"/></linearGradient>'
+            '<linearGradient id="psDinoDome" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#f4f6fc"/><stop offset=".45" stop-color="#c9cfe6"/><stop offset="1" stop-color="#7f88b4"/></linearGradient>'
+            '<radialGradient id="psDinoGlow" cx=".5" cy=".85" r=".6">'
+            '<stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psDinoSky)"/>'
+    stars = "".join('<circle cx="%d" cy="%d" r="1.3" fill="#fff" opacity=".55"/>' % (x, y) for x, y in ((90, 24), (200, 50), (330, 18), (690, 30), (800, 56), (900, 22), (40, 70), (960, 74)))
+    moon = '<circle cx="190" cy="40" r="11" fill="#fff3c4" opacity=".85"/><circle cx="195" cy="36" r="10" fill="#1f2252"/>'
+    far = ('<path d="M-600 128 L-420 70 L-300 104 L-160 52 L-40 98 L60 64 L170 106 L250 80 L330 118 L670 118 L740 76 L830 104 '
+           'L930 58 L1050 100 L1160 66 L1300 108 L1450 60 L1600 100 L1800 80 V170 H-600Z" fill="#3b4278"/>')
+    caps = ('<path d="M-160 52 L-128 70 L-150 66 L-176 72Z M60 64 L84 80 L62 76 L40 82Z M250 80 L270 92 L252 90 L234 94Z '
+            'M740 76 L760 90 L742 88 L722 92Z M930 58 L956 76 L932 72 L908 78Z M1160 66 L1184 82 L1162 78 L1140 84Z" fill="#e9edf8" opacity=".9"/>')
+    near = '<path d="M-600 150 Q-300 128 0 142 Q200 132 320 150 L680 150 Q820 132 1000 144 Q1300 128 1800 150 V200 H-600Z" fill="#263058"/>'
+    # the dome: an egg, a little higher at the back, sitting on a low plinth
+    egg = 'M300 166 C300 96 380 40 492 36 C610 32 700 92 700 166Z'
+    dome = ('<path d="%s" fill="url(#psDinoDome)"/>' % egg
+            + '<path d="%s" fill="url(#psDinoGlow)"/>' % egg
+            + "".join('<path d="M%d 166 Q%d %d %d %d" fill="none" stroke="#9aa3c8" stroke-width="1.2" opacity=".55"/>' % (x0, cx, cy, x1, y1)
+                      for x0, cx, cy, x1, y1 in ((340, 360, 80, 470, 40), (400, 420, 70, 500, 36), (600, 590, 66, 520, 37), (660, 650, 84, 560, 40)))
+            + '<path d="M336 112 Q492 92 664 112" fill="none" stroke="#9aa3c8" stroke-width="1.2" opacity=".5"/>'
+            + '<path d="M318 140 Q500 124 684 140" fill="none" stroke="#9aa3c8" stroke-width="1.2" opacity=".5"/>'
+            + '<path d="M352 84 Q400 52 470 44" fill="none" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>'
+            + '<rect x="280" y="164" width="440" height="10" rx="2" fill="#5a6290"/>'
+            + "".join('<rect x="%d" y="153" width="18" height="11" fill="#ffd98a" opacity=".8"/>' % x for x in (452, 476, 500, 524)))
+    # the skeleton: a big theropod walking left, dark against the silver: skull, spine, ribs, arms, two legs, a long tail
+    bone = 'stroke="#1b1f3a" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    skel = ('<path d="M350 92 L384 86 L392 96 L380 108 L356 106 Z" fill="#1b1f3a"/>'                  # skull
+            '<path d="M356 106 L384 108" stroke="#1b1f3a" stroke-width="3" stroke-linecap="round"/>'  # lower jaw
+            '<circle cx="378" cy="94" r="3" fill="#c9cfe6"/>'                                          # eye socket
+            '<path d="M390 98 Q410 96 420 104 Q470 94 520 100 Q580 104 630 124 Q660 136 688 158" %s stroke-width="5"/>' % bone
+            + "".join('<path d="M%d %d Q%d %d %d %d" %s stroke-width="2.6"/>' % (x, 100 + (x - 430) // 25, x - 4, 122, x + 2, 136 - abs(x - 470) // 6, bone)
+                      for x in range(430, 516, 12))
+            + '<path d="M432 110 L440 124 L434 132" %s stroke-width="3"/>' % bone                    # small arm
+            + '<path d="M520 104 L506 132 L520 156 L506 164 M500 164 L516 164" %s stroke-width="5"/>' % bone     # front leg
+            + '<path d="M548 108 L560 136 L548 158 L560 164 M542 164 L566 164" %s stroke-width="5"/>' % bone    # back leg
+            + "".join('<circle cx="%d" cy="%d" r="2.2" fill="#1b1f3a"/>' % (x, y) for x, y in ((612, 116), (636, 126), (658, 138), (676, 150))))
+    trees = "".join('<path d="M%d %d L%d %d L%d %d Z" fill="#1c2a3a"/>' % (x - w, 176, x, 176 - h, x + w, 176) for x, w, h in (
+        (-120, 16, 40), (-60, 14, 32), (0, 18, 44), (60, 14, 34), (120, 16, 40), (180, 12, 30), (236, 14, 36),
+        (764, 14, 36), (820, 12, 30), (880, 16, 40), (940, 14, 34), (1000, 18, 44), (1060, 14, 32), (1120, 16, 40)))
+    ground = '<rect x="-600" y="172" width="2400" height="40" fill="#1a1d42"/><path d="M-600 180 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".35"/>'
+    return defs + sky + stars + moon + far + caps + near + dome + skel + trees + ground
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

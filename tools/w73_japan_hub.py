@@ -45,7 +45,10 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                               "Mt Fuji day trips", "How do I get from Shinjuku to Kawaguchiko by bus?")],
                   # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
                   "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
-                                              "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?")],
+                                              "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?"),
+                                             # Fukui Dinosaur Museum (w130, 2 Dec 2026): a day trip by Shinkansen from Kanazawa, after Shirakawa-go
+                                             ("dinosaur", "恐竜博物館", "From Kanazawa, about 2 h by train and bus", "fukui-dinosaur-museum",
+                                              "Fukui Dinosaur Museum", "Do I need to book tickets for the Fukui Dinosaur Museum?")],
                   # Hakuba (w112, 1 Dec 2026): a ski valley in Central Japan, reached from Tokyo via Nagano; after the Takayama card
                   "takayama-station-guide": [("hakuba", "白馬", "From Tokyo, from 2 h 50 via Nagano", "hakuba",
                                               "Hakuba", "How do I get from Tokyo to Hakuba?")]}
@@ -883,6 +886,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                               "checked": "1 DEC<br>2026", "top": "夜</span> · Night out", "stub": "横丁</span> · ALLEYS", "note": "Bars, skewers<br>Rules, cash", "ask": "Golden Gai"},
                  "shirakawago": {"name": "Shirakawa-go", "blurb": "The thatched gassho village: the buses from Kanazawa and Takayama (book ahead), the village's rules, what to see and the 2027 light-up.",
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
+                 "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
+                              "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
                  "hakuba": {"name": "Hakuba", "blurb": "The ski valley in the Northern Alps: the Shinkansen and bus from Tokyo, the shuttle buses, the All-Mountain Pass and the official snow safety rules.",
                             "checked": "1 DEC<br>2026", "top": "リフト券</span> · Lift ticket", "stub": "雪山</span> · SNOW", "note": "Buses, passes<br>Snow safety", "ask": "Hakuba"},
                  "fuji": {"name": "Mt Fuji day trips", "blurb": "The bus and trains from Shinjuku, Fuji-Q Highland's winter closed days, Lake Kawaguchi, the Chureito Pagoda, Gotemba and Fuji Safari Park.",

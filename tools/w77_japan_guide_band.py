@@ -68,7 +68,8 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "dazaifu": ("太宰府", "Dazaifu", "beyond"),   # 1 Dec 2026 (w113)
     "kumamoto": ("熊本", "Kumamoto", "beyond"),   # 2 Dec 2026 (w114)
     "japan-etiquette": ("日本のマナー", "Japanese etiquette", "trip"),   # 2 Dec 2026 (w115)
-    "mt-fuji-day-trip": ("富士山", "Mt Fuji day trips", "central"),   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)
+    "mt-fuji-day-trip": ("富士山", "Mt Fuji day trips", "central"),
+    "fukui-dinosaur-museum": ("福井県立恐竜博物館", "Fukui Dinosaur Museum", "central"),   # 2 Dec 2026 (w130): on the hub after the Shirakawa-go card, under Stations (Kanazawa)   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)
     "japan-travel-medical-insurance": ("日本の旅行医療保険", "Travel medical insurance for Japan", "trip"),   # 2 Dec 2026 (w90, published)
 }
 # pages that load Packy but have no section tiles to put the "Ask Packy" box after: the band only, no box

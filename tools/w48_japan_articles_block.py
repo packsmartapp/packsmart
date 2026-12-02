@@ -147,6 +147,9 @@ ARTICLES = {
     # 2 Dec 2026 (w122): Mt Fuji day trips; the card sits after the bus and the trains from Shinjuku, before Fuji-Q Highland
     "mt-fuji-day-trip": ("mt-fuji", ["shinjuku", "tokyo"], "Going to Mt Fuji? Get the guides on your phone.", SUB_NEXT,
                          "before", '<h2 id="fujiq">'),
+    # 2 Dec 2026 (w130): Fukui Dinosaur Museum day trip; the card sits after getting there and the sample day, before winter
+    "fukui-dinosaur-museum": ("fukui-dinosaur", ["kanazawa", "kyoto"], "Going to the Dinosaur Museum? Get the guides on your phone.", SUB_NEXT,
+                              "before", '<h2 id="winter">'),
 }
 
 CSS = """<style id="pga-css">

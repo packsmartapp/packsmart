@@ -15,6 +15,8 @@ Built from the Hakata Station generator (w98): same template, partner-block help
 (flex column, .panels, bottom .tabs, .sheet via openInfo, storage prefix "knz" as w44 expects).
 
 Since w112 (1 Dec 2026) the Tokyo trains section has a "Going on to Hakuba?" line linking our Hakuba guide (/blog/hakuba).
+Since w130 (2 Dec 2026) the "Next stop" section ends with a link to the Fukui Dinosaur Museum day trip (marker ps-fukui-link,
+/blog/fukui-dinosaur-museum, which w130 builds right after w123).
 
 Run from the repo root:  python3 tools/w109_kanazawa_station_page.py   (in the chain right after w108)
 Then, as for the other guides: w44, w45, w46, w47, w48, w49, w55, w56, w59 (Travel Essentials card), w64, w65, w66,
@@ -862,6 +864,7 @@ SHIRAKAWA = """<h2 id="shirakawa-go">Next stop: Shirakawa-go by bus</h2>
 <li><strong>Winter light-up 2027:</strong> 11, 17, 24 and 31 January 2027, by advance reservation only. There are no regular buses back after it.</li>
 </ul>
 <p>The full timetable, the village&rsquo;s rules, what to see and the light-up are in our <a href="/blog/shirakawa-go?src=art_kanazawa">Shirakawa-go guide</a>.</p>
+<p id="ps-fukui-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Another day trip: the <a href="/blog/fukui-dinosaur-museum?src=art_kanazawa" style="color:#00C9A7;text-decoration:underline;">Fukui Dinosaur Museum</a> is about two hours from Kanazawa by Shinkansen, a local train and a bus. Its tickets are for a set date and time, so book ahead; our guide has the trains, the bus and the winter closed days.</p>
 """ + sources(["nohi", "vkto", "vktic"], "")
 
 SAVE_BOX = """<div class="ps-about" id="save-offline">

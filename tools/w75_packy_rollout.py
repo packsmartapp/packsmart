@@ -68,7 +68,8 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/dazaifu.html": ("japan", "fukuoka", ' data-starters="dazaifu"'),   # 1 Dec 2026 (w113)
     "blog/kumamoto.html": ("japan", "fukuoka", ' data-starters="kumamoto"'),   # 2 Dec 2026 (w114)
     "blog/japan-etiquette.html": ("japan", "japan", ' data-starters="etiquette"'),   # 2 Dec 2026 (w115)
-    "blog/mt-fuji-day-trip.html": ("japan", "japan", ' data-starters="fuji"'),   # 2 Dec 2026 (w122): no Pocket Guide of its own, so the Japan topic (as Hakuba)
+    "blog/mt-fuji-day-trip.html": ("japan", "japan", ' data-starters="fuji"'),
+    "blog/fukui-dinosaur-museum.html": ("japan", "kanazawa", ' data-starters="dinosaur"'),   # 2 Dec 2026 (w130): the Kanazawa topic (as Shirakawa-go)   # 2 Dec 2026 (w122): no Pocket Guide of its own, so the Japan topic (as Hakuba)
 }
 
 import glob, re
