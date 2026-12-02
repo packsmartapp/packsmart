@@ -309,13 +309,18 @@ function offerFor(q, prev, topic) {
     if (o.gyg) {
       const place = TOUR_PLACES.find(p => t.includes(p)) || ({ hokkaido: 'sapporo', tokyo: 'tokyo', kansai: 'kyoto' })[region] || 'japan';
       const Place = place.charAt(0).toUpperCase() + place.slice(1);
+      // the two tours partners, 50/50 per answer (owner, 2 Dec 2026: Viator joined directly, D63), each with a tag per
+      // place so its own report shows which places book: GetYourGuide cmp=ps-packy-<tag>, Viator campaign=packy-<tag>
+      const tours = (q, tag) => Math.random() < 0.5
+        ? 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(q) + '&partner_id=D7IXONS&cmp=ps-packy-' + tag
+        : 'https://www.viator.com/searchResults/all?text=' + encodeURIComponent(q) + '&pid=P00334585&mcid=42383&medium=link&campaign=packy-' + tag;
       if (attr) {   // that attraction's tickets (2 Dec 2026)
         label = 'Compare ' + attr[2] + ' tickets';
-        url = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(attr[1]) + '&partner_id=D7IXONS&cmp=ps-packy-' + attr[3];
+        url = tours(attr[1], attr[3]);
       } else if (o.id === 'sights') {   // tours and sight tickets in the place (2 Dec 2026)
         if (place === 'japan') continue;   // no place named: no button
         label = 'Compare tours and tickets in ' + Place;
-        url = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(place) + '&partner_id=D7IXONS&cmp=ps-packy-' + place;
+        url = tours(place, place);
       } else {
       const what = /ski/.test(t) ? ' ski' : (/day trip/.test(t) ? ' day trip' : ' tours');
       label = 'Compare ' + (what === ' ski' ? 'ski tours and lessons' : 'guided' + what + 's').replace('tourss', 'tours') + ' from ' + Place;

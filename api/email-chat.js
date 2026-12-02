@@ -38,7 +38,7 @@ const LIVE = 'https://www.packsmartapp.com';
 const PREVIEW = /^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$/;
 // D59 (owner, 30 Nov 2026): no outbound links except our own pages and affiliate partners, in the email too; any other
 // link in an answer (an official "Source:") is shown as its plain name. Same partner list as public/packy.js.
-const LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com)(\/|$)/i;
+const LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com|www\.viator\.com)(\/|$)/i;
 const OWN = /^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i;
 function md(t, SITE) {   // the same small Markdown Packy uses: **bold**, [links](url), "- " lists
   let h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (m, x, u) => {

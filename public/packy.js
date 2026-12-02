@@ -152,7 +152,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // no outbound links except our own pages and affiliate partners (owner, 30 Nov 2026; tools/w97_no_outbound_links.py):
   // an answer's link to an official source shows as its name, in plain text
-  var LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com)(\/|$)/i;
+  var LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com|www\.viator\.com)(\/|$)/i;
   function linkable(u) { return /^\/(?!\/)/.test(u) ? 'own' : /^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i.test(u) ? 'own' : LINK_PARTNER.test(u) ? 'partner' : ''; }
   function fmt(t) {
     var h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, function (m, x, u) {
@@ -460,7 +460,7 @@
 
   // "Continue this chat with Packy" from the email: the chat is in the link after #packy= (compressed), never on a server
   // a booking button or guide link from the email link: our own pages, or the partner hosts Packy uses (never any other site)
-  var PARTNER_HOST = /^https:\/\/([a-z0-9]+\.tpx\.li|tpx\.li|www\.getyourguide\.com|www\.japan-bullettrain\.com|www\.safetywing\.com)\//;
+  var PARTNER_HOST = /^https:\/\/([a-z0-9]+\.tpx\.li|tpx\.li|[a-z0-9]+\.tpo\.lu|www\.getyourguide\.com|www\.viator\.com|www\.japan-bullettrain\.com|www\.safetywing\.com)\//;   // 2 Dec 2026: + tpo.lu (Sub ID links) and Viator
   function linkOk(x, offer) {
     if (!Array.isArray(x) || typeof x[0] !== 'string' || typeof x[1] !== 'string') return null;
     var site = /^\/[a-z0-9\/#-]*$/i.test(x[1]), ext = offer && PARTNER_HOST.test(x[1]);

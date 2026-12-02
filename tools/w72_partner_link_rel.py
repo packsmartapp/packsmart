@@ -24,7 +24,7 @@ PUB = os.path.join(ROOT, "public")
 # keep in step with PARTNER_HOSTS in tools/w67_disclosure_partners.py
 PARTNER_HOSTS = re.compile(r"tpx\.li|tpo\.lu|tp\.media|safetywing|getyourguide|klook|welcomepickups|discovercars|airalo|yesim|"
                            r"tiqets|radicalstorage|sakuramobile|bullettrain|trip\.com|12go|book\.packsmartapp|economybookings|"
-                           r"kiwitaxi|saily|aviasales|kiwi\.com|tripadvisor|arigatojapan")
+                           r"kiwitaxi|saily|aviasales|kiwi\.com|tripadvisor|arigatojapan|viator\.com")
 A_TAG = re.compile(r"<a\b[^>]*>", re.I)
 HREF = re.compile(r'\bhref="(https?://[^"/]+)')
 REL = re.compile(r'\brel="([^"]*)"')

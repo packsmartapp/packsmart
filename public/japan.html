@@ -574,7 +574,7 @@ html,body{overflow-x:clip}
 var f=document.getElementById('askForm'),q=document.getElementById('askQ'),b=document.getElementById('askBtn'),out=document.getElementById('askOut');
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 // no outbound links except our own pages and affiliate partners (owner, 30 Nov 2026; tools/w97_no_outbound_links.py)
-var LINK_PARTNER=/^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com)(\/|$)/i;
+var LINK_PARTNER=/^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com|www\.viator\.com)(\/|$)/i;
 function linkable(u){return /^\/(?!\/)/.test(u)?'own':/^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i.test(u)?'own':LINK_PARTNER.test(u)?'partner':'';}
 function fmt(t){
   var h=esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g,function(m,x,u){var k=linkable(u);if(!k)return x;return '<a href="'+u+'"'+(k==='partner'?' target="_blank" rel="nofollow noopener sponsored"':'')+'>'+x+'</a>';});
@@ -873,7 +873,7 @@ document.getElementById('menuBtn').addEventListener('click', function() {
   document.addEventListener('pointerdown',function(e){eng(e.target.closest&&e.target.closest('[data-ps-placement]'));},true);
 })();
 </script>
-<script src="/packy.js?v=81b99226ed" data-country="japan" data-topic="japan" defer></script>
+<script src="/packy.js?v=a2dedd9fc5" data-country="japan" data-topic="japan" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
