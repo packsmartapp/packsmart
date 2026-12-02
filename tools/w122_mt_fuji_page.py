@@ -860,7 +860,7 @@ BODY = "\n\n".join([
     WHICH,
     GYG_BOX,
     GYG_PICKS_ROW,
-    ar_row("arigato-mt-fuji-day-trip", "Guided food day trips from Tokyo", [("Fujinomiya by bullet train (meets near Tokyo Station)", "mt-fuji-food-tour"), ("Yamanashi wine country (meets in Shibuya)", "wine-country-day-tour")]),
+    ar_row("arigato-mt-fuji-day-trip", "Guided food day trips from Tokyo", [("Fujinomiya by bullet train (meets near Tokyo Station)", "mt-fuji-food-tour"), ("Yamanashi wine country, a premium full day (meets in Shibuya)", "wine-country-day-tour")]),
     BUS,
     TRAIN,
     FUJIQ,
