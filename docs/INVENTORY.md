@@ -175,9 +175,10 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w123_nagoya_station_page.py` | w123: new page /blog/nagoya-station-guide + offline /nagoya-pocket (2 Dec 2026). Nagoya Station (JR Central, the Tokaido |
 | `w124_winter_tour_rows.py` | w124: winter tour searches (owner, 2 Dec 2026, after the tours partner's advice that the Sapporo Snow Festival and |
 | `w125_car_rental_boxes.py` | w125: the car rental box on 11 newer Japan pages that had none (owner, 2 Dec 2026, after an audit: only Mt Fuji and |
-| `w126_more_transfer_boxes.py` | w126: airport transfer boxes on five more Japan pages (owner, 2 Dec 2026, after the audit: "also taxi wherever missing"; |
+| `w126_more_transfer_boxes.py` | w126: airport transfer boxes on six more Japan pages (owner, 2 Dec 2026, after the audit: "also taxi wherever missing"; |
 | `w127_nagoya_section_rows.py` | w127: tours at the end of three sights sections of the Nagoya Station guide (owner, 2 Dec 2026: "don't we have |
 | `w128_social_links.py` | w128: PackSmart's own social profiles across the site (owner, 2 Dec 2026: "Here are my social links, applicable |
+| `w129_pocket_guides_page.py` | w129: the /pocket-guides page, every Pocket Guide in one list (owner, 2 Dec 2026: the hub's "See all 16 pocket guides" |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -190,7 +191,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (15):** `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`
+**Top-level pages (16):** `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`
 
 **Pocket Guides (16):** `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
