@@ -516,7 +516,7 @@ INTRO_WHAT = """<p>&ldquo;Hakuba Valley&rdquo; is the name for the area at the f
 FROM_TOKYO = """<h2 id="from-tokyo">Getting there from Tokyo</h2>
 <p>JNTO: &ldquo;From Tokyo, the fastest and simplest option is the Shinkansen from Tokyo Station to Nagano, then transferring to a bus at Nagano Station.&rdquo; The Hakuba Valley Promotion Board&rsquo;s fastest times (&ldquo;in as little as&rdquo;): <strong>2 h 50</strong> by Hokuriku Shinkansen and express bus, <strong>3 h 40</strong> by the limited express Azusa from Shinjuku. The direct highway bus from Busta Shinjuku takes about <strong>5 h 13</strong>.</p>
 <h3>1. The Shinkansen from Tokyo to Nagano</h3>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Train</th><th>Tokyo</th><th>Nagano</th></tr></thead>
 <tbody>
 <tr><td>Kagayaki 501 (first)</td><td>6:16</td><td>7:36</td></tr>
@@ -547,7 +547,7 @@ FROM_TOKYO = """<h2 id="from-tokyo">Getting there from Tokyo</h2>
 </ul>
 """ + sources(["alpico"], "Alpico&rsquo;s winter timetable is dated 31 October 2026; check it again before you go.") + """
 <h3>3. The direct highway bus from Busta Shinjuku</h3>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Busta Shinjuku</th><th>Happo Bus Terminal</th><th>Runs</th></tr></thead>
 <tbody>
 <tr><td>7:35</td><td>12:48</td><td>19 Dec to 31 Mar</td></tr>
@@ -557,7 +557,7 @@ FROM_TOKYO = """<h2 id="from-tokyo">Getting there from Tokyo</h2>
 <tr><td>17:05</td><td>22:18</td><td>19 Dec to 7 Mar</td></tr>
 <tr><td>23:05 (night bus)</td><td>5:50</td><td>4 Dec to 30 Mar</td></tr>
 </tbody></table>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Happo Bus Terminal</th><th>Busta Shinjuku</th><th>Runs</th></tr></thead>
 <tbody>
 <tr><td>7:00</td><td>12:13</td><td>6 Dec to 7 Mar</td></tr>
@@ -644,7 +644,7 @@ AROUND = """<h2 id="around">Getting around: the Hakuba Valley shuttle buses</h2>
 PASSES = """<h2 id="passes">Lift passes and the ten resorts</h2>
 """ + FIG_LIFT + """
 <p>The <strong>Hakuba Valley All-Mountain Pass</strong> covers all ten resorts: &ldquo;Can be used at multiple resorts on the same day.&rdquo; 2026&ndash;27 prices in yen, tax included:</p>
-<table class="ps-tt" style="max-width:560px;">
+<table class="ps-tt checklist-table" style="max-width:560px;">
 <thead><tr><th>Days</th><th>Adult (13+)</th><th>Child (6&ndash;12)</th><th>Use within</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>11,100</td><td>6,400</td><td>The day</td></tr>
@@ -667,7 +667,7 @@ PASSES = """<h2 id="passes">Lift passes and the ten resorts</h2>
 <li><strong>Epic Pass</strong> holders get &ldquo;five consecutive complimentary days with no blackout dates&rdquo; at the ten resorts.</li>
 </ul>
 <h3>The ten resorts</h3>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Resort</th><th>Longest run</th><th>Highest point</th><th>Lowest point</th></tr></thead>
 <tbody>
 <tr><td><strong>Hakuba Happo-One</strong></td><td>8,000 m</td><td>1,831 m</td><td>760 m</td></tr>
@@ -724,7 +724,7 @@ SAFETY = """<h2 id="safety">Snow and mountain safety: the official rules</h2>
 
 WEATHER = """<h2 id="weather">Winter weather, snow and roads</h2>
 <p>The Japan Meteorological Agency&rsquo;s averages (1991 to 2020) for its Hakuba station, on the valley floor at 703 m:</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Month</th><th>Average</th><th>Daily low</th><th>Daily high</th><th>Snowfall</th></tr></thead>
 <tbody>
 <tr><td><strong>December</strong></td><td>&minus;0.1 &deg;C</td><td>&minus;4.0 &deg;C</td><td>4.5 &deg;C</td><td>130 cm</td></tr>

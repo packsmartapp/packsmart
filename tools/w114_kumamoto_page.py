@@ -510,7 +510,7 @@ QUICK = """<div class="ps-card" id="quick">
 
 SHINKANSEN = """<h2 id="shinkansen">Hakata to Kumamoto by Shinkansen</h2>
 <p>The Kyushu Shinkansen runs south from Hakata to Kumamoto and Kagoshima-Chuo. Three train types stop at Kumamoto: <strong>Mizuho</strong>, <strong>Sakura</strong> and <strong>Tsubame</strong>. The times below were read from JR Kyushu&rsquo;s timetables for one day, <strong>Wednesday 2 December 2026</strong>; JR Kyushu says the timetable &ldquo;changes date at 4 a.m.&rdquo; and times may differ at weekends, on holidays and on some dates.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Train</th><th>Hakata to Kumamoto</th><th>Trains that day</th><th>Japan Rail Pass</th></tr></thead>
 <tbody>
 <tr><td><strong>Mizuho</strong> (fewest stops)</td><td>32 to 36 min</td><td>8</td><td>Only with the extra ticket</td></tr>

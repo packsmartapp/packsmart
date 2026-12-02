@@ -35,19 +35,19 @@ PAGES = [
      "In winter, mountain roads can be snowy: ask for winter tyres when you book."),
     ("takayama-station-guide", "nagoya", "Nagoya", "Car rental for the Hida mountains",
      "Mountain villages and onsen around Takayama are easier with your own car.",
-     "The widget starts at Nagoya, where the Hida line begins; you can search other pick-up places. In winter, ask for winter tyres."),
+     "Pick up in Nagoya, where the Hida line begins, or search another pick-up place. In winter, ask for winter tyres."),
     ("hakuba", "nagano", "Nagano", "Car rental for Hakuba and the Northern Alps",
-     "Other ski areas and onsen in the valley are easier to reach on your own timetable.",
-     "The widget starts at Nagano, where the Shinkansen stops. Mountain roads are snowy in winter: ask for winter tyres or chains."),
+     "Other ski areas and onsen in the valley are easier to reach with your own car.",
+     "Pick up in Nagano, where the Shinkansen stops. Mountain roads are snowy in winter: ask for winter tyres or chains."),
     ("shirakawa-go", "kanazawa", "Kanazawa", "Car rental for Shirakawa-go and the mountains",
      "Shirakawa-go and the nearby villages are a long way from any station.",
-     "The widget starts at Kanazawa; you can search other pick-up places. In winter, ask for winter tyres."),
+     "Pick up in Kanazawa, or search another pick-up place. In winter, ask for winter tyres."),
     ("kumamoto", "kumamoto", "Kumamoto", "Car rental for Aso and the Kumamoto countryside",
      "The Aso volcano area and the countryside beyond the city are easier with your own car.",
      "Skip the car in the city centre, where the trams are quicker; collect it as you leave town."),
     ("beppu-hells", "oita", "Oita", "Car rental for Beppu and Oita",
      "The hells are spread across two areas of Beppu, and the onsen towns around it are easier by car.",
-     "The widget starts at Oita, the prefecture&rsquo;s main city next to Beppu; you can search other pick-up places."),
+     "Pick up in Oita, the main city next to Beppu, or search another pick-up place."),
     ("nagasaki-day-trip", "nagasaki", "Nagasaki", "Car rental around Nagasaki",
      "The coast and the countryside around Nagasaki are easier with your own car.",
      "Skip the car in the city centre, where the trams are quicker; collect it as you leave town."),
@@ -90,7 +90,7 @@ def make(page, city, city_words, h2, p1, p2):
     paras = list(re.finditer(r'(<p style="margin: 0 0 10px 0; color: #(?:444|666); font-size: 0.95rem; line-height: 1.7;">)[^<]*(</p>)', b))
     if len(paras) < 2:
         die("car box lines not found")
-    b = b[:paras[0].start()] + paras[0].group(1) + p1 + " With your own car you stop when you like, and the luggage rides with you." + paras[0].group(2) \
+    b = b[:paras[0].start()] + paras[0].group(1) + p1 + " You stop when you like, and the luggage rides with you." + paras[0].group(2) \
         + b[paras[0].end():paras[1].start()] + paras[1].group(1) + p2 + paras[1].group(2) + b[paras[1].end():]
     # one fixed pick-up city: drop the chips row and point the widget at the city (no place slug)
     b, n = re.subn(r'\s*<div class="ps-dc-chips".*?</div>', "", b, count=1, flags=re.S)

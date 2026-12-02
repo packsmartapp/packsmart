@@ -520,7 +520,7 @@ GETTING = """<h2 id="getting-there">Getting there from Tenjin and Hakata</h2>
 
 PASSES = """<h2 id="passes">Passes and tickets</h2>
 <p>Two singles on the train from Tenjin come to 960 yen. The tourism association: the special tickets are &ldquo;not sold in Dazaifu City; buy them at transport counters in Fukuoka city before you come&rdquo;.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Ticket</th><th>What it covers</th><th>Adult / child</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td><strong>Dazaifu Sansaku Ticket</strong></td><td>Return train Tenjin &ndash; Dazaifu, plus one umegae mochi voucher at 16 shops on the approach</td><td>1,040 / 600 yen paper; 1,000 / 580 yen digital</td><td>Paper sold at Fukuoka (Tenjin) only; digital in Nishitetsu&rsquo;s &ldquo;my route&rdquo; app. Valid 2 days.</td></tr>
@@ -536,7 +536,7 @@ PASSES = """<h2 id="passes">Passes and tickets</h2>
 """ + sources(["passes", "citypass", "assoc"])
 
 LAST = """<h2 id="last-trains">First and last trains and buses</h2>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Going back</th><th>Last</th></tr></thead>
 <tbody>
 <tr><td>Train, Dazaifu to Futsukaichi</td><td>23:53</td></tr>
@@ -567,7 +567,7 @@ ARRIVING = """<h2 id="arriving">Arriving: Nishitetsu Dazaifu Station</h2>
 
 TENMANGU = """<h2 id="tenmangu">Dazaifu Tenmangu</h2>
 <p>&ldquo;The shrine grounds are an easy 5-minute walk from Dazaifu Station.&rdquo; Entry is free: &ldquo;You can visit the main sanctuary and stroll the grounds free of charge.&rdquo;</p>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Gates</th><th>Open</th><th>Close</th></tr></thead>
 <tbody>
 <tr><td>December to March</td><td>6:30 (6:00 from the spring equinox)</td><td>18:30</td></tr>
@@ -583,7 +583,7 @@ TENMANGU = """<h2 id="tenmangu">Dazaifu Tenmangu</h2>
 <li><strong>Help in the grounds:</strong> the shrine&rsquo;s information centre, &ldquo;at the right, at the end of the approach&rdquo;, 9:00 to 17:00, with maps, wheelchair loan and &ldquo;free guides by volunteers who completed a one-year training&rdquo;; &ldquo;English is also supported&rdquo;. Five toilets in the grounds, all wheelchair accessible.</li>
 </ul>
 <h3>The shrine&rsquo;s museums</h3>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Museum</th><th>Hours</th><th>Closed</th><th>Adults</th></tr></thead>
 <tbody>
 <tr><td><strong>Treasure Hall</strong> (the Dazaifu Tenmangu Museum)</td><td>9:00 to 16:30, entry by 16:00</td><td>Mondays (open on holidays)</td><td>500 yen (high school and university 200, younger 100)</td></tr>

@@ -454,7 +454,7 @@ INTRO_WHAT = """<p>Shirakawa-go is the old name for what is now Shirakawa Villag
 
 KANAZAWA = """<h2 id="from-kanazawa">The bus from Kanazawa</h2>
 <p>Nohi Bus runs the Takayama &ndash; Shirakawa-go &ndash; Kanazawa line jointly with Hokuriku Railroad and others. It changed its times and fares on <strong>1 December 2026</strong>; the timetable below is the one in force from that day (it has no end date).</p>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Leaves Kanazawa Station</th><th>Arrives Shirakawa-go</th></tr></thead>
 <tbody>
 <tr><td>8:10</td><td>9:25</td></tr>
@@ -467,7 +467,7 @@ KANAZAWA = """<h2 id="from-kanazawa">The bus from Kanazawa</h2>
 <tr><td>14:00</td><td>15:25</td></tr>
 <tr><td>16:00</td><td>17:15</td></tr>
 </tbody></table>
-<table class="ps-tt">
+<table class="ps-tt checklist-table">
 <thead><tr><th>Leaves Shirakawa-go</th><th>Arrives Kanazawa Station</th></tr></thead>
 <tbody>
 <tr><td>8:50</td><td>10:05</td></tr>
@@ -570,7 +570,7 @@ SEE = """<h2 id="see">What to see</h2>
 <li><strong>A second viewpoint,</strong> the Tenshukaku Observatory, is free but on private property: &ldquo;Please use it with consideration.&rdquo;</li>
 </ul>
 <h3>Houses and museums you can go into</h3>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Place</th><th>Hours</th><th>Adult / child</th><th>Closed</th></tr></thead>
 <tbody>
 <tr><td><strong>Wada House</strong>: the largest gassho house, a National Important Cultural Property; two floors open, English on the second</td><td>9:00 to 17:00</td><td>400 / 200 yen (250 on the village&rsquo;s page), cash</td><td>Irregular days</td></tr>

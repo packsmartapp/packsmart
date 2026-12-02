@@ -482,7 +482,7 @@ QUICK = """<div class="ps-card" id="quick">
 
 WHICH = """<h2 id="which-side">Which side: the Fuji Five Lakes or Gotemba</h2>
 <p>Mt Fuji stands between Yamanashi and Shizuoka. Most day trips from Tokyo go to one of two sides, and each has its own buses and trains from Shinjuku.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Side</th><th>What is there</th><th>From Shinjuku</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td><strong>Fuji Five Lakes</strong> (Kawaguchiko, Fujiyoshida)</td><td>Fuji-Q Highland, Lake Kawaguchi and Oishi Park, the Chureito Pagoda, the sightseeing buses</td><td>Highway bus about 1 h 45; Fuji Excursion from 1 h 53; JR and the Fujikyu line about 2 h</td><td>The busiest side: the town and Fujiyoshida ask visitors to come early, not to park on the roads, and to take rubbish home</td></tr>
@@ -512,7 +512,7 @@ BUS = """<h2 id="bus">By highway bus from Busta Shinjuku</h2>
 TRAIN = """<h2 id="train">By train: the Fuji Excursion, or Otsuki and the Fujikyu line</h2>
 <h3>The Fuji Excursion from Shinjuku</h3>
 <p>The Fuji Excursion (Fuji Kaiyu) is a JR East and Fujikyu through train: four round trips a day from Shinjuku (some from Chiba), plus one more at busy times, running straight through to Kawaguchiko. Between Shinjuku and Otsuki it is coupled to a Kaiji or Azusa. Fastest from Shinjuku to Kawaguchiko: <strong>1 h 53</strong>. It also stops at Shimoyoshida (for the Chureito Pagoda) and at Fuji-Q Highland, two or three minutes before Kawaguchiko.</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Train</th><th>Leaves</th><th>Weekdays</th><th>Sat, Sun, holidays</th></tr></thead>
 <tbody>
 <tr><td><strong>3</strong> to Kawaguchiko</td><td>Shinjuku 7:30</td><td>9:28</td><td>9:28</td></tr>
@@ -577,7 +577,7 @@ FUJIQ = """<h2 id="fujiq">Fuji-Q Highland</h2>
 <li><strong>Resold tickets are not valid.</strong> No filming while riding (a few rides excepted), no drones, no food or drink on the rides. &ldquo;Children under 7 years old must be accompanied by a junior high school student or above.&rdquo;</li>
 <li>On the big coasters: &ldquo;Please leave all your baggage in the locker provided at the platform before boarding.&rdquo; On Eejanaika you take off your shoes.</li>
 </ul>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Coaster</th><th>Height</th><th>Age</th><th>The park&rsquo;s figures</th></tr></thead>
 <tbody>
 <tr><td><strong>Fujiyama</strong></td><td>110 cm and up; under 130 cm with someone of junior high school age or older</td><td>Up to 64</td><td>2,045 m of track, 79 m high, 130 km/h</td></tr>
@@ -685,7 +685,7 @@ SEEING = """<h2 id="seeing">Seeing Mt Fuji, and the weather</h2>
 <li><strong>Live cameras:</strong> the official climbing site lists official live cameras (Fujiyoshida, Lake Tanuki, Shimizu Port, Fujinomiya), and Fujikawaguchiko Town lists a Mt Fuji live camera: worth a look on the morning you go.</li>
 </ul>
 <p>The Japan Meteorological Agency&rsquo;s averages for its Kawaguchiko station (860 m, 1991 to 2020). Background figures, not a forecast:</p>
-<div class="ps-scroll"><table>
+<div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Month</th><th>Average</th><th>Daily low</th><th>Daily high</th><th>Sunshine</th><th>Snowfall</th></tr></thead>
 <tbody>
 <tr><td><strong>December</strong></td><td>2.3 &deg;C</td><td>&minus;2.9 &deg;C</td><td>8.5 &deg;C</td><td>200 h</td><td>7 cm</td></tr>
