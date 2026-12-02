@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-w126: airport transfer boxes on five more Japan pages (owner, 2 Dec 2026, after the audit: "also taxi wherever missing";
+w126: airport transfer boxes on six more Japan pages (owner, 2 Dec 2026, after the audit: "also taxi wherever missing";
 the owner confirmed the routes).
 
   page                     box                                   where (before the heading)
@@ -10,6 +10,8 @@ the owner confirmed the routes).
                            airport to Kanazawa
   hakuba                   second transfer partner: Nagano to    <h2 id="arriving"> (end of the getting-there sections)
                            Hakuba
+  takayama-station-guide   second transfer partner: Toyama       <h2 id="shirakawa-go"> (end of "Getting to Takayama";
+                           airport to Takayama                   added 2 Dec 2026, the owner's pick of airport)
   kyoto-station-guide      first transfer partner (Kansai        <h2 id="money"> (after "Into the city")
                            Airport to a Kyoto hotel)
   kyoto-travel-guide       the same                              <h2 id="faq">
@@ -78,6 +80,11 @@ JOBS = [
     ("hakuba", "kiwitaxi-hakuba", '<h2 id="arriving">',
      transfer_box("kiwitaxi-hakuba", "Your Driver from Nagano to Your Hakuba Hotel",
                   widget("hakuba", "Nagano", "Hakuba"))),
+    # (owner, 2 Dec 2026: "Toyama is a decent size airport", with the partner's Toyama airport page) Takayama has no
+    # airport; Toyama airport is the nearest, about 1 hour 30 minutes from Takayama by train (JNTO)
+    ("takayama-station-guide", "kiwitaxi-takayama-station", '<h2 id="shirakawa-go">',
+     transfer_box("kiwitaxi-takayama-station", "Your Driver at Toyama Airport, to Your Takayama Hotel",
+                  widget("takayama-station-guide", "Toyama airport", "Takayama"))),
     ("kyoto-station-guide", "pickups-kyoto-station", '<h2 id="money">', kyoto_box("pickups-kyoto-station")),
     ("kyoto-travel-guide", "pickups-kyoto-city", '<h2 id="faq">', kyoto_box("pickups-kyoto-city")),
 ]
