@@ -7011,6 +7011,21 @@ export default [
 "u": []
 },
 {
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: ATMs, currency exchange, lockers and bags (Centrair floor guide, via the owner's screenshots, read 2 Dec 2026)",
+"x": "Exchange Departures Lobby Branch, Terminal 1 3F departures lobby, 7:00-18:00; Travelex Access Plaza Branch, Access\n  Plaza, 6:30-20:30; Travelex Center Pier Branch, international security area, T1 3F (hours \"until Monday, November 30,\n  2026\", so not used); Travelex kiosk, international security area, T1 3F, \"Closed from Tuesday, September 1 through\n  Monday, November 30\"; MUFG Bank Central Japan International Airport 2nd branch office, Terminal 1 2F arrivals lobby,\n  7:00-22:00; MUFG Bank 3rd branch office, Terminal 2 1F arrivals lobby, \"Weekdays: 11:00-17:00 Closed on Saturdays,\n  Sundays, and Public Holidays\". (Source: Chubu Centrair International Airport, Currency Exchange, read 2 Dec 2026 via the",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: tourist information, SIM and Wi-Fi rental (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- \"There are three tourist information centers in the airport.\" Central Japan Travel Center: \"Terminal 1 on the 2nd-floor\n  Arrivals lobby\", 9:00-19:30 (\"Travel information and sales: 9:00-19:00\"); MEITETSU Tourist Information Center: \"Next to\n  the ticket gate of Central Japan International Airport Station\", 10:00-19:00 \"(Open all year round)\", \"provides\n  information mainly on Nagoya's railroads in foreign languages\"; Orale Tokoname Tourist Information Center: \"Access Plaza\n  on the 1st floor\", 10:00-21:00, local Tokoname pottery and sights. (Source: Chubu Centrair International Airport,",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Centrair airport: tourist information, SIM and Wi-Fi rental (Centrair, via the owner's screenshots, read 2 Dec 2026)",
+"x": "- Wi-Fi, mobile phone and SIM rental counters (\"Please check with each store regarding price, stock, and usage\n  conditions.\"): Imoto no WiFi, Terminal 1 3F departures lobby, 7:00-22:00; SoftBank Global Rental Counter, Terminal 1\n  2F arrivals lobby, 7:30-21:00; Mobile Center, Access Plaza, 6:30-22:00; Global WiFi (Access Plaza), 6:30-22:00; Imoto\n  no WiFi (T2) and Global WiFi (T2/2F), Terminal 2 2F departures lobby, \"In accordance with Terminal 2 operating hours\",\n  \"generally be operated without staff\"; Global WiFi (T2/1F), Terminal 2 1F arrivals lobby, 12:00-16:00. (Source: Chubu",
+"u": []
+},
+{
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Shinkansen and other trains from Nagoya (JR Central, Japan Rail Pass, Kintetsu, read 2 Dec 2026)",
 "x": "- Sample trains from JR Central's English timetable PDF (timetable from 14 March 2026, read as images, times as\n  printed): Nozomi 1 Tokyo 6:00 - Nagoya 7:34 (track 17), Nagoya 7:35 - Kyoto 8:09 - Shin-Osaka 8:22; Nozomi 3 Tokyo\n  6:15 - Nagoya 7:50 - Kyoto 8:26 - Shin-Osaka 8:39; Hikari 631 Tokyo 6:21 - Nagoya 8:08 (track 16), Nagoya 8:13 -\n  Kyoto 9:08 - Shin-Osaka 9:21; Kodama 861 Nagoya 6:51 - Kyoto 7:38 - Shin-Osaka 7:51. That is about 1 h 34-35 min\n  Tokyo-Nagoya and 34 min Nagoya-Kyoto by Nozomi; about 1 h 47 min Tokyo-Nagoya by Hikari. Eastbound, Tokyo-bound\n  trains use tracks 14 and 15 at Nagoya. \"Please note that this is a basic timetable and not all trains are listed.\"\n  (Source: JR Central, Timetable, https://global.jr-central.co.jp/en/info/timetable/ (PDFs\n  https://global.jr-central.co.jp/en/info/timetable/_pdf/shinkansen_west_bound2603.pdf and\n  .../shinkansen_east_bound2603.pdf ) , read 2 Dec 2026)",
 "u": [
