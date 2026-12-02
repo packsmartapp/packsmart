@@ -174,10 +174,15 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w122_mt_fuji_page.py` | w122: new page /blog/mt-fuji-day-trip (2 Dec 2026). Mt Fuji day trips from Tokyo: Fuji-Q Highland, Lake Kawaguchi, |
 | `w123_nagoya_station_page.py` | w123: new page /blog/nagoya-station-guide + offline /nagoya-pocket (2 Dec 2026). Nagoya Station (JR Central, the Tokaido |
 | `w124_winter_tour_rows.py` | w124: winter tour searches (owner, 2 Dec 2026, after the tours partner's advice that the Sapporo Snow Festival and |
+| `w125_car_rental_boxes.py` | w125: the car rental box on 11 newer Japan pages that had none (owner, 2 Dec 2026, after an audit: only Mt Fuji and |
+| `w126_more_transfer_boxes.py` | w126: airport transfer boxes on five more Japan pages (owner, 2 Dec 2026, after the audit: "also taxi wherever missing"; |
+| `w127_nagoya_section_rows.py` | w127: tours at the end of three sights sections of the Nagoya Station guide (owner, 2 Dec 2026: "don't we have |
+| `w128_social_links.py` | w128: PackSmart's own social profiles across the site (owner, 2 Dec 2026: "Here are my social links, applicable |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
+| `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |
@@ -194,7 +199,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 251 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 253 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

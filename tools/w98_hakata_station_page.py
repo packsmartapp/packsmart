@@ -1118,7 +1118,7 @@ for _bad in ("Sapporo", "sapporo-pocket", "Odori", "Genbaku", "minamoa", "Hirode
         die("leftover Hiroshima or Sapporo text in the Hakata Station article: %r" % _bad)
 # D59: no outbound links except partner links (w97 checks the whole site too)
 _PARTNER_HOSTS = ("japan-bullettrain.com", "getyourguide.com", "airalo", "tpx.li", "tpo.lu", "tp.media", "safetywing.com", "welcomepickups.com",
-                  "packsmartapp.com", "wa.me", "whatsapp.com", "twitter.com", "x.com", "facebook.com", "linkedin.com", "pinterest.com", "trip.com",
+                  "packsmartapp.com", "wa.me", "whatsapp.com", "twitter.com", "x.com", "facebook.com", "linkedin.com", "pinterest.com", "instagram.com", "youtube.com", "trip.com",   # (our own social profiles, D62: w128; w97 checks the exact URLs)
                   "sakuramobile.jp", "tourradar.com")
 for _h in re.findall(r'<a\b[^>]*\bhref="https?://([^/"]+)', page):
     if not any(p in _h for p in _PARTNER_HOSTS):
