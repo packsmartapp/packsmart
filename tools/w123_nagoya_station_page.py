@@ -250,7 +250,7 @@ FAQ = [
      "Not on its own. The Japan Rail Pass site says pass holders may ride a Nozomi if they buy a special Nozomi ticket for pass holders before "
      "boarding, each time; it goes on sale from one month before the day of boarding."),
     ("Are the Toyota factory tours open?",
-     "No. Toyota says it suspended the plant tours (Motomachi, Takaoka and Tsutsumi) from 12 July 2021 until further notice, and offers a virtual plant "
+     "Not near Toyota City: Toyota says it suspended the plant tours at its headquarters area (Motomachi, Takaoka and Tsutsumi) from 12 July 2021 until further notice. Its Japanese site lists tours at some other plants, including Tahara in Aichi, so check Toyota's own plant tour page. It also offers a virtual plant "
      "tour online. The Toyota Kaikan Museum is open, and so are the Toyota Commemorative Museum of Industry and Technology near Nagoya Station and the "
      "Toyota Automobile Museum in Nagakute."),
     ("Where are the coin lockers at Nagoya Station?",
@@ -321,7 +321,7 @@ TOC = [
     ("ghibli", "Ghibli Park: tickets, closed days, getting there"),
     ("legoland", "LEGOLAND Japan and the SCMaglev and Railway Park"),
     ("aquarium", "Port of Nagoya Public Aquarium"),
-    ("toyota", "The Toyota museums (and the factory tours)"),
+    ("toyota", "The Toyota museums (and the plant tours)"),
     ("castle", "Nagoya Castle"),
     ("atsuta", "Atsuta Jingu"),
     ("inuyama", "Inuyama Castle"),
@@ -706,9 +706,9 @@ AQUA = """<h2 id="aquarium">Port of Nagoya Public Aquarium</h2>
 </ul>
 """ + sources(["aqua"], "")
 
-TOYOTA = """<h2 id="toyota">The Toyota museums (and the factory tours)</h2>
-<div class="ps-warn"><strong class="h">The Toyota factory tours are suspended</strong>
-<p>Toyota: &ldquo;Please note we have suspended plant tours (Motomachi, Takaoka and Tsutsumi Plants) offered at Toyota Motor Corporation headquarters area. Period of suspension: from July 12, 2021 until further notice.&rdquo; Toyota offers a virtual plant tour online. The Toyota Kaikan Museum itself is open.</p></div>
+TOYOTA = """<h2 id="toyota">The Toyota museums (and the plant tours)</h2>
+<div class="ps-warn"><strong class="h">Toyota City&rsquo;s plant tours are suspended</strong>
+<p>Toyota: &ldquo;Please note we have suspended plant tours (Motomachi, Takaoka and Tsutsumi Plants) offered at Toyota Motor Corporation headquarters area. Period of suspension: from July 12, 2021 until further notice.&rdquo; Toyota offers a virtual plant tour online, and its Japanese site lists plant tours at some of its other plants, including Tahara in Aichi Prefecture: check Toyota&rsquo;s own plant tour page for what is open. The Toyota Kaikan Museum itself is open.</p></div>
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Museum</th><th>Where</th><th>Open</th></tr></thead>
 <tbody>
@@ -2065,7 +2065,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +src('Port of Nagoya Public Aquarium')+more('#aquarium');
   }
   function toyotaHTML(){
-    return '<p class="n2"><b>Toyota factory tours: suspended</b> since 12 July 2021, until further notice. The museums are open.</p>'
+    return '<p class="n2"><b>Toyota City plant tours: suspended</b> since 12 July 2021 (Motomachi, Takaoka, Tsutsumi). Toyota lists tours at some other plants: check its own page. The museums are open.</p>'
       +'<ul class="pl"><li><b>Toyota Commemorative Museum of Industry and Technology</b>, near Nagoya Station: 3 min from Sako Station (Meitetsu), or Me~guru from stop 11. 9:30 to 17:00.</li>'
       +'<li><b>Toyota Automobile Museum</b>, Nagakute: Linimo to Geidai-dori, exit 1, 5 min. 9:30 to 17:00.</li>'
       +'<li>Both closed Mondays (Tuesday after a Monday holiday) and over New Year.</li></ul>'

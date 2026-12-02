@@ -12,29 +12,27 @@ TICKS = [("Fixed prices", "Set when you book"), ("Professional drivers", "Experi
 
 
 def transfer_box(pid, heading, widget_src):
-    ticks = "".join(
-        '<div style="padding:2px 6px;text-align:center;%s"><span style="display:block;font-size:0.88rem;font-weight:700;color:#0f0f23;'
-        'line-height:1.25;"><span style="color:#00C9A7;margin-right:4px;">&#10003;</span>%s</span><span style="display:block;'
-        'font-size:0.76rem;color:#777;line-height:1.3;margin-top:5px;">%s</span></div>' % ("" if n == 0 else "border-left:1px solid #cdeee5;", t, s)
-        for n, (t, s) in enumerate(TICKS))
+    # compact (owner, 2 Dec 2026): the three ticks on one short line under the heading, then the photo and the form side
+    # by side on wide screens (a short photo strip above the form on phones), then one closing line
+    ticks = " ".join('<span style="white-space:nowrap;margin:0 8px;"><span style="color:#00C9A7;margin-right:3px;">&#10003;</span>%s</span>' % t
+                     for t, _ in TICKS)
     return (
-        '<div data-ps-placement="%s" class="ps-transfer" style="max-width:800px;margin:24px auto;padding:22px 24px;background:#f0faf7;'
+        '<div data-ps-placement="%s" class="ps-transfer" style="max-width:800px;margin:24px auto;padding:18px 22px;background:#f0faf7;'
         'border:1px solid #cdeee5;border-left:4px solid #00C9A7;border-radius:12px;text-align:center;">\n'
         '<style>'
         # the widget draws a 335 px iframe with about 54 px of empty space above its form and 45 px below; crop it to the form
         '.ps-transfer .ps-tr-widget{background:transparent;height:250px;overflow:hidden;text-align:left}'
         '.ps-transfer .ps-tr-widget > *{margin-top:-46px!important}.ps-transfer .ps-tr-widget *{max-width:100%%;box-sizing:border-box}'
-        '.ps-transfer .ps-tr-img img{display:block;width:100%%;height:180px;object-fit:cover;object-position:center 35%%;border-radius:10px;margin:0 0 14px}'
-        '@media(min-width:760px){.ps-transfer .ps-tr-grid{display:grid;grid-template-columns:44%% 1fr;gap:20px;align-items:center;text-align:center}'
+        '.ps-transfer .ps-tr-img img{display:block;width:100%%;height:150px;object-fit:cover;object-position:center 35%%;border-radius:10px;margin:0 0 8px}'
+        '@media(min-width:760px){.ps-transfer .ps-tr-grid{display:grid;grid-template-columns:42%% 1fr;gap:18px;align-items:center}'
         '.ps-transfer .ps-tr-img img{height:auto;margin:0}}</style>\n'
-        '<h3 style="margin:0 0 16px 0;color:#0f0f23;font-size:1.3rem;line-height:1.3;">%s</h3>\n'
+        '<h3 style="margin:0 0 6px 0;color:#0f0f23;font-size:1.25rem;line-height:1.3;">%s</h3>\n'
+        '<p style="margin:0 0 12px;font-size:0.88rem;font-weight:700;color:#0f0f23;line-height:1.7;">%s</p>\n'
         '<div class="ps-tr-grid"><div class="ps-tr-img"><picture><source type="image/webp" srcset="/images/airport-transfer-arrival-3-680.webp 680w, /images/airport-transfer-arrival-3.webp 1360w" '
-        'sizes="(max-width: 800px) 90vw, 690px"><img src="/images/airport-transfer-arrival-3.jpg" width="1360" height="855" loading="lazy" '
+        'sizes="(max-width: 800px) 90vw, 330px"><img src="/images/airport-transfer-arrival-3.jpg" width="1360" height="855" loading="lazy" '
         'decoding="async" alt="A driver in a vest and tie opens the rear door of a black sedan outside an airport terminal as a family with a '
-        'suitcase walks up to it. Text on the image: Step into comfort, airport to hotel transfers." ></picture></div><div>\n'
-        '<strong style="display:block;font-size:1.05rem;color:#0f0f23;margin-bottom:4px;">A calm start after a long flight</strong>\n'
-        '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:520px;margin:10px auto 14px;">%s</div>\n'
-        '<div class="ps-tr-widget"><script async src="%s" charset="utf-8"></script></div></div></div>\n'
-        '<p style="max-width:720px;margin:6px auto 0;font-size:0.88rem;color:#0f0f23;line-height:1.5;font-weight:600;text-align:center;">'
+        'suitcase walks up to it. Text on the image: Step into comfort, airport to hotel transfers." ></picture></div>\n'
+        '<div class="ps-tr-widget"><script async src="%s" charset="utf-8"></script></div></div>\n'
+        '<p style="max-width:720px;margin:4px auto 0;font-size:0.85rem;color:#0f0f23;line-height:1.5;font-weight:600;text-align:center;">'
         'Best for late arrivals, families or lots of luggage; it costs far more than the train or bus. The search form is a partner link.</p>\n'
         '</div>') % (pid, heading, ticks, widget_src)

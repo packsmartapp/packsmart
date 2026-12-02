@@ -508,7 +508,10 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
 - Plant tours are suspended: "Please note we have suspended plant tours (Motomachi, Takaoka and Tsutsumi Plants) offered
   at Toyota Motor Corporation headquarters area. Period of suspension: from July 12, 2021 until further notice."
   Toyota offers a "Toyota Virtual Plant Tour" online. The Toyota Kaikan Museum itself is open (new 2F exhibition from 5
-  June 2026). (Source: Toyota Motor Corporation, Toyota Kaikan Museum,
+  June 2026). The notice is headed "Notice on the Suspension of Plant Tours in the Toyota City Headquarters Area (Updated
+  May 24, 2023)". Toyota's Japanese plant tour page (工場見学, global.toyota/jp/company/plant-tours-outline/, read 2 Dec
+  2026) lists plant tours at other sites: Toyota Motor Hokkaido, Toyota Motor East Japan, Toyota's Tahara plant (Aichi)
+  and Toyota Motor Kyushu (details and booking on each page, not read). (Source: Toyota Motor Corporation, Toyota Kaikan Museum,
   https://www.toyota.co.jp/en/about_toyota/facility/toyota_kaikan/index.html , read 2 Dec 2026)
 
 ## Nagoya Castle (Nagoya City, Nagoya Castle official site, read 2 Dec 2026)
