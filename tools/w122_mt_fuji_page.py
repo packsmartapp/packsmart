@@ -36,7 +36,7 @@ day trips from Tokyo (placement gyg-mt-fuji-day-trip, cmp ps-mt-fuji-day-trip) a
 (placement gyg-mt-fuji-day-trip-picks, cmp ps-mt-fuji-day-trip-1 to -3); the eSIM tiles copied from the Japan guide
 (placement airalo-mt-fuji-day-trip); the car rental box copied from the Shinjuku Station guide (placement
 discovercars-mt-fuji-day-trip, after Fuji Safari Park, which you visit by car or park bus). SafetyWing from w64. Food
-and drink tours for Gotemba wait for the partner's confirmation (the comment "arigato-gotemba: pending partner
+and drink tours (2 Dec 2026, the partner confirmed they earn commission): a row of the Gotemba tours at the end of the Gotemba section and a row of the Fujinomiya and Yamanashi wine day trips under the tours searches; formerly waiting for the partner (the comment "arigato-gotemba: pending partner
 confirmation" marks the place, at the end of the Gotemba section).
 
 Hero: a drawn scene of Mt Fuji over a lake at dawn (tools/hero_scene.py, kind "fuji-lake"). The blog card image
@@ -54,6 +54,7 @@ Aborts without writing anything if an expected anchor is missing.
 import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import os, re, sys, json, html
 from urllib.parse import quote
+from arigato_row import row as ar_row   # the food tour partner's rows (2 Dec 2026: the partner confirmed the Fuji-area tours earn commission)
 
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
@@ -633,7 +634,7 @@ GOTEMBA = """<h2 id="gotemba">Gotemba Premium Outlets</h2>
 <li><strong>Cash:</strong> Seven Bank ATMs (&ldquo;International cards are acceptable&rdquo;) in the West Zone 7-Eleven, in the East Zone near Swarovski and in Hill Side; currency exchange machines, one in front of the Gotemba Official Tourist Information desk in the East Zone Food Bazaar.</li>
 <li><strong>Services:</strong> an Information Center in the West Zone and a Welcome Center by the Hill Side bus rotary; free Wi-Fi (&ldquo;PO Wi-Fi&rdquo;) in all areas; coin lockers (West Zone next to Gap, Hill Side near Tully&rsquo;s), including extra large; taxis from the West Zone and Hill Side bus terminals; and free telephone interpreting in English and other languages at any store.</li>
 </ul>
-""" + sources(["outlets"]) + "\n<!-- arigato-gotemba: pending partner confirmation -->"
+""" + sources(["outlets"]) + "\n" + ar_row("arigato-mt-fuji-gotemba", "Food tours in Gotemba", [("Zen experience and local food (daytime, weekdays)", "gotemba-zen-tour"), ("Izakaya hopping (evening, Mondays and Tuesdays)", "gotemba-izakaya-tour")])
 
 TO_GOTEMBA = """<h2 id="to-gotemba">Getting to Gotemba</h2>
 <h3>Direct buses to the outlets</h3>
@@ -859,6 +860,7 @@ BODY = "\n\n".join([
     WHICH,
     GYG_BOX,
     GYG_PICKS_ROW,
+    ar_row("arigato-mt-fuji-day-trip", "Guided food day trips from Tokyo", [("Fujinomiya by bullet train (meets near Tokyo Station)", "mt-fuji-food-tour"), ("Yamanashi wine country (meets in Shibuya)", "wine-country-day-tour")]),
     BUS,
     TRAIN,
     FUJIQ,
@@ -1008,7 +1010,7 @@ if re.search(r"__[A-Z][A-Z_]+__", page):
     die("placeholder left in the page: %r" % re.search(r"__[A-Z][A-Z_]+__", page).group(0))
 # no outbound links except partner links (D59): every <a href="http..."> in the body must be a partner link
 for _h in re.findall(r'<a [^>]*href="(https?://[^"]+)"', BODY):
-    if not re.match(r"https?://(www\.)?(packsmartapp\.com|getyourguide\.com|[a-z.]*airalo[a-z.]*|[a-z.]*tpx\.li|[a-z.]*tpo\.lu|wa\.me|api\.whatsapp\.com|twitter\.com|x\.com|www\.facebook\.com|facebook\.com|www\.linkedin\.com|pinterest\.com|www\.pinterest\.com)", html.unescape(_h)):
+    if not re.match(r"https?://(www\.)?(packsmartapp\.com|getyourguide\.com|tours\.arigatojapan\.co\.jp|[a-z.]*airalo[a-z.]*|[a-z.]*tpx\.li|[a-z.]*tpo\.lu|wa\.me|api\.whatsapp\.com|twitter\.com|x\.com|www\.facebook\.com|facebook\.com|www\.linkedin\.com|pinterest\.com|www\.pinterest\.com)", html.unescape(_h)):
         die("outbound link that is not a partner link: " + _h[:120])
 # every partner link on the page sends the referrer and is labelled sponsored (w72 checks this too)
 for _a in re.findall(r'<a [^>]*href="https?://(?:www\.)?(?:getyourguide\.com|[a-z.]*airalo|airalo\.tpx\.li|[a-z.]*tpx\.li|[a-z.]*tpo\.lu)[^"]*"[^>]*>', page):
@@ -1023,11 +1025,12 @@ for _h in re.findall(r'href="(https://www\.getyourguide\.com[^"]*)"', BODY):
 for _pid in ("gyg-" + SLUG, "gyg-%s-picks" % SLUG, "airalo-" + SLUG, "discovercars-" + SLUG):
     if len(re.findall(r'<(?:div|p)\b[^>]* data-ps-placement="%s"' % re.escape(_pid), page)) != 1:   # the element itself (the car box's CSS and script name it too)
         die("placement %s not on the page exactly once" % _pid)
-for _no in ("klook", "radicalstorage", "welcomepickups", "jw-shinkansen", "arigatojapan"):
+for _no in ("klook", "radicalstorage", "welcomepickups", "jw-shinkansen"):
     if _no in BODY.lower().replace("klook.tpo.lu': 'klook'", ""):
         die("a block this page should not have: " + _no)
-if BODY.count("<!-- arigato-gotemba: pending partner confirmation -->") != 1:
-    die("the pending Gotemba tours marker is not on the page once")
+for _pid in ("arigato-mt-fuji-gotemba", "arigato-mt-fuji-day-trip"):
+    if BODY.count('data-ps-placement="%s"' % _pid) != 1:
+        die("the food tour row %s is not on the page once" % _pid)
 for _p in ("shinjuku-pocket.html", "japan.html", "japan-budget.html", "blog/tokyo-station-guide.html", "blog/shinjuku-station-guide.html",
            "blog/golden-gai-omoide-yokocho.html", "blog/japan-etiquette.html",
            "blog/japan-travel-packing-guide.html", "blog/japan-7-day-itinerary-budget.html"):

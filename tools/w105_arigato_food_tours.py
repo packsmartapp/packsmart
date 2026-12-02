@@ -46,7 +46,8 @@ PAGES = [
     ("shinjuku-station-guide", "Car rental for trips outside Tokyo", "Food tours from Shinjuku", [], SHINJUKU_CARDS),
     ("ueno-station-guide", "Getting online: eSIM", "Food tours near Ueno",
      [("Ten Tastes of Tokyo: Ueno and Ameyoko", "ten-tastes-ueno"), ("Asakusa family food tour (daytime)", "tokyo-asakusa-tour")], UENO_CARDS),   # 2 Dec 2026
-    ("tokyo-station-guide", "Find it fast", "Food tours near Tokyo Station", [], TOKYO_ST_CARDS),
+    ("tokyo-station-guide", "Find it fast", "Food tours near Tokyo Station",
+     [("Mt Fuji day trip: Fujinomiya food tour by bullet train (meets near Tokyo Station)", "mt-fuji-food-tour")], TOKYO_ST_CARDS),   # 2 Dec 2026: partner confirmed it earns commission
     ("kyoto-station-guide", "Leaving Kyoto by train or bus", "Kyoto food tours", [], KYOTO_CARDS),
     ("kyoto-travel-guide", "Getting to and around Kyoto", "Eat and drink with a guide in Kyoto",
      [("Sake brewery tour (daytime)", "kyoto-sake-brewery"), ("Matcha green tea tour (daytime)", "kyoto-matcha-tour")], KYOTO_CARDS),
