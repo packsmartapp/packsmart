@@ -170,12 +170,14 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w118_tour_rows.py` | w118: one quiet row of tour searches on the Osaka and Kyoto travel guides (2 Dec 2026, owner: from GetYourGuide's |
 | `w119_kofi_support.py` | w119: a quiet "Buy Packy a coffee" line, our own Ko-fi page (owner, 2 Dec 2026, D61). |
 | `w120_hanami_tours.py` | w120: cherry blossom (hanami) tours for spring 2027 (owner, 2 Dec 2026). A seasonal row of the food tour partner's |
+| `w121_tp_subids.py` | w121: a Travelpayouts Sub ID on every short link, one per page (owner, 2 Dec 2026). Travelpayouts writes a Sub ID into |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
+| `tp_subid_links.json` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
 
 ## public/ pages

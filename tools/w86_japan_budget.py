@@ -1371,10 +1371,14 @@ _codes = [c for _, cs in FROM for c, _ in cs]
 assert len(_codes) == len(set(_codes)), "duplicate city code"
 assert set(re.findall(r"'([A-Z]{3})'", re.search(r"ORIGINS = new Set\(\[(.*?)\]\)", _api, re.S).group(1))) == set(_codes), "api/flight-price.js ORIGINS differ from FROM"
 _em = open(os.path.join(os.getcwd(), "api", "email-chat.js"), encoding="utf-8").read()
+_tpm = os.path.join(os.getcwd(), "tools", "tp_subid_links.json")
+_TP = json.load(open(_tpm))["links"] if os.path.isfile(_tpm) else {}
 for _slug in re.findall(r"'([a-z-]+)'\]", re.search(r"var FT=\{(.*?)\};", PAGE, re.S).group(1)):   # the budget email carries the same tour pages
     assert "https://tours.arigatojapan.co.jp/tour/%s?rfsn=9424402.1c37c6" % _slug in _em, "email-chat.js lacks food tour: " + _slug
 for _k in ("flights", "jrpass", "transfer", "shinkansen", "parks", "sanrio", "subway", "esim"):   # insurance: the email has its own campaign   # the budget email (api/email-chat.js) uses the same links
-    assert "'" + LINKS[_k][1] + "'" in open(os.path.join(os.getcwd(), "api", "email-chat.js"), encoding="utf-8").read(), "email-chat.js link differs: " + _k
+    _u = LINKS[_k][1]   # w121 gives the email's short links their own Sub ID (packy-email): accept that version too
+    _alt = _TP.get(_u + "|packy-email", _u)
+    assert ("'" + _u + "'") in _em or ("'" + _alt + "'") in _em, "email-chat.js link differs: " + _k
 FROM_HTML = "".join('<optgroup label="' + g + '">' + "".join('<option value="' + c + '">' + n + "</option>" for c, n in cs) + "</optgroup>" for g, cs in FROM)
 LINKS_OUT = {k: v for k, v in LINKS.items() if TOURS_ON or not k.startswith("tours")}
 html = (PAGE.replace("%%TOURS%%", "true" if TOURS_ON else "false").replace("%%DATA%%", json.dumps(DATA, ensure_ascii=False))
