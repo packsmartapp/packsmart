@@ -295,6 +295,7 @@ function offerFor(q, prev, topic) {
     if (o.off) continue;
     if (!o.rx.test(now) && !(o.rx.test(t) && !regionOf(now) && !PLACE_Q.test(now))) continue;   // follow-ups like "how much is it?" keep the earlier topic
     if (o.not && o.not.test(t)) continue;
+    if (o.id === 'plan' && PLACE_Q.test(now) && /what (should|to) (i|we) (see|visit)/.test(now)) continue;   // "what should I see on Miyajima?": that place's sights, not a whole-trip plan (2 Dec 2026)
     if (o.regions && !o.regions.includes(region)) continue;
     let label = o.label, url = o.url, partner = !!o.partner;
     if (o.by) {
@@ -306,9 +307,16 @@ function offerFor(q, prev, topic) {
     }
     if (o.gyg) {
       const place = TOUR_PLACES.find(p => t.includes(p)) || ({ hokkaido: 'sapporo', tokyo: 'tokyo', kansai: 'kyoto' })[region] || 'japan';
+      const Place = place.charAt(0).toUpperCase() + place.slice(1);
+      if (o.id === 'sights') {   // tours and sight tickets in the place (2 Dec 2026)
+        if (place === 'japan') continue;   // no place named: no button
+        label = 'Compare tours and tickets in ' + Place;
+        url = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(place) + '&partner_id=D7IXONS&cmp=ps-packy-' + place;
+      } else {
       const what = /ski/.test(t) ? ' ski' : (/day trip/.test(t) ? ' day trip' : ' tours');
-      label = 'Compare ' + (what === ' ski' ? 'ski tours and lessons' : 'guided' + what + 's').replace('tourss', 'tours') + ' from ' + place.charAt(0).toUpperCase() + place.slice(1);
+      label = 'Compare ' + (what === ' ski' ? 'ski tours and lessons' : 'guided' + what + 's').replace('tourss', 'tours') + ' from ' + Place;
       url = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(place + what) + '&partner_id=D7IXONS&cmp=ps-packy-' + place;
+      }
     }
     if (o.id === 'budget') url += budgetParams(q + ' ' + prev);
     return { id: o.id, label, url, partner };
