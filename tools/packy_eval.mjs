@@ -14,7 +14,7 @@ const stopLine = src.match(/const STOP = new Set\([^\n]*\n/)[0];
 const start = src.indexOf('const words = s =>');
 const end = src.indexOf('\n}\n', src.indexOf('function search(')) + 3;
 const twm = src.match(/const TOPIC_WORDS = \{[^\n]*\n/)[0];
-const { search, TOPIC_WORDS } = new Function('KB', 'ITINQ', 'BUDGETQ', stopLine + src.slice(start, end) + twm + 'return {search, TOPIC_WORDS};')(KB, ITINQ, BUDGETQ);
+const { search, TOPIC_WORDS, words } = new Function('KB', 'ITINQ', 'BUDGETQ', stopLine + src.slice(start, end) + twm + 'return {search, TOPIC_WORDS, words};')(KB, ITINQ, BUDGETQ);
 
 const N = 9;   // what ask.js passes to the model
 // [question, page topic ('' = the hub or a general page), what a right note contains (regex on title + text),
@@ -306,6 +306,10 @@ const CASES = [
   ['How do I get from Nagoya Station to Ghibli Park?', '', /Ai-Chikyuhaku|Fujigaoka/],
   ['Is Ghibli Park open on Tuesdays?', '', /Ghibli Park Calendar|closed for maintenance from November 30th/],
   ['How do I get to LEGOLAND Japan from Nagoya?', '', /Kinjo-?futo/i],
+  // 2 Dec 2026: a follow-up after a suggested question had dropped the park's name; and the price itself
+  ['what about ticket price and availability?', 'nagoya', /from 3,700 yen/, null, ['Can I bring food into LEGOLAND Japan?', 'Can I bring snacks for toddlers?']],
+  ['How much are LEGOLAND Japan tickets?', 'nagoya', /from 3,700 yen/],
+  ['Can I bring baby food to LEGOLAND?', 'nagoya', /Baby food/],
   ['What is hitsumabushi?', '', /three different ways|3つの味/],
   ['Which track does the Hida to Takayama leave from at Nagoya?', '', /track 11/],
   ['Are the Toyota factory tours open?', '', /suspended plant tours/],
@@ -318,8 +322,9 @@ const CASES = [
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;
-for (const [q, topic, rx, notRx] of CASES) {
-  const top = search(q, N, TOPIC_WORDS[topic] || []);
+for (const [q, topic, rx, notRx, earlier] of CASES) {
+  // earlier: the chat's earlier questions, for follow-ups (ask.js adds their words, as it does the previous question's)
+  const top = search(q, N, (TOPIC_WORDS[topic] || []).concat(...(earlier || []).map(words)), (earlier || []).join(' '));
   const rank = top.findIndex(p => rx.test(p.t + ' ' + p.x)) + 1;
   const bad = notRx ? top.find(p => notRx.test(p.t)) : null;   // by the note's title: a shared note (e.g. city transport) may mention both
   if (rank && rank <= 5 && !bad) hit++;

@@ -361,12 +361,18 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   Park" (Rotunda Kazegaoka café and shop 10:00-18:00, Cat Castle Playground, APM Cat Bus 1,000 yen adults one way).
   (Source: Ghibli Park, Ghibli in the Park, https://ghibli-park.jp/en/park/ , read 2 Dec 2026)
 
-## LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)
+## LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)
+- LEGOLAND Japan ticket prices, in short: a 1 Day ticket bought online starts from 3,700 yen for a child (3 to 18) and
+  4,900 yen for an adult (19 and over); the price depends on the date (the site shows "from"). LEGOLAND plus SEA LIFE
+  Nagoya from 4,500 yen (child) and 5,700 yen (adult). Check the price for your date on LEGOLAND Japan's own site.
+  Closed days 2026-27: 8-10 September 2026, 13-14 and 19-21 January 2027, 11-13 May 2027. (Source: LEGOLAND Japan,
+  ticket pages and Annual Pass Calendar, read 2 Dec 2026 via the owner's screenshots)
 - LEGOLAND Japan suitcases and food, in short: "Large-sized luggage, including luggage with wheels" is not permitted in
   the park, and outside food and drinks are prohibited (baby food, allergy lunch boxes and a small water bottle are
   allowed). (Source: LEGOLAND Japan, FAQ, as below)
-- LEGOLAND's own site (legoland.jp) was blocked (403). Only the city bureau's spot page was read; check every figure
-  on legoland.jp before publishing.
+- LEGOLAND's own site (legoland.jp) blocks the sandbox, so its ticket, access, calendar, FAQ and height pages were read
+  from the owner's screenshots on 2 Dec 2026 (below). Those are the official figures; where the bureau's older spot
+  page differs, follow LEGOLAND's own.
 - English page: "Opened in April 2017, LEGOLAND® Japan is an outdoor theme park for kids ages two to twelve"; "over 40
   rides, attractions, and shows in eight different areas"; SEA LIFE Nagoya and the LEGOLAND® Japan Hotel are part of
   the resort. Address 2-2-1 Kinjo-futo, Minato-ku. Hours "From 10:00. Closing time differs depending on the day (see

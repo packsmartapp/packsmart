@@ -95,9 +95,13 @@ const LIVINGQ = /cost of living|living costs?|cost to live|live in japan|living 
 const NOSHEET = /beppu|nagasaki|gunkanjima|hashima|glover|dejima|inasa|peace memorial|atomic bomb dome|orizuru|shirakawa|gokayama|gassho|ogimachi|hakuba|happo|goryu|tsugaike|all-mountain|dazaifu|tenmangu|tabito|futsukaichi|kyushu national museum|kanzeonji|kamado|\bfuji\b|fuji-?q|kawaguchi|chureito|gotemba|fujikyu|fuji excursion|jungle bus|ghibli park|legoland|inuyama|nagoya castle|port of nagoya|scmaglev|toyota (automobile|commemorative)/;   // 2 Dec 2026 (w123): and Nagoya's sights. 2 Dec 2026 (w122): and Mt Fuji's. 1 Dec 2026: Shirakawa-go's (and Hakuba's, w112) fares and fees are in their own notes
 // local food questions (2 Dec 2026, w116): dishes, eating out and the food markets of Osaka and Kyoto
 const FOODQ = /\beat\b|\beating\b|\bfood|foodie|dish(es)?\b|cuisine|restaurant|street food|takoyaki|okonomiyaki|kushikatsu|double.dip|\budon\b|kitsune|sushi|battera|kaiseki|kyo-?ryori|washoku|tofu|yudofu|yuba|\bfu\b|obanzai|shojin|vegetarian|vegan|matcha|wagashi|sweets|green tea|\buji\b|nishiki|kuromon|dotonbori|kuidaore|hozenji|shinsekai|nishin|saba|pickles?|kawadoko|toast with sake|kanpai|kampai/;
-function search(q, n, topicWords) {
+function search(q, n, topicWords, chat) {
   const qLow = q.toLowerCase();
   const base = words(q);
+  // a follow-up ("what about the ticket price?") about a place whose prices are in its own notes: the chat's earlier
+  // questions name it, this one names no other big place (2 Dec 2026: LEGOLAND lost to the general price sheet)
+  const chatLow = String(chat || '').toLowerCase();
+  const nosheet = NOSHEET.test(qLow) || (NOSHEET.test(chatLow) && !/\b(tokyo|kyoto|osaka|japan rail|jr pass|shinkansen|hiroshima|sapporo|fukuoka|narita|haneda|kansai)\b/.test(qLow));
   const tw = (topicWords || []).map(stem).filter(w => !base.includes(w));
   // health cost questions: readers say "expensive" or "cost"; JNTO says "medical expenses" and "estimate"
   const careCost = CAREQ.test(qLow) && PRICEQ.test(qLow) ? ['expenses', 'estimate', 'payment', 'insurance'] : [];
@@ -118,15 +122,15 @@ function search(q, n, topicWords) {
       if (DOCS[i].has(w)) s += Math.log(1 + KB.length / (DF.get(w) || 1));
       else if (w.length >= 5 && LOW[i].includes(w)) s += Math.log(1 + KB.length / 8);   // word start, e.g. alcohol -> alcoholic
     }
-    if (priceQ(qLow) && !NOSHEET.test(qLow) && !LIVINGQ.test(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;
+    if (priceQ(qLow) && !nosheet && !LIVINGQ.test(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;
     if (LIVINGQ.test(qLow) && KB[i].t.startsWith('japan cost of living') && s > 0) s += 5;   // 1 Dec 2026: living costs, rent, wages, residents' insurance   // cost questions: prefer the official price sheet
-    if (NOSHEET.test(qLow) && /^(beppu|nagasaki|hiroshima|hiroshima peace|shirakawago|hakuba|dazaifu|fuji|nagoya) >/.test(KB[i].t) && s > 0) s += 4;
+    if (nosheet && /^(beppu|nagasaki|hiroshima|hiroshima peace|shirakawago|hakuba|dazaifu|fuji|nagoya) >/.test(KB[i].t) && s > 0) s += 4;
     if (/new year|hatsumode|new year'?s eve|31 dec/.test(qLow) && /new year|hatsumode/i.test(KB[i].t) && s > 0) s += 4;   // 1 Dec 2026 (w113): a New Year question gets the pieces headed New Year (Dazaifu's access pieces carry "dazaifu-tenmangu" in their links)
     if (/kumamoto|\baso\b|kusasenri|suizenji|shiromegurin|josaien/.test(qLow) && KB[i].t.startsWith('kumamoto >') && s > 0) s += 3;   // 2 Dec 2026 (w114): a Kumamoto question gets the Kumamoto note before the general JR Pass and Hakata pieces
     if (/\batms?\b|withdraw|take (out )?money|take cash/.test(qLow) && /\bATMs?\b/.test(KB[i].x) && s > 0) s += 2;   // 1 Dec 2026: cash machine questions get the pieces that name ATMs
     if (/cover charge|seat charge|table charge|otoshi|entry fee/.test(qLow) && /admission fee|otōshi|table charge|seat fee/.test(KB[i].x) && s > 0) s += 3;   // 1 Dec 2026: bar charges (Golden Gai, Omoide Yokocho)   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
-    if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
-    if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0) { const head = KB[i].t.split(' > ').pop().toLowerCase(); s += 1.5 * base.filter(w => w.length > 3 && head.includes(w)).length; }   // 2 Dec 2026 (w123): and the section headed with the thing asked about ("the seven hells"), as the larger notes base shifted the weights
+    if (nosheet && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
+    if (nosheet && priceQ(qLow) && s > 0) { const head = KB[i].t.split(' > ').pop().toLowerCase(); s += 1.5 * base.filter(w => w.length > 3 && head.includes(w)).length; }   // 2 Dec 2026 (w123): and the section headed with the thing asked about ("the seven hells"), as the larger notes base shifted the weights
     if (/\blate\b|delay/.test(qLow) && /hours? late|delayed by/i.test(KB[i].x) && s > 0) s += 2;   // 2 Dec 2026 (w123): a delay question gets the pieces about late trains (the refund rule)
     if (/\bfined?\b|\bfines\b|penalt/.test(qLow) && /ordinances with fines/i.test(KB[i].t) && s > 0) s += 4;   // 2 Dec 2026 (w115): a fine question gets the etiquette note's table of fines
     if (FOODQ.test(qLow) && KB[i].t.startsWith('osaka kyoto food >') && s > 0) s += 3;   // 2 Dec 2026 (w116): a local food question gets the Osaka and Kyoto food note
@@ -145,7 +149,7 @@ function search(q, n, topicWords) {
   }).filter(x => x[0] > 0).map(([s, i]) => [s / (0.75 + 0.25 * LEN[i] / AVG_LEN), i]).sort((a, b) => b[0] - a[0]);   // long notes no longer win by length alone
   // cost questions: the best few pieces from the official price sheet come first
   let list = scored;
-  if ((priceQ(qLow) || budget.length) && !NOSHEET.test(qLow) && !LIVINGQ.test(qLow)) {
+  if ((priceQ(qLow) || budget.length) && !nosheet && !LIVINGQ.test(qLow)) {
     // a whole-trip budget always gets the costs every trip has: city transport (with taxis) and the departure tax
     const must = budget.length ? scored.filter(x => /> (?:City transport|Taxes and fees)$/.test(KB[x[1]].t)) : [];
     const prices = must.concat(scored.filter(x => KB[x[1]].t.startsWith('japan prices') && !must.includes(x)).slice(0, budget.length ? 3 : 3));
@@ -438,7 +442,9 @@ export default async function handler(req, res) {
   if (lim) return res.status(429).json({ ok: false, error: lim === 'daily' ? 'The assistant is busy today. Please try again tomorrow.' : 'That is a lot of questions in a short time. Please try again in a few minutes.' });
 
   const t0 = Date.now();
-  const notes = search(q, 9, (TOPIC_WORDS[topic] || []).concat(words(prev)));
+  // follow-ups: the words of the previous question and of the chat's earlier questions (2 Dec 2026: "what about ticket
+  // price?" after a suggested question about snacks had lost "LEGOLAND", asked two questions before)
+  const notes = search(q, 9, (TOPIC_WORDS[topic] || []).concat(words(prev), ...ctx.map(x => words(x.q))), [prev].concat(ctx.map(x => x.q)).join(' '));
   const guide = guideFor(q + ' ' + prev, topic);
   const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0] };
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)

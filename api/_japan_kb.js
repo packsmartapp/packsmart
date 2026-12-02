@@ -7148,58 +7148,58 @@ export default [
 ]
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
-"x": "- LEGOLAND Japan suitcases and food, in short: \"Large-sized luggage, including luggage with wheels\" is not permitted in\n  the park, and outside food and drinks are prohibited (baby food, allergy lunch boxes and a small water bottle are\n  allowed). (Source: LEGOLAND Japan, FAQ, as below)\n- LEGOLAND's own site (legoland.jp) was blocked (403). Only the city bureau's spot page was read; check every figure\n  on legoland.jp before publishing.",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"x": "- LEGOLAND Japan ticket prices, in short: a 1 Day ticket bought online starts from 3,700 yen for a child (3 to 18) and\n  4,900 yen for an adult (19 and over); the price depends on the date (the site shows \"from\"). LEGOLAND plus SEA LIFE\n  Nagoya from 4,500 yen (child) and 5,700 yen (adult). Check the price for your date on LEGOLAND Japan's own site.\n  Closed days 2026-27: 8-10 September 2026, 13-14 and 19-21 January 2027, 11-13 May 2027. (Source: LEGOLAND Japan,\n- LEGOLAND Japan suitcases and food, in short: \"Large-sized luggage, including luggage with wheels\" is not permitted in\n  the park, and outside food and drinks are prohibited (baby food, allergy lunch boxes and a small water bottle are\n  allowed). (Source: LEGOLAND Japan, FAQ, as below)\n  page differs, follow LEGOLAND's own.",
 "u": []
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- English page: \"Opened in April 2017, LEGOLAND® Japan is an outdoor theme park for kids ages two to twelve\"; \"over 40\n  rides, attractions, and shows in eight different areas\"; SEA LIFE Nagoya and the LEGOLAND® Japan Hotel are part of\n  the resort. Address 2-2-1 Kinjo-futo, Minato-ku. Hours \"From 10:00. Closing time differs depending on the day (see\n  the website).\" Closed \"Irregular (see the website).\" 1 Day Pass \"Children: 3,700-5,200 yen\", \"Adults: 4,900-7,800\n  yen\" (tax included), \"Varies depending on the season\". (Source: Nagoya Convention & Visitors Bureau, LEGOLAND® JAPAN\n  RESORT, https://www.nagoya-info.jp/en/spot/detail/17/ , read 2 Dec 2026)",
 "u": [
 "https://www.nagoya-info.jp/en/spot/detail/17/"
 ]
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- Conflicts between the bureau's English and Japanese pages: access \"Just outside of Kinjo-futo Station\" (EN) vs\n  \"あおなみ線「金城ふ頭」駅下車。徒歩10分\" (10 minutes' walk, JA); child ages \"Ages 3–12\" (EN) vs \"こどもは3歳～18歳、\n  おとなは19歳以上\" (child 3-18, adult 19+, JA). Use neither without LEGOLAND's own page. (Source: Nagoya Convention &\n  Visitors Bureau, レゴランド, https://www.nagoya-info.jp/spot/detail/17/ , read 2 Dec 2026)\n  years old\" 4,900 yen (\"Enjoy a full day at LEGOLAND Japan\"); LEGOLAND Japan + SEA LIFE Aquarium, child 4,500 yen,\n  adult 5,700 yen (\"800 more to Enjoy SEA LIFE Nagoya Aquarium\"); SEA LIFE Nagoya Aquarium only, \"Online Saver\", child\n  1,400 yen, adult 1,800 yen; Overnight Plan \"(+TAX) Per Person\" from 16,150 yen, \"Including 2 Day Combo Tickets\",\n  \"Breakfast is included\". Annual passes (online price): Weekday child 7,500 / adult 10,900 yen (\"Admission available\n  on 258 days\"); Standard 13,800 / 19,900 yen and Premium 18,900 / 23,900 yen (both with SEA LIFE Nagoya). This settles\n  the ages: the official page prices children as 3 to 18 and adults as 19 and over (the bureau's English \"3-12\" is\n  screenshots)\n  the Aonami Line \"Approx. 24min\"; Sakae to Nagoya Station by the Higashiyama Line \"Approx. 5min\"; Kanayama to Nagoya\n  Station by the JR Line \"Approx. 5min\". \"Access from Kinjo Futo Station to LEGOLAND Japan\": a map with a \"Pedestrian\n  Bridge/Deck\" from the station past the Furniture Dome and Maker's Pier and a \"Pedestrian Walkway\" and \"passage way\" to\n  the park, the LEGOLAND Japan Hotel and SEA LIFE Nagoya Aquarium beside it (no walking time given). \"LEGOLAND Japan does\n  not have dedicated parking lots, please use 'Kinjo Futo Parking'\" (run by the City of Nagoya); \"As the parking lots are\n  expected to be crowded, please use public transportation, whenever possible\". Contact: \"0570-05-8605\", business hours\n  9:00-17:00 (LEGOLAND Japan / SEA LIFE Nagoya Aquarium and the LEGOLAND Japan Hotel, year-round); \"The telephone number\n  for international calls is 050-5840-0505\"; \"Automated information is available 24 hours a day.\" (Source: LEGOLAND",
 "u": [
 "https://www.nagoya-info.jp/spot/detail/17/"
 ]
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- LEGOLAND Japan's calendar page notes: \"Times, schedules and activities are subject to change without notice.\" \"Also,\n  admission may start earlier than the Park opening time on busy days such as weekends and holidays.\" \"This calendar is\n  not for Annual Pass admission dates.\" SEA LIFE: \"may ask guests to wait for the admission or restrict admission\n  screenshots; the dates and hours themselves were not on the screenshot)",
 "u": []
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- LEGOLAND Japan's FAQ: \"Over 40 rides, live shows and attractions\"; \"A park where the whole family can spend a day out\n  having fun together\"; \"Outdoor attractions you can enjoy all year long\"; \"7 different lands, each with its own theme\";\n  \"17 million LEGO bricks and 10,000 LEGO models\". \"The park can be enjoyed by children from 2 to 12 years of age along\n  with their entire family.\" (The visitor bureau's \"eight areas\" differs; use the park's 7.) Opening time shown on the\n  site on 2 Dec 2026: \"LEGOLAND Japan: Opening time 10:00 - 17:00\". Payment (FAQ): credit cards JCB, American Express,\n  Diners Club, Discover, Visa, Mastercard, UnionPay and contactless; QR/barcode: Alipay+, WeChat Pay, PayPay, Rakuten\n  Pay, d払い, AEON Pay and the Smart Code group. (Source: LEGOLAND Japan, FAQ and home page, read 2 Dec 2026 via the",
 "u": []
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- Closed days, from LEGOLAND Japan's 2026-2027 Annual Pass Calendar (grey = \"休園日 Closed\"): 8-10 September 2026;\n  13-14 and 19-21 January 2027; 11-13 May 2027. No closed days shown in December 2026, February or March 2027. \"The\n  colored Calendar is subject to change without notice.\" (Source: LEGOLAND Japan, Annual Pass Calendar 2026-2027, read",
 "u": []
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- Height Restriction List (minimum height / maximum height): must be taller than: Flying NINJAGO \"higher than 125cm\",\n  Splash Pad water slide \"higher than 102cm\" (Splash Pad temporarily closed), Beetle Bounce \"higher than 90cm\". The\n  Dragon: 105-120 cm with an adult, maximum 195 cm. With a responsible adult below the height: Submarine Adventure and\n  Lost Kingdom Adventure under 130 cm; Coast Guard HQ under 125 cm; Kai's Sky Masters 90-125 cm; Cat Cloud Busters,\n  S.Q.U.I.D. Surfer and Merlin's Challenge 100-120 cm; Merlin's Flying Machines 90-120 cm; Splash Battle under 120 cm;\n  Brick Party under 110 cm; Rescue Academy 90-110 cm; Lloyd's Spinjitzu Spinners 105-110 cm (temporarily closed);\n  Cargo Ace, Dragon's Apprentice and Anchors Away! 90-105 cm; LEGO Factory Tour, LEGO NINJAGO Live, DUPLO Express,\n  Palace Cinema and Observation Tower under 100 cm; Imagination Celebration 90-100 cm; City Airport 80-100 cm. No height\n  restrictions: LEGO Creative Workshop, Robotic Play Centre, Rebuild the World Center, DUPLO Play, Pharaoh's Revenge, The\n  Secret Chamber of Amset-ra, Ocean King Games, Kingdom Games, Blue Coat Games, Castaway Camp, Miniland, Rainbow Design\n  Studio, Driving School, Jr. Driving School, Build a Boat, The Wharf, Police Building Experience, Stop&Go Games, Cole's\n  Rock Climbing Wall, Jay's Lightning Drill. (Source: LEGOLAND Japan, Height Restriction List and attraction pages, read",
 "u": []
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- Food and drink (FAQ): \"It is prohibited to bring lunch boxes and drinks into the park\", including \"Drinks in\n  bottles/cans\", \"Alcoholic beverages\", \"Foodstuffs including box lunches, rice balls and other kinds of snacks\".\n  Exceptions (\"please show items at security check, before entering the park\"): \"Baby food\"; \"guests with special food\n  allergies are permitted to bring lunch boxes into the park\"; \"If you have a water bottle or thermos small enough to fit\n  in your bag, you're allowed to bring it.\" Items not permitted: \"Outdoor wagons\", \"Push tricycles\", \"Large-sized\n  luggage, including luggage with wheels\", rollerblades and skateboards, bats and golf clubs, \"Photography equipment,\n  such as tripods (monopods)\", musical instruments, toy guns (including water guns), balloons and fireworks, \"Pet\n  animals (excluding guide dogs)\", transceivers, flags and armbands, and dangerous items (\"Food scissors (scissors for\n  baby food) are available at the park restaurants\"). Prohibited activities include \"Excessively skimpy attire and/or\n  exposure of tattoos, etc.\", \"Conduct under the influence of alcohol\", costumes that \"cause a sense of fear in\n  children\", flyers and street trading. \"The LEGOLAND Discovery Centers in Tokyo and Osaka are indoor attractions\";\n  screenshots)",
 "u": []
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- Not on the screenshots: the price for under-3s, re-entry, and whether adults may enter without children. Still gaps.\n- SEA LIFE Nagoya: \"a hands-on aquarium located in the LEGOLAND® Japan Hotel\"; 2-7-1 Kinjo-futo; hours \"Differs\n  depending on the day\"; \"Open year-round\"; 1 Day Pass children 1,500 yen, adults 1,900 yen. (Source: Nagoya Convention\n  & Visitors Bureau, SEA LIFE Nagoya, https://www.nagoya-info.jp/en/spot/detail/3/ , read 2 Dec 2026)",
 "u": [
 "https://www.nagoya-info.jp/en/spot/detail/3/"
 ]
 },
 {
-"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
+"t": "nagoya > Nagoya Station and Nagoya: official sources > LEGOLAND Japan and SEA LIFE Nagoya (LEGOLAND Japan, via the owner's screenshots; Nagoya Convention & Visitors Bureau, JR Central, read 2 Dec 2026)",
 "x": "- Aonami line: Nagoya to Kinjofuto \"about 24 minutes\" (JR Central's SCMaglev page, below). The Aonami line's own site\n  (Japanese) gives fares by distance from 210 yen; no Nagoya-Kinjo-futo time on its pages read. manaca works on the\n  Aonami Line (Meitetsu manaca page). (Sources: JR Central, https://museum.jr-central.co.jp/en/access/ ; Nagoya Rinkai\n  Rapid Transit, 割引乗車券, https://www.aonamiline.co.jp/ticket/discount ; Meitetsu, IC Card \"manaca\",\n  https://www.meitetsu.co.jp/eng/train/Ticket/manaca/index.html , read 2 Dec 2026)",
 "u": [
 "https://museum.jr-central.co.jp/en/access/",
