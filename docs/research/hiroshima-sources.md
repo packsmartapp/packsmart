@@ -9,6 +9,12 @@ and the Hiroshima-Yamaguchi Area Pass) is not repeated here: see the Miyajima no
 building sites (minamoa, ekie), Hiroshima Bus, the Meipuru-pu loop bus operator and JR's station detail pages could not
 be read; see Gaps.
 
+## What to see in Hiroshima: the main sights, in short (from the sections below and the Peace Park note)
+- Things to do and places to visit in Hiroshima, as covered in these notes and in `hiroshima-peace-sources.md`: the
+  Peace Memorial Park with the Atomic Bomb Dome, the Hiroshima Peace Memorial Museum, the memorials and the Orizuru Tower
+  beside the park, all reached by Hiroden tram from the station; and Miyajima, with Itsukushima Shrine and its Great
+  Torii, as a trip by JR and ferry (`miyajima-sources.md`). (Sources: as in each section below)
+
 ## Station layout (JR West station map "As of June 5 2026", read 30 Nov 2026)
 Source: https://www.westjr.co.jp/global/en/timetable/pdf/station_hiroshima.pdf (English, 4 pages; linked from
 https://www.westjr.co.jp/global/en/timetable/)

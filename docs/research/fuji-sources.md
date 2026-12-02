@@ -23,6 +23,11 @@ Town's own news on the "Lawson" viewpoint screen could not be found; see the las
 119, Japan Visitor Hotline, Seven Bank and Japan Post Bank card rules) are in `japan-basics-sources.md`,
 `japan-health-sources.md` and `station-atm-exits-sources.md` and are only pointed to here.
 
+## What to see around Mt Fuji: the main sights, in short (from the sections below)
+- Things to do and places to visit around Mt Fuji, as covered in these notes: Fuji-Q Highland; Lake Kawaguchi with Oishi
+  Park and the lakeside; the Chureito Pagoda; Gotemba Premium Outlets; Fuji Safari Park; where and when you are most
+  likely to see the mountain; and the climbing season basics. (Sources: as in each section below)
+
 ## Getting there: highway bus from Busta Shinjuku to Fuji-Q Highland and Kawaguchiko Station
 - Fujikyu Bus, route "Shinjuku Station ~ Fuji-Q Highland, Kawaguchiko Sta., Mt. Fuji Station, Yamanakako area":
   "Operator: Fujikyu Bus, Keio Bus". Fare "Adult 2,200円〜 / child 1,100円〜". "If you pay online (book online), the fare

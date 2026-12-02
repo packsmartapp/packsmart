@@ -19,6 +19,11 @@ Important context for the whole note: a large earthquake, the "令和8年熊本�
 struck on 28 July 2026 (details under "Help" below). Some facilities closed after it and are only now reopening. Treat
 every opening and transport fact below as true on the read date only.
 
+## What to see in Kumamoto: the main sights, in short (from the sections below)
+- Things to do and places to visit in Kumamoto, as covered in these notes: Kumamoto Castle; Suizenji Jojuen garden;
+  Mount Aso; and Kumamon around the city. Trams and the Shiromegurin loop bus link the station and the sights.
+  (Sources: as in each section below)
+
 ## Hakata to Kumamoto by Shinkansen
 
 - Three train types run Hakata to Kumamoto on the Kyushu Shinkansen: みずほ Mizuho, さくら Sakura and つばめ Tsubame. On

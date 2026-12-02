@@ -14,6 +14,12 @@ ordinance page could not be read; see the last section. National basics (Japan V
 Post Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-health-sources.md` and
 `station-atm-exits-sources.md` and are only pointed to here.
 
+## What to see in Hakuba: the main sights, in short (from the sections below)
+- Things to do and places to visit in Hakuba, as covered in these notes: skiing and snowboarding across the Hakuba Valley
+  resorts (the All-Mountain Pass and each resort's tickets below), linked in winter by the valley shuttle buses; onsen
+  (village manners below); and the green season in summer, briefly. Read the snow and mountain safety rules first.
+  (Sources: as in each section below)
+
 ## What Hakuba is (Hakuba Valley Promotion Board, JNTO, JMA)
 - "“Hakuba Valley” is the collective name for the Hakuba area, located at the foot of the Northern Alps in northern
   Nagano Prefecture (encompassing Omachi City, Hakuba Village, and Otari Village). It is one of Japan’s largest

@@ -118,7 +118,7 @@ function search(q, n, topicWords, chat) {
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
   if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));
-  if (/what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)/.test(qLow)) qs.push(stem('sights'), stem('see'));   // 2 Dec 2026: "what can we visit in Kanazawa?" = a place's sights overview   // 2 Dec 2026 (w114): "how long is the Shinkansen" = the notes' "Journey times"
+  const sightsQ = /what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)/.test(qLow);   // 2 Dec 2026: "what can we visit in Kanazawa?" = that place's sights overview (scored below)
   if (/(talk|call|speak|chat)\w*.{0,20}phone|phone calls?/.test(qLow) && /train|bus|subway|shinkansen|metro/.test(qLow)) qs.push(stem('silent'), stem('manners'), stem('frowned'));   // 2 Dec 2026 (w115): phone manners on trains, not SIM cards
   const routeWords = base.concat(...base.map(w => ALIAS[w] || []));
   const scored = KB.map((p, i) => {
@@ -126,6 +126,12 @@ function search(q, n, topicWords, chat) {
     for (const w of qs) {
       if (DOCS[i].has(w)) s += Math.log(1 + KB.length / (DF.get(w) || 1));
       else if (w.length >= 5 && LOW[i].includes(w)) s += Math.log(1 + KB.length / 8);   // word start, e.g. alcohol -> alcoholic
+    }
+    if (!sightsQ && KB[i].t.includes('the main sights, in short')) s *= 0.5;   // an overview is for sightseeing questions; it must not crowd out the detail
+    if (sightsQ && KB[i].t.includes('the main sights, in short')) {   // only the overview of the place asked about
+      const head = KB[i].t.split(' > ').pop().toLowerCase();
+      if (qLow.split(/[^a-z-]+/).some(w => w.length > 3 && !/^(what|visit|sights?|things|places|worth|seeing|visiting|there|should)$/.test(w) && head.includes(w))) s += 20;
+      else if (PLACE_Q.test(qLow)) s *= 0.2;   // another place's overview
     }
     if (priceQ(qLow) && !nosheet && !LIVINGQ.test(qLow) && KB[i].t.startsWith('japan prices') && s > 0) s += 4;
     if (LIVINGQ.test(qLow) && KB[i].t.startsWith('japan cost of living') && s > 0) s += 5;   // 1 Dec 2026: living costs, rent, wages, residents' insurance   // cost questions: prefer the official price sheet

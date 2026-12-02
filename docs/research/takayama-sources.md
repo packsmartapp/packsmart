@@ -14,6 +14,12 @@ the newer or more direct one is named. The Shirakawa-go bus timetable and the Sh
 Hotline 050-3816-2787, Seven Bank and Japan Post Bank card rules) are in `japan-basics-sources.md`,
 `japan-health-sources.md` and `station-atm-exits-sources.md`, and are only pointed to here.
 
+## What to see in Takayama: the main sights, in short (from the sections below)
+- Things to do and places to visit in Takayama, as covered in these notes: the old town (Sanmachi) and how to behave
+  there; the morning markets (Miyagawa and Jinya-mae); Takayama Jinya; the Takayama Festival and the Festival Floats
+  Exhibition Hall; Hida no Sato (Hida Folk Village); Hida beef; Gero Onsen as a nearby trip; and Shirakawa-go by bus from
+  the Nohi Bus Center (`shirakawago-sources.md`). (Sources: as in each section below)
+
 ## Getting to Takayama: Limited Express Hida from Nagoya (JR Central timetable from March 2026)
 - JNTO: "Trains from Nagoya and Toyama serve Takayama. The journey from Nagoya takes about 2 hours 20 minutes, and from
   Toyama it takes around 1 hour 30 minutes. Highway buses also operate to Takayama from Matsumoto." (Source: JNTO,

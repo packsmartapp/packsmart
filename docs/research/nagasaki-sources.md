@@ -13,6 +13,12 @@ Kaiun, yamasa-kaiun.net). Japanese pages are translated faithfully and marked "(
 sources disagree, both are given. This note restates and extends the "Next phase: Nagasaki" section of
 `fukuoka-sources.md`. Everything was read on 30 Nov 2026.
 
+## What to see in Nagasaki: the main sights, in short (from the sections below)
+- Things to do and places to visit in Nagasaki, as covered in these notes: the Nagasaki Atomic Bomb Museum, the Peace
+  Park and the hypocentre; Glover Garden and Oura Cathedral; Dejima; Gunkanjima (Hashima) by landing tour; and the night
+  view from Mt Inasa by the Nagasaki Ropeway. The tram links most of them; an official day-trip order is below.
+  (Sources: as in each section below)
+
 ## Fukuoka (Hakata) to Nagasaki by train (JR Kyushu timetable for Monday 30 Nov 2026, read 30 Nov 2026)
 Sources: https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283 (Hakata) and
 https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28533 (Nagasaki; station code 28533 found in the

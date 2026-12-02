@@ -3,6 +3,12 @@
 Started 23 Nov 2026. Each fact names its source. JR East and Tokyo Metro block the cloud sandbox;
 their maps come from the owner's screenshots of the official English pages.
 
+## What to see around Ueno: the main sights, in short (from the sections below)
+- Things to do and places to visit around Ueno, as covered in these notes: Ueno Park, "known for cherry blossoms and
+  Shinobazu Pond", about 1,200 cherry trees and lotus on the pond in late July, 2 minutes' walk from JR Ueno; open 5:00
+  to 23:00. (Sources: Tokyo Metropolitan Park Association and Tokyo Metropolitan Government, Bureau of Construction,
+  as below)
+
 ## JR East station map (owner's screenshots, 23 Nov 2026; map marked "As of November, 2026")
 Source: https://www.jreast.co.jp/en/e/stations/e204.html (floor tabs 1F-M2, 2F, 3F, B4-B1)
 

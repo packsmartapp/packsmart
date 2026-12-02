@@ -9,6 +9,11 @@ translated faithfully and marked "(translated)". Where two official sources disa
 and extends the "Next phase: Beppu" section of `fukuoka-sources.md`; the Hakata Shinkansen times are there and are not
 repeated. Everything was read on 30 Nov 2026.
 
+## What to see in Beppu: the main sights, in short (from the sections below)
+- Things to do and places to visit in Beppu, as covered in these notes: the seven hells (jigoku), five in the Kannawa
+  area and two near Shibaseki, reached by Kamenoi Bus from Beppu Station (a walking route and time below); and Beppu's
+  onsen (basics for a visitor below). (Sources: as in each section below)
+
 ## The seven hells (Beppu Jigoku association, read 30 Nov 2026)
 Sources: https://www.beppu-jigoku.com/ , https://www.beppu-jigoku.com/fee/index.html ,
 https://www.beppu-jigoku.com/access/index.html , https://www.beppu-jigoku.com/discount/index.html (and its coupon image

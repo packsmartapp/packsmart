@@ -26,6 +26,12 @@ be guaranteed as this site uses machine translation", so the Japanese page is th
 `japan-health-sources.md` and `station-atm-exits-sources.md`; the Limited Express Hida timetable and Takayama side are
 in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. They are only pointed to here.
 
+## What to see in Nagoya: the main sights, in short (from the sections below)
+- Things to do and places to visit in and around Nagoya, as covered in these notes: Ghibli Park; LEGOLAND Japan and SEA
+  LIFE Nagoya; the Port of Nagoya Public Aquarium; the Toyota museums; Nagoya Castle; Atsuta Jingu; Inuyama Castle; the
+  SCMAGLEV and Railway Park; and Nagoya's own food. The Me~guru bus and the subway link the city sights.
+  (Sources: as in each section below)
+
 ## Nagoya Station layout: JR, Meitetsu, Kintetsu, subway, Aonami line (JR Central, Kintetsu, Nagoya Convention & Visitors Bureau, read 2 Dec 2026)
 - JR Central's English station map of Nagoya ("Platform Guide", read from the map image) names two street sides:
   "Sakura-Dori Gate" (east side, towards the towers, the subway Higashiyama Line, Meitetsu Nagoya Station and Kintetsu

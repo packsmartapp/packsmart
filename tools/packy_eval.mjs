@@ -311,6 +311,12 @@ const CASES = [
   ['How much are LEGOLAND Japan tickets?', 'nagoya', /from 3,700 yen/],
   // 2 Dec 2026: a new place after a Ueno question must not bring back Ueno or Narita notes
   ['what can we visit in Kanazawa?', 'japan', /Kenrokuen/, /ueno|narita|skyliner/i, ['How do I get from Ueno to Narita Airport?']],
+  // 2 Dec 2026: sights questions find that place's overview, and never another place's
+  ['What can we visit in Takayama?', '', /What to see in Takayama/, /what to see (in|on|around|from) (?!takayama)/i],
+  ['Things to do in Nagoya?', '', /What to see in Nagoya/, /what to see (in|on|around|from) (?!nagoya)/i],
+  ['What should I see on Miyajima?', '', /What to see on Miyajima/, /what to see in hiroshima/i],
+  ['What is there to see in Nagasaki?', '', /What to see in Nagasaki/, /what to see (in|on|around|from) (?!nagasaki)/i],
+  ['What can I visit in Tokyo?', '', /./, /what to see (around ueno|on miyajima)/i],
   ['Can I bring baby food to LEGOLAND?', 'nagoya', /Baby food/],
   ['What is hitsumabushi?', '', /three different ways|3つの味/],
   ['Which track does the Hida to Takayama leave from at Nagoya?', '', /track 11/],

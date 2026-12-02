@@ -6,6 +6,11 @@ export default [
 "u": []
 },
 {
+"t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > What to see in Beppu: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Beppu, as covered in these notes: the seven hells (jigoku), five in the Kannawa\n  area and two near Shibaseki, reached by Kamenoi Bus from Beppu Station (a walking route and time below); and Beppu's\n  onsen (basics for a visitor below). (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article) > The seven hells (Beppu Jigoku association, read 30 Nov 2026)",
 "x": "Sources: https://www.beppu-jigoku.com/ , https://www.beppu-jigoku.com/fee/index.html ,\nhttps://www.beppu-jigoku.com/access/index.html , https://www.beppu-jigoku.com/discount/index.html (and its coupon image\ndiscount/images/ticket_2026.jpg), https://www.beppu-jigoku.com/footbath/index.html ,\nhttps://www.beppu-jigoku.com/scenic/index.html , https://www.beppu-jigoku.com/pamphlet/images/English.pdf (the\nassociation's English leaflet), the seven hell pages (umi/, chinoike/, tatsumaki/, shiraike/, bouzu/, oniyama/,\nkamado/ index.html), news items news-detail.php?id=13 and id=36 (Japanese and English notice images)\n- Operator: Beppu Jigoku Association (別府地獄組合), 559-1 Kannawa, Beppu, tel. 0977-66-1577.",
 "u": [
@@ -259,6 +264,11 @@ export default [
 {
 "t": "dazaifu > Dazaifu: official sources",
 "x": "How this note was made: research for the \"Dazaifu day trip from Fukuoka\" article, read on 1 Dec 2026. Facts come only\nfrom Dazaifu Tenmangu's own site (www.dazaifutenmangu.or.jp, English and Japanese pages, its news posts and its two\nNew Year traffic maps, PDFs rendered and read), Nishitetsu (Nishi-Nippon Railroad: www.nishitetsu.jp, its timetable\nsite jik.nishitetsu.jp, its Tabito train site inf.nishitetsu.jp and its ticket site www.ensen24.jp, all run by\nNishitetsu), the Dazaifu Tourism Association (一般社団法人 太宰府観光協会, dazaifu.org, which runs the city tourist\ninformation centre at the station), Dazaifu City (www.city.dazaifu.lg.jp), the Kyushu National Museum\n(www.kyuhaku.jp), the JR Kyushu station timetable site (www.jrkyushu-timetable.jp), Fukuoka City's official guide\n(gofukuoka.jp) and JNTO. Japanese pages are translated faithfully and marked \"(translated)\". Where two official\nsources disagree, both are given. Times are from the timetables valid on 1 Dec 2026 (Nishitetsu trains: timetable\nof 14 March 2026; Nishitetsu fares: revised 1 April 2026). Hakata Station itself (layout, lockers, the subway, IC\ncards, the Fukuoka Tourist City Pass in full) is in `fukuoka-sources.md` and is not repeated here; national basics\n(Japan Visitor Hotline, cash and ATMs) are in `japan-basics-sources.md`.",
+"u": []
+},
+{
+"t": "dazaifu > Dazaifu: official sources > What to see in Dazaifu: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Dazaifu, as covered in these notes: Dazaifu Tenmangu; the approach street (sando)\n  with its shops; the Kyushu National Museum; Komyozenji temple; and the other official sights listed below. All are a\n  walk from Nishitetsu Dazaifu Station. (Sources: as in each section below)",
 "u": []
 },
 {
@@ -1226,6 +1236,11 @@ export default [
 "u": []
 },
 {
+"t": "fuji > Mt Fuji day trips from Tokyo: official sources > What to see around Mt Fuji: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit around Mt Fuji, as covered in these notes: Fuji-Q Highland; Lake Kawaguchi with Oishi\n  Park and the lakeside; the Chureito Pagoda; Gotemba Premium Outlets; Fuji Safari Park; where and when you are most\n  likely to see the mountain; and the climbing season basics. (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "fuji > Mt Fuji day trips from Tokyo: official sources > Getting there: highway bus from Busta Shinjuku to Fuji-Q Highland and Kawaguchiko Station",
 "x": "- Fujikyu Bus, route \"Shinjuku Station ~ Fuji-Q Highland, Kawaguchiko Sta., Mt. Fuji Station, Yamanakako area\":\n  \"Operator: Fujikyu Bus, Keio Bus\". Fare \"Adult 2,200円〜 / child 1,100円〜\". \"If you pay online (book online), the fare\n  from Shinjuku to Fuji-Q Highland / Kawaguchiko Sta. is discounted to 2,000 yen Adult.\" \"The fare to Yamanakako Hirano\n  is 2,650 yen Adult (2,350 yen online). Child 's fares are half price (rounded up to the nearest 10 yen).\" (Source:\n  Fujikyu Bus, Shinjuku Station ~ Fuji-Q Highland, Kawaguchiko Sta., Mt. Fuji Station, Yamanakako area,\n  https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/ , read 2 Dec 2026)",
 "u": [
@@ -1781,6 +1796,11 @@ export default [
 {
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles)",
 "x": "Started 30 Nov 2026. Facts come from JR West (its English Hakata station map), JR Kyushu's station timetable site, the\nJapan Rail Pass site of the JR Group, Fukuoka City Subway (Fukuoka City Transportation Bureau), Fukuoka City (its yatai\npages and rules), Fukuoka City's official tourist guide (gofukuoka.jp), Fukuoka Airport (Fukuoka International Airport\nCo.), Nishitetsu (Nishi-Nippon Railroad, the bus operator) and JR Hakata City (the station building company). For the\nnext phase, Beppu facts come from the Beppu Jigoku association's own site. Japanese pages were read where the English\npage lacked a fact, and are translated faithfully. Where two official sources disagree, both are given. JR Kyushu's own\nsite (rail passes, station pages), the city's Japanese tourism site Yokanavi, the HEARTS airport bus and Nagasaki's tram\noperator could not be read; see Gaps. Japan Visitor Hotline, Seven Bank card rules and other national basics are in the\nbasics and station ATM notes and are not repeated here.",
+"u": []
+},
+{
+"t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > What to see in Fukuoka: the main sights, in short (from the sections below, and the other Kyushu notes)",
+"x": "- Things to do and places to visit in and from Fukuoka, as covered in these notes: the yatai food stalls in the evening\n  (rules and tips below, more in `fukuoka-yatai-sources.md`); Dazaifu Tenmangu as a half-day trip (`dazaifu-sources.md`);\n  and day trips by train to Beppu's hells (`beppu-sources.md`), Nagasaki (`nagasaki-sources.md`) and Kumamoto Castle\n  (`kumamoto-sources.md`). The subway links Hakata, Tenjin and the airport. (Sources: as in each section below)",
 "u": []
 },
 {
@@ -2532,6 +2552,11 @@ export default [
 {
 "t": "hakuba > Hakuba: official sources",
 "x": "How this note was made: written 1 Dec 2026 for a Hakuba winter article (getting there and getting around for a ski or\nsnow trip, readers from abroad, many from Australia). Every fact below was read on 1 Dec 2026 from an official or\nprimary source: the Hakuba Valley Promotion Board (hakubavalley.com, the ten resorts' joint site: pass, shuttle buses,\nsafety tips), Alpico (alpico.co.jp, Japanese timetables and fare tables, and its English site visit-nagano.alpico.co.jp),\nJR East's timetable site (timetables.jreast.co.jp, the December 2026 \"2612\" timetables), the Japan Rail Pass site of the\nJR Group, Hakuba Village (vill.hakuba.lg.jp, and its own multicultural site welcomehakuba.com, \"© 2020 Hakuba Village\nOffice\"), Hakuba Happo-one Snow Resort (happo-one.jp), the Nagano Prefectural Police (pref.nagano.lg.jp/police), Nagano\nPrefecture's 2026 winter mountain \"Safety Book\", the Japan Meteorological Agency (climate normals for its Hakuba station)\nand JNTO. Japanese pages are translated faithfully. Where two official sources disagree, both are given. The village\ntourism bureau sites, Hakuba Cortina's own site, Seven Bank and Japan Post ATM finders and the Nagano mountain safety\nordinance page could not be read; see the last section. National basics (Japan Visitor Hotline, Seven Bank and Japan\nPost Bank card rules, 110 and 119) are in `japan-basics-sources.md`, `japan-health-sources.md` and\n`station-atm-exits-sources.md` and are only pointed to here.",
+"u": []
+},
+{
+"t": "hakuba > Hakuba: official sources > What to see in Hakuba: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Hakuba, as covered in these notes: skiing and snowboarding across the Hakuba Valley\n  resorts (the All-Mountain Pass and each resort's tickets below), linked in winter by the valley shuttle buses; onsen\n  (village manners below); and the green season in summer, briefly. Read the snow and mountain safety rules first.\n  (Sources: as in each section below)",
 "u": []
 },
 {
@@ -3558,6 +3583,11 @@ export default [
 {
 "t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide)",
 "x": "Started 30 Nov 2026. Facts come from JR West, the Japan Rail Pass site of the JR Group, JR Central, Hiroden (Hiroshima\nElectric Railway, which also runs the airport limousine bus timetable), Hiroshima City, the Hiroshima Peace Memorial\nMuseum and Dive! Hiroshima (the official guide of the Hiroshima Tourism Association, Hiroshima Prefecture and Hiroshima\nCity). Japanese pages were read where the English page lacked a fact, and are translated faithfully. Where two official\nsources disagree, both are given. Getting to Miyajima (JR Sanyo Line, tram line 2, the ferries, the Hiroden day passes\nand the Hiroshima-Yamaguchi Area Pass) is not repeated here: see the Miyajima note. The airport's own site, the station\nbuilding sites (minamoa, ekie), Hiroshima Bus, the Meipuru-pu loop bus operator and JR's station detail pages could not\nbe read; see Gaps.",
+"u": []
+},
+{
+"t": "hiroshima > Hiroshima Station: sources and facts (research for the Hiroshima Station Pocket Guide and the Hiroshima Station guide) > What to see in Hiroshima: the main sights, in short (from the sections below and the Peace Park note)",
+"x": "- Things to do and places to visit in Hiroshima, as covered in these notes and in `hiroshima-peace-sources.md`: the\n  Peace Memorial Park with the Atomic Bomb Dome, the Hiroshima Peace Memorial Museum, the memorials and the Orizuru Tower\n  beside the park, all reached by Hiroden tram from the station; and Miyajima, with Itsukushima Shrine and its Great\n  Torii, as a trip by JR and ferry (`miyajima-sources.md`). (Sources: as in each section below)",
 "u": []
 },
 {
@@ -5828,6 +5858,11 @@ export default [
 "u": []
 },
 {
+"t": "kumamoto > Kumamoto: official sources > What to see in Kumamoto: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Kumamoto, as covered in these notes: Kumamoto Castle; Suizenji Jojuen garden;\n  Mount Aso; and Kumamon around the city. Trams and the Shiromegurin loop bus link the station and the sights.\n  (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "kumamoto > Kumamoto: official sources > Hakata to Kumamoto by Shinkansen",
 "x": "- Three train types run Hakata to Kumamoto on the Kyushu Shinkansen: みずほ Mizuho, さくら Sakura and つばめ Tsubame. On\n  Wednesday 2 Dec 2026 the Hakata board lists 51 departures that stop at Kumamoto: 8 Mizuho, 23 Sakura, 20 Tsubame.\n  Departures from Hakata (Kumamoto direction, 九州新幹線 熊本・鹿児島中央方面): 6:10, 6:42, 7:24, 7:58, 8:10, 8:30, 8:40, 8:51,\n  9:06, 9:28, 9:36, 9:53, 10:20, 10:38, 10:47, 11:28, 11:36, 12:01, 12:24, 12:47, 13:01, 13:36, 14:01, 14:36, 15:01,\n  15:12, 15:36, 16:01, 16:12, 16:36, 17:01, 17:06, 17:36, 18:01, 18:06, 18:24, 18:36, 19:01, 19:24, 19:36, 20:01, 20:06,\n  20:25, 20:39, 21:01, 21:24, 21:45, 22:01, 22:20, 22:39, 23:01. Two to four an hour; only two an hour between 13:00\n  and 15:00. JR Kyushu (translated): the timetable \"changes date at 4 a.m.\" and times may differ on weekends, holidays\n  and some dates. (Source: JR Kyushu station timetable, Hakata, https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28283 , read 1 Dec 2026)",
 "u": [
@@ -6316,6 +6351,11 @@ export default [
 "u": []
 },
 {
+"t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > What to see on Miyajima: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit on Miyajima, as covered in these notes: Itsukushima Shrine (hours and admission\n  below); the Great Torii, which you can walk to at low tide (check the tide times); the JR ferry's route past the Great\n  Torii; the Miyajima Ropeway and the paths to the summit of Mt Misen; and the deer (the prefecture's rules below). Pay\n  the Miyajima Visitor Tax with the ferry fare. (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > Hiroshima Station to Miyajimaguchi by JR (JR West Miyajima Ferry, Itsukushima Shrine, JNTO, read 30 Nov 2026)",
 "x": "Sources: https://jr-miyajimaferry.co.jp/en/access/ , https://www.itsukushimajinja.jp/en/access.html ,\nhttps://www.miyajima-matsudai.co.jp/en/access.html , https://www.japan.travel/en/destinations/chugoku/hiroshima/miyajima/\n- JR ferry: \"change to a train bound for Iwakuni on the JR San-yo Main Line. Get off the train at Miyajimaguchi Station.\n  Train travel from Hiroshima Station to Miyajimaguchi Station takes about 28 minutes.\"\n- The shrine and JNTO say about 30 minutes; Matsudai Kisen gives \"about 30 min.\" by train, then \"about 6 min.\" on foot\n  from JR Miyajima-guchi Station to its ferry terminal.",
 "u": [
@@ -6567,6 +6607,11 @@ export default [
 {
 "t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article)",
 "x": "Started 30 Nov 2026. Facts come from JR Kyushu (its station timetable site jrkyushu-timetable.jp and\nwww.jrkyushu.co.jp), the Japan Rail Pass site of the JR Group, Kyushu Kyuko Bus (九州急行バス, the \"Kyushu-go\" highway\nbus operator, kyushugo.co.jp), Nagasaki Ken-ei Bus (長崎県営バス, the prefecture's bus bureau, keneibus.jp), Nagasaki\nAirport (nagasaki-airport.jp), Nagasaki Electric Tramway (長崎電気軌道, naga-den.com), the Nagasaki Atomic Bomb Museum's\nown site (nabmuseum.jp, run for the city by its designated manager) and the city's peace site (nagasakipeace.jp),\nGlover Garden (glover-garden.jp), Dejima (nagasakidejima.jp), Oura Cathedral (oura-church.jp), Nagasaki City (city\n.nagasaki.lg.jp), Nagasaki City's official tourism site \"travel nagasaki\" (www.at-nagasaki.jp), the city's night view\nsite (nagasaki-yakei.com), the official English visitor guide of Nagasaki Prefecture and its tourism association\n(www.discover-nagasaki.com) and, for the Gunkanjima landing rules only, the FAQ of one licensed boat operator (Yamasa\nKaiun, yamasa-kaiun.net). Japanese pages are translated faithfully and marked \"(translated)\". Where two official\nsources disagree, both are given. This note restates and extends the \"Next phase: Nagasaki\" section of\n`fukuoka-sources.md`. Everything was read on 30 Nov 2026.",
+"u": []
+},
+{
+"t": "nagasaki > Nagasaki day trip from Fukuoka: sources and facts (research for the \"Nagasaki day trip from Fukuoka\" article) > What to see in Nagasaki: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Nagasaki, as covered in these notes: the Nagasaki Atomic Bomb Museum, the Peace\n  Park and the hypocentre; Glover Garden and Oura Cathedral; Dejima; Gunkanjima (Hashima) by landing tour; and the night\n  view from Mt Inasa by the Nagasaki Ropeway. The tram links most of them; an official day-trip order is below.\n  (Sources: as in each section below)",
 "u": []
 },
 {
@@ -6851,6 +6896,11 @@ export default [
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources",
 "x": "How this note was made: written 2 Dec 2026 for the Nagoya Station guide article and its Pocket Guide. Every fact\nbelow was read on 2 Dec 2026 from an official or primary source: JR Central (its English site global.jr-central.co.jp:\nthe Nagoya station map, Wi-Fi, luggage, TOICA and Nozomi peak-period pages, and the Tokaido-Sanyo-Kyushu Shinkansen\ntimetable PDFs for the timetable from 14 March 2026; its Japanese station guide for Nagoya), the Japan Rail Pass site of\nthe JR Group, Meitetsu (meitetsu.co.jp English pages, including its airport-access diagram, read as an image),\nKintetsu (its English foreign-visitor pages and time chart image), the Nagoya City Transportation Bureau (its\nmultilingual \"City Bus & Subway Guide\" PDF dated 2026-12), Aichi Rapid Transit (linimo.jp), Nagoya Rinkai Rapid Transit\n(aonamiline.co.jp, Japanese only), Ghibli Park (ghibli-park.jp, English and Japanese), Nagoya Castle\n(nagoyajo.city.nagoya.jp, run by Nagoya City), Inuyama Castle (inuyama-castle.jp, Inuyama Castle Management Office),\nthe Port of Nagoya Public Aquarium (nagoyaaqua.jp), JR Central's SCMAGLEV and Railway Park (museum.jr-central.co.jp),\nthe Toyota Commemorative Museum of Industry and Technology (tcmit.org), the Toyota Automobile Museum\n(toyota-automobile-museum.jp), Toyota Motor Corporation (global.toyota and toyota.co.jp, Toyota Kaikan page), the\nNagoya Convention & Visitors Bureau (nagoya-info.jp: tourist information centres, Me~guru, spot pages, food digest,\ntravel tips), MAFF \"Our Regional Cuisines\" (Aichi), JMA (Nagoya normals 1991-2020, Tokai rainy season, typhoon\napproach normals), the Nagoya International Center (nic-nagoya.or.jp) and Aichi Prefecture's emergency medical guide\n(qq.pref.aichi.jp). Japanese pages are translated faithfully; quotes in Japanese are followed by a translation.\nSeveral official sites could not be read: LEGOLAND Japan and Chubu Centrair airport (both \"Just a moment...\" bot walls,\nHTTP 403), Atsuta Jingu (its own site says it is \"temporarily stopped for system maintenance\"), the Seven Bank ATM\nlocator's list view (JavaScript only), the Aichi Prefectural Police English page (empty) and some Nagoya City pages\n(404 after the city site's 30 Oct 2025 renewal); see the last section. Where the Nagoya Convention & Visitors Bureau's\nEnglish page differs from its Japanese page, both are given: its English site carries the notice \"100% accuracy cannot\nbe guaranteed as this site uses machine translation\", so the Japanese page is the one to follow. National basics\n(110 and 119, the Japan Visitor Hotline, Seven Bank and Japan Post Bank card rules) are in `japan-basics-sources.md`,\n`japan-health-sources.md` and `station-atm-exits-sources.md`; the Limited Express Hida timetable and Takayama side are\nin `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. They are only pointed to here.",
+"u": []
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > What to see in Nagoya: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in and around Nagoya, as covered in these notes: Ghibli Park; LEGOLAND Japan and SEA\n  LIFE Nagoya; the Port of Nagoya Public Aquarium; the Toyota museums; Nagoya Castle; Atsuta Jingu; Inuyama Castle; the\n  SCMAGLEV and Railway Park; and Nagoya's own food. The Me~guru bus and the subway link the city sights.\n  (Sources: as in each section below)",
 "u": []
 },
 {
@@ -8046,6 +8096,11 @@ export default [
 ]
 },
 {
+"t": "sapporo daytrips > Day trips from Sapporo by train + ski buses from New Chitose Airport: sources and facts > What to see from Sapporo: the main sights, in short (from the sections below, and the Sapporo Station note)",
+"x": "- Things to do and places to visit from Sapporo, as covered in these notes: day trips by train to Otaru, Noboribetsu\n  (with Shiraoi and Upopoy on the way), Asahikawa and Asahiyama Zoo, Furano and Biei, and Niseko; ski buses from New\n  Chitose Airport. In Sapporo itself, the Sapporo Snow Festival 2027 (main site Odori, 2 minutes by the Namboku Line;\n  `sapporo-sources.md`). (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "sapporo daytrips > Day trips from Sapporo by train + ski buses from New Chitose Airport: sources and facts > ALL DESTINATIONS: rules that apply to every limited express",
 "x": "- \"From March 14, 2026, all seats will be reserved on all limited express trains in Hokkaido. There are no non-reserved seats.\n  When boarding, a reserved seat limited express ticket is required in addition to a basic fare ticket.\"\n  \"Passengers without a seat number may need to stand. If there are vacant seats in the ordinary cars, you may use them\n  temporarily. However, if a passenger with a reserved seat ticket comes, you will need to move to another seat.\"\n  Source: https://www.jrhokkaido.co.jp/CM/Info/notice_en/pdf/all_reserved_202602_en.pdf (linked from\n  https://www.jrhokkaido.co.jp/CM/Info/notice_en/index.html, dated 2026.02.05), checked 24 Nov 2026.",
 "u": [
@@ -8954,6 +9009,11 @@ export default [
 "u": []
 },
 {
+"t": "shirakawago > Shirakawa-go: official sources > What to see in Shirakawa-go: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Shirakawa-go, as covered in these notes: the gassho-zukuri houses of Ogimachi; the\n  Shiroyama viewpoint; Myozenji; the open-air museum; in winter, the 2027 light-up; staying overnight in a gassho house;\n  and Gokayama (Ainokura and Suganuma) nearby. Follow the village's visiting rules: many houses are private homes.\n  (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "shirakawago > Shirakawa-go: official sources > What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing",
 "x": "- Name and place: \"Shirakawa-go is located in the north-western part of Gifu Prefecture, in the approximate center of\n  Japan. The name 'Shirakawa-go' is taken from the traditional Japanese name for the region ... It equates to the modern\n  administrative area of 'Shirakawa Village'.\" \"96% of the village area is forested.\" Snow \"from December to March,\n  depositing around 2 to 3 m over the area (record snowfall of 4.5 m)\". (Source: Shirakawa Village, \"What Kind of Place\n  Is Shirakawa-go?\", https://www.vill.shirakawa.lg.jp/1539.htm , page dated 14 Oct 2016, read 1 Dec 2026)",
 "u": [
@@ -9702,6 +9762,11 @@ export default [
 "u": []
 },
 {
+"t": "takayama > Takayama Station and Takayama: official sources > What to see in Takayama: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit in Takayama, as covered in these notes: the old town (Sanmachi) and how to behave\n  there; the morning markets (Miyagawa and Jinya-mae); Takayama Jinya; the Takayama Festival and the Festival Floats\n  Exhibition Hall; Hida no Sato (Hida Folk Village); Hida beef; Gero Onsen as a nearby trip; and Shirakawa-go by bus from\n  the Nohi Bus Center (`shirakawago-sources.md`). (Sources: as in each section below)",
+"u": []
+},
+{
 "t": "takayama > Takayama Station and Takayama: official sources > Getting to Takayama: Limited Express Hida from Nagoya (JR Central timetable from March 2026)",
 "x": "- JNTO: \"Trains from Nagoya and Toyama serve Takayama. The journey from Nagoya takes about 2 hours 20 minutes, and from\n  Toyama it takes around 1 hour 30 minutes. Highway buses also operate to Takayama from Matsumoto.\" (Source: JNTO,\n  https://www.japan.travel/en/destinations/tokai/gifu/takayama-and-around/ , read 1 Dec 2026)",
 "u": [
@@ -10333,6 +10398,11 @@ export default [
 "u": [
 "https://www.hida.jp/english/traveltips/practicalguide/4001439.html"
 ]
+},
+{
+"t": "ueno > Ueno Station: sources and facts (research for the Ueno guide, B42) > What to see around Ueno: the main sights, in short (from the sections below)",
+"x": "- Things to do and places to visit around Ueno, as covered in these notes: Ueno Park, \"known for cherry blossoms and\n  Shinobazu Pond\", about 1,200 cherry trees and lotus on the pond in late July, 2 minutes' walk from JR Ueno; open 5:00\n  to 23:00. (Sources: Tokyo Metropolitan Park Association and Tokyo Metropolitan Government, Bureau of Construction,\n  as below)",
+"u": []
 },
 {
 "t": "ueno > Ueno Station: sources and facts (research for the Ueno guide, B42) > JR East station map (owner's screenshots, 23 Nov 2026; map marked \"As of November, 2026\")",

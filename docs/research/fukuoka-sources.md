@@ -10,6 +10,12 @@ site (rail passes, station pages), the city's Japanese tourism site Yokanavi, th
 operator could not be read; see Gaps. Japan Visitor Hotline, Seven Bank card rules and other national basics are in the
 basics and station ATM notes and are not repeated here.
 
+## What to see in Fukuoka: the main sights, in short (from the sections below, and the other Kyushu notes)
+- Things to do and places to visit in and from Fukuoka, as covered in these notes: the yatai food stalls in the evening
+  (rules and tips below, more in `fukuoka-yatai-sources.md`); Dazaifu Tenmangu as a half-day trip (`dazaifu-sources.md`);
+  and day trips by train to Beppu's hells (`beppu-sources.md`), Nagasaki (`nagasaki-sources.md`) and Kumamoto Castle
+  (`kumamoto-sources.md`). The subway links Hakata, Tenjin and the airport. (Sources: as in each section below)
+
 ## Station layout (JR West station map "As of September 18, 2025", read 30 Nov 2026)
 Source: https://www.westjr.co.jp/global/en/timetable/pdf/station_hakata.pdf (English, 3 pages; linked from
 https://www.westjr.co.jp/global/en/timetable/)

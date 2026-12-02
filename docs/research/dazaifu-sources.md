@@ -13,6 +13,11 @@ of 14 March 2026; Nishitetsu fares: revised 1 April 2026). Hakata Station itself
 cards, the Fukuoka Tourist City Pass in full) is in `fukuoka-sources.md` and is not repeated here; national basics
 (Japan Visitor Hotline, cash and ATMs) are in `japan-basics-sources.md`.
 
+## What to see in Dazaifu: the main sights, in short (from the sections below)
+- Things to do and places to visit in Dazaifu, as covered in these notes: Dazaifu Tenmangu; the approach street (sando)
+  with its shops; the Kyushu National Museum; Komyozenji temple; and the other official sights listed below. All are a
+  walk from Nishitetsu Dazaifu Station. (Sources: as in each section below)
+
 ## 1. Getting there from Tenjin, Hakata and the JR line
 
 ### By Nishitetsu train from Tenjin (Nishitetsu Fukuoka (Tenjin) Station)

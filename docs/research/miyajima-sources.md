@@ -6,6 +6,12 @@ Bank and JNTO. Japanese pages were read where the English page lacked a fact,
 and are translated faithfully. Where two official sources disagree, both are given. The direct boat from Peace Park
 (Aqua Net Hiroshima) and JR train fares and times could not be read on the operators' own pages; see Gaps.
 
+## What to see on Miyajima: the main sights, in short (from the sections below)
+- Things to do and places to visit on Miyajima, as covered in these notes: Itsukushima Shrine (hours and admission
+  below); the Great Torii, which you can walk to at low tide (check the tide times); the JR ferry's route past the Great
+  Torii; the Miyajima Ropeway and the paths to the summit of Mt Misen; and the deer (the prefecture's rules below). Pay
+  the Miyajima Visitor Tax with the ferry fare. (Sources: as in each section below)
+
 ## Hiroshima Station to Miyajimaguchi by JR (JR West Miyajima Ferry, Itsukushima Shrine, JNTO, read 30 Nov 2026)
 Sources: https://jr-miyajimaferry.co.jp/en/access/ , https://www.itsukushimajinja.jp/en/access.html ,
 https://www.miyajima-matsudai.co.jp/en/access.html , https://www.japan.travel/en/destinations/chugoku/hiroshima/miyajima/

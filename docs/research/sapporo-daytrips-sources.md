@@ -17,6 +17,12 @@ Timetables change (JR's next big change was 14 Mar 2026; the winter-only changes
 
 ---
 
+## What to see from Sapporo: the main sights, in short (from the sections below, and the Sapporo Station note)
+- Things to do and places to visit from Sapporo, as covered in these notes: day trips by train to Otaru, Noboribetsu
+  (with Shiraoi and Upopoy on the way), Asahikawa and Asahiyama Zoo, Furano and Biei, and Niseko; ski buses from New
+  Chitose Airport. In Sapporo itself, the Sapporo Snow Festival 2027 (main site Odori, 2 minutes by the Namboku Line;
+  `sapporo-sources.md`). (Sources: as in each section below)
+
 ## ALL DESTINATIONS: rules that apply to every limited express
 
 - "From March 14, 2026, all seats will be reserved on all limited express trains in Hokkaido. There are no non-reserved seats.

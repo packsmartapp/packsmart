@@ -17,6 +17,12 @@ office portal (it only links to the village site); the Tourist Association is sh
 the Japan Visitor Hotline, card and ATM rules) are in `japan-basics-sources.md`, `japan-health-sources.md` and
 `station-atm-exits-sources.md` and are only pointed to here.
 
+## What to see in Shirakawa-go: the main sights, in short (from the sections below)
+- Things to do and places to visit in Shirakawa-go, as covered in these notes: the gassho-zukuri houses of Ogimachi; the
+  Shiroyama viewpoint; Myozenji; the open-air museum; in winter, the 2027 light-up; staying overnight in a gassho house;
+  and Gokayama (Ainokura and Suganuma) nearby. Follow the village's visiting rules: many houses are private homes.
+  (Sources: as in each section below)
+
 ## What Shirakawa-go is: Ogimachi, gassho-zukuri houses and the World Heritage listing
 - Name and place: "Shirakawa-go is located in the north-western part of Gifu Prefecture, in the approximate center of
   Japan. The name 'Shirakawa-go' is taken from the traditional Japanese name for the region ... It equates to the modern
