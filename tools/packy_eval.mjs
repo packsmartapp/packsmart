@@ -264,6 +264,17 @@ const CASES = [
   ['Who must not go near the Aso crater because of the volcanic gas?', '', /people with asthma/],
   ['How do I get from Kumamoto to Mount Aso by train?', '', /Kyushu Odan Tokkyu|九州横断特急/],
   ['Is it OK to visit Kumamoto after the 2026 earthquake?', '', /all visitors, wherever they live|居住地を問わず/],
+  // 2 Dec 2026: Japanese etiquette (w115, docs/research/etiquette-sources.md); the article's opening questions first (topic japan, starters etiquette)
+  ['Do I need to tip in Japan?', 'japan', /does not have a tipping culture|not common to tip/],
+  ['Can I go to an onsen with a tattoo?', 'japan', /generally not permitted|beginning to change|kashikiriburo/],
+  ['Is there a fine for smoking on the street?', 'japan', /1,000 yen|2,000 yen/],
+  ['Do I have to take my shoes off in a ryokan?', '', /take off your shoes|removing your shoes|remove your shoes/i],
+  ['Can I talk on the phone on the train in Japan?', '', /silent mode|frowned upon/],
+  ['Which side of the escalator should I stand on in Tokyo?', '', /stand still/i],
+  ['How do I pray at a Japanese shrine?', '', /Clap your hands twice|Bow twice/],
+  ['Can I take photos of maiko in Gion?', '', /photos of maiko|take unauthorized photos/],
+  ['What is the otoshi charge at an izakaya?', '', /cover charge/],
+  ['How does tax-free shopping work in Japan now?', '', /Refund Method/],
   // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
   ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
   ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],

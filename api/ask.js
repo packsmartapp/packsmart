@@ -55,6 +55,9 @@ const GUIDES = [
   ['Nagasaki day trip guide', '/blog/nagasaki-day-trip', 'nagasaki gunkanjima hashima glover oura dejima inasa kamome takeo'],
   ['travel eSIM comparison', '/blog/best-esim-international-travel-comparison', 'esim sim data roaming internet wifi wi-fi'],
   ['Japan 7-day itinerary on a budget', '/blog/japan-7-day-itinerary-budget', 'itinerary budget costs'],
+  // 2 Dec 2026 (w115): the etiquette guide before the Japan travel guide, so manners, tipping, onsen and tattoo questions get it on a tie;
+  // guideFor() also sends any clear manners question here (ETQ_GUIDE)
+  ['Japanese etiquette guide', '/blog/japan-etiquette', 'etiquette manners rude polite tipping tip tattoo tattoos onsen sento shoes slippers bow bowing chopsticks escalator escalators smoking smoke rubbish litter trash shrine temple geisha maiko'],
   ['Japan travel guide', '/blog/japan-travel-packing-guide', 'visa season packing jr pass budget weather cherry blossom tipping etiquette money cash plug onsen tattoo tattoos alcohol passport smoking'],
 ];
 const STOP = new Set('confused confusing specially especially please tell help know explain the a an and or of to in on at for from with is are was be can i my me we our you your how what where when which who do does did it this that there any get go going near by into about need want will would should could best way japan'.split(' '));
@@ -99,6 +102,7 @@ function search(q, n, topicWords) {
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
   if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));   // 2 Dec 2026 (w114): "how long is the Shinkansen" = the notes' "Journey times"
+  if (/(talk|call|speak|chat)\w*.{0,20}phone|phone calls?/.test(qLow) && /train|bus|subway|shinkansen|metro/.test(qLow)) qs.push(stem('silent'), stem('manners'), stem('frowned'));   // 2 Dec 2026 (w115): phone manners on trains, not SIM cards
   const routeWords = base.concat(...base.map(w => ALIAS[w] || []));
   const scored = KB.map((p, i) => {
     let s = 0;
@@ -114,6 +118,8 @@ function search(q, n, topicWords) {
     if (/\batms?\b|withdraw|take (out )?money|take cash/.test(qLow) && /\bATMs?\b/.test(KB[i].x) && s > 0) s += 2;   // 1 Dec 2026: cash machine questions get the pieces that name ATMs
     if (/cover charge|seat charge|table charge|otoshi|entry fee/.test(qLow) && /admission fee|otōshi|table charge|seat fee/.test(KB[i].x) && s > 0) s += 3;   // 1 Dec 2026: bar charges (Golden Gai, Omoide Yokocho)   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
     if (NOSHEET.test(qLow) && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
+    if (/\bfined?\b|\bfines\b|penalt/.test(qLow) && /ordinances with fines/i.test(KB[i].t) && s > 0) s += 4;   // 2 Dec 2026 (w115): a fine question gets the etiquette note's table of fines
+    if (KB[i].t === 'etiquette > Japanese etiquette for visitors: official sources') s *= 0.3;   // 2 Dec 2026 (w115): the note's opening says how it was made and which notes cover what, no facts
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
     const low = LOW[i];
@@ -197,14 +203,20 @@ function search(q, n, topicWords) {
   // the Kumamoto note (research for a later article, 1 Dec 2026) only for questions about Kumamoto and Aso (its Hiroshima-facing
   // pieces had taken a top-5 place from a Hiroshima Station question)
   const kumMax = /kumamoto|\baso\b|aso-|suizenji|kumamon|shiromegurin|kikuchi|amakusa/.test(qLow) ? 99 : 0;
+  // the etiquette note (2 Dec 2026, w115) only for questions about manners, customs and the rules with fines (its train, onsen,
+  // shrine and money pieces would otherwise push station, airport and route answers out of the top 5); at most 2 pieces when the
+  // question also names a place, unless it is clearly about manners
+  const ETQ_STRONG = /etiquette|manners?\b|\brude\b|impolite|polite|offensive|taboo|tipping|\btip\b|tattoo|chopstick|escalator|bowing|\bbow\b|slurp|otoshi|cover charge|geisha|geiko|maiko|\bgion\b|eat(ing)? while walking|shoes? off|take (off )?(my |our )?shoes|slippers|tatami|genkan|smok|vap(e|ing)|cigarette|rubbish|litter|trash|garbage|\bbins?\b|tax[- ]free|tax refund|haggl|priority seats?|women-only|phone calls? on the train|talk(ing)? on the (train|phone)|\bfined?\b|\bfines\b|penalt|ordinance/;
+  const ETQ_SOFT = /onsen|sento|hot spring|public bath|shrine|temple|torii|\bclap|incense|purif|queue|line up|photo|picture|bow/;
+  const etqMax = /golden gai|omoide|yokocho|memory lane/.test(qLow) ? 1 : (ETQ_STRONG.test(qLow) ? 99 : (ETQ_SOFT.test(qLow) ? 2 : 0));   // the alleys' own house rules first
   const nyMax = /new year|year[- ]end|hatsumode|shogatsu|countdown|fukubukuro|lucky bag|31 dec|dec(ember)? 3[01]|1 jan|jan(uary)? [1-3]\b|christmas|holiday season/.test(qLow) ? 99 : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto', isEtq = f === 'etiquette';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax) || (isEtq && etq >= etqMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
@@ -213,10 +225,12 @@ const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chit
   miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide', takayama: 'Takayama Station guide' };
 const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'], takayama: ['takayama'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
+const ETQ_GUIDE = /etiquette|manners?\b|\brude\b|impolite|tipping|\btip\b|tattoo|chopstick|escalator|bowing|slurp|otoshi|geisha|geiko|maiko|eat(ing)? while walking|shoes? off|smok\w* (on|in) the street|street smoking|tax[- ]free/;
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
   if (/dazaifu|tenmangu|futsukaichi|tabito/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/dazaifu');   // 1 Dec 2026 (w113): "Tenjin to Dazaifu by Nishitetsu" would score Hakata higher
   if (/kumamoto|\baso\b|aso-|kusasenri|suizenji|josaien|sakura-?no-?baba|kumamon|shiromegurin/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/kumamoto');   // 2 Dec 2026 (w114): "Hakata to Kumamoto" would score Hakata higher
+  if (ETQ_GUIDE.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-etiquette');   // 2 Dec 2026 (w115): "smoke on the street in Tokyo" would score the Tokyo Station guide
   const qs = new Set(words(q));
   let best = GUIDES.find(g => g[0] === TOPIC_GUIDE[topic]) || GUIDES[GUIDES.length - 1], bs = 0;
   // place names count three times as much as generic words, so "airport bus ... Narita" goes to Narita, not New Chitose

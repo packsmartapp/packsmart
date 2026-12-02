@@ -66,6 +66,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "hakuba": ("白馬", "Hakuba", "central"),   # 1 Dec 2026 (w112): on the hub after the Takayama card, under Stations
     "dazaifu": ("太宰府", "Dazaifu", "beyond"),   # 1 Dec 2026 (w113)
     "kumamoto": ("熊本", "Kumamoto", "beyond"),   # 2 Dec 2026 (w114)
+    "japan-etiquette": ("日本のマナー", "Japanese etiquette", "trip"),   # 2 Dec 2026 (w115)
 }
 OPTIONAL_STAMP = {"japan-travel-packing-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget"}
 KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),

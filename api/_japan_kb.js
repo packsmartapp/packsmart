@@ -715,6 +715,512 @@ export default [
 ]
 },
 {
+"t": "etiquette > Japanese etiquette for visitors: official sources",
+"x": "How this note was made: started 2 Dec 2026 for the article \"Japanese etiquette for visitors\" (practical manners for a\nwith pdftotext, and image-only PDFs and posters rendered and read by eye. Sources are official or primary only: JNTO\n(japan.travel), the Japan Tourism Agency (JTA, mlit.go.jp/kankocho), GO TOKYO and its Tokyo Metropolitan Government\nhandbook, the Kyoto City Tourism Association (kyoto.travel, DMO KYOTO), Kyoto City, Kyoto Prefecture, the Southern\nGionmachi Council, Osaka Convention & Tourism Bureau (osaka-info.jp), Osaka City, Chiyoda City, Shibuya City, Saitama\nPrefecture, Nagoya City, Kamakura City, JR West, JR Central, Keio Corporation, Meiji Jingu, the Tokyo Sento Association\nand the Nishiki Market shop association. Japanese pages are translated faithfully and marked \"(translated)\". Where an\nofficial source hedges (\"generally\", \"in many places\", \"some facilities\"), the hedge is kept. **Law/ordinance** marks a\nrule with a legal basis; everything else is custom or a facility's own house rule.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources",
+"x": "Facts already in other notes are cited by file and not re-fetched (they were read 24 Nov to 1 Dec 2026). The JNTO\nmanners, dos-and-don'ts, local-laws, tipping and FAQ pages that `japan-basics-sources.md` (section 8) and\n`japan-daily-life-sources.md` use were re-read on 2 Dec 2026 to quote them in full; their wording matches those notes.\n\nAlready covered elsewhere under docs/research/ (keep the article consistent with these):\n- `japan-basics-sources.md` section 8 \"Etiquette\": JNTO on phones on trains, queuing, priority seats, Shinkansen\n  corridor calls, eating on local trains, JR West manners, shoes and slippers, onsen basics and tattoos, smoking while\n  walking, Kyoto street-smoking fines, slurping, sushi and soy sauce, carrying rubbish, temple clothing; section 6\n  \"Tipping\" (JNTO tipping page and FAQ).",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources",
+"x": "- `japan-daily-life-sources.md`: JNTO local laws (smoking, drinking outdoors is legal, take litter home, tattoos at pools,\n  baths and gyms, passport), JNTO UK and Canada onsen pages (nudity, towel, hair, tattoo seals, phrase \"Tatu shiiru ga\n  arimasu ka?\"), legal drinking age 20 (National Tax Agency).\n- `golden-gai-sources.md`: Golden Gai house rules (no smoking or drinking on the pathway, permission for photos and\n  video), Omoide Yokocho smoking rule, Shinjuku City street-smoking ban (city-wide, except designated places) and the\n  Shinjuku anti-touting ordinance; JNTO note on not hugging people without consent.\n- `dazaifu-sources.md`: Dazaifu Tenmangu manners (bow twice, clap twice, final bow; avoid the centre of the approach;\n  filming rules: no photos inside the main hall, no tripods for long shoots, no drones, no live streaming).",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources",
+"x": "- `kanazawa-sources.md`: Kanazawa City Tourism Association geisha FAQ (no photos without permission, \"may be a violation\n  of their portrait rights\", do not speak to geisha on the street, wear socks in teahouses); eating while walking\n  \"generally considered bad manners\"; \"only a very few public garbage bins in Japan\".\n- `beppu-sources.md`: Beppu city tourism bath manners (greet people, pour water over yourself first, ask before cooling\n  the bath, do not sit on the edge, towel out of the water, tie up hair; local baths often have no soap or towels).\n- `shirakawago-sources.md`: no rubbish bins in the village, take rubbish away; no drones; designated smoking areas\n  only; do not enter private homes or fields; no tourists at night except overnight guests.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources",
+"x": "- `takayama-sources.md`: Takayama city manners (smoking only in designated areas; throwing butts or cans: a ranger can\n  charge a 1,000 yen fine if an offender ignores instructions). Never use that page's emergency numbers (wrong).\n- `hakuba-sources.md`: Hakuba Village Manners Ordinance (no drinking or smoking while walking, noise, fireworks after\n  10 p.m.; \"Effective July 1, 2026, penalties including fines will be enforced\", amounts not on the flyer).\n- `hiroshima-peace-sources.md`: no smoking anywhere in the Peace Memorial Park and museum; keep quiet.\n- `miyajima-sources.md`: do not feed the deer, keep food and rubbish away from them.\n- `fukuoka-sources.md` and `fukuoka-yatai-sources.md`: yatai etiquette (no toilets in yatai, ask staff).\n\n---",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 1. Greetings and bowing",
+"x": "- \"Japanese people are accustomed to bowing as a form of greeting ... Learning every single rule for how and when to bow\n  isn't necessary for non-Japanese people unless you are in a very formal situation. However, a courteous nod or bow of\n  the head when greeting someone or entering and leaving an establishment will go a long way.\" (Source: JNTO,\n  \"Understanding and Mastering Japanese Manners and Etiquette\",\n  https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/ , read 2 Dec 2026)\n- \"In general, Japanese people are less prone to body contact during everyday interactions. This goes for kisses, hugs,\n  and handshakes used as greetings, as well as other public displays of affection. While body contact is not totally\n  frowned upon, keep an eye on how others around you are interacting\". (Source: as above, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 1. Greetings and bowing",
+"x": "- \"In most situations, a polite bow will work as an appropriate greeting.\" (Source: JNTO, \"Japanese Manners Do's and\n  Don'ts\", https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/ , read 2 Dec 2026)\n- Words: \"'Sumimasen,' which usually means 'sorry,' can also be used as 'excuse me' and even 'thank you' depending on the\n  context. Use 'arigato gozaimasu' as a more direct thanks, and be prepared to hear and use 'yoroshiku onegaishimasu'\n  when being asked to do something or when meeting someone.\" (Source: JNTO, both pages above, read 2 Dec 2026)\n- Entering a home: \"it's polite to say 'ojamashimasu' as you enter, expressing a similar sentiment to 'sorry for barging\n  in.'\" (Source: JNTO, \"Japanese Manners Do's and Don'ts\", https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 1. Greetings and bowing",
+"x": "- Station staff pointing: \"Station staff often point in the direction of an approaching train to confirm safety. They\n  aren't pointing at you or other passengers on the platform.\" (Source: Tokyo Metropolitan Government, Bureau of\n  Industrial and Labor Affairs, Tourism Division, \"HOW TO ENJOY TOKYO! Manners & Customs Handbook\" (English, 24 pages,\n  linked from GO TOKYO), https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf ,\n  read 2 Dec 2026). The handbook's footer on every page: \"These are customs, considerations and trends that generally\n  apply in Japan.\"",
+"u": [
+"https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 2. Shoes and indoors (genkan, slippers, tatami, toilet slippers)",
+"x": "- \"The entrenched culture of taking off shoes extends from a history of sitting or sleeping on tatami flooring. The\n  protocol is to take off your shoes at the entrance area inside the doorway and slip on the indoor-use slippers provided\n  and then neatly place your shoes either in the shoebox provided or to the side out of the way. When inside, it's\n  customary to remove your slippers when on the tatami mats or using the bathroom. Most places will have a separate pair\n  of slippers in the restroom which you can change into for the occasion. Having easy-to-slip-on shoes will make life\n  easier if you are traveling around.\" (Source: JNTO,\n  https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 2. Shoes and indoors (genkan, slippers, tatami, toilet slippers)",
+"x": "- \"In the vast majority of Japanese homes, it is expected that you will take off your shoes at the entrance ... There\n  are many Japanese-style restaurants, temples, hot springs etc. with no-shoe policies as well, so always be careful to\n  check.\" (Source: JNTO, https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/ , read 2 Dec 2026)\n- \"It is both customary and polite to remove one's footwear when entering a room or walking on tatami (straw mats). Check\n  with the staff if you are not sure.\" (Source: GO TOKYO, \"Tips for Tokyo sightseeing: How to 'Hello Tokyo'\",\n  https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/",
+"https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 2. Shoes and indoors (genkan, slippers, tatami, toilet slippers)",
+"x": "- Lodgings (Tokyo handbook): \"At some accommodations, you will need to take your shoes off before entering.\" \"If toilet\n  slippers are provided at the entrance to the bathroom, change into these slippers.\" \"Do not enter a tatami room wearing\n  shoes or slippers.\" (Source: Tokyo Metropolitan Government handbook,\n  https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf , read 2 Dec 2026)\n- Tatami at restaurants: \"Please be careful not to step on the edges of tatami mats or on cushions.\" (Source: GO TOKYO\n  Gourmet, \"Learning Japanese Dining Etiquette in Tokyo\", https://www.gourmet.gotokyo.org/article/29.html , read 2 Dec\n  2026; the article names an outside etiquette-school reviewer, so use it only for this line and the chopstick names in\n  section 4.)",
+"u": [
+"https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf",
+"https://www.gourmet.gotokyo.org/article/29.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 2. Shoes and indoors (genkan, slippers, tatami, toilet slippers)",
+"x": "- Ryokan: customs \"such as removing your shoes indoors, taking an onsen bath and wearing a yukata ... will all be\n  explained\" by the staff. (Source: JNTO, \"Japanese Ryokan\", https://www.japan.travel/en/guide/japanese-ryokan/ , read\n  2 Dec 2026.) \"The Yukata gowns that you will usually find in your rooms can sometimes be worn outside, sometimes not.\n  Same with the slippers.\" (Source: JNTO manners guide, URL above, read 2 Dec 2026)\n- Temples: \"You may be required to take off your shoes when entering temple buildings. Leave your shoes on the shelves at\n  the entrance or take them with you in plastic bags provided at some temples. Don't forget to wear a good pair of\n  socks.\" (Source: JNTO, \"Shrine and Temple Traditions\",\n  https://www.japan.travel/en/guide/shrine-and-temple-traditions/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/japanese-ryokan/",
+"https://www.japan.travel/en/guide/shrine-and-temple-traditions/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 2. Shoes and indoors (genkan, slippers, tatami, toilet slippers)",
+"x": "- Kyoto: at cultural heritage sites \"remove your shoes when asked\". (Source: Kyoto City Tourism Association, Responsible\n  Travel, https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html , read 2 Dec 2026.) Kanazawa (socks in teahouses):\n  see `kanazawa-sources.md`.\n- Onsen: \"Guests or visitors are usually asked to remove their shoes at the entrance before entering the onsen facility,\n  but in any event, be sure to remove your shoes or slippers before entering the changing room.\" (Source: JNTO, \"How to\n  Best Enjoy Japan's Onsen\", https://www.japan.travel/en/guide/bathing-manners-and-tips-onsen-bathing-guide/ , read 2 Dec\n  2026.) Tokyo sento, step 1: \"Take off your shoes, and put them in the shoe locker.\" (Source: Tokyo Sento Association,\n  https://www.1010.or.jp/english/how-to-enjoy-sento/ , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html",
+"https://www.japan.travel/en/guide/bathing-manners-and-tips-onsen-bathing-guide/",
+"https://www.1010.or.jp/english/how-to-enjoy-sento/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "Phones and noise\n- \"While talking in preferably soft voices on the train is certainly acceptable, speaking at any volume on your phone is\n  generally frowned upon while riding trains and buses.\" \"If you carry a phone, keep it on silent mode and avoid\n  speaking on it. If in doubt, just follow the locals.\" (Source: JNTO manners guide,\n  https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/ , read 2 Dec 2026)\n- \"If possible, refrain from talking on the phone while on the train. However, on a long-distance train such as the\n  shinkansen, it is okay to use the corridor between cars for this.\" (Source: JNTO, \"How to Travel by Train and Bus in\n  Japan\", https://www.japan.travel/en/guide/how-to-travel-by-train-and-bus-in-japan/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/",
+"https://www.japan.travel/en/guide/how-to-travel-by-train-and-bus-in-japan/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- JR West: \"Please set your cell phone to silent mode and refrain from making/accepting calls while on the train.\" \"So as\n  not to be a nuisance to other passengers, refrain from speaking loudly or shouting while on the train.\" (Source: JR\n  West, \"Train and Station Manners\",\n  https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/manners/ , read 2 Dec 2026)\n- GO TOKYO: \"Avoid speaking on the phone on public transportation ... Turn any mobile devices off when you are near the\n  priority seats on the train.\" (Source: GO TOKYO, \"Customs & Manners\", updated 1 Nov 2026,\n  https://www.gotokyo.org/en/plan/customs-manners/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/manners/",
+"https://www.gotokyo.org/en/plan/customs-manners/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- Keio (translated): \"Using mobile phones on the train is in principle not allowed. They may affect pacemakers, so\n  please switch your phone off, especially near the priority seats.\" (Source: Keio Corporation, \"乗車マナーと注意事項\",\n  https://www.keio.co.jp/global/howto/manners/ , read 2 Dec 2026; the page served in Japanese.) Rules differ by\n  operator: JR West and GO TOKYO say \"silent mode\"/\"turn off near priority seats\"; check signs on each line.\n\nPriority seats and women-only cars\n- JR West: \"There are priority seats in every train car. They are marked with 'Priority Seat' stickers. They are reserved\n  for expectant mothers, nursing mothers, those with disabilities, the elderly, and other such passengers. If one of\n  these people is in need of the seat, please let them use it.\" (Source: JR West, URL above, read 2 Dec 2026)",
+"u": [
+"https://www.keio.co.jp/global/howto/manners/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- GO TOKYO: priority seats, courtesy seats and wheelchair/stroller spaces \"are designated for passengers who are elderly,\n  have a disability, illness, or injury, are pregnant, or are traveling with infants.\" Women-only cars: \"Japan Railway\n  (JR) and private railway lines generally have women-only cars. These carriages are also open to children of elementary\n  school age or younger, as well as people who are physically challenged and their caregivers ... usually either the\n  first or last car during the morning and evening rush hour, although the schedule and location may vary by company and\n  line.\" (Source: GO TOKYO, https://www.gotokyo.org/en/plan/customs-manners/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/customs-manners/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- Osaka adds: \"Tactile paving installed in stations and airport terminals are there to mark pathways for the blind. Be\n  careful not to stand on top of these surfaces or cover them with bags.\" (Source: Osaka Convention & Tourism Bureau,\n  \"Japanese Manners and Customs\",\n  https://osaka-info.jp/en/information/to-tourist/the-dos-and-donts-of-manner/ , read 2 Dec 2026)\n\nQueuing and boarding\n- \"It's good manners to line up to the side of the train to let passengers disembark before boarding yourself\". (Source:\n  JNTO, https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/ , read 2 Dec 2026)\n- JR West: \"please form lines when waiting for the train.\" \"On train platforms, cutting in line or rushing to the train\n  will cause trouble and disrupt the process for everyone. Please form a line and board in order.\" (Source: JR West, URL\n  above, read 2 Dec 2026)",
+"u": [
+"https://osaka-info.jp/en/information/to-tourist/the-dos-and-donts-of-manner/",
+"https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- GO TOKYO: \"The entrance to each door of each train carriage is marked out on the platform, so wait in line in one of\n  the designated waiting zones. For your own safety, keep behind the yellow line.\" \"Expect some pushing and shoving when\n  getting on and off the crowded trains, but bear in mind that this is not aggressive behavior, just the product of daily\n  life in a metropolis.\" (Source: GO TOKYO, https://www.gotokyo.org/en/plan/customs-manners/index.html , read 2 Dec 2026)\n- Keio (translated): wait at the door markings on the platform; once aboard, \"do not stop near the doors, move on in\".\n  (Source: Keio, https://www.keio.co.jp/global/howto/manners/ , read 2 Dec 2026)\n\nEscalators (custom, ordinances and campaigns)",
+"u": [
+"https://www.gotokyo.org/en/plan/customs-manners/index.html",
+"https://www.keio.co.jp/global/howto/manners/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- Tokyo handbook: \"When on an escalator, you may see people walking up one side. For your safety, however, you should\n  stand still while holding the handrail. If you are in a hurry, use the stairs instead.\" (Source: Tokyo Metropolitan\n  Government handbook, https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf , read\n  2 Dec 2026)\n- JR West poster \"For Your Safety on the Escalator\": \"When using the escalator, please hold the handrail and stand within\n  the yellow lines. Please do not run up or down the escalator as this may cause accidents.\" Luggage poster: \"Do not let\n  go of luggage when on the escalator.\" \"Keep handles short and luggage close.\" (Source: JR West,\n  https://www.westjr.co.jp/global/en/howto/manners/pdf/escalator.pdf (image PDF, read by eye), read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf",
+"https://www.westjr.co.jp/global/en/howto/manners/pdf/escalator.pdf"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- **Ordinance, Saitama Prefecture** (in force 1 October 2021, ordinance no. 12 of 30 March 2021) (translated): users\n  \"must use the escalator standing still\"; managers must tell users so. \"※ There are no penalty provisions.\" The\n  prefecture's campaign: \"左右両側に立ち止まろう！！\" (\"Stand still on both the left and the right!\"), because \"some users,\n  because of injury or disability, can only hold the right-hand handrail\"; leaving the right side open makes that hard\n  and \"may lead to accidents such as falls\". Standing on both sides is the prefecture's campaign request, not ordinance\n  wording. (Source: Saitama Prefecture, https://www.pref.saitama.lg.jp/a0310/escalator/escalator.html and\n  https://www.pref.saitama.lg.jp/a0310/escalator.html , read 2 Dec 2026)",
+"u": [
+"https://www.pref.saitama.lg.jp/a0310/escalator/escalator.html",
+"https://www.pref.saitama.lg.jp/a0310/escalator.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- **Ordinance, Nagoya City** (in force 1 October 2023) (translated): \"Escalator users, whether on the right or the left,\n  must stand still on the steps (duty) (Article 8)\"; managers must tell users to stand still (Article 9). The city\n  wants \"more people standing still on the right\" and campaigns with JR Central, Meitetsu, Kintetsu and others; an AI\n  device (\"エスカレーター見守り君\") warns walkers by voice at subway Nagoya, Kanayama and Fushimi stations (from fiscal\n  2025). The city page states no penalty. (Source: Nagoya City, page dated 18 Nov 2026,\n  https://www.city.nagoya.jp/bousai/anzen/1034530/1015520/1015522.html , read 2 Dec 2026)\n- Which side people stand on in other cities: no official source read states it (see Gaps). Say \"stand still, hold the\n  handrail, and follow the signs\" rather than \"stand on the left in Tokyo, right in Osaka\".\n\nLarge luggage and backpacks",
+"u": [
+"https://www.city.nagoya.jp/bousai/anzen/1034530/1015520/1015522.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- JTA: \"A responsible traveler ... doesn't take large luggage into crowded spaces.\" \"Avoid sightseeing during rush hours,\n  when the local people use public transport to commute to and from work or school.\" \"Lighten your load and free up your\n  hands by using a luggage-storage service, a locker, or a luggage courier.\" (Source: Japan Tourism Agency, \"Travel\n  Etiquette for the Future\", https://www.mlit.go.jp/kankocho/responsible-traveler/en.html and booklet\n  https://www.mlit.go.jp/kankocho/responsible-traveler/assets/pdf/etiquette_booklet_eng.pdf , read 2 Dec 2026)\n- JNTO: no smoking or vaping on trains; take \"your backpack off and carrying it by hand or putting it on the luggage rack\n  so you don't bump into others\". (Source: JNTO, https://www.japan.travel/en/guide/how-to-travel-by-train-and-bus-in-japan/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.mlit.go.jp/kankocho/responsible-traveler/en.html",
+"https://www.mlit.go.jp/kankocho/responsible-traveler/assets/pdf/etiquette_booklet_eng.pdf",
+"https://www.japan.travel/en/guide/how-to-travel-by-train-and-bus-in-japan/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- JR West: \"The area around the train doors should not be used to store suitcases and other large items. Please leave\n  space for other passengers to easily get on and off the train.\" \"Be careful when walking with your suitcase.\"\n  (Source: JR West, URL above, read 2 Dec 2026)\n- Keio (translated): do not carry bags on your back or put them on the floor; hold them in front of you or use the\n  overhead rack; when seated, keep bags on your lap. (Source: Keio, URL above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- **Operator rule, Tokaido-Sanyo-Kyushu Shinkansen:** baggage with total dimensions over 160 cm and up to 250 cm needs a\n  reserved \"seat with an oversized baggage area\"; \"Passengers traveling with oversized baggage without a reservation\n  will be charged a baggage fee (1,000 yen including tax)\"; over 250 cm cannot be brought on board. (Source: JR Central,\n  \"Luggage information\", https://global.jr-central.co.jp/en/info/oversized-baggage/ , read 2 Dec 2026)\n\nEating on trains, walking with phones, other",
+"u": [
+"https://global.jr-central.co.jp/en/info/oversized-baggage/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- \"You can eat on long-distance trains such as the Shinkansen and limited express services ... However, eating on local\n  or subway trains is generally considered impolite and should be avoided.\" (Source: JNTO, \"Traveling by Rail\",\n  https://www.japan.travel/en/guide/traveling-by-rail/ , read 2 Dec 2026.) Tokyo handbook: \"Refrain from eating in\n  commuter trains or transit buses.\" (handbook URL above, read 2 Dec 2026)\n- JR West: \"Throw away food and beverage waste at the receptacles provided in the station or in the train.\" \"Refrain from\n  using smartphones or other devices while walking in the station\". \"Selfie sticks on train platforms may come in contact\n  with trains or electric lines. Keep them stowed away\". (Source: JR West, URL above, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/traveling-by-rail/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 3. Trains and stations",
+"x": "- Keio (translated): all stations fully non-smoking all day since 2003 (Health Promotion Act). (Source: Keio, URL above,\n  read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "Words and general table manners\n- \"Two essential phrases for dining in Japan are 'itadakimasu' — said before eating and meaning something like 'I am glad\n  to receive this meal' — and 'gochisosama desu,' said after finishing a meal, loosely translated as 'thanks for the\n  food.'\" (The manners guide spells the second \"Gochisosama-deshita\".) \"Leaving leftover food is frowned upon, and asking\n  to take home your leftovers is generally not accepted. When eating with groups, people normally don't start eating until\n  everyone has food in front of them, and it's generally good manners to ask if you can take the last bite from any\n  communal dishes\". (Source: JNTO, https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/ and the manners\n  guide, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- JNTO food etiquette list: \"Do try your best to finish all your meal.\" \"Do bring the serving dishes to your mouth, not\n  vice-versa.\" \"Don't eat directly from the communal platter (first take some and put it on your own smaller plate, then\n  enjoy)\". (Source: JNTO, \"Japanese Food Etiquette Guide\", https://www.japan.travel/en/guide/japanese-food-etiquette/ ,\n  read 2 Dec 2026)\n- Tokyo handbook: \"In Japan, it's normal to eat with a bowl in one hand and chopsticks in the other.\" \"In general,\n  customers cannot bring in outside food or take home leftovers.\" \"When dining in a group, you are usually expected to\n  order at least one item per person. If you are unsure of the store policy, ask the staff.\" (Source: Tokyo handbook,\n  https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf , read 2 Dec 2026)\n\nChopsticks",
+"u": [
+"https://www.japan.travel/en/guide/japanese-food-etiquette/",
+"https://www.gotokyo.org/book/wp-content/uploads/2025/09/2509_HowtoEnjoyTokyo_EN_low.pdf"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- \"Don't use them like a spoon, or a knife and a fork. Try not to stab things either ... Holding them together in one hand\n  is also frowned upon, as is pointing with them. Don't use them to pull plates and bowls around the table either. The\n  two biggest no-no's of chopstick use are sticking them vertically in your bowl of rice and passing food from chopsticks\n  to chopsticks.\" (Source: JNTO, https://www.japan.travel/en/guide/japanese-food-etiquette/ , read 2 Dec 2026)\n- GO TOKYO Gourmet: passing food chopstick to chopstick (hashi-watashi), spearing food (sashi-bashi) and hovering over\n  dishes (mayoi-bashi) \"are generally discouraged in Japan ... as they are associated with funeral customs\". \"When you're\n  not using your chopsticks, it's customary to place them on the chopstick rest.\" (Source:\n  https://www.gourmet.gotokyo.org/article/29.html , read 2 Dec 2026)\n\nSlurping, sushi, drinks",
+"u": [
+"https://www.japan.travel/en/guide/japanese-food-etiquette/",
+"https://www.gourmet.gotokyo.org/article/29.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Noodles: \"At most shops, patrons will slurp the noodles as they eat them. This is, in general, an accepted practice —\n  never patronize a local for the way they are eating, but also don't feel obligated to slurp yourself.\" (Source: JNTO,\n  https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/ , read 2 Dec 2026.) Tokyo handbook: \"Slurping is\n  common and accepted when eating noodle dishes like soba or udon.\" (read 2 Dec 2026)\n- Sushi: \"the sushi rice should not be dipped directly in soy sauce — only the fish on top — and wasabi should not be\n  mixed directly into soy sauce. These rules can be stringent at nicer sushi establishments, but conveyor belt restaurants\n  and chains are more laid back.\" (Source: JNTO, same page, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Pouring: \"Pour for others but don't pour for yourself—let someone else do it for you. If someone is filling up your\n  drink, the polite thing to do is hold and slightly tilt your glass ... An empty glass is a glass that needs refilling,\n  so if you're not looking for refills, just leave your glass full.\" (Source: JNTO food etiquette, URL above, read 2 Dec\n  2026)\n- Izakaya: dishes are shared; \"each guest will be given a torizara. This is a small plate used when choosing the portion\n  you want from the main plate\". (Source: JNTO, \"Dinner at a Japanese Tavern\",\n  https://www.japan.travel/en/guide/dinner-at-a-japanese-tavern/ , read 2 Dec 2026)\n\nOshibori, otoshi, paying, tipping",
+"u": [
+"https://www.japan.travel/en/guide/dinner-at-a-japanese-tavern/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Tokyo handbook: \"At many restaurants, you will be offered a glass of water and an [oshibori], a wet hand towel.\" \"At\n  drinking establishments like pubs, you may be served an appetizer called an [otoshi] to go with your ordered drink. This\n  is often automatically added to your bill as a cover charge.\" \"Water is typically provided at no cost for consumption\n  inside the restaurant.\" (The words in brackets are printed as graphics in the PDF; the page shows \"OTOSHI\" as a heading\n  and the oshibori drawing. Source: Tokyo handbook, URL above, read 2 Dec 2026.) Golden Gai seat charges:\n  `golden-gai-sources.md`.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Paying: \"Ask the staff whether you should pay at your table or at the register.\" \"At some restaurants, customers are\n  expected to return used dishes and clear the table.\" Meal-ticket machines: \"Some restaurants take orders by having\n  customers purchase meal tickets at a ticket vending machine ... typically located by the store entrance.\" \"Be sure to\n  cancel your reservation if you become unable to go. You may need to pay a cancellation fee.\" (Source: Tokyo handbook,\n  read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Tipping: \"In Japan, it's not common to tip for services such as those provided in bars, cafes, restaurants, taxis, and\n  hotels. However, there is a custom in Japan of giving a gratuity, called 'kokorozuke', (coming from the heart), in some\n  situations.\" A private guide or interpreter \"may accept a tip\", but \"tipping is not expected and should be done\n  discreetly ... it is customary to put it in an envelope.\" (Source: JNTO, \"Tipping in Japan\",\n  https://www.japan.travel/en/plan/tipping-in-japan/ , read 2 Dec 2026.) JNTO FAQ: \"No. Japan does not have a tipping\n  culture. In restaurants, hotels, taxis, and other services, you only need to pay the amount shown on the bill.\"\n  (https://www.japan.travel/en/faq/ , read 2 Dec 2026.) Tokyo handbook: \"Tipping is not customary at restaurants in Japan\n  and will almost certainly be refused.\" Osaka: \"simply saying 'arigato' (thank you) is fine.\" (Osaka URL in section 3,\n  read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/tipping-in-japan/",
+"https://www.japan.travel/en/faq/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Restaurant queues: \"Please queue in an orderly fashion. If you arrive after friends or family who are already queuing,\n  it is polite to all go to the back of the queue if wishing to stay together.\" \"Bringing food from outside and taking\n  home leftovers are usually not allowed.\" (Source: GO TOKYO, https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html ,\n  read 2 Dec 2026)\n\nEating while walking\n- Nishiki Market (shop association): \"Please refrain from walking in the market while eating.\" \"Please eat the food in\n  front of or inside the shop where you bought it.\" (Source: Kyoto Nishiki Market shopping street,\n  https://www.kyoto-nishiki.or.jp/en/manner/ (Japanese https://www.kyoto-nishiki.or.jp/manner/), read 2 Dec 2026.) A\n  market house rule, not an ordinance.",
+"u": [
+"https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html",
+"https://www.kyoto-nishiki.or.jp/en/manner/",
+"https://www.kyoto-nishiki.or.jp/manner/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 4. Eating and drinking",
+"x": "- Tokyo handbook: \"Refrain from eating and drinking inside galleries and museums, and on paths leading to shrines and\n  temples.\" (read 2 Dec 2026). Kanazawa (\"generally considered bad manners in Japan to eat while walking\"):\n  `kanazawa-sources.md`. Golden Gai and Omoide Yokocho street bans: `golden-gai-sources.md`.\n- **Ordinance without a ban, Kamakura City** (in force 1 April 2019) (translated): the Kamakura City Ordinance on\n  Improving Manners in Public Places \"does not prohibit or regulate certain acts, including eating while walking, or\n  sports\"; it defines nuisances, among them \"eating or drinking while walking in a narrow or crowded place, or other acts\n  that may soil other people's clothing\", and asks for good manners. No penalty. (Source: Kamakura City, updated\n  11 Aug 2024, https://www.city.kamakura.kanagawa.jp/kankou/mannerruleshead.html , read 2 Dec 2026)",
+"u": [
+"https://www.city.kamakura.kanagawa.jp/kankou/mannerruleshead.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Torii and approach: \"A torii gate is the boundary line between holy ground and the secular world. Bowing once in front\n  of the torii gate is the correct—if not always practiced—way to enter. It is customary not to walk through the gate\n  directly in the exact center.\" (Source: JNTO, \"Shrine and Temple Traditions\",\n  https://www.japan.travel/en/guide/shrine-and-temple-traditions/ , read 2 Dec 2026.) GO TOKYO: \"the center of the sando\n  pathway leading up to the shrine is technically reserved for the enshrined deity, so make a point to walk on either side\n  of it. Bow once before passing through a torii gate.\" (https://www.gotokyo.org/en/plan/customs-manners/index.html ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/shrine-and-temple-traditions/",
+"https://www.gotokyo.org/en/plan/customs-manners/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Purification (JNTO): \"First, scoop up water in a ladle with your right hand and pour water over your left hand. Next,\n  hold the ladle with your left hand and pour water over your right hand. Finally, pour some water from the ladle into\n  your left hand, rinse out your mouth, and spit the water out beside the fountain. Never touch the ladle directly to your\n  mouth.\" \"(one scoop covers all three steps)\". (Source: JNTO, URL above, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Meiji Jingu's own steps at the temizuya: \"Rinse your left hand. Rinse your right hand. Pour water into your left hand.\n  Rinse your mouth. Rinse your left hand again. Rinse the dipper (allow the remaining water to run down the handle of the\n  dipper). Please do not touch the dipper directly with your lips, and please do not throw coins into the water.\"\n  (Source: Meiji Jingu, \"Etiquette\", https://www.meijijingu.or.jp/en/etiquette/ , read 2 Dec 2026)",
+"u": [
+"https://www.meijijingu.or.jp/en/etiquette/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Praying at a shrine (JNTO): \"Once you reach the altar, quietly throw a coin into the offering box. Ring the bell to greet\n  the deity. Bow twice. Clap your hands twice, expressing your joy and respect towards the deity. Say a prayer with your\n  hands still together. Bow one more time.\" (Source: JNTO, URL above, read 2 Dec 2026.) Meiji Jingu: \"You may put some\n  coins into the offertory box. Bow twice. Clap your hands twice. You may make a wish if you like. Bow once again.\" (Source:\n  Meiji Jingu, URL above, read 2 Dec 2026.) GO TOKYO adds \"Bow lightly\" first and \"ring the bells (if the shrine has\n  bells)\". Dazaifu Tenmangu's own wording: `dazaifu-sources.md`.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Temples: \"Temples are not as strict as shrines in terms of prayer ritual. However, please behave in a calm and\n  respectful manner.\" Incense: put a coin in the offering box, light it, put the flame out \"by waving your hand (rather\n  than blowing it out with your mouth)\", place it in the burner and pray silently; \"There is no need to clap your hands.\"\n  (Source: JNTO, URL above, read 2 Dec 2026.) GO TOKYO: \"Note that you shouldn't clap at a temple―this rite is reserved for\n  Shinto shrines.\" (URL above, read 2 Dec 2026)\n- Quiet and clothing: \"At temples and shrines, it is important to behave quietly and follow the posted signs and\n  instructions. Please avoid wearing overly revealing clothing, and do not enter areas marked as restricted.\" (Source:\n  JNTO FAQ, https://www.japan.travel/en/faq/ , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/faq/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Filming at shrines and temples: \"At temples, shrines, and other religious sites, certain areas may be off‑limits for\n  photography due to their sacred nature.\" (JNTO FAQ, read 2 Dec 2026.) \"Watch out for signs where photography is\n  forbidden inside temples.\" (JNTO shrine guide, read 2 Dec 2026.) Meiji Jingu: \"Please do not take photos or videos at\n  the main sanctuary, where people make prayers.\" \"Please do not take videos or promotional photography without\n  permission.\" \"Please do not fly drones.\" \"Eating, drinking, or smoking in designated areas only.\" \"Please do not run or\n  engage in sports.\" (Source: Meiji Jingu, URL above, read 2 Dec 2026.) Rules are each shrine's or temple's own.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 5. Shrines and temples",
+"x": "- Damage is a crime: \"Defacing cultural assets with graffiti or marks of any kind causes irreparable damage to these\n  valuable structures, not to mention being a criminal offense.\" (Source: JTA, \"Travel Etiquette for the Future\",\n  https://www.mlit.go.jp/kankocho/responsible-traveler/en.html , read 2 Dec 2026.) \"Damage to cultural or other property\n  is subject to punishment under the law.\" (GO TOKYO tips page, read 2 Dec 2026.) Kyoto: \"Damaging cultural property may\n  result in steep fines.\" (Kyoto City Tourism Association, https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html ,\n  read 2 Dec 2026.) Kyoto also asks visitors to \"carry your backpack in front of you when in crowded or narrow places\".",
+"u": [
+"https://www.mlit.go.jp/kankocho/responsible-traveler/en.html",
+"https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- Nudity and swimsuits: \"Most facilities have separate baths for male and female guests. In these facilities, remove all\n  clothing before entering. A few facilities will have shared baths, and in these places, a swimsuit is required.\"\n  (Source: JNTO manners guide,\n  https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/ , read 2 Dec 2026.) JNTO\n  FAQ: \"Swimsuits are not worn; bathing is done without clothing.\" Some mixed baths \"require you to wear a provided\n  bathing suit, called yuami-gi. If you are unsure, just ask.\" (JNTO manners guide, read 2 Dec 2026.) Tokyo Sento\n  Association: \"Swimsuits and underwear can not be worn.\" (https://www.1010.or.jp/english/how-to-enjoy-sento/ , read\n  2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/",
+"https://www.1010.or.jp/english/how-to-enjoy-sento/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- Wash first: \"Before entering the bath, wash at one of the washing stations ... Use the soap and shampoo and be sure to\n  rinse off completely. Remove any makeup too. Before getting into the tub, it's customary to pour hot water over your\n  body—called kakeyu—to help you adjust to the temperature\". (Source: JNTO, \"How to Best Enjoy Japan's Onsen\",\n  https://www.japan.travel/en/guide/bathing-manners-and-tips-onsen-bathing-guide/ , read 2 Dec 2026.) \"Make sure to turn\n  off the water when not in use, and be mindful not to splash others. Most places have an instruction poster\". (JNTO\n  manners guide, read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/bathing-manners-and-tips-onsen-bathing-guide/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- Towel and hair: the small towel \"is for washing yourself or covering yourself for modesty before entering the bath—it's\n  not for use in the bath. Fold it and place it on your head or on the side of the bath ... Also be sure to tie up long\n  hair or wrap it in a towel.\" (JNTO onsen guide, read 2 Dec 2026.) GO TOKYO: \"Take a shower before entering the bath ...\n  don't jump straight in. Ease into the bath tub slowly. Lastly, tie-up long hair and keep towels out of the water.\"\n  (https://www.gotokyo.org/en/plan/customs-manners/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/customs-manners/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- In the bath: \"Speak softly in the changing and bathing areas, leave your phone outside the bathing area, check the\n  onsen's tattoo policies in advance (if needed), and avoid swimming or splashing in the water\". (JNTO onsen guide.) Tokyo\n  handbook: \"Don't swim, splash around or immerse your head.\" \"Lightly towel off before leaving the bathing area for the\n  dressing room.\" \"Do not do your laundry in the bath area or in the bath itself.\" (Tokyo handbook, read 2 Dec 2026)\n- Phones and cameras: \"in consideration of privacy, particularly of minors, it is absolutely forbidden!\" (JNTO onsen\n  guide FAQ, read 2 Dec 2026)",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- Alcohol and heat: \"Avoid drinking alcohol before taking a bath, because it can affect your judgment.\" (JNTO onsen\n  guide.) GO TOKYO: \"Drinking alcohol before soaking may lead to physical sickness so it should be avoided.\" (read 2 Dec\n  2026.) Tokyo sento water is \"usually around 42 ℃\". (Tokyo Sento Association, https://www.1010.or.jp/en/ , read 2 Dec\n  2026)\n- Valuables: \"Most onsen provide a locker or other secure place to store your valuables\". (JNTO onsen guide.) Tokyo sento:\n  \"Please take the key with you into the bath.\" (Tokyo Sento Association, how-to page, read 2 Dec 2026.) Children: \"In\n  Tokyo there is a regulation that 'do not boys and girls older than 7 years old when bathing.' Age limits that boys and\n  girls can share the same bath will vary depending on the prefectures.\" (sic; same page, read 2 Dec 2026)",
+"u": [
+"https://www.1010.or.jp/en/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- Tattoos, official wording (keep the hedges; rules differ by facility):\n  - JNTO manners guide: \"Tattoos are generally not permitted in hot springs, public bathhouses, swimming pools, or gyms.\n    definitive guide, however, soto-yu (outdoor-style bathhouses) and hot springs run by the municipality, including some\n    regional hot spring towns, tend to be more tolerant of tattoos. Local sentos also often allow tattoos. That said, if\n    you have a tattoo, the safest option is to check in advance or try to cover it with a waterproof bandage.\" (read\n    2 Dec 2026)\n  - JNTO onsen guide: \"Some traditional onsen may not accept people with a tattoo, but this is beginning to change! Look\n    for tattoo-friendly facilities or book a private bath (kashikiriburo) ... Many onsen offer or sell small tattoo cover\n    sheets ... however, these sheets are generally only suitable for very small tattoos.\" (read 2 Dec 2026)\n  - JNTO FAQ: \"Tattoos generally do not cause problems in everyday life in Japan. However, some onsen (hot springs),\n    public baths, and pools may restrict entry for guests with tattoos.\" (read 2 Dec 2026)\n  - Tokyo handbook: \"A majority of communal baths do not permit bathing in a swimsuit. In addition, most do not welcome\n    those with tattoos. Check in advance with the facility to verify their rules.\" GO TOKYO and Osaka: \"some facilities\n    refuse entry for people with tattoos\". (read 2 Dec 2026)\n  - These differ in tone (JNTO \"generally not permitted\" and \"beginning to change\"; the Tokyo handbook \"most do not\n    welcome\"; GO TOKYO \"some facilities\"). Write: rules differ by facility, check before you go, private baths are an\n    option. Older JNTO UK/Canada wording: `japan-daily-life-sources.md`. Beppu and Hakuba found no official tattoo\n    policy: `beppu-sources.md`, `hakuba-sources.md`.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- JNTO FAQ: \"You can take photos in many places in Japan, but please keep the following points in mind: Some stores and\n  facilities may display 'no photography' signs. At temples, shrines, and other religious sites, certain areas may be\n  off‑limits for photography due to their sacred nature. When taking photos of people, it is best to ask for permission\n  beforehand.\" (Source: https://www.japan.travel/en/faq/ , read 2 Dec 2026)\n- JTA: \"A responsible traveler ... doesn't take photos without permission\". \"Clean up after yourself, be considerate when\n  taking photos, and stay off private property.\" The JTA pictogram set includes \"Be aware of your surroundings when\n  taking photos\", \"Private Property: Entry prohibited\" and \"Do not look at your smartphone while walking\". (Source: JTA,\n  https://www.mlit.go.jp/kankocho/responsible-traveler/en.html , read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/faq/",
+"https://www.mlit.go.jp/kankocho/responsible-traveler/en.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- GO TOKYO: \"Asking for permission before taking a photo of someone is considered good manners.\" \"Don't take pictures in\n  places where you're not allowed to.\" (https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html , read\n  2 Dec 2026.) Tokyo handbook: \"Do not enter off-limits areas for any reason, including to take photos.\" \"It's dangerous\n  to take photos on roads.\" \"Be careful of accidents when taking photos on the train platform ... Taking photos near a\n  train is very dangerous.\" (read 2 Dec 2026)\n- Osaka: \"People depicted in personal snapshots can assert rights to the usage of their images. Please be aware of this\n  when taking photos of locals and residents.\" (Source: Osaka Convention & Tourism Bureau,\n  https://osaka-info.jp/en/information/to-tourist/the-dos-and-donts-of-manner/ , read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html",
+"https://osaka-info.jp/en/information/to-tourist/the-dos-and-donts-of-manner/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- Kyoto, geiko and maiko: \"Do not stop, touch, follow, or take unauthorized photos/videos of any geiko (regional term for\n  geisha) or maiko (apprentice geisha) you see walking around. The geiko and maiko are not tourist attractions.\"\n  \"Photography is prohibited in many Gion areas, in parts of shrines and temples, and in some restaurants.\" At busy places\n  such as \"Kiyomizudera Monzen, Nishiki Market, and Arashiyama ... try not to get in the way of people by stopping to talk\n  or getting carried away with taking photos.\" (Source: Kyoto City Tourism Association, Responsible Travel,\n  https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- Kyoto poster \"Mind Your Manners When in Kyoto\" (Kyoto City Tourism Association, City of Kyoto, Police of Kyoto):\n  \"Don't stop geisha on the street. Don't take photos without permission\", \"No photos where prohibited\", \"Don't block the\n  road\", \"No smoking on public streets\", \"Don't litter\", \"Cultural heritage & historical sites are easily damaged\" (each\n  marked \"PENALTY\"); \"Acts marked with a prohibition sign may violate Japanese law. Depending on the situation, police may\n  intervene.\" (Source: https://kyoto.travel/wp-content/uploads/2025/04/a1696398119828.pdf (image PDF, read by eye),\n  linked from https://kyoto.travel/en/info/enjoy-respect-kyoto/mind-your-manners.html , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/wp-content/uploads/2025/04/a1696398119828.pdf",
+"https://kyoto.travel/en/info/enjoy-respect-kyoto/mind-your-manners.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- **Gion private roads (local council rule, signposted):** the round sign \"Rules of the Gion-Machi District\" by the\n  Gion-Machi South District Council with the City of Kyoto and the Kyoto City Tourism Association: \"1 No Photography on\n  private roads (私道での写真撮影は禁止)\", \"2 Do not stop on public roads / Do not walk on the roadway\", \"3 Do not take\n  photos of maiko\", \"Please take your trash with you\". (Source: image on\n  https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/ ,\n  https://kyoto.travel/wp-content/uploads/2025/03/aui2vt0000000u03-1.png , read 2 Dec 2026.) No fine is printed on the\n  sign or in the council's message (see Gaps on the \"10,000 yen\" figure).",
+"u": [
+"https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/",
+"https://kyoto.travel/wp-content/uploads/2025/03/aui2vt0000000u03-1.png"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- **Southern Gionmachi message (December 2023; Southern Gionmachi Council, Gion Kobu Tea Houses Association, Gion Geiko\n  Association, Kenninji Temple):** \"This is therefore not a theme park, but a place where people live their daily\n  lives.\" The council says it has \"prohibited ... the taking of photos; eating and drinking; and more\". \"A report by a\n  resident may result in police officers being called to the scene.\" Penalties it quotes from existing law:\n  - stopping, touching, following or unauthorised photos of geiko and maiko; \"The act of obstructing someone's path or\n    stalking is punishable by less than 30 days of detention, or a fine of less than 10,000 yen\" (Minor Offenses Act\n    art. 1 item 28, or the Kyoto Prefecture nuisance prevention ordinance); \"pulling someone's hand or clothes is\n    punishable by up to six months of imprisonment or a fine of up to 500,000 yen\";\n  - entering temples, shrines or private property (\"places other than stores and roads\") without permission: \"up to\n    three years of imprisonment or a fine of up to 100,000 yen\"; damaging property: \"up to three years ... or a fine of\n    up to 300,000 yen\";\n  - blocking the road or pavement, \"stopping to take photos, stepping out onto the road\": \"a fine of up to 50,000 yen\"\n    (Road Traffic Act art. 76(4)(ii), art. 120); \"This is not a pedestrian-only street.\";\n  - throwing away rubbish: \"By an ordinance, the act is punishable by a fine of up to 30,000 yen.\"; loud noise is a\n    \"serious nuisance\".\n  - Kyomai can be seen at Gion Corner, \"performances held daily at 6:00 P.M. or 7:00 P.M.\" (as of the December 2023\n    flyer; check current times).\n  (Source: Kyoto City Tourism Association, https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/\n  and English flyer https://kyoto.travel/wp-content/uploads/2025/03/a1704760381349.pdf ; Japanese original with the law\n  texts on Kyoto Prefecture's site, https://www.pref.kyoto.jp/kanko/documents/messezi.pdf , read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/responsible-travel/gion-manner-message-from-southern-gionmachi/",
+"https://kyoto.travel/wp-content/uploads/2025/03/a1704760381349.pdf",
+"https://www.pref.kyoto.jp/kanko/documents/messezi.pdf"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 7. Filming and taking pictures of people",
+"x": "- Kanazawa geisha (portrait rights): `kanazawa-sources.md`. Golden Gai and Omoide Yokocho filming permission:\n  `golden-gai-sources.md`. Dazaifu Tenmangu filming and drones: `dazaifu-sources.md`. Shirakawa-go drones and private\n  homes: `shirakawago-sources.md`. Onsen: no phones or cameras (section 6).",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 8. Rubbish",
+"x": "- JTA: \"Dispose of your waste in trash cans, if available, or take it with you to dispose of later.\" \"Dispose of cans,\n  glass, and plastic bottles separately in the appropriate recycle bins.\" (Source: JTA,\n  https://www.mlit.go.jp/kankocho/responsible-traveler/en.html and booklet\n  https://www.mlit.go.jp/kankocho/responsible-traveler/assets/pdf/etiquette_booklet_eng.pdf , read 2 Dec 2026)\n- JNTO FAQ: \"Public trash cans can be limited, so you may need to carry your trash with you until you find one.\" (read\n  2 Dec 2026; also in `japan-basics-sources.md`)",
+"u": [
+"https://www.mlit.go.jp/kankocho/responsible-traveler/en.html",
+"https://www.mlit.go.jp/kankocho/responsible-traveler/assets/pdf/etiquette_booklet_eng.pdf"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 8. Rubbish",
+"x": "- GO TOKYO: \"Most garbage cans in Tokyo have separate bins for burnable waste, non-burnable waste, and recyclables, so\n  please separate and dispose of garbage accordingly. There are few garbage cans in public areas and parks, so carry a\n  small garbage bag with you to bring your waste back to your accommodations.\" (Source: GO TOKYO, \"How to be a\n  responsible traveler in Tokyo\", updated 1 Sep 2026, https://www.gotokyo.org/en/plan/responsible-traveler/index.html ,\n  read 2 Dec 2026.) \"Check the labels on trash cans and put your trash in the correct trash cans. If there aren't any\n  nearby, carry your trash with you.\" (GO TOKYO tips page, read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/responsible-traveler/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 8. Rubbish",
+"x": "- Kyoto: \"Please always carry your own trash bag in order to be able to take your trash ... When buying take-out, do so\n  at restaurants or stalls that have their own garbage disposal containers. Do not litter under any circumstances.\"\n  (Kyoto City Tourism Association, https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html , read 2 Dec 2026)\n- On trains: use the bins in the station or train (JR West, section 3). Lodgings: \"Adhere to the rules of the facility,\n  including waste disposal rules\" (Tokyo handbook, short-term private accommodation, read 2 Dec 2026). Drinking outdoors\n  and \"take any litter home\": `japan-daily-life-sources.md`. Shirakawa-go, Hakuba, Miyajima, Kanazawa: see their notes.\n- Toilets: \"Put toilet paper in the toilet, not in the trash can.\" (GO TOKYO tips page.) JR West: \"Do not throw toilet\n  paper in the trash. Flush it down the toilet.\" (read 2 Dec 2026)",
+"u": [
+"https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 9. Smoking",
+"x": "- National picture: \"In principle, smoking is prohibited at dining, shopping and accommodation facilities. However,\n  smoking and the use of heated tobacco products is still allowed in designated smoking areas (if any). Smoking on the\n  streets, in parks, and in other outdoor areas is restricted in most areas of Tokyo.\" (Source: GO TOKYO,\n  https://www.gotokyo.org/en/plan/customs-manners/index.html , read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/customs-manners/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 9. Smoking",
+"x": "- JNTO: \"Japan has designated places for smoking in public. Smoking while walking on the street or throwing your butts on\n  the ground is prohibited and may incur a fine. Designated outdoor smoking areas are limited ... Alternatively, some\n  restaurants and coffee shops still allow smoking in Japan.\" (JNTO manners guide, read 2 Dec 2026.) JNTO FAQ: \"smoking,\n  including vaping, is prohibited in many public places in Japan. Please use designated smoking areas.\" (read 2 Dec\n  2026.) Local laws page: `japan-daily-life-sources.md`.\n- Tokyo handbook: \"Smoking is generally prohibited inside public buildings. Many localities also prohibit smoking\n  outside, including on the street and in parks. If you wish to smoke, do so at a designated smoking area.\" (read 2 Dec\n  2026)",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 9. Smoking",
+"x": "- **Differs:** Osaka's tourism page still says \"Smoking in Osaka remains generally tolerated in restaurants and cafés,\n  where designated smoking and non-smoking sections are common\" (osaka-info.jp manners page, read 2 Dec 2026). GO TOKYO\n  says smoking is \"in principle\" prohibited in dining facilities. Do not repeat the Osaka sentence; say \"most restaurants\n  are non-smoking except designated areas\" (JNTO local laws, `japan-daily-life-sources.md`).\n- City ordinances with fines (Kyoto, Osaka, Chiyoda, Shinjuku, Takayama): section 12.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 10. Noise, queues and personal space",
+"x": "- \"Keep your voice low in public buildings and on public transportation, such as the train or the bus. Refrain from\n  talking on your phone. In public spaces, it is considered polite to refrain from loud behavior.\" \"When you're at a\n  restaurant or on the escalator, wait in line and don't cut.\" (Source: GO TOKYO,\n  https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html , read 2 Dec 2026)\n- Tokyo handbook: \"It's impolite to cut in line or to save spots for family members and friends.\" \"Avoid sitting on\n  roads, sidewalks and other places not designed for sitting.\" \"Keep your voice down when you are in a public space.\"\n  \"Stay off of private property.\" \"Refrain from taking photos when there are other people around.\" (read 2 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 10. Noise, queues and personal space",
+"x": "- Kyoto: \"Walk and talk quietly when exploring residential areas or religious sites. Remind your traveling companions to\n  use hushed voices too. Make sure not to enter any private properties.\" (Kyoto City Tourism Association,\n  https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html , read 2 Dec 2026)\n- Crowds: \"sightsee on weekdays, in the early mornings, or at night to enjoy a more relaxed visit.\" (JTA, read 2 Dec 2026)\n- Body contact and hugging: section 1; JNTO note on consent in `golden-gai-sources.md`.",
+"u": [
+"https://kyoto.travel/en/info/enjoy-respect-kyoto/index.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 10. Noise, queues and personal space",
+"x": "- Shops: \"Ask a shop employee before trying on a piece of clothing.\" \"Never open any products before you pay for them.\"\n  \"If you pick up a product but decide not to buy it, return it to its original location.\" \"Very few shops in Japan allow\n  haggling over prices.\" (Tokyo handbook, read 2 Dec 2026.) JNTO: \"In general, most shops won't haggle about prices ...\n  generally, expect to pay what's marked.\" (JNTO, \"Shopping Q&A\", https://www.japan.travel/en/guide/shopping-q-and-a/ ,\n  read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/guide/shopping-q-and-a/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 11. Money (cash, cards, tax-free)",
+"x": "- Cash: \"Most stores and restaurants accept credit cards such as Visa and MasterCard, but travelers should keep in mind\n  that Japan is still a cash culture. In particular, small stores and guest houses may only accept cash.\" (JNTO FAQ,\n  https://www.japan.travel/en/faq/ , read 2 Dec 2026.) Tokyo handbook: \"Not all stores accept credit cards or e-money.\n  Always have some cash on hand to be safe!\" \"Many shops will display a list of accepted forms of payment at the\n  storefront or by the register.\" \"Tipping is not customary when shopping. Express your gratitude in words instead of a\n  tip.\" Prices are \"listed with consumption tax included\" (10%, and 8% mainly for food and drinks, \"excluding eat-in meals\n  and alcoholic beverages\"; \"current as of March 31, 2025\"). Most stores charge for plastic bags. (read 2 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/faq/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 11. Money (cash, cards, tax-free)",
+"x": "- Buses: \"As you get off the bus, put the exact fare in the machine at the front of the bus. If you put in more than your\n  exact fare, you will not get any change back.\" Most buses have change machines. (JNTO train and bus guide, read 2 Dec\n  2026)\n- Cash trays at registers: no official source read mentions them (see Gaps). Leave out or keep it as an observation\n  without a source claim.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 11. Money (cash, cards, tax-free)",
+"x": "- **Tax-free shopping changed on 1 November 2026 (law, Consumption Tax Act revision):** \"for purchases made on or after\n  November 1, 2026, ... Japan has transitioned to a 'Refund Method'\". \"Purchasers must now buy tax-free goods at the\n  tax-inclusive (taxable) price at tax-free shops. An amount equivalent to the consumption tax will be refunded after the\n  export of the goods is confirmed upon departure.\" Within 90 days of purchase, present your passport at a tax-free\n  procedure terminal at the airport or seaport before checking in bags (\"you cannot complete the procedure at the terminal\n  after checking in your baggage\"); a Green result ends the check, a Red result means a customs inspection. At Narita,\n  Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha it can also be done on Visit Japan Web over the departure lobby's\n  dedicated Wi-Fi (Temporary Visitor status). \"Purchases totaling JPY 5,000 or more (excluding tax) per day at the same\n  store are eligible.\" Consumables eaten or used in Japan get no refund. \"For details regarding refunds, please contact\n  the tax-free shop\". (Source: Japan Tourism Agency, tax-free shop site, \"What is the Refund Method?\",\n  https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html , read 2 Dec 2026)",
+"u": [
+"https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 11. Money (cash, cards, tax-free)",
+"x": "- **Outdated, do not use:** JNTO's Shopping Q&A still says \"The VAT will be immediately deducted from your purchase, and\n  your items will be placed in a special bag\" (https://www.japan.travel/en/guide/shopping-q-and-a/ , read 2 Dec 2026),\n  and the JNTO FAQ still describes the old in-store exemption. Both predate the 1 Nov 2026 refund method.",
+"u": [
+"https://www.japan.travel/en/guide/shopping-q-and-a/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 12. Ordinances with fines that visitors can break",
+"x": "Law/ordinance only. Amounts are what the official page states; \"non-penal fine\" (過料) is an administrative fine.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 12. Ordinances with fines that visitors can break",
+"x": "| Place | Rule | Fine | Source (read 2 Dec 2026) |\n|---|---|---|---|\n| Kyoto City: enforcement areas \"Center area of the city, Kyoto Station and surroundings, Kiyomizu and Gion areas\" (路上喫煙等対策強化区域, renamed 1 Mar 2023) | Smoking on the street, incl. while walking, standing or cycling; city-wide everyone is asked not to smoke outdoors in public places | 1,000 yen in the enforcement areas. Heated and e-cigarettes are not fined there but \"are subject to guidance\" (translated; city FAQ https://www.call3755.city.kyoto.lg.jp/faq_p/P200.aspx?FAQID=0104600) | Kyoto City, page dated 9 Nov 2026, https://www.city.kyoto.lg.jp/bunshi/page/0000291969.html ; Kyoto City Tourism Association, https://kyoto.travel/en/responsible-travel/smoking-on-the-street/ |\n| Osaka City, whole city (from 27 Jan 2025) | No smoking on the street, heated tobacco included; use the \"about 300\" smoking spots (city flyer) | 1,000 yen | Osaka City flyer, https://www.city.osaka.lg.jp/seisakukikakushitsu/cmsfiles/contents/0000623/623699/flip01.pdf ; Osaka FAQ, https://osaka-info.jp/en/information/osaka-faq/ |\n| Chiyoda City (Tokyo Station, Akihabara, Marunouchi, etc.): \"all of the ward except the Imperial Palace\" | No smoking on roads and designated public places, incl. standing still or with a pocket ashtray; cigarettes and heated tobacco | 2,000 yen \"for the time being\" (ordinance allows up to 20,000 yen); paid on the spot in cash or later by payment slip; the city has added cashless payment | Chiyoda City, updated 4 Mar 2025, https://www.city.chiyoda.lg.jp/koho/machizukuri/sekatsu/jore/bika/ ; FAQ (updated 28 Aug 2019), https://www.city.chiyoda.lg.jp/koho/machizukuri/sekatsu/jore/faq.html |\n| Shinjuku City, whole city | No smoking cigarettes or heated tobacco on roads while walking, standing or cycling, except designated places | Not stated in the note: see `golden-gai-sources.md` | `golden-gai-sources.md` |\n| Takayama City | Throwing cigarette butts or empty cans | 1,000 yen if an offender ignores a ranger | `takayama-sources.md` |\n| Hakuba Village | Manners Ordinance (drinking or smoking while walking, noise, fireworks after 10 p.m., etc.) | \"penalties including fines\" from 1 Jul 2026; amounts not stated | `hakuba-sources.md` |\n| Gion, Kyoto (national law and prefectural ordinance quoted by the Southern Gionmachi Council) | Blocking the road to take photos (Road Traffic Act); obstructing or following geiko and maiko (Minor Offenses Act or Kyoto Prefecture nuisance ordinance); trespass; littering (ordinance) | Up to 50,000 yen; detention under 30 days or a fine under 10,000 yen; trespass up to 3 years or 100,000 yen; littering up to 30,000 yen | Section 7 |\n| Shinkansen (Tokaido, Sanyo, Kyushu): operator rule, not an ordinance | Baggage over 160 cm total without an oversized-baggage seat reservation | 1,000 yen fee | JR Central, section 3 |",
+"u": [
+"https://www.call3755.city.kyoto.lg.jp/faq_p/P200.aspx?FAQID=0104600",
+"https://www.city.kyoto.lg.jp/bunshi/page/0000291969.html",
+"https://kyoto.travel/en/responsible-travel/smoking-on-the-street/",
+"https://www.city.osaka.lg.jp/seisakukikakushitsu/cmsfiles/contents/0000623/623699/flip01.pdf",
+"https://osaka-info.jp/en/information/osaka-faq/",
+"https://www.city.chiyoda.lg.jp/koho/machizukuri/sekatsu/jore/bika/"
+]
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 12. Ordinances with fines that visitors can break",
+"x": "Ordinances without fines (good to know, nothing to pay):\n- Saitama Prefecture escalator ordinance (stand still; \"no penalty provisions\") and Nagoya City escalator ordinance\n  (stand still on either side; no penalty stated): section 3.\n- Shibuya City: \"Based on the Ordinance on Ensuring a Safe and Secure Environment around Shibuya Station, drinking on the\n  street, in parks and other public places around Shibuya Station is prohibited every day from 18:00 to 05:00 the next\n  morning\" (translated). The page read gives no penalty. (Source: Shibuya City, year-end notice,\n  https://www.city.shibuya.tokyo.jp/contents/koho-news/1597/20251215_special_mini.html , read 2 Dec 2026; the area map is\n  on the city's ordinance page, not read.)\n- Kamakura City manners ordinance (eating while walking in narrow or crowded places named as a nuisance, not banned):\n  section 4.\n\n---",
+"u": [
+"https://www.city.shibuya.tokyo.jp/contents/koho-news/1597/20251215_special_mini.html"
+]
+},
+{
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles)",
 "x": "Started 30 Nov 2026. Facts come from JR West (its English Hakata station map), JR Kyushu's station timetable site, the\nJapan Rail Pass site of the JR Group, Fukuoka City Subway (Fukuoka City Transportation Bureau), Fukuoka City (its yatai\npages and rules), Fukuoka City's official tourist guide (gofukuoka.jp), Fukuoka Airport (Fukuoka International Airport\nCo.), Nishitetsu (Nishi-Nippon Railroad, the bus operator) and JR Hakata City (the station building company). For the\nnext phase, Beppu facts come from the Beppu Jigoku association's own site. Japanese pages were read where the English\npage lacked a fact, and are translated faithfully. Where two official sources disagree, both are given. JR Kyushu's own\nsite (rail passes, station pages), the city's Japanese tourism site Yokanavi, the HEARTS airport bus and Nagasaki's tram\noperator could not be read; see Gaps. Japan Visitor Hotline, Seven Bank card rules and other national basics are in the\nbasics and station ATM notes and are not repeated here.",
 "u": []

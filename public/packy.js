@@ -52,6 +52,7 @@
         hakuba: ['How do I get from Tokyo to Hakuba?', 'Do I need to book the bus from Nagano to Hakuba?', 'How much is the Hakuba Valley lift pass?'],
         dazaifu: ['How do I get from Hakata to Dazaifu?', 'Is the Dazaifu Tenmangu open on New Year\'s Eve?', 'Does the Tabito bus take cash?'],
         kumamoto: ['How long is the Shinkansen from Hakata to Kumamoto?', 'Can I see the Aso crater now?', 'Is Kumamoto Castle open?'],
+        etiquette: ['Do I need to tip in Japan?', 'Can I go to an onsen with a tattoo?', 'Is there a fine for smoking on the street?'],
         'osaka-city': ['Is Nara a good day trip from Osaka?', 'Is there a day pass for the Osaka subway?', 'How do I get from Osaka to Kyoto?'],
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }

@@ -30,7 +30,7 @@ JAPAN_GUIDES = ["japan-travel-packing-guide-from-india", "japan-7-day-itinerary-
                 "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
                 "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide", "sapporo-station-guide",
                 "hiroshima-station-guide", "hiroshima-peace-park", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide",
-                "osaka-to-fukuoka", "fukuoka-yatai", "nagasaki-day-trip", "beppu-hells", "golden-gai-omoide-yokocho", "cost-of-living-japan", "shirakawa-go", "hakuba", "dazaifu", "kumamoto"]
+                "osaka-to-fukuoka", "fukuoka-yatai", "nagasaki-day-trip", "beppu-hells", "golden-gai-omoide-yokocho", "cost-of-living-japan", "shirakawa-go", "hakuba", "dazaifu", "kumamoto", "japan-etiquette"]
 for _slug in JAPAN_GUIDES:
     PAGES.setdefault(_slug, "ari---blog---japan-guides---dec-2026")
 # Every other article with a SafetyWing link (the other destinations, the eSIM comparison) shares a second campaign
