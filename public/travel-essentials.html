@@ -217,6 +217,7 @@
 .nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
 </style>
 <style id="ps-share-css">.ps-share-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:760px;margin:28px auto;padding:12px 16px;font-family:'DM Sans',sans-serif}.ps-share-row>span{font-size:1rem;line-height:1.5;color:#4a4f5c;font-weight:400;width:100%;text-align:center}.ps-share-row>span em{display:block;font-style:normal;font-size:.8rem;letter-spacing:.03em;color:#0a8f78;font-weight:600;margin-bottom:2px}.ps-share-row a,.ps-share-row button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:40px;height:40px;padding:0 10px;border-radius:10px;border:1px solid #E3E8EC;background:#fff;color:#555;text-decoration:none;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}.ps-share-row a:hover,.ps-share-row button:hover{border-color:#00C9A7;color:#0f0f23}.ps-share-row .ps-native{background:#00C9A7;border-color:#00C9A7;color:#fff;padding:0 16px}.ps-share-row .ps-native[hidden]{display:none}</style>
+<style id="sw-te-css">.sw-te-top{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,#F0FAF7 0%,#E8F8F5 100%);border-bottom:1px solid #C8E6DC;color:#0f0f23}.sw-te-top span{font-size:2.2rem;line-height:1}.sw-te-top b{font-size:1rem}.sw-te-links{margin:8px 0 0}.sw-te-links a{color:#0a8f78;font-weight:700;text-decoration:underline}</style>
 </head>
 <body>
 
@@ -480,6 +481,16 @@
                 <br><span class="read-more">Read more &rarr;</span>
             </div>
         </a>
+        <div class="blog-card sw-te" data-ps-placement="sw-travel-essentials">
+            <div class="sw-te-top" aria-hidden="true"><span>&#128737;&#65039;</span><b>Travel medical insurance</b></div>
+            <div class="blog-card-body">
+                <span class="tag">Insurance</span>
+                <h2>SafetyWing travel medical insurance</h2>
+                <p>As a visitor to Japan you pay for medical treatment yourself (JNTO). SafetyWing describes Essential as its plan for trips, and says you can buy it after you&rsquo;ve left home. Complete is its full health insurance for people living abroad.</p>
+                <p class="sw-te-links"><a href="/blog/japan-travel-medical-insurance?src=travel_essentials">Read our guide first &rarr;</a></p>
+                <p class="sw-te-links"><a href="https://safetywing.com/nomad-insurance?referenceID=26492686&amp;campaign=ari---website---travel-essentials---dec-2026&amp;utm_campaign=ari---website---travel-essentials---dec-2026&amp;utm_source=26492686&amp;utm_medium=Ambassador" target="_blank" rel="nofollow noopener sponsored">Get a quote: Essential</a> &middot; <a href="https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&amp;referenceID=26492686&amp;campaign=ari---website---travel-essentials---dec-2026&amp;utm_campaign=ari---website---travel-essentials---dec-2026&amp;utm_source=26492686&amp;utm_medium=Ambassador" target="_blank" rel="nofollow noopener sponsored">Complete</a> (partner links)</p>
+            </div>
+        </div>
         <a href="/blog/travel-toiletries-checklist" class="blog-card">
             <img class="blog-card-img" src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=400&fit=crop&auto=format&q=75" alt="Travel Toiletries Checklist" loading="lazy">
             <div class="blog-card-body">
@@ -719,5 +730,25 @@ document.getElementById('menuBtn').addEventListener('click', function() {
 })();
 </script>
 
+<!-- ps-placement-js -->
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||typeof gtag!=='function')return;
+  document.querySelectorAll('[data-ps-placement]').forEach(function(el){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          gtag('event','affiliate_view',{event_category:'monetization',placement:el.getAttribute('data-ps-placement'),page_path:window.location.pathname});
+          io.disconnect();
+        }
+      });
+    },{threshold:0.5});
+    io.observe(el);
+  });
+  var seen={};
+  function eng(el){var id=el&&el.getAttribute('data-ps-placement');if(!id||seen[id])return;seen[id]=1;gtag('event','affiliate_interact',{event_category:'monetization',placement:id,page_path:window.location.pathname});}
+  document.addEventListener('pointerdown',function(e){eng(e.target.closest&&e.target.closest('[data-ps-placement]'));},true);
+})();
+</script>
 </body>
 </html>

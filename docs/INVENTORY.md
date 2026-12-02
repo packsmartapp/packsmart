@@ -166,6 +166,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w114_kumamoto_page.py` | w114: new page /blog/kumamoto (2 Dec 2026). A day trip to Kumamoto from Fukuoka: the Kyushu Shinkansen from Hakata (the |
 | `w115_etiquette_page.py` | w115: new page /blog/japan-etiquette (2 Dec 2026). Japanese etiquette for visitors: the manners that matter on a first |
 | `w116_food_sections.py` | w116: "What to eat in Osaka" and "What to eat in Kyoto" (2 Dec 2026). Rewrites the short "What to eat" section that |
+| `w117_travel_essentials_safetywing.py` | w117: a SafetyWing card on Travel Essentials (owner, 2 Dec 2026). SafetyWing's ambassador manager suggested a resources |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
