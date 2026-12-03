@@ -394,6 +394,7 @@ const CASES = [
   ["Can I take photos in Gion? Is there a fine?", '', /Gion/i],   // PK335
   ["Is the JR Pass still worth it after the price rise?", '', /50,000/i],   // PK106
   ["Why is my JR Pass more expensive than last year?", '', /50,000/i],   // PK108
+  ['What can I see in Toyama city?', '', /Glass Art|Fugan|Castle Park/i],   // 3 Dec 2026: Toyama city sights
   // 3 Dec 2026: the everyday note (japan-everyday-sources.md)
   ["What are all these 1-yen and 5-yen coins - what do I do with them?", '', /twenty times their face value/i],   // PK079
   ["Are the prices on menus and shelves tax-included?", '', /total price display/i],   // PK086

@@ -94,8 +94,9 @@ if len(DESC) > 160:
 CHECKED = "Checked 2 December 2026."
 SRC = {
     "alpen": "Tateyama Kurobe Alpine Route (official site): modes of transportation, FAQ, getting here, rules and etiquette, how to enjoy, the 2027 season notice, the winter schedule, the seasons calendar, the snow wall page, the timetable page, fares, same-day tickets, the web ticket guide and the baggage forwarding service (English and Japanese pages)",
-    "tto": "Toyama Tourism Organization (visit-toyama-japan.com): the Alpine Route story, Getting to Toyama, Getting around Toyama, its Toyama Station visitor page and the Kurobe Unazuki Canyon Route story",
+    "tto": "Toyama Tourism Organization (visit-toyama-japan.com): the Alpine Route story, Getting to Toyama, Getting around Toyama, its Toyama Station visitor page and the Kurobe Unazuki Canyon Route story, and the Fugan Canal Kansui Park, Toyama Castle Park and first-timers pages",
     "jnto": "Japan National Tourism Organization (JNTO): Toyama",
+    "glass": "Toyama Glass Art Museum: visitor information, collection and exhibitions (English and Japanese pages)",
     "kurotetu": "Kurobe Gorge Railway: timetable, route guide, information, access, FAQ, fares and its notices of 2024 to 2026 (the autumn 2026 timetable read from a scanned PDF)",
     "canyon": "Toyama Prefecture Tourism Promotion Bureau: the Kurobe-Unazuki Canyon Route site and its opening notice",
     "chitetsu": "Toyama Chihou Railway: the English FAQ, trams, railways and tickets pages, and the Japanese tram fare and airport bus pages",
@@ -318,6 +319,7 @@ TOC = [
     ("murodo", "At Murodo: the cold, facilities and rules"),
     ("kurobe-gorge", "Add-on: the Kurobe Gorge Railway"),
     ("toyama", "Toyama basics: help, lockers, tram, airport bus"),
+    ("toyama-city", "Toyama in a few hours"),
     ("help", "Help: altitude, phones, emergencies"),
     ("plan", "Plan the trip"),
     ("save-offline", "The Kanazawa and Takayama Pocket Guides"),
@@ -328,7 +330,7 @@ TOC = [
 TOC_SHORT = {
     "quick": "Quick answer", "what": "What it is", "snow-walls": "Snow walls", "route": "Route", "direction": "Direction", "booking": "Booking",
     "getting-there": "Toyama end", "nagano-end": "Nagano end", "luggage": "Luggage", "murodo": "Murodo",
-    "kurobe-gorge": "Kurobe Gorge", "toyama": "Toyama", "help": "Help", "plan": "Plan", "save-offline": "Pocket Guides",
+    "kurobe-gorge": "Kurobe Gorge", "toyama": "Toyama", "toyama-city": "Toyama city", "help": "Help", "plan": "Plan", "save-offline": "Pocket Guides",
     "sources": "Sources", "faq": "FAQ", "about-this-guide": "About",
 }
 TOC_TILES = [
@@ -669,6 +671,16 @@ TOYAMA = """<h2 id="toyama">Toyama basics: help desks, lockers, tram and airport
 </ul>
 """ + sources(["tto", "chitetsu", "airport", "jnto"])
 
+CITY = """<h2 id="toyama-city">Toyama in a few hours</h2>
+<p>If you start or end the route in Toyama, three sights are within a short walk or tram ride of the station, and the city sits on a bay known for its seafood.</p>
+<ul>
+<li><strong>Toyama Glass Art Museum:</strong> the Glass Art Garden on the 6th floor has installations &ldquo;by the great master of contemporary glass art, Dale Chihuly&rdquo;. Open 9:30 to 18:00 (last admission 30 minutes before); closed on the first and third Wednesdays and at New Year. From Toyama Station, the City Loop Line tram to Grand Plaza Mae, then 2 minutes on foot.</li>
+<li><strong>Fugan Canal Kansui Park:</strong> &ldquo;a romantic park overlooking a picturesque canal&rdquo;, about 9 minutes on foot from the station&rsquo;s North Exit. The towers of the Tenmon-kyo Bridge &ldquo;offer sweeping views of the park and the Tateyama mountains&rdquo; (open 9:00 to 21:30), and the bridge and fountain are lit up in the evening.</li>
+<li><strong>Toyama Castle Park:</strong> on the site of a castle &ldquo;constructed in 1543&rdquo;, with a reconstructed keep that houses a museum, a Japanese garden and cherry blossoms over the moat in spring. Entry to the park costs nothing; a tourist information centre inside lets visitors try on samurai armour. About 10 minutes on foot from the station.</li>
+<li><strong>Toyama Bay seafood:</strong> the Toyama Tourism Organization says the bay &ldquo;is one of the country&rsquo;s best places at which to enjoy fresh fish and seafood, and the glass shrimp, crab, and yellowtail caught here are especially prized.&rdquo;</li>
+</ul>
+""" + sources(["glass", "tto"])
+
 HELP = """<h2 id="help">Help: altitude, phones and emergencies</h2>
 <ul>
 <li><strong>On the route:</strong> if you feel unwell at altitude, &ldquo;please inform a staff member&rdquo;. The 2027 timetables, snow wall dates and web ticket products will be on the route&rsquo;s official site.</li>
@@ -809,6 +821,7 @@ BODY = "\n\n".join([
     MURODO.replace("__SRCQ__", SRCQ),
     KUROBE,
     TOYAMA,
+    CITY,
     HELP,
     airalo,
     PLAN,

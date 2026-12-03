@@ -384,6 +384,27 @@ and `station-atm-exits-sources.md` and are only pointed to here. Some pages coul
   "Grand Plaza Mae". 2 minutes walk." Or the tram for Minami-Toyama-Eki-Mae to "Nishicho", "1 minutes walk". "There is no
   visitor's parking." (Source: https://toyama-glass-art-museum.jp/en/visitor/ , read 2 Dec 2026)
 
+## Fugan Canal Kansui Park and Toyama Castle Park (Toyama Tourism Organization, read 3 Dec 2026)
+- Fugan Canal Kansui Park: "A romantic park overlooking a picturesque canal"; "This waterside park around a former boat
+  mooring area on the Fugan Canal is about a 9-minute walk from Toyama Station." "Tenmon-kyo Bridge spans the canal and is
+  a symbol of the park. The brick observation towers at each end of the bridge offer sweeping views of the park and the
+  Tateyama mountains." "The Fugan Suijo Line is a canal cruise from the park to the port town of Iwase." In the evening
+  the bridge and the fountain "are lit up". "Tenmon-kyo Bridge Observation Tower is open from 9 a.m. to 9:30 p.m."
+  Access: "About 9 minutes walk from Toyama Station North Exit". (Source: Toyama Tourism Organization, Visit Toyama,
+  Fugan Canal Kansui Park, https://visit-toyama-japan.com/en/places-to-go/11009 , read 3 Dec 2026)
+- Toyama Castle Park: "located in the center of Toyama, on the site of the former Toyama Castle, constructed in 1543";
+  "The main keep has been reconstructed and houses a museum with displays about the castle's history." "In spring,
+  cherry blossoms bloom over the ramparts and the moat." A Japanese garden around a pond; the Sato Memorial Museum of
+  Art; "At the Toyama Tourist Information Center in the park, visitors can get information about Toyama, and try on
+  samurai armor." Admission: "Free, however there is a fee to enter the Sato Memorial Museum of Art". Access: "About 10
+  minutes walk from Toyama Station"; "About 2 minutes walk from the Kokusai-kaigijo-mae stop on the Toyama City Tram Loop
+  Line". (Source: Toyama Tourism Organization, Visit Toyama, Toyama Castle Park,
+  https://visit-toyama-japan.com/en/places-to-go/11008 , read 3 Dec 2026)
+- Toyama Bay seafood: "Toyama Bay is one of the country's best places at which to enjoy fresh fish and seafood, and the
+  glass shrimp, crab, and yellowtail caught here are especially prized." (Source: Toyama Tourism Organization, Visit
+  Toyama, Toyama for first-timers, https://visit-toyama-japan.com/en/travel-inspiration/toyama-for-first-timers , read
+  3 Dec 2026)
+
 ## Toyama in winter and the 2024 Noto earthquake (Toyama Prefecture, Kurobe Gorge Railway, JNTO, read 2 Dec 2026)
 - In winter the Alpine Route is closed until its planned opening on 15 April 2027; the Kurobe Gorge Railway's 2026
   season ends on 6 December 2026 and its 2027 start is not announced (sections above). JNTO:

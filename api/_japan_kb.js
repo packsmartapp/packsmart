@@ -14320,6 +14320,27 @@ export default [
 ]
 },
 {
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Fugan Canal Kansui Park and Toyama Castle Park (Toyama Tourism Organization, read 3 Dec 2026)",
+"x": "- Fugan Canal Kansui Park: \"A romantic park overlooking a picturesque canal\"; \"This waterside park around a former boat\n  mooring area on the Fugan Canal is about a 9-minute walk from Toyama Station.\" \"Tenmon-kyo Bridge spans the canal and is\n  a symbol of the park. The brick observation towers at each end of the bridge offer sweeping views of the park and the\n  Tateyama mountains.\" \"The Fugan Suijo Line is a canal cruise from the park to the port town of Iwase.\" In the evening\n  the bridge and the fountain \"are lit up\". \"Tenmon-kyo Bridge Observation Tower is open from 9 a.m. to 9:30 p.m.\"\n  Access: \"About 9 minutes walk from Toyama Station North Exit\". (Source: Toyama Tourism Organization, Visit Toyama,\n  Fugan Canal Kansui Park, https://visit-toyama-japan.com/en/places-to-go/11009 , read 3 Dec 2026)",
+"u": [
+"https://visit-toyama-japan.com/en/places-to-go/11009"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Fugan Canal Kansui Park and Toyama Castle Park (Toyama Tourism Organization, read 3 Dec 2026)",
+"x": "- Toyama Castle Park: \"located in the center of Toyama, on the site of the former Toyama Castle, constructed in 1543\";\n  \"The main keep has been reconstructed and houses a museum with displays about the castle's history.\" \"In spring,\n  cherry blossoms bloom over the ramparts and the moat.\" A Japanese garden around a pond; the Sato Memorial Museum of\n  Art; \"At the Toyama Tourist Information Center in the park, visitors can get information about Toyama, and try on\n  samurai armor.\" Admission: \"Free, however there is a fee to enter the Sato Memorial Museum of Art\". Access: \"About 10\n  minutes walk from Toyama Station\"; \"About 2 minutes walk from the Kokusai-kaigijo-mae stop on the Toyama City Tram Loop\n  Line\". (Source: Toyama Tourism Organization, Visit Toyama, Toyama Castle Park,\n  https://visit-toyama-japan.com/en/places-to-go/11008 , read 3 Dec 2026)",
+"u": [
+"https://visit-toyama-japan.com/en/places-to-go/11008"
+]
+},
+{
+"t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Fugan Canal Kansui Park and Toyama Castle Park (Toyama Tourism Organization, read 3 Dec 2026)",
+"x": "- Toyama Bay seafood: \"Toyama Bay is one of the country's best places at which to enjoy fresh fish and seafood, and the\n  glass shrimp, crab, and yellowtail caught here are especially prized.\" (Source: Toyama Tourism Organization, Visit\n  Toyama, Toyama for first-timers, https://visit-toyama-japan.com/en/travel-inspiration/toyama-for-first-timers , read\n  3 Dec 2026)",
+"u": [
+"https://visit-toyama-japan.com/en/travel-inspiration/toyama-for-first-timers"
+]
+},
+{
 "t": "toyama > Toyama, the Tateyama Kurobe Alpine Route and Kurobe Gorge: official sources > Toyama in winter and the 2024 Noto earthquake (Toyama Prefecture, Kurobe Gorge Railway, JNTO, read 2 Dec 2026)",
 "x": "- In winter the Alpine Route is closed until its planned opening on 15 April 2027; the Kurobe Gorge Railway's 2026\n  season ends on 6 December 2026 and its 2027 start is not announced (sections above). JNTO:\n  \"Winter is severe in Toyama with Siberian winds and blankets of snow.\" (Source: JNTO Toyama page above, read 2 Dec 2026)\n- Buses between Kanazawa and Gokayama Suganuma: \"suspended from December to March\" (Toyama Tourism Organization,\n  https://visit-toyama-japan.com/en/getting-to-toyama , read 2 Dec 2026); details in `shirakawago-sources.md`.\n- Current effects of the 2024 Noto Peninsula Earthquake stated by official Toyama sources: the Kurobe Gorge Railway's\n  recovery work at Kanetsuri and Keyakidaira (Keyakidaira area restricted, no stops at Nekomata) and the Canyon Route's\n  delayed opening (sections above). No other current effect on visitors was found on the Toyama pages read.",
 "u": [
