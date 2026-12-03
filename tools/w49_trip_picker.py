@@ -138,6 +138,9 @@ PAGES = {
     # 2 Dec 2026 (w130): Fukui Dinosaur Museum day trip, Kanazawa ticked (the Shinkansen from Kanazawa Station)
     "fukui-dinosaur-museum": dict(tag="fukui-dinosaur", pre=["Kanazawa"],
                                   title="Going to the Dinosaur Museum? Get the guides on your phone."),
+    # 3 Dec 2026 (w131): Tateyama Kurobe Alpine Route, Kanazawa ticked (Toyama is 20 minutes from Kanazawa by Shinkansen)
+    "tateyama-kurobe-alpine-route": dict(tag="alpine-route", pre=["Kanazawa"],
+                                         title="Going to the Alpine Route? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

@@ -50,6 +50,10 @@ const GUIDES = [
   ['Fukui Dinosaur Museum guide', '/blog/fukui-dinosaur-museum', 'fukui dinosaur dinosaurs katsuyama echizen eiheiji eiheijiguchi tojinbo mikuni'],
   // 1 Dec 2026 (w112): Hakuba before Shirakawa-go and Kanazawa, so "Kanazawa to Hakuba" questions get it; place words only (no bare 'ski', 'bus' or 'nagano')
   ['Hakuba guide', '/blog/hakuba', 'hakuba happo happo-one goryu tsugaike iwatake cortina hakuba47 alpico'],
+  // 3 Dec 2026 (w131): the Alpine Route after Hakuba (a tie goes to Hakuba) and before Shirakawa-go, Kanazawa and Takayama, so "Kanazawa to
+  // Toyama" and "Takayama to Toyama" questions get the guide with Toyama's trains; place words only (no bare 'snow', 'dam', 'bus' or 'cable');
+  // guideFor() also sends any question naming the route, Murodo or Kurobe here
+  ['Tateyama Kurobe Alpine Route guide', '/blog/tateyama-kurobe-alpine-route', 'tateyama kurobe alpine murodo bijodaira midagahara daikanbo kurobedaira kurobeko ogizawa yuki-no-otani mikurigaike shomyo unazuki keyakidaira toyama dentetsu'],
   // 1 Dec 2026 (w110): Shirakawa-go before Kanazawa, so "Kanazawa to Shirakawa-go" questions get it; place words only
   ['Shirakawa-go guide', '/blog/shirakawa-go', 'shirakawa shirakawa-go shirakawago ogimachi gassho gokayama ainokura suganuma'],
   // 1 Dec 2026 (w109): place words only (no bare 'garden', 'bus', 'gold' or 'market'), so other cities' questions keep their own guide
@@ -97,10 +101,12 @@ const ALIAS = { tourist: ['centre', 'center'], stopover: ['break', 'stop'], doct
 const LIVINGQ = /cost of living|living costs?|cost to live|live in japan|living in japan|move to japan|moving to japan|\brent\b(?! an? (?:wheelchair|stroller|pram|car|bike|bicycle|kimono|scooter))|apartment|salary|\bwages?\b|pension|national health|\bnhi\b|foreign residents?|household|minimum wage|inflation|consumption tax/;
 // A question that names a place starts a new topic: the chat's earlier questions do not steer its notes or its button
 // (2 Dec 2026: "what can we visit in Kanazawa?" after a Ueno-Narita question got Ueno Park and a Skyliner button)
-const PLACE_Q = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|yokohama|kansai|\bkix\b|osaka|kyoto|\bnara\b|kobe|umeda|namba|hokkaido|sapporo|chitose|otaru|niseko|furano|hakodate|kanazawa|takayama|shirakawa|nagoya|centrair|ghibli|legoland|hakuba|nagano|\bfuji\b|kawaguchi|gotemba|toyama|komatsu|hiroshima|miyajima|fukuoka|hakata|nagasaki|beppu|kumamoto|dazaifu|kyushu|okinawa|nikko|kamakura|hakone/;
+const PLACE_Q = /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|yokohama|kansai|\bkix\b|osaka|kyoto|\bnara\b|kobe|umeda|namba|hokkaido|sapporo|chitose|otaru|niseko|furano|hakodate|kanazawa|takayama|shirakawa|nagoya|centrair|ghibli|legoland|hakuba|nagano|\bfuji\b|kawaguchi|gotemba|toyama|tateyama|kurobe|murodo|alpine route|komatsu|hiroshima|miyajima|fukuoka|hakata|nagasaki|beppu|kumamoto|dazaifu|kyushu|okinawa|nikko|kamakura|hakone/;
 const NOSHEET = /duty.?free|customs|cigarettes|allowance|beppu|nagasaki|gunkanjima|hashima|glover|dejima|inasa|peace memorial|atomic bomb dome|orizuru|shirakawa|gokayama|gassho|ogimachi|hakuba|happo|goryu|tsugaike|all-mountain|dazaifu|tenmangu|tabito|futsukaichi|kyushu national museum|kanzeonji|kamado|\bfuji\b|fuji-?q|kawaguchi|chureito|gotemba|fujikyu|fuji excursion|jungle bus|ghibli park|legoland|inuyama|nagoya castle|port of nagoya|scmaglev|toyota (automobile|commemorative)/;   // 2 Dec 2026 (w123): and Nagoya's sights. 2 Dec 2026 (w122): and Mt Fuji's. 1 Dec 2026: Shirakawa-go's (and Hakuba's, w112) fares and fees are in their own notes
 // local food questions (2 Dec 2026, w116): dishes, eating out and the food markets of Osaka and Kyoto
 const FOODQ = /\beat\b|\beating\b|\bfood|foodie|dish(es)?\b|cuisine|restaurant|street food|takoyaki|okonomiyaki|kushikatsu|double.dip|\budon\b|kitsune|sushi|battera|kaiseki|kyo-?ryori|washoku|tofu|yudofu|yuba|\bfu\b|obanzai|shojin|vegetarian|vegan|matcha|wagashi|sweets|green tea|\buji\b|nishiki|kuromon|dotonbori|kuidaore|hozenji|shinsekai|nishin|saba|pickles?|kawadoko|toast with sake|kanpai|kampai/;
+// 3 Dec 2026 (w131): a question about the Tateyama Kurobe Alpine Route
+const ALPQ = /alpine route|tateyama|kurobe|murodo|bijodaira|midagahara|daikanbo|ogizawa|yuki-no-otani|snow walls?|mikurigaike/;
 function search(q, n, topicWords, chat) {
   const qLow = q.toLowerCase();
   const base = words(q);
@@ -142,6 +148,7 @@ function search(q, n, topicWords, chat) {
     if (nosheet && /^(beppu|nagasaki|hiroshima|hiroshima peace|shirakawago|hakuba|dazaifu|fuji|nagoya) >/.test(KB[i].t) && s > 0) s += 4;
     if (/new year|hatsumode|new year'?s eve|31 dec/.test(qLow) && /new year|hatsumode/i.test(KB[i].t) && s > 0) s += 4;   // 1 Dec 2026 (w113): a New Year question gets the pieces headed New Year (Dazaifu's access pieces carry "dazaifu-tenmangu" in their links)
     if (/kumamoto|\baso\b|kusasenri|suizenji|shiromegurin|josaien/.test(qLow) && KB[i].t.startsWith('kumamoto >') && s > 0) s += 3;   // 2 Dec 2026 (w114): a Kumamoto question gets the Kumamoto note before the general JR Pass and Hakata pieces
+    if (ALPQ.test(qLow) && /^Alpine Route: the vehicles in order/.test(KB[i].t.split(' > ').pop()) && /how (do|can|to|should) (i|we|you)? ?(get|go|travel)|how long|step by step|in order|which (trains?|buses|vehicles)|journey|\broute\b.{0,20}\btake/.test(qLow) && s > 0) s += 6;   // 3 Dec 2026 (w131): "Toyama to Murodo" or "how long does the route take" gets the official list of vehicles and times
     if (/dinosaur|katsuyama/.test(qLow) && /^(Fukui Prefectural )?Dinosaur Museum|^Field Station/.test(KB[i].t.split(' > ').pop()) && s > 0) s += 7;   // 2 Dec 2026 (w130): a Dinosaur Museum question gets the museum's own sections (its getting-there piece included) before the Kanazawa - Fukui Shinkansen pieces, which a route match lifts by 6 and which would otherwise fill the 4 places one notes file gets
     if (/\batms?\b|withdraw|take (out )?money|take cash/.test(qLow) && /\bATMs?\b/.test(KB[i].x) && s > 0) s += 2;   // 1 Dec 2026: cash machine questions get the pieces that name ATMs
     if (/cover charge|seat charge|table charge|otoshi|entry fee/.test(qLow) && /admission fee|otōshi|table charge|seat fee/.test(KB[i].x) && s > 0) s += 3;   // 1 Dec 2026: bar charges (Golden Gai, Omoide Yokocho)   // 30 Nov 2026: a Beppu or Nagasaki question gets its own note first
@@ -272,7 +279,8 @@ function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
   if (/dazaifu|tenmangu|futsukaichi|tabito/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/dazaifu');   // 1 Dec 2026 (w113): "Tenjin to Dazaifu by Nishitetsu" would score Hakata higher
   if (/kumamoto|\baso\b|aso-|kusasenri|suizenji|josaien|sakura-?no-?baba|kumamon|shiromegurin/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/kumamoto');   // 2 Dec 2026 (w114): "Hakata to Kumamoto" would score Hakata higher
-  if (/\bfuji\b|mt\.? ?fuji|fuji-?q|kawaguchi|chureito|gotemba|fuji safari/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/mt-fuji-day-trip');   // 2 Dec 2026 (w122): "Shinjuku to Kawaguchiko" would score the Shinjuku guide higher
+  if (/\bfuji\b|mt\.? ?fuji|fuji-?q|kawaguchi|chureito|gotemba|fuji safari/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/mt-fuji-day-trip');
+  if (/alpine route|tateyama|kurobe|murodo|yuki-no-otani|snow walls?|ogizawa/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/tateyama-kurobe-alpine-route');   // 3 Dec 2026 (w131): "Takayama to Toyama for the Alpine Route" would score the Takayama guide on a tie   // 2 Dec 2026 (w122): "Shinjuku to Kawaguchiko" would score the Shinjuku guide higher
   if (ETQ_GUIDE.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-etiquette');   // 2 Dec 2026 (w115): "smoke on the street in Tokyo" would score the Tokyo Station guide
   const qs = new Set(words(q));
   let best = GUIDES.find(g => g[0] === TOPIC_GUIDE[topic]) || GUIDES[GUIDES.length - 1], bs = 0;

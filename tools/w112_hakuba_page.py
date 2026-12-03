@@ -15,7 +15,9 @@ plain text, never linked (D59).
 Run from the repo root:  python3 tools/w112_hakuba_page.py   (right after w111 in CLAUDE.md's order)
 Then: w48 and w49, w64, w88, w89, w65, w66, w69, w74, w73 (the hub card after Takayama), w75 (Packy, topic "japan",
 starters "hakuba"), w76, w77 (band, kind "central"), w79, w87, w92, w97 and w72 (see CLAUDE.md for the order).
-A card on /blog (this script).
+A card on /blog (this script). Since w131 (3 Dec 2026) the "From Kanazawa, Osaka, Nagoya and Matsumoto" section ends with a
+link to the Tateyama Kurobe Alpine Route (marker ps-alpine-link, /blog/tateyama-kurobe-alpine-route, which w131 builds
+right after w130; its Ogizawa end is a bus ride from Shinano-Omachi, from toyama-sources.md).
 
 Facts: ONLY from docs/research/hakuba-sources.md (read 1 Dec 2026 from the Hakuba Valley Promotion Board, Alpico, JR
 East, the Japan Rail Pass site, Hakuba Village, Hakuba Happo-one, Nagano Prefecture, the Nagano Prefectural Police, the
@@ -604,6 +606,7 @@ FROM_ELSE = """<h2 id="from-elsewhere">From Kanazawa, Osaka, Nagoya and Matsumot
 <li><strong>From Matsumoto by bus</strong> (winter only, 12 December 2026 to 7 March 2027): Matsumoto Bus Terminal 7:10, Hakuba Goryu 9:00, Hakuba Station 9:05, Happo Bus Terminal 9:10, Iwatake 9:15. Back: Iwatake 15:45, Happo 15:55, Hakuba Station 16:00, Matsumoto Bus Terminal 17:55. Adult 3,500 yen, child 1,750 yen; bookable two months ahead, and paying online is by credit card only.</li>
 <li><strong>From Matsumoto by train:</strong> most Oito Line trains end at Shinano-Omachi; only a few run through to Hakuba or Minami-Otari. The limited express &ldquo;Hakuba&rdquo; runs Matsumoto 13:41 to Hakuba 14:46 on a few days only (5, 6, 12 and 13 December 2026 and 2 and 3 January 2027 in the months JR East shows). All ordinary seats reserved.</li>
 </ul>
+<p id="ps-alpine-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Here outside the ski season? From Shinano-Omachi, where most Oito Line trains from Matsumoto end, a local bus runs to Ogizawa, the Nagano end of the <a href="/blog/tateyama-kurobe-alpine-route?src=art_hakuba" style="color:#00C9A7;text-decoration:underline;">Tateyama Kurobe Alpine Route</a> across the North Japan Alps to Toyama. It is closed in winter; the 2027 season is planned for 15 April to 30 November.</p>
 """.replace("__SRCQ__", SRCQ) + sources(["jre", "hvpb", "vill", "alpicomat"])
 
 ARRIVING = """<h2 id="arriving">Arriving: Happo Bus Terminal, Hakuba Station, bags and cash</h2>

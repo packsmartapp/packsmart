@@ -14,6 +14,8 @@ Exhibition Hall; Hida no Sato with the 2026/27 light-ups; Hida beef (official wo
 and last trains and buses; help.
 Built from the Kanazawa Station generator (w109, itself from w98): same template, partner-block helpers, Sources list
 and Pocket Guide shell (flex column, .panels, bottom .tabs, .sheet via openInfo, storage prefix "tky" as w44 expects).
+Since w131 (3 Dec 2026) the article's "Osaka, Kyoto and Toyama by train" section ends with a link to the Tateyama Kurobe
+Alpine Route (marker ps-alpine-link, /blog/tateyama-kurobe-alpine-route, which w131 builds right after w130).
 
 Run from the repo root:  python3 tools/w111_takayama_station_page.py   (in the chain right after w110)
 Then, as for the other guides: w44, w45, w46, w47, w48, w49, w55, w56, w59 (Travel Essentials card), w64, w65, w66,
@@ -605,6 +607,7 @@ THERE = """<h2 id="getting-there">Getting to Takayama: the Hida, buses, passes</
 <li><strong>Toyama:</strong> the Hida trains that go through to Toyama leave Takayama at 11:03, 13:17, 15:17 and 17:18. Local trains from Takayama go only as far as Inotani.</li>
 <li>From Tokyo by train you come through Nagoya or Toyama; the pages we read give no through times, so check a route planner or a JR ticket office.</li>
 </ul>
+<p id="ps-alpine-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Going on from Toyama? The <a href="/blog/tateyama-kurobe-alpine-route?src=art_takayama" style="color:#00C9A7;text-decoration:underline;">Tateyama Kurobe Alpine Route</a> crosses the North Japan Alps from Toyama to the Nagano side by train, cable car, bus and ropeway, from mid-April to November (closed in winter). Our guide has the snow walls, the timed boarding and the luggage service.</p>
 
 <h3>Highway buses</h3>
 <ul>

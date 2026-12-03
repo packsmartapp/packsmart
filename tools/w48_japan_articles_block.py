@@ -48,7 +48,7 @@ LIST = ("Find the ATMs, trains, buses, toilets, lockers, exits, emergency phone 
         "to talk or show to staff, all in one place. ")
 SUB = LIST + "Add it to your Home Screen and it works even offline."
 SUB_TRIP = LIST + "Install the guides for your airport and the stations on your route, and they work even offline."
-SUB_NEXT = LIST + "Install the guides for your next stops, and they work even offline."
+SUB_NEXT = LIST + "Add the guides for your next stops to your Home Screen, and they work even offline."
 TICKS = ["<b>Arrival and leaving steps.</b> What to do after landing, and how to get on trains and buses.",
          "<b>Phone numbers that matter.</b> Emergency, lost and found and more, tap to call.",
          "<b>Japanese for staff.</b> Show the phrase on your screen when you need help."]
@@ -150,6 +150,9 @@ ARTICLES = {
     # 2 Dec 2026 (w130): Fukui Dinosaur Museum day trip; the card sits after getting there and the sample day, before winter
     "fukui-dinosaur-museum": ("fukui-dinosaur", ["kanazawa", "kyoto"], "Going to the Dinosaur Museum? Get the guides on your phone.", SUB_NEXT,
                               "before", '<h2 id="winter">'),
+    # 3 Dec 2026 (w131): Tateyama Kurobe Alpine Route; the card sits after getting to both ends, before the luggage service
+    "tateyama-kurobe-alpine-route": ("alpine-route", ["kanazawa", "takayama"], "Going to the Alpine Route? Get the guides on your phone.", SUB_NEXT,
+                                     "before", '<h2 id="luggage">'),
 }
 
 CSS = """<style id="pga-css">

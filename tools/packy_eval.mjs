@@ -221,6 +221,11 @@ const CASES = [
   ['Do I need to book tickets for the Fukui Dinosaur Museum?', 'kanazawa', /日時指定|set date and time|60日前/],
   ['How do I get from Kanazawa to the Fukui Dinosaur Museum?', 'kanazawa', /Katsuyama|勝山/],
   ['When is the Fukui Dinosaur Museum closed in January?', 'kanazawa', /25-28 Jan|休館日/],
+  // 3 Dec 2026 (w131): the opening questions on the Tateyama Kurobe Alpine Route article (page topic japan, starters alpine; the first is also the hub card's)
+  ['When can I see the snow walls on the Alpine Route?', 'japan', /mid-April till late June/],
+  ['How do I book the Tateyama Kurobe Alpine Route?', 'japan', /early\s+March 2027|web ticket in advance/],
+  ['How do I get from Toyama to Murodo?', 'japan', /Tateyama Cable Car \(Tateyama Station - Bijodaira\)/],
+  ['How long does the Tateyama Kurobe Alpine Route take?', '', /usually takes 6-8 hours/],
   ['Do I need to book the bus to Shirakawa-go?', '', /reservation required|reservation only|予約制/i],
   ['How much is the bus from Takayama to Shirakawa-go?', '', /Takayama - Shirakawa-go 2,900 yen/],
   ['Is there an ATM in Shirakawa-go?', '', /JA Hida Shirakawa|exchange machine/],

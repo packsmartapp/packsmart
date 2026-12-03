@@ -69,6 +69,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/kumamoto.html": ("japan", "fukuoka", ' data-starters="kumamoto"'),   # 2 Dec 2026 (w114)
     "blog/japan-etiquette.html": ("japan", "japan", ' data-starters="etiquette"'),   # 2 Dec 2026 (w115)
     "blog/mt-fuji-day-trip.html": ("japan", "japan", ' data-starters="fuji"'),
+    "blog/tateyama-kurobe-alpine-route.html": ("japan", "japan", ' data-starters="alpine"'),   # 3 Dec 2026 (w131): no Pocket Guide of its own, so the Japan topic (as Hakuba)
     "blog/fukui-dinosaur-museum.html": ("japan", "kanazawa", ' data-starters="dinosaur"'),   # 2 Dec 2026 (w130): the Kanazawa topic (as Shirakawa-go)   # 2 Dec 2026 (w122): no Pocket Guide of its own, so the Japan topic (as Hakuba)
 }
 

@@ -6,6 +6,7 @@ id, a heading and two lines in our words for the page, and the pick-up chips rep
 nearest city the car rental widget serves. Cities were checked on 2 Dec 2026 against widget.discovercars.com/locations/
 japan/<city>: hiroshima, fukuoka, kanazawa, nagoya, nagano, kumamoto, oita and nagasaki are served; takayama, hakuba,
 beppu and hakata are not (they return the widget's not-found page), so those pages use Nagoya, Nagano, Oita and Fukuoka.
+Toyama (w131, 3 Dec 2026) was checked the same way on 3 Dec 2026 and is served.
 No place slug: the widget then searches the whole city. The reader can change the city in the widget.
 
 Goes before the FAQ heading (<h2 id="faq">), with a short h2 and line. One car box per page (CLAUDE.md). Idempotent
@@ -58,6 +59,11 @@ PAGES = [
     ("fukui-dinosaur-museum", "fukui", "Fukui", "Car rental for the Dinosaur Museum and the Fukui coast",
      "The museum, Eiheiji and the Tojinbo cliffs are each a train and a bus apart; with your own car you can link them in a day.",
      "Pick up in Fukui, where the Shinkansen stops. The museum says the area has snow in winter and drivers need studless winter tyres."),
+    # 3 Dec 2026 (w131): Toyama is served (the widget lists "Toyama Airport (TOY)", "Toyama Railway Station North" and "Toyama
+    # Ushijimacho"); the route bans private cars between Tateyama Station and Ogizawa and offers a vehicle transfer (toyama-sources.md)
+    ("tateyama-kurobe-alpine-route", "toyama", "Toyama", "Car rental around Toyama",
+     "Private cars are not allowed on the Alpine Route between Tateyama Station and Ogizawa, but a car is handy for the rest of Toyama.",
+     "Pick up in Toyama, where the Shinkansen stops. Driving to one end of the route? It encourages drivers crossing it to use its vehicle transfer service."),
     ("osaka-to-fukuoka", "fukuoka", "Fukuoka", "Car rental at the Fukuoka end",
      "The Shinkansen is the quick way to Kyushu; a car is for the onsen towns and coast once you are there.",
      "Pick up in Fukuoka as you head out of town."),

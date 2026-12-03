@@ -49,8 +49,12 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                              # Fukui Dinosaur Museum (w130, 2 Dec 2026): a day trip by Shinkansen from Kanazawa, after Shirakawa-go
                                              ("dinosaur", "恐竜博物館", "From Kanazawa, about 2 h by train and bus", "fukui-dinosaur-museum",
                                               "Fukui Dinosaur Museum", "Do I need to book tickets for the Fukui Dinosaur Museum?")],
+                  # Tateyama Kurobe Alpine Route (w131, 3 Dec 2026): from Toyama, which the Hida line links to Takayama, across to
+                  # the Nagano side; after the Takayama card and before Hakuba, which is up the Oito Line from the Nagano end
                   # Hakuba (w112, 1 Dec 2026): a ski valley in Central Japan, reached from Tokyo via Nagano; after the Takayama card
-                  "takayama-station-guide": [("hakuba", "白馬", "From Tokyo, from 2 h 50 via Nagano", "hakuba",
+                  "takayama-station-guide": [("alpine", "立山黒部", "From Toyama, 6 to 8 h across to Nagano", "tateyama-kurobe-alpine-route",
+                                              "Tateyama Kurobe Alpine Route", "When can I see the snow walls on the Alpine Route?"),
+                                             ("hakuba", "白馬", "From Tokyo, from 2 h 50 via Nagano", "hakuba",
                                               "Hakuba", "How do I get from Tokyo to Hakuba?")]}
 STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide",
             "osaka-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]   # Kanazawa (w109, 1 Dec 2026): Central Japan, so with the stations, not Beyond
@@ -888,6 +892,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
                               "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
+                 "alpine": {"name": "Tateyama Kurobe Alpine Route", "blurb": "Across the North Japan Alps from Toyama to Nagano by train, cable car, bus and ropeway: the 2027 season, the snow walls at Murodo, timed boarding and luggage forwarding.",
+                            "checked": "2 DEC<br>2026", "top": "乗車券</span> · Route ticket", "stub": "雪の大谷</span> · SNOW WALLS", "note": "Season, booking<br>Both ends", "ask": "the Alpine Route"},
                  "hakuba": {"name": "Hakuba", "blurb": "The ski valley in the Northern Alps: the Shinkansen and bus from Tokyo, the shuttle buses, the All-Mountain Pass and the official snow safety rules.",
                             "checked": "1 DEC<br>2026", "top": "リフト券</span> · Lift ticket", "stub": "雪山</span> · SNOW", "note": "Buses, passes<br>Snow safety", "ask": "Hakuba"},
                  "fuji": {"name": "Mt Fuji day trips", "blurb": "The bus and trains from Shinjuku, Fuji-Q Highland's winter closed days, Lake Kawaguchi, the Chureito Pagoda, Gotemba and Fuji Safari Park.",

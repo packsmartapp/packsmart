@@ -69,6 +69,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "kumamoto": ("熊本", "Kumamoto", "beyond"),   # 2 Dec 2026 (w114)
     "japan-etiquette": ("日本のマナー", "Japanese etiquette", "trip"),   # 2 Dec 2026 (w115)
     "mt-fuji-day-trip": ("富士山", "Mt Fuji day trips", "central"),
+    "tateyama-kurobe-alpine-route": ("立山黒部アルペンルート", "Tateyama Kurobe Alpine Route", "central"),   # 3 Dec 2026 (w131): on the hub after the Takayama card, before Hakuba
     "fukui-dinosaur-museum": ("福井県立恐竜博物館", "Fukui Dinosaur Museum", "central"),   # 2 Dec 2026 (w130): on the hub after the Shirakawa-go card, under Stations (Kanazawa)   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)
     "japan-travel-medical-insurance": ("日本の旅行医療保険", "Travel medical insurance for Japan", "trip"),   # 2 Dec 2026 (w90, published)
 }

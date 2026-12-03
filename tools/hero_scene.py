@@ -19,7 +19,8 @@ entrance with a lit shoji, a noren curtain and shoes left neatly on the floor, k
 Mt Fuji with its snow cap over a lake at dawn, a pale sun, pines on the shore and the mountain's reflection, kind "fuji-lake") and
 w123 (Nagoya Station, 2 Dec 2026: Nagoya Castle's keep with its green roofs and the two golden shachihoko at dusk, kind
 "nagoya-castle-dusk") and w130 (Fukui Dinosaur Museum, 2 Dec 2026: a dinosaur skeleton under the museum's silver
-egg-shaped dome at dusk, snowy mountains behind, kind "dino-dome").
+egg-shaped dome at dusk, snowy mountains behind, kind "dino-dome") and w131 (Tateyama Kurobe Alpine Route, 3 Dec 2026: a
+road between towering white snow walls with a small bus, snowy peaks and a blue sky behind, kind "snow-wall").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -628,10 +629,63 @@ def _dino_dome():
     return defs + sky + stars + moon + far + caps + near + dome + skel + trees + ground
 
 
+def _snow_wall():
+    # Tateyama Kurobe Alpine Route (w131, 3 Dec 2026): the spring snow corridor at Murodo ("Yuki-no-Otani"): a road running
+    # away between two towering white snow walls, their faces striped with the winter's snow layers, a small bus coming down
+    # the road, snowy peaks of the Tateyama range and a clear blue sky in the V between the walls. The corridor and the bus
+    # stay centred; the sky, the peaks and the walls run past both edges.
+    defs = ('<defs><linearGradient id="psSwSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="140">'
+            '<stop offset="0" stop-color="#2d5fbf" stop-opacity="0"/><stop offset=".35" stop-color="#2d5fbf"/>'
+            '<stop offset=".75" stop-color="#5b8fe0"/><stop offset="1" stop-color="#a9cdf2"/></linearGradient>'
+            '<linearGradient id="psSwL" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="#dfe7f6"/><stop offset="1" stop-color="#f6f9ff"/></linearGradient>'
+            '<linearGradient id="psSwR" x1="1" y1="0" x2="0" y2="0">'
+            '<stop offset="0" stop-color="#c9d4ec"/><stop offset="1" stop-color="#e9effb"/></linearGradient>'
+            '<linearGradient id="psSwRoad" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#6b7396"/><stop offset="1" stop-color="#2f3452"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="300" fill="url(#psSwSky)"/>'
+    # the sun high in the gap between the walls, a wisp of cloud beside it
+    sun = '<circle cx="430" cy="12" r="24" fill="#fffbe8" opacity=".25"/><circle cx="430" cy="12" r="11" fill="#fffdf2" opacity=".95"/>'
+    clouds = '<g fill="#ffffff" opacity=".6"><ellipse cx="560" cy="28" rx="44" ry="4"/><ellipse cx="590" cy="34" rx="28" ry="3"/></g>'
+    # the Tateyama peaks behind, rock in shadow with snow fields
+    peaks = ('<path d="M-600 140 L-380 92 L-240 112 L-100 70 L40 104 L180 62 L300 96 L390 58 L450 82 L500 46 L560 80 L640 52 '
+             'L720 94 L840 66 L960 104 L1100 72 L1240 108 L1400 80 L1800 120 V200 H-600Z" fill="#7d8cc0"/>'
+             '<path d="M390 58 L410 76 L396 74 L380 84 L372 66Z M500 46 L526 70 L506 66 L486 76 L478 62Z '
+             'M640 52 L662 72 L644 68 L624 78 L620 64Z M180 62 L200 80 L184 78 L166 86 L162 70Z M840 66 L860 84 L842 80 L824 88 L820 74Z" '
+             'fill="#f4f7fd"/>')
+    # the road running away to a point just right of centre, and the two walls along it
+    road = '<path d="M330 200 L494 128 L506 128 L670 200Z" fill="url(#psSwRoad)"/>'
+    line = '<path d="M500 200 L500 130" stroke="#e9edf8" stroke-width="2" stroke-dasharray="8 7" opacity=".45"/>'
+    lwall = ('<path d="M-600 -20 L-100 -6 L180 30 L494 112 L494 128 L330 200 L-600 200Z" fill="url(#psSwL)"/>'
+             '<path d="M-600 -20 L-100 -6 L180 30 L494 112 L494 116 L180 38 L-100 4 L-600 -10Z" fill="#ffffff"/>')
+    rwall = ('<path d="M1600 -20 L1100 -6 L820 30 L506 112 L506 128 L670 200 L1600 200Z" fill="url(#psSwR)"/>'
+             '<path d="M1600 -20 L1100 -6 L820 30 L506 112 L506 116 L820 38 L1100 4 L1600 -10Z" fill="#f4f7fd"/>')
+    # the snow layers on each face, running to the far end of the corridor
+    layers = ""
+    for f in (.18, .32, .47, .6, .74, .86):
+        for side in (-1, 1):
+            x_near = 180 if side < 0 else 820
+            y_top, y_bot = 34, 200 - (0 if side < 0 else 0)
+            xn = (-600 if side < 0 else 1600)
+            y_n = -14 + (200 + 14) * f
+            y_f = 114 + 14 * f
+            xf = 494 if side < 0 else 506
+            layers += ('<path d="M%d %.1f L%d %.1f" stroke="%s" stroke-width="%.1f" opacity=".55"/>'
+                       % (xn, y_n, xf, y_f, "#b9c6e4" if side < 0 else "#a9b6d8", 2.4 - f))
+    # a small bus coming down the road, front view
+    bus = ('<rect x="484" y="132" width="32" height="24" rx="4" fill="#00C9A7"/>'
+           '<rect x="487" y="135" width="26" height="9" rx="2" fill="#cdeee5"/>'
+           '<rect x="484" y="148" width="32" height="3" fill="#0a8f78"/>'
+           '<circle cx="489" cy="153" r="1.8" fill="#fff6c8"/><circle cx="511" cy="153" r="1.8" fill="#fff6c8"/>'
+           '<rect x="486" y="156" width="6" height="3" rx="1" fill="#1b1f3a"/><rect x="508" y="156" width="6" height="3" rx="1" fill="#1b1f3a"/>')
+    shine = '<path d="M496 160 L504 160 L520 200 L480 200Z" fill="#c9d3ea" opacity=".18"/>'
+    return defs + sky + sun + clouds + peaks + road + line + lwall + rwall + layers + shine + bus
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

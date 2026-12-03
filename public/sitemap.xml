@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://www.packsmartapp.com/japan</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -675,6 +675,12 @@
   <url>
     <loc>https://www.packsmartapp.com/blog/fukui-dinosaur-museum</loc>
     <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.packsmartapp.com/blog/tateyama-kurobe-alpine-route</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

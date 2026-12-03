@@ -45,6 +45,7 @@ JAPAN = {  # the w77 pages
     "japan-etiquette",   # 2 Dec 2026 (w115)
     "mt-fuji-day-trip",   # 2 Dec 2026 (w122)
     "fukui-dinosaur-museum",   # 2 Dec 2026 (w130)
+    "tateyama-kurobe-alpine-route",   # 3 Dec 2026 (w131)
     "japan-travel-medical-insurance",   # 2 Dec 2026 (w90, published)
 }
 WAVE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' "
