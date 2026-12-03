@@ -15,7 +15,7 @@ Built from the Hakata Station generator (w98): same template, partner-block help
 (flex column, .panels, bottom .tabs, .sheet via openInfo, storage prefix "knz" as w44 expects).
 
 Since w112 (1 Dec 2026) the Tokyo trains section has a "Going on to Hakuba?" line linking our Hakuba guide (/blog/hakuba).
-Since w130 (2 Dec 2026) the "Next stop" section ends with a link to the Fukui Dinosaur Museum day trip (marker ps-fukui-link,
+Since w130 (2 Dec 2026) the "Day trips from Kanazawa" section (3 Dec 2026: four cards, then the Shirakawa-go bus details; was "Next stop") has a card to the Fukui Dinosaur Museum day trip (marker ps-fukui-link,
 /blog/fukui-dinosaur-museum, which w130 builds right after w123), and since w131 (3 Dec 2026) with one to the Tateyama Kurobe
 Alpine Route (marker ps-alpine-link, /blog/tateyama-kurobe-alpine-route, which w131 builds right after w130).
 
@@ -327,7 +327,7 @@ TOC = [
     ("airport", "Komatsu Airport to Kanazawa"),
     ("winter", "Kanazawa in winter"),
     ("help", "Help: emergencies, a night clinic, tourist centres"),
-    ("shirakawa-go", "Next stop: Shirakawa-go by bus"),
+    ("day-trips", "Day trips from Kanazawa"),
     ("save-offline", "The Kanazawa Station Pocket Guide"),
     ("sources", "Sources"),
     ("faq", "FAQ"),
@@ -336,7 +336,7 @@ TOC = [
 TOC_SHORT = {
     "quick": "Quick answer", "layout": "Exits and tracks", "at-the-station": "At the station", "getting-around": "Getting around",
     "getting-there": "Getting there", "kenrokuen": "Kenrokuen", "castle": "Castle", "higashi-chaya": "Higashi Chaya",
-    "omicho": "Omicho", "airport": "Airport", "winter": "Winter", "help": "Help", "shirakawa-go": "Shirakawa-go",
+    "omicho": "Omicho", "airport": "Airport", "winter": "Winter", "help": "Help", "day-trips": "Day trips",
     "save-offline": "Pocket Guide", "sources": "Sources", "faq": "FAQ", "about-this-guide": "About",
 }
 TOC_TILES = [
@@ -854,7 +854,20 @@ HELP = """<h2 id="help">Help: emergencies, a night clinic, tourist centres</h2>
 </ul>
 """ + sources(["vkemerg", "basics", "clinic", "vketi", "prefaccess"], "")
 
-SHIRAKAWA = """<h2 id="shirakawa-go">Next stop: Shirakawa-go by bus</h2>
+SHIRAKAWA = """<h2 id="day-trips">Day trips from Kanazawa</h2>
+<p>Four trips start well from Kanazawa Station: two by highway bus into the mountains, one by Shinkansen and local train to Fukui, and, from spring, the Alpine Route from Toyama.</p>
+<style>.ps-dt{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 26px}@media(min-width:640px){.ps-dt{grid-template-columns:1fr 1fr}}
+.ps-dt a{display:block;background:#fff;border:1px solid #e6ece9;border-left:3px solid #00C9A7;border-radius:12px;padding:14px 16px;text-decoration:none;color:#333;box-shadow:0 2px 10px rgba(15,15,35,.04)}
+.ps-dt a:hover,.ps-dt a:focus-visible{border-color:#00C9A7}
+.ps-dt b{display:block;color:#0f0f23;font-size:1rem;margin:0 0 4px}.ps-dt span{display:block;font-size:.88rem;line-height:1.5;color:#555}
+.ps-dt i{display:block;font-style:normal;font-weight:700;color:#0a8f78;font-size:.85rem;margin-top:8px}</style>
+<div class="ps-dt">
+<a href="#shirakawa-go"><b>Shirakawa-go</b><span>Thatched gassho-style houses, a UNESCO World Heritage Site. About 1 hour 15 to 25 minutes by highway bus; every Kanazawa run needs a reservation.</span><i>Bus details below &darr;</i></a>
+<a href="/blog/takayama-station-guide?src=art_kanazawa"><b>Takayama</b><span>The old town, morning markets and Takayama Jinya. 2 hours 5 to 20 minutes on the same bus line (a stop at Shirakawa-go on the way, except the direct 15:00).</span><i>Takayama guide &rarr;</i></a>
+<a id="ps-fukui-link" href="/blog/fukui-dinosaur-museum?src=art_kanazawa"><b>Fukui Dinosaur Museum</b><span>About two hours by Shinkansen, a local train and a bus. Tickets are for a set date and time, so book ahead.</span><i>Dinosaur Museum guide &rarr;</i></a>
+<a id="ps-alpine-link" href="/blog/tateyama-kurobe-alpine-route?src=art_kanazawa"><b>Tateyama Kurobe Alpine Route</b><span>From Toyama, about 20 minutes by Shinkansen; across the North Japan Alps to Nagano. Closed in winter (planned 2027 season: 15 April to 30 November).</span><i>Alpine Route guide &rarr;</i></a>
+</div>
+<h3 id="shirakawa-go">Shirakawa-go by bus</h3>
 <p>Shirakawa-go, a UNESCO World Heritage Site since 1995 with 114 thatched gassho-style houses, is reached from Kanazawa Station by the highway bus run by Nohi Bus and Hokuriku Railroad (the line to Takayama).</p>
 <ul>
 <li><strong>Journey:</strong> about 1 hour 15 to 25 minutes to Shirakawa-go (Ogimachi). Takayama is 2 hours 5 to 20 minutes from Kanazawa.</li>
@@ -865,8 +878,6 @@ SHIRAKAWA = """<h2 id="shirakawa-go">Next stop: Shirakawa-go by bus</h2>
 <li><strong>Winter light-up 2027:</strong> 11, 17, 24 and 31 January 2027, by advance reservation only. There are no regular buses back after it.</li>
 </ul>
 <p>The full timetable, the village&rsquo;s rules, what to see and the light-up are in our <a href="/blog/shirakawa-go?src=art_kanazawa">Shirakawa-go guide</a>.</p>
-<p id="ps-fukui-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Another day trip: the <a href="/blog/fukui-dinosaur-museum?src=art_kanazawa" style="color:#00C9A7;text-decoration:underline;">Fukui Dinosaur Museum</a> is about two hours from Kanazawa by Shinkansen, a local train and a bus. Its tickets are for a set date and time, so book ahead; our guide has the trains, the bus and the winter closed days.</p>
-<p id="ps-alpine-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">From mid-April to November: the <a href="/blog/tateyama-kurobe-alpine-route?src=art_kanazawa" style="color:#00C9A7;text-decoration:underline;">Tateyama Kurobe Alpine Route</a> starts at Toyama, about 20 minutes from Kanazawa by Shinkansen, and crosses the North Japan Alps to Nagano by train, cable car, bus and ropeway. It is closed in winter (planned 2027 season: 15 April to 30 November); our guide has the snow walls, the timed boarding and the luggage service.</p>
 """ + sources(["nohi", "vkto", "vktic"], "")
 
 SAVE_BOX = """<div class="ps-about" id="save-offline">
