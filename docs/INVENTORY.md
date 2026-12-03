@@ -181,6 +181,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w129_pocket_guides_page.py` | w129: the /pocket-guides page, every Pocket Guide in one list (owner, 2 Dec 2026: the hub's "See all 16 pocket guides" |
 | `w130_fukui_dinosaur_page.py` | w130: new page /blog/fukui-dinosaur-museum (2 Dec 2026). The Fukui Prefectural Dinosaur Museum as a day trip from |
 | `w131_alpine_route_page.py` | w131: new page /blog/tateyama-kurobe-alpine-route (3 Dec 2026). The Tateyama Kurobe Alpine Route for the 2027 season: |
+| `w132_safetywing_kit_wording.py` | w132: SafetyWing's own product wording, from its ambassador kit, in our SafetyWing boxes (owner, 3 Dec 2026, after the |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
