@@ -14402,6 +14402,36 @@ export default [
 ]
 },
 {
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources)",
+"x": "Used by `/blog/international-travel-checklist` (fact check, 3 Dec 2026). Fees are not written in the article (they change; the official page is named instead). Read 3 December 2026.",
+"u": []
+},
+{
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > UK: electronic travel authorisation (ETA)",
+"x": "Source: GOV.UK, \"Get an electronic travel authorisation (ETA) to visit the UK\" (gov.uk/eta and its \"Apply\" part), checked 3 Dec 2026.\n- \"An electronic travel authorisation (ETA) lets you travel to the UK, Jersey, Guernsey or the Isle of Man for up to 6 months.\"\n- \"You usually need an ETA rather than a visa if you're from Europe, the USA, Australia, Canada or certain other countries.\"\n- \"Each person travelling needs an ETA, including babies and children.\"\n- \"It costs £20 to apply online or through the UK ETA app. You cannot get a refund after you apply.\"\n- \"Other websites may charge more to apply. Avoid websites that imitate government services.\"\n- \"You'll usually get a decision by email within a day, but it can take up to 3 working days.\"",
+"u": []
+},
+{
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > UK: electronic travel authorisation (ETA)",
+"x": "- \"An ETA lasts for 2 years or until your passport expires, whichever is sooner. You can travel to the UK as many times as you want while you have an ETA.\"\n- \"You need an ETA if you're passing through border control at a UK airport before continuing your onward journey.\"\n- \"An ETA does not guarantee entry.\"",
+"u": []
+},
+{
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > USA: ESTA (Visa Waiver Program)",
+"x": "Source: U.S. Customs and Border Protection, ESTA page (last modified 1 Dec 2026) and its VWP and ESTA FAQ (last modified 19 Nov 2026), checked 3 Dec 2026.\n- VWP travel is \"for stays of 90 days or less without obtaining a visa.\"\n- \"You must have an e-Passport to use the VWP.\"\n- \"An approved ESTA is generally valid for two years, or until the passport expires, whichever comes first\", and \"allows multiple visits of up to 90 days each\".\n- \"Travelers may apply at any time before travel but are encouraged to apply as soon as they begin making travel plans, preferably before purchasing airline tickets.\"\n- Fee: \"The application processing fee is $10.62. If approved, an additional $30 authorization fee applies.\"\n- The CBP pages read do not give a \"72 hours before\" figure; do not use it.",
+"u": []
+},
+{
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > EU: ETIAS and the Entry/Exit System",
+"x": "The EU's official pages (travel-europe.europa.eu) could not be read on 3 Dec 2026 (the pages did not render for us). The article therefore gives no ETIAS start date, fee or validity: it says to check the EU's official ETIAS page before booking. Re-check and fill this section when the page can be read.",
+"u": []
+},
+{
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > Medicines: Japan example",
+"x": "From `japan-customs-medicines-sources.md` (Ministry of Health, Labour and Welfare, checked 2 Dec 2026): stimulants such as Adderall are banned, and some cold medicines with pseudoephedrine or codeine are restricted or banned.",
+"u": []
+},
+{
 "t": "ueno > Ueno Station: sources and facts (research for the Ueno guide, B42) > What to see around Ueno: the main sights, in short (from the sections below)",
 "x": "- Things to do and places to visit around Ueno, as covered in these notes: Ueno Park, \"known for cherry blossoms and\n  Shinobazu Pond\", about 1,200 cherry trees and lotus on the pond in late July, 2 minutes' walk from JR Ueno; open 5:00\n  to 23:00. (Sources: Tokyo Metropolitan Park Association and Tokyo Metropolitan Government, Bureau of Construction,\n  as below)",
 "u": []
