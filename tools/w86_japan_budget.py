@@ -476,23 +476,17 @@ button,input,select{font-family:inherit}
 .res .np{color:#ef4444}
 .res .rsum.total{margin:14px 12px 12px;padding:12px 14px}.res .rsum .soft{color:#8a93a6;font-size:.82rem}
 .res .rsum .gt span:last-child{color:#1e2433}
-.res .rsum.total.tk{background:#1e2433;color:#fff;border:0;border-radius:22px;padding:0;margin:16px 12px 12px;box-shadow:0 10px 30px rgba(15,15,35,.18);display:block}
-.tk .tk-a,.tk .tk-sea{display:block;padding:20px 20px 18px}.tk .tk-sea{padding-top:16px}
-.tk .tk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0;font-weight:700}.tk .tk-lab{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#facc15}
-.tk .seg{border:0;box-shadow:none;display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}.tk .seg button{border:0;background:none;border-radius:999px;min-width:36px;padding:6px 10px;font:inherit;font-weight:800;font-size:.95rem;color:#cbd2e0;cursor:pointer}.tk .seg button[aria-pressed=true]{background:#facc15;color:#1e2433}
-.tk .tk-big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:2.5rem;line-height:1.05;margin:12px 0 6px;color:#fff}.tk .tk-ab{font-size:1.3rem;font-weight:600;color:#facc15}
-.tk .tk-who{margin:0;color:#e5e9f2;font-size:1rem;line-height:1.45}.tk .tk-who b{color:#fff}
-.tk .tk-rg{margin:12px 0 0;color:#b8c0d0;font-size:.9rem;line-height:1.5}.tk .tk-rg b{color:#fff;font-weight:700;white-space:nowrap}
-.tk .tk-np{margin:10px 0 0;color:#fda4af;font-size:.86rem;font-weight:700;line-height:1.45}
-.tk .tk-cut{position:relative;height:0;border-top:2px dashed rgba(255,255,255,.18);margin:0;padding:0}.tk .tk-cut:before,.tk .tk-cut:after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#fffdf7}.tk .tk-cut:before{left:-11px}.tk .tk-cut:after{right:-11px}
-.tk .tk-sea p{margin:0 0 10px;font-weight:700;font-size:.95rem;line-height:1.4}.tk .tk-seg{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.08);border-radius:14px;padding:3px;gap:2px}.tk .tk-seg button{border:0;background:none;border-radius:11px;padding:10px 4px;font:inherit;font-weight:700;font-size:.88rem;color:#cbd2e0;cursor:pointer}.tk .tk-seg button[aria-pressed=true]{background:#fff;color:#1e2433}.tk .tk-sea small{display:block;margin-top:8px;color:#9aa3b5;font-size:.8rem;line-height:1.45}
-.tk .tk-rate{margin:12px 0 0!important;color:#7c869b;font-size:.72rem!important;font-weight:600!important}
-@media(min-width:760px){.res .rsum.total.tk{display:grid;grid-template-columns:1.15fr auto 1fr;margin:20px 16px 16px}.tk .tk-a{padding:26px 28px}.tk .tk-sea{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}.tk .tk-big{font-size:3rem}
- .tk .tk-cut{border-top:0;border-left:2px dashed rgba(255,255,255,.18);height:auto;width:0}.tk .tk-cut:before,.tk .tk-cut:after{left:-12px;right:auto}.tk .tk-cut:before{top:-11px}.tk .tk-cut:after{top:auto;bottom:-11px}}
-@media(max-width:360px){.tk .tk-big{font-size:2.15rem}}
-.tse{border-top:1px dashed #fde68a;margin-top:10px;padding-top:10px}.tse p{margin:0 0 8px;font-size:.86rem;font-weight:700;color:#1e2433}.tsb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tsb button{font:inherit;text-align:left;background:#fff;border:1.5px solid #fde68a;border-radius:12px;padding:8px 9px;cursor:pointer;color:#1e2433}.tsb button:hover,.tsb button:focus-visible{border-color:#E94560}.tsb b{display:block;font-size:.84rem}.tsb small{display:block;font-size:.7rem;color:#8a93a6;line-height:1.3;margin-top:2px}
-.res .rsum .tse{display:block}.res .rsum .tsb{display:grid}
-@media(max-width:480px){.res .rsum .tsb{grid-template-columns:1fr}.tsb button{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.tsb small{margin:0}}
+.res .rsum.total.tk{background:#fffbeb;color:#1e2433;border:2px solid #fde68a;border-radius:20px;padding:18px 20px;margin:16px 12px 12px;display:block}
+.tk .tk-a{display:block;padding:0}
+.tk .tk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0}.tk .tk-lab{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;color:#92400e}
+.tk .seg{border:1.5px solid #fde68a;display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}.tk .seg button{border:0;background:none;border-radius:999px;min-width:36px;padding:5px 10px;font:inherit;font-weight:800;font-size:.95rem;color:#5a6378;cursor:pointer}.tk .seg button[aria-pressed=true]{background:#facc15;color:#1e2433}
+.tk .tk-big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:2.4rem;line-height:1.05;margin:10px 0 6px;color:#1e2433}.tk .tk-ab{font-size:1.25rem;font-weight:600;color:#92400e}
+.tk .tk-who{margin:0;color:#2b3242;font-size:1rem;line-height:1.45}
+.tk .tk-rg{margin:10px 0 0;color:#5a6378;font-size:.9rem;line-height:1.5}.tk .tk-rg b{color:#1e2433;white-space:nowrap}
+.tk .tk-np{margin:8px 0 0;color:#c0293f;font-size:.86rem;font-weight:700;line-height:1.45}
+.tk .tk-rate{margin:10px 0 0!important;color:#8a93a6;font-size:.74rem!important;font-weight:600!important}
+@media(min-width:760px){.tk .tk-big{font-size:2.8rem}.res .rsum.total.tk{padding:22px 26px}}
+@media(max-width:360px){.tk .tk-big{font-size:2.1rem}}
 .res .two{margin:0 12px 14px}.res .two>div{background:#fff;border:2px solid #f3f1ea;color:#1e2433}.res .two span{color:#5a6378}
 .res .ln{align-items:flex-start}.res .rsum.total{background:#fffbeb;border-color:#fde68a}.res .rsum .gt{flex-wrap:wrap}.res .ln .lt{overflow-wrap:anywhere}
 @media(max-width:560px){.res .ln{flex-wrap:wrap;gap:10px;padding:12px}.res .ln .li{width:44px;height:44px;padding:6px}.res .ln .l{flex:1 1 calc(100% - 60px)}
@@ -1011,13 +1005,11 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};
   h='<div class="rhead ihead"><span class="rico" aria-hidden="true">'+(window.__ICON||{}).bag+'</span><div><h2>Your trip, itemised</h2><p>Check each price, then book. Booking links are partner links: we may earn a commission, at no cost to you.</p></div></div>'+grp('Things to do',G.exp)+grp('Flights, hotel and food',G.fly+G.stay)+grp('Getting around',G.rail+G.move)+grp('Before you go',G.pre)+(function(){var cc=CURS[CUR],rd=CUR==='USD'?100:1000,pp=Math.max(1,ppl),mid=Math.round((tlo+thi)/2/cc[1]/rd)*rd*cc[1],pmid=Math.round((tlo+thi)/2/pp/cc[1]/(rd/10))*(rd/10)*cc[1],rg=thi>tlo,nl=NPL.filter(function(x,i){return NPL.indexOf(x)===i;});
     return '<div class="rsum total tk" id="total"><p class="printsum">'+esc(summary())+'</p>'+
-    '<div class="tk-a"><div class="tk-top"><span class="tk-lab">Your Japan trip</span><span class="seg" role="group" aria-label="Currency">'+[['JPY','¥'],['INR','₹'],['USD','$']].map(function(c){return '<button type="button" data-cur2="'+c[0]+'" aria-label="'+c[0]+'" aria-pressed="'+(CUR===c[0])+'">'+c[1]+'</button>';}).join('')+'</span></div>'+
+    '<div class="tk-a"><div class="tk-top"><span class="tk-lab">Estimated total</span><span class="seg" role="group" aria-label="Currency">'+[['JPY','¥'],['INR','₹'],['USD','$']].map(function(c){return '<button type="button" data-cur2="'+c[0]+'" aria-label="'+c[0]+'" aria-pressed="'+(CUR===c[0])+'">'+c[1]+'</button>';}).join('')+'</span></div>'+
     '<p class="tk-big">'+(rg?'<span class="tk-ab">About </span>'+y(mid):tv)+'</p>'+
     '<p class="tk-who">for '+ppl+' '+(ppl>1?'people':'person')+' and '+nights+' night'+(nights>1?'s':'')+(ppl>1?', so about <b>'+y(pmid)+'</b> each':'')+'</p>'+
-    (rg?'<p class="tk-rg">It could be anywhere from <b>'+y(tlo)+'</b> to <b>'+y(thi)+'</b>. Hotels make most of that difference: they cost more in busy weeks.</p>':'')+
-    (nl.length?'<p class="tk-np">Not included yet: '+esc(nl.join(', '))+'.</p>':'')+'</div>'+
-    '<div class="tk-cut" aria-hidden="true"></div>'+
-    '<div class="tk-sea"><p>'+(S.se?'Prices for your season':'When are you going? Pick one for a closer figure.')+'</p><div class="tk-seg" role="group" aria-label="When are you going">'+[0,1,2,3].map(function(i){return '<button type="button" data-se="'+i+'" aria-pressed="'+(S.se===i)+'">'+esc(['Not sure','Quiet','Regular','Peak'][i])+'</button>';}).join('')+'</div><small>'+esc(S.se?SEAS[S.se][1]+': '+SEAS[S.se][2]+'.':'Quiet: Jan–Feb, June, early Dec. Peak: cherry blossom, Golden Week, Obon, autumn leaves, New Year.')+'</small>'+
+    (rg?'<p class="tk-rg">It could be anywhere from <b>'+y(tlo)+'</b> to <b>'+y(thi)+'</b>. It depends mostly on your hotels and dates.</p>':'')+
+    (nl.length?'<p class="tk-np">Not included yet: '+esc(nl.join(', '))+'.</p>':'')+
     (CUR!=='JPY'?'<p class="tk-rate">Rates: about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</p>':'')+'</div></div>';})()
   if(%%TOURS%%)h+='<div class="grp">Prefer one booking?</div><div class="two"><div><span>A guided multi-day tour: hotels, trains and a guide arranged by the tour company. Flights are usually separate. Compare its price with your budget above.</span>'+go(ch||inf?'tours_family':'tours')+'</div></div>';
   document.getElementById('res').innerHTML=h;
