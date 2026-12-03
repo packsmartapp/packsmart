@@ -182,6 +182,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w130_fukui_dinosaur_page.py` | w130: new page /blog/fukui-dinosaur-museum (2 Dec 2026). The Fukui Prefectural Dinosaur Museum as a day trip from |
 | `w131_alpine_route_page.py` | w131: new page /blog/tateyama-kurobe-alpine-route (3 Dec 2026). The Tateyama Kurobe Alpine Route for the 2027 season: |
 | `w132_safetywing_kit_wording.py` | w132: SafetyWing's own product wording, from its ambassador kit, in our SafetyWing boxes (owner, 3 Dec 2026, after the |
+| `w133_privacy_ads_line.py` | w133: one paragraph in the privacy policy about visits from Google ads (owner, 3 Dec 2026, before the Google Search ad |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -203,7 +204,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 255 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 258 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 
