@@ -77,6 +77,12 @@ function continueLink(items, next, page, country, SITE) {
   return SITE + '/japan?src=packy_email';
 }
 
+// One line in every email we send: a question about the trip goes to Packy (owner, 3 Dec 2026).
+function askLine(SITE, tag) {
+  return '<p style="font-size:14px;color:#0f0f23;line-height:1.5;margin:18px 0 10px;">&#128172; Have a question about your travel? ' +
+    '<a href="' + SITE + '/japan?src=' + tag + '#ask" style="color:#0a8f78;font-weight:bold;">Ask Packy</a>, any time.</p>';
+}
+
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ORIGIN_OK.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
@@ -168,12 +174,14 @@ export default async function handler(req, res) {
         '<br><a href="' + SITE + '/japan?src=packy_email#pocket-hub" style="display:inline-block;margin-top:8px;color:#0a8f78;font-weight:bold;">All our Japan Pocket Guides</a></div>'
       : '<b>&#128241; Save the Pocket Guides</b> for the airports and stations you will use: no app to install, and they work offline. ' +
         '<a href="' + SITE + '/japan?src=packy_email#pocket-hub" style="color:#0a8f78;font-weight:bold;">All our Japan Pocket Guides</a></div>') +
+    askLine(SITE, 'packy_email') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;">You received this because you asked Packy to email this chat on packsmartapp.com.' +
     (tips ? ' You also asked for trip tips for ' + name + '; reply "stop" at any time and we will not email you again.' : ' We will not email you again unless you ask.') +
     ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = 'Your Packy chat about ' + name + '\n\n' + items.map(x => 'Q: ' + x.q + '\n' + x.a + (x.o ? '\n' + x.o.label + (x.o.partner ? ' (partner link)' : '') + ': ' + (x.o.url.startsWith('/') ? SITE + x.o.url : x.o.url) + (/safetywing\.com/.test(x.o.url) ? '\n' + SW_REWARD : '') : '') +
       (x.g ? '\nMore in our ' + x.g.title + ': ' + SITE + x.g.url : '')).join('\n\n') + (pocket ? '\n\nSave the ' + POCKETS[pocket] + ' Pocket Guide: ' + SITE + '/' + pocket + '-pocket?src=packy_email' : '') +
-    '\n\nPrices and times change, so check the source before you travel.\nContinue this chat with Packy: ' + continueLink(items, next, page, country, SITE);
+    '\n\nPrices and times change, so check the source before you travel.\nContinue this chat with Packy: ' + continueLink(items, next, page, country, SITE) +
+    '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/japan?src=packy_email#ask';
 
   let step = 'connect';
   try {
@@ -332,10 +340,12 @@ async function sendBudget(req, res, b, email, country, origin) {
     '<h2 style="font-size:16px;color:#0f0f23;margin:0 0 8px;">To book</h2>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
     plain.map(t => '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;color:#0f0f23;">&#9744; <b>' + esc(t.split(':')[0]) + '</b>:' + esc(t.slice(t.indexOf(':') + 1)) + '</td></tr>').join('') + rows + '</table>' +
+    askLine(SITE, 'budget_email') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = 'Your Japan trip budget\n' + trip + '\n\nYour estimated budget: ' + total + '\n\nOpen your budget: ' + open + '\n\nTo book:\n' +
-    (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + (l[0].includes('-') ? l[2] : l[1]) + ': ' + l[3]).join('\n');
+    (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + (l[0].includes('-') ? l[2] : l[1]) + ': ' + l[3]).join('\n') +
+    '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/japan?src=budget_email#ask';
   let step = 'connect';
   try {
     const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
