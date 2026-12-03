@@ -592,15 +592,9 @@ button,input,select{font-family:inherit}
 .intro li span{flex:0 0 26px;height:26px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .intro .ix{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;background:none;font-size:1.4rem;line-height:1;color:#6b7280;cursor:pointer}
 .intro .igot{font:inherit;font-weight:800;font-size:.9rem;background:#facc15;color:#1e2433;border:0;border-radius:12px;padding:9px 18px;box-shadow:0 3px 0 #d6a50c;cursor:pointer}
-.shtop{background:#fff;border:2px solid #d1fae5;border-radius:18px;padding:12px 14px;margin:0 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.shtop .stl{font-family:'Fredoka',sans-serif;font-weight:600;color:#1e2433;font-size:.95rem}
-.shtop .sti{display:flex;gap:8px;flex:1 1 auto;justify-content:flex-end;flex-wrap:wrap}
-.shtop button{display:flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:.85rem;color:#1e2433;background:#f4faf8;border:1.5px solid #e5e7eb;border-radius:12px;padding:8px 12px;cursor:pointer}
-.shtop button svg{width:18px;height:18px;flex:0 0 auto}
-@media(max-width:600px){.shtop .sti{display:grid;grid-template-columns:1fr;width:100%}.shtop button{flex-direction:column;gap:3px;padding:8px 4px;font-size:.74rem}}
 .tsh{flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-right:8px}.tsh[hidden]{display:none}.tsh.ok{background:#34d399;color:#0f2f26}
 @media(max-width:560px){.bar.tray.shr .tbadge{display:none}.tsh{width:40px;height:40px;margin-right:6px}}
-@media print{.shtop,.intro,.help,.tsh{display:none!important}}
+@media print{.intro,.help,.tsh{display:none!important}}
 @media(max-width:700px){.hrow2{flex-wrap:nowrap!important;margin-bottom:8px}.top.toy .brand{min-width:0;flex:1 1 auto}.top.toy h1{font-size:1rem!important;line-height:1.2}.hright{width:auto!important;flex:0 0 auto;gap:6px!important}.cur .cc{display:none}.cur button{min-width:32px;padding:6px 8px!important;font-size:.85rem!important}.reset .rl{display:none}.reset .ri{display:inline;font-size:1.05rem;line-height:1}.top.toy .reset{width:36px;height:36px;padding:0!important;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}}
 .top.toy #reset,.top.toy .reset{background:transparent!important;color:#ffd166!important;border-color:rgba(255,209,102,.45)!important}
 .top.toy .mtabs{border-top:1px solid rgba(255,255,255,.08)!important}
@@ -673,13 +667,12 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .ck .t .go{margin-top:8px}
 .ck.done .t>b{color:#9aa5b5}.ck.done .t>b::after{content:' · booked ✓';color:#7fe6d3;font-size:.8rem}
 .two b{display:block;margin-bottom:2px}.two span{display:block;font-size:.84rem;color:#cfd6e6;line-height:1.4}
-.keep h2{margin:0 0 4px}
-.sh{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
-.sh button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:14px;border:1.5px solid var(--line);background:#f4faf8;font:inherit;font-size:.9rem;font-weight:700;color:var(--dark);cursor:pointer}
-.sh button svg{width:18px;height:18px;flex:0 0 auto}
+.keep h2{margin:0 0 6px;display:flex;align-items:center;gap:8px}.keep h2 svg{width:22px;height:22px;flex:0 0 auto}
+.kp{list-style:none;margin:6px 0 0;padding:0;font-size:.9rem;color:var(--ink);line-height:1.45}.kp li{position:relative;padding-left:24px;margin:3px 0}.kp li:before{content:'✓';position:absolute;left:4px;color:#0a8f78;font-weight:800}
 .em{margin:12px 0 0}.em[hidden]{display:none}
 .em form{display:flex;gap:8px}.em input[type=email]{flex:1;min-width:0;font:inherit;font-size:.95rem;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
 .em button.send{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}
+@media(max-width:480px){.em form{flex-direction:column}.em input[type=email],.em button.send{width:100%;padding:12px}}
 .em .f{display:block;font-size:.76rem;color:var(--muted);margin-top:6px;line-height:1.4}
 .em .ok{font-size:.9rem;color:var(--dark);margin:0}.em .tips{margin-top:8px;border:1.5px solid var(--primary);background:#fff;color:#0a8f78;border-radius:12px;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer}
 .em .err{color:#c0293f;font-size:.84rem;margin:6px 0 0}
@@ -761,13 +754,11 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
     <div class="row"><label>Rental car days<small>good for Hokkaido and the countryside; most visitors need an International Driving Permit (check current rules)</small></label><div class="step" data-k="cr"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>0</output><button type="button" data-d="1" aria-label="More">+</button></div></div>
   </div>
   <section class="card res" id="res" aria-live="polite"></section>
-  <section class="card keep" id="keep"><h2>Keep it</h2><p class="h">Email this budget to yourself, with its booking links and a link that opens this exact budget. Forward it to the people you travel with.</p>
-    <div class="sh">
-      <button type="button" data-sh="email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0f0f23" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email it to me</button>
-    </div>
-    <div class="em" id="em" hidden>
-      <form id="emf"><input type="email" id="emaddr" required autocomplete="email" placeholder="you@example.com" aria-label="Your email"><button class="send" type="submit">Send</button></form>
-      <span class="f">Just this budget, with the link to open it and the booking links. <a href="/privacy-policy#packy-email-privacy">Privacy</a></span>
+  <section class="card keep" id="keep"><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0f0f23" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Save this budget for when you book</h2>
+    <ul class="kp"><li>Your total, line by line</li><li>Every booking link, ready when you are</li><li>A link that reopens this exact plan, to change it later</li></ul>
+    <div class="em" id="em">
+      <form id="emf"><input type="email" id="emaddr" required autocomplete="email" placeholder="you@example.com" aria-label="Your email"><button class="send" type="submit">Email my budget</button></form>
+      <span class="f">Just this one email, unless you ask for trip tips. Easy to forward to the people you travel with. <a href="/privacy-policy#packy-email-privacy">Privacy</a></span>
       <p class="err" id="emerr" hidden></p>
     </div>
   </section>
@@ -1031,14 +1022,15 @@ document.getElementById('keep').addEventListener('click',function(e){var b=e.tar
 function post(body){return fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
 function topics(){var t=[];if(S.nt)t.push('tokyo');if(S.nk)t.push('kyoto');if(S.no)t.push('osaka');if(S.nh)t.push('hokkaido');if(S.nf)t.push('fukuoka');if(S.nhr)t.push('hiroshima');if(S.nng||S.gp||S.lj||S.nc||S.mg)t.push('nagoya');if(S.nkz||S.kr||S.sg)t.push('kanazawa');if(S.nty||S.jy||S.hn)t.push('takayama');if(S.nhk||S.hb)t.push('hakuba');if(S.ns)t.push('nagasaki');if(S.bp)t.push('beppu');if(S.pk)t.push('hiroshima');if(S.yt)t.push('fukuoka');if(S.ftk)t.push('tokyo');if(S.fky)t.push('kyoto');if(S.fos)t.push('osaka');if(S.fhi)t.push('hiroshima');if(S.ftk||S.fky||S.fos||S.fhi)t.push('food_tours');if(S.ch||S.in||S.dn||S.ds||S.lj)t.push('kids');if(document.getElementById('jr').value==='1')t.push('rail_pass');
  if(S.nt&&(S.nk||S.no))t.push('shinkansen');t.push(document.getElementById('arr').value);return t;}
+try{var pm=localStorage.getItem('packyEmail');if(pm)document.getElementById('emaddr').value=pm;}catch(x){}
 emf.addEventListener('submit',function(e){e.preventDefault();var addr=document.getElementById('emaddr').value.trim(),btn=emf.querySelector('.send');emerr.hidden=true;btn.disabled=true;btn.textContent='Sending…';
- post({kind:'budget',country:'japan',email:addr,q:qs(),lo:TOT&&TOT.lo,hi:TOT&&TOT.hi}).then(function(j){btn.disabled=false;btn.textContent='Send';
+ post({kind:'budget',country:'japan',email:addr,q:qs(),lo:TOT&&TOT.lo,hi:TOT&&TOT.hi}).then(function(j){btn.disabled=false;btn.textContent='Email my budget';
   if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;track('email','failed');return;}
   try{localStorage.setItem('packyEmail',addr);}catch(x){}SENT=addr;track('email','sent');ev('budget_email',{});
   em.innerHTML='<p class="ok">Sent to <b>'+esc(addr)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p><p class="ok" style="margin-top:10px">Would you like a few Japan trip tips before you go? Only for your trip, stop any time.</p><button type="button" class="tips" id="tipsyes">Yes please</button>';
   document.getElementById('tipsyes').addEventListener('click',function(){var t=this;t.disabled=true;post({update:true,tips:true,from:'budget',country:'japan',email:SENT,topics:topics()}).then(function(r){
    t.outerHTML=r&&r.ok?'<p class="ok" style="margin-top:8px">Done. Your first trip tip is on its way ✓</p>':'<p class="err">Sorry, that did not work. Please try again later.</p>';track('tips',r&&r.ok?'yes':'failed');},function(){t.disabled=false;});});
- },function(){btn.disabled=false;btn.textContent='Send';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
+ },function(){btn.disabled=false;btn.textContent='Email my budget';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 // the floating total while the reader fills in the form; hidden once the full total is on screen
 var bar=document.getElementById('bar');  // the tray stays on screen, like the owner's reference
 // ---- tap controls (28 Nov): each group sets the original control behind it, so prices, links and shared links work as before
@@ -1383,15 +1375,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('introov
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dr]');if(!b)return;var v=Math.max(0,Math.min(MAX.cr,S.cr+(+b.getAttribute('data-dr'))));setS('cr',v);calc();track('drive_days',String(v));});
 $('help').addEventListener('click',function(){track('intro','reopen');introShow(true);});
 if(introOn())introShow(true);
-$('tshare').addEventListener('click',function(){track('share','tray_email');closeReview();if(TAB!=='book')$('rgo').click();setTimeout(function(){var kb=document.querySelector('#keep [data-sh="email"]');if($('em').hidden)kb.click();$('keep').scrollIntoView({behavior:'smooth',block:'center'});},80);});
+$('tshare').addEventListener('click',function(){track('share','tray_email');closeReview();if(TAB!=='book')$('rgo').click();setTimeout(function(){$('keep').scrollIntoView({behavior:'smooth',block:'center'});var f=$('emaddr');if(f&&!SENT)f.focus({preventScroll:true});},80);});
 $('review').addEventListener('click',function(){if(TAB==='review')$('rgo').click();else openReview();});
 function drUI(){var n=$('drn');if(!n)return;n.textContent=S.cr?S.cr+' day'+(S.cr>1?'s':''):'No car';var c=carCls(),rc=rCars(),t=carCost(S.cr);$('drsub').textContent=S.cr?c[1]+(rc>1?' × '+rc+' cars':'')+': '+(t[0]===t[1]?y(t[0]):y(t[0])+'–'+y(t[1]).replace(/^[¥$₹]/,''))+' for '+S.cr+' day'+(S.cr>1?'s':''):'Add days, then pick a car below';[].forEach.call(document.querySelectorAll('[data-dr="-1"]'),function(b){b.disabled=!S.cr;});}
 function trayBtn(){var shw=TAB==='review'||TAB==='book';$('tshare').hidden=!shw;$('bar').classList.toggle('shr',shw);var b=$('review'),h=TAB==='review'?'Book<span class="long"> Now</span> <span aria-hidden="true">👉</span>':TAB==='book'?'<span aria-hidden="true">👈</span> Review<span class="long"> Plan</span>':'Review<span class="long"> Plan</span> <span aria-hidden="true">👉</span>';if(b.innerHTML!==h)b.innerHTML=h;}$('rclose').addEventListener('click',closeReview);
 $('rgo').addEventListener('click',function(){track('review','book');TAB='book';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
-(function(){var bp=$('bpanel'),st=document.createElement('div');st.className='shtop';st.id='shtop';st.innerHTML='<span class="stl">Keep this budget</span><div class="sti">'+[].map.call(document.querySelectorAll('#keep [data-sh]'),function(b){var k=b.getAttribute('data-sh'),lab={email:'Email it to me'}[k];return '<button type="button" data-st="'+k+'" aria-label="'+lab+'">'+b.querySelector('svg').outerHTML+'<span>'+lab+'</span></button>';}).join('')+'</div>';bp.insertBefore(st,bp.firstChild);
- st.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var k=b.getAttribute('data-st'),kb=document.querySelector('#keep [data-sh="'+k+'"]');
-  if(k==='email'){if($('em').hidden)kb.click();$('keep').scrollIntoView({behavior:'smooth',block:'center'});return;}});})();
-(function(){var rp=$('rpanel');rp.appendChild($('rlist'));rp.appendChild($('rsum'));rp.appendChild($('rgo'));$('bpanel').appendChild($('rmore'));var m=$('rmore');[$('res'),$('keep'),document.querySelector('.plan'),$('srcs'),document.querySelector('main > .note')].forEach(function(x){if(x)m.appendChild(x);});})();
+(function(){var bp=$('bpanel');bp.insertBefore($('keep'),bp.firstChild);})();
+(function(){var rp=$('rpanel');rp.appendChild($('rlist'));rp.appendChild($('rsum'));rp.appendChild($('rgo'));$('bpanel').appendChild($('rmore'));var m=$('rmore');[$('res'),document.querySelector('.plan'),$('srcs'),document.querySelector('main > .note')].forEach(function(x){if(x)m.appendChild(x);});})();
 $('bpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(!t)return;e.preventDefault();TAB=t.getAttribute('data-tabgo');FIL='';items();track('jump',TAB);scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});});
 $('rpanel').addEventListener('click',function(e){var t=e.target.closest('[data-tabgo]');if(t){TAB=t.getAttribute('data-tabgo');FIL='';closeReview();items();document.querySelector('.planner').scrollIntoView({behavior:'smooth'});return;}
  var b=e.target.closest('[data-act]');if(!b)return;var k=b.getAttribute('data-k'),a=b.getAttribute('data-act');
