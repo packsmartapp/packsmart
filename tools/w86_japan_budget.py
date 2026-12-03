@@ -186,8 +186,8 @@ DATA = {
         # kanazawa-, fukui-, takayama- and toyama-sources.md (read 1 and 2 Dec 2026).
         "xdz": {"t": "Dazaifu day trip from Fukuoka", "a": [1040, 1740], "tn": [1040, 1040], "c": [600, 600], "i": [0, 0], "g": "/blog/dazaifu", "gn": "Dazaifu guide", "ck": "1 Dec 2026",
                 "src": "Dazaifu Sansaku Ticket, the return train Fukuoka (Tenjin) to Dazaifu plus an umegae mochi voucher, 1,040 yen (child 600) (Nishitetsu); Dazaifu Tenmangu has no entry fee; Kyushu National Museum collection 700 yen, under 18 free (Kyushu National Museum)", "x": "the top of the range adds the museum for adults"},
-        "xkm2": {"t": "Kumamoto day trip from Fukuoka", "a": [1500, 1500], "tn": [1000, 1500], "c": [650, 650], "i": [0, 0], "g": "/blog/kumamoto", "gn": "Kumamoto guide", "ck": "1 Dec 2026",
-                "src": "Kumamoto Castle: high school and older 800 yen, elementary and junior high 300 yen, under 6 free; free for everyone on 19 and 20 Dec 2026 (Kumamoto Castle); tram 1-Day Pass, paper, 700 yen (child 350) (the tram operator)", "x": "the Shinkansen from Hakata is not counted here (the Japan Rail Pass covers it on Sakura and Tsubame trains)", "mi": "Shinkansen Hakata to Kumamoto and back"},
+        "xkm2": {"t": "Kumamoto day trip from Fukuoka", "a": [12380, 13580], "tn": [11880, 13580], "c": [6090, 6690], "i": [0, 0], "jrx": {"a": [1500, 1500], "tn": [1000, 1500], "c": [650, 650]}, "g": "/blog/kumamoto", "gn": "Kumamoto guide", "ck": "1 Dec 2026",
+                "src": "Kumamoto Castle: high school and older 800 yen, elementary and junior high 300 yen, under 6 free; free for everyone on 19 and 20 Dec 2026 (Kumamoto Castle); tram 1-Day Pass, paper, 700 yen (child 350) (the tram operator); Shinkansen Hakata to Kumamoto and back, 5,640 yen each way (child 2,820), reserved seat, normal season (Smart EX Service fare table)", "x": "the range runs from off-peak to the busiest days; with the Japan Rail Pass the train is covered on Sakura and Tsubame trains and is not counted"},
         "xkc": {"t": "Kanazawa Castle Park", "a": [0, 320], "tn": [0, 100], "c": [0, 100], "i": [0, 0], "g": "/blog/kanazawa-station-guide", "gn": "Kanazawa guide", "ck": "1 Dec 2026",
                 "src": "the park is free; the rebuilt Hishi-yagura and Gojikken-nagaya 320 yen (6 to 17: 100), or 500 yen with Kenrokuen (Ishikawa Prefecture)", "x": "the top of the range adds the paid buildings"},
         "xhc": {"t": "Higashi Chaya district", "a": [0, 500], "tn": [0, 300], "c": [0, 300], "i": [0, 0], "g": "/blog/kanazawa-station-guide", "gn": "Kanazawa guide", "ck": "1 Dec 2026",
@@ -247,6 +247,14 @@ DATA = {
     "uenozoo": {"a": 600, "src": "Ueno Zoo: general 600 yen, junior high 200 yen, free up to 6th grade", "url": "https://www.tokyo-zoo.net/english/ueno/", "checked": "27 Nov 2026"},
     "shinkansen": {"a": 13970, "c": 6980, "src": "Smart EX Service, Nozomi, reserved seat, normal season (off-peak 200 yen less, busiest 400 yen more; children half that)", "url": "https://smart-ex.jp/en/", "checked": "27 Nov 2026"},
     "shinkansenOsaka": {"a": 14520, "c": 7250},
+    # 3 Dec 2026: every leg between Tokyo, Nagoya, Kyoto, Shin-Osaka, Hiroshima and Hakata, from the Smart EX Service
+    # fare table PDF (reserved seat, Nozomi and Mizuho, normal season, one way; "2025年4月1日時点"), see japan-prices-sources.md
+    "shinNet": {"f": {"TN": [11100, 5550], "TK": [13970, 6980], "TO": [14520, 7250], "TH": [19560, 9780], "TF": [23610, 11800],
+                      "NK": [5710, 2850], "NO": [6480, 3230], "NH": [14610, 7300], "NF": [19110, 9550],
+                      "KH": [11740, 5870], "KF": [16580, 8280], "OH": [10750, 5370], "OF": [15820, 7900], "HF": [9430, 4710]},
+                "n": {"T": "Tokyo", "N": "Nagoya", "K": "Kyoto", "O": "Shin-Osaka", "H": "Hiroshima", "F": "Hakata"},
+                "src": "Smart EX Service fare table: Nozomi and Mizuho, reserved seat, normal season, one way (table as of 1 April 2025, for bookings until 30 June 2027); off-peak 200 yen less, busy 200 yen more, busiest 400 yen more; children about half",
+                "checked": "3 Dec 2026"},
     # Kanazawa (nkz) and Takayama (nty) use the Hiroshima ranges (which are Osaka's and Fukuoka's), Hakuba (nhk) the
     # Hokkaido ranges: copied from comparable cities, as Hiroshima was (1 Dec 2026); no hotel prices were checked for them.
     # Nagoya (nng, 2 Dec 2026) uses Osaka's ranges (a big city on the Shinkansen, like Osaka); no Nagoya hotel prices were checked.
@@ -994,16 +1002,14 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  if(document.getElementById('zoo').value==='1'){var z=D.uenozoo,v=z.a*ad;sum+=v;G.exp+=line('Ueno Zoo: '+ad+' × '+y(z.a)+(ch||inf?' (children up to 6th grade free)':''),y(v),'<small>'+esc(z.src)+', checked '+z.checked+''+reg(z)+'</small>');}
  // Shinkansen between Tokyo and Kyoto: one ride if the trip flies into one and out of the other, else there and back
  var jrp=document.getElementById('jr').value==='1';
- if(S.nt&&kan&&!jrp){var SH=shin(),sk=SH.sk,rides=SH.rides,bl=SH.lo,bh=SH.hi;lo+=bl;hi+=bh;
-  G.rail+=line('Shinkansen Tokyo ⇄ '+(S.nk?'Kyoto':'Shin-Osaka')+': '+rides+' ride'+(rides>1?'s':'')+' each',y(bl)+'–'+y(bh),'<small>'+esc(sk.src)+', checked '+sk.checked+(inf?'; under 6 free on a lap':'')+''+reg(sk)+'</small>'+bk('shinkansen'));}
+ var SHN=shin();if(SHN.on&&!jrp){lo+=SHN.lo;hi+=SHN.hi;
+  G.rail+=line('Shinkansen: '+SHN.route.join(' → '),y(SHN.lo)+'–'+y(SHN.hi),'<small>Per adult one way: '+SHN.legs.map(function(l){return l.a+' – '+l.b+' '+l.f[0].toLocaleString('en-US')+' yen';}).join(', ')+'. '+esc(SHN.sk.src)+', checked '+SHN.sk.checked+(inf?'; under 6 free on a lap':'')+'</small>'+bk('shinkansen'));}
  if(S.nt&&kan&&jrp)G.rail+=line('Shinkansen Tokyo ⇄ Kyoto','with the pass','<small>The Japan Rail Pass covers Hikari and Kodama trains; Nozomi needs an extra ticket (4,960 yen per ride between Tokyo and Kyoto, japanrailpass.net, checked 24 Nov 2026).</small>');
  if(S.nf&&(S.nt||kan)){var HB=D.hakata,fk=S.no?'no':S.nk?'nk':'nt',fn={no:'Shin-Osaka',nk:'Kyoto',nt:'Tokyo'}[fk],hp=HB.nm[fk],fr2=(arr.value==='fukuoka')!==(dep.value==='fukuoka')?1:2;
-  if(jrp)G.rail+=line('Shinkansen '+fn+' ⇄ Hakata (Fukuoka)','with the pass','<small>The Japan Rail Pass covers Sakura, Hikari and Kodama trains; Nozomi and Mizuho need an extra ticket ('+y(hp[0])+' per ride from '+fn+', children '+y(hp[1])+'; '+esc(HB.src)+').</small>');
-  else G.rail+=line('Shinkansen '+fn+' ⇄ Hakata (Fukuoka): '+fr2+' ride'+(fr2>1?'s':'')+' each','<span class="np">not priced yet</span>','<small>the regular fare is not checked yet; the booking page shows today\'s price</small>'+bk('shinkansen'));}
+  if(jrp)G.rail+=line('Shinkansen '+fn+' ⇄ Hakata (Fukuoka)','with the pass','<small>The Japan Rail Pass covers Sakura, Hikari and Kodama trains; Nozomi and Mizuho need an extra ticket ('+y(hp[0])+' per ride from '+fn+', children '+y(hp[1])+'; '+esc(HB.src)+').</small>');}
  if(S.sm){var smv=D.sim.a*ad;sum+=smv;G.pre+=line('Travel SIM card: '+ad+' × from '+y(D.sim.a),'from '+y(smv),'<small>'+esc(D.sim.src)+', checked '+D.sim.checked+'; one per adult and teen</small>'+sak('sim','Get a travel SIM'));}
  if(S.nhr&&(S.nt||kan||S.nf)){var HN=D.hiroNm,hk2=S.no||S.nk?'no':S.nt?'nt':'',hfr=hk2==='no'?'Shin-Osaka':'Tokyo';
-  if(jrp)G.rail+=line('Shinkansen to and from Hiroshima','with the pass','<small>The Japan Rail Pass covers Hikari, Sakura and Kodama trains; Nozomi and Mizuho need an extra ticket'+(hk2?' ('+y(HN[hk2][0])+' per ride from '+hfr+(HN[hk2][1]?', children '+y(HN[hk2][1]):'')+'; '+esc(HN.src)+')':'')+'.</small>');
-  else G.rail+=line('Shinkansen to and from Hiroshima','<span class="np">not priced yet</span>','<small>the regular fare is not checked yet; the booking page shows today\'s price. Hiroshima is on the line between Osaka and Fukuoka.</small>'+bk('shinkansen'));}
+  if(jrp)G.rail+=line('Shinkansen to and from Hiroshima','with the pass','<small>The Japan Rail Pass covers Hikari, Sakura and Kodama trains; Nozomi and Mizuho need an extra ticket'+(hk2?' ('+y(HN[hk2][0])+' per ride from '+hfr+(HN[hk2][1]?', children '+y(HN[hk2][1]):'')+'; '+esc(HN.src)+')':'')+'.</small>');}
  // Central Japan (1 Dec 2026): the two area passes, then each leg; a leg a pass covers says so instead of a price
  if(S.ha){var av=D.archPass.a*ad+D.archPass.c*ch;sum+=av;G.rail+=line('Hokuriku Arch Pass, 7 days',y(av),'<small>'+esc(D.archPass.src)+', checked '+D.archPass.checked+'</small>');}
  if(S.th){var thv=D.thPass.a*ad+D.thPass.c*ch;sum+=thv;G.rail+=line('Takayama-Hokuriku Area Tourist Pass, 5 days',y(thv),'<small>'+esc(D.thPass.src)+', checked '+D.thPass.checked+'</small>');}
@@ -1014,8 +1020,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   else{var owv=kr2*(ow[0]*ad+ow[1]*ch);sum+=owv;G.rail+=line('Kanazawa ⇄ '+kf+': '+kr2+' ride'+(kr2>1?'s':'')+' each, visitor one-way ticket',y(owv),'<small>'+esc(D.hokuOneWay.src)+', checked '+D.hokuOneWay.checked+'</small>');}}
  if(S.nkz&&S.nty){if(S.th)G.rail+=line('Highway bus Kanazawa ⇄ Takayama','with the pass','<small>The Takayama-Hokuriku pass covers the Nohi bus; reserve a seat.</small>');
   else{var ktv=D.kzTy.a*ad;sum+=ktv;if(ch)miss.push('Children\'s fare on the Kanazawa - Takayama bus');G.rail+=line('Highway bus Kanazawa ⇄ Takayama: 1 ride each',y(ktv),'<small>'+esc(D.kzTy.src)+', checked '+D.kzTy.checked+'</small>');}}
- if(S.nng){var NR=D.ngRail;if(jrp)G.rail+=line('Shinkansen to and from Nagoya','with the pass','<small>The Japan Rail Pass covers Hikari and Kodama trains; Nozomi needs an extra ticket: '+esc(NR.src)+', checked '+NR.checked+'. '+esc(NR.time).charAt(0).toUpperCase()+esc(NR.time).slice(1)+'.</small> <a class="bkl" href="/blog/nagoya-station-guide?src=budget">Nagoya guide →</a>');
-  else G.rail+=line('Getting to and from Nagoya',NPH,'<small>Nagoya is on the Tokaido Shinkansen between Tokyo and Kyoto, '+esc(NR.time)+'; the regular fare is not checked yet, so the booking page shows today\'s price. The Japan Rail Pass covers Hikari and Kodama trains.</small>'+bk('shinkansen')+' <a class="bkl" href="/blog/nagoya-station-guide?src=budget">Nagoya guide →</a>');}
+ if(S.nng){var NR=D.ngRail;if(jrp)G.rail+=line('Shinkansen to and from Nagoya','with the pass','<small>The Japan Rail Pass covers Hikari and Kodama trains; Nozomi needs an extra ticket: '+esc(NR.src)+', checked '+NR.checked+'. '+esc(NR.time).charAt(0).toUpperCase()+esc(NR.time).slice(1)+'.</small> <a class="bkl" href="/blog/nagoya-station-guide?src=budget">Nagoya guide →</a>');}
  // Takayama: from Nagoya when the trip has Nagoya nights (2 Dec 2026), otherwise from wherever the trip comes from
  if(S.nty&&(S.nt||kan||S.nhr||S.nf||S.nng||!S.nkz)){if(jrp||S.th)G.rail+=line(S.nng?'Hida limited express Nagoya ⇄ Takayama':'Train to and from Takayama','with the pass','<small>'+(S.th?'The Takayama-Hokuriku pass':'The Japan Rail Pass')+' covers the Hida limited express from Nagoya (about 2 h 20).</small>');
   else G.rail+=line(S.nng?'Hida limited express Nagoya ⇄ Takayama':'Getting to and from Takayama',NPH,'<small>'+esc(D.tyFrom.src)+', checked '+D.tyFrom.checked+'.</small> <a class="bkl" href="/blog/takayama-station-guide?src=budget">Takayama guide →</a>');}
@@ -1154,7 +1159,7 @@ var HBASE=JSON.parse(JSON.stringify(D.hotelStyles));
 function applySeason(){var f=[[0,1],[0,.4],[.3,.7],[.6,1]][S.se]||[0,1];Object.keys(HBASE).forEach(function(h){Object.keys(HBASE[h].by).forEach(function(c){var r=HBASE[h].by[c],d=r[1]-r[0];D.hotelStyles[h].by[c]=[Math.round((r[0]+d*f[0])/500)*500,Math.round((r[0]+d*f[1])/500)*500];});});}
 function seasonUI(){var w=$('seas');if(!w)return;w.innerHTML=SEAS.map(function(x,i){return '<button type="button" class="whot sea" data-se="'+i+'" aria-pressed="'+(S.se===i)+'">'+ico(['dots','mount','leaf','torii'][i]||'dots','wi')+'<b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></button>';}).join('');}
 var CITYOF={dn:['nt'],ds:['nt'],hp:['nt'],bl:['nt'],tl:['nt'],sk:['nt'],tr:['nt'],sanrio:['nt'],gh:['nt'],zoo:['nt'],su:['nt'],us:['no'],pk:['nhr'],mj:['nhr'],yt:['nf'],ns:['nf'],bp:['nf'],gp:['nng'],lj:['nng'],nc:['nng'],mg:['nng'],sg:['nkz','nty'],kr:['nkz'],jy:['nty'],hn:['nty'],hb:['nhk'],fh:['nt'],pv:['nt'],ftk:['nt'],kn:['nk','no'],fky:['nk'],fos:['no'],fhi:['nhr'],xoc:['no'],xkv:['no'],xum:['no'],xdt:['no'],xkk:['nk'],xfu:['nk'],xnj:['nk'],xas:['nk'],xkm:['nk'],xnr:['no','nk'],xdz:['nf'],xkm2:['nf'],xkc:['nkz'],xhc:['nkz'],xdn:['nkz'],xto:['nty'],xyk:['nty'],xal:['nkz','nty','nhk'],xhj:['nhr'],xsk:['nhr']},CF={};
-function sgt(k){var d=D.sights[k];if(d.free||d.np)return [0,0];var r=[0,0];[['a',S.ad],['tn',S.tn],['c',S.ch],['i',S.in]].forEach(function(x){r[0]+=d[x[0]][0]*x[1];r[1]+=d[x[0]][1]*x[1];});return r;}
+function sgt(k){var d=D.sights[k];if(d.jrx&&$('jr').value==='1')d=Object.assign({},d,d.jrx);if(d.free||d.np)return [0,0];var r=[0,0];[['a',S.ad],['tn',S.tn],['c',S.ch],['i',S.in]].forEach(function(x){r[0]+=d[x[0]][0]*x[1];r[1]+=d[x[0]][1]*x[1];});return r;}
 function cityTabs(){if(TAB!=='fun'&&TAB!=='tour')return null;var hasC=function(x){return CARDS.some(function(c){return c[0]===TAB&&(CITYOF[c[1]]||[]).indexOf(x)>=0;});},cs=CK.filter(function(x){return S[x]&&hasC(x);}).concat(CK.filter(function(x){return !S[x]&&hasC(x);}));if(cs.indexOf(CF[TAB])<0)CF[TAB]=cs[0]||'all';return cs;}
 function cityOK(c){var f=CF[c[0]];if(!f||f==='all'||(c[0]!=='fun'&&c[0]!=='tour'))return true;var w=CITYOF[c[1]];return !w||w.indexOf(f)>=0;}
 function hotelBy(){return D.hotelStyles[$('hstyle').value];}
@@ -1176,8 +1181,15 @@ function flyCards(){var to=cityTo(),g=ppl0(),pp=g.ad+g.ch+g.inf,fr=$('from').val
   return '<div class="it fc tapc'+(on?' on':'')+'" data-fly="'+c+'" role="button" tabindex="0" aria-pressed="'+on+'"><span class="tb'+(on?' on':'')+'" aria-hidden="true">'+(on?'✓':'')+'</span><span class="fcode">'+c+' → '+AC+'</span><h3>'+esc(cityName(c))+'</h3><p class="fper">'+per+'</p><div class="foot"><div class="pr"><small>Group total</small>'+(ok?rng(f.lo*pp,f.hi*pp):'<em>–</em>')+'</div></div></div>';}).join('')
   +'<div class="it fc tapc'+((fr&&FLYC.indexOf(fr)<0)||OTHER?' on':'')+'" data-fly="other" role="button" tabindex="0"><span class="tb'+((fr&&FLYC.indexOf(fr)<0)?' on':'')+'" aria-hidden="true">'+((fr&&FLYC.indexOf(fr)<0)?'✓':'')+'</span><span class="fcode">More cities</span><h3>'+((fr&&FLYC.indexOf(fr)<0&&fr!=='own')?esc(cityName(fr)):'Other city')+'</h3><p class="fper">50+ cities, or type your own fare</p><div class="foot"><div class="pr"><small>Group total</small>'+((fr&&FLYC.indexOf(fr)<0&&FARE)?rng(FARE.lo*pp,FARE.hi*pp):fr==='own'&&num('fly')?rng(num('fly'),num('fly')):'<em>choose below</em>')+'</div></div></div>';}
 function hotLinks(){var a=CK.filter(function(k){return S[k];});return a.length?a.map(function(k){return (LK['hotels_'+k]?bk('hotels_'+k,'Hotels in '+(k==='nh'?'Sapporo':D.areaNames[k])):bk('hotels','Compare hotel prices'));}).filter(function(x,i,arr){return arr.indexOf(x)===i;}).join(''):bk('hotels','Compare hotel prices');}
-function shin(){var REG={narita:'t',haneda:'t',kansai:'k',chitose:'h',fukuoka:'f'},ad=S.ad+S.tn,ch=S.ch,sk=S.nk?D.shinkansen:{a:D.shinkansenOsaka.a,c:D.shinkansenOsaka.c,src:D.shinkansen.src,url:D.shinkansen.url,checked:D.shinkansen.checked},rides=REG[arr.value]!==REG[dep.value]?1:2;
- return {on:!!(S.nt&&(S.nk||S.no)),jr:$('jr').value==='1',to:S.nk?'Kyoto':'Shin-Osaka',sk:sk,rides:rides,lo:((sk.a-200)*ad+(sk.c-100)*ch)*rides,hi:((sk.a+400)*ad+(sk.c+200)*ch)*rides};}
+function shin(){var ad=S.ad+S.tn,ch=S.ch,kan=S.nk||S.no,R=D.shinNet,ON=['nt','nng','kan','nhr','nf'];
+ var on=function(x){return x==='kan'?!!kan:!!S[x];},path=ON.filter(on),AP={narita:'nt',haneda:'nt',kansai:'kan',fukuoka:'nf'};
+ var res={on:path.length>1,jr:$('jr').value==='1',to:S.nk?'Kyoto':'Shin-Osaka',legs:[],route:[],lo:0,hi:0,sk:{src:R.src,checked:R.checked}};if(!res.on)return res;
+ var a0=AP[arr.value],d0=AP[dep.value],st=path.indexOf(a0)>=0?a0:path[0],en=path.indexOf(d0)>=0?d0:st,rt=[st],si=path.indexOf(st);
+ if(si===path.length-1)path.slice().reverse().forEach(function(x){if(rt.indexOf(x)<0)rt.push(x);});else{if(si>0)rt.push(path[0]);path.forEach(function(x){if(rt.indexOf(x)<0)rt.push(x);});}
+ if(rt[rt.length-1]!==en)rt.push(en);
+ var code=function(x,other){if(x!=='kan')return {nt:'T',nng:'N',nhr:'H',nf:'F'}[x];var east=ON.indexOf(other)<ON.indexOf('kan');return east?(S.nk?'K':'O'):(S.no?'O':'K');};
+ for(var i=1;i<rt.length;i++){var A=code(rt[i-1],rt[i]),B=code(rt[i],rt[i-1]),f=R.f[A+B]||R.f[B+A];if(!f)continue;res.legs.push({a:R.n[A],b:R.n[B],f:f});res.lo+=(f[0]-200)*ad+(f[1]-100)*ch;res.hi+=(f[0]+400)*ad+(f[1]+200)*ch;}
+ res.route=rt.map(function(x,k){return x==='kan'&&S.nk&&S.no?'Kyoto, Osaka':R.n[code(x,rt[k?k-1:k+1])];});return res;}
 // Shirakawa-go: the bus both ways for adults and teens (covered by the Takayama-Hokuriku pass), the museum on top
 function sgCost(){var g=ppl0(),q=D.shirakawago,bus=S.th?0:2*q.bus*g.ad,mus=q.museum[0]*S.ad+q.museum[1]*(g.tn+g.ch);return [bus,bus+mus];}
 // Nagoya (2 Dec 2026): Ghibli Park from the weekday to the weekend price (S.gp 1 Premium, 2 Standard), adults and teens at the
@@ -1262,7 +1274,7 @@ var CARDS=[
  ['fun','jy','castle2','#ffe3e3','Takayama Jinya','The old government house, a 10-minute walk from Takayama Station; 18 and under free',['Takayama','History','Official prices'],['kid','nocar','budget'],'central'],
  ['fun','hn','gassho','#e6efff','Hida no Sato (Hida Folk Village)','Over 30 old thatched and shingled houses on a hill; 10 minutes by bus from Takayama',['Takayama','Outdoors','Official prices'],['kid','nocar','budget'],'central'],
  ['fun','xdz','torii','#ffe3ea','Dazaifu day trip','About 30 minutes by train from Tenjin: Dazaifu Tenmangu, the shrine of learning, its approach street and the Kyushu National Museum',['Fukuoka','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
- ['fun','xkm2','castle2','#ffe3e3','Kumamoto day trip','By Shinkansen from Hakata: Kumamoto Castle and the trams; the Shinkansen fare is not counted here',['Fukuoka','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
+ ['fun','xkm2','castle2','#ffe3e3','Kumamoto day trip','About 35 to 40 minutes by Shinkansen from Hakata: Kumamoto Castle and the trams, the train both ways included',['Fukuoka','Day trip','Official prices'],['kid','nocar','budget'],'beyond'],
  ['fun','xkc','castle2','#e6efff','Kanazawa Castle Park','Free park grounds next to Kenrokuen; some rebuilt buildings are paid',['Kanazawa','History','Official prices'],['kid','nocar','budget'],'central'],
  ['fun','xhc','lantern','#fff3c4','Higashi Chaya district','Kanazawa\'s largest old geisha district, with lattice-fronted tea houses; free to walk',['Kanazawa','Old town','Official prices'],['kid','nocar','budget'],'central'],
  ['fun','xdn','ticket','#e6faf5','Fukui Dinosaur Museum day trip','From Kanazawa: Shinkansen to Fukui, the Echizen Railway to Katsuyama and the museum bus',['Kanazawa','Kid fav','Day trip','Official prices'],['kid','nocar'],'central'],
@@ -1283,7 +1295,7 @@ var CARDS=[
  ['move','a:bus','bus','#e6faf5','Airport by bus','Both ways; door to the big hotels and stations',['Both ways'],['nocar','kid']],
  ['move','a:taxi','taxi','#fff3c4','Airport taxi','From the airport taxi rank at a fixed fare, both ways; no booking needed',['Both ways','No booking'],['nocar','kid']],
  ['move','a:private','van','#ffe3e3','Private car with driver','Pre-booked; your driver meets you at arrivals and takes you to your hotel, both ways',['Both ways','Meets you'],['nocar','kid']],
- ['move','sh','train','#e6efff','Shinkansen between cities','The bullet train between Tokyo and Kyoto or Osaka; added when your trip has both',['Bullet train','Book ahead'],['rail','nocar']],
+ ['move','sh','train','#e6efff','Shinkansen between cities','The bullet train between Tokyo, Nagoya, Kyoto or Osaka, Hiroshima and Fukuoka; added when your trip has two of them',['Bullet train','Book ahead'],['rail','nocar']],
  ['move','jr','ticket','#e6efff','Japan Rail Pass','7 days of JR trains, for long trips',['Rail','7 days'],['rail','nocar']],
  ['move','ha','ticket','#e6faf5','Hokuriku Arch Pass','7 days: the Hokuriku Shinkansen from Tokyo to Kanazawa, and the trains from Kansai; for foreign visitors',['Rail','7 days','Central Japan'],['rail','nocar']],
  ['move','th','ticket','#fff3c4','Takayama-Hokuriku Area Tourist Pass','5 days: Nagoya to Takayama, the buses to Shirakawa-go and Kanazawa, and the trains back to Kansai; for foreign visitors',['Rail','Bus','5 days'],['rail','nocar']],
@@ -1327,7 +1339,7 @@ function state(c){var k=c[1],g=ppl0();
  if(k==='pv'){var pcn=g.cars,pvv=usdY(D.tours.pv)*pcn;return {n:S.pv,label:pcn+' car'+(pcn>1?'s':'')+', from',pr:[pvv,pvv]};}
  if(k==='sm'){var smn=D.sim.a*g.ad;return {n:S.sm,label:g.ad+' SIM'+(g.ad>1?'s':'')+', from',pr:[smn,smn]};}
  if(k==='wf'){var wv=D.wifi.day*g.days;return {n:S.wf,label:'1 device, '+g.days+' days, from',pr:[wv,wv]};}
- if(k==='sh'){var SH=shin();if(!SH.on)return {n:0,off:1,label:'Add Tokyo and Kyoto or Osaka nights',pr:null};if(SH.jr)return {n:1,fixed:1,label:'Covered by your rail pass',pr:null,note:'Nozomi trains cost extra'};return {n:1,fixed:1,label:'Tokyo ⇄ '+SH.to+', '+SH.rides+' ride'+(SH.rides>1?'s':'')+' each',pr:[SH.lo,SH.hi]};}
+ if(k==='sh'){var SH=shin();if(!SH.on)return {n:0,off:1,label:'Add two cities on the line: Tokyo, Nagoya, Kyoto or Osaka, Hiroshima, Fukuoka',pr:null};if(SH.jr)return {n:1,fixed:1,label:'Covered by your rail pass',pr:null,note:'Nozomi trains cost extra'};return {n:1,fixed:1,label:SH.route.join(' → '),pr:[SH.lo,SH.hi]};}
  if(k==='tl'){var tn2=g.ad+g.ch;return {n:S.tl,label:'Group, rough guide',pr:[D.teamlab.lo*tn2,D.teamlab.hi*tn2]};}
  if(k==='sk')return {n:S.sk,label:'Group, web tickets',pr:[D.shibuyasky.lo*g.ad+D.shibuyasky.c*g.ch,D.shibuyasky.hi*g.ad+D.shibuyasky.c*g.ch]};
  if(k==='tr')return {n:S.tr,label:'Group, one deck or both',pr:[D.skytree.alo*g.ad+D.skytree.clo*g.ch,D.skytree.ahi*g.ad+D.skytree.chi*g.ch]};
