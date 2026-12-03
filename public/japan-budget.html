@@ -226,7 +226,7 @@ button,input,select{font-family:inherit}
 .res .np{color:#ef4444}
 .res .rsum.total{margin:14px 12px 12px;padding:12px 14px}.res .rsum .soft{color:#8a93a6;font-size:.82rem}
 .res .rsum .gt span:last-child{color:#1e2433}
-.res .rsum .tnote{margin:4px 0 8px;font-size:.82rem;line-height:1.45;color:#8a93a6;font-weight:600;text-align:right}.res .rsum .tnote b{color:#5a6378;white-space:nowrap}
+.rsum .tnote{margin:4px 0 8px;font-size:.82rem;line-height:1.45;color:#8a93a6;font-weight:600;text-align:right}.rsum .tnote b{color:#5a6378;white-space:nowrap}
 .res .two{margin:0 12px 14px}.res .two>div{background:#fff;border:2px solid #f3f1ea;color:#1e2433}.res .two span{color:#5a6378}
 .res .ln{align-items:flex-start}.res .rsum.total{background:#fffbeb;border-color:#fde68a}.res .rsum .gt{flex-wrap:wrap}.res .ln .lt{overflow-wrap:anywhere}
 @media(max-width:560px){.res .ln{flex-wrap:wrap;gap:10px;padding:12px}.res .ln .li{width:44px;height:44px;padding:6px}.res .ln .l{flex:1 1 calc(100% - 60px)}
@@ -525,6 +525,7 @@ var S={se:0,rm:2,ad:2,tn:0,ch:2,in:0,nt:9,nk:0,no:0,nh:0,nf:0,nhr:0,nng:0,nkz:0,
 // the cities with nights, in one place (1 Dec 2026: Kanazawa, Takayama and Hakuba joined; 2 Dec 2026: Nagoya)
 var CK=['nt','nk','no','nhr','nf','nh','nng','nkz','nty','nhk'];function nsum(){return CK.reduce(function(t,k){return t+(S[k]||0);},0);}
 var CUR='JPY',CURS={JPY:['¥',1,1],USD:['$',D.usdJpy,1],INR:['₹',D.inrJpy,10]};
+function abt(n){var cc=CURS[CUR],rd=CUR==='USD'?100:1000;return y(Math.round(n/cc[1]/rd)*rd*cc[1]);}
 function y(n){var c=CURS[CUR],v=n/c[1];v=Math.round(v/c[2])*c[2];return c[0]+Math.round(v).toLocaleString(CUR==='INR'?'en-IN':'en-US');}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var INTRO=null;function introOn(){if(INTRO!==null)return INTRO;var seen=false;try{seen=localStorage.getItem('budgetIntro')==='1';}catch(e){}INTRO=!seen&&!/[?&](nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|ad|ch|dn|ds|fr|hs|fs|cr)=/.test(location.search);return INTRO;}
@@ -743,13 +744,12 @@ var LGL2={narita:'https://klook.tpo.lu/uO5e4iw4',haneda:'https://klook.tpo.lu/7n
   function grp(t,x){return x?'<div class="grp">'+t+'</div>'+x:'';}
   var all=G.exp+G.fly+G.stay+G.rail+G.move+G.pre,npn=(all.match(/class="np"/g)||[]).length;
   var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};
-  var __ab=function(n){var cc=CURS[CUR],rd=CUR==='USD'?100:1000;return y(Math.round(n/cc[1]/rd)*rd*cc[1]);};
   h='<div class="rhead ihead"><span class="rico" aria-hidden="true">'+(window.__ICON||{}).bag+'</span><div><h2>Your trip, itemised</h2><p>Check each price, then book. Booking links are partner links: we may earn a commission, at no cost to you.</p></div></div>'+grp('Things to do',G.exp)+grp('Flights, hotel and food',G.fly+G.stay)+grp('Getting around',G.rail+G.move)+grp('Before you go',G.pre)+'<div class="rsum total" id="total"><p class="printsum">'+esc(summary())+'</p><div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+ppl+' '+(ppl>1?'people':'person')+' · '+nights+' night'+(nights>1?'s':'')+'</span></div>'+
-    '<div><span>🙋 Per person</span><span>'+(thi>tlo?'about '+__ab((tlo+thi)/2/Math.max(1,ppl)):y(tlo/Math.max(1,ppl)))+'</span></div>'+(npn?'<div class="soft"><span>Not priced yet</span><span>'+npn+' item'+(npn>1?'s':'')+'</span></div>':'')+
-    '<div class="gt"><span>Estimated total</span><span>'+(thi>tlo?'About '+__ab((tlo+thi)/2):tv)+'</span></div>'+(thi>tlo?'<p class="tnote">Likely between <b>'+tv+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'')+(CUR!=='JPY'?'<p class="tnote">Rates: about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</p>':'')+'</div>';
+    '<div><span>🙋 Per person</span><span>'+(thi>tlo?'about '+abt((tlo+thi)/2/Math.max(1,ppl)):y(tlo/Math.max(1,ppl)))+'</span></div>'+(npn?'<div class="soft"><span>Not priced yet</span><span>'+npn+' item'+(npn>1?'s':'')+'</span></div>':'')+
+    '<div class="gt"><span>Estimated total</span><span>'+(thi>tlo?'About '+abt((tlo+thi)/2):tv)+'</span></div>'+(thi>tlo?'<p class="tnote">Likely between <b>'+tv+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'')+(CUR!=='JPY'?'<p class="tnote">Rates: about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</p>':'')+'</div>';
   if(true)h+='<div class="grp">Prefer one booking?</div><div class="two"><div><span>A guided multi-day tour: hotels, trains and a guide arranged by the tour company. Flights are usually separate. Compare its price with your budget above.</span>'+go(ch||inf?'tours_family':'tours')+'</div></div>';
   document.getElementById('res').innerHTML=h;
-  var cc=CURS[CUR];function k(n){n=n/cc[1];if(CUR==='INR'&&n>=99500)return (n/1e5).toFixed(n>=1e6?1:2).replace(/\.?0+$/,'')+'L';return n>=995000?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1000)+'K':Math.round(n).toLocaleString('en-US');}var tmid=Math.round((tlo+thi)/2/1000)*1000;document.getElementById('barv').textContent=(thi>tlo?'≈ ':'')+cc[0]+k(tmid);document.getElementById('barr').textContent=thi>tlo?cc[0]+k(tlo)+'–'+k(thi):'';document.getElementById('barv').setAttribute('data-full',tv);document.getElementById('barfull').textContent=(thi>tlo?'About ':'')+y(tmid);document.getElementById('tpp').textContent=ppl+' people · '+nights+' nights';document.getElementById('tper').textContent='about '+y(Math.round(tmid/Math.max(1,ppl)/100)*100)+' / person';
+  var cc=CURS[CUR];function k(n){n=n/cc[1];if(CUR==='INR'&&n>=99500)return (n/1e5).toFixed(n>=1e6?1:2).replace(/\.?0+$/,'')+'L';return n>=995000?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1000)+'K':Math.round(n).toLocaleString('en-US');}var tmid=Math.round((tlo+thi)/2/1000)*1000;document.getElementById('barv').textContent=(thi>tlo?'≈ ':'')+cc[0]+k(tmid);document.getElementById('barr').textContent=thi>tlo?cc[0]+k(tlo)+'–'+k(thi):'';document.getElementById('barv').setAttribute('data-full',tv);document.getElementById('barfull').textContent=thi>tlo?'About '+abt((tlo+thi)/2):y(tlo);document.getElementById('tpp').textContent=ppl+' people · '+nights+' nights';document.getElementById('tper').textContent='about '+y(Math.round(tmid/Math.max(1,ppl)/100)*100)+' / person';
   // the sources are named, not linked: no outbound links except partner links (owner, 30 Nov 2026; tools/w97_no_outbound_links.py)
   document.getElementById('srclist').innerHTML=SRC.filter(function(x,i){return x[0]&&!SRC.slice(0,i).some(function(y){return y[0]===x[0];});}).map(function(x){return '<li>'+esc(x[0])+'</li>';}).join('');
   sync();items();kidsUI();if(TAB==='review')rrows();var bb=document.getElementById('bar');if(bb.getAttribute('data-v')!==tv){bb.setAttribute('data-v',tv);bb.classList.remove('tick');void bb.offsetWidth;bb.classList.add('tick');}
@@ -1117,7 +1117,7 @@ function rrows(){var g=ppl0(),out=[];CARDS.forEach(function(c){var st=state(c);i
  $('rlist').innerHTML=out.join('');
  var pp=g.ad+g.ch+g.inf,nn=nsum();
  $('rsum').innerHTML='<div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+pp+' people · '+nn+' nights</span></div>'+
-  '<div><span>🧳 In your trip</span><span>'+out.length+' items</span></div><div class="gt"><span>Estimated total</span><span>'+esc($('barv').getAttribute('data-full')||$('barv').textContent)+'</span></div>';}
+  '<div><span>🧳 In your trip</span><span>'+out.length+' items</span></div><div class="gt"><span>Estimated total</span><span>'+(TOT&&TOT.hi>TOT.lo?'About '+abt((TOT.lo+TOT.hi)/2):esc($('barv').getAttribute('data-full')||$('barv').textContent))+'</span></div>'+(TOT&&TOT.hi>TOT.lo?'<p class="tnote">Likely between <b>'+esc($('barv').getAttribute('data-full')||'')+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'');}
 function openReview(){TAB='review';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});track('review','open');}
 function closeReview(){$('rsheet').hidden=true;document.body.style.overflow='';}
 function introShow(on){var o=$('introov');o.hidden=!on;document.documentElement.classList.toggle('ilock',on);if(on)setTimeout(function(){o.querySelector('.igot').focus();},50);}
