@@ -1090,10 +1090,11 @@ emf.addEventListener('submit',function(e){e.preventDefault();var addr=document.g
   if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;track('email','failed');return;}
   try{localStorage.setItem('packyEmail',addr);}catch(x){}SENT=addr;track('email','sent');ev('budget_email',{});
   var TY=[];try{TY=JSON.parse(localStorage.getItem('pkTipsYes')||'[]');}catch(x){}var said=TY.indexOf(addr.toLowerCase())>=0;
-  em.innerHTML='<p class="ok">Sent to <b>'+esc(addr)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p>'+(said?'<p class="ok" style="margin-top:10px">You already get our Japan trip tips at this address ✓</p>':'<p class="ok" style="margin-top:10px">Would you like a few Japan trip tips before you go? Only for your trip, stop any time.</p><button type="button" class="tips" id="tipsyes">Yes please</button>');
+  em.innerHTML='<p class="ok">Sent to <b>'+esc(addr)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p>'+(said?'<p class="ok" style="margin-top:10px">You already get our Japan trip tips at this address ✓</p>':'<p class="ok" id="tipsq" style="margin-top:10px">Would you like a few Japan trip tips before you go? Only for your trip, stop any time.</p><button type="button" class="tips" id="tipsyes">Yes please</button>');
   if(!said)document.getElementById('tipsyes').addEventListener('click',function(){var t=this;t.disabled=true;post({update:true,tips:true,from:'budget',country:'japan',email:SENT,topics:topics()}).then(function(r){
    if(r&&r.ok){try{TY.push(SENT.toLowerCase());localStorage.setItem('pkTipsYes',JSON.stringify(TY.slice(-5)));}catch(x){}}
-   t.outerHTML=r&&r.ok?'<p class="ok" style="margin-top:8px">Done. Your first trip tip is on its way ✓</p>':'<p class="err">'+esc((r&&r.error)||'Sorry, that did not work. Please try again later.')+'</p>';track('tips',r&&r.ok?'yes':'failed');},function(){t.disabled=false;});});
+   if(r&&r.ok){var tq=document.getElementById('tipsq');if(tq)tq.remove();}   // the question is answered: only the reply stays
+   t.outerHTML=r&&r.ok?'<p class="ok" style="margin-top:10px">Done. Your first Japan trip tip arrives tomorrow ✓</p>':'<p class="err">'+esc((r&&r.error)||'Sorry, that did not work. Please try again later.')+'</p>';track('tips',r&&r.ok?'yes':'failed');},function(){t.disabled=false;});});
  },function(){btn.disabled=false;btn.textContent='Email me';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 // the floating total while the reader fills in the form; hidden once the full total is on screen
 var bar=document.getElementById('bar');  // the tray stays on screen, like the owner's reference
