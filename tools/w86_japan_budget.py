@@ -520,7 +520,7 @@ button,input,select{font-family:inherit}
 .it .qty{border-radius:999px;border:2px solid #f59e0b;background:#fffbeb;padding:4px;gap:8px}
 .it .qty button{width:32px;height:32px;border-radius:50%;background:#fff;color:#1e2433;box-shadow:0 1px 3px rgba(0,0,0,.08)}.it .qty button+b+button{background:#facc15;color:#1e2433}
 .it .qty b{font-family:'Fredoka',sans-serif;font-size:.95rem;min-width:56px}
-.mhead h2{font-size:1.6rem}.mhead .mcount{background:#fef3c7;color:#92400e;font-size:.82rem;padding:4px 12px}
+.mhead h2{font-size:1.6rem}.mhead .mcount{background:#fff;color:#1e2433;border:1.5px solid #e5e7eb;font-size:.82rem;padding:4px 12px}
 .bar.tray .tpp{font-family:'Nunito',sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.6px;text-transform:uppercase;background:#facc15;color:#1e2433;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .bar.tray .tper{font-size:.8rem;color:#cbd5e1;font-weight:700;white-space:nowrap}
 .bar.tray .tsum{font-size:.82rem;color:#e5e7eb;margin-top:5px}
@@ -707,7 +707,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
   <section class="planner">
     <div class="mhead"><span class="memo" id="memo" aria-hidden="true"></span><h2 id="mtitle"></h2><span class="mcount" id="mcount"></span></div><p class="msub" id="msub"></p>
     <div class="filters"><div class="fchips" id="fchips"></div></div>
-    <div class="extra" data-tab="trav"><div class="prow"><p class="lab">Quick group preset</p><div class="chips" data-g="who"></div></div><div class="prow seasons"><p class="lab">When are you going?</p><div class="chips seachips" id="seas"></div><p class="seanote">Hotels cost most in the busy weeks. A rough guide: it moves the hotel prices to the lower, middle or upper part of each range.</p></div><div class="seg" id="styles" hidden></div></div>
+    <div class="extra" data-tab="trav"><div class="prow"><p class="lab">Quick group preset</p><div class="chips" data-g="who"></div></div><div class="prow seasons"><p class="lab">When are you going?</p><div class="chips seachips" id="seas"></div><p class="seanote">Hotels cost more in busy weeks. Pick when you are going and the hotel prices follow; not sure gives the widest range.</p></div><div class="seg" id="styles" hidden></div></div>
     <div class="extra" data-tab="stays">
     <div class="fday" id="sday"></div><details class="info" id="hinfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="hhint"></p></details>
     <div class="row" id="hrooms" hidden><label>Rooms<small>most Japanese rooms sleep 2</small></label><div class="step" data-k="rm"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>2</output><button type="button" data-d="1" aria-label="More">+</button></div></div>
@@ -1096,7 +1096,7 @@ var TABS=[['trav','👨‍👩‍👧‍👦','Travelers','Who is going, and you
  ['review','🧾','Review','Your whole trip. Change anything here or in the tabs above.'],
  ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.','Your trip, ready to book']],TAB='trav',FIL='';
 var FILS=[['kid','🧸','Kid-Friendly'],['rail','🚄','JR Pass / Rail'],['nocar','🚶','No Car Needed'],['budget','🪙','Budget Pick']];
-var SEAS=[['sure','Not sure yet','the full range'],['quiet','Quiet season','Jan–Feb, June, early Dec'],['regular','Regular','most other weeks'],['peak','Peak season','cherry blossom, Golden Week, Obon, autumn leaves, New Year']];
+var SEAS=[['sure','Not sure yet','shows the widest range'],['quiet','Quiet season','Jan–Feb, June, early Dec'],['regular','Regular','most other weeks'],['peak','Peak season','cherry blossom, Golden Week, Obon, autumn leaves, New Year']];
 var HBASE=JSON.parse(JSON.stringify(D.hotelStyles));
 function applySeason(){var f=[[0,1],[0,.4],[.3,.7],[.6,1]][S.se]||[0,1];Object.keys(HBASE).forEach(function(h){Object.keys(HBASE[h].by).forEach(function(c){var r=HBASE[h].by[c],d=r[1]-r[0];D.hotelStyles[h].by[c]=[Math.round((r[0]+d*f[0])/500)*500,Math.round((r[0]+d*f[1])/500)*500];});});}
 function seasonUI(){var w=$('seas');if(!w)return;w.innerHTML=SEAS.map(function(x,i){return '<button type="button" class="whot sea" data-se="'+i+'" aria-pressed="'+(S.se===i)+'">'+ico(['dots','mount','leaf','torii'][i]||'dots','wi')+'<b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></button>';}).join('');}
@@ -1298,7 +1298,7 @@ function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0
  var list=(TAB==='review'||TAB==='book')?[]:CARDS.filter(function(c){return c[0]===TAB&&!state(c).hide&&(!FIL||c[7].indexOf(FIL)>=0);});var pp0=g.ad+g.ch+g.inf,nn0=nsum(),fr0=$('from').value,FSN={budget:'Konbini & casual',mid:'Cafés & izakaya',treat:'Treat yourself',own:'Your food figure'};
  var ncity=CK.filter(function(x){return S[x];}).length,hsn0={budget:'Budget',mid:'Mid-range',upscale:'Upscale',luxury:'Luxury',own:'Your rate'}[$('hstyle').value]||'';
  $('mcount').textContent={trav:pp0+' travellers · '+(STYLE?STY[STYLE][0]:'Custom'),cities:ncity+' cit'+(ncity===1?'y':'ies')+' · '+nn0+' nights',stays:hsn0+(S.se?' · '+SEAS[S.se][1]:'')+' · '+S.rm+' room'+(S.rm>1?'s':'')+' · '+nn0+' nights',
-  flight:fr0&&fr0!=='own'?cityName(fr0)+' · economy return':'Choose your city',food:(FSN[$('fstyle').value]||'')+' · '+(nn0+1)+' days',fun:'Kid-friendly parks',tour:'With a guide or a driver',
+  flight:fr0&&fr0!=='own'?cityName(fr0)+' · economy return':'Choose your city',food:(FSN[$('fstyle').value]||'')+' · '+(nn0+1)+' days',fun:(function(){var cs=CK.filter(function(x){return S[x];}).map(function(x){return (D.areaNames[x]||'').replace(/ \(.*\)/,'');}).filter(Boolean);return cs.length?'For '+cs.join(', '):'Parks, sights and tickets';})(),tour:'With a guide or a driver',
   car:S.cr?carCls()[1].replace(/ \(.*/,'')+' · '+S.cr+' day'+(S.cr>1?'s':''):'No car yet',move:'Arrival: '+(D.airport[arr.value]||{name:''}).name.replace(/ \(.*\)/,'')+' · '+({train:'Train',bus:'Bus',taxi:'Taxi',private:'Private car'}[KIND]||''),pre:'Before you fly',review:'Estimate: '+$('barfull').textContent.replace(/^About /,'about '),book:'Estimate: '+$('barfull').textContent.replace(/^About /,'about ')}[TAB]||'';
  if($('psel'))$('psel').textContent=fr0&&fr0!=='own'?'Selected: '+cityName(fr0):'';
  var GRPN={big:['castle','Big theme parks','the full-day splurge'],tokyo:['tower','Tokyo favourites','art, views and city days'],tours:['mount','Day trips','with a guide or a driver'],beyond:['torii','Beyond the Golden Route','further west, at your own pace'],central:['gassho','Central Japan','Nagoya, Kanazawa, Takayama and the Alps'],eat:['sushi','Food & drink tours','with a local guide; the price is on each tour\'s page'],cars:['car','Pick your car','tap one, then set the days on it; up to 4 people a car, 6 a van']},lastG='';
@@ -1362,6 +1362,7 @@ document.querySelector('.planner').addEventListener('click',function(e){var sb=e
  track(a==='add'||a==='inc'?'add':'remove',k);});
 function rrows(){var g=ppl0(),out=[],has={};CARDS.forEach(function(c){var st=state(c);if(!st.n||st.off||st.ppl||st.city)return;var k=c[1],per='',ttl=c[4];
   if(k.indexOf('h:')===0){has.stays=1;return;}
+  if(k.indexOf('a:')===0){var ak2=k.slice(2),ap=(D.airport[arr.value]||{name:''}).name,aw=ak2==='private'?null:(function(){var ws=(D.airport[arr.value]||{ways:[]}).ways;return ws.filter(function(x){return x.id===way.value&&x.k===ak2;})[0]||ws.filter(function(x){return x.k===ak2;})[0]||null;})();ttl={train:'Airport train',bus:'Airport bus',taxi:'Airport taxi',private:'Private car'}[ak2]+(ap?': '+ap:'');st=Object.assign({},st,{label:(aw&&aw.name?aw.name+', ':ak2==='private'?'your driver meets you at arrivals, ':'')+'both ways, for the group'+(ak2==='private'&&st.pr?', about':'')});}
   if(c[0]==='food')ttl='Food: '+c[4].charAt(0).toLowerCase()+c[4].slice(1);
   if(CK.indexOf(k)>=0){var Hh=hotelBy(),hn={budget:'Budget',mid:'Mid-range',upscale:'Upscale',luxury:'Luxury',own:'your own rate'}[$('hstyle').value]||'';ttl=c[4]+' hotel: '+st.n+' night'+(st.n>1?'s':'');st=Object.assign({},st,{label:S.rm+' room'+(S.rm>1?'s':'')+', '+hn+(Hh&&Hh.by&&Hh.by[k]?' ('+rng(Hh.by[k][0],Hh.by[k][1])+' a room a night)':''),chg:1});}
   else if(st.q&&st.pr&&st.n>1)per='('+rng(st.pr[0]/st.n,st.pr[1]/st.n)+' a '+st.unit+')';
