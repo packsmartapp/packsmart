@@ -15,6 +15,7 @@ import { deflateRawSync } from 'zlib';
 import { knownOffer, SW_REWARD } from './_offers.js';
 import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
+import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 // 3 Dec 2026: 10 emails an hour per IP (5 stopped a reader who re-planned and re-sent); the trip-tips "Yes please" has
@@ -127,9 +128,9 @@ export default async function handler(req, res) {
     if (b.tips !== true) return res.status(400).json({ ok: false, error: 'Nothing to update.' });
     const ip2 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (limited('tips:' + ip2, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
-    const door = b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : 'packy';
+    const door = b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
-    const topics = door === 'fuku' ? ['words'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    const topics = door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
     // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
     // even when they first joined through Packy (MailerLite keeps the first door)
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
@@ -141,8 +142,8 @@ export default async function handler(req, res) {
       try {
         const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
         await t.sendMail({ from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
-          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : ''),
-          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : 'chat was') + ' emailed)\nTrip month: ' + (trip2 || 'not sure') +
+          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : ''),
+          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : 'chat was') + ' emailed)\nTrip month: ' + (trip2 || 'not sure') +
             '\nCountry: ' + COUNTRIES[country] + '\nTopics: ' + (topics.join(', ') || '-') + '\nMailerLite: ' + ml + '\nTime (UTC): ' + new Date().toISOString() +
             (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
         noted = true;
@@ -154,6 +155,7 @@ export default async function handler(req, res) {
   }
   if (b.kind === 'words') return sendWords(req, res, b, email, country, origin);
   if (b.kind === 'budget') return sendBudget(req, res, b, email, country, origin);
+  if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
   const items = (Array.isArray(b.items) ? b.items : []).slice(-10)
     .map(x => ({ q: String((x && x.q) || '').slice(0, 300), a: String((x && x.a) || '').slice(0, 4000), o: knownOffer(x && x.offer), g: guideOk(x && x.guide) }))
     .filter(x => x.q && x.a);
@@ -390,6 +392,96 @@ async function sendBudget(req, res, b, email, country, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_budget', country, ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me my checklist" on /blog/international-travel-checklist (kind: 'checklist', 3 Dec 2026, owner: readers may email
+// themselves what they made, D58). Only the destination, the flight date and the ids of ticked items come from the
+// request; every task, source and partner link comes from api/_checklist.js and this file. Limited per address like the
+// budget email (3 an hour), with a wide per-IP allowance.
+const CK_SW = 'ari---newsletter---checklist-email---dec-2026';
+const CK_OFFERS = {   // the page's partner offers (w135 OFFERS), with the email's own campaign tags
+  insurance: ['Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + CK_SW + '&utm_campaign=' + CK_SW + '&utm_source=26492686&utm_medium=Ambassador'],
+  esim: ['See eSIM plans for Japan', 'https://airalo.tpo.lu/Clb3c83S'],
+  transfer: ['Book a private airport transfer', 'https://tpo.lu/hPV4u7AE'],
+  tours: ['See tours and tickets in Japan', 'https://www.getyourguide.com/s/?q=japan&partner_id=D7IXONS&cmp=ps-checklist-email']};
+const CK_PER_EMAIL = 3, CK_PER_IP = 60;
+async function sendChecklist(req, res, b, email, origin) {
+  const d = String(b.d || ''), f = String(b.f || '');
+  if (!CK_DESTS[d]) return res.status(400).json({ ok: false, error: 'Please pick where you are going first.' });
+  const fly = /^\d{4}-\d{2}-\d{2}$/.test(f) ? new Date(f + 'T00:00:00Z') : null;
+  if (f && (!fly || isNaN(fly) || fly.getUTCFullYear() < 2025 || fly.getUTCFullYear() > 2035)) return res.status(400).json({ ok: false, error: 'Please check the flight date.' });
+  const ids = new Set(CK_ITEMS.map(i => i.id));
+  const done = new Set((Array.isArray(b.done) ? b.done : []).slice(0, 40).map(String).filter(k => ids.has(k)));
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('checklist-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_checklist_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this checklist to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('checklist-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const qs = '?d=' + d + (f ? '&f=' + f : '') + (done.size ? '&done=' + [...done].sort().join('.') : '');
+  const open = SITE + '/blog/international-travel-checklist' + qs + '&src=checklist_email#checklist';
+  const cal = f ? SITE + '/api/checklist-ics' + qs : '';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = x => x.getUTCDate() + ' ' + MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear();
+  const when = i => {
+    if (i.days === null) return 'During the trip';
+    if (fly) { const x = new Date(fly); x.setUTCDate(x.getUTCDate() - i.days); return i.days ? 'By ' + day(x) : 'Before you fly'; }
+    return i.days === 0 ? 'Before you fly' : i.days >= 14 ? Math.round(i.days / 7) + ' weeks before' : i.days + ' day' + (i.days > 1 ? 's' : '') + ' before';
+  };
+  const list = CK_ITEMS.filter(i => !i.dest || i.dest === d);
+  const left = list.filter(i => !done.has(i.id)).length;
+  const dest = d === 'japan' ? 'Japan' : 'your trip';
+  const head = 'Your trip checklist' + (d === 'japan' ? ' for Japan' : '');
+  const sub = (fly ? 'Flight on ' + day(fly) + ' · ' : '') + left + ' of ' + list.length + ' still to do';
+  const link = (u, t) => '<a href="' + esc(u) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(t) + '</a>';
+  const rows = CK_SECTIONS.map(sec => {
+    const its = list.filter(i => i.sec === sec); if (!its.length) return '';
+    return '<tr><td style="padding:14px 14px 4px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + esc(sec) + '</td></tr>' +
+      its.map(i => { const ok = done.has(i.id), o = i.p && CK_OFFERS[i.p];
+        return '<tr><td style="padding:10px 14px;border-top:1px solid #e3e8ec;' + (ok ? 'color:#8a93a6;' : 'color:#0f0f23;') + '">' +
+          '<div style="font-weight:bold;">' + (ok ? '&#9745; <s>' + esc(i.t) + '</s>' : '&#9744; ' + esc(i.t)) + '</div>' +
+          '<div style="font-size:12px;font-weight:bold;color:' + (ok ? '#8a93a6' : '#E94560') + ';margin:2px 0 4px;">' + (ok ? 'Done' : esc(when(i))) + '</div>' +
+          (ok ? '' : '<div style="font-size:14px;color:#3b4256;line-height:1.45;">' + esc(i.d) + '</div>' +
+            (i.src ? '<div style="font-size:12px;color:#8a93a6;margin-top:4px;">' + esc(i.src) + '</div>' : '') +
+            (o ? '<div style="margin-top:6px;">' + link(o[1], o[0]) + ' <span style="font-size:12px;color:#8a93a6;">(partner link)</span></div>' +
+              (i.p === 'insurance' ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') : '') +
+            (i.g ? '<div style="margin-top:6px;">' + link(SITE + i.g[1].replace('src=checklist', 'src=checklist_email'), i.g[0] + ' →') + '</div>' : '')) +
+          '</td></tr>'; }).join('');
+  }).join('');
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#9989;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(sub) + '</p>' +
+    '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open my checklist</a></p>' +
+    '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 ' + (cal ? '8' : '22') + 'px;">Tick things off as you go; your ticks are kept on that phone or computer.</p>' +
+    (cal ? '<p style="text-align:center;margin:0 0 22px;">' + link(cal, '📅 Add the dates to my calendar') + '</p>' : '') +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
+    (d === 'japan' ? askLine(SITE, 'checklist_email') : '') +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Rules change: check the official pages named above before you go. Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your checklist on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + sub + '\n\nOpen my checklist: ' + open + (cal ? '\nAdd the dates to my calendar: ' + cal : '') + '\n\n' +
+    CK_SECTIONS.map(sec => { const its = list.filter(i => i.sec === sec); return its.length ? sec.toUpperCase() + '\n' + its.map(i => (done.has(i.id) ? '[x] ' : '[ ] ') + i.t + ' (' + (done.has(i.id) ? 'done' : when(i)) + ')' +
+      (done.has(i.id) ? '' : '\n    ' + i.d + (i.src ? '\n    ' + i.src : '') + (i.p && CK_OFFERS[i.p] ? '\n    ' + CK_OFFERS[i.p][0] + ' (partner link): ' + CK_OFFERS[i.p][1] : '') + (i.g ? '\n    ' + i.g[0] + ': ' + SITE + i.g[1].replace('src=checklist', 'src=checklist_email') : ''))).join('\n') + '\n' : ''; }).filter(Boolean).join('\n') +
+    '\nRules change: check the official pages named above before you go.';
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head + (fly ? ' (flight ' + day(fly) + ')' : ''), html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] checklist only | ' + CK_DESTS[d] + ' | from the travel checklist',
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the travel checklist ("Email me my checklist")' +
+        '\nDestination: ' + CK_DESTS[d] + '\nFlight: ' + (f || 'not given') + '\nDone: ' + done.size + ' of ' + list.length + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_checklist_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_checklist', d, date: !!f, done: done.size, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_checklist', d, ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
