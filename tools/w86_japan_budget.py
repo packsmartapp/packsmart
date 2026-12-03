@@ -1362,6 +1362,7 @@ document.querySelector('.planner').addEventListener('click',function(e){var sb=e
  track(a==='add'||a==='inc'?'add':'remove',k);});
 function rrows(){var g=ppl0(),out=[],has={};CARDS.forEach(function(c){var st=state(c);if(!st.n||st.off||st.ppl||st.city)return;var k=c[1],per='',ttl=c[4];
   if(k.indexOf('h:')===0){has.stays=1;return;}
+  if(c[0]==='food')ttl='Food: '+c[4].charAt(0).toLowerCase()+c[4].slice(1);
   if(CK.indexOf(k)>=0){var Hh=hotelBy(),hn={budget:'Budget',mid:'Mid-range',upscale:'Upscale',luxury:'Luxury',own:'your own rate'}[$('hstyle').value]||'';ttl=c[4]+' hotel: '+st.n+' night'+(st.n>1?'s':'');st=Object.assign({},st,{label:S.rm+' room'+(S.rm>1?'s':'')+', '+hn+(Hh&&Hh.by&&Hh.by[k]?' ('+rng(Hh.by[k][0],Hh.by[k][1])+' a room a night)':''),chg:1});}
   else if(st.q&&st.pr&&st.n>1)per='('+rng(st.pr[0]/st.n,st.pr[1]/st.n)+' a '+st.unit+')';
   var right=st.q?'<div class="rq"><button type="button" data-act="'+(st.n>1?'dec':'rm')+'" data-k="'+k+'" aria-label="'+(st.n>1?'Fewer':'Remove')+'">'+(st.n>1?'−':'🗑')+'</button><b>'+st.n+'</b><button type="button" class="p" data-act="inc" data-k="'+k+'" aria-label="More">+</button></div>'
