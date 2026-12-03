@@ -476,17 +476,6 @@ button,input,select{font-family:inherit}
 .res .np{color:#ef4444}
 .res .rsum.total{margin:14px 12px 12px;padding:12px 14px}.res .rsum .soft{color:#8a93a6;font-size:.82rem}
 .res .rsum .gt span:last-child{color:#1e2433}
-.res .rsum.total.tk{background:#fffbeb;color:#1e2433;border:2px solid #fde68a;border-radius:20px;padding:18px 20px;margin:16px 12px 12px;display:block}
-.tk .tk-a{display:block;padding:0}
-.tk .tk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0}.tk .tk-lab{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;color:#92400e}
-.tk .seg{border:1.5px solid #fde68a;display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}.tk .seg button{border:0;background:none;border-radius:999px;min-width:36px;padding:5px 10px;font:inherit;font-weight:800;font-size:.95rem;color:#5a6378;cursor:pointer}.tk .seg button[aria-pressed=true]{background:#facc15;color:#1e2433}
-.tk .tk-big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:2.4rem;line-height:1.05;margin:10px 0 6px;color:#1e2433}.tk .tk-ab{font-size:1.25rem;font-weight:600;color:#92400e}
-.tk .tk-who{margin:0;color:#2b3242;font-size:1rem;line-height:1.45}
-.tk .tk-rg{margin:10px 0 0;color:#5a6378;font-size:.9rem;line-height:1.5}.tk .tk-rg b{color:#1e2433;white-space:nowrap}
-.tk .tk-np{margin:8px 0 0;color:#c0293f;font-size:.86rem;font-weight:700;line-height:1.45}
-.tk .tk-rate{margin:10px 0 0!important;color:#8a93a6;font-size:.74rem!important;font-weight:600!important}
-@media(min-width:760px){.tk .tk-big{font-size:2.8rem}.res .rsum.total.tk{padding:22px 26px}}
-@media(max-width:360px){.tk .tk-big{font-size:2.1rem}}
 .res .two{margin:0 12px 14px}.res .two>div{background:#fff;border:2px solid #f3f1ea;color:#1e2433}.res .two span{color:#5a6378}
 .res .ln{align-items:flex-start}.res .rsum.total{background:#fffbeb;border-color:#fde68a}.res .rsum .gt{flex-wrap:wrap}.res .ln .lt{overflow-wrap:anywhere}
 @media(max-width:560px){.res .ln{flex-wrap:wrap;gap:10px;padding:12px}.res .ln .li{width:44px;height:44px;padding:6px}.res .ln .l{flex:1 1 calc(100% - 60px)}
@@ -871,7 +860,7 @@ function src(name,url){reg({src:name,url:url});return '<small>'+esc(name)+', che
 var LICON=[[/Miyajima/,'torii','#ffe3ea'],[/Luggage/,'bag','#e6faf5'],[/ICOCA/,'ticket','#e6efff'],[/teamLab/,'dots','#efe9ff'],[/Universal/,'globe','#e6efff'],[/Shibuya Sky/,'sky','#efe9ff'],[/Skytree/,'tower','#e6efff'],[/Ghibli/,'leaf','#e6faf5'],[/Nara/,'deer','#fff3c4'],[/Fushimi/,'torii','#ffe3e3'],[/Disney|theme park|Theme park/,'castle','#fff3c4'],[/Sanrio/,'bow','#ffe3ea'],[/Zoo/,'panda','#e6f6ea'],[/^Flights/,'plane','#e6efff'],[/^Hotel/,'bag','#fff3c4'],[/^Food/,'coffee','#fff3c4'],
  [/Shinkansen|Rail Pass/,'train','#e6efff'],[/Private car/,'van','#ffe3e3'],[/taxi × 2|Fixed-fare/,'taxi','#fff3c4'],[/Limousine|bus/i,'bus','#e6faf5'],[/Airport|subway|Keikyu|Children/,'train','#e6efff'],
  [/Taxi/,'taxi','#fff3c4'],[/Rental car/,'car','#ffe3e3'],[/Departure tax/,'receipt','#f4faf8'],[/eSIM/,'phone','#e6efff'],[/insurance/,'health','#e6faf5'],[/Hokkaido/,'mount','#e6efff'],[/Fukuoka/,'lantern','#ffe3e3'],[/Nagasaki/,'train','#e6efff'],[/Beppu/,'onsen','#e6faf5'],[/Peace Memorial/,'crane','#e6efff'],[/Ghibli Park/,'leaf','#e6faf5'],[/LEGOLAND/,'castle','#fff3c4'],[/Nagoya Castle/,'castle2','#ffe3e3'],[/SCMAGLEV|Hida limited express|to and from Nagoya/,'train','#e6efff'],[/Shirakawa|Hida no Sato/,'gassho','#fff3c4'],[/Kenrokuen|Kanazawa buses/,'leaf','#e6faf5'],[/Jinya/,'castle2','#ffe3e3'],[/lift pass|Arch Pass|Area Tourist Pass/,'ticket','#e6efff'],[/Hakuba/,'mount','#e6efff'],[/yatai/,'lantern','#ffe3e3'],[/^Tokyo food/,'onigiri','#fff3c4'],[/^Kyoto food/,'sushi','#ffe3e3'],[/^Osaka food/,'coffee','#e6faf5'],[/^Hiroshima food/,'crane','#e6efff']];
-var NPL=[];function line(label,v,note){if(/class="np"/.test(v))NPL.push(String(label).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&'));var links='',m=note&&note.match(/<a class="bkl"[\s\S]*?<\/a>/g);if(m)m.forEach(function(a){note=note.replace(a,'');links+=a;});
+function line(label,v,note){var links='',m=note&&note.match(/<a class="bkl"[\s\S]*?<\/a>/g);if(m)m.forEach(function(a){note=note.replace(a,'');links+=a;});
  var t=String(label).replace(/<[^>]+>/g,''),ic=LICON.filter(function(x){return x[0].test(t);})[0]||['receipt','receipt','#f4faf8'];
  return '<div class="ln"><span class="li" style="background:'+ic[2]+'" aria-hidden="true">'+((window.__ICON||{})[ic[1]]||'')+'</span><div class="l"><b class="lt">'+label+'</b><div class="lp">'+v+'</div>'+(note||'')+'</div>'+(links?'<div class="lk">'+links+'</div>':'')+'</div>';}
 function bk(k,t){var l=LK[k];if(!l)return '';var off=l[2]==='official';if(off)return '';return '<a class="bkl" href="'+esc(l[1])+'" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-'+k+'" data-go="'+k+'">'+esc(t||'Check final price')+' →</a>';}
@@ -893,7 +882,7 @@ function calc(){
   var both=wi===wo,nexBoth=both&&wi.id==='nex',ci=cost(wi),co=nexBoth?{lo:0,hi:0}:cost(wo),l=ci.lo+co.lo,h=ci.hi+co.hi;if(l===h)sum+=l;else{lo+=l;hi+=h;}
   var what=nexBoth?'Narita Express round trip':both?wi.s+' × 2':wi.s+' in, '+wo.s+' out';
   return line('Airport transfers, both ways: '+esc(what)+(wi.car&&cars>1?' ('+cars+' cars)':''),l===h?y(l):y(l)+'–'+y(h),src(wi.src,wi.url)+(both?'':src(wo.src,wo.url))+(wi.id==='nex'&&!both?'<small>the Narita Express visitor ticket is a round trip</small>':'')+(wi.kl?kl(wi.kl,'air-'+wi.id.split('-')[0]):wi.q?gyg(wi.q,'air-'+wi.id.split('-')[0]):'')+bkCar);}
- NPL=[];var G={exp:'',fly:'',stay:'',rail:'',move:'',pre:''},NPH='<span class="np">not priced yet</span>';
+ var G={exp:'',fly:'',stay:'',rail:'',move:'',pre:''},NPH='<span class="np">not priced yet</span>';
  G.move+=airLine();
 var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jmWXAbkc',kansai:'https://klook.tpo.lu/YhvjP926'};
  if(S.lg&&LGL2[arr.value])G.move+=line('Luggage delivery, airport ⇄ hotel','<span class="np">not priced yet</span>','<small>priced per bag on the booking page</small>'+kl(LGL2[arr.value],'luggage'));
@@ -1003,14 +992,9 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   function grp(t,x){return x?'<div class="grp">'+t+'</div>'+x:'';}
   var all=G.exp+G.fly+G.stay+G.rail+G.move+G.pre,npn=(all.match(/class="np"/g)||[]).length;
   var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};
-  h='<div class="rhead ihead"><span class="rico" aria-hidden="true">'+(window.__ICON||{}).bag+'</span><div><h2>Your trip, itemised</h2><p>Check each price, then book. Booking links are partner links: we may earn a commission, at no cost to you.</p></div></div>'+grp('Things to do',G.exp)+grp('Flights, hotel and food',G.fly+G.stay)+grp('Getting around',G.rail+G.move)+grp('Before you go',G.pre)+(function(){var cc=CURS[CUR],rd=CUR==='USD'?100:1000,pp=Math.max(1,ppl),mid=Math.round((tlo+thi)/2/cc[1]/rd)*rd*cc[1],pmid=Math.round((tlo+thi)/2/pp/cc[1]/(rd/10))*(rd/10)*cc[1],rg=thi>tlo,nl=NPL.filter(function(x,i){return NPL.indexOf(x)===i;});
-    return '<div class="rsum total tk" id="total"><p class="printsum">'+esc(summary())+'</p>'+
-    '<div class="tk-a"><div class="tk-top"><span class="tk-lab">Estimated total</span><span class="seg" role="group" aria-label="Currency">'+[['JPY','¥'],['INR','₹'],['USD','$']].map(function(c){return '<button type="button" data-cur2="'+c[0]+'" aria-label="'+c[0]+'" aria-pressed="'+(CUR===c[0])+'">'+c[1]+'</button>';}).join('')+'</span></div>'+
-    '<p class="tk-big">'+(rg?'<span class="tk-ab">About </span>'+y(mid):tv)+'</p>'+
-    '<p class="tk-who">for '+ppl+' '+(ppl>1?'people':'person')+' and '+nights+' night'+(nights>1?'s':'')+(ppl>1?', so about <b>'+y(pmid)+'</b> each':'')+'</p>'+
-    (rg?'<p class="tk-rg">It could be anywhere from <b>'+y(tlo)+'</b> to <b>'+y(thi)+'</b>. It depends mostly on your hotels and dates.</p>':'')+
-    (nl.length?'<p class="tk-np">Not included yet: '+esc(nl.join(', '))+'.</p>':'')+
-    (CUR!=='JPY'?'<p class="tk-rate">Rates: about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</p>':'')+'</div></div>';})()
+  h='<div class="rhead ihead"><span class="rico" aria-hidden="true">'+(window.__ICON||{}).bag+'</span><div><h2>Your trip, itemised</h2><p>Check each price, then book. Booking links are partner links: we may earn a commission, at no cost to you.</p></div></div>'+grp('Things to do',G.exp)+grp('Flights, hotel and food',G.fly+G.stay)+grp('Getting around',G.rail+G.move)+grp('Before you go',G.pre)+'<div class="rsum total" id="total"><p class="printsum">'+esc(summary())+'</p><div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+ppl+' '+(ppl>1?'people':'person')+' · '+nights+' night'+(nights>1?'s':'')+'</span></div>'+
+    '<div><span>🙋 Per person</span><span>'+y(tlo/Math.max(1,ppl))+(thi>tlo?'–'+y(thi/Math.max(1,ppl)).replace(/^[¥$₹]/,''):'')+'</span></div>'+(npn?'<div class="soft"><span>Not priced yet</span><span>'+npn+' item'+(npn>1?'s':'')+'</span></div>':'')+
+    '<div class="gt"><span>Estimated total</span><span>'+tv+'</span></div>'+(CUR!=='JPY'?'<div class="soft"><span>Rates</span><span>about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</span></div>':'')+'</div>';
   if(%%TOURS%%)h+='<div class="grp">Prefer one booking?</div><div class="two"><div><span>A guided multi-day tour: hotels, trains and a guide arranged by the tour company. Flights are usually separate. Compare its price with your budget above.</span>'+go(ch||inf?'tours_family':'tours')+'</div></div>';
   document.getElementById('res').innerHTML=h;
   var cc=CURS[CUR];function k(n){n=n/cc[1];if(CUR==='INR'&&n>=99500)return (n/1e5).toFixed(n>=1e6?1:2).replace(/\.?0+$/,'')+'L';return n>=995000?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1000)+'K':Math.round(n).toLocaleString('en-US');}var tmid=Math.round((tlo+thi)/2/1000)*1000;document.getElementById('barv').textContent=(thi>tlo?'≈ ':'')+cc[0]+k(tmid);document.getElementById('barr').textContent=thi>tlo?cc[0]+k(tlo)+'–'+k(thi):'';document.getElementById('barv').setAttribute('data-full',tv);document.getElementById('barfull').textContent=(thi>tlo?'About ':'')+y(tmid);document.getElementById('tpp').textContent=ppl+' people · '+nights+' nights';document.getElementById('tper').textContent='about '+y(Math.round(tmid/Math.max(1,ppl)/100)*100)+' / person';
@@ -1408,7 +1392,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rsheet'
 function kidsUI(){var on=S.ch+S.in+S.tn>0;$('kidsw').setAttribute('aria-pressed',on);$('kidsl').textContent='With kids: '+(on?'ON':'OFF');}
 $('kidsw').addEventListener('click',function(){var on=S.ch+S.in+S.tn>0;if(on){setS('ch',0);setS('in',0);setS('tn',0);}else{setS('ch',2);}setS('rm',Math.max(1,Math.ceil((S.ad+S.tn+S.ch)/2)));track('kids',on?'off':'on');calc();});
 function curBtns(){$('cur').innerHTML=[['JPY','JPY ¥'],['INR','INR ₹'],['USD','USD $']].map(function(c){return '<button type="button" role="radio" data-cur="'+c[0]+'" aria-label="'+c[0]+'" aria-checked="'+(CUR===c[0])+'"><span class="cc">'+c[0]+' </span>'+c[1].slice(4)+'</button>';}).join('');}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-cur2]');if(!b)return;CUR=b.getAttribute('data-cur2');curBtns();track('currency',CUR+'_total');styleUI();calc();});
 $('cur').addEventListener('click',function(e){var b=e.target.closest('[data-cur]');if(!b)return;CUR=b.getAttribute('data-cur');curBtns();track('currency',CUR);styleUI();});
 $('reset').addEventListener('click',function(){track('reset');location.href=location.pathname;});
 var tt=null;document.addEventListener('click',function(e){if(e.target.closest('.step,select')){clearTimeout(tt);tt=setTimeout(function(){track('change');},1500);}});
