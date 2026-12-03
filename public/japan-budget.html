@@ -207,6 +207,7 @@ button,input,select{font-family:inherit}
 .rrow .rs{font-size:.74rem;color:#8a93a6;font-weight:700}
 .rq{display:flex;align-items:center;gap:6px;border:2px solid #fde68a;background:#fffbeb;border-radius:16px;padding:4px;flex:0 0 auto}
 .rq button{width:36px;height:36px;border:0;border-radius:11px;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;background:#fff;color:#ef4444}.rq button.p{background:#34d399;color:#1e2433}.rq b{min-width:22px;text-align:center;font-family:'Fredoka',sans-serif;font-size:1.05rem}
+.rrow.rmiss{background:#fffdf7;border-style:dashed;box-shadow:none}.rrow.rmiss h3{color:#5a6378}.rrow.rmiss .ri{opacity:.75}.rch.radd{background:#E94560;border-color:#E94560;color:#fff}
 .rch{flex:0 0 auto;font:inherit;font-weight:800;font-size:.8rem;border:2px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:12px;padding:8px 10px;cursor:pointer}
 .rfoot{border-top:4px solid #fde68a;background:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}.rfoot>*{max-width:728px;margin-left:auto;margin-right:auto}
 .rsum{background:#fffbeb;border:2px solid #fde68a;border-radius:18px;padding:12px 14px}.rsum div{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.9rem;padding:3px 0}
@@ -227,7 +228,6 @@ button,input,select{font-family:inherit}
 .res .rsum.total{margin:14px 12px 12px;padding:12px 14px}.res .rsum .soft{color:#8a93a6;font-size:.82rem}
 .res .rsum .gt span:last-child{color:#1e2433}
 .rsum .tnote{margin:4px 0 8px;font-size:.82rem;line-height:1.45;color:#8a93a6;font-weight:600;text-align:right}.rsum .tnote b{color:#5a6378;white-space:nowrap}
-.rsum .tmiss{margin:10px 0 0;padding-top:10px;border-top:1px dashed #fde68a;font-size:.86rem;font-weight:700;color:#5a6378;line-height:1.6}.rsum .tmiss a{color:#0a8f78;text-decoration:underline;text-underline-offset:2px}
 .res .two{margin:0 12px 14px}.res .two>div{background:#fff;border:2px solid #f3f1ea;color:#1e2433}.res .two span{color:#5a6378}
 .res .ln{align-items:flex-start}.res .rsum.total{background:#fffbeb;border-color:#fde68a}.res .rsum .gt{flex-wrap:wrap}.res .ln .lt{overflow-wrap:anywhere}
 @media(max-width:560px){.res .ln{flex-wrap:wrap;gap:10px;padding:12px}.res .ln .li{width:44px;height:44px;padding:6px}.res .ln .l{flex:1 1 calc(100% - 60px)}
@@ -1115,10 +1115,11 @@ function rrows(){var g=ppl0(),out=[],has={};CARDS.forEach(function(c){var st=sta
    :(['sanrio','zoo','jr','es','ins','tl','bl','hp','kn','fh','pv','su','sm','wf','lg','ic','sk','tr','gh','np','fi','mj','ns','bp','pk','yt','ftk','fky','fos','fhi','sg','kr','jy','hn','ha','th','gp','lj','nc','mg'].indexOf(k)>=0)?'<div class="rq"><button type="button" data-act="rm" data-k="'+k+'" aria-label="Remove">🗑</button><b>1</b></div>'
    :st.fixed?'':'<button type="button" class="rch" data-tabgo="'+c[0]+'">Change</button>';
   has[c[0]]=1;out.push('<div class="rrow"><span class="ri" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</span><div class="rt"><h3>'+esc(c[4])+'</h3><div class="rp">'+(st.pr?rng(st.pr[0],st.pr[1]):'<small style="margin:0">'+esc(st.note||'not priced yet')+'</small>')+(per?'<small>'+per+'</small>':'')+'</div><div class="rs">'+esc(st.label||'')+'</div></div>'+right+'</div>');});
- $('rlist').innerHTML=out.join('');
+ var MS={fun:['#fef3c7','Theme parks, sights and tickets'],tour:['#e0f2fe','Day trips, a private car with a driver, food tours'],car:['#fce7f3','A car you drive yourself']};
+ $('rlist').innerHTML=out.join('')+['fun','tour','car'].filter(function(t){return !has[t];}).map(function(t){var x=TABS.filter(function(z){return z[0]===t;})[0];return '<div class="rrow rmiss"><span class="ri" style="background:'+MS[t][0]+'" aria-hidden="true">'+(ICON[TICO[t]]||'')+'</span><div class="rt"><h3>'+esc(x[2])+'</h3><div class="rp"><small style="margin:0">Not in your trip yet</small></div><div class="rs">'+esc(MS[t][1])+'</div></div><button type="button" class="rch radd" data-tabgo="'+t+'">+ Add</button></div>';}).join('');
  var pp=g.ad+g.ch+g.inf,nn=nsum();
  $('rsum').innerHTML='<div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+pp+' people · '+nn+' nights</span></div>'+
-  '<div><span>🧳 In your trip</span><span>'+out.length+' items</span></div><div class="gt"><span>Estimated total</span><span>'+(TOT&&TOT.hi>TOT.lo?'About '+abt((TOT.lo+TOT.hi)/2):esc($('barv').getAttribute('data-full')||$('barv').textContent))+'</span></div>'+(TOT&&TOT.hi>TOT.lo?'<p class="tnote">Likely between <b>'+esc($('barv').getAttribute('data-full')||'')+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'')+(function(){var miss=['fun','tour','car'].filter(function(t){return !has[t];});return miss.length?'<p class="tmiss">Not in your trip yet: '+miss.map(function(t){var x=TABS.filter(function(z){return z[0]===t;})[0];return '<a href="#mtabs" data-tabgo="'+t+'">'+esc(x[2])+'</a>';}).join(' · ')+'</p>':'';})();}
+  '<div><span>🧳 In your trip</span><span>'+out.length+' items</span></div><div class="gt"><span>Estimated total</span><span>'+(TOT&&TOT.hi>TOT.lo?'About '+abt((TOT.lo+TOT.hi)/2):esc($('barv').getAttribute('data-full')||$('barv').textContent))+'</span></div>'+(TOT&&TOT.hi>TOT.lo?'<p class="tnote">Likely between <b>'+esc($('barv').getAttribute('data-full')||'')+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'');}
 function openReview(){TAB='review';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});track('review','open');}
 function closeReview(){$('rsheet').hidden=true;document.body.style.overflow='';}
 function introShow(on){var o=$('introov');o.hidden=!on;document.documentElement.classList.toggle('ilock',on);if(on)setTimeout(function(){o.querySelector('.igot').focus();},50);}
