@@ -42,6 +42,17 @@ function waitFor(key, max) {   // minutes until this key may send again, or 0 (a
   if (list.length >= max) { hits.set(key, list); return Math.max(1, Math.ceil((list[0] + WINDOW_MS - now) / 60000)); }
   list.push(now); hits.set(key, list); return 0;
 }
+// 3 Dec 2026: Hostinger sometimes closes the connection before taking an email (ECONNECTION, seen after a burst of
+// sends); the reader's own email is tried once more on a fresh connection after a short pause before we give up.
+const SMTP = () => nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
+async function sendOnce(t, mail) {
+  try { return { t, info: await t.sendMail(mail) }; } catch (e) {
+    if (!/^(ECONNECTION|ETIMEDOUT|ESOCKET|EDNS)$/.test(String(e && e.code)) && !(e && e.responseCode >= 400 && e.responseCode < 500)) throw e;
+    console.log(JSON.stringify({ ev: 'smtp_retry', code: e && e.code, smtp: e && e.responseCode }));
+    await new Promise(r => setTimeout(r, 2000));
+    const t2 = SMTP(); return { t: t2, info: await t2.sendMail(mail) };
+  }
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LIVE = 'https://www.packsmartapp.com';
 // Links in the email go to the live site, except for an email sent from a Vercel preview of this project: those link back
@@ -365,16 +376,15 @@ async function sendBudget(req, res, b, email, country, origin) {
     '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/japan?src=budget_email#ask';
   let step = 'connect';
   try {
-    const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
     step = 'traveller';
-    await t.sendMail({ from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: 'Your Japan trip budget: ' + total, html, text });
-    step = 'copy';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: 'Your Japan trip budget: ' + total, html, text });
+    step = 'copy';   // the reader's email is out: a failed copy to hello@ is logged, never shown to the reader as a failure
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
       subject: '[Packy signup] budget only | Japan | from the budget calculator',
       text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the budget calculator ("Email it to me")' +
         '\nTrip: ' + trip + '\nEstimate: ' + total + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
-    });
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_budget_copy', ok: false, code: e && e.code })));
     console.log(JSON.stringify({ ev: 'email_budget', country, tips, ok: true }));
     return res.status(200).json({ ok: true });
   } catch (e) {
