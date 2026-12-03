@@ -840,7 +840,7 @@ var TABS=[['trav','👨‍👩‍👧‍👦','Travelers','Who is going, and you
  ['car','🚗','Self-drive','A car you drive yourself, anywhere in Japan. Pick one to add it; the price is per car.'],
  ['pre','🧳','Essentials','eSIM, insurance and the departure tax.'],
  ['review','🧾','Review','Your whole trip. Change anything here or in the tabs above.'],
- ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.']],TAB='trav',FIL='';
+ ['book','🛒','Book','Check today\'s price and book each piece, or share and keep your budget.','Your trip, ready to book']],TAB='trav',FIL='';
 var FILS=[['kid','🧸','Kid-Friendly'],['rail','🚄','JR Pass / Rail'],['nocar','🚶','No Car Needed'],['budget','🪙','Budget Pick']];
 var SEAS=[['sure','Not sure yet','the full range'],['quiet','Quiet season','Jan–Feb, June, early Dec'],['regular','Regular','most other weeks'],['peak','Peak season','cherry blossom, Golden Week, Obon, autumn leaves, New Year']];
 var HBASE=JSON.parse(JSON.stringify(D.hotelStyles));
@@ -1038,7 +1038,7 @@ function state(c){var k=c[1],g=ppl0();
 function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0],g=ppl0();if(cur[0]!==TAB)TAB=cur[0];if((TAB==='stays'||TAB==='food')&&!INSUI){INSUI=1;try{styleUI();}finally{INSUI=0;}}
  $('mtabs').innerHTML=TABS.map(function(t){var v=tabSum(t[0]);return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===TAB)+'">'+ico(TICO[t[0]],'ti')+t[2]+(v?' <i class="tp">'+v+'</i>':'')+'</button>';}).join('');
  stepUI();trayH();
- $('memo').innerHTML=ico(TICO[cur[0]],'hi');$('mtitle').textContent=cur[2];$('msub').textContent=cur[3]+' Prices are for your group.';
+ $('memo').innerHTML=ico(TICO[cur[0]],'hi');$('mtitle').textContent=cur[4]||cur[2];$('msub').textContent=cur[3]+' Prices are for your group.';
  $('fchips').innerHTML='<button type="button" data-fil="" aria-pressed="'+(!FIL)+'" class="all">All options</button>'+FILS.map(function(f){return '<button type="button" data-fil="'+f[0]+'" aria-pressed="'+(FIL===f[0])+'"><span aria-hidden="true">'+f[1]+'</span> '+f[2]+'</button>';}).join('');
  if(typeof trayBtn==='function')trayBtn();if(typeof drUI==='function')drUI();var frx=$('from').value,flyX=OTHER||(frx&&FLYC.indexOf(frx)<0);[].forEach.call(document.querySelectorAll('.extra'),function(x){x.hidden=x.getAttribute('data-tab')!==TAB||(TAB==='flight'&&!flyX);});var isR=TAB==='review',isB=TAB==='book';if(isB)carBox();$('rpanel').hidden=!isR;$('bpanel').hidden=!isB;document.querySelector('.filters').hidden=true;FIL='';if(isR)rrows();
  var list=(TAB==='review'||TAB==='book')?[]:CARDS.filter(function(c){return c[0]===TAB&&!state(c).hide&&(!FIL||c[7].indexOf(FIL)>=0);});var pp0=g.ad+g.ch+g.inf,nn0=nsum(),fr0=$('from').value,FSN={budget:'Konbini & casual',mid:'Cafés & izakaya',treat:'Treat yourself',own:'Your food figure'};
