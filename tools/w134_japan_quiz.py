@@ -45,6 +45,40 @@ QUESTIONS = {
         "source": "Source: JNTO (Japan National Tourism Organization), food etiquette, manners and rail travel pages, "
                   "checked 2 December 2026.",
         "more": ("/blog/japan-etiquette", "Read our Japanese etiquette guide"),
+        "lead": "Not quite. The no-no is: ",
+    },
+    "sumimasen": {
+        "q": "&ldquo;Sumimasen&rdquo; is a handy Japanese word. What can it mean?",
+        "note": "docs/research/etiquette-sources.md (section 1, Words)",
+        "answers": [
+            ("a", "Sorry", False, "That&rsquo;s one meaning, but not the only one."),
+            ("b", "Excuse me", False, "That&rsquo;s one meaning, but not the only one."),
+            ("c", "Thank you", False, "That&rsquo;s one meaning, but not the only one."),
+            ("d", "All three", True,
+             "Right. Japan&rsquo;s tourism organization says &ldquo;sumimasen&rdquo;, which usually means "
+             "&lsquo;sorry&rsquo;, &ldquo;can also be used as &lsquo;excuse me&rsquo; and even &lsquo;thank you&rsquo; "
+             "depending on the context&rdquo;. For a more direct thanks, use &ldquo;arigato gozaimasu&rdquo;."),
+        ],
+        "source": "Source: JNTO (Japan National Tourism Organization), manners pages, checked 2 December 2026.",
+        "more": ("/blog/japan-etiquette", "Read our Japanese etiquette guide"),
+        "lead": "Not quite. The answer is: ",
+    },
+    "pour": {
+        "q": "Dinner with Japanese friends, and your glass is empty. What&rsquo;s the polite move?",
+        "note": "docs/research/etiquette-sources.md (section 4, Pouring)",
+        "answers": [
+            ("a", "Top up your own glass", False,
+             "That&rsquo;s not the done thing at a Japanese table."),
+            ("b", "Pour for the others, and let them pour for you", True,
+             "Right. &ldquo;Pour for others but don&rsquo;t pour for yourself&mdash;let someone else do it for you.&rdquo; "
+             "When someone fills your glass, &ldquo;hold and slightly tilt your glass&rdquo;."),
+            ("c", "Leave it empty so nobody fills it", False,
+             "It works the other way round: &ldquo;An empty glass is a glass that needs refilling, so if you&rsquo;re "
+             "not looking for refills, just leave your glass full.&rdquo;"),
+        ],
+        "source": "Source: JNTO (Japan National Tourism Organization), food etiquette page, checked 2 December 2026.",
+        "more": ("/blog/japan-etiquette", "Read our Japanese etiquette guide"),
+        "lead": "Not quite. The polite move: ",
     },
 }
 
@@ -68,7 +102,7 @@ if i_hero < 0 or i_foot < 0 or i_foot < i_hero:
 head, tail = about[:i_hero], about[i_foot:]
 
 TITLE = "Japan Quiz: How Well Do You Know Japan? | PackSmart"
-DESC = "A one-question Japan travel quiz from Packy and Fuku, with the answer in the official source's own words."
+DESC = "A quick Japan travel quiz from Packy and Fuku, with the answer in the official source's own words."
 
 
 def swap(s, rx, new, what):
@@ -114,7 +148,7 @@ if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
 head = head.replace("</head>", CSS + "</head>", 1)
 
-data = {k: {"q": q["q"], "a": [[a[0], a[1], a[2], a[3]] for a in q["answers"]], "s": q["source"], "m": list(q["more"])}
+data = {k: {"q": q["q"], "a": [[a[0], a[1], a[2], a[3]] for a in q["answers"]], "s": q["source"], "m": list(q["more"]), "l": q["lead"]}
         for k, q in QUESTIONS.items()}
 first = next(iter(QUESTIONS))
 body = """<main class="qz">
@@ -134,7 +168,7 @@ function pick(key,fromEmail){var hit=null;[].forEach.call(box.children,function(
   if(a[2]){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="m">&#10003;</span>');}
   if(a[0]===key){hit=a;if(!a[2]){b.classList.add('no');b.insertAdjacentHTML('beforeend','<span class="m">&#10007;</span>');}}});
  if(!hit)return;var right=q.a.filter(function(x){return x[2];})[0];
- $('qzv').innerHTML=hit[2]?'You got it! &#127881;':'Not quite. The no-no is: '+right[1].toLowerCase()+'.';
+ $('qzv').innerHTML=hit[2]?'You got it! &#127881;':q.l+right[1].charAt(0).toLowerCase()+right[1].slice(1)+'.';
  $('qzt').innerHTML=hit[2]?hit[3]:hit[3]+' '+right[3].replace(/^Right\\. /,'');$('qzs').innerHTML=q.s;$('qzx').classList.add('on');
  try{if(typeof gtag==='function')gtag('event','quiz_answer',{q:k,a:key,right:hit[2]?'yes':'no',src:src,from:fromEmail?'email':'page'});}catch(e){}}
 box.addEventListener('click',function(e){var b=e.target.closest('.qz-a');if(b&&!b.disabled)pick(b.getAttribute('data-a'),false);});
