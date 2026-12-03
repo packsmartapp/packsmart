@@ -634,7 +634,7 @@ GOTEMBA = """<h2 id="gotemba">Gotemba Premium Outlets</h2>
 <li><strong>Cash:</strong> Seven Bank ATMs (&ldquo;International cards are acceptable&rdquo;) in the West Zone 7-Eleven, in the East Zone near Swarovski and in Hill Side; currency exchange machines, one in front of the Gotemba Official Tourist Information desk in the East Zone Food Bazaar.</li>
 <li><strong>Services:</strong> an Information Center in the West Zone and a Welcome Center by the Hill Side bus rotary; free Wi-Fi (&ldquo;PO Wi-Fi&rdquo;) in all areas; coin lockers (West Zone next to Gap, Hill Side near Tully&rsquo;s), including extra large; taxis from the West Zone and Hill Side bus terminals; and free telephone interpreting in English and other languages at any store.</li>
 </ul>
-""" + sources(["outlets"]) + "\n" + ar_row("arigato-mt-fuji-gotemba", "Food tours in Gotemba", [("Zen experience and local food (daytime, weekdays)", "gotemba-zen-tour"), ("Izakaya hopping (evening, Mondays and Tuesdays)", "gotemba-izakaya-tour")])
+""" + sources(["outlets"]) + "\n" + ar_box("arigato-mt-fuji-gotemba", "Food tours in Gotemba", [("gotemba-zen-tour", "/images/gotemba-fuji-view-800.webp", "Snow-capped Mt Fuji above the houses of Gotemba", "Zen experience and local food", "Daytime, weekdays, with a local guide"), ("gotemba-izakaya-tour", "/images/gotemba-izakaya-toast-800.webp", "Glasses raised in a toast at an izakaya table, hands only", "Izakaya hopping", "Evening, Mondays and Tuesdays, with a local guide")])
 
 TO_GOTEMBA = """<h2 id="to-gotemba">Getting to Gotemba</h2>
 <h3>Direct buses to the outlets</h3>
@@ -861,14 +861,14 @@ BODY = "\n\n".join([
     GYG_BOX,
     GYG_PICKS_ROW,
     # a photo box (owner, 2 Dec 2026, "do 3"): the wine day trip with a vineyard photo from the partner's kit (no people),
-    # the Fujinomiya day trip with our own drawing of Mt Fuji until the partner sends a photo of that tour; swap it then
+    # the Fujinomiya day trip with the partner's photo of Fujisan Hongu Sengen Taisha (3 Dec 2026; was our own drawing)
     ar_box("arigato-mt-fuji-day-trip", "Guided food day trips from Tokyo", [
-        ("mt-fuji-food-tour", "/images/mt-fuji-drawn-800.webp", "A drawing of Mt Fuji with its snow cap over a lake",
+        ("mt-fuji-food-tour", "/images/fujinomiya-sengen-fuji-800.webp", "The red torii and stone marker of Fujisan Hongu Sengen Taisha in Fujinomiya, with Mt Fuji behind",
          "Fujinomiya food day trip", "A full day by bullet train with a local guide; meets near Tokyo Station"),
         ("wine-country-day-tour", "/images/yamanashi-koshu-vineyard-800.webp",
          "Koshu grape vines on overhead trellises in a Yamanashi vineyard, under a sign that reads Koshu",
          "Yamanashi wine country day trip", "A premium full day with a local guide; meets in Shibuya")],
-        credit="Vineyard photo: Arigato Travel. Mt Fuji drawing: PackSmart."),
+        credit="Photos: Arigato Travel."),
     BUS,
     TRAIN,
     FUJIQ,
