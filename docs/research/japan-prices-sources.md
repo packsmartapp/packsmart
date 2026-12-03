@@ -3,6 +3,10 @@
 Approximate prices a first-time visitor asks about, from official pages only (operators, airports, JNTO, city governments, the attraction's own site). All checked 24 Nov 2026. Packy should say "about ¥X" with the checked date and link the page, because fares change. Adult fares unless noted; "child" is usually ages 6–11.
 
 ## Airport to city: Narita
+- Cheapest way from Narita to central Tokyo, in short: of the options in these notes, the Keisei Access Express
+  (no reserved-seat charge) is the cheapest train, about 1,290 yen to Asakusa (Keisei, "50min. / ￥1,290");
+  the Skyliner is faster but costs about 2,580 yen to Ueno; the limousine bus is 3,100 yen or more. (Sources:
+  Keisei and Airport Limousine Bus, as below, checked 24 Nov 2026)
 
 - Keisei Skyliner, Keisei-Ueno/Nippori to Narita Airport T1/T2: fare "[IC] Adult ¥1,267／Child ¥633", "[Magnetic] Adult ¥1,280／Child ¥640" plus "Skyliner fare Adult ¥1,300／Child ¥650" (one-way; "All Skyliner seating is reserved"). So about ¥2,580 by paper ticket (¥2,567 by IC). Boarding without a Skyliner ticket adds "300 yen for adults and 150 yen for children". Source: https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php, checked 24 Nov 2026.
   - Conflict: Keisei's "For Sightseeing" pages still give older totals, e.g. Ueno "41min. / ￥2,470" and "2,465 yen (ticket 1,235 yen + Skyliner ticket 1,230 yen)" with IC; Tokyo Station ¥2,630, Akihabara ¥2,630, Shibuya ¥2,670 (Skyliner plus JR). Source: https://www.keisei.co.jp/keisei/tetudou/skyliner/us/directions/ueno.php (and tokyo.php, akihabara.php, shibuya.php), checked 24 Nov 2026. Use the purchase page; treat these as out of date.
@@ -57,6 +61,11 @@ Approximate prices a first-time visitor asks about, from official pages only (op
 - JR West "SANYO-SHINKANSEN One-way Ticket" (discounted, foreign visitors only, bought abroad as an exchange order; ordinary car reserved or non-reserved): Osaka City to Okayama/Kurashiki 5,100 YEN, Hiroshima City 7,900 YEN, Kokura/Hakata 10,900 YEN; Hiroshima City to Hakata 6,300 YEN (child half). Source: https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/, checked 24 Nov 2026.
 
 ## Rail passes
+- Has the Japan Rail Pass price gone up, in short: the official price page, read again on 3 Dec 2026, lists the
+  same prices as below (Ordinary 7-day 50,000 yen, 14-day 80,000, 21-day 100,000; children half) and states no
+  2026 price change; check the official JAPAN RAIL PASS site for the current price before buying. Whether it is
+  worth it depends on how far you travel: compare the single fares in the Shinkansen section. (Source: JAPAN RAIL
+  PASS official site, Prices of Exchange Orders, https://japanrailpass.net/en/purchase/price/ , read 3 Dec 2026)
 
 - JAPAN RAIL PASS, bought online (exchange orders): Ordinary 7-day 50,000 YEN (child 25,000), 14-day 80,000 (40,000), 21-day 100,000 (50,000); Green 7-day 70,000 (35,000), 14-day 110,000 (55,000), 21-day 140,000 (70,000). Bought at an overseas agency: Ordinary 53,000 / 84,000 / 105,000; Green 74,000 / 116,000 / 147,000 (child 27,000 / 42,000 / 53,000 and 37,000 / 58,000 / 74,000). Nozomi and Mizuho are not covered without the extra ticket above. "Prices are subject to change." Source: https://japanrailpass.net/en/purchase/price/, checked 24 Nov 2026.
 - JR Hokkaido Sapporo-Noboribetsu Area Pass (4 days): pre-purchase ￥10,000 (child ￥5,000), at station ￥11,000 (￥5,500). Source: https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html, checked 24 Nov 2026.

@@ -5844,6 +5844,373 @@ export default [
 ]
 },
 {
+"t": "japan everyday > Everyday Japan: official sources (for Packy)",
+"x": "How this note was made: written 3 Dec 2026 for Packy's answers to everyday traveller questions (coins, price tags,\nshopping bags, the tax refund at the airport, taxis and ride-hailing apps, cycling fines, low-cost airline bags,\ninternet cafes, hostel rules, hotel amenities, clinics and drugstores at Narita and Haneda, winter clothes and food in\nSapporo, and a few customs visitors notice). Every fact below was read on 3 Dec 2026 from an official or primary page:\nthe Ministry of Finance (the total price display page and the coin law on e-Gov), the National Tax Agency (NTA: Tax Answer\npages and its special site on the planned food tax cut), Japan Customs (tax refund pages), the Ministry of the\nEnvironment (the plastic shopping bag charge and the Plastic Resource Circulation Act site), a Ministry of Economy,\nTrade and Industry slide deck hosted by the Consumer Affairs Agency, the Ministry of Land, Infrastructure, Transport\nand Tourism (MLIT) and its Kanto and Hokkaido transport bureaus, the Japan Tourism Agency (JTA), the National Police\nAgency (NPA: its bicycle rulebook and its Q&A on audible traffic signals), the Tokyo Metropolitan Police Department,\nHimeji City, JNTO (japan.travel), GO TOKYO (the Tokyo Convention & Visitors Bureau's dining guide), Narita\nInternational Airport, Haneda Airport (Japan Airport Terminal), Spring Japan (its own site) and the Sapporo Tourist\nAssociation (sapporo.travel). Japanese pages are translated faithfully and marked \"translated\". Several hosts could not\nbe read (Peach, Jetstar Japan, METI's own site, Kansai Airport); see the last section. Already covered elsewhere and\nonly pointed to here: what \"sumimasen\" means and the 1 November 2026 tax refund method in general\n(`etiquette-sources.md`); Haneda to Narita by train and shuttle (`haneda-sources.md`); bringing medicines and the\nImport Confirmation (`japan-customs-medicines-sources.md`); JNTO's medical guide and the Japan Visitor Hotline\n(`japan-health-sources.md`).",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- 1-yen and 5-yen coins, in short: they are ordinary legal money; by law coins are legal tender only up to 20 of each\n  (\"up to twenty times the face value\"), so a shop does not have to take a big handful of the same coin in one\n  payment. Shrine offering boxes take coins (see `etiquette-sources.md`). (Source: Act on Currency Units and Coin\n  Issuance, Article 7, on e-Gov)\n- Are prices in Japan tax-included, in short: yes, by law. Since April 2004 (and again since April 2021, after a\n  tax-excluded exception ended) shops and restaurants that show a price to consumers must show the total including\n  consumption tax, on price tags, shelves, menus, flyers and online. The rate is 10%, and 8% for food and non-alcoholic\n  beverages bought to take away; eating in at a restaurant and alcohol are 10%. (Sources: NTA No.6902,\n  No.6303, No.6102; Ministry of Finance)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Food tax cut 2027, in short: the NTA says the consumption tax on food and beverages \"will be lowered\"\n  for two years, 1 April 2027 to 31 March 2029, to 1%, if the bill passes the Diet; alcohol and eating out are not\n  food sales for this rate. (Source: NTA special site and leaflet, September 2026)\n- Do foreigners pay more, in short: no national rule sets prices by nationality. Some places charge non-residents more\n  than local residents: since 1 March 2026 Himeji Castle charges adults \"2,500円\" and Himeji residents \"1,000円\", no charge\n  under 18. The Japan Tourism Agency describes such \"dual pricing\" as a facility's own choice and is still studying a\n  guideline. (Sources: Himeji City; Japan Tourism Agency, Commissioner's press conference, 18 March 2026)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Tax refund on Visit Japan Web instead of a kiosk, in short: yes, at Narita, Haneda, Kansai, Chubu Centrair,\n  Fukuoka, New Chitose and Naha airports; set up Visit Japan Web first, connect to the customs Wi-Fi in the\n  international departure lobby before security, and use the kiosk if it does not work. (Source: Japan Customs)\n- Can I use Uber in Japan, in short: yes, as a taxi app. JNTO lists S.RIDE, Uber, DiDi and GO as taxi apps with an\n  English service. Private-car rides exist only as \"Japan-model ride share\", run under taxi companies in set areas and\n  hours when taxis are short. (Sources: JNTO \"Taxis\"; MLIT Hokkaido and Kanto transport bureaus)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Cycling fines (blue ticket), in short: since 1 April 2026 riders aged 16 and over can get a \"blue ticket\" fine;\n  holding a phone to talk or look at the screen while cycling is a 12,000 yen fine, the highest bicycle fine; riding\n  on the right side (against traffic) is 6,000 yen. Police usually warn first and ticket \"malicious or dangerous\"\n  violations. Helmets are an effort duty, not fined. (Source: NPA bicycle rulebook)\n- Low-cost airline bags, in short: Spring Japan domestic flights allow \"1 personal item + 1 bag\", \"Up to 7 kg\" in total,\n  within 115 cm and 56 x 36 x 23 cm; duty-free shopping counts toward the 7 kg; anything over is checked at a fee.\n  Peach and Jetstar Japan pages could not be read: check the airline's own baggage page. (Source: Spring Japan)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Shopping bags, in short: since 1 July 2020 every shop in Japan must charge for plastic shopping bags (a nationwide\n  rule under the Containers and Packaging Recycling Act ordinance); bring your own bag. (Sources: Ministry of the\n  Environment; METI slide deck on the Consumer Affairs Agency site)\n- Hotel toothbrush and amenities, in short: since the Plastic Resource Circulation Act, hotels and ryokan must cut the\n  complimentary plastic toothbrushes, combs, razors, hairbrushes and shower caps they hand out; some keep them at the front desk\n  or a self-serve corner instead of in the room, or charge for them. Whether you may take them home is the hotel's\n  rule. (Source: Ministry of the Environment, Plastic Resource Circulation site)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Sleeping in an internet cafe or manga cafe, in short: JNTO says \"24-hour manga cafes provide a private space to relax\n  or nap until the first train leaves\". In Tokyo the law makes internet cafes check ID: show your passport.\n  (Sources: JNTO \"Entertainment and Nightlife\"; Tokyo Metropolitan Police Department)\n- Hostel curfew, in short: JNTO: \"Be aware that some hostels have curfews.\" Ask your hostel. (Source: JNTO)\n- Pharmacy or clinic at Narita, in short: yes, several drugstores before security (Terminal 1 B1F and 4F, Terminal 2\n  2F, Terminal 3 2F) and the Narita International Airport Clinic, Terminal 1 Central Building B1F, 09:00-17:00 every\n  day. (Source: Narita International Airport)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Feeling sick at Haneda, in short: on arrival from abroad, tell the quarantine counter and hand in the health\n  questionnaire if your flight gave one; Haneda has a clinic in each terminal (Terminal 3 1F Entrance Plaza, 9:00-23:00)\n  and drugstores. (Source: Haneda Airport)\n- Medical certificate at the airport, in short: Narita's Clinic 2 (Terminal 2 B1F, Friday to Sunday) issues medical\n  certificates and prescriptions after an online consultation, \"may not be issued in some cases\". (Source: Narita\n  International Airport)\n- What to wear in Sapporo in winter, in short: non-slip snow boots, a down jacket or long warm coat, warm inner layers,\n  windproof trousers, scarf, gloves and a knitted hat; heated buildings, so layers that come off easily. Walk on ice with\n  small steps and the whole sole down. Ski areas rent equipment with lessons. (Source: Sapporo Tourist Association)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- What to eat in Sapporo, in short: Genghis Khan (jingisukan, grilled lamb or mutton), soup curry, miso ramen (\"Sapporo\n  is said to be the birthplace of miso ramen\"), sushi and seafood rice bowls (Nijo Fish Market), and a \"shime parfait\"\n  to end an evening out. (Source: Sapporo Tourist Association)\n- Crossings that chirp or play birdsong, in short: the bird sounds (\"piyo piyo\" and \"kakko\") are audible signals for blind and low-vision\n  pedestrians, played while the pedestrian light is green; about 99% of Japan's audible signals use the bird sounds.\n  (Source: NPA)\n- Staff shouting \"irasshaimase\", in short: it means \"Welcome!\"; JNTO: \"A polite nod or smile is all you need to offer in\n  return\". (Sources: JNTO \"Omotenashi\"; GO TOKYO)",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > In short: everyday questions (summaries of the sections below, read 3 Dec 2026)",
+"x": "- Gift wrapping, in short: JNTO: \"Most shops, especially in tourist areas, offer a free (or reasonably priced) wrapping\n  service upon purchase.\" (Source: JNTO \"Shopping Q&A\")\n- Haneda to Narita for a connection, in short: train 90 to 115 minutes or the airport shuttle 65 to 85 minutes (see\n  `haneda-sources.md`); neither airport states how long to allow for a connection, so leave plenty of time.",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > 1-yen and 5-yen coins: legal tender limit (Ministry of Finance, e-Gov, read 3 Dec 2026)",
+"x": "- The law on coins (通貨の単位及び貨幣の発行等に関する法律, Act on Currency Units and Coin Issuance, 1987), Article 7,\n  \"Limit of circulation as legal tender\" (法貨としての通用限度): 「貨幣は、額面価格の二十倍までを限り、法貨として通用する。」\n  (translated: \"Coins circulate as legal tender only up to twenty times their face value.\") In plain words: for a\n  1-yen coin that is up to 20 coins of that kind in one payment; a shop may accept more but does not have to.\n(Source: e-Gov law data, Act No. 42 of 1987, https://laws.e-gov.go.jp/law/362AC0000000042 , read 3 Dec 2026)\n- The Ministry of Finance lists Japan's ordinary coins on its \"通常貨幣\" page (coins now issued, and older coins that are\n  no longer issued but still legal tender). (Source: Ministry of Finance, 通常貨幣,\n  https://www.mof.go.jp/policy/currency/coin/general_coin/index.html , read 3 Dec 2026)",
+"u": [
+"https://laws.e-gov.go.jp/law/362AC0000000042",
+"https://www.mof.go.jp/policy/currency/coin/general_coin/index.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > 1-yen and 5-yen coins: legal tender limit (Ministry of Finance, e-Gov, read 3 Dec 2026)",
+"x": "- JNTO: \"Japan's currency is the Japanese Yen (JPY / ¥). Both banknotes and coins are widely used.\" (Source: JNTO,\n  FAQ, https://www.japan.travel/en/faq/ , read 3 Dec 2026)\n- Coins at shrines and temples (offering boxes) are in `etiquette-sources.md`, section 5.",
+"u": [
+"https://www.japan.travel/en/faq/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax-included prices, the 10% and 8% rates, and the planned 2027 food tax cut (NTA, Ministry of Finance, read 3 Dec 2026)",
+"x": "- NTA No.6902 (translated): \"The total price display obligation requires businesses, when\n  they show prices to consumers in advance, to display the price including consumption tax (including local\n  consumption tax) (the tax-inclusive price).\" It applies whatever the medium (\"shop displays, flyers, newspaper and TV\n  advertising and so on\"); it does not force a shop to show a price, and \"prices told orally are not covered\".\n  Displays accepted as a total price include 「11,000円」, 「11,000円（税込）」 and 「11,000円（税抜価格10,000円）」. Legal\n  basis: Consumption Tax Act, Article 63. (The page is \"as of 1 April 2026\" under the laws then in force.)\n(Source: NTA, No.6902 「総額表示」の義務付け, https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm ,\nread 3 Dec 2026)",
+"u": [
+"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax-included prices, the 10% and 8% rates, and the planned 2027 food tax cut (NTA, Ministry of Finance, read 3 Dec 2026)",
+"x": "- Ministry of Finance (translated): \"Since April 2004, the 'total price display method' has been in force, which\n  obliges anyone showing a price on 'price tags' or 'advertisements' for consumers to show the total amount to be paid\n  including the consumption tax\". The aim: \"so that consumers can see at a glance, by looking at the price tag, the\n  total amount to be paid including consumption tax\". It covers \"price tags, product shelves, in-store displays and\n  product catalogues\", prices printed or stuck on packages, flyers, and advertising in newspapers, magazines, TV,\n  websites and e-mail. Tax-exempt small businesses are not covered by the obligation, but showing the price the\n  consumer pays is \"the proper display\".\n(Source: Ministry of Finance, 消費税における「総額表示方式」の概要,\nhttps://www.mof.go.jp/tax_policy/summary/consumption/sougakuhyoji_gaiyou.htm , read 3 Dec 2026)",
+"u": [
+"https://www.mof.go.jp/tax_policy/summary/consumption/sougakuhyoji_gaiyou.htm"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax-included prices, the 10% and 8% rates, and the planned 2027 food tax cut (NTA, Ministry of Finance, read 3 Dec 2026)",
+"x": "- From October 2013 to March 2021 a special rule let shops show tax-excluded prices; the total price display applies\n  again from April 2021. (Source: NTA No.6902 and Ministry of Finance pages above; also stated in the\n  Japanese government's public relations article of April 2021, which could not be opened)\n\nConsumption tax rates, 10% and 8% for food to take away:\n- NTA No.6303 (translated): consumption tax is \"a standard rate of 10 percent and a reduced\n  rate of 8 percent\" (national and local tax together).",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax-included prices, the 10% and 8% rates, and the planned 2027 food tax cut (NTA, Ministry of Finance, read 3 Dec 2026)",
+"x": "- NTA No.6102 (translated): the reduced 8% rate applies to \"food and beverages (excluding alcoholic beverages)\" and\n  to newspapers by subscription published twice a week or more; \"eating out (外食) and catering are not included\". Eating\n  out means \"the provision of meals by a restaurant or similar business at a place with facilities for eating\". Whether\n  the reduced rate applies is decided \"at the time the food or beverage is provided\".\n(Sources: NTA, No.6303 消費税及び地方消費税の税率,\nhttps://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm ; No.6102 消費税の軽減税率制度,\nhttps://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm , both read 3 Dec 2026)\n- In plain words: the same take-away meal or beverage is taxed at 8%, and at 10% if you eat it in the shop's seating;\n  alcohol is always 10%. The price on the tag already includes the tax.\n\nPlanned food tax cut from April 2027:",
+"u": [
+"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm",
+"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax-included prices, the 10% and 8% rates, and the planned 2027 food tax cut (NTA, Ministry of Finance, read 3 Dec 2026)",
+"x": "- NTA No.6303 and No.6102 (translated): \"For the two years from 1 April 2027 to 31 March 2029, the consumption\n  tax rate on sales of food and beverages will be lowered.\" No.6902 adds that a special rule on total price display for\n  food and beverages will be set up for this cut. The NTA and Ministry of Finance leaflet of September 2026 (translated): \"For the two years from 1 April\n  2027 to 31 March 2029, the consumption tax rate on food and beverages will be lowered to 1% (national and local\n  combined).\" Rates in that period: food and beverages 1%, newspaper subscriptions 8%, everything else 10%. The food covered\n  is the same as what is taxed at 8% up to 31 March 2027. The leaflet explains the plan set out in a Cabinet decision of\n  15 September 2026 and says: \"This content applies if a bill is submitted to the Diet, debated, passed and enacted.\"\n(Sources: NTA, 消費税率引下げ特設サイト,\nhttps://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm , and the leaflet\n「飲食料品に係る２年間の消費税率引下げについて」,\nhttps://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_leaflet.pdf , both read 3 Dec 2026)",
+"u": [
+"https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm",
+"https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_leaflet.pdf"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Do foreigners pay more? Resident and non-resident prices (Himeji City, Japan Tourism Agency, read 3 Dec 2026)",
+"x": "- Himeji Castle, from 1 March 2026 (translated): admission \"一般（18歳以上） 2,500円\" (general, 18 and over), \"市民（18歳以上）\n  1,000円\" (Himeji residents, 18 and over); groups of 30 or more 2,000円 general and 800円 residents; under 18 no charge. \"'Resident'\n  means a person whose address is in the city.\" Residents prove it with an official photo ID showing name and address\n  (for example a residence card). Before the change the adult fee was 1,000円 for everyone.\n(Source: Himeji City, 3月1日以降の姫路城縦覧料等について, https://www.city.himeji.lg.jp/castle/0000030746.html , read 3 Dec 2026)",
+"u": [
+"https://www.city.himeji.lg.jp/castle/0000030746.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Do foreigners pay more? Resident and non-resident prices (Himeji City, Japan Tourism Agency, read 3 Dec 2026)",
+"x": "- Japan Tourism Agency, Commissioner's press conference of 18 March 2026 (translated): prices at tourist facilities,\n  \"including whether to introduce 'dual pricing', should be set appropriately first and foremost by each facility's\n  manager or service provider\". The agency plans a guideline so facilities can decide prices themselves; \"how 'dual\n  pricing' that separates residents and non-residents, such as residents and tourists, will be treated in the\n  guideline, and the schedule for the guideline itself, are under consideration\". \"Dual pricing\" is \"one method of\n  setting prices\", and \"it is extremely important to explain carefully to users the reasons for the difference\".\n(Source: Japan Tourism Agency, 3月長官会見要旨, https://www.mlit.go.jp/kankocho/page01_00061.html , read 3 Dec 2026)",
+"u": [
+"https://www.mlit.go.jp/kankocho/page01_00061.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Do foreigners pay more? Resident and non-resident prices (Himeji City, Japan Tourism Agency, read 3 Dec 2026)",
+"x": "- The agency's study group on pricing of tourist facilities met from 27 April 2026; its page was last updated 28 July\n  2026 and shows no published guideline. (Source: Japan Tourism Agency, 観光施設・サービス等の料金設定等に関する調査・研究会,\n  https://www.mlit.go.jp/kankocho/page08_00012.html , read 3 Dec 2026)\n- In plain words: the examples official pages show split prices by where you live (residents and everyone else), not\n  by nationality. Check each attraction's own price page.",
+"u": [
+"https://www.mlit.go.jp/kankocho/page08_00012.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax refund at the airport with Visit Japan Web (Japan Customs, read 3 Dec 2026)",
+"x": "- The 1 November 2026 refund method (buy at the tax-inclusive price, refund after the departure check) is set out in\n  `etiquette-sources.md`, section 11. Japan Customs' own wording:",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Tax refund at the airport with Visit Japan Web (Japan Customs, read 3 Dec 2026)",
+"x": "- \"for purchases made on or after November 1, 2026, the system will shift to the Refund Method, under which the amount\n  equivalent to consumption tax will be refunded after a customs inspection at the airport or seaport confirms that the\n  goods are being taken out of Japan.\" \"Purchases totaling 5,000 yen or more (tax excluded) per store per day are\n  eligible.\" \"Special packaging for consumables will be abolished; however, if consumables such as food, beverages, or\n  cosmetics are consumed in Japan, you will not be eligible for customs inspection (tax refund).\"\n  \"Within 90 days from the date of purchase, you are required to present your passport at a tax-free procedure\n  terminal (kiosk terminal or electronic terminal) installed at airports or seaports\". Green Result: done. Red Result:\n  \"you must bring your tax-free goods to the designated customs inspection area for verification.\"\n  Visit Japan Web: \"At Narita, Haneda, Kansai, Chubu Centrair International Airport, Fukuoka, New Chitose, and Naha\n  airports, in addition to using the Tax Refund Kiosk installed at the airport, travelers can also complete the\n  procedure online by using Visit Japan Web and connecting to the dedicated Wi-Fi network for the procedure in the\n  international departure lobby (before entering the security checkpoint).\" \"To use VJW (Visit Japan Web) for the\n  procedure, you must set up and be ready to use VJW before undergoing customs confirmation. If you are unable to\n  complete the procedure using VJW, please use the Tax Refund Kiosk.\"\n(Source: Japan Customs, Tax Exemption (Refund) Program for Foreign Visitors, https://www.customs.go.jp/kaigairyoko/taxrefund.htm ,\nread 3 Dec 2026)\n  The Wi-Fi network for it: \"SSID: Customs_WiFi_For_TaxRefund\", \"PW: jcustoms\", on \"the international departure floors\"\n  of those seven airports, \"using your smartphone instead of the Tax Refund Kiosk\".\n(Source: Japan Customs, Online Procedure Details, https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html , read 3 Dec 2026)",
+"u": [
+"https://www.customs.go.jp/kaigairyoko/taxrefund.htm",
+"https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Taxis, taxi apps and \"Japan-model ride share\" (JNTO, MLIT, read 3 Dec 2026)",
+"x": "- JNTO, \"Taxi Smartphone Apps\": \"Download an app to make ordering a taxi in Japan much easier. The following apps offer\n  an English language service once downloaded—S.RIDE, Uber, DiDi, and GO.\" (Source: JNTO, Taxis,\n  https://www.japan.travel/en/plan/getting-around/taxis/ , read 3 Dec 2026)\n- MLIT Hokkaido Transport Bureau (translated): \"Private car utilisation business (Japan-model ride share) is a system\n  that, only in areas, seasons and hours when taxis are short, allows paid rides by local private cars and ordinary\n  drivers under the management of a taxi company.\" It was decided in December 2023 to \"supplement travel demand that\n  existing taxi services alone cannot fully meet\". (Source: MLIT Hokkaido Transport Bureau, 自家用車活用事業（日本版ライドシェア）\n  について, https://wwwtb.mlit.go.jp/hokkaido/bunyabetsu/jidousya/yuusyou/index_rideshare_00001.html , read 3 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/plan/getting-around/taxis/",
+"https://wwwtb.mlit.go.jp/hokkaido/bunyabetsu/jidousya/yuusyou/index_rideshare_00001.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Taxis, taxi apps and \"Japan-model ride share\" (JNTO, MLIT, read 3 Dec 2026)",
+"x": "- MLIT Kanto Transport Bureau slides (2 October 2024, translated): created in March 2024; \"using taxi dispatch app data\n  and so on, it identifies the areas, seasons and hours when taxis are short, and supplies the shortfall using local\n  private cars and ordinary drivers\". The first 12 areas: Tokyo, Yokohama, Nagoya, Kyoto, Sapporo, Sendai, Saitama,\n  Chiba, Osaka, Kobe, Hiroshima and Fukuoka; later more areas, such as Karuizawa, Kanazawa and Toyama. (Source: MLIT\n  Kanto Transport Bureau, 日本版ライドシェア、公共ライドシェア等について, https://wwwtb.mlit.go.jp/kanto/content/000334295.pdf ,\n  read 3 Dec 2026)",
+"u": [
+"https://wwwtb.mlit.go.jp/kanto/content/000334295.pdf"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Taxis, taxi apps and \"Japan-model ride share\" (JNTO, MLIT, read 3 Dec 2026)",
+"x": "- MLIT also published a guideline for running Japan-model ride share without a dispatch app (a taxi company takes the\n  booking by phone and gives a fixed fare in advance; \"現金支払いも可\", cash payment also possible). (Source: MLIT,\n  配車アプリを使わない日本版ライドシェアの導入ガイドライン, https://www.mlit.go.jp/jidosha/content/001763074.pdf , read 3 Dec 2026)\n- In plain words: in Japan, Uber and the other apps book licensed taxis (and, where it runs, ride share managed by taxi\n  companies); there is no open ride-sharing by any private driver.",
+"u": [
+"https://www.mlit.go.jp/jidosha/content/001763074.pdf"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Cycling rules and the blue ticket fines from April 2026 (NPA, read 3 Dec 2026)",
+"x": "- \"From 1 April 2026 (Reiwa 8), the 'traffic violation notification system' has also applied to bicycles\"\n  (translated). (Source: NPA bicycle portal, 自転車の新しい制度, https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html/rule.html ,\n  read 3 Dec 2026)",
+"u": [
+"https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html/rule.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Cycling rules and the blue ticket fines from April 2026 (NPA, read 3 Dec 2026)",
+"x": "- NPA bicycle rulebook (September 2025, translated): \"blue tickets are issued for violations (反則行為) by persons aged\n  16 or over\". \"On finding a bicycle traffic violation, the police basically give guidance and a warning on the spot.\n  However, when the violation is malicious and dangerous, highly dangerous or a nuisance for pedestrians or other\n  vehicles, such as one that causes a traffic accident, they make an arrest (検挙).\" Examples of blue-ticket offences:\n  \"holding a smartphone and staring at the image, or talking on it\" and running a red light into an intersection so\n  that another vehicle must brake hard. Paying the fine within the deadline ends the case without prosecution.",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Cycling rules and the blue ticket fines from April 2026 (NPA, read 3 Dec 2026)",
+"x": "- Phones (translated): cyclists may not talk on a mobile phone or stare at its screen while riding (Road Traffic Act,\n  Article 71, item 5-5). Holding it to talk or to look at the screen is \"subject to a fine (反則金) of 12,000 yen. This\n  is the highest of the bicycle fines.\" If phone use actually causes danger (an accident, or blocking pedestrians):\n  \"imprisonment of up to 1 year or a fine of up to 300,000 yen\".\n- Keep left (translated): \"Bicycles must basically keep to the left edge of the road.\" \"Riding a bicycle on the right\n  side is riding the wrong way (逆走), and is subject to a fine of 6,000 yen\" as a lane violation. Where a road has a\n  pavement and a carriageway, bicycles must in principle ride on the carriageway (also 6,000 yen).",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Cycling rules and the blue ticket fines from April 2026 (NPA, read 3 Dec 2026)",
+"x": "- Also in the rulebook: riding with an umbrella up or with earphones that block surrounding sounds is banned;\n  \"unsafe riding\" such as riding with no hands on the handlebars is a 6,000 yen fine. Helmets: \"wearing a helmet is an effort obligation\";\n  \"not wearing a helmet does not make you subject to a fine as a traffic violation\".\n- The five bicycle safety rules (自転車安全利用五則, translated): 1. ride on the road, keep left; the pavement is the\n  exception, pedestrians first. 2. At intersections obey signals and stop signs and check it is safe. 3. Lights on at\n  night. 4. No riding under the influence of alcohol. 5. Wear a helmet.\n(Source: NPA, 自転車ルールブック, https://www.npa.go.jp/bureau/traffic/bicycle/pdf/rulebook.pdf , read 3 Dec 2026)",
+"u": [
+"https://www.npa.go.jp/bureau/traffic/bicycle/pdf/rulebook.pdf"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Cycling rules and the blue ticket fines from April 2026 (NPA, read 3 Dec 2026)",
+"x": "- NPA English leaflet: \"Using a smartphone while driving a vehicle or riding a bicycle is prohibited by law.\" \"*Even if\n  you are not holding your smartphone, it is an offence to concentrate on the screen while driving.\" (Source: NPA,\n  https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/r7_leaflet_nagarasumaho_en.pdf , read 3 Dec 2026)",
+"u": [
+"https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/r7_leaflet_nagarasumaho_en.pdf"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Low-cost airline carry-on bags: Spring Japan domestic flights (Spring Japan, read 3 Dec 2026)",
+"x": "- Domestic flights within Japan, carry-on: \"Per person: 1 personal item + 1 bag\". \"The sum of 3 dimensions must not\n  exceed 115 cm, and must not exceed 56 cm (length) x 36 cm (width) x 23 cm (height)\". \"Up to 7 kg\". \"Personal items:\n  limited to one handbag, camera, umbrella, etc.\" \"Items sold as carry-on suitcases may not be permitted on board under\n  company regulations in certain circumstances.\" Laptops and tablets \"are not included in the carry-on baggage allowance\n  (7 kg)\", but a piece limit applies.",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Low-cost airline carry-on bags: Spring Japan domestic flights (Spring Japan, read 3 Dec 2026)",
+"x": "- \"Items purchased at duty-free shops are treated as carry-on baggage and are therefore included in the carry-on baggage\n  allowance (7 kg). Any carry-on baggage that exceeds 7 kg at the boarding gate will be put in the cargo compartment as\n  checked baggage and carry an extra fee.\" \"Baggage in excess of the size, weight, and piece limits must be checked in at\n  the check-in counter.\" Fees at the gate differ from those at the counter.\n(Source: Spring Japan, Carry-on Baggage - IJ Domestic Flights, https://en.ch.com/pages/flights/baggage-IJ?type=dom , read 3 Dec 2026)",
+"u": [
+"https://en.ch.com/pages/flights/baggage-IJ?type=dom"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Low-cost airline carry-on bags: Spring Japan domestic flights (Spring Japan, read 3 Dec 2026)",
+"x": "- Checked bags: checked allowance included by fare type \"Lucky Spring\" 0 kg, \"Spring\" 20 kg, \"Spring Plus\" 30 kg; \"The\n  weight limit is 30 kg per checked baggage\"; the sum of the 3 dimensions within 203 cm. (Source: Spring Japan, Checked\n  Baggage - IJ Domestic flights, https://en.ch.com/pages/flights/IJ/dom/chekedbaggage , read 3 Dec 2026)\n- Peach and Jetstar Japan's own baggage pages could not be read on 3 Dec 2026; each airline's own page has its current\n  rule.",
+"u": [
+"https://en.ch.com/pages/flights/IJ/dom/chekedbaggage"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Plastic shopping bags: the charge at the till (Ministry of the Environment, METI, read 3 Dec 2026)",
+"x": "- Ministry of the Environment (translated): \"From 1 July [2020], charging for plastic shopping bags starts uniformly\n  nationwide\", \"as a first step towards solving the problem of marine plastic waste\". \"We ask everyone to review their\n  everyday lifestyle, cut unnecessary single-use plastics\" with the charge as a starting point. (Source: Ministry of the\n  Environment, エコジン April/May 2020, https://www.env.go.jp/guide/info/ecojin_backnumber/issues/20-05/20-05d/news.html ,\n  read 3 Dec 2026)",
+"u": [
+"https://www.env.go.jp/guide/info/ecojin_backnumber/issues/20-05/20-05d/news.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Plastic shopping bags: the charge at the till (Ministry of the Environment, METI, read 3 Dec 2026)",
+"x": "- METI slide deck (February 2020, on the Consumer Affairs Agency site, translated): retailers were already obliged to\n  take one of five steps to cut packaging (charging, points back, offering my-bags, asking customers, other); with the\n  revised ordinance under the Containers and Packaging Recycling Act, \"for shopping bags (plastic shopping bags)\n  charging has become mandatory\". (Source: METI, プラスチック製買物袋の有料化 ～2020年7月1日スタート～,\n  https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/meeting_001/pdf/cms_local204_200430_12-3.pdf ,\n  read 3 Dec 2026)",
+"u": [
+"https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/meeting_001/pdf/cms_local204_200430_12-3.pdf"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Plastic shopping bags: the charge at the till (Ministry of the Environment, METI, read 3 Dec 2026)",
+"x": "- Ministry of the Environment survey, November 2020 (translated): 71.9% of people had not used a plastic bag on their\n  shopping in the last week, and \"51.9% said they always carry a my-bag\". (Source: Ministry of the Environment, eco\n  scope 71.9%, https://www.env.go.jp/guide/info/ecojin/scope/20210929.html , read 3 Dec 2026)\n- In plain words: you pay for a plastic bag at the till in every shop, convenience stores included; say you do not\n  need one, or carry a foldable bag.",
+"u": [
+"https://www.env.go.jp/guide/info/ecojin/scope/20210929.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Hotel toothbrushes, combs and other complimentary plastic items (Ministry of the Environment, read 3 Dec 2026)",
+"x": "- Plastic Resource Circulation Act (translated): the system names 12 plastic items \"provided free of charge to\n  consumers along with the sale of goods or services\" as specified plastic products, and the retailers and service\n  businesses that hand them out at no charge must cut them (\"charging for them, points back for those who decline, checking the\n  consumer's wish, switching to other materials, and so on\"). The items: fork, spoon, table knife, stirrer, straw for\n  beverages (convenience stores, supermarkets, department stores, hotels, ryokan, restaurants, food delivery and so on);\n  hairbrush, comb, razor, shower cap, toothbrush (hotels, ryokan and so on); clothes hangers and garment covers\n  (supermarkets, department stores, dry cleaners and so on).",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Hotel toothbrushes, combs and other complimentary plastic items (Ministry of the Environment, read 3 Dec 2026)",
+"x": "- Examples the ministry gives (translated): \"Spoons and forks are provided for a charge.\" \"At lodgings, amenities are\n  not placed in the rooms, and those who need them can ask at the front desk or take them buffet-style.\" \"We ask\n  consumers to decline specified plastic products when they do not need them\".\n(Source: Ministry of the Environment, Plastic Resource Circulation site, 特定プラスチック使用製品の使用の合理化 (for consumers),\nhttps://plastic-circulation.env.go.jp/shohisha/gorika , read 3 Dec 2026)\n- All providers are covered, whatever the amount; those that gave out 5 tonnes or more the year before can face a\n  recommendation, publication, an order or a penalty if their efforts are clearly insufficient. (Source: same site, FAQ,\n  https://plastic-circulation.env.go.jp/contact/faq , read 3 Dec 2026)",
+"u": [
+"https://plastic-circulation.env.go.jp/shohisha/gorika",
+"https://plastic-circulation.env.go.jp/contact/faq"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Hotel toothbrushes, combs and other complimentary plastic items (Ministry of the Environment, read 3 Dec 2026)",
+"x": "- In plain words: if there is no toothbrush in your room, ask at the front desk or look for an amenity corner; a\n  convenience store may ask whether you want a spoon or fork.",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Internet cafes and manga cafes overnight; hostel curfews (Tokyo Metropolitan Police, JNTO, read 3 Dec 2026)",
+"x": "- JNTO: \"Alternatively, 24-hour manga cafes provide a private space to relax or nap until the first train leaves.\"\n  \"manga cafes and gaming arcades also make great alternative hangouts to bars.\" (Source: JNTO, Entertainment and\n  Nightlife in Japan, https://www.japan.travel/en/guide/night-life/ , read 3 Dec 2026)\n- Tokyo: \"The Tokyo Metropolitan Government is enforcing the ORDINANCE ON REGULATIONS OF BUSINESS LOCATIONS THAT PROVIDE\n  INTERNET TERMINALS\". \"ID verification is required when a user/customer uses an Internet terminal at business\n  locations that provide Internet terminals.\" \"Business operators record the users' identifiable information (name,\n  address, and date of birth), form of ID, and registration number. The data will be stored for 3 years from the last\n  day of service.\"",
+"u": [
+"https://www.japan.travel/en/guide/night-life/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Internet cafes and manga cafes overnight; hostel curfews (Tokyo Metropolitan Police, JNTO, read 3 Dec 2026)",
+"x": "- \"TO FOREIGN NATIONALS WHO ARE STAYING IN TOKYO FOR A SHORT TERM: Please present your Passport or Crew Member's\n  Pocket-Ledger. If your Passport or Crew Member's Pocket-Ledger does not have your home address, your nationality and\n  registration number, instead of the address, will be confirmed by the business operator.\" Another ID, such as a\n  home-country driving licence, \"must be issued by the public agency as well as contain name, address, and date of\n  birth\". \"ID must be valid when it is shown\". Showing someone else's ID: \"a penalty (fine of 200,000 yen or less)\".\n(Source: Tokyo Metropolitan Police Department, Internet cafe users,\nhttps://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/cs_info/cafe_user.html , read 3 Dec 2026)",
+"u": [
+"https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/cs_info/cafe_user.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Internet cafes and manga cafes overnight; hostel curfews (Tokyo Metropolitan Police, JNTO, read 3 Dec 2026)",
+"x": "- Hostels: \"Be aware that some hostels have curfews.\" (Source: JNTO, Minshuku and Guesthouses in Japan,\n  https://www.japan.travel/en/guide/guesthouse-budget-accommodation/ , read 3 Dec 2026)\n- JNTO on missing the last train: \"the last trains in most cities tend to be at around midnight to 1 a.m.\"; \"many bars,\n  clubs and other venues stay open all night long ... until the first train of the following day. Of course, you\n  always have the option of taking a taxi back instead.\" (Source: JNTO, Entertainment and Nightlife, as above)",
+"u": [
+"https://www.japan.travel/en/guide/guesthouse-budget-accommodation/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Narita Airport: clinic and drugstores (Narita International Airport, read 3 Dec 2026)",
+"x": "- Narita International Airport Clinic: \"T1 Central Building / B1F / Before Security Check\", \"09:00-17:00 (Open all year\n  round)\", +81 476-32-5860; appointments for a medical examination +81 50-3196-5701.\n- Narita International Airport Clinic 2: \"T2 Main Building / B1F / Before Security Check\", \"Friday, Saturday, Sunday\n  09:00～17:00\", +81 70-3349-8080. \"After a medical check and a vital check by the reception staff, an online medical\n  examination is conducted with a doctor.\" \"Insurance is accepted.\" \"Cashless payment is available.\" \"Issuance of\n  medical certificates and prescriptions ※Medical certificates and prescriptions may not be issued in some cases.\"\n  \"Multilingual (Japanese, English, Chinese) support\".\n(Source: Narita International Airport, Clinics, https://www.narita-airport.jp/en/service/medical/clinic/ , read 3 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/service/medical/clinic/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Narita Airport: clinic and drugstores (Narita International Airport, read 3 Dec 2026)",
+"x": "- Drugstores (all before security):\n  - Fa-So-La DRUGSTORE Terminal 1 B1F, 07:00-21:00: \"medicines for cold, pain, and stomach trouble\", \"close to the\n    railway ticket gate\", for \"those departing Japan and those who have just arrived\". (Source:\n    https://www.narita-airport.jp/en/shop/shop-search/t1cbb1_t0001i/ , read 3 Dec 2026)\n  - AIRPORT DRUG, T1 North Wing 4F, 07:00-21:00: \"A drug and convenience store specializing in medical products for\n    passengers traveling overseas.\" \"We sell schedule I pharmaceuticals when a pharmacist is present. If you need such\n    pharmaceutical, check out in advance whether the pharmacist is present.\" (Source:\n    https://www.narita-airport.jp/en/shop/shop-search/t1nw04_t0002f/ , read 3 Dec 2026)\n  - DRUG BOX Terminal 2 2F, 07:00-20:30: \"a wide selection of medicine and cosmetics for overseas travel\"; advice from\n    qualified staff. (Source: https://www.narita-airport.jp/en/shop/shop-search/t2mn02_t0005f/ , read 3 Dec 2026)\n  - Fa-So-La DRUGSTORE Terminal 3 2F, 06:30-21:00: \"cold remedies, painkillers and stomach medicine\", masks; \"available\n    to both domestic and international passengers\". (Source:\n    https://www.narita-airport.jp/en/shop/shop-search/fa-so-la_drugstore/ , read 3 Dec 2026)",
+"u": [
+"https://www.narita-airport.jp/en/shop/shop-search/t1cbb1_t0001i/",
+"https://www.narita-airport.jp/en/shop/shop-search/t1nw04_t0002f/",
+"https://www.narita-airport.jp/en/shop/shop-search/t2mn02_t0005f/",
+"https://www.narita-airport.jp/en/shop/shop-search/fa-so-la_drugstore/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Haneda Airport: feeling sick, clinics and drugstores (Haneda Airport, read 3 Dec 2026)",
+"x": "- On arrival from abroad, step 1 Quarantine: \"If you have fallen sick while overseas, please carry out the quarantine\n  procedure. If a health questionnaire was distributed on your flight, fill out the necessary items and submit it to the\n  Quarantine Station.\" (Source: Haneda Airport, Arrival Procedures (International),\n  https://tokyo-haneda.com/en/flight/int/arr_step.html , read 3 Dec 2026)",
+"u": [
+"https://tokyo-haneda.com/en/flight/int/arr_step.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Haneda Airport: feeling sick, clinics and drugstores (Haneda Airport, read 3 Dec 2026)",
+"x": "- Clinics: \"Please consult a clinic if you have fallen ill, etc.\"\n  - Terminal 1: Tokyo International Medical Office at Haneda Airport, 1F Arrival Lobby, \"9:00-12:00 (reception closes\n    at 11:50), 13:00-17:00 (reception closes at 16:50)\", 03-5757-1122.\n  - Terminal 2: Toho University Haneda Airport Clinic, 1F Domestic Arrival Lobby, \"9:00-13:00 (reception closes at\n    12:30), 14:00-22:00 (reception closes at 21:30)\", 03-6428-8121.\n  - Terminal 3 (international): Toho University Haneda Airport Terminal 3 Clinic, 1F Entrance Plaza, \"9:00-23:00 (closed\n    from 12:00-13:00, last reception at 22:30)\", 03-5708-8011.\n(Source: Haneda Airport, Clinic, https://tokyo-haneda.com/en/service/facilities/clinic.html , read 3 Dec 2026)",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/clinic.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Haneda Airport: feeling sick, clinics and drugstores (Haneda Airport, read 3 Dec 2026)",
+"x": "- Drugstores, \"with a range of medicines to counter colds caught at your destination or travel sickness\":\n  Terminal 1: Ain Drugstore, 1F Marketplace, 9:00-17:30. Terminal 2: Airport Drug, B1F Terminal Lobby (North),\n  7:30-20:00. Terminal 3: BOOKS & DRUGS NORTH, 3F Departure Lobby, 6:30-24:00; BOOKS & DRUGS SOUTH, 3F Departure\n  Lobby, 7:00-22:00; Airport Drug, 3F Departure Lobby, 7:00-22:00. (Source: Haneda Airport, Drugstore,\n  https://tokyo-haneda.com/en/service/facilities/pharmacy_and_drugstore.html , read 3 Dec 2026)\n- For hospitals, ambulances and the 24-hour visitor hotline, see `japan-health-sources.md`; for bringing your own\n  medicines and the Import Confirmation, see `japan-customs-medicines-sources.md`.",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/pharmacy_and_drugstore.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Haneda to Narita for a connecting flight (pointer, read 3 Dec 2026)",
+"x": "- Haneda Airport's \"From Haneda to Narita\" page gives the train (Keikyu, Toei and Keisei through-services) as 90 to 115\n  minutes and the airport shuttle as 65 to 85 minutes, with fares; the details are in `haneda-sources.md`.\n- Neither airport's pages read for these notes say how much time to allow for a connection between the two airports.",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Winter in Sapporo: what to wear, and skiing (Sapporo Tourist Association, read 3 Dec 2026)",
+"x": "- \"Buildings are well heated inside, so layers that can be put on and taken off easily are desirable, but outside the\n  extremely cold temperatures fall well below freezing and it is important to dress accordingly.\"\n- December (max/min 2.1°C / -4.1°C): \"Down jacket, shirt, pants, non-slip boots, scarf, gloves\". \"shoes with good grip\n  are the best choice\"; \"a down jacket or coat made of nonabsorbent material such as nylon is recommended.\"\n- January (-0.6°C / -7°C): \"Down jacket or long wool coat, sweater, windproof pants, warm inner layer (upper and lower\n  body), non-slip boots, scarf, gloves\"; \"snow boots or shoes with non-slip soles are a good choice. A long, warm coat\n  is also essential\".\n- February (0.1°C / -6.6°C): \"inner layers with excellent heat retention and performance are a must\"; \"An outer layer\n  with a hood is convenient, but a knitted hat and gloves are also needed.\"",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Winter in Sapporo: what to wear, and skiing (Sapporo Tourist Association, read 3 Dec 2026)",
+"x": "- Ice: \"When walking on icy sections of road, make sure the entire sole of your shoe touches the ground. Take small\n  steps, if it helps, imagine walking along like a penguin. Even if the surface seems to be covered in snow, take care\n  as there may be ice underneath.\" Slip-prevention soles \"are available at convenience stores and shoe stores in\n  central Sapporo\"; \"Some shoe repair shops also offer to attach non-slip soles for you.\"\n(Source: Sapporo Tourist Association, What to wear in Sapporo in winter,\nhttps://www.sapporo.travel/en/spot/feature/clothes_winter/ , read 3 Dec 2026)",
+"u": [
+"https://www.sapporo.travel/en/spot/feature/clothes_winter/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Winter in Sapporo: what to wear, and skiing (Sapporo Tourist Association, read 3 Dec 2026)",
+"x": "- Skiing: \"Ski areas are easily accessible by public transit\". \"Skiing is tourist friendly as Sapporo's ski areas also\n  offer lessons with rental equipment.\" Sapporo Teine's beginner programme \"includes equipment and wear rental\", the\n  rental set being \"one set of skis, ski wear, hat, gloves, and goggles\". On clothing under ski wear: wearing it \"over\n  only thermal tights and thick socks will make snowboarding easier\". (Source: Sapporo Tourist Association, Sports\n  tourism in Sapporo, https://www.sapporo.travel/en/spot/feature/skiing_in_sapporo/ , read 3 Dec 2026)\n- More on winter travel in Sapporo (delays, warm clothes advice) is in `sapporo-sources.md`; Hakuba skiing in\n  `hakuba-sources.md`.",
+"u": [
+"https://www.sapporo.travel/en/spot/feature/skiing_in_sapporo/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > What to eat in Sapporo (Sapporo Tourist Association, read 3 Dec 2026)",
+"x": "- \"Genghis Khan (Mongolian barbecue), soup curry, seafood rice bowl, and more\": \"Sapporo must-try gourmet choices, from\n  local favorites to Hokkaido soul food.\"\n- Genghis Khan (jingisukan): \"soul food of the people of Hokkaido\", \"enjoyed by many Sapporo residents in their\n  homes\". \"if you are new to this dish, we recommend you choose one of the all-you-can-eat type.\" \"You select either\n  lamb, which is tender and without a gamey taste, or mutton, which has the traditional flavor of sheep meat\".\n- Soup curry: \"a spicy soup that features large-cut vegetables and substantial servings of meat such as chicken legs\".\n  You can often choose \"the spiciness level, the quantity of rice, and the type of soup broth\"; \"If you are new to soup\n  curry, we recommend the traditional choice of chicken leg and going easy on the spiciness.\"",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > What to eat in Sapporo (Sapporo Tourist Association, read 3 Dec 2026)",
+"x": "- Miso ramen: \"Sapporo is said to be the birthplace of miso ramen. This ramen features medium-thickness wavy noodles and\n  a generous measure of cooking oil in a piping hot miso flavored soup, with bean sprouts and onion usually being\n  added.\" \"Ganso Sapporo Ramen Yokocho in Susukino\" has \"around 17 restaurants\".\n- Seafood: \"Sapporo is a treasure house of sushi and seafood rice bowl selections\", including \"Ezo-mae sushi\". \"At Nijo\n  Fish Market, located in central Sapporo, you can purchase fresh seafood such as crab\", with restaurants \"specializing\n  in seafood rice bowl dishes\".\n- \"Shime parfait\": \"concluding the evening with a parfait\", a custom after an evening out.\n(Source: Sapporo Tourist Association, Sapporo gourmet info, https://www.sapporo.travel/en/gourmet/feature/sapporo_gourmet/ ,\nread 3 Dec 2026)",
+"u": [
+"https://www.sapporo.travel/en/gourmet/feature/sapporo_gourmet/"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Pedestrian crossings that chirp: audible signals (NPA, read 3 Dec 2026)",
+"x": "- NPA Q&A on audible traffic signals (translated): devices \"that make a sound during the pedestrian green to tell\n  people crossing (視覚障害者用付加装置, add-on devices for the visually impaired)\" numbered \"21,644 nationwide as of the\n  end of March 2026 (266 melody type, 21,378 imitation-sound type), about 99% imitation-sound type\".\n- How these sounds were chosen (translated): users asked for one national standard, so in 1975 a committee of experts,\n  organisations of visually impaired people, the NPA, the Ministry of Health and others chose \"two melodies\n  (Tōryanse and Furusato no Sora) and the imitation sounds (piyo piyo, kakko)\".",
+"u": []
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > Pedestrian crossings that chirp: audible signals (NPA, read 3 Dec 2026)",
+"x": "- They are placed first \"in areas with public facilities often used by visually impaired people, such as schools for\n  the blind, rehabilitation centres and government offices\". Since 2003 the NPA has promoted the \"alternating\" type:\n  \"to guide people with visual impairments more safely, different sounds are played at different times on this side of\n  the crossing and the other side\" (\"piyo, piyopiyo\", \"kakko, kakakko\").\n- Separate devices announce the start of the green with a chime or voice (4,911 nationwide), and 953 devices give signal\n  information to a pedestrian's smartphone.\n(Source: NPA, 音響信号機に関するＱ＆Ａ,\nhttps://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/onkyou.html , read 3 Dec 2026)",
+"u": [
+"https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/onkyou.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > \"Irasshaimase\", wrapping and other small customs (JNTO, GO TOKYO, read 3 Dec 2026)",
+"x": "- \"As you enter stores or restaurants, expect to hear the bellowing welcome of 'irasshaimase' as you step inside. A\n  polite nod or smile is all you need to offer in return – there is no cultural expectation that this friendly welcome\n  will be reciprocated.\" Omotenashi means \"to wholeheartedly look after guests\". (Source: JNTO, Omotenashi,\n  https://www.japan.travel/en/au/experience/culture/omotenashi/ , read 3 Dec 2026)\n- \"When you enter, you'll hear a cheerful 'Irasshaimase' ('Welcome!').\" \"it's standard to wait for staff to guide\n  you—regardless of whether you have a reservation.\" \"When ordering, pointing to photos on the menu or using a\n  translation app is perfectly fine.\" (Source: GO TOKYO Gourmet, From Door to Leaving: How Dining Out in Tokyo Flows,\n  https://www.gourmet.gotokyo.org/article/95.html , read 3 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/au/experience/culture/omotenashi/",
+"https://www.gourmet.gotokyo.org/article/95.html"
+]
+},
+{
+"t": "japan everyday > Everyday Japan: official sources (for Packy) > \"Irasshaimase\", wrapping and other small customs (JNTO, GO TOKYO, read 3 Dec 2026)",
+"x": "- Wrapping: \"Q: What is 'gift wrapping service?' A: Most shops, especially in tourist areas, offer a free (or\n  reasonably priced) wrapping service upon purchase. If you tell the clerk your items are a gift, they will wrap up\n  your items for you\". (Source: JNTO, Japan Shopping Q&A, https://www.japan.travel/en/guide/shopping-q-and-a/ , read\n  3 Dec 2026)\n- \"Sumimasen\": covered in `etiquette-sources.md`, section 1 (JNTO: it \"usually means 'sorry,' can also be used as\n  'excuse me' and even 'thank you' depending on the context\").",
+"u": [
+"https://www.japan.travel/en/guide/shopping-q-and-a/"
+]
+},
+{
 "t": "japan family dietary > Japan with children, and dietary needs (vegetarian, vegan, halal, allergies): official sources (for Packy)",
 "x": "How this note was made: written 2 Dec 2026 for Packy. Every fact below was read on 2 Dec 2026 from an official or\nprimary source: JNTO (japan.travel: \"Traveling With Children\", \"A Vegetarian and Vegan Guide to Japan\", \"Muslim\nTravelers\"), the Consumer Affairs Agency (caa.go.jp: food allergy labelling page and its April 2026 PDFs), the Ministry\nof Health, Labour and Welfare (anisakis page), the Tokyo Metropolitan Government Bureau of Public Health (egg handling),\nthe police agency 警察庁 (NPA) and Kanagawa Prefectural Police (child seats), the Ministry of Agriculture, Forestry and\nFisheries Animal Quarantine Service (bringing food in), JR West (its children's page, baby care rooms, luggage page and\nits passenger rules), JR Central (oversized baggage), Osaka Metro (child fares), Narita Airport and Haneda Airport.\nJapanese pages are translated faithfully. JR East, Tokyo Metro, Toei Subway and Kansai Airport could not be read; see\nthe last section. Already covered elsewhere and only pointed to here: Nankai's child fares to Kansai Airport\n(`kansai-sources.md`), Haneda's information counters lending strollers (`haneda-sources.md`), priority seats,\nwomen-only cars and the Tokyo sento age rule for children in the bath (`etiquette-sources.md`), Osaka and Kyoto dishes\nand shojin-ryori (`osaka-kyoto-food-sources.md`), doctors, 119 and the Japan Visitor Hotline (`japan-health-sources.md`,\n`japan-basics-sources.md`).",
 "u": []
@@ -6210,6 +6577,11 @@ export default [
 },
 {
 "t": "japan prices > Japan prices: official sources (for Packy) > Airport to city: Narita",
+"x": "- Cheapest way from Narita to central Tokyo, in short: of the options in these notes, the Keisei Access Express\n  (no reserved-seat charge) is the cheapest train, about 1,290 yen to Asakusa (Keisei, \"50min. / ￥1,290\");\n  the Skyliner is faster but costs about 2,580 yen to Ueno; the limousine bus is 3,100 yen or more. (Sources:\n  Keisei and Airport Limousine Bus, as below, checked 24 Nov 2026)",
+"u": []
+},
+{
+"t": "japan prices > Japan prices: official sources (for Packy) > Airport to city: Narita",
 "x": "- Keisei Skyliner, Keisei-Ueno/Nippori to Narita Airport T1/T2: fare \"[IC] Adult ¥1,267／Child ¥633\", \"[Magnetic] Adult ¥1,280／Child ¥640\" plus \"Skyliner fare Adult ¥1,300／Child ¥650\" (one-way; \"All Skyliner seating is reserved\"). So about ¥2,580 by paper ticket (¥2,567 by IC). Boarding without a Skyliner ticket adds \"300 yen for adults and 150 yen for children\". Source: https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php, checked 24 Nov 2026.\n  - Conflict: Keisei's \"For Sightseeing\" pages still give older totals, e.g. Ueno \"41min. / ￥2,470\" and \"2,465 yen (ticket 1,235 yen + Skyliner ticket 1,230 yen)\" with IC; Tokyo Station ¥2,630, Akihabara ¥2,630, Shibuya ¥2,670 (Skyliner plus JR). Source: https://www.keisei.co.jp/keisei/tetudou/skyliner/us/directions/ueno.php (and tokyo.php, akihabara.php, shibuya.php), checked 24 Nov 2026. Use the purchase page; treat these as out of date.",
 "u": [
 "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/skyliner/purchase.php",
@@ -6364,6 +6736,13 @@ export default [
 "u": [
 "https://japanrailpass.net/en/use/special-ticket/",
 "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/"
+]
+},
+{
+"t": "japan prices > Japan prices: official sources (for Packy) > Rail passes",
+"x": "- Has the Japan Rail Pass price gone up, in short: the official price page, read again on 3 Dec 2026, lists the\n  same prices as below (Ordinary 7-day 50,000 yen, 14-day 80,000, 21-day 100,000; children half) and states no\n  2026 price change; check the official JAPAN RAIL PASS site for the current price before buying. Whether it is\n  worth it depends on how far you travel: compare the single fares in the Shinkansen section. (Source: JAPAN RAIL\n  PASS official site, Prices of Exchange Orders, https://japanrailpass.net/en/purchase/price/ , read 3 Dec 2026)",
+"u": [
+"https://japanrailpass.net/en/purchase/price/"
 ]
 },
 {
@@ -10074,6 +10453,11 @@ export default [
 ]
 },
 {
+"t": "narita > Narita Airport: sources and facts (research for Packy, B54) > Pharmacy and clinic (Narita International Airport, read 3 Dec 2026; details in japan-everyday-sources.md)",
+"x": "- Pharmacy or clinic at Narita, in short: yes, several drugstores before security (Terminal 1 B1F and 4F, Terminal 2\n  2F, Terminal 3 2F) and the Narita International Airport Clinic, Terminal 1 Central Building B1F, 09:00-17:00 every\n  day. (Source: Narita International Airport)",
+"u": []
+},
+{
 "t": "narita > Narita Airport: sources and facts (research for Packy, B54) > ATMs",
 "x": "Source: https://www.narita-airport.jp/en/service/exchange/atm/\n- The site: \"Varying operating hours apply to different cards and types of transaction. Some ATM services may close for\n  Golden Week and Christmas & New Year holidays.\" ATMs after security allow \"a maximum of 30,000 JPY ... with each\n  transaction.\" Seven Bank and Japan Post Bank are the ATMs JNTO lists for overseas cards (see the Japan basics notes).",
 "u": [
@@ -11509,6 +11893,11 @@ export default [
 {
 "t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > New Chitose Airport, official site > Winter, delays, cancelled flights",
 "x": "- No airport page found with snow-specific guidance (snow-clearing delays, blankets, overnight provisions). The site's\n  \"When you have trouble at the airport\" page (.../service/guide/) covers AED, clinic, police, resting room, not weather.\n\n---",
+"u": []
+},
+{
+"t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > Sapporo food and winter clothing, in short (Sapporo Tourist Association, read 3 Dec 2026; details in japan-everyday-sources.md)",
+"x": "- What to eat in Sapporo: Genghis Khan (jingisukan, grilled lamb or mutton), soup curry, miso ramen (\"Sapporo is said\n  to be the birthplace of miso ramen\"), sushi and seafood rice bowls (Nijo Fish Market), and a \"shime parfait\" to end an\n  evening out. (Source: Sapporo Tourist Association)\n- What winter gear to bring for Sapporo and Hokkaido skiing or walking in snow: non-slip snow boots, a down jacket or\n  long warm coat, warm inner layers, windproof trousers, scarf, gloves and a knitted hat; buildings are heated, so wear\n  layers that come off easily. Walk on ice with small steps and the whole sole down. Ski areas rent equipment and run\n  lessons. (Source: Sapporo Tourist Association)",
 "u": []
 },
 {

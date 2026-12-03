@@ -384,6 +384,33 @@ const CASES = [
   ["Can I take a stroller on the train and subway?", '', /do\ not\ apply\ to\ strollers/i],   // PK254
   ["Do kids need their own train seat and ticket?", '', /under\ 6/i],   // PK255
   ["Can my toddler ride in a taxi without a car seat?", '', /child\ seat/i],   // PK258
+  // 3 Dec 2026: bank questions the notes already answered but the search missed
+  ["What's the cheapest way to get from Narita to central Tokyo?", '', /Access Express/i],   // PK001
+  ["Is it true there's an onsen inside New Chitose Airport?", '', /onsen/i],   // PK022
+  ["My flight arrives at Kansai Terminal 2 - how do I reach the trains?", '', /Terminal 2/i],   // PK041
+  ["Why is it called the 'sayonara tax'?", '', /International Tourist Tax|departure tax/i],   // PK091
+  ["Do I bow back? How low?", '', /bow/i],   // PK166
+  ["Do I take my shoes off at the entrance?", '', /shoes/i],   // PK167
+  ["Can I take photos in Gion? Is there a fine?", '', /Gion/i],   // PK335
+  ["Is the JR Pass still worth it after the price rise?", '', /50,000/i],   // PK106
+  ["Why is my JR Pass more expensive than last year?", '', /50,000/i],   // PK108
+  // 3 Dec 2026: the everyday note (japan-everyday-sources.md)
+  ["What are all these 1-yen and 5-yen coins - what do I do with them?", '', /twenty times their face value/i],   // PK079
+  ["Are the prices on menus and shelves tax-included?", '', /total price display/i],   // PK086
+  ["Is it true some places now charge foreigners more than locals?", '', /dual pricing/i],   // PK090
+  ["Can I do the refund procedure with Visit Japan Web instead of a kiosk?", '', /Customs_WiFi_For_TaxRefund/i],   // PK103
+  ["Can I use Uber in Japan?", '', /Uber/i],   // PK131
+  ["Can I get fined for cycling on my phone or the wrong way?", '', /highest of the bicycle fines/i],   // PK135
+  ["Why do I have to pay for a shopping bag?", '', /shopping bag/i],   // PK320
+  ["Can I sleep in an internet cafe or manga kissa overnight?", '', /first train/i],   // PK222
+  ["Is there a pharmacy at Narita?", '', /DRUGSTORE/i],   // PK307
+  ["What should I do if I feel sick at the airport?", '', /Quarantine Station/i],   // PK310
+  ["What winter gear do I need for Hokkaido hiking or skiing?", '', /snow boots|penguin/i],   // PK363
+  ["What should I eat in Sapporo?", '', /miso ramen/i],   // PK378
+  ["Why do crossings chirp and play birdsong?", '', /piyo piyo/i],   // PK385
+  ["Why do all the staff yell 'irasshaimase'?", '', /nod or smile/i],   // PK330
+  ["What does 'sumimasen' mean - excuse me, sorry or thank you?", '', /Sumimasen/i],   // PK329
+  ["Can I get from Haneda to Narita for a connecting flight and how long should I allow?", '', /Haneda to Narita|Narita/i],   // PK015
   // 2 Dec 2026: sights questions find that place's overview, and never another place's
   ['What can we visit in Takayama?', '', /What to see in Takayama/, /what to see (in|on|around|from) (?!takayama)/i],
   ['Things to do in Nagoya?', '', /What to see in Nagoya/, /what to see (in|on|around|from) (?!nagoya)/i],

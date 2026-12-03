@@ -128,6 +128,7 @@ function search(q, n, topicWords, chat) {
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
   if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));
   if (/visit japan web|\bvjw\b/.test(qLow)) qs.push(stem('customs'), stem('declaration'), stem('declaring'));   // 2 Dec 2026: the entry form, not sightseeing
+  const namedPlaces = (qLow.match(new RegExp(PLACE_Q.source, 'g')) || []).map(w => w.replace(/\\b/g, ''));
   const sightsQ = /what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)/.test(qLow);   // 2 Dec 2026: "what can we visit in Kanazawa?" = that place's sights overview (scored below)
   if (/(talk|call|speak|chat)\w*.{0,20}phone|phone calls?/.test(qLow) && /train|bus|subway|shinkansen|metro/.test(qLow)) qs.push(stem('silent'), stem('manners'), stem('frowned'));   // 2 Dec 2026 (w115): phone manners on trains, not SIM cards
   const routeWords = base.concat(...base.map(w => ALIAS[w] || []));
@@ -137,6 +138,7 @@ function search(q, n, topicWords, chat) {
       if (DOCS[i].has(w)) s += Math.log(1 + KB.length / (DF.get(w) || 1));
       else if (w.length >= 5 && LOW[i].includes(w)) s += Math.log(1 + KB.length / 8);   // word start, e.g. alcohol -> alcoholic
     }
+    if (s > 0 && namedPlaces.length) { const tl = KB[i].t.toLowerCase(); if (PLACE_Q.test(tl) && !namedPlaces.some(w => tl.includes(w))) s *= 0.6; else if (CAREQ.test(qLow) && namedPlaces.some(w => tl.split(' > ')[0].includes(w))) s += 2; }   // 3 Dec 2026: a note about another named place weighs less ("What should I eat in Sapporo?" had lost to the Osaka and Kyoto food notes)
     if (!sightsQ && KB[i].t.includes('the main sights, in short')) s *= 0.5;   // an overview is for sightseeing questions; it must not crowd out the detail
     if (sightsQ && KB[i].t.includes('the main sights, in short')) {   // only the overview of the place asked about
       const head = KB[i].t.split(' > ').pop().toLowerCase();

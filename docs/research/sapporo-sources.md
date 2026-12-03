@@ -315,6 +315,16 @@ Source: https://www.hokkaido-airports.com/en/new-chitose/access/bus/ [cts/access
 
 ---
 
+
+## Sapporo food and winter clothing, in short (Sapporo Tourist Association, read 3 Dec 2026; details in japan-everyday-sources.md)
+- What to eat in Sapporo: Genghis Khan (jingisukan, grilled lamb or mutton), soup curry, miso ramen ("Sapporo is said
+  to be the birthplace of miso ramen"), sushi and seafood rice bowls (Nijo Fish Market), and a "shime parfait" to end an
+  evening out. (Source: Sapporo Tourist Association)
+- What winter gear to bring for Sapporo and Hokkaido skiing or walking in snow: non-slip snow boots, a down jacket or
+  long warm coat, warm inner layers, windproof trousers, scarf, gloves and a knitted hat; buildings are heated, so wear
+  layers that come off easily. Walk on ice with small steps and the whole sole down. Ski areas rent equipment and run
+  lessons. (Source: Sapporo Tourist Association)
+
 ## SAPPORO STATION
 
 ### 6. JR Sapporo Station

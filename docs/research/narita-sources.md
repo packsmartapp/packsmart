@@ -49,6 +49,11 @@ Source: https://www.narita-airport.jp/en/access/shuttlebus/
 - Terminals 2 and 3 are also connected by an access corridor you can walk. Passengers already through transit security
   use separate transit shuttle buses.
 
+## Pharmacy and clinic (Narita International Airport, read 3 Dec 2026; details in japan-everyday-sources.md)
+- Pharmacy or clinic at Narita, in short: yes, several drugstores before security (Terminal 1 B1F and 4F, Terminal 2
+  2F, Terminal 3 2F) and the Narita International Airport Clinic, Terminal 1 Central Building B1F, 09:00-17:00 every
+  day. (Source: Narita International Airport)
+
 ## ATMs
 Source: https://www.narita-airport.jp/en/service/exchange/atm/
 - The site: "Varying operating hours apply to different cards and types of transaction. Some ATM services may close for
