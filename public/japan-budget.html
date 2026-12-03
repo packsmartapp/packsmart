@@ -227,6 +227,7 @@ button,input,select{font-family:inherit}
 .res .rsum.total{margin:14px 12px 12px;padding:12px 14px}.res .rsum .soft{color:#8a93a6;font-size:.82rem}
 .res .rsum .gt span:last-child{color:#1e2433}
 .rsum .tnote{margin:4px 0 8px;font-size:.82rem;line-height:1.45;color:#8a93a6;font-weight:600;text-align:right}.rsum .tnote b{color:#5a6378;white-space:nowrap}
+.rsum .tmiss{margin:10px 0 0;padding-top:10px;border-top:1px dashed #fde68a;font-size:.86rem;font-weight:700;color:#5a6378;line-height:1.6}.rsum .tmiss a{color:#0a8f78;text-decoration:underline;text-underline-offset:2px}
 .res .two{margin:0 12px 14px}.res .two>div{background:#fff;border:2px solid #f3f1ea;color:#1e2433}.res .two span{color:#5a6378}
 .res .ln{align-items:flex-start}.res .rsum.total{background:#fffbeb;border-color:#fde68a}.res .rsum .gt{flex-wrap:wrap}.res .ln .lt{overflow-wrap:anywhere}
 @media(max-width:560px){.res .ln{flex-wrap:wrap;gap:10px;padding:12px}.res .ln .li{width:44px;height:44px;padding:6px}.res .ln .l{flex:1 1 calc(100% - 60px)}
@@ -1108,16 +1109,16 @@ document.querySelector('.planner').addEventListener('click',function(e){var sb=e
  if(['sanrio','zoo','jr'].indexOf(k)>=0){$(k).value=a==='add'?'1':'0';fire($(k));}
  else{var n=S[k];n=a==='add'?(ADD[k]||1):a==='rm'?0:a==='inc'?Math.min(MAX[k],n+1):Math.max(k==='ad'?1:0,n-1);setS(k,n);if(['ad','tn','ch','in'].indexOf(k)>=0)setS('rm',Math.max(1,Math.ceil((S.ad+S.tn+S.ch)/2)));calc();}
  track(a==='add'||a==='inc'?'add':'remove',k);});
-function rrows(){var g=ppl0(),out=[];CARDS.forEach(function(c){var st=state(c);if(!st.n||st.off||st.ppl||st.city)return;var k=c[1],per='';
+function rrows(){var g=ppl0(),out=[],has={};CARDS.forEach(function(c){var st=state(c);if(!st.n||st.off||st.ppl||st.city)return;var k=c[1],per='';
   if(st.q&&st.pr&&st.n>1)per='('+rng(st.pr[0]/st.n,st.pr[1]/st.n)+' a '+st.unit+')';
   var right=st.q?'<div class="rq"><button type="button" data-act="'+(st.n>1?'dec':'rm')+'" data-k="'+k+'" aria-label="'+(st.n>1?'Fewer':'Remove')+'">'+(st.n>1?'−':'🗑')+'</button><b>'+st.n+'</b><button type="button" class="p" data-act="inc" data-k="'+k+'" aria-label="More">+</button></div>'
    :(['sanrio','zoo','jr','es','ins','tl','bl','hp','kn','fh','pv','su','sm','wf','lg','ic','sk','tr','gh','np','fi','mj','ns','bp','pk','yt','ftk','fky','fos','fhi','sg','kr','jy','hn','ha','th','gp','lj','nc','mg'].indexOf(k)>=0)?'<div class="rq"><button type="button" data-act="rm" data-k="'+k+'" aria-label="Remove">🗑</button><b>1</b></div>'
    :st.fixed?'':'<button type="button" class="rch" data-tabgo="'+c[0]+'">Change</button>';
-  out.push('<div class="rrow"><span class="ri" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</span><div class="rt"><h3>'+esc(c[4])+'</h3><div class="rp">'+(st.pr?rng(st.pr[0],st.pr[1]):'<small style="margin:0">'+esc(st.note||'not priced yet')+'</small>')+(per?'<small>'+per+'</small>':'')+'</div><div class="rs">'+esc(st.label||'')+'</div></div>'+right+'</div>');});
+  has[c[0]]=1;out.push('<div class="rrow"><span class="ri" style="background:'+c[3]+'" aria-hidden="true">'+ICON[c[2]]+'</span><div class="rt"><h3>'+esc(c[4])+'</h3><div class="rp">'+(st.pr?rng(st.pr[0],st.pr[1]):'<small style="margin:0">'+esc(st.note||'not priced yet')+'</small>')+(per?'<small>'+per+'</small>':'')+'</div><div class="rs">'+esc(st.label||'')+'</div></div>'+right+'</div>');});
  $('rlist').innerHTML=out.join('');
  var pp=g.ad+g.ch+g.inf,nn=nsum();
  $('rsum').innerHTML='<div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+pp+' people · '+nn+' nights</span></div>'+
-  '<div><span>🧳 In your trip</span><span>'+out.length+' items</span></div><div class="gt"><span>Estimated total</span><span>'+(TOT&&TOT.hi>TOT.lo?'About '+abt((TOT.lo+TOT.hi)/2):esc($('barv').getAttribute('data-full')||$('barv').textContent))+'</span></div>'+(TOT&&TOT.hi>TOT.lo?'<p class="tnote">Likely between <b>'+esc($('barv').getAttribute('data-full')||'')+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'');}
+  '<div><span>🧳 In your trip</span><span>'+out.length+' items</span></div><div class="gt"><span>Estimated total</span><span>'+(TOT&&TOT.hi>TOT.lo?'About '+abt((TOT.lo+TOT.hi)/2):esc($('barv').getAttribute('data-full')||$('barv').textContent))+'</span></div>'+(TOT&&TOT.hi>TOT.lo?'<p class="tnote">Likely between <b>'+esc($('barv').getAttribute('data-full')||'')+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'')+(function(){var miss=['fun','tour','car'].filter(function(t){return !has[t];});return miss.length?'<p class="tmiss">Not in your trip yet: '+miss.map(function(t){var x=TABS.filter(function(z){return z[0]===t;})[0];return '<a href="#mtabs" data-tabgo="'+t+'">'+esc(x[2])+'</a>';}).join(' · ')+'</p>':'';})();}
 function openReview(){TAB='review';FIL='';items();scrollTo(0,0);var sel=document.querySelector('#mtabs [aria-selected=true]');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest'});track('review','open');}
 function closeReview(){$('rsheet').hidden=true;document.body.style.overflow='';}
 function introShow(on){var o=$('introov');o.hidden=!on;document.documentElement.classList.toggle('ilock',on);if(on)setTimeout(function(){o.querySelector('.igot').focus();},50);}
