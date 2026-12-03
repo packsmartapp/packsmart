@@ -1514,6 +1514,13 @@ for _k in ("flights", "jrpass", "transfer", "shinkansen", "parks", "sanrio", "su
     _u = LINKS[_k][1]   # w121 gives the email's short links their own Sub ID (packy-email): accept that version too
     _alt = _TP.get(_u + "|packy-email", _u)
     assert ("'" + _u + "'") in _em or ("'" + _alt + "'") in _em, "email-chat.js link differs: " + _k
+# the budget email's server rule (api/email-chat.js sendBudget) must accept every key the planner sends (3 Dec 2026: a key
+# with a digit and over 81 keys made "Email me" fail with "Please work out your budget first.")
+_rule = re.search(r"if \(!/\^(\[a-z\]\[a-z0-9\]\{0,(\d)\})=.*?\{0,(\d+)\}\$/\.test\(q\)\)", _em)
+assert _rule, "email-chat.js: the budget query rule changed"
+_keys = [x.split(":")[0] for x in re.search(r"var S=\{([^}]*)\}", PAGE).group(1).split(",")] + re.findall(r"(\w+):'[a-z]+'", re.search(r"SEL=\{([^}]*)\}", PAGE).group(1))
+assert all(re.fullmatch(r"[a-z][a-z0-9]{0,%s}" % _rule.group(2), k) for k in _keys), "a planner key the budget email rejects"
+assert len(_keys) <= int(_rule.group(3)) + 1, "more planner keys (%d) than the budget email accepts" % len(_keys)
 FROM_HTML = "".join('<optgroup label="' + g + '">' + "".join('<option value="' + c + '">' + n + "</option>" for c, n in cs) + "</optgroup>" for g, cs in FROM)
 LINKS_OUT = {k: v for k, v in LINKS.items() if TOURS_ON or not k.startswith("tours")}
 html = (PAGE.replace("%%TOURS%%", "true" if TOURS_ON else "false").replace("%%DATA%%", json.dumps(DATA, ensure_ascii=False))
