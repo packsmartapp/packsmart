@@ -108,6 +108,9 @@ export default async function handler(req, res) {
     const door = b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
     const topics = door === 'fuku' ? ['words'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
+    // even when they first joined through Packy (MailerLite keeps the first door)
+    if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
     // the trip-tips list itself: MailerLite (26 Nov, D58). Only this explicit "Yes please" adds anyone to it.
     const ml = await mlAdd({ email, country, door, trip: trip2, topics });
     // the hello@ note stays as a backup while MailerLite is new
