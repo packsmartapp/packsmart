@@ -17,17 +17,19 @@ import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const PER_IP = 5, WINDOW_MS = 60 * 60 * 1000, DAILY_CAP = 100;
+// 3 Dec 2026: 10 emails an hour per IP (5 stopped a reader who re-planned and re-sent); the trip-tips "Yes please" has
+// its own allowance, so it never fails because emails were sent just before it. The daily cap guards the mail account.
+const PER_IP = 10, TIPS_PER_IP = 10, WINDOW_MS = 60 * 60 * 1000, DAILY_CAP = 100;
 const COUNTRIES = { japan: 'Japan' };
 const hits = new Map();
 let day = '', dayCount = 0;
 
-function limited(ip) {
+function limited(ip, max = PER_IP) {
   const now = Date.now(), today = new Date().toISOString().slice(0, 10);
   if (today !== day) { day = today; dayCount = 0; }
   if (dayCount >= DAILY_CAP) return true;
   const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
-  if (list.length >= PER_IP) { hits.set(ip, list); return true; }
+  if (list.length >= max) { hits.set(ip, list); return true; }
   list.push(now); hits.set(ip, list); dayCount++;
   return false;
 }
@@ -104,7 +106,7 @@ export default async function handler(req, res) {
     const trip2 = /^\d{4}-\d{2}$/.test(String(b.trip || '')) ? String(b.trip) : '';
     if (b.tips !== true) return res.status(400).json({ ok: false, error: 'Nothing to update.' });
     const ip2 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-    if (limited(ip2)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
+    if (limited('tips:' + ip2, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
     const door = b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
     const topics = door === 'fuku' ? ['words'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
