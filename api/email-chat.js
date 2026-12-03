@@ -33,6 +33,15 @@ function limited(ip, max = PER_IP) {
   list.push(now); hits.set(ip, list); dayCount++;
   return false;
 }
+// 3 Dec 2026 (owner): the budget email is limited per reader, by email address, not by connection: many readers in India
+// share one IP on mobile networks, so the per-IP allowance for the budget email is wide (60 an hour) and each address
+// gets 3 an hour, with an honest message saying when to try again.
+const BUDGET_PER_EMAIL = 3, BUDGET_PER_IP = 60;
+function waitFor(key, max) {   // minutes until this key may send again, or 0 (and the send is counted)
+  const now = Date.now(), list = (hits.get(key) || []).filter(t => now - t < WINDOW_MS);
+  if (list.length >= max) { hits.set(key, list); return Math.max(1, Math.ceil((list[0] + WINDOW_MS - now) / 60000)); }
+  list.push(now); hits.set(key, list); return 0;
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LIVE = 'https://www.packsmartapp.com';
 // Links in the email go to the live site, except for an email sent from a Vercel preview of this project: those link back
@@ -311,7 +320,9 @@ async function sendBudget(req, res, b, email, country, origin) {
   const lo = Math.round(Number(b.lo)), hi = Math.round(Number(b.hi));
   if (!(lo > 0 && hi >= lo && hi < 1e8)) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (limited(ip)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  const wait = waitFor('budget-to:' + email, BUDGET_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_budget_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this budget to this address ' + BUDGET_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('budget-ip:' + ip, BUDGET_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
   const SITE = PREVIEW.test(origin) ? origin : LIVE;
   const open = SITE + '/japan-budget?' + q + '&src=budget_email';
