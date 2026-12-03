@@ -48,7 +48,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 | F22 | Japan hub `/japan` | Built 25 Nov |
 | F23 | Packy, the travel helper (Japan) | Built 25 Nov, beta |
 | F24 | Japan trip cost calculator `/japan-budget` | Built 27 Nov |
-| F25 | Trip checklist with dates `/blog/international-travel-checklist#checklist` | Built 3 Dec (Japan first) |
+| F25 | Trip checklist with dates `/blog/international-travel-checklist#checklist` | Built 3 Dec (Japan, UK, USA) |
 
 ## 3. Features
 
@@ -177,7 +177,7 @@ Newsletter boxes were removed on 10 Nov 2026 and stay removed. The only email ca
 **Criteria:** site-only and rate-limited; only Packy's own chat and booking buttons from `api/_offers.js` can be sent; no email address in logs.
 
 ### F25 Trip checklist with dates (Built 3 Dec, Japan first)
-`tools/w135_travel_checklist.py` adds an interactive checklist to `/blog/international-travel-checklist` from `api/_checklist.js`. The reader picks Japan or "Somewhere else", enters a flight date, and each task shows its due date ("Do it by 21 Dec") with a progress bar and the next task; ticks are kept in the browser (`psChecklist`) and in links (`?d=&f=&done=`). Each Japan fact names its official source and checked date (D59, no link). Partner buttons only on the tasks they answer, labelled "(partner link)", `data-ps-placement="checklist-<key>"`. "Keep it with you": a calendar file from `/api/checklist-ics` (one all-day event per open task, 9:00 reminder) and "Email me my checklist" (`kind: 'checklist'`), then the Japan trip-tips offer. GA4 `checklist_tick`, `checklist_dest`, `checklist_date`, `checklist_calendar`, `checklist_email`, `checklist_tips`.
+`tools/w135_travel_checklist.py` adds an interactive checklist to `/blog/international-travel-checklist` from `api/_checklist.js`. The reader picks Japan, the United Kingdom, the USA (3 Dec) or "Somewhere else", enters a flight date, and each task shows its due date ("Do it by 21 Dec") with a progress bar and the next task; ticks are kept in the browser (`psChecklist`) and in links (`?d=&f=&done=`). Each Japan fact names its official source and checked date (D59, no link). Partner buttons only on the tasks they answer, labelled "(partner link)", `data-ps-placement="checklist-<key>"`. "Keep it with you": a calendar file from `/api/checklist-ics` (one all-day event per open task, 9:00 reminder) and "Email me my checklist" (`kind: 'checklist'`), then the Japan trip-tips offer. GA4 `checklist_tick`, `checklist_dest`, `checklist_date`, `checklist_calendar`, `checklist_email`, `checklist_tips`.
 **Criteria:** no overflow at 360 and 390; every Japan fact from docs/research with its date; nothing stored on a server except the hello@ signup copy; 3 emails an hour per address.
 
 ### F22 Japan hub `/japan` (Built 25 Nov)

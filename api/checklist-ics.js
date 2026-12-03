@@ -30,7 +30,7 @@ export default function handler(req, res) {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PackSmart//Travel checklist//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'X-WR-CALNAME:' + txt('Trip checklist (' + DESTS[d] + ')')];
   const today = new Date(); today.setUTCHours(0, 0, 0, 0);
-  ITEMS.filter(i => (!i.dest || i.dest === d) && i.days !== null && !done.has(i.id)).forEach(i => {
+  ITEMS.filter(i => (!i.dest || i.dest.split(' ').includes(d)) && i.days !== null && !done.has(i.id)).forEach(i => {
     const due = new Date(fly); due.setUTCDate(due.getUTCDate() - i.days);
     if (due < today) return;   // a reminder for a date already gone helps no one
     const next = new Date(due); next.setUTCDate(next.getUTCDate() + 1);

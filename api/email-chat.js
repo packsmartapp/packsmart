@@ -430,10 +430,9 @@ async function sendChecklist(req, res, b, email, origin) {
     if (fly) { const x = new Date(fly); x.setUTCDate(x.getUTCDate() - i.days); return i.days ? 'By ' + day(x) : 'Before you fly'; }
     return i.days === 0 ? 'Before you fly' : i.days >= 14 ? Math.round(i.days / 7) + ' weeks before' : i.days + ' day' + (i.days > 1 ? 's' : '') + ' before';
   };
-  const list = CK_ITEMS.filter(i => !i.dest || i.dest === d);
+  const list = CK_ITEMS.filter(i => !i.dest || i.dest.split(' ').includes(d));
   const left = list.filter(i => !done.has(i.id)).length;
-  const dest = d === 'japan' ? 'Japan' : 'your trip';
-  const head = 'Your trip checklist' + (d === 'japan' ? ' for Japan' : '');
+  const head = 'Your trip checklist' + ({ japan: ' for Japan', uk: ' for the UK', usa: ' for the USA' }[d] || '');
   const sub = (fly ? 'Flight on ' + day(fly) + ' · ' : '') + left + ' of ' + list.length + ' still to do';
   const link = (u, t) => '<a href="' + esc(u) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(t) + '</a>';
   const rows = CK_SECTIONS.map(sec => {

@@ -49,12 +49,17 @@ ITEMS, SECTIONS, DESTS = js_json("ITEMS"), js_json("SECTIONS"), js_json("DESTS")
 if len({i["id"] for i in ITEMS}) != len(ITEMS):
     die("duplicate item id")
 for i in ITEMS:
-    if i["sec"] not in SECTIONS or i["dest"] not in ("", "japan", "other"):
+    if i["sec"] not in SECTIONS or any(k not in DESTS for k in i["dest"].split()) or not re.fullmatch(r"[a-z]{2}", i["id"]):
         die("bad item " + i["id"])
     if re.search(r"https?://", i["d"] + i["src"]):
         die("an outbound link in item " + i["id"] + " (D59: name the source, do not link it)")
 
 SW = "ari---website---travel-checklist---dec-2026"
+TITLES = {}   # a task every list has, in a country's own words (insurance), gets no "only for" tag
+for _i in ITEMS:
+    TITLES[_i["t"]] = TITLES.get(_i["t"], 0) + 1
+ONLY = {"japan": "Japan", "uk": "the UK", "usa": "the USA"}   # the "only for ..." tag on a task for one country
+FLAG = {"japan": "🇯🇵 ", "uk": "🇬🇧 ", "usa": "🇺🇸 "}
 OFFERS = {   # key: [button, partner link]; the same destinations as the trip planner's (w86 LINKS)
     "insurance": ["Get a travel medical insurance quote", "https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=%s&utm_campaign=%s&utm_source=26492686&utm_medium=Ambassador" % (SW, SW)],
     "esim": ["See eSIM plans for Japan", "https://airalo.tpo.lu/u2N5qgJl"],
@@ -93,7 +98,7 @@ def item_html(i):
             '<div class="pck-tx"><label for="pck-%s" class="pck-t">%s</label>%s<div class="pck-d">%s</div>'
             '<div class="pck-due">%s</div>%s%s</div></div>') % (
         i["id"], days, i["dest"], i["id"], e(i["t"]), i["id"], e(i["t"]),
-        '<span class="pck-only">only for Japan</span>' if i["dest"] == "japan" else "", e(i["d"]), when(i["days"]),
+        '<span class="pck-only">only for %s</span>' % ONLY[i["dest"]] if i["dest"] in ONLY and TITLES[i["t"]] == 1 else "", e(i["d"]), when(i["days"]),
         '<div class="pck-src">%s</div>' % e(i["src"]) if i["src"] else "", extra)
 
 
@@ -157,7 +162,7 @@ CSS = """
 JS = r"""
 (function(){var R=document.getElementById('checklist');if(!R)return;
 var K='psChecklist',S={d:'',f:'',done:{}};try{var o=JSON.parse(localStorage.getItem(K)||'{}');if(o&&typeof o==='object'){S.d=o.d||'';S.f=o.f||'';S.done=o.done||{};}}catch(x){}
-var q=new URLSearchParams(location.search);if(/^(japan|other)$/.test(q.get('d')||''))S.d=q.get('d');if(/^\d{4}-\d{2}-\d{2}$/.test(q.get('f')||''))S.f=q.get('f');
+var q=new URLSearchParams(location.search);if(/^(__DESTS__)$/.test(q.get('d')||''))S.d=q.get('d');if(/^\d{4}-\d{2}-\d{2}$/.test(q.get('f')||''))S.f=q.get('f');
 if(q.get('done')){S.done={};q.get('done').split('.').forEach(function(k){if(/^[a-z]{2}$/.test(k))S.done[k]=1;});}
 if(!S.d)S.d='japan';
 function save(){try{localStorage.setItem(K,JSON.stringify(S));}catch(x){}}
@@ -167,7 +172,7 @@ var its=[].slice.call(R.querySelectorAll('.pck-it')),fly=R.querySelector('#pck-f
 function doneList(){return Object.keys(S.done).filter(function(k){return R.querySelector('.pck-it[data-id="'+k+'"]');}).sort().join('.');}
 function render(){[].forEach.call(R.querySelectorAll('.pck-dest'),function(b){b.classList.toggle('on',b.dataset.d===S.d);b.setAttribute('aria-pressed',b.dataset.d===S.d);});
  fly.value=S.f;var F=S.f?new Date(S.f+'T00:00:00'):null,T=new Date();T.setHours(0,0,0,0);var n=0,dn=0,next=null;
- its.forEach(function(el){var dest=el.dataset.dest,show=!dest||dest===S.d;el.hidden=!show;if(!show)return;var id=el.dataset.id,on=!!S.done[id],cb=el.querySelector('input');cb.checked=on;el.classList.toggle('done',on);n++;if(on)dn++;
+ its.forEach(function(el){var dest=el.dataset.dest,show=!dest||(' '+dest+' ').indexOf(' '+S.d+' ')>=0;el.hidden=!show;if(!show)return;var id=el.dataset.id,on=!!S.done[id],cb=el.querySelector('input');cb.checked=on;el.classList.toggle('done',on);n++;if(on)dn++;
   var due=el.querySelector('.pck-due'),dd=el.dataset.days;if(F&&dd!==''){var d=new Date(F);d.setDate(d.getDate()-(+dd));var late=d<T&&!on;due.classList.toggle('late',late);due.textContent=(+dd===0?'Before you fly, '+fd(d):(late?'Overdue: was due ':'Do it by ')+fd(d));if(!on&&(!next||d<next.d))next={d:d,t:el.querySelector('.pck-t').textContent};}
   else{due.classList.remove('late');due.textContent=due.dataset.txt;}});
  [].forEach.call(R.querySelectorAll('.pck-card'),function(c){var a=[].filter.call(c.querySelectorAll('.pck-it'),function(x){return !x.hidden;});c.hidden=!a.length;c.querySelector('.pck-cnt').textContent=a.filter(function(x){return x.classList.contains('done');}).length+' of '+a.length;});
@@ -198,12 +203,13 @@ em.addEventListener('submit',function(e){e.preventDefault();var a=addr.value.tri
 render();})();
 """
 
-dest_btns = "".join('<button type="button" class="pck-dest" data-d="%s">%s</button>' % (k, ("🇯🇵 " if k == "japan" else "🌍 ") + e(v)) for k, v in DESTS.items())
+JS = JS.replace("__DESTS__", "|".join(DESTS))
+dest_btns = "".join('<button type="button" class="pck-dest" data-d="%s">%s</button>' % (k, FLAG.get(k, "🌍 ") + e(v)) for k, v in DESTS.items())
 BLOCK = (START + '\n<section class="pck" id="checklist"><style>' + CSS + '</style>'
          '<h2 id="your-checklist">✅ Your trip checklist, with dates</h2>'
          '<p class="pck-sub">Pick where you are going and when you fly: every task gets its own date. Tick as you go (your ticks stay on this phone), then put the dates in your calendar or email the list to yourself.</p>'
          '<div class="pck-q"><b>Where are you going?</b><div class="pck-row">' + dest_btns + '</div>'
-         '<p class="pck-more">Japan has its own steps from official sources; more countries are coming.</p>'
+         '<p class="pck-more">Japan, the UK and the USA have their own steps from official sources.</p>'
          '<b><label for="pck-fly">When do you fly?</label></b><input type="date" id="pck-fly"></div>'
          '<div class="pck-prog" aria-live="polite"><b id="pck-pt">0 done</b><div class="pck-bar"><i id="pck-pb"></i></div><span class="pck-next" id="pck-nx"></span></div>'
          + cards +
