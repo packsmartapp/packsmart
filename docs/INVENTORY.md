@@ -183,6 +183,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w131_alpine_route_page.py` | w131: new page /blog/tateyama-kurobe-alpine-route (3 Dec 2026). The Tateyama Kurobe Alpine Route for the 2027 season: |
 | `w132_safetywing_kit_wording.py` | w132: SafetyWing's own product wording, from its ambassador kit, in our SafetyWing boxes (owner, 3 Dec 2026, after the |
 | `w133_privacy_ads_line.py` | w133: one paragraph in the privacy policy about visits from Google ads (owner, 3 Dec 2026, before the Google Search ad |
+| `w134_japan_quiz.py` | w134: /japan-quiz, the answer page for the one-question quizzes in our emails (owner, 3 Dec 2026: "push the engagement |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -195,7 +196,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (16):** `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`
+**Top-level pages (17):** `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`
 
 **Pocket Guides (16):** `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
