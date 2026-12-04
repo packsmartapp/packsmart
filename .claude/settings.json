@@ -45,7 +45,8 @@
       "mcp__MailerLite__update_automation_email_content",
       "mcp__MailerLite__add_automation_step",
       "mcp__MailerLite__update_automation_step",
-      "mcp__MailerLite__create_group"
+      "mcp__MailerLite__create_group",
+      "mcp__MailerLite__unassign_subscriber_from_group"
     ],
     "ask": [
       "mcp__MailerLite__delete_automation",
@@ -62,7 +63,8 @@
       "mcp__MailerLite__schedule_campaign",
       "mcp__MailerLite__cancel_campaign",
       "mcp__MailerLite__import_subscribers_to_group",
-      "mcp__MailerLite__batch_requests"
+      "mcp__MailerLite__batch_requests",
+      "mcp__MailerLite__assign_subscriber_to_group"
     ]
   }
 }
