@@ -44,7 +44,8 @@
       "mcp__MailerLite__update_automation_email",
       "mcp__MailerLite__update_automation_email_content",
       "mcp__MailerLite__add_automation_step",
-      "mcp__MailerLite__update_automation_step"
+      "mcp__MailerLite__update_automation_step",
+      "mcp__MailerLite__create_group"
     ],
     "ask": [
       "mcp__MailerLite__delete_automation",
