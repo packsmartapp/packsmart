@@ -147,6 +147,21 @@ for key in GUIDES:
     out[p] = (s, s2)
 
 # the privacy policy: one clause in the sentence about the emails we send on request
+# the planner's budget email lists the trip's Pocket Guides (4 Dec 2026): each key there must be a guide here, with its icon
+EC = open(os.path.join(ROOT, "api", "email-chat.js"), encoding="utf-8").read()
+m = re.search(r"export const BUDGET_PG_ICON = \{(.*?)\};", EC, re.S)
+if not m:
+    die("api/email-chat.js: BUDGET_PG_ICON not found")
+for k, f in re.findall(r"'?([a-z-]+)'?: '([^']+)'", m.group(1)):
+    if k not in GUIDES:
+        die("budget email: %s is not a guide in api/_guide_mail.js" % k)
+    if not os.path.exists(os.path.join(PUB, "images", f)):
+        die("budget email: icon %s not found" % f)
+for k in re.findall(r"'([a-z-]+)'\]", re.search(r"BUDGET_PG_CITY = \[(.*?)\];", EC, re.S).group(1)) + \
+        re.findall(r": '([a-z-]+)'", re.search(r"BUDGET_PG_AIR = \{(.*?)\};", EC, re.S).group(1)):
+    if k not in m.group(1):
+        die("budget email: no icon for %s" % k)
+
 PRIV = os.path.join(PUB, "privacy-policy.html")
 pv = open(PRIV, encoding="utf-8").read()
 MARK = '<span id="guide-email-privacy"></span>'

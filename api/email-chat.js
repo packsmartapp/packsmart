@@ -333,6 +333,34 @@ const BUDGET_LINKS = [
   ['esim', 'eSIM data', 'See eSIM data plans for Japan', 'https://airalo.tpo.lu/Clb3c83S'],
   ['insurance', 'Travel medical insurance', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---newsletter---budget-email---dec-2026&utm_campaign=ari---newsletter---budget-email---dec-2026&utm_source=26492686&utm_medium=Ambassador'],
   ['transfer', 'Airport to town (a private car; trains are sold at the airport)', 'Book a private airport transfer', 'https://tpo.lu/hPV4u7AE']];
+// The Pocket Guides for the trip in the budget email (4 Dec 2026, owner): the arrival and departure airports, then one
+// guide per city with nights, in the planner's order. Icons are the guides' own (tools/pocket_guides.json); w143 checks
+// that each key here is a guide in GM_GUIDES and that its icon file exists.
+export const BUDGET_PG_AIR = { narita: 'narita', haneda: 'haneda', kansai: 'kix', chitose: 'new-chitose', fukuoka: 'hakata' };
+export const BUDGET_PG_CITY = [['nt', 'tokyo'], ['nk', 'kyoto'], ['no', 'osaka'], ['nhr', 'hiroshima'], ['nf', 'hakata'], ['nh', 'sapporo'],
+  ['nng', 'nagoya'], ['nkz', 'kanazawa'], ['nty', 'takayama']];
+export const BUDGET_PG_ICON = { narita: 'narita-icon-v2-192.png', haneda: 'haneda-icon-v2-192.png', kix: 'kix-icon-192.png',
+  'new-chitose': 'new-chitose-icon-192.png', tokyo: 'tokyo-icon-192.png', kyoto: 'kyoto-icon-192.png', osaka: 'osaka-icon-192.png',
+  hiroshima: 'hiroshima-icon-v2-192.png', hakata: 'hakata-icon-v2-192.png', sapporo: 'sapporo-icon-192.png', nagoya: 'nagoya-icon-v2-192.png',
+  kanazawa: 'kanazawa-icon-v2-192.png', takayama: 'takayama-icon-v2-192.png' };
+export function budgetGuides(P, n) {
+  const ap = P.a || (n('nt') ? 'narita' : n('nk') || n('no') ? 'kansai' : n('nh') ? 'chitose' : n('nf') ? 'fukuoka' : n('nhr') ? 'kansai' : 'narita');
+  const keys = [BUDGET_PG_AIR[ap], BUDGET_PG_AIR[P.d || ap]].concat(BUDGET_PG_CITY.filter(c => n(c[0])).map(c => c[1]));
+  return [...new Set(keys.filter(k => k && GM_GUIDES[k]))].slice(0, 6);
+}
+function budgetGuidesHtml(SITE, keys) {
+  const cell = k => '<td width="50%" valign="top" style="padding:5px;"><a href="' + SITE + '/' + k + '-pocket?src=budget_email" style="display:block;text-decoration:none;background:#ffffff;border:2px solid #1e2433;border-radius:14px;padding:10px;box-shadow:0 3px 0 #1e2433;color:#0f0f23;">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td width="46" valign="middle"><img src="' + SITE + '/images/' + BUDGET_PG_ICON[k] + '" width="38" height="38" alt="" style="display:block;border:0;border-radius:9px;"></td>' +
+    '<td valign="middle" style="font-weight:bold;font-size:14px;line-height:1.25;color:#0f0f23;">' + esc(GM_GUIDES[k].name) + '</td></tr></table></a></td>';
+  let rows = '';
+  for (let i = 0; i < keys.length; i += 2) rows += '<tr>' + cell(keys[i]) + (keys[i + 1] ? cell(keys[i + 1]) : '<td width="50%"></td>') + '</tr>';
+  return '<h2 style="font-size:16px;color:#0f0f23;margin:24px 0 4px;">Your Pocket Guides &#128241;</h2>' +
+    '<p style="color:#3b4256;font-size:14px;line-height:1.5;margin:0 0 6px;">For the airports and cities on your trip: ATMs, exits, trains, lockers and help numbers. No app, works offline.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 -5px;">' + rows + '</table>' +
+    '<p style="color:#5a6378;font-size:13px;line-height:1.5;margin:8px 0 0;">Add each one to your Home Screen (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for &ldquo;Ready offline &#10003;&rdquo;. ' +
+    '<a href="' + SITE + '/pocket-guides?src=budget_email" style="color:#0a8f78;font-weight:bold;">All ' + Object.keys(GM_GUIDES).length + ' Pocket Guides &rarr;</a></p>';
+}
+
 async function sendBudget(req, res, b, email, country, origin) {
   const q = String(b.q || '');
   // the planner's keys and up to 200 of them; w86 asserts its own keys fit this rule
@@ -366,6 +394,7 @@ async function sendBudget(req, res, b, email, country, origin) {
     (l[0] === 'insurance' ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('');
   const plain = [];
   const tips = false;
+  const pg = budgetGuides(P, n);
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
     '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
@@ -379,11 +408,13 @@ async function sendBudget(req, res, b, email, country, origin) {
     '<h2 style="font-size:16px;color:#0f0f23;margin:0 0 8px;">To book</h2>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
     plain.map(t => '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;color:#0f0f23;">&#9744; <b>' + esc(t.split(':')[0]) + '</b>:' + esc(t.slice(t.indexOf(':') + 1)) + '</td></tr>').join('') + rows + '</table>' +
+    (pg.length ? budgetGuidesHtml(SITE, pg) : '') +
     askLine(SITE, 'budget_email') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = 'Your Japan trip budget\n' + trip + '\n\nYour estimated budget: ' + total + '\n\nOpen your budget: ' + open + '\n\nTo book:\n' +
     (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + (l[0].includes('-') ? l[2] : l[1]) + ': ' + l[3]).join('\n') +
+    (pg.length ? '\n\nYour Pocket Guides (no app, works offline; add each to your Home Screen, open it once while online, wait for "Ready offline"):\n' + pg.map(k => '- ' + GM_GUIDES[k].name + ': ' + SITE + '/' + k + '-pocket?src=budget_email').join('\n') + '\n- All Pocket Guides: ' + SITE + '/pocket-guides?src=budget_email' : '') +
     '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/japan?src=budget_email#ask';
   let step = 'connect';
   try {
