@@ -198,12 +198,16 @@ var KEYS=Object.keys(D);
 var q=new URLSearchParams(location.search),m=/^([0-9])-([1-9])$/.exec(q.get('say')||''),lk=m?m[1]:(q.get('l')||''),pk=m?m[2]:(q.get('p')||'');
 if(!D[lk])lk='';var src=(q.get('src')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
 if(lk&&!OPEN[lk]){OPEN[lk]=1;ls('fukuOpen',JSON.stringify(OPEN));}
-function isOpen(k){return ALL||k==='0'||+k<=DAY||!!OPEN[k];}
+// Email readers (owner, 4 Dec 2026): a phone that came from one of Fuku's lesson emails (src gift<n>...) keeps the
+// emails' pace: a lesson opens here only when its email link is tapped (or it was already seen), never one a day,
+// so the weekly emails keep their value. Readers who found the Phrasebook on the site keep one a day.
+if(/^gift[1-8]/.test(src))ls('fukuMail','1');var MAIL=ls('fukuMail')==='1';
+function isOpen(k){return ALL||k==='0'||(MAIL?!!SEEN[k]:+k<=DAY)||!!OPEN[k];}
 function when(k){var d=+k-DAY;return d<=1?'tomorrow':'in '+d+' days';}
 function onDay(k){var d=new Date(START+'T00:00:00');d.setDate(d.getDate()+(+k)-1);try{return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}catch(e){return '';}}
 var IX=0,rail=null;
 function slideHTML(k,firstShut){var L=D[k],o=L.offer;
- if(!isOpen(k))return '<section id="l'+k+'" class="lock" aria-roledescription="slide"><h2><small>Lesson '+k+'</small>'+esc(L.title)+'</h2><div class="soon"><span class="hi">'+IC.calendar+'</span><div><b>Opens '+(+k-DAY<=1?'tomorrow':(onDay(k)||when(k)))+'</b><span>'+L.phrases.length+' new phrases. A new lesson opens each day on this phone.</span></div></div></section>';
+ if(!isOpen(k))return '<section id="l'+k+'" class="lock" aria-roledescription="slide"><h2><small>Lesson '+k+'</small>'+esc(L.title)+'</h2><div class="soon"><span class="hi">'+IC.calendar+'</span><div><b>'+opens(k)+'</b><span>'+L.phrases.length+' new phrases. '+(MAIL?'Fuku sends this lesson by email; tap Hear in it to open it here.':'A new lesson opens each day on this phone.')+'</span></div></div></section>';
  return '<section id="l'+k+'" aria-roledescription="slide"><h2><small>'+(k==='0'?'Start here':'Lesson '+k)+'</small>'+esc(L.title)+'</h2><ul>'+
   L.phrases.map(function(p,i){return '<li id="p'+k+'-'+(i+1)+'"><div><b>'+esc(p[0])+'</b><span class="ja" lang="ja">'+esc(p[1])+'</span><small>'+esc(p[2])+'</small></div><button type="button" data-k="'+k+'" data-i="'+i+'" aria-label="Play: '+esc(p[2])+'">'+IC.speaker+'</button></li>';}).join('')+
   '</ul>'+
@@ -217,7 +221,7 @@ function slideHTML(k,firstShut){var L=D[k],o=L.offer;
 // with ✓ once seen, the rest with the day they open. Tap one to open it; the lesson name in the bottom bar (or the
 // phone's back button) comes back here.
 var VIEW='home',SEEN={};try{SEEN=JSON.parse(ls('fukuDone')||'{}')||{};}catch(e){SEEN={};}
-function opens(k){return 'Opens '+(+k-DAY<=1?'tomorrow':(onDay(k)||when(k)));}
+function opens(k){return MAIL?'Comes by email':'Opens '+(+k-DAY<=1?'tomorrow':(onDay(k)||when(k)));}
 function nextUp(){var o=KEYS.filter(isOpen),u=o.filter(function(k){return !SEEN[k];});return u.length?u[0]:(ls('fukuAt')&&D[ls('fukuAt')]&&isOpen(ls('fukuAt'))?ls('fukuAt'):o[o.length-1]);}
 function renderHome(){var n=KEYS.filter(isOpen).length,up=nextUp();
  document.getElementById('home').innerHTML='<div class="hm-h"><h2>My lessons</h2><span>'+n+' of '+KEYS.length+' open</span></div><ol class="hm">'+
@@ -288,7 +292,7 @@ function welcome(again){var n=KEYS.length-1,shut=KEYS.filter(function(k){return 
  openSheet('Welcome to Fuku’s Phrasebook','<div class="wl-top"><img src="/images/phrasebook-fuku2-icon-192.png" width="64" height="64" alt=""><div><span class="sh-k">Fuku’s Phrasebook</span><h2>Konnichiwa! I’m Fuku.</h2></div></div>'+
   '<button type="button" class="wl-hi" id="wlHi">'+IC.speaker+'Say hi to Fuku</button>'+
   '<ul class="wl">'+
-  '<li><span class="hi">'+IC.calendar+'</span><div><b>One new lesson opens each day</b><span>'+(!shut?'All '+n+' lessons are open on this phone.':shut===n-1?'Your first words and Lesson 1 are open now. The other '+shut+' lessons open one a day on this phone, so it never feels like too much.':(KEYS.length-shut)+' of '+KEYS.length+' are open now. The other '+shut+' open one a day on this phone.')+'</span></div></li>'+
+  '<li><span class="hi">'+IC.calendar+'</span><div><b>'+(MAIL?'New lessons come by email':'One new lesson opens each day')+'</b><span>'+(MAIL?(KEYS.length-shut)+' of '+KEYS.length+' are open on this phone. Each new lesson opens here when you tap Hear in its email.':!shut?'All '+n+' lessons are open on this phone.':shut===n-1?'Your first words and Lesson 1 are open now. The other '+shut+' lessons open one a day on this phone, so it never feels like too much.':(KEYS.length-shut)+' of '+KEYS.length+' are open now. The other '+shut+' open one a day on this phone.')+'</span></div></li>'+
   '<li><span class="hi">'+IC.speaker+'</span><div><b>Tap the speaker to hear a phrase</b><span>Say it after Fuku. Polite, everyday Japanese.</span></div></li>'+
   '<li><span class="hi">'+IC.phone+'</span><div><b>No app, works offline</b><span>Add it to your Home Screen to keep it with no signal. No sign-up.</span></div></li>'+
   '<li><span class="hi lv">'+IC.heart+'</span><div><b>Learn with your travel buddy</b><span>The heart sends a lesson to a friend.</span></div></li>'+
