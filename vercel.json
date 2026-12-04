@@ -35,6 +35,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/bali-travel-packing-guide",
+      "destination": "/blog/bali-travel-packing-guide-from-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bali-travel-packing-guide.html",
+      "destination": "/blog/bali-travel-packing-guide-from-india",
+      "permanent": true
+    },
+    {
       "source": "/blog/fifa-world-cup-2026-travel-packing-guide",
       "destination": "/blog/usa-travel-packing-guide",
       "permanent": true
