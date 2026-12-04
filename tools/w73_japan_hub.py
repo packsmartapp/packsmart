@@ -42,7 +42,10 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                               "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?"),
                                              # Mt Fuji day trips (w122, 2 Dec 2026): the bus and trains leave from Shinjuku, so after Golden Gai
                                              ("fuji", "富士山", "From Shinjuku, about 1 h 45 by bus", "mt-fuji-day-trip",
-                                              "Mt Fuji day trips", "How do I get from Shinjuku to Kawaguchiko by bus?")],
+                                              "Mt Fuji day trips", "How do I get from Shinjuku to Kawaguchiko by bus?"),
+                                             # Hakone day trip (w140, 4 Dec 2026): the Romancecar leaves from Shinjuku, so after Mt Fuji
+                                             ("hakone", "箱根", "From Shinjuku, about 80 min by Romancecar", "hakone-day-trip",
+                                              "Hakone day trip", "How do I get from Tokyo to Hakone?")],
                   # Nara day trip (w139, 4 Dec 2026): by Kintetsu or JR from Kyoto Station, so right after the Kyoto card
                   "kyoto-station-guide": [("nara", "奈良", "From Kyoto, about 35 to 50 min by train", "nara-day-trip",
                                            "Nara day trip", "How do I get from Kyoto to Nara?")],
@@ -891,6 +894,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                               "checked": "1 DEC<br>2026", "top": "夜</span> · Night out", "stub": "横丁</span> · ALLEYS", "note": "Bars, skewers<br>Rules, cash", "ask": "Golden Gai"},
                  "shirakawago": {"name": "Shirakawa-go", "blurb": "The thatched gassho village: the buses from Kanazawa and Takayama (book ahead), the village's rules, what to see and the 2027 light-up.",
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
+                 "hakone": {"name": "Hakone day trip", "blurb": "The Romancecar or Shinkansen from Tokyo, the Freepass in plain words, the loop step by step, this winter's ropeway closures and luggage.",
+                            "checked": "4 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "箱根</span> · HAKONE", "note": "Trains, loop<br>Ropeway", "ask": "Hakone"},
                  "nara": {"name": "Nara day trip", "blurb": "Kintetsu or JR from Kyoto and Osaka, the official deer rules, Todai-ji, Kasuga Taisha, Naramachi, luggage and the winter deer calling.",
                           "checked": "4 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "鹿</span> · DEER", "note": "Trains, deer<br>Temples", "ask": "Nara"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",

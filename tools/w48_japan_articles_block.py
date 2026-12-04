@@ -159,6 +159,9 @@ ARTICLES = {
     # 4 Dec 2026 (w139): Nara day trip; the card sits after getting there and getting around, before the deer rules
     "nara-day-trip": ("nara", ["kyoto", "osaka"], "Going to Nara? Get the guides on your phone.", SUB_NEXT,
                       "before", '<h2 id="deer">'),
+    # 4 Dec 2026 (w140): Hakone day trip from Shinjuku or Tokyo Station; the card sits after the loop, before Owakudani
+    "hakone-day-trip": ("hakone", ["shinjuku", "tokyo"], "Going to Hakone? Get the guides on your phone.", SUB_NEXT,
+                        "before", '<h2 id="owakudani">'),
 }
 
 CSS = """<style id="pga-css">

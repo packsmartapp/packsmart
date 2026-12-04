@@ -45,6 +45,7 @@ TARGETS = [
     "fukui-dinosaur-museum",   # 2 Dec 2026 (w130)
     "tateyama-kurobe-alpine-route",   # 3 Dec 2026 (w131)
     "nara-day-trip",   # 4 Dec 2026 (w139)
+    "hakone-day-trip",   # 4 Dec 2026 (w140)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",
 ]

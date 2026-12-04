@@ -22,7 +22,9 @@ w123 (Nagoya Station, 2 Dec 2026: Nagoya Castle's keep with its green roofs and 
 egg-shaped dome at dusk, snowy mountains behind, kind "dino-dome") and w131 (Tateyama Kurobe Alpine Route, 3 Dec 2026: a
 road between towering white snow walls with a small bus, snowy peaks and a blue sky behind, kind "snow-wall") and w138 (Shibuya Station, 4 Dec 2026: the Scramble Crossing from
 above at dusk with zebra stripes, lit buildings, big screens and a slim tower with a lit rooftop, no people, kind "shibuya-scramble") and w139 (Nara day trip, 4 Dec 2026: a five-storied pagoda at dusk over the park, a stone
-lantern, pines and three deer on the lawn, no people, kind "nara-deer-pagoda").
+lantern, pines and three deer on the lawn, no people, kind "nara-deer-pagoda") and w140 (Hakone day trip, 4 Dec 2026: a ropeway
+with two gondolas over a steaming volcanic valley at dusk, Lake Ashi below with a red torii standing in the water and a
+small sailing boat, wooded hills, no people, kind "hakone-ropeway").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -794,10 +796,48 @@ def _nara_deer_pagoda():
     return defs + sky + stars + moon + hills + pines + pag + win + lantern + herd + ground
 
 
+
+def _hakone_ropeway():
+    # Hakone at dusk (w140, 4 Dec 2026): a ropeway line with two gondolas crossing a bare volcanic valley with white steam
+    # plumes, Lake Ashi below on the right with a red torii standing in the water and a small three-masted boat, wooded
+    # hills. Drawn, not a copy of any photo; no people. The valley and the lake stay central; the sky and hills run past both edges.
+    defs = ('<defs><linearGradient id="psHakSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#1f2252" stop-opacity="0"/><stop offset=".45" stop-color="#2b2f66"/>'
+            '<stop offset=".78" stop-color="#6a4a7e"/><stop offset="1" stop-color="#e59c7a"/></linearGradient>'
+            '<linearGradient id="psHakLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5aa0"/><stop offset="1" stop-color="#26305e"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psHakSky)"/>'
+    stars = "".join('<circle cx="%d" cy="%d" r="1.3" fill="#fff" opacity=".5"/>' % (x, y) for x, y in ((60, 20), (190, 48), (330, 14), (640, 30), (760, 12), (900, 40), (980, 18)))
+    far = ('<path d="M-600 118 Q-380 86 -160 104 Q40 70 200 96 Q300 80 380 100 L430 106 Q560 60 700 92 Q860 70 1000 96 Q1300 80 1800 110 V170 H-600Z" fill="#3a3f74"/>')
+    # the volcanic valley: a bare slope of pale rock on the left half, with steam
+    valley = ('<path d="M120 170 Q180 120 260 104 Q330 92 400 118 Q440 132 470 170Z" fill="#8a7f86"/>'
+              '<path d="M170 170 Q220 134 280 124 Q340 116 390 136 Q420 150 440 170Z" fill="#a59a96"/>')
+    steam = "".join('<path d="M%d %d q-10 -14 2 -26 q12 -12 0 -26 q-8 -10 4 -22" stroke="#f2eef0" stroke-width="%d" fill="none" stroke-linecap="round" opacity="%s"/>' % (x, y, w, o)
+                    for x, y, w, o in ((240, 126, 9, ".55"), (290, 120, 12, ".6"), (340, 128, 8, ".5"), (380, 138, 7, ".45")))
+    # the lake on the right, with a red torii standing in the water and a small three-masted boat
+    lake = '<path d="M520 170 Q560 146 640 142 L1800 142 V200 H520Z" fill="url(#psHakLake)"/>'
+    shine = "".join('<path d="M%d %d h%d" stroke="#9fb0ff" stroke-width="1.4" opacity=".35"/>' % (x, y, w) for x, y, w in ((610, 152, 40), (700, 160, 60), (860, 150, 50), (960, 164, 40)))
+    torii = ('<g fill="#d8433b"><rect x="842" y="118" width="5" height="34"/><rect x="866" y="118" width="5" height="34"/>'
+             '<rect x="836" y="124" width="41" height="3.5"/><path d="M830 112 Q856 117 883 112 L881 118 Q856 121 832 118Z"/></g>'
+             '<g fill="#d8433b" opacity=".3"><rect x="842" y="153" width="5" height="16"/><rect x="866" y="153" width="5" height="16"/></g>')
+    boat = ('<g fill="#1b2042"><path d="M660 150 L716 150 L708 160 L668 160Z"/><rect x="672" y="128" width="2" height="22"/><rect x="687" y="122" width="2" height="28"/><rect x="702" y="130" width="2" height="20"/></g>'
+            '<g fill="#e9e4d8" opacity=".85"><path d="M674 130 L684 140 L674 146Z"/><path d="M689 124 L700 136 L689 146Z"/><path d="M704 132 L712 140 L704 146Z"/></g>')
+    # the ropeway: towers and the cable sagging from top left to the right, two gondolas
+    tower = lambda x, y, h: '<g fill="#161a36"><rect x="%d" y="%d" width="4" height="%d"/><rect x="%d" y="%d" width="16" height="3"/></g>' % (x - 2, y, h, x - 8, y)
+    cable = '<path d="M60 70 Q260 110 470 86 Q620 72 760 100" stroke="#cfd3ef" stroke-width="1.4" fill="none" opacity=".8"/>'
+    gond = lambda x, y, c: ('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#cfd3ef" stroke-width="1.2"/>' % (x, y, x, y + 8)
+                            + '<rect x="%d" y="%d" width="18" height="14" rx="3" fill="%s"/>' % (x - 9, y + 8, c)
+                            + '<rect x="%d" y="%d" width="12" height="5" rx="1" fill="#ffe3a3" opacity=".8"/>' % (x - 6, y + 11))
+    rope = cable + tower(60, 70, 100) + tower(470, 86, 84) + tower(760, 100, 46) + gond(190, 93, "#e94560") + gond(600, 76, "#00c9a7")
+    def tree(x, h):
+        return "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#1c2a3a"/>' % (x + dx, 172 - h + dy, rx, ry) for dx, dy, rx, ry in ((0, 0, 14, 18), (-9, 12, 12, 14), (9, 14, 12, 13)))
+    trees = "".join(tree(x, h) for x, h in ((-200, 40), (-120, 46), (-40, 38), (30, 44), (90, 34), (470, 30), (500, 38), (1060, 40), (1140, 46), (1220, 36)))
+    ground = '<rect x="-600" y="170" width="2400" height="40" fill="#1a1d42"/><path d="M-600 178 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".35"/>'
+    return defs + sky + stars + far + valley + steam + lake + shine + torii + boat + trees + rope + ground
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

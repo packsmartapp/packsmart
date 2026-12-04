@@ -147,6 +147,9 @@ PAGES = {
     # 4 Dec 2026 (w139): Nara day trip, Kyoto and Osaka ticked (the trains leave from both), Kansai Airport offered
     "nara-day-trip": dict(tag="nara", pre=["Kyoto", "Osaka"], arrivals=["kix"],
                           title="Going to Nara? Get the guides on your phone."),
+    # 4 Dec 2026 (w140): Hakone day trip from Tokyo (Shinjuku or Tokyo Station), Narita and Haneda offered
+    "hakone-day-trip": dict(tag="hakone", pre=["Tokyo"], arrivals=["narita", "haneda"],
+                            title="Going to Hakone? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">
