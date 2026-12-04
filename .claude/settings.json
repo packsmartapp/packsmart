@@ -49,7 +49,12 @@
       "mcp__MailerLite__unassign_subscriber_from_group",
       "mcp__MailerLite__add_automation_trigger",
       "mcp__MailerLite__update_automation_trigger",
-      "mcp__MailerLite__replace_automation_trigger"
+      "mcp__MailerLite__replace_automation_trigger",
+      "mcp__MailerLite__create_automation",
+      "mcp__MailerLite__build_automation",
+      "mcp__MailerLite__build_custom_automation",
+      "mcp__MailerLite__copy_automation",
+      "mcp__MailerLite__copy_automation_step"
     ],
     "ask": [
       "mcp__MailerLite__delete_automation",
