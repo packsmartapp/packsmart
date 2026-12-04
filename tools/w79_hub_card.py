@@ -48,6 +48,7 @@ JAPAN = {  # the w77 pages
     "tateyama-kurobe-alpine-route",   # 3 Dec 2026 (w131)
     "nara-day-trip",   # 4 Dec 2026 (w139)
     "hakone-day-trip",   # 4 Dec 2026 (w140)
+    "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "japan-travel-medical-insurance",   # 2 Dec 2026 (w90, published)
 }
 WAVE = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' "

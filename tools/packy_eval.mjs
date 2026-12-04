@@ -443,6 +443,13 @@ const CASES = [
   ['When is Omizutori at Todai-ji?', '', /March 1-14|Shuni-e/i],
   ['What are the rules for feeding the deer in Nara?', 'nara', /crackers|senbei/i],
   ['What time does Todai-ji open?', 'nara', /7:30|8:00/],
+  // 4 Dec 2026 (w141): the 10 and 14 day itinerary's questions (japan-itinerary-sources.md)
+  ['Is the JR Pass worth it for 10 days in Tokyo, Kyoto and Osaka?', 'japan', /15,870|28,490/],
+  ['Is the Japan Rail Pass worth it for 14 days with Hiroshima?', 'japan', /44,280/],
+  ['How much is the 7-day Japan Rail Pass?', 'japan', /50,000/],
+  ['When does the JR Pass pay off?', 'japan', /52,600/],
+  ['How long is the train from Tokyo to Kanazawa?', 'japan', /2 h(ours?)? 27|Kagayaki/i],
+  ['Can I use the Nozomi with the JR Pass?', 'japan', /NOZOMI MIZUHO Ticket/i],
   // 4 Dec 2026 (w140): the Hakone day trip article's questions (hakone-sources.md)
   ['How do I get from Tokyo to Hakone?', 'hakone', /Romancecar|80 min/i],
   ['How do I get from Shinjuku to Hakone?', '', /platforms 2 and 3|Romancecar/i],

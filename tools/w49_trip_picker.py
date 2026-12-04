@@ -150,6 +150,9 @@ PAGES = {
     # 4 Dec 2026 (w140): Hakone day trip from Tokyo (Shinjuku or Tokyo Station), Narita and Haneda offered
     "hakone-day-trip": dict(tag="hakone", pre=["Tokyo"], arrivals=["narita", "haneda"],
                             title="Going to Hakone? Get the guides on your phone."),
+    # 4 Dec 2026 (w141): Japan itinerary for 10 and 14 days, Tokyo, Kyoto and Osaka ticked, Narita and Haneda offered
+    "japan-itinerary-10-14-days": dict(tag="japan-itin14", pre=["Tokyo", "Kyoto", "Osaka"], arrivals=["narita", "haneda"],
+                                       title="Landing in Tokyo, then on to Kyoto and beyond? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

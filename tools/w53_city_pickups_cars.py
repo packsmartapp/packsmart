@@ -321,8 +321,19 @@ ch11 = add(p, "discovercars-sapporo-station",
            '<h2 id="car-rental">Car rental for trips outside Sapporo</h2>\n'
            '<p>For ski resorts and trips by road, compare self-drive rentals below.</p>\n', LEAVE)
 
+# Japan itinerary for 10 and 14 days (4 Dec 2026, w141): the transfer box after day 1 (Narita or Haneda to a Tokyo hotel);
+# the car box comes from w125 (pick-up Kanazawa, for the mountain route).
+p = os.path.join(BLOG, "japan-itinerary-10-14-days.html")
+if not os.path.isfile(p):
+    die("10 and 14 day itinerary page not found (run w141 first)")
+ch13 = add(p, "pickups-japan-itinerary-10-14-days",
+           pickups_block("pickups-japan-itinerary-10-14-days", "Your Driver at Narita or Haneda, to Your Tokyo Hotel"),
+           '<h3 id="transfer">Private airport transfer</h3>\n'
+           '<p>If you would rather have a driver than a train or bus after a long flight, you can book a private transfer from '
+           'Narita or Haneda to your hotel in Tokyo before you fly.</p>\n', '<div class="ps-day"><h3><span class="n">Day 2</span>')
+
 print("w53 stations. osaka:", ch1, "| kyoto:", ch2, "| tokyo transfer:", ch3, "| tokyo rental:", ch4,
       "| shinjuku transfer:", ch5, "| shinjuku rental:", ch6, "| ueno transfer:", ch7, "| ueno rental:", ch8,
-      "| shibuya transfer:", ch12, "| new chitose transfer+rental:", ch9, "| sapporo transfer:", ch10, "| sapporo rental:", ch11)
+      "| shibuya transfer:", ch12, "| itinerary 10-14 transfer:", ch13, "| new chitose transfer+rental:", ch9, "| sapporo transfer:", ch10, "| sapporo rental:", ch11)
 
 print("w53 done. osaka:", "added" if changed_o else "already applied", "| kyoto:", "added" if changed_k else "already applied")

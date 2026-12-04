@@ -75,6 +75,9 @@ const GUIDES = [
   ['Nagasaki day trip guide', '/blog/nagasaki-day-trip', 'nagasaki gunkanjima hashima glover oura dejima inasa kamome takeo'],
   ['travel eSIM comparison', '/blog/best-esim-international-travel-comparison', 'esim sim data roaming internet wifi wi-fi'],
   ['Japan 7-day itinerary on a budget', '/blog/japan-7-day-itinerary-budget', 'itinerary budget costs'],
+  // 4 Dec 2026 (w141): the 10 and 14 day itinerary and its JR Pass sum; guideFor() also sends 10 to 14 day, two-week and
+  // "is the JR Pass worth it" questions here
+  ['Japan itinerary for 10 and 14 days', '/blog/japan-itinerary-10-14-days', 'itinerary fortnight weeks worth'],
   // 2 Dec 2026 (w115): the etiquette guide before the Japan travel guide, so manners, tipping, onsen and tattoo questions get it on a tie;
   // guideFor() also sends any clear manners question here (ETQ_GUIDE)
   ['Japanese etiquette guide', '/blog/japan-etiquette', 'etiquette manners rude polite tipping tip tattoo tattoos onsen sento shoes slippers bow bowing chopsticks escalator escalators smoking smoke rubbish litter trash shrine temple geisha maiko'],
@@ -116,6 +119,7 @@ const FOODQ = /\beat\b|\beating\b|\bfood|foodie|dish(es)?\b|cuisine|restaurant|s
 const ALPQ = /alpine route|tateyama|kurobe|murodo|bijodaira|midagahara|daikanbo|ogizawa|yuki-no-otani|snow walls?|mikurigaike/;
 function search(q, n, topicWords, chat) {
   const qLow = q.toLowerCase();
+  const JRPWQ = /(?:jr|japan rail|rail) ?pass\b.{0,40}\b(?:worth|pay off|pays off|save|cheaper)|\b(?:worth|pay off|cheaper)\b.{0,40}(?:jr|japan rail|rail) ?pass/;   // 4 Dec 2026 (w141)
   const base = words(q);
   // a follow-up ("what about the ticket price?") about a place whose prices are in its own notes: the chat's earlier
   // questions name it, this one names no other big place (2 Dec 2026: LEGOLAND lost to the general price sheet)
@@ -165,7 +169,8 @@ function search(q, n, topicWords, chat) {
     if (nosheet && priceQ(qLow) && s > 0) { const head = KB[i].t.split(' > ').pop().toLowerCase(); s += 1.5 * base.filter(w => w.length > 3 && head.includes(w)).length; }   // 2 Dec 2026 (w123): and the section headed with the thing asked about ("the seven hells"), as the larger notes base shifted the weights
     if (/\blate\b|delay/.test(qLow) && /hours? late|delayed by/i.test(KB[i].x) && s > 0) s += 2;   // 2 Dec 2026 (w123): a delay question gets the pieces about late trains (the refund rule)
     if (/\bfined?\b|\bfines\b|penalt/.test(qLow) && /ordinances with fines/i.test(KB[i].t) && s > 0) s += 4;   // 2 Dec 2026 (w115): a fine question gets the etiquette note's table of fines
-    if (FOODQ.test(qLow) && KB[i].t.startsWith('osaka kyoto food >') && s > 0) s += 3;   // 2 Dec 2026 (w116): a local food question gets the Osaka and Kyoto food note
+    if (FOODQ.test(qLow) && KB[i].t.startsWith('osaka kyoto food >') && s > 0) s += 3;
+    if (JRPWQ.test(qLow) && KB[i].t.startsWith('japan itinerary >') && /Japan Rail Pass worth it|pass pay off/.test(KB[i].t) && s > 0) s += 6;   // 4 Dec 2026 (w141): "is the JR Pass worth it" gets the itinerary note's sums   // 2 Dec 2026 (w116): a local food question gets the Osaka and Kyoto food note
     if (KB[i].t === 'etiquette > Japanese etiquette for visitors: official sources' || KB[i].t === 'osaka kyoto food > Food in Osaka and Kyoto: official sources') s *= 0.3;   // 2 Dec 2026 (w115, and w116's food note): the note's opening says how it was made and which notes cover what, no facts
     for (const w of tw) if (DOCS[i].has(w)) s += 0.5 * Math.log(1 + KB.length / (DF.get(w) || 1));   // the page's own topic, a light nudge
     // a route named as "A to B" (either way) is the strongest sign the piece answers the question
@@ -271,14 +276,19 @@ function search(q, n, topicWords, chat) {
   // the Osaka and Kyoto food note (2 Dec 2026, w116) only for questions about local food, dishes and the food markets (its sake,
   // tea and Kuromon pieces had taken top-5 places from drinking-age and Kansai Airport questions)
   const foodMax = FOODQ.test(qLow) ? 99 : 0;
+  // the 10 and 14 day itinerary note (4 Dec 2026, w141) only for itinerary, trip-length, JR Pass and Shinkansen questions (its Nara,
+  // Kintetsu and pass lines had taken a top-5 place from a Nara day pass question); at most 1 piece for a question about a city pass
+  const ITIQ = /itinerar|iten[ae]rar|\b\d{1,2}[ -]?days?\b|\b(?:ten|eleven|twelve|thirteen|fourteen)[ -]days?\b|weeks?\b|fortnight|jr pass|japan rail|rail pass|nozomi|shinkansen|how long/;
+  const itiMax = cityPass ? 1 : ((ITIQ.test(qLow) || (topicWords || []).some(w => ITIQ.test(w))) ? 99 : 0);
   const nyMax = /new year|year[- ]end|hatsumode|shogatsu|countdown|fukubukuro|lucky bag|31 dec|dec(ember)? 3[01]|1 jan|jan(uary)? [1-3]\b|christmas|holiday season/.test(qLow) ? 99 : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0, food = 0, fuj = 0, ngy = 0, sby = 0;
+  const per = new Map(), out = []; let iti = 0, hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0, food = 0, fuj = 0, ngy = 0, sby = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
     const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isNgy = f === 'nagoya', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto', isEtq = f === 'etiquette', isFood = f === 'osaka kyoto food', isFuj = f === 'fuji', isSby = f === 'shibuya';
+    if (f === 'japan itinerary' && iti >= itiMax) continue;   // 4 Dec 2026 (w141)
     if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isNgy && ngy >= ngyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax) || (isEtq && etq >= etqMax) || (isFood && food >= foodMax) || (isFuj && fuj >= fujMax) || (isSby && sby >= sbyMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isNgy) ngy++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; if (isFood) food++; if (isFuj) fuj++; if (isSby) sby++; out.push(x); if (out.length >= n) break;
+    per.set(f, c + 1); if (f === 'japan itinerary') iti++; if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isNgy) ngy++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; if (isFood) food++; if (isFuj) fuj++; if (isSby) sby++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
@@ -290,6 +300,7 @@ const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hir
 const ETQ_GUIDE = /etiquette|manners?\b|\brude\b|impolite|tipping|\btip\b|tattoo|chopstick|escalator|bowing|slurp|otoshi|geisha|geiko|maiko|eat(ing)? while walking|shoes? off|smok\w* (on|in) the street|street smoking|tax[- ]free/;
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
+  if (/\b(?:1[0-4]|ten|eleven|twelve|thirteen|fourteen)[ -]?days?\b|\b(?:two|2)[ -]?weeks?\b|fortnight|(?:jr|japan rail) ?pass\b.{0,40}\b(?:worth|pay off|pays off|save|cheaper)|\b(?:worth|pay off|cheaper)\b.{0,40}(?:jr|japan rail) ?pass/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-itinerary-10-14-days');   // 4 Dec 2026 (w141)
   if (/\bnara\b|todai-?ji|kasuga taisha|kofuku-?ji|naramachi|isuien|wakakusa|omizutori|shika-?yose/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/nara-day-trip');   // 4 Dec 2026 (w139): "Kyoto to Nara" would score the Kyoto Station guide on a tie
   if (/dazaifu|tenmangu|futsukaichi|tabito/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/dazaifu');   // 1 Dec 2026 (w113): "Tenjin to Dazaifu by Nishitetsu" would score Hakata higher
   if (/kumamoto|\baso\b|aso-|kusasenri|suizenji|josaien|sakura-?no-?baba|kumamon|shiromegurin/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/kumamoto');   // 2 Dec 2026 (w114): "Hakata to Kumamoto" would score Hakata higher

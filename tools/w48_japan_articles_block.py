@@ -162,6 +162,10 @@ ARTICLES = {
     # 4 Dec 2026 (w140): Hakone day trip from Shinjuku or Tokyo Station; the card sits after the loop, before Owakudani
     "hakone-day-trip": ("hakone", ["shinjuku", "tokyo"], "Going to Hakone? Get the guides on your phone.", SUB_NEXT,
                         "before", '<h2 id="owakudani">'),
+    # 4 Dec 2026 (w141): Japan itinerary for 10 and 14 days; the card sits after the three routes, before the JR Pass sum
+    "japan-itinerary-10-14-days": ("japan-itin14", ["narita", "haneda"],
+                                   "Landing in Tokyo, then on to Kyoto and beyond? Get the guides on your phone.", SUB_TRIP,
+                                   "before", '<h2 id="jr-pass">'),
 }
 
 CSS = """<style id="pga-css">

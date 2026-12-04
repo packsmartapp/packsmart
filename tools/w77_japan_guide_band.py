@@ -71,6 +71,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "japan-etiquette": ("日本のマナー", "Japanese etiquette", "trip"),   # 2 Dec 2026 (w115)
     "mt-fuji-day-trip": ("富士山", "Mt Fuji day trips", "central"),
     "tateyama-kurobe-alpine-route": ("立山黒部アルペンルート", "Tateyama Kurobe Alpine Route", "central"),   # 3 Dec 2026 (w131): on the hub after the Takayama card, before Hakuba
+    "japan-itinerary-10-14-days": ("日本・10日間と14日間", "Japan in 10 and 14 days", "itinerary"),   # 4 Dec 2026 (w141)
     "hakone-day-trip": ("箱根", "Hakone Day Trip", "central"),   # 4 Dec 2026 (w140): on the hub after the Mt Fuji card, under Stations (Shinjuku)
     "nara-day-trip": ("奈良", "Nara Day Trip", "city"),   # 4 Dec 2026 (w139): on the hub after the Kyoto Station card
     "fukui-dinosaur-museum": ("福井県立恐竜博物館", "Fukui Dinosaur Museum", "central"),   # 2 Dec 2026 (w130): on the hub after the Shirakawa-go card, under Stations (Kanazawa)   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)

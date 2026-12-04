@@ -24,7 +24,9 @@ road between towering white snow walls with a small bus, snowy peaks and a blue 
 above at dusk with zebra stripes, lit buildings, big screens and a slim tower with a lit rooftop, no people, kind "shibuya-scramble") and w139 (Nara day trip, 4 Dec 2026: a five-storied pagoda at dusk over the park, a stone
 lantern, pines and three deer on the lawn, no people, kind "nara-deer-pagoda") and w140 (Hakone day trip, 4 Dec 2026: a ropeway
 with two gondolas over a steaming volcanic valley at dusk, Lake Ashi below with a red torii standing in the water and a
-small sailing boat, wooded hills, no people, kind "hakone-ropeway").
+small sailing boat, wooded hills, no people, kind "hakone-ropeway") and w141 (Japan itinerary for 10 and 14 days, 4 Dec 2026:
+a line of stops at dusk, left to right Tokyo's towers, Mt Fuji, a Kyoto pagoda, Osaka Castle and Miyajima's torii in the
+water, with a Shinkansen on a viaduct in front and a dotted route with a stop under each place, no people, kind "route-stops").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -834,10 +836,64 @@ def _hakone_ropeway():
     ground = '<rect x="-600" y="170" width="2400" height="40" fill="#1a1d42"/><path d="M-600 178 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".35"/>'
     return defs + sky + stars + far + valley + steam + lake + shine + torii + boat + trees + rope + ground
 
+def _route_stops():
+    # Japan itinerary for 10 and 14 days (w141, 4 Dec 2026): the trip as a line of stops at dusk. Left to right: Tokyo's
+    # towers with a slim lattice tower, Mt Fuji with its snow cap, a five-storied pagoda (Kyoto), Osaka Castle's keep on
+    # its stone base, and a red torii standing in the water (Miyajima). A white Shinkansen runs on a viaduct in front, and
+    # a dotted route line below has a stop under each place. Drawn, not a copy of any photo; no people.
+    defs = ('<defs><linearGradient id="psRtSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="160">'
+            '<stop offset="0" stop-color="#1f2252" stop-opacity="0"/><stop offset=".5" stop-color="#2c2f66"/>'
+            '<stop offset=".8" stop-color="#6b4f86"/><stop offset="1" stop-color="#e8a07e"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="300" fill="url(#psRtSky)"/>'
+    stars = "".join('<circle cx="%d" cy="%d" r="1.3" fill="#fff" opacity=".5"/>' % (x, y) for x, y in ((40, 18), (230, 36), (470, 12), (610, 40), (790, 16), (950, 30)))
+    sil = "#1b1f45"
+    # Tokyo: a cluster of towers with lit windows and a slim lattice tower
+    tok = ""
+    for x, w, h in ((40, 26, 58), (70, 20, 82), (94, 30, 64), (128, 22, 92), (154, 28, 70)):
+        tok += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, 140 - h, w, h, sil)
+        tok += "".join('<rect x="%d" y="%d" width="3" height="3" fill="#ffd98a" opacity=".55"/>' % (x + 5 + (k % 3) * 7, 140 - h + 8 + (k // 3) * 12)
+                       for k in range(0, (h // 14) * 3) if (k * 7 + x) % 5)
+    tok += ('<path d="M196 140 L206 52 L216 140Z" fill="none" stroke="%s" stroke-width="3"/>'
+            '<path d="M200 110 H212 M202 90 H210" stroke="%s" stroke-width="2"/><rect x="204.5" y="34" width="3" height="20" fill="%s"/>'
+            '<circle cx="206" cy="33" r="2" fill="#E94560"/>') % (sil, sil, sil)
+    # Mt Fuji with a snow cap
+    fuji = ('<path d="M250 140 Q318 104 342 62 Q352 56 362 58 Q372 56 382 62 Q406 104 474 140Z" fill="#5a63a6"/>'
+            '<path d="M342 62 Q352 56 362 58 Q372 56 382 62 L392 76 L384 82 L376 74 L368 84 L360 74 L352 84 L344 74 L336 80 L332 76Z" fill="#f4f5fb"/>')
+    # a five-storied pagoda (Kyoto)
+    pag = '<rect x="540" y="58" width="2" height="16" fill="%s"/>' % sil
+    for k in range(5):
+        y = 74 + k * 13
+        w = 20 + k * 5
+        pag += '<path d="M%d %d Q541 %d %d %d L%d %d H%d Z" fill="%s"/>' % (541 - w, y + 6, y - 2, 541 + w, y + 6, 541 + w - 6, y + 9, 541 - w + 6, sil)
+        pag += '<rect x="%d" y="%d" width="%d" height="4" fill="%s"/>' % (541 - w + 8, y + 9, 2 * w - 16, sil)
+    # Osaka Castle: stone base and three tiers with pale green roofs
+    cas = '<path d="M640 140 L650 112 H730 L740 140Z" fill="#3a3f74"/>'
+    for k, (y, w) in enumerate(((92, 34), (76, 28), (60, 20))):
+        cas += '<rect x="%d" y="%d" width="%d" height="20" fill="#e9e6f2"/>' % (690 - w + 4, y, 2 * w - 8)
+        cas += '<path d="M%d %d Q690 %d %d %d Z" fill="#6fae9c"/>' % (690 - w - 4, y + 2, y - 10, 690 + w + 4, y + 2)
+    cas += '<rect x="680" y="44" width="20" height="10" fill="#e9e6f2"/><path d="M674 46 Q690 36 706 46Z" fill="#6fae9c"/>'
+    cas += '<rect x="684" y="34" width="3" height="8" fill="#e2b34a"/><rect x="693" y="34" width="3" height="8" fill="#e2b34a"/>'
+    # Miyajima: the torii in the water
+    sea = '<path d="M790 140 H1800 V160 H790Z" fill="#3b4a8e" opacity=".7"/>'
+    tor = ('<g fill="#d8433b"><rect x="842" y="94" width="6" height="46"/><rect x="874" y="94" width="6" height="46"/>'
+           '<rect x="834" y="102" width="54" height="4"/><path d="M826 88 Q861 95 896 88 L894 95 Q861 99 828 95Z"/></g>'
+           '<g fill="#d8433b" opacity=".3"><rect x="842" y="141" width="6" height="14"/><rect x="874" y="141" width="6" height="14"/></g>')
+    # the viaduct and a Shinkansen
+    via = '<rect x="-600" y="140" width="2400" height="7" fill="#14163a"/>' + "".join('<rect x="%d" y="147" width="8" height="18" fill="#14163a"/>' % x for x in range(-560, 1800, 90))
+    train = ('<path d="M330 138 H560 Q600 138 628 130 Q606 120 560 118 H330 Q322 118 322 126 V132 Q322 138 330 138Z" fill="#f4f5fb"/>'
+             '<path d="M322 131 H590 Q600 131 610 128" fill="none" stroke="#2f6fd6" stroke-width="3"/>'
+             '<g fill="#2b3970">' + "".join('<rect x="%d" y="122" width="12" height="5" rx="1.5"/>' % x for x in range(336, 552, 20)) + '</g>'
+             '<path d="M562 121 Q590 123 612 128" fill="none" stroke="#2b3970" stroke-width="4" stroke-linecap="round"/>')
+    # the route: a dotted line with a stop under each place
+    route = '<path d="M-600 182 H1800" stroke="#00C9A7" stroke-width="2.5" stroke-dasharray="7 7" opacity=".8"/>'
+    route += "".join('<circle cx="%d" cy="182" r="6" fill="#0f0f23" stroke="#00C9A7" stroke-width="3"/>' % x for x in (120, 362, 541, 690, 861))
+    ground = '<rect x="-600" y="165" width="2400" height="45" fill="#1a1d42"/>'
+    return defs + sky + stars + fuji + tok + pag + cas + sea + tor + via + train + ground + route
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

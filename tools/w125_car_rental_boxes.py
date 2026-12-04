@@ -64,6 +64,10 @@ PAGES = [
     ("tateyama-kurobe-alpine-route", "toyama", "Toyama", "Car rental around Toyama",
      "Private cars are not allowed on the Alpine Route between Tateyama Station and Ogizawa, but a car is handy for the rest of Toyama.",
      "Pick up in Toyama, where the Shinkansen stops. Driving to one end of the route? It encourages drivers crossing it to use its vehicle transfer service."),
+    # 4 Dec 2026 (w141): the 10 and 14 day itinerary's mountain route (Kanazawa, Shirakawa-go, Takayama); Kanazawa is served
+    ("japan-itinerary-10-14-days", "kanazawa", "Kanazawa", "Car rental for the mountain route",
+     "On the 14-day mountain route, Shirakawa-go and the villages around it are a long way from any station.",
+     "Skip the car in Tokyo, Kyoto and Osaka, where trains are quicker. Pick up in Kanazawa, or search another pick-up place. In winter, ask for winter tyres."),
     ("osaka-to-fukuoka", "fukuoka", "Fukuoka", "Car rental at the Fukuoka end",
      "The Shinkansen is the quick way to Kyushu; a car is for the onsen towns and coast once you are there.",
      "Pick up in Fukuoka as you head out of town."),
