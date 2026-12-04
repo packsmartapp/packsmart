@@ -22,6 +22,9 @@ const GUIDES = [
   ['Shinjuku Station guide', '/blog/shinjuku-station-guide', 'shinjuku narita express busta odakyu keio'],
   ['Shibuya Station guide', '/blog/shibuya-station-guide', 'shibuya scramble hachiko fukuras hikarie miyamasuzaka dogenzaka'],   // 4 Dec 2026 (w138)
   ['Tokyo Station guide', '/blog/tokyo-station-guide', 'tokyo station marunouchi yaesu shinkansen'],
+  // 4 Dec 2026 (w139): the Nara day trip before the Kyoto and Osaka Station guides, so "Kyoto to Nara" questions get it; place words only
+  // (no bare 'deer', 'temple', 'park' or 'bus'); guideFor() also sends any question naming Nara or its sights here
+  ['Nara day trip guide', '/blog/nara-day-trip', 'nara todaiji todai-ji daibutsu kasuga kofukuji kofuku-ji naramachi isuien gangoji wakakusa omizutori'],
   ['Kyoto Station guide', '/blog/kyoto-station-guide', 'kyoto station hachijo bus'],
   ['Osaka Station guide', '/blog/osaka-station-guide', 'osaka shin-osaka umeda'],
   ['Narita Airport guide', '/blog/narita-airport-guide', 'narita airport'],
@@ -278,12 +281,13 @@ function search(q, n, topicWords, chat) {
 }
 const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chitose Airport guide', ueno: 'Ueno Station guide', shinjuku: 'Shinjuku Station guide',
   tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide',
-  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide', takayama: 'Takayama Station guide', nagoya: 'Nagoya Station guide', shibuya: 'Shibuya Station guide' };
-const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'], takayama: ['takayama'], nagoya: ['nagoya'], shibuya: ['shibuya'] };
+  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide', takayama: 'Takayama Station guide', nagoya: 'Nagoya Station guide', shibuya: 'Shibuya Station guide', nara: 'Nara day trip guide' };
+const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'], takayama: ['takayama'], nagoya: ['nagoya'], shibuya: ['shibuya'], nara: ['nara'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
 const ETQ_GUIDE = /etiquette|manners?\b|\brude\b|impolite|tipping|\btip\b|tattoo|chopstick|escalator|bowing|slurp|otoshi|geisha|geiko|maiko|eat(ing)? while walking|shoes? off|smok\w* (on|in) the street|street smoking|tax[- ]free/;
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
+  if (/\bnara\b|todai-?ji|kasuga taisha|kofuku-?ji|naramachi|isuien|wakakusa|omizutori|shika-?yose/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/nara-day-trip');   // 4 Dec 2026 (w139): "Kyoto to Nara" would score the Kyoto Station guide on a tie
   if (/dazaifu|tenmangu|futsukaichi|tabito/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/dazaifu');   // 1 Dec 2026 (w113): "Tenjin to Dazaifu by Nishitetsu" would score Hakata higher
   if (/kumamoto|\baso\b|aso-|kusasenri|suizenji|josaien|sakura-?no-?baba|kumamon|shiromegurin/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/kumamoto');   // 2 Dec 2026 (w114): "Hakata to Kumamoto" would score Hakata higher
   if (/\bfuji\b|mt\.? ?fuji|fuji-?q|kawaguchi|chureito|gotemba|fuji safari/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/mt-fuji-day-trip');
@@ -304,7 +308,7 @@ const REGION_WORDS = {
   tokyo: /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|kanto|yokohama|disney/,
   kansai: /kansai|\bkix\b|osaka|kyoto|nara|kobe|umeda|namba|universal studios|\busj\b/,
 };
-const TOPIC_REGION = { sapporo: 'hokkaido', 'new-chitose': 'hokkaido', ueno: 'tokyo', shinjuku: 'tokyo', tokyo: 'tokyo', shibuya: 'tokyo', narita: 'tokyo', haneda: 'tokyo', kyoto: 'kansai', osaka: 'kansai', kansai: 'kansai' };
+const TOPIC_REGION = { sapporo: 'hokkaido', 'new-chitose': 'hokkaido', ueno: 'tokyo', shinjuku: 'tokyo', tokyo: 'tokyo', shibuya: 'tokyo', narita: 'tokyo', haneda: 'tokyo', kyoto: 'kansai', osaka: 'kansai', kansai: 'kansai', nara: 'kansai' };
 function regionOf(text) { for (const r in REGION_WORDS) if (REGION_WORDS[r].test(text)) return r; return ''; }
 function regionFor(q, prev, topic) { const now = q.toLowerCase(); return regionOf(now) || (PLACE_Q.test(now) ? '' : regionOf(prev.toLowerCase()) || TOPIC_REGION[topic]) || ''; }
 

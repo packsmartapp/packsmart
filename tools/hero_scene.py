@@ -21,7 +21,8 @@ w123 (Nagoya Station, 2 Dec 2026: Nagoya Castle's keep with its green roofs and 
 "nagoya-castle-dusk") and w130 (Fukui Dinosaur Museum, 2 Dec 2026: a dinosaur skeleton under the museum's silver
 egg-shaped dome at dusk, snowy mountains behind, kind "dino-dome") and w131 (Tateyama Kurobe Alpine Route, 3 Dec 2026: a
 road between towering white snow walls with a small bus, snowy peaks and a blue sky behind, kind "snow-wall") and w138 (Shibuya Station, 4 Dec 2026: the Scramble Crossing from
-above at dusk with zebra stripes, lit buildings, big screens and a slim tower with a lit rooftop, no people, kind "shibuya-scramble").
+above at dusk with zebra stripes, lit buildings, big screens and a slim tower with a lit rooftop, no people, kind "shibuya-scramble") and w139 (Nara day trip, 4 Dec 2026: a five-storied pagoda at dusk over the park, a stone
+lantern, pines and three deer on the lawn, no people, kind "nara-deer-pagoda").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -738,10 +739,65 @@ def _shibuya_scramble():
     return ('<rect x="-600" y="0" width="2400" height="200" fill="#1f2252"/>' + glow + star + far + blocks + tower + road + cross + diag + lights)
 
 
+def _nara_deer_pagoda():
+    # Nara Park at dusk (w139, 4 Dec 2026): a five-storied pagoda (a drawn one, not a copy of any temple's) dark against a
+    # warm sky, a stone lantern, pines, and three deer on the lawn: a stag with antlers, a doe grazing and a doe looking
+    # round. No people. The pagoda and the deer stay centred; the sky, the hills and the lawn run past both edges.
+    defs = ('<defs><linearGradient id="psNaraSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#1f2252" stop-opacity="0"/><stop offset=".4" stop-color="#2a2a60"/>'
+            '<stop offset=".72" stop-color="#5a4478"/><stop offset=".9" stop-color="#c0787a"/><stop offset="1" stop-color="#eaa77e"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psNaraSky)"/>'
+    stars = "".join('<circle cx="%d" cy="%d" r="1.3" fill="#fff" opacity=".5"/>' % (x, y) for x, y in ((80, 22), (210, 44), (340, 16), (700, 26), (820, 50), (930, 20), (30, 64), (970, 70)))
+    moon = '<circle cx="800" cy="44" r="12" fill="#fff3c4" opacity=".9"/>'
+    hills = ('<path d="M-600 124 Q-400 92 -200 110 Q0 84 180 106 Q320 92 420 118 L620 118 Q760 88 900 104 Q1100 86 1300 108 Q1550 90 1800 118 V170 H-600Z" fill="#3b3f72"/>'
+             '<path d="M-600 150 Q-300 132 0 144 Q220 136 340 150 L680 150 Q820 134 1000 146 Q1300 132 1800 150 V200 H-600Z" fill="#283158"/>')
+    # the pagoda: five roofs, each a little narrower, a finial on top
+    pag = '<g fill="#161a36">'
+    y = 162
+    for i in range(5):
+        w = 92 - i * 12
+        h = 15
+        pag += '<rect x="%d" y="%d" width="%d" height="%d"/>' % (500 - (w * 0.55) // 2, y - h, int(w * 0.55), h)
+        y -= h
+        pag += '<path d="M%d %d Q500 %d %d %d L%d %d L%d %d Z"/>' % (500 - w, y + 2, y - 4, 500 + w, y + 2, 500 + w * 0.62, y - 8, 500 - w * 0.62, y - 8)
+        y -= 8
+    pag += '<rect x="497" y="%d" width="6" height="34"/>' % (y - 34)
+    pag += "".join('<rect x="490" y="%d" width="20" height="2.4"/>' % (y - 30 + k * 7) for k in range(4))
+    pag += '<rect x="440" y="160" width="120" height="8"/></g>'
+    win = "".join('<rect x="%d" y="%d" width="6" height="5" fill="#ffd98a" opacity=".5"/>' % (497, yy) for yy in (148, 125))
+    # stone lantern on the left of the pagoda
+    lantern = ('<g fill="#20264a"><rect x="372" y="160" width="26" height="6"/><rect x="380" y="132" width="10" height="28"/>'
+               '<rect x="374" y="124" width="22" height="8"/><path d="M366 124 L385 110 L404 124Z"/><circle cx="385" cy="107" r="3"/></g>'
+               '<rect x="378" y="125" width="14" height="6" fill="#ffd98a" opacity=".7"/>')
+    def pine(x, h):
+        return ('<rect x="%d" y="%d" width="5" height="%d" fill="#1a2036"/>' % (x - 2, 176 - h // 2, h // 2)
+                + "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="7" fill="#1c2a3a"/>' % (x + dx, 176 - h + dy, rx) for dx, dy, rx in ((0, 0, 20), (-10, 14, 18), (12, 22, 16))))
+    pines = "".join(pine(x, h) for x, h in ((-140, 60), (-40, 50), (60, 64), (170, 54), (230, 40), (800, 44), (880, 62), (960, 52), (1060, 60), (1150, 50)))
+    deer_c = '#1b1f3a'
+    def deer(x, flip=False, graze=False, antlers=False):
+        sx = -1 if flip else 1
+        g = '<g transform="translate(%d 0) scale(%d 1)" fill="%s" stroke="%s" stroke-linecap="round">' % (x, sx, deer_c, deer_c)
+        g += '<ellipse cx="0" cy="150" rx="20" ry="9" stroke="none"/>'                               # body
+        g += '<path d="M-14 154 L-16 172 M-6 156 L-6 172 M10 156 L11 172 M16 154 L18 172" stroke-width="3" fill="none"/>'   # legs
+        g += '<path d="M-20 148 L-25 144" stroke-width="3" fill="none"/>'                              # tail
+        if graze:
+            g += '<path d="M16 146 L26 160 L30 168" stroke-width="5" fill="none"/><ellipse cx="31" cy="169" rx="6" ry="3.5" stroke="none"/>'
+        else:
+            g += '<path d="M15 146 L24 128" stroke-width="6" fill="none"/><ellipse cx="29" cy="126" rx="8" ry="4.5" stroke="none"/>'
+            g += '<path d="M22 123 L19 116" stroke-width="2.5" fill="none"/>'                          # ear
+            if antlers:
+                g += ('<path d="M24 122 L22 104 M22 112 L15 106 M22 106 L28 98 M26 122 L30 106 M30 112 L36 106" '
+                      'stroke-width="2" fill="none"/>')
+        return g + '</g>'
+    herd = deer(300, antlers=True) + deer(640, graze=True) + deer(720, flip=True)
+    ground = '<rect x="-600" y="172" width="2400" height="40" fill="#1a1d42"/><path d="M-600 180 H1800" stroke="#5e6ab0" stroke-width="1.5" opacity=".35"/>'
+    return defs + sky + stars + moon + hills + pines + pag + win + lantern + herd + ground
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

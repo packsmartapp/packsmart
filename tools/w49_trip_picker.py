@@ -144,6 +144,9 @@ PAGES = {
     # 3 Dec 2026 (w131): Tateyama Kurobe Alpine Route, Kanazawa ticked (Toyama is 20 minutes from Kanazawa by Shinkansen)
     "tateyama-kurobe-alpine-route": dict(tag="alpine-route", pre=["Kanazawa"],
                                          title="Going to the Alpine Route? Get the guides on your phone."),
+    # 4 Dec 2026 (w139): Nara day trip, Kyoto and Osaka ticked (the trains leave from both), Kansai Airport offered
+    "nara-day-trip": dict(tag="nara", pre=["Kyoto", "Osaka"], arrivals=["kix"],
+                          title="Going to Nara? Get the guides on your phone."),
 }
 
 CSS = """<style id="pga-css">

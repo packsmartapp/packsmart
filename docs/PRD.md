@@ -98,6 +98,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 - Body copy carries no prices and no partner names; blocks carry them.
 - Each page links to its Pocket Guide (airport and station pages) and the trip picker (F11) where it applies.
 - Photos are own or licensed, with a credit line and no identifiable people.
+- Day trip articles without a Pocket Guide of their own (Shirakawa-go, Dazaifu, Kumamoto, Nagasaki, Mt Fuji, the Fukui Dinosaur Museum, the Alpine Route and, since 4 Dec 2026, Nara at `/blog/nara-day-trip`, w139) follow the same rules and point to the nearest station guide and its Pocket Guide.
 **Open:** Haruka price wording awaits the owner; Kyoto city-bus fare wording check; optional own USJ photo.
 
 ### F9 Pocket Guides (Built)

@@ -156,6 +156,9 @@ ARTICLES = {
     # 3 Dec 2026 (w131): Tateyama Kurobe Alpine Route; the card sits after getting to both ends, before the luggage service
     "tateyama-kurobe-alpine-route": ("alpine-route", ["kanazawa", "takayama"], "Going to the Alpine Route? Get the guides on your phone.", SUB_NEXT,
                                      "before", '<h2 id="luggage">'),
+    # 4 Dec 2026 (w139): Nara day trip; the card sits after getting there and getting around, before the deer rules
+    "nara-day-trip": ("nara", ["kyoto", "osaka"], "Going to Nara? Get the guides on your phone.", SUB_NEXT,
+                      "before", '<h2 id="deer">'),
 }
 
 CSS = """<style id="pga-css">

@@ -43,6 +43,9 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                              # Mt Fuji day trips (w122, 2 Dec 2026): the bus and trains leave from Shinjuku, so after Golden Gai
                                              ("fuji", "富士山", "From Shinjuku, about 1 h 45 by bus", "mt-fuji-day-trip",
                                               "Mt Fuji day trips", "How do I get from Shinjuku to Kawaguchiko by bus?")],
+                  # Nara day trip (w139, 4 Dec 2026): by Kintetsu or JR from Kyoto Station, so right after the Kyoto card
+                  "kyoto-station-guide": [("nara", "奈良", "From Kyoto, about 35 to 50 min by train", "nara-day-trip",
+                                           "Nara day trip", "How do I get from Kyoto to Nara?")],
                   # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
                   "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
                                               "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?"),
@@ -888,6 +891,8 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                               "checked": "1 DEC<br>2026", "top": "夜</span> · Night out", "stub": "横丁</span> · ALLEYS", "note": "Bars, skewers<br>Rules, cash", "ask": "Golden Gai"},
                  "shirakawago": {"name": "Shirakawa-go", "blurb": "The thatched gassho village: the buses from Kanazawa and Takayama (book ahead), the village's rules, what to see and the 2027 light-up.",
                                  "checked": "1 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "合掌造り</span> · GASSHO", "note": "Buses, rules<br>Light-up", "ask": "Shirakawa-go"},
+                 "nara": {"name": "Nara day trip", "blurb": "Kintetsu or JR from Kyoto and Osaka, the official deer rules, Todai-ji, Kasuga Taisha, Naramachi, luggage and the winter deer calling.",
+                          "checked": "4 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "鹿</span> · DEER", "note": "Trains, deer<br>Temples", "ask": "Nara"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
                               "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
                  "alpine": {"name": "Tateyama Kurobe Alpine Route", "blurb": "Across the North Japan Alps from Toyama to Nagano by train, cable car, bus and ropeway: the 2027 season, the snow walls at Murodo, timed boarding and luggage forwarding.",

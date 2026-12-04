@@ -43,6 +43,7 @@ JAPAN = {  # the w77 pages
     "mt-fuji-day-trip",   # 2 Dec 2026 (w122)
     "fukui-dinosaur-museum",   # 2 Dec 2026 (w130)
     "tateyama-kurobe-alpine-route",   # 3 Dec 2026 (w131)
+    "nara-day-trip",   # 4 Dec 2026 (w139)
 }
 BLOCK = re.compile(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->\n", re.S)
 CSSBLOCK = re.compile(r'<style id="ps-bud-css">.*?</style>\n', re.S)
