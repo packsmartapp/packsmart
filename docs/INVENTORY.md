@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 03 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 04 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -35,6 +35,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_japan_words.js`
 - `api/_offers.js`
 - `api/_packy_png.js`
+- `api/_winter.js`
 - `api/ask.js`
 - `api/checklist-ics.js`
 - `api/email-chat.js`
@@ -187,6 +188,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w133_privacy_ads_line.py` | w133: one paragraph in the privacy policy about visits from Google ads (owner, 3 Dec 2026, before the Google Search ad |
 | `w134_japan_quiz.py` | w134: /japan-quiz, the answer page for the one-question quizzes in our emails (owner, 3 Dec 2026: "push the engagement |
 | `w135_travel_checklist.py` | w135: the travel checklist with dates, on /blog/international-travel-checklist (owner, 3 Dec 2026; Japan first). |
+| `w136_winter_list.py` | w136: the winter packing list that fits the trip, on /blog/winter-travel-packing-list (owner, 4 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |

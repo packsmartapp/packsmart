@@ -16,6 +16,7 @@ import { knownOffer, SW_REWARD } from './_offers.js';
 import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
+import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 // 3 Dec 2026: 10 emails an hour per IP (5 stopped a reader who re-planned and re-sent); the trip-tips "Yes please" has
@@ -156,6 +157,7 @@ export default async function handler(req, res) {
   if (b.kind === 'words') return sendWords(req, res, b, email, country, origin);
   if (b.kind === 'budget') return sendBudget(req, res, b, email, country, origin);
   if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
+  if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
   const items = (Array.isArray(b.items) ? b.items : []).slice(-10)
     .map(x => ({ q: String((x && x.q) || '').slice(0, 300), a: String((x && x.a) || '').slice(0, 4000), o: knownOffer(x && x.offer), g: guideOk(x && x.guide) }))
     .filter(x => x.q && x.a);
@@ -481,6 +483,79 @@ async function sendChecklist(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_checklist', d, ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me my list" on /blog/winter-travel-packing-list (kind: 'winter', 4 Dec 2026, owner: readers may email themselves
+// what they made, D58). Only the three answers and the ids of ticked items come from the request; every item and partner
+// link comes from api/_winter.js and this file. Limited per address like the checklist email (3 an hour). No trip-tips
+// question: the list is not about one destination.
+const WL_SW = 'ari---newsletter---winter-list-email---dec-2026';
+const WL_OFFERS = {   // the page's partner offers (w136 OFFERS), with the email's own campaign tags
+  esim: ['See eSIM plans', 'https://airalo.tpo.lu/LOclxKpq'],
+  tours: ['Browse snow tours and day trips', 'https://www.getyourguide.com/s/?q=snow%20day%20trip&partner_id=D7IXONS&cmp=ps-winter-list-email'],
+  insurance: ['Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + WL_SW + '&utm_campaign=' + WL_SW + '&utm_source=26492686&utm_medium=Ambassador']};
+async function sendWinter(req, res, b, email, origin) {
+  const c = Number(b.c), n = Number(b.n), sn = Number(b.s);
+  if (![1, 2, 3, 4].includes(c) || ![0, 1, 2].includes(n) || ![0, 1].includes(sn)) return res.status(400).json({ ok: false, error: 'Please answer the three questions first.' });
+  const jp = WL_JAPAN.find(j => j.k === String(b.jp || '')) || null;
+  const ids = new Set(WL_ITEMS.map(i => i.id));
+  const done = new Set((Array.isArray(b.done) ? b.done : []).slice(0, 40).map(String).filter(k => ids.has(k)));
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('winter-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_winter_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this list to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('winter-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const open = SITE + '/blog/winter-travel-packing-list?c=' + c + '&n=' + n + '&s=' + sn + (done.size ? '&done=' + [...done].sort().join('.') : '') + '&src=winter_email#winter-travel-packing-checklist';
+  const list = WL_ITEMS.filter(i => c >= i.lo && c <= i.hi && (!i.snow || sn === 1));
+  const qty = i => i.q ? ' × ' + i.q[n] : '';
+  const left = list.filter(i => !done.has(i.id)).length;
+  const head = 'Your winter packing list' + (jp ? ' for ' + jp.name : '');
+  const sub = WL_BANDS[c - 1][0] + ' (' + WL_BANDS[c - 1][1] + ') · ' + WL_NIGHTS[n].toLowerCase() + ' · ' + (sn ? 'snow or ice' : 'no snow') + ' · ' + left + ' of ' + list.length + ' still to pack';
+  const link = (u, t) => '<a href="' + esc(u) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(t) + '</a>';
+  const rows = WL_SECTIONS.map(sec => {
+    const its = list.filter(i => i.sec === sec); if (!its.length) return '';
+    return '<tr><td style="padding:14px 14px 4px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + esc(sec) + '</td></tr>' +
+      its.map(i => { const ok = done.has(i.id), o = i.p && WL_OFFERS[i.p];
+        return '<tr><td style="padding:10px 14px;border-top:1px solid #e3e8ec;' + (ok ? 'color:#8a93a6;' : 'color:#0f0f23;') + '">' +
+          '<div style="font-weight:bold;">' + (ok ? '&#9745; <s>' + esc(i.t + qty(i)) + '</s>' : '&#9744; ' + esc(i.t) + (i.q ? ' <span style="color:#0a8f78;">' + esc(qty(i)) + '</span>' : '')) + '</div>' +
+          (ok || !i.d ? '' : '<div style="font-size:14px;color:#3b4256;line-height:1.45;margin-top:2px;">' + esc(i.d) + '</div>') +
+          (!ok && o ? '<div style="margin-top:6px;">' + link(o[1], o[0]) + ' <span style="font-size:12px;color:#8a93a6;">(partner link)</span></div>' +
+            (i.p === 'insurance' ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') : '') +
+          '</td></tr>'; }).join('');
+  }).join('');
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#10052;&#65039;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 6px;">' + esc(sub) + '</p>' +
+    (jp ? '<p style="color:#8a93a6;font-size:12px;margin:0 0 14px;">' + esc(jp.note) + '</p>' : '') +
+    '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open my list</a></p>' +
+    '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 22px;">Tick things off as you pack; your ticks are kept on that phone or computer.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your winter packing list on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + sub + (jp ? '\n' + jp.note : '') + '\n\nOpen my list: ' + open + '\n\n' +
+    WL_SECTIONS.map(sec => { const its = list.filter(i => i.sec === sec); return its.length ? sec.toUpperCase() + '\n' + its.map(i => (done.has(i.id) ? '[x] ' : '[ ] ') + i.t + qty(i) +
+      (done.has(i.id) ? '' : (i.d ? '\n    ' + i.d : '') + (i.p && WL_OFFERS[i.p] ? '\n    ' + WL_OFFERS[i.p][0] + ' (partner link): ' + WL_OFFERS[i.p][1] : ''))).join('\n') + '\n' : ''; }).filter(Boolean).join('\n');
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head, html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] winter list only | from the winter packing list',
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (the winter list does not ask)\nFrom: the winter packing list ("Email me my list")' +
+        '\nAnswers: ' + sub + (jp ? '\nJapan button: ' + jp.name : '') + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_winter_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_winter', c, n, s: sn, jp: jp ? jp.k : '', done: done.size, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_winter', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
