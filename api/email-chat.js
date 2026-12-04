@@ -349,9 +349,11 @@ export function budgetGuides(P, n) {
   return [...new Set(keys.filter(k => k && GM_GUIDES[k]))].slice(0, 6);
 }
 function budgetGuidesHtml(SITE, keys) {
-  const cell = k => '<td width="50%" valign="top" style="padding:5px;"><a href="' + SITE + '/' + k + '-pocket?src=budget_email" style="display:block;text-decoration:none;background:#ffffff;border:2px solid #1e2433;border-radius:14px;padding:10px;box-shadow:0 3px 0 #1e2433;color:#0f0f23;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td width="46" valign="middle"><img src="' + SITE + '/images/' + BUDGET_PG_ICON[k] + '" width="38" height="38" alt="" style="display:block;border:0;border-radius:9px;"></td>' +
-    '<td valign="middle" style="font-weight:bold;font-size:14px;line-height:1.25;color:#0f0f23;">' + esc(GM_GUIDES[k].name) + '</td></tr></table></a></td>';
+  // no table inside a link: some mail clients split it into an empty bar above the tile (4 Dec 2026)
+  const cell = k => { const u = SITE + '/' + k + '-pocket?src=budget_email';
+    return '<td width="50%" valign="top" style="padding:5px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;background:#ffffff;border:2px solid #1e2433;border-radius:14px;box-shadow:0 3px 0 #1e2433;"><tr>' +
+    '<td width="48" valign="middle" style="padding:10px 0 10px 10px;"><a href="' + u + '" style="text-decoration:none;"><img src="' + SITE + '/images/' + BUDGET_PG_ICON[k] + '" width="38" height="38" alt="" style="display:block;border:0;border-radius:9px;"></a></td>' +
+    '<td valign="middle" style="padding:10px 10px 10px 2px;"><a href="' + u + '" style="display:block;text-decoration:none;font-weight:bold;font-size:14px;line-height:1.25;color:#0f0f23;">' + esc(GM_GUIDES[k].name) + '</a></td></tr></table></td>'; };
   let rows = '';
   for (let i = 0; i < keys.length; i += 2) rows += '<tr>' + cell(keys[i]) + (keys[i + 1] ? cell(keys[i + 1]) : '<td width="50%"></td>') + '</tr>';
   return '<h2 style="font-size:16px;color:#0f0f23;margin:24px 0 4px;">Your Pocket Guides &#128241;</h2>' +
