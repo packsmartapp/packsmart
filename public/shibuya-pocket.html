@@ -301,6 +301,12 @@ body{font-family:"Nunito",-apple-system,"Segoe UI",Roboto,sans-serif!important;c
 .seg button[aria-pressed="true"] small{color:#C9D1F0!important}
 .conn{background:#fff!important;border:2px solid #1f2937!important;border-radius:18px!important;box-shadow:0 3px 0 #1f2937!important}
 .conn .ic svg{width:34px;height:34px}
+/* 4 Dec 2026 (owner): room between the terminal buttons' shadow and the connecting button below them (Narita, Haneda) */
+.seg+.conn{margin-top:14px!important}
+/* 4 Dec 2026 (owner, option B): the WhatsApp pill drawn like the tiles, white with the dark outline, only the icon in green */
+.wa{background:#fff!important;color:#1f2937!important;border:2px solid #1f2937;box-shadow:0 3px 0 #1f2937!important;height:48px!important;font-family:"Fredoka","Nunito",sans-serif!important;font-weight:600!important;font-size:1.02rem!important}
+.wa svg path:first-child{stroke:#128C7E}.wa svg path+path{fill:#128C7E}
+.wa:active{transform:translateY(2px);box-shadow:0 1px 0 #1f2937!important}
 .tiles .tile:not(.more){border:2px solid #1f2937!important;border-radius:20px!important;box-shadow:0 3px 0 #1f2937!important;background:#fff!important}
 .tiles.pane .tile:not(.more){flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:12px!important;min-height:96px!important}
 .tiles.pane .tile:not(.more).c0,.tiles .tile.c0{background:#DFF7F0!important}
