@@ -30,6 +30,7 @@ This page says what exists and where. It does not repeat file contents, because 
 ## api/ (Vercel functions)
 
 - `api/_checklist.js`
+- `api/_guide_mail.js`
 - `api/_japan_kb.js`
 - `api/_japan_lessons.js`
 - `api/_japan_words.js`
@@ -195,6 +196,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w140_hakone_day_trip_page.py` | w140: new page /blog/hakone-day-trip (4 Dec 2026, backlog B110 step 3). Hakone as a day trip from Tokyo, for the search |
 | `w141_japan_10_14_day_itinerary_page.py` | w141: new page /blog/japan-itinerary-10-14-days (4 Dec 2026, backlog B110 step 4). A Japan itinerary for 10 days and for |
 | `w142_save_first_guide.py` | w142: one main button, "Save your first Pocket Guide in 10 seconds" (owner, 4 Dec 2026, from tester feedback: |
+| `w143_pocket_email.py` | w143: "Email me this guide" on the Pocket Guides (owner, 4 Dec 2026, from tester feedback: capture the email at the moment |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |

@@ -3,6 +3,8 @@
 // from the request. And (28 Nov 2026) "Email it to me" on the Japan budget calculator (kind: 'budget'): the total, the
 // trip, a link that reopens the exact budget and the booking links; only numbers and the calculator's own settings are
 // accepted, and the partner links come from this file, never from the request.
+// And (4 Dec 2026) "Email me this guide" on the Pocket Guides (kind: 'guide'): the guide's key facts from
+// api/_guide_mail.js, its link and the 7-day route; only the guide's key comes from the request.
 // Sends the traveller their Packy conversation from hello@packsmartapp.com (the site's Hostinger mailbox, already used by
 // subscribe.js; EMAIL_USER / EMAIL_PASSWORD in Vercel), and sends hello@packsmartapp.com a copy of the signup: the email,
 // whether they ticked "trip tips" (marketing consent), their trip month and the page. That mailbox is the list until an
@@ -16,6 +18,7 @@ import { knownOffer, SW_REWARD } from './_offers.js';
 import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
+import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE } from './_guide_mail.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -129,9 +132,10 @@ export default async function handler(req, res) {
     if (b.tips !== true) return res.status(400).json({ ok: false, error: 'Nothing to update.' });
     const ip2 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (limited('tips:' + ip2, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
-    const door = b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : 'packy';
+    const gk = /^guide-([a-z-]+)$/.exec(String(b.from || '')), guide = gk && GM_GUIDES[gk[1]] ? gk[1] : '';
+    const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
-    const topics = door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
     // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
     // even when they first joined through Packy (MailerLite keeps the first door)
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
@@ -143,8 +147,8 @@ export default async function handler(req, res) {
       try {
         const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
         await t.sendMail({ from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
-          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : ''),
-          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : 'chat was') + ' emailed)\nTrip month: ' + (trip2 || 'not sure') +
+          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : guide ? ' | from the ' + GM_GUIDES[guide].title : ''),
+          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (' + (guide ? 'ticked "Yes please" when emailing themselves the ' + GM_GUIDES[guide].title : 'tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : 'chat was') + ' emailed') + ')\nTrip month: ' + (trip2 || 'not sure') +
             '\nCountry: ' + COUNTRIES[country] + '\nTopics: ' + (topics.join(', ') || '-') + '\nMailerLite: ' + ml + '\nTime (UTC): ' + new Date().toISOString() +
             (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
         noted = true;
@@ -158,6 +162,7 @@ export default async function handler(req, res) {
   if (b.kind === 'budget') return sendBudget(req, res, b, email, country, origin);
   if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
   if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
+  if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
   const items = (Array.isArray(b.items) ? b.items : []).slice(-10)
     .map(x => ({ q: String((x && x.q) || '').slice(0, 300), a: String((x && x.a) || '').slice(0, 4000), o: knownOffer(x && x.offer), g: guideOk(x && x.guide) }))
     .filter(x => x.q && x.a);
@@ -558,6 +563,69 @@ async function sendWinter(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_winter', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me this guide" on the Pocket Guides (kind: 'guide', 4 Dec 2026, owner, from tester feedback; D58: a reader may
+// email themselves what they used on the site). Only the guide's key comes from the request: every fact, the 7-day route
+// and every link come from api/_guide_mail.js and this file. No prices and no partner links (the guide carries both).
+// Limited per address like the checklist email (3 an hour). Trip tips are a separate "Yes please" (update, from guide-<key>).
+// label and text: "Skyliner: about 40 min", "Welcome Suica is a ...", "Terminal 1 — ATMs: 1F"
+const gmSep = t => /^is /.test(t) ? ' ' : /^[A-Z][^:]{0,40}:/.test(t) ? ' — ' : ': ';
+async function sendGuide(req, res, b, email, origin) {
+  const key = String(b.guide || ''), g = Object.prototype.hasOwnProperty.call(GM_GUIDES, key) ? GM_GUIDES[key] : null;
+  if (!g) return res.status(400).json({ ok: false, error: 'Not available for this guide yet.' });
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('guide-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_guide_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this guide to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('guide-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const open = SITE + '/' + key + '-pocket?src=pg_email', route = SITE + '/blog/japan-7-day-itinerary-budget?src=pg_email';
+  const head = 'Your ' + g.title;
+  const rows = GM_SECTIONS.map(sec => {
+    const fs = g.facts.filter(f => f[0] === sec); if (!fs.length) return '';
+    return '<tr><td style="padding:14px 14px 4px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + esc(sec) + '</td></tr>' +
+      fs.map(f => '<tr><td style="padding:8px 14px;border-top:1px solid #e3e8ec;font-size:15px;color:#0f0f23;line-height:1.45;">' +
+        (f[1] ? '<b>' + esc(f[1]) + '</b>' + gmSep(f[2]) : '') + esc(f[2]) + '</td></tr>').join('');
+  }).join('');
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#9992;&#65039;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 6px;">' + esc(g.name) + '&rsquo;s key facts, from the guide (checked ' + esc(g.checked) + ').</p>' +
+    '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open the ' + esc(g.title) + '</a></p>' +
+    '<p style="color:#3b4256;font-size:14px;line-height:1.5;margin:8px 0 22px;"><b>Keep it on your phone:</b> add it to your Home Screen first (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for &ldquo;Ready offline &#10003;&rdquo;. Then it works with no signal.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
+    '<p style="font-size:13px;color:#5a6378;margin:8px 4px 0;">Times change: check the operator before you travel. The guide has the floors, the maps and the rest.</p>' +
+    '<h2 style="font-size:17px;color:#0f0f23;margin:26px 0 8px;">Our 7-day Japan route</h2>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
+    GM_ROUTE.map((d, i) => '<tr><td style="padding:9px 14px;' + (i ? 'border-top:1px solid #e3e8ec;' : '') + 'font-size:14px;color:#0f0f23;">' + esc(d) + '</td></tr>').join('') + '</table>' +
+    '<p style="margin:10px 4px 0;"><a href="' + esc(route) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">The full 7-day route, day by day &rarr;</a></p>' +
+    askLine(SITE, 'pg_email') +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">You received this because you asked for the ' + esc(g.title) + ' on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + g.name + '\'s key facts, from the guide (checked ' + g.checked + ').\n\nOpen the guide: ' + open +
+    '\nKeep it on your phone: add it to your Home Screen first (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for "Ready offline". Then it works with no signal.\n\n' +
+    GM_SECTIONS.map(sec => { const fs = g.facts.filter(f => f[0] === sec); return fs.length ? sec.toUpperCase() + '\n' + fs.map(f => '- ' + (f[1] ? f[1] + gmSep(f[2]) : '') + f[2]).join('\n') + '\n' : ''; }).filter(Boolean).join('\n') +
+    '\nTimes change: check the operator before you travel.\n\nOUR 7-DAY JAPAN ROUTE\n' + GM_ROUTE.join('\n') + '\nThe full route: ' + route;
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head + ': the key facts', html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] guide only | Japan | from the ' + g.title,
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (a separate "Yes please" follows if they ticked it)\nFrom: the ' + g.title + ' ("Email me this guide")' +
+        '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_guide_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_guide', guide: key, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_guide', guide: key, ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
