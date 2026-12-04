@@ -102,7 +102,7 @@ PAGE_HTML = """<!DOCTYPE html>
 <meta name="theme-color" content="#0f0f23">
 <link rel="manifest" href="/japan-phrasebook.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/images/phrasebook-fuku-apple-touch-180.png">
+<link rel="apple-touch-icon" href="/images/phrasebook-fuku2-apple-touch-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Phrasebook">
@@ -243,7 +243,7 @@ main{max-width:640px;margin:0 auto;padding:4px 16px calc(96px + env(safe-area-in
 <body>
 <header class="top">
   <a class="bk" href="/japan?src=phrasebook" aria-label="Back to Japan">%%IC_LEFT%%</a>
-  <img src="/images/phrasebook-fuku-icon-192.png" width="34" height="34" alt="" class="fk">
+  <img src="/images/phrasebook-fuku2-icon-192.png" width="34" height="34" alt="" class="fk">
   <div class="tt"><h1>Fuku’s <span>Phrasebook</span></h1><span class="sub" id="st">No app · works offline</span></div>
   <button type="button" class="info" id="info" aria-label="About Fuku’s Phrasebook">%%IC_INFO%%</button>
 </header>
@@ -378,7 +378,7 @@ document.getElementById('list').addEventListener('click',function(){if(VIEW==='l
 // are still shut (one opens each day on this phone). Shown once, on a first visit that does not come from a lesson
 // link; the info button opens it again with the notes on the voice and offline use.
 function welcome(again){var n=KEYS.length-1,shut=KEYS.filter(function(k){return !isOpen(k);}).length;
- openSheet('Welcome to Fuku’s Phrasebook','<div class="wl-top"><img src="/images/phrasebook-fuku-icon-192.png" width="64" height="64" alt=""><div><span class="sh-k">Fuku’s Phrasebook</span><h2>Konnichiwa! I’m Fuku.</h2></div></div>'+
+ openSheet('Welcome to Fuku’s Phrasebook','<div class="wl-top"><img src="/images/phrasebook-fuku2-icon-192.png" width="64" height="64" alt=""><div><span class="sh-k">Fuku’s Phrasebook</span><h2>Konnichiwa! I’m Fuku.</h2></div></div>'+
   '<button type="button" class="wl-hi" id="wlHi">'+IC.speaker+'Say hi to Fuku</button>'+
   '<ul class="wl">'+
   '<li><span class="hi">'+IC.calendar+'</span><div><b>One new lesson opens each day</b><span>'+(!shut?'All '+n+' lessons are open on this phone.':shut===n-1?'Your first words and Lesson 1 are open now. The other '+shut+' lessons open one a day on this phone, so it never feels like too much.':(KEYS.length-shut)+' of '+KEYS.length+' are open now. The other '+shut+' open one a day on this phone.')+'</span></div></li>'+
@@ -440,7 +440,7 @@ for tok in ("%%",):
 SW = """/* Fuku's Phrasebook service worker (tools/w81_fuku_phrasebook.py). Network first, saved copy when offline. */
 var V='%s';
 var PAGE='%s';
-var SHELL=[PAGE,'/japan-phrasebook.webmanifest','/favicon-32.png','/images/phrasebook-fuku-icon-192.png','/images/phrasebook-fuku-icon-512.png'];
+var SHELL=[PAGE,'/japan-phrasebook.webmanifest','/favicon-32.png','/images/phrasebook-fuku2-icon-192.png','/images/phrasebook-fuku2-icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
@@ -484,12 +484,12 @@ MANIFEST = json.dumps({
     "description": "Japanese for your trip. Tap to hear each phrase. Works offline.",
     "start_url": PAGE + "?src=homescreen", "scope": PAGE, "display": "standalone",
     "background_color": "#0f0f23", "theme_color": "#0f0f23", "lang": "en",
-    "icons": [{"src": "/images/phrasebook-fuku-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-              {"src": "/images/phrasebook-fuku-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-              {"src": "/images/phrasebook-fuku-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+    "icons": [{"src": "/images/phrasebook-fuku2-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+              {"src": "/images/phrasebook-fuku2-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+              {"src": "/images/phrasebook-fuku2-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
     indent=2, ensure_ascii=False)
 
-for f in ("images/phrasebook-fuku-icon-192.png", "images/phrasebook-fuku-icon-512.png", "images/phrasebook-fuku-icon-maskable-512.png", "images/phrasebook-fuku-apple-touch-180.png"):
+for f in ("images/phrasebook-fuku2-icon-192.png", "images/phrasebook-fuku2-icon-512.png", "images/phrasebook-fuku2-icon-maskable-512.png", "images/phrasebook-fuku2-apple-touch-180.png"):
     if not os.path.exists(os.path.join(PUB, f)):
         die("missing icon " + f)
 open(os.path.join(PUB, "japan-phrasebook.html"), "w", encoding="utf-8").write(PAGE_HTML)
