@@ -40,6 +40,12 @@ for g in guides:
     if not os.path.isfile(os.path.join(PUB, "images", g["icon"])):
         die("guide icon missing: images/" + g["icon"])
 
+# The emailed words (api/email-chat.js, POCKET_ICONS) show every guide's icon: fail if one is missing there (4 Dec 2026).
+_mail = open(os.path.join(ROOT, "api", "email-chat.js"), encoding="utf-8").read()
+for g in guides:
+    if "['%s', " % g["key"] not in _mail:
+        die("api/email-chat.js POCKET_ICONS lacks the %s guide" % g["key"])
+
 about = open(os.path.join(PUB, "about.html"), encoding="utf-8").read()
 i_hero = about.find("<!-- HERO -->")
 i_foot = about.find('<footer class="footer">')

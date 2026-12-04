@@ -566,18 +566,30 @@ const POCKET_ICONS = [
   ['haneda', 'Haneda Airport', 'haneda-icon-v2-192.png', 'Haneda'], ['narita', 'Narita Airport', 'narita-icon-v2-192.png', 'Narita'],
   ['kix', 'Kansai Airport', 'kix-icon-192.png', 'Kansai'], ['new-chitose', 'New Chitose Airport', 'new-chitose-icon-192.png', 'New Chitose'],
   ['tokyo', 'Tokyo Station', 'tokyo-icon-192.png', 'Tokyo'], ['shinjuku', 'Shinjuku Station', 'shinjuku-icon-192.png', 'Shinjuku'],
-  ['ueno', 'Ueno Station', 'ueno-icon-192.png', 'Ueno'], ['kyoto', 'Kyoto Station', 'kyoto-icon-192.png', 'Kyoto'],
-  ['osaka', 'Shin-Osaka and Umeda', 'osaka-icon-192.png', 'Osaka'], ['sapporo', 'Sapporo Station', 'sapporo-icon-192.png', 'Sapporo']];
+  ['shibuya', 'Shibuya Station', 'shibuya-icon-v2-192.png', 'Shibuya'], ['ueno', 'Ueno Station', 'ueno-icon-192.png', 'Ueno'],
+  ['nagoya', 'Nagoya Station', 'nagoya-icon-v2-192.png', 'Nagoya'],
+  ['kyoto', 'Kyoto Station', 'kyoto-icon-192.png', 'Kyoto'], ['osaka', 'Shin-Osaka and Umeda', 'osaka-icon-192.png', 'Osaka'],
+  ['hiroshima', 'Hiroshima Station', 'hiroshima-icon-v2-192.png', 'Hiroshima'], ['miyajima', 'Miyajima', 'miyajima-icon-v2-192.png', 'Miyajima'],
+  ['hakata', 'Hakata Station', 'hakata-icon-v2-192.png', 'Hakata'],
+  ['kanazawa', 'Kanazawa Station', 'kanazawa-icon-v2-192.png', 'Kanazawa'], ['takayama', 'Takayama Station', 'takayama-icon-v2-192.png', 'Takayama'],
+  ['sapporo', 'Sapporo Station', 'sapporo-icon-192.png', 'Sapporo']];
+// Every guide in tools/pocket_guides.json must be listed here: tools/w129_pocket_guides_page.py fails if one is missing.
+const POCKET_COLS = 5;
 // one row of tappable icons in an email-safe table (images load from the site; the name shows if images are blocked)
-function iconRow(title, list, SITE) {
-  const w = Math.floor(100 / 6);
-  return '<p style="margin:4px 4px 6px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + title + '</p>' +
+function iconRow(title, all, SITE) {
+  let out = '';
+  for (let i = 0; i < all.length; i += POCKET_COLS) out += iconRow1(i ? '' : title, all.slice(i, i + POCKET_COLS), SITE);
+  return out;
+}
+function iconRow1(title, list, SITE) {
+  const w = Math.floor(100 / POCKET_COLS);
+  return (title ? '<p style="margin:4px 4px 6px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + title + '</p>' : '') +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 10px;"><tr>' +
     list.map(g => '<td width="' + w + '%" align="center" valign="top" style="padding:0 1px 6px;">' +
       '<a href="' + SITE + '/' + g[0] + '-pocket?src=packy_email" style="text-decoration:none;color:#0f0f23;">' +
       '<img src="' + SITE + '/images/' + g[2] + '" width="46" height="46" alt="' + esc(g[1]) + ' Pocket Guide" style="display:block;margin:0 auto;border-radius:12px;border:0;">' +
       '<span style="display:block;margin-top:5px;font-size:11px;font-weight:bold;color:#0f0f23;line-height:1.2;">' + esc(g[3]) + '</span></a></td>').join('') +
-    (list.length < 6 ? '<td width="' + (100 - w * list.length) + '%">&nbsp;</td>' : '') + '</tr></table>';
+    (list.length < POCKET_COLS ? '<td width="' + (100 - w * list.length) + '%">&nbsp;</td>' : '') + '</tr></table>';
 }
 
 // ---- MailerLite: the trip-tips list (26 Nov 2026). Group ids are not secret; the key is MAILERLITE_API_KEY (a Vercel Secret).
