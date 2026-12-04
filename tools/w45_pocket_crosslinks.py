@@ -47,8 +47,10 @@ G = {
     "takayama": ("Takayama Station", "\U0001F689", "Bus Center, Shirakawa-go buses, the Hida, old town", "trn"),
     # 2 Dec 2026 (w123): Nagoya Station ("trn"): its next-stop card goes at the end of the Trains tab
     "nagoya": ("Nagoya Station", "\U0001F685", "Shinkansen gates, Centrair trains, Ghibli Park, lockers", "trn"),
+    # 4 Dec 2026 (w138): Shibuya Station ("trn"): its next-stop card goes at the end of the Trains tab
+    "shibuya": ("Shibuya Station", "\U0001F6A6", "Which exit, Narita Express, airport buses, Shibuya Sky", "trn"),
 }
-ORDER = ["haneda", "narita", "kix", "new-chitose", "tokyo", "shinjuku", "ueno", "kyoto", "osaka", "sapporo", "kanazawa", "takayama", "nagoya", "hiroshima", "hakata", "miyajima"]
+ORDER = ["haneda", "narita", "kix", "new-chitose", "tokyo", "shinjuku", "shibuya", "ueno", "kyoto", "osaka", "sapporo", "kanazawa", "takayama", "nagoya", "hiroshima", "hakata", "miyajima"]
 NEXT = {
     "narita": ["tokyo", "shinjuku", "ueno"], "haneda": ["tokyo", "shinjuku"], "kix": ["osaka", "kyoto"],
     "tokyo": ["kyoto", "osaka", "kanazawa"], "kyoto": ["osaka", "kix"], "osaka": ["kyoto", "kix"],
@@ -62,6 +64,7 @@ NEXT = {
     "kanazawa": ["kyoto", "osaka", "tokyo", "takayama"],
     "takayama": ["nagoya", "kanazawa", "shinjuku", "kyoto", "osaka"],
     "nagoya": ["takayama", "kyoto", "osaka", "tokyo"],
+    "shibuya": ["narita", "haneda", "shinjuku"],
 }
 HEAD = {
     "narita": ("Heading into Tokyo?", "Your next pocket guides."),
@@ -80,6 +83,7 @@ HEAD = {
     "kanazawa": ("Heading on?", "Your next pocket guides."),
     "takayama": ("Heading on?", "Your next pocket guides."),
     "nagoya": ("Heading on?", "Your next pocket guides."),
+    "shibuya": ("Flying out, or on to Shinjuku?", "Your next pocket guides."),
 }
 SAVE_LINE = " Open it while you have signal, then add it to your home screen."
 

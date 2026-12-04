@@ -273,6 +273,17 @@ ch8 = add(p, "discovercars-ueno-station",
           '<h2 id="car-rental">Car rental for trips outside Tokyo</h2>\n'
           '<p>For trips by road, compare self-drive rentals below.</p>\n', LEAVE)
 
+# Shibuya Station (4 Dec 2026, w138): the transfer box only, as on the Shinjuku guide (Narita or Haneda to a Shibuya hotel);
+# no car box (the Tokyo pages carry one each). It goes at the end of the airports section, before "At the station".
+p = os.path.join(BLOG, "shibuya-station-guide.html")
+if not os.path.isfile(p):
+    die("shibuya station page not found (run w138 first)")
+ch12 = add(p, "pickups-shibuya-station",
+           pickups_block("pickups-shibuya-station", "Your Driver at Narita or Haneda, to Your Shibuya Hotel"),
+           '<h3 id="transfer">Private airport transfer</h3>\n'
+           '<p>If you would rather have a driver than a train or bus after a long flight, you can book a private transfer from '
+           'Narita or Haneda to your hotel in Shibuya before you fly.</p>\n', '<h2 id="at-the-station">')
+
 # New Chitose Airport and Sapporo Station (24 Nov 2026, owner's request). Pick-up places checked in the DiscoverCars
 # widget on 24 Nov 2026: chitose/cts shows "Chitose Airport, Chitose, Japan"; sapporo/sapporo-railway-station shows
 # "Sapporo Train Station, Sapporo, Japan" (sapporo/cts is NOT a place; it falls back to the whole city). The transfer
@@ -312,6 +323,6 @@ ch11 = add(p, "discovercars-sapporo-station",
 
 print("w53 stations. osaka:", ch1, "| kyoto:", ch2, "| tokyo transfer:", ch3, "| tokyo rental:", ch4,
       "| shinjuku transfer:", ch5, "| shinjuku rental:", ch6, "| ueno transfer:", ch7, "| ueno rental:", ch8,
-      "| new chitose transfer+rental:", ch9, "| sapporo transfer:", ch10, "| sapporo rental:", ch11)
+      "| shibuya transfer:", ch12, "| new chitose transfer+rental:", ch9, "| sapporo transfer:", ch10, "| sapporo rental:", ch11)
 
 print("w53 done. osaka:", "added" if changed_o else "already applied", "| kyoto:", "added" if changed_k else "already applied")

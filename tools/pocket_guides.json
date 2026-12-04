@@ -72,6 +72,15 @@
       "stop": "Tokyo"
     },
     {
+      "key": "shibuya",
+      "name": "Shibuya Station",
+      "country": "Japan",
+      "type": "Station",
+      "icon": "shibuya-icon-v2-192.png",
+      "blurb": "Which exit, Narita Express, airport buses, Shibuya Sky",
+      "stop": "Tokyo"
+    },
+    {
       "key": "ueno",
       "name": "Ueno Station",
       "country": "Japan",

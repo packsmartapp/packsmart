@@ -299,6 +299,15 @@ const CASES = [
   ['How long is the walk from Shimoyoshida Station to the Chureito Pagoda?', '', /徒歩約25分|30分ほどで忠霊塔/],
   ['Can I climb Mt Fuji in December?', '', /currently closed|Outside of the climbing season/],
   ['Do I need face recognition to enter Fuji-Q Highland?', '', /顔認証/],
+  // 4 Dec 2026: Shibuya Station (w138, docs/research/shibuya-sources.md); the article's opening questions first (topic shibuya)
+  ['Which exit for the Scramble Crossing at Shibuya?', 'shibuya', /A8/],
+  ['How do I get from Shibuya to Narita Airport?', 'shibuya', /Narita Express|N'EX|1 hour 40/],
+  ['Where is the Shibuya Sky entrance?', 'shibuya', /14F|14階/],
+  ['Can I bring a suitcase to Shibuya Sky?', '', /suitcases|46F/],
+  ['Where can I leave my luggage at Shibuya Station?', '', /shibuya-san|WANDER COMPASS/],
+  ['What time is the last Yamanote Line from Shibuya?', '', /0:33|0:48/],
+  ['Is there a Seven Bank ATM at Shibuya Station?', '', /Seven Bank/],
+  ['Can I drink on the street in Shibuya at night?', '', /18:00/],
   // 2 Dec 2026: Nagoya Station (w123, docs/research/nagoya-sources.md); the article's opening questions first (topic nagoya)
   ['How do I get Ghibli Park tickets?', 'nagoya', /on the 10th at 2 p\.m\.|Advanced reservation specific to the date/],
   ['How do I get from Centrair Airport to Nagoya Station?', 'nagoya', /29 minutes|approx\. 30 minutes/],

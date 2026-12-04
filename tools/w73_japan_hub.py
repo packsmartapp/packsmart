@@ -56,7 +56,7 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                               "Tateyama Kurobe Alpine Route", "When can I see the snow walls on the Alpine Route?"),
                                              ("hakuba", "白馬", "From Tokyo, from 2 h 50 via Nagano", "hakuba",
                                               "Hakuba", "How do I get from Tokyo to Hakuba?")]}
-STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide",
+STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "shibuya-station-guide", "ueno-station-guide", "kyoto-station-guide",
             "osaka-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]   # Kanazawa (w109, 1 Dec 2026): Central Japan, so with the stations, not Beyond
 
 
@@ -836,7 +836,7 @@ def plan_html():
             '<p class="jp-esim-line" style="margin-top:8px">🙇 First time in Japan? <a href="/blog/japan-etiquette?src=hub_plan" data-board="etiquette">Japanese etiquette, and the rules that carry fines &rarr;</a></p>'
             '</section>')
 
-KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋"}
+KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}
 def stations_html():
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
     out = []

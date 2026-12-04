@@ -1,0 +1,31 @@
+{
+  "name": "Shibuya Station Pocket Guide",
+  "short_name": "Shibuya",
+  "description": "A simple Shibuya Station helper that works offline: which exit, the JR tracks, the Narita Express and airport buses, luggage, ATMs and the way into Shibuya Sky.",
+  "start_url": "/shibuya-pocket",
+  "scope": "/shibuya-pocket",
+  "display": "standalone",
+  "background_color": "#3b3290",
+  "theme_color": "#1a1a3e",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/shibuya-icon-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/shibuya-icon-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/shibuya-icon-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

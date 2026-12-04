@@ -20,6 +20,7 @@ const GUIDES = [
   // words only (no bare 'bus', 'lake', 'outlet' or 'safari'); guideFor() also sends any question naming Fuji, Kawaguchiko or Gotemba here
   ['Mt Fuji day trip guide', '/blog/mt-fuji-day-trip', 'fuji fuji-q fujiq kawaguchiko kawaguchi chureito fujiyoshida shimoyoshida gotemba otsuki fujikyu oshino'],
   ['Shinjuku Station guide', '/blog/shinjuku-station-guide', 'shinjuku narita express busta odakyu keio'],
+  ['Shibuya Station guide', '/blog/shibuya-station-guide', 'shibuya scramble hachiko fukuras hikarie miyamasuzaka dogenzaka'],   // 4 Dec 2026 (w138)
   ['Tokyo Station guide', '/blog/tokyo-station-guide', 'tokyo station marunouchi yaesu shinkansen'],
   ['Kyoto Station guide', '/blog/kyoto-station-guide', 'kyoto station hachijo bus'],
   ['Osaka Station guide', '/blog/osaka-station-guide', 'osaka shin-osaka umeda'],
@@ -250,6 +251,10 @@ function search(q, n, topicWords, chat) {
   // trips from it (its Shinkansen timetable, Nozomi, IC card, weather and help pieces would otherwise push other places' answers out of the top 5)
   const NGYQ = /nagoya|ghibli|centrair|\bchubu\b|meitetsu|kintetsu|\bmu ?sky\b|μsky|inuyama|atsuta|legoland|sea life|linimo|fujigaoka|aonami|kinjo|scmaglev|maglev|railway park|toyota|nagakute|me~?guru|hitsumabushi|kishimen|tebasaki|miso.?katsu|miso.?nikomi|tenmusu|ten-musu|morning service|ogura|manaca|toica|\bise\b|kanayama|sakae|jingu-?mae/;
   const ngyMax = (NGYQ.test(qLow) || (topicWords || []).some(w => NGYQ.test(w))) ? 99 : 0;
+  // the Shibuya note (4 Dec 2026, w138) only when the question or the page is about Shibuya (its drinking, ATM, bus and Fuji lines
+  // had taken a top-5 place from a drinking-in-parks question)
+  const SBYQ = /shibuya|hachiko|scramble|miyamasuzaka|dogenzaka|hikarie|mark city|fukuras|shibu hachi|tokyu toyoko|den-?en-?toshi|inokashira/;
+  const sbyMax = (SBYQ.test(qLow) || (topicWords || []).some(w => SBYQ.test(w))) ? 99 : 0;
   const kumMax = /kumamoto|\baso\b|aso-|suizenji|kumamon|shiromegurin|kikuchi|amakusa/.test(qLow) ? 99 : 0;
   // the etiquette note (2 Dec 2026, w115) only for questions about manners, customs and the rules with fines (its train, onsen,
   // shrine and money pieces would otherwise push station, airport and route answers out of the top 5); at most 2 pieces when the
@@ -261,20 +266,20 @@ function search(q, n, topicWords, chat) {
   // tea and Kuromon pieces had taken top-5 places from drinking-age and Kansai Airport questions)
   const foodMax = FOODQ.test(qLow) ? 99 : 0;
   const nyMax = /new year|year[- ]end|hatsumode|shogatsu|countdown|fukubukuro|lucky bag|31 dec|dec(ember)? 3[01]|1 jan|jan(uary)? [1-3]\b|christmas|holiday season/.test(qLow) ? 99 : 0;
-  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0, food = 0, fuj = 0, ngy = 0;
+  const per = new Map(), out = []; let hok = 0, hir = 0, fuk = 0, bep = 0, nag = 0, pea = 0, yat = 0, ny = 0, gg = 0, col = 0, knz = 0, shk = 0, tky = 0, hak = 0, daz = 0, kum = 0, etq = 0, food = 0, fuj = 0, ngy = 0, sby = 0;
   for (const x of list) {
     const t = KB[x[1]].t, f = t.split(' > ')[0], c = per.get(f) || 0;
     const isHok = /^sapporo/.test(f) || (f === 'japan prices' && HOKQ.test(t.toLowerCase()));
-    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isNgy = f === 'nagoya', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto', isEtq = f === 'etiquette', isFood = f === 'osaka kyoto food', isFuj = f === 'fuji';
-    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isNgy && ngy >= ngyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax) || (isEtq && etq >= etqMax) || (isFood && food >= foodMax) || (isFuj && fuj >= fujMax)) continue;
-    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isNgy) ngy++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; if (isFood) food++; if (isFuj) fuj++; out.push(x); if (out.length >= n) break;
+    const isHir = f === 'hiroshima', isPeace = f === 'hiroshima peace', isFuk = f === 'fukuoka', isYat = f === 'fukuoka yatai', isBep = f === 'beppu', isNag = f === 'nagasaki', isNy = f === 'new year', isGg = f === 'golden gai', isCol = f === 'japan cost of living', isKnz = f === 'kanazawa', isShk = f === 'shirakawago', isTky = f === 'takayama', isNgy = f === 'nagoya', isHak = f === 'hakuba', isDaz = f === 'dazaifu', isKum = f === 'kumamoto', isEtq = f === 'etiquette', isFood = f === 'osaka kyoto food', isFuj = f === 'fuji', isSby = f === 'shibuya';
+    if ((c >= 4 && !(f === 'japan prices' && budget.length && c < 6)) || (isHok && hok >= hokMax) || (isHir && hir >= hirMax) || (isFuk && fuk >= fukMax) || (isBep && bep >= bepMax) || (isNag && nag >= nagMax) || (isPeace && pea >= peaceMax) || (isYat && yat >= yatMax) || (isNy && ny >= nyMax) || (isGg && gg >= ggMax) || (isCol && col >= colMax) || (isKnz && knz >= knzMax) || (isShk && shk >= shkMax) || (isTky && tky >= tkyMax) || (isNgy && ngy >= ngyMax) || (isHak && hak >= hakMax) || (isDaz && daz >= dazMax) || (isKum && kum >= kumMax) || (isEtq && etq >= etqMax) || (isFood && food >= foodMax) || (isFuj && fuj >= fujMax) || (isSby && sby >= sbyMax)) continue;
+    per.set(f, c + 1); if (isHok) hok++; if (isHir) hir++; if (isFuk) fuk++; if (isBep) bep++; if (isNag) nag++; if (isPeace) pea++; if (isYat) yat++; if (isNy) ny++; if (isGg) gg++; if (isCol) col++; if (isKnz) knz++; if (isShk) shk++; if (isTky) tky++; if (isNgy) ngy++; if (isHak) hak++; if (isDaz) daz++; if (isKum) kum++; if (isEtq) etq++; if (isFood) food++; if (isFuj) fuj++; if (isSby) sby++; out.push(x); if (out.length >= n) break;
   }
   return out.map(x => KB[x[1]]);
 }
 const TOPIC_GUIDE = { sapporo: 'Sapporo Station guide', 'new-chitose': 'New Chitose Airport guide', ueno: 'Ueno Station guide', shinjuku: 'Shinjuku Station guide',
   tokyo: 'Tokyo Station guide', kyoto: 'Kyoto Station guide', osaka: 'Osaka Station guide', narita: 'Narita Airport guide', haneda: 'Haneda Airport guide', kansai: 'Kansai Airport guide',
-  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide', takayama: 'Takayama Station guide', nagoya: 'Nagoya Station guide' };
-const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'], takayama: ['takayama'], nagoya: ['nagoya'] };
+  miyajima: 'Hiroshima to Miyajima guide', hiroshima: 'Hiroshima Station guide', fukuoka: 'Hakata Station guide', kanazawa: 'Kanazawa Station guide', takayama: 'Takayama Station guide', nagoya: 'Nagoya Station guide', shibuya: 'Shibuya Station guide' };
+const TOPIC_WORDS = { sapporo: ['sapporo'], 'new-chitose': ['chitose', 'airport'], ueno: ['ueno'], shinjuku: ['shinjuku'], tokyo: ['tokyo'], kyoto: ['kyoto'], osaka: ['osaka'], narita: ['narita'], haneda: ['haneda'], kansai: ['kansai', 'kix'], miyajima: ['miyajima'], hiroshima: ['hiroshima'], fukuoka: ['fukuoka', 'hakata'], kanazawa: ['kanazawa'], takayama: ['takayama'], nagoya: ['nagoya'], shibuya: ['shibuya'] };
 const GENERIC_GUIDE_WORDS = new Set('airport station bus ski rental rent car hire park cherry blossom day trips hotels snow festival zoo shinkansen express visa season packing budget weather money cash plug tipping etiquette pass jr'.split(' '));
 const ETQ_GUIDE = /etiquette|manners?\b|\brude\b|impolite|tipping|\btip\b|tattoo|chopstick|escalator|bowing|slurp|otoshi|geisha|geiko|maiko|eat(ing)? while walking|shoes? off|smok\w* (on|in) the street|street smoking|tax[- ]free/;
 function guideFor(q, topic) {
@@ -299,7 +304,7 @@ const REGION_WORDS = {
   tokyo: /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|kanto|yokohama|disney/,
   kansai: /kansai|\bkix\b|osaka|kyoto|nara|kobe|umeda|namba|universal studios|\busj\b/,
 };
-const TOPIC_REGION = { sapporo: 'hokkaido', 'new-chitose': 'hokkaido', ueno: 'tokyo', shinjuku: 'tokyo', tokyo: 'tokyo', narita: 'tokyo', haneda: 'tokyo', kyoto: 'kansai', osaka: 'kansai', kansai: 'kansai' };
+const TOPIC_REGION = { sapporo: 'hokkaido', 'new-chitose': 'hokkaido', ueno: 'tokyo', shinjuku: 'tokyo', tokyo: 'tokyo', shibuya: 'tokyo', narita: 'tokyo', haneda: 'tokyo', kyoto: 'kansai', osaka: 'kansai', kansai: 'kansai' };
 function regionOf(text) { for (const r in REGION_WORDS) if (REGION_WORDS[r].test(text)) return r; return ''; }
 function regionFor(q, prev, topic) { const now = q.toLowerCase(); return regionOf(now) || (PLACE_Q.test(now) ? '' : regionOf(prev.toLowerCase()) || TOPIC_REGION[topic]) || ''; }
 

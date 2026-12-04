@@ -7,7 +7,8 @@ dark title card (public/images/hiroshima-station-card-680.webp, made by w95; no 
 w98) after it, with its title card public/images/hakata-station-card-680.webp (made by w98); Kanazawa Station (1 Dec 2026,
 w109) after it, with its title card public/images/kanazawa-station-card-680.webp (made by w109); Takayama Station (1 Dec 2026,
 w111) after it, with its title card public/images/takayama-station-card-680.webp (made by w111); Nagoya Station (2 Dec 2026,
-w123) after it, with its title card public/images/nagoya-station-card-680.webp (made by w123).
+w123) after it, with its title card public/images/nagoya-station-card-680.webp (made by w123); Shibuya Station (4 Dec 2026,
+w138) after it, with its title card public/images/shibuya-station-card-680.webp (made by w138).
 Run from the repo root:  python3 tools/w59_shinjuku_station_card.py   (after w58, w68, w70 and w71 have built the articles)
 Idempotent: a card whose link is already on the page is skipped.
 Needs public/images/shinjuku-station-card-680.webp (crop of the PAKUTASO photo of the Shinjuku Ogado bridge) and
@@ -72,6 +73,11 @@ CARDS = [
      "Nagoya Station Guide 2026: Ghibli Park, Shinkansen, Exits, Lockers &amp; Day Trips",
      "Which side of the station, the Shinkansen gates, lockers, the train from Centrair, and how to reach Ghibli Park, LEGOLAND, Nagoya Castle and Inuyama Castle.",
      "December 2, 2026 &middot; 18 min read", "Nagoya Station"),
+    ("shibuya-station-guide", "shibuya-station-card-680.webp",
+     "PackSmart title card: Shibuya Station, with the Scramble Crossing",
+     "Shibuya Station Guide 2026: Which Exit, the Narita Express, Airport Buses, Lockers and Shibuya Sky",
+     "Which exit for the Scramble Crossing, the JR tracks, the Narita Express and the airport buses, luggage, ATMs, and the way into Shibuya Sky.",
+     "December 4, 2026 &middot; 14 min read", "Shibuya Station"),
 ]
 if not os.path.exists(PAGE):
     sys.exit("run this from the repo root (cannot find " + PAGE + ")")

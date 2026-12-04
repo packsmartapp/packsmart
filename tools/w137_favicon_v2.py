@@ -9,7 +9,9 @@ picture, and a tag on every page means no page falls back to the old /favicon.ic
 
 What it does, on every .html under public/ (web stories included):
 - removes any <link rel="icon"> or <link rel="shortcut icon"> tag,
-- adds ICON_TAGS right after the viewport meta (or after <meta charset>, or at the start of <head>),
+- adds ICON_TAGS right after the viewport meta (or after <meta charset>, or at the start of <head>), ON THE SAME LINE:
+  the page generators (w123 and others) check the Japan guide's head by line number, so a new line broke them (fixed
+  4 Dec 2026, when the Shibuya generator w138 first ran after w137),
 - fails if any page is left without ICON_TAGS or with an old favicon tag.
 /favicon.ico and /favicon-32.png stay (crawlers ask for /favicon.ico; old service workers list /favicon-32.png).
 Next time the icon changes: new file names (favicon-v3-*), never the same names.
@@ -44,14 +46,14 @@ for dp, dn, fn in os.walk(PUB):
             pages.append(os.path.join(dp, f))
 for p in sorted(pages):
     s = open(p, encoding="utf-8").read()
-    if s.count(ICON_TAGS) == 1 and not OLD.search(s.replace(ICON_TAGS, "")):
+    if s.count(ICON_TAGS) == 1 and ("\n" + ICON_TAGS) not in s and not OLD.search(s.replace(ICON_TAGS, "")):
         continue
-    t = OLD.sub("", s.replace(ICON_TAGS, ""))
+    t = OLD.sub("", s.replace("\n" + ICON_TAGS, "").replace(ICON_TAGS, ""))
     m = (re.search(r'<meta\s+name="viewport"[^>]*>', t, re.I) or re.search(r'<meta\s+charset[^>]*>', t, re.I)
          or re.search(r'<head[^>]*>', t, re.I))
     if not m:
         die("no <head> in " + os.path.relpath(p, ROOT))
-    t = t[:m.end()] + "\n" + ICON_TAGS + t[m.end():]
+    t = t[:m.end()] + ICON_TAGS + t[m.end():]   # on the same line: no new line, so the generators' fixed template lines (w123 and others) hold
     if t != s:
         open(p, "w", encoding="utf-8").write(t)
         changed += 1
@@ -59,7 +61,7 @@ for p in sorted(pages):
 bad = []
 for p in pages:
     s = open(p, encoding="utf-8").read()
-    if s.count(ICON_TAGS) != 1 or OLD.search(s.replace(ICON_TAGS, "")):
+    if s.count(ICON_TAGS) != 1 or ("\n" + ICON_TAGS) in s or OLD.search(s.replace(ICON_TAGS, "")):
         bad.append(os.path.relpath(p, PUB))
 if bad:
     die("icon tags wrong on: " + ", ".join(bad))

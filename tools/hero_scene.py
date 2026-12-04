@@ -20,7 +20,8 @@ Mt Fuji with its snow cap over a lake at dawn, a pale sun, pines on the shore an
 w123 (Nagoya Station, 2 Dec 2026: Nagoya Castle's keep with its green roofs and the two golden shachihoko at dusk, kind
 "nagoya-castle-dusk") and w130 (Fukui Dinosaur Museum, 2 Dec 2026: a dinosaur skeleton under the museum's silver
 egg-shaped dome at dusk, snowy mountains behind, kind "dino-dome") and w131 (Tateyama Kurobe Alpine Route, 3 Dec 2026: a
-road between towering white snow walls with a small bus, snowy peaks and a blue sky behind, kind "snow-wall").
+road between towering white snow walls with a small bus, snowy peaks and a blue sky behind, kind "snow-wall") and w138 (Shibuya Station, 4 Dec 2026: the Scramble Crossing from
+above at dusk with zebra stripes, lit buildings, big screens and a slim tower with a lit rooftop, no people, kind "shibuya-scramble").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -682,10 +683,65 @@ def _snow_wall():
     return defs + sky + sun + clouds + peaks + road + line + lwall + rwall + layers + shine + bus
 
 
+def _shibuya_scramble():
+    # The Shibuya Scramble Crossing at dusk (w138, Shibuya Station guide, 4 Dec 2026): a wide street crossing seen from
+    # above with white zebra stripes on all four sides and the two diagonals, tall buildings with lit windows and big
+    # coloured screens behind, one slim tower with a lit rooftop deck, and traffic lights on red. No people, no logos.
+    # The crossing and the buildings stay centred; the sky, the road and the far blocks run past both edges.
+    glow = '<ellipse cx="500" cy="170" rx="900" ry="80" fill="#e94560" opacity=".10"/><ellipse cx="500" cy="160" rx="520" ry="46" fill="#ff9f6b" opacity=".10"/>'
+    star = "".join('<circle cx="%d" cy="%d" r="1.3" fill="#fff" opacity=".5"/>' % (x, y) for x, y in ((90, 26), (210, 18), (330, 40), (690, 22), (860, 30), (950, 54), (30, 52)))
+    far = "".join('<rect x="%d" y="%d" width="%d" height="%d" fill="#262a5a"/>' % (x, y, w, 200 - y) for x, y, w in
+                  ((-600, 96, 220), (-360, 84, 160), (-180, 104, 120), (1040, 90, 180), (1240, 100, 220), (1480, 86, 260)))
+    def block(x, y, w, fill, screen=None):
+        out = '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, y, w, 132 - y, fill)
+        for wy in range(y + 10, 124, 12):
+            for wx in range(x + 6, x + w - 8, 12):
+                if (wx * 7 + wy * 3) % 5:
+                    out += '<rect x="%d" y="%d" width="6" height="5" fill="#ffd98a" opacity="%s"/>' % (wx, wy, ".75" if (wx + wy) % 3 else ".35")
+        if screen:
+            sx, sy, sw, sh, c1, c2 = screen
+            out += ('<rect x="%d" y="%d" width="%d" height="%d" rx="2" fill="%s"/><rect x="%d" y="%d" width="%d" height="%d" fill="%s" opacity=".7"/>'
+                    % (sx, sy, sw, sh, c1, sx + 4, sy + 4, sw // 2, sh - 8, c2))
+        return out
+    blocks = (block(150, 70, 90, "#2f3470", (160, 82, 56, 28, "#00C9A7", "#7ff0dc"))
+              + block(240, 90, 70, "#353a7a")
+              + block(310, 60, 80, "#2b3068", (318, 74, 52, 34, "#E94560", "#ffb3c1"))
+              + block(610, 76, 86, "#2f3470", (620, 88, 60, 30, "#f5c542", "#fff0b3"))
+              + block(696, 92, 74, "#353a7a")
+              + block(770, 66, 90, "#2b3068", (780, 80, 64, 26, "#5e8bff", "#c9d6ff")))
+    tower = ('<rect x="430" y="6" width="96" height="126" fill="#30366f"/>'
+             '<path d="M426 6 H530 V14 H426Z" fill="#00C9A7" opacity=".9"/><path d="M420 0 H536 V6 H420Z" fill="#7ff0dc" opacity=".55"/>'
+             + "".join('<rect x="%d" y="%d" width="3" height="104" fill="#8fa0e6" opacity=".35"/>' % (x, 22) for x in range(440, 522, 10)))
+    road = ('<path d="M-600 132 H1800 V200 H-600Z" fill="#20234a"/>'
+            '<path d="M-600 132 H1800" stroke="#6f7090" stroke-width="2"/>')
+    def stripes(x0, x1, y0, y1, n, horiz=True):
+        out = ""
+        for k in range(n):
+            if horiz:
+                x = x0 + (x1 - x0) * k / n
+                out += '<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="#eef0f6" opacity=".85"/>' % (x, y0, (x1 - x0) / n * 0.55, y1 - y0)
+            else:
+                y = y0 + (y1 - y0) * k / n
+                out += '<rect x="%d" y="%.1f" width="%d" height="%.1f" fill="#eef0f6" opacity=".85"/>' % (x0, y, x1 - x0, (y1 - y0) / n * 0.55)
+        return out
+    cross = (stripes(300, 700, 138, 150, 22) + stripes(300, 700, 186, 198, 22)
+             + stripes(270, 296, 152, 184, 6, False) + stripes(704, 730, 152, 184, 6, False))
+    diag = ""
+    for k in range(10):
+        t = k / 10.0
+        for (ax, ay, bx, by) in ((330, 154, 670, 182), (670, 154, 330, 182)):
+            x = ax + (bx - ax) * t
+            y = ay + (by - ay) * t
+            diag += '<rect x="%.1f" y="%.1f" width="16" height="3" fill="#eef0f6" opacity=".6" transform="rotate(%d %.1f %.1f)"/>' % (x - 8, y - 1.5, 5 if ax < bx else -5, x, y)
+    lights = "".join('<rect x="%d" y="112" width="3" height="22" fill="#4a4f80"/><rect x="%d" y="104" width="9" height="9" rx="2" fill="#1b1f3a"/><circle cx="%d" cy="108.5" r="2.6" fill="#E94560"/>' % (x, x - 3, x + 1.5)
+                     for x in (286, 714))
+    return ('<rect x="-600" y="0" width="2400" height="200" fill="#1f2252"/>' + glow + star + far + blocks + tower + road + cross + diag + lights)
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
