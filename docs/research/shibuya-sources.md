@@ -42,6 +42,29 @@ Tokyu's maps cover the shared underground station (Tōyoko, Den-en-toshi, and th
 
 **Tokyu station page, barrier-free list:** elevators and accessible, ostomate and baby-seat toilets inside the gates near the Dōgenzaka Gate, near the Miyamasuzaka East Gate, and on B4F below the Hikarie 1 gate. The page says it lists only facilities that the Tokyu Group manages. Its legend lists ATM brands: MUFG, Mizuho, SMBC, Kiraboshi, Kawasaki Shinkin, AEON, Seven Bank, Resona.
 
+## JR East station map (screenshot by Ari of `https://www.jreast.co.jp/en/e/stations/e808.html`, "As of November, 2026", taken 4 Dec 2026)
+
+The map carries "There may be some changes due to construction"; large areas on every floor are marked "Under Construction".
+
+**Platforms (2F):**
+- Track 1: Yamanote Line for Shinjuku, Ikebukuro and Ueno
+- Track 2: Yamanote Line for Shinagawa, Hamamatsuchō and Tōkyō
+- Track 3: Saikyō Line for Shinjuku, Ikebukuro, Akabane and Ōmiya; Shōnan-Shinjuku Line for Ōmiya, Utsunomiya and Takasaki; **Narita Express**
+- Track 4: Saikyō Line for Ebisu, Ōsaki, the Rinkai Line and the Sōtetsu Line; Shōnan-Shinjuku Line for Yokohama, Ōfuna, Odawara and Zushi; **Narita Express**
+- (N'EX is shown on both tracks 3 and 4; the timetable says trains for Narita Airport run via Shinagawa, so the pages say "tracks 3 and 4, follow the Narita Express signs" rather than naming one track.)
+
+**Gates:**
+- 3F: **New South Gate** (tickets, fare adjustment, lost and found next to it); **Central Gate** (tickets, fare adjustment), labelled "for Tokyo Metro Ginza Line, Hanzōmon Line, Fukutoshin Line, Tōkyū Tōyoko & Den-en-toshi Line"
+- 1F: **South Gate** (tickets and fare adjustment nearby; West Exit and East Exit beside it); **Hachikō Gate** (tickets, fare adjustment), leading to the Hachikō Exit ("for Keiō Inokashira Line, for Tokyo Metro Hanzōmon Line") and the Miyamasuzaka Exit ("for Tokyo Metro Hanzōmon Line, Fukutoshin Line, Tōkyū Tōyoko & Den-en-toshi Line")
+- 1F: West Exit (labelled toward the Keiō Inokashira Line) and East Exit
+- Platform-level labels also show a "Central South Gate"
+
+**Map legend** (second screenshot by Ari, 4 Dec 2026): green ticket-office symbol, green bookmark for the JR EAST Travel Service Center, red symbol for the passport reader and reserved-seat ticket machine, black key-and-box for coin lockers, pink-and-red coin symbol for currency exchange.
+- 1F, outside the gates between the South Gate and the West Exit (the green block): a ticket-office symbol and the red passport-reader / reserved-seat ticket machine symbol.
+- JR EAST Travel Service Center, Shibuya: JR East's page (search result, not opened) says "just outside the South Ticket Gate", 9:00–18:00, open all year, with tourist information and maps of the Shibuya area. Hours are from the search snippet only, so the pages say "by the South Gate" and give no hours.
+
+**Facilities shown:** elevators lettered A–F to the platforms; accessible toilet symbols near the New South Gate (3F), the South Gate area (1F) and the Hachikō Gate (1F); an accessible route marked in red. Locker and ATM symbols are not legible in the screenshot, so the pages do not place JR-side lockers or ATMs.
+
 ## JR East timetables (`https://timetables.jreast.co.jp/en/timetable/list0808.html`, timetable edition 2612, read 4 Dec 2026)
 
 JR lines at Shibuya: Saikyō·Kawagoe Line, Shōnan-Shinjuku Line, Yamanote Line, Narita Express.
@@ -91,7 +114,7 @@ JR lines at Shibuya: Saikyō·Kawagoe Line, Shōnan-Shinjuku Line, Yamanote Line
 - Seven Bank ATMs take cards issued outside Japan (`station-atm-exits-sources.md`)
 
 ## Not verified (do not publish as fact)
-- JR East station map: JR gate names, platform numbers and JR-side lockers and toilets (blocked; screenshots requested from Ari)
+- JR-side coin lockers and ATMs (not legible on the JR East map screenshot)
 - Tokyo Metro Shibuya map: Ginza Line platform (3F, above ground), Metro exit details, Metro ATM position (a search snippet shows "ATM・セブン銀行 5:00~24:00" on Tokyo Metro's Shibuya shop page; not opened)
 - Keiō Inokashira Line station facilities and first and last trains (the English Keiō page redirects to the home page)
 - Hours of the Seven Bank ATM inside the Tokyu concourse (the locator's list loads by script)
