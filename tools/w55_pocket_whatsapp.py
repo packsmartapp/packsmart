@@ -42,6 +42,12 @@ for key in PAGES:
     if 'id="waShare"' in s and '<span>Share this</span>' not in s:
         sys.exit(f"older WhatsApp button in {p.name}: regenerate the page first")
     if 'id="waShare"' in s:
+        # 4 Dec 2026 (owner): the guides added before 30 Nov still said "free" in the shared message; now "no app" everywhere.
+        OLD_MSG, NEW_MSG = "%3A%20free%2C%20and%20it%20works", "%3A%20no%20app%2C%20and%20it%20works"
+        if OLD_MSG in s:
+            if s.count(OLD_MSG) != 1: sys.exit(f"the shared message is not unique in {p.name}")
+            p.write_text(s.replace(OLD_MSG, NEW_MSG), encoding="utf-8")
+            print(f"  no free  {p.name}"); continue
         print(f"  already  {p.name}"); continue
     if 'class="wa"' in s: sys.exit(f"old header icon found in {p.name}: regenerate the page first")
     m = re.search(r"<header class=\"top\">\n<div><strong>([^<]*Pocket Guide)</strong>", s)
