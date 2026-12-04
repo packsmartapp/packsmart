@@ -138,7 +138,23 @@ for key in keys:
     row = ('%s<div class="ps-social ps-social-c" data-guide="%s" hidden><span class="ps-social-l">Follow PackSmart</span>%s%s</div>\n%s' % (
         START, key, links(""), PG_JS, END))
     s = put_block(s, row, m[0], key + "-pocket.html")
-    s = put_css(s, CSS.replace("</style>", ".ps-social[hidden]{display:none}</style>"), key + "-pocket.html")
+    # 4 Dec 2026 (owner, tester feedback: people land on one guide and never see our socials): the same row at the end
+    # of the Find tab, after the planner card (w93), so it shows without opening Help. Online only; a tap is pg social_click.
+    # Its script moves it to the very end of the tab, after any later line (food tours, the Snow Festival, Golden Gai).
+    FS, FE = "<!-- ps-social-find -->", "<!-- /ps-social-find -->"
+    frow = ('%s<div class="ps-social ps-social-c ps-social-find" data-guide="%s" hidden><span class="ps-social-l">Follow PackSmart</span>%s'
+            '<script>(function(){var b=document.currentScript.parentNode;function m(){if(b.parentNode)b.parentNode.appendChild(b);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",m);else m();function v(){b.hidden=!navigator.onLine;}v();'
+            'window.addEventListener("online",v);window.addEventListener("offline",v);b.addEventListener("click",function(e){'
+            'var a=e.target.closest("a[data-social]");if(a&&window.pgTrack)pgTrack("social_click",{network:a.getAttribute("data-social"),from:"find"});});'
+            '})();</script></div>\n%s\n' % (FS, key, links(""), FE))
+    if FS in s:
+        s = re.sub(re.escape(FS) + ".*?" + re.escape(FE) + "\n", lambda _m: frow, s, count=1, flags=re.S)
+    else:
+        pe = "<!-- /ps-pg-plan -->\n"
+        if s.count(pe) != 1:
+            die("%s-pocket.html: the planner card's end marker (w93) found %d times" % (key, s.count(pe)))
+        s = s.replace(pe, pe + frow, 1)
+    s = put_css(s, CSS.replace("</style>", ".ps-social[hidden]{display:none}.ps-social-find{margin:18px 0 6px}.ps-social-find .ps-social-l{flex-basis:100%;text-align:center;margin:0 0 2px}</style>"), key + "-pocket.html")
     if s != o:
         out[path] = s
 
