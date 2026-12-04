@@ -155,6 +155,6 @@ Card for `public/blog.html` (`&amp;` and `&mdash;` as entities):
 - Commit as `git -c user.name="Ari" -c user.email="263628963+packsmartapp@users.noreply.github.com"` (the packsmartapp account's private GitHub address, since 25 Nov 2026; the repo is public, so never a personal email. GitHub blocks pushes whose latest commit exposes the private email). Older commits keep the old address; do not rewrite published history. Always show a preview (diff summary, what goes live) and wait for Ari's OK before anything is pushed to `main`, because `main` deploys to the live site.
 - The sandbox cannot reach most sites (proxy allowlist); some pages cannot be fetched at all. Say so instead of guessing.
 - Vercel Web Analytics returns nothing; traffic numbers come from Ari (GA4, Search Console, Travelpayouts).
-- GA4 has 13 custom dimensions registered; adding new params needs registration to appear in reports.
+- GA4 has 15 custom dimensions registered (including `paid` and PG Source, which reads `src`; checked 4 Dec 2026); adding new params needs registration to appear in reports.
 - Large files (index.html ~106 KB) are impractical to push through the GitHub connector; use git (Terminal or a cloud session).
 - Facts that expire: Malaysia visa-free rule (31 Dec 2026), Yesim promo (28 Feb 2027), Klook boost (31 Dec 2026), Radical Storage rate (30 Nov 2026).
