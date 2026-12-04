@@ -256,6 +256,8 @@ async function sendWords(req, res, b, email, country, origin) {
     '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 6px;"><tr><td valign="middle" style="padding-right:12px;"><img src="cid:packy" width="56" height="56" alt="Packy" style="display:block;border-radius:16px;"></td>' +
     '<td valign="middle"><h1 style="font-size:20px;color:#0f0f23;margin:0;">Your first Japanese words &#127471;&#127477;</h1><p style="margin:2px 0 0;color:#5a6378;font-size:13px;">From Packy, your ' + name + ' travel buddy</p></td></tr></table>' +
+    '<img src="' + SITE + '/images/fuku/words-arrival.jpg" width="600" alt="Fuku the lucky cat, with Packy as a blue backpack, waving hello in an airport arrivals hall" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;margin:12px 0 12px;">' +
+    '<p style="color:#0f0f23;font-size:15px;margin:0 0 6px;">Say hello to <b>Fuku</b>, our lucky cat. Fuku has just landed in Japan and will help you with your Japanese.</p>' +
     '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">Eight words that go a long way. A smile and a small bow help too.</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
     '<p style="text-align:center;margin:22px 0 10px;"><a href="' + esc(hear) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">&#128266; Hear them again</a></p>' +
@@ -268,8 +270,8 @@ async function sendWords(req, res, b, email, country, origin) {
     '<a href="' + esc(ask) + '" style="display:inline-block;margin-top:8px;color:#0a8f78;font-weight:bold;">Ask Packy</a></div>' +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;">You received this because you asked for these words on packsmartapp.com.' +
     (tips ? ' You also asked for trip tips for ' + name + '; reply "stop" at any time and we will not email you again.' : ' We will not email you again unless you ask.') +
-    ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
-  const text = 'Your first Japanese words, from Packy\n\n' + WORDS.map(w => w[3] + '  ' + w[2] + '  (' + w[1] + ')').join('\n') +
+    ' The picture of Fuku is made with AI. <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = 'Your first Japanese words, from Packy\n\nSay hello to Fuku, our lucky cat. Fuku has just landed in Japan and will help you with your Japanese.\n\n' + WORDS.map(w => w[3] + '  ' + w[2] + '  (' + w[1] + ')').join('\n') +
     '\n\nHear them again: ' + hear + '\n\n80+ more phrases in every Pocket Guide (no app, works offline):\n' + POCKET_ICONS.map(g => g[1] + ': ' + SITE + '/' + g[0] + '-pocket?src=packy_email').join('\n') + '\n\nAsk Packy about your trip: ' + ask;
   let step = 'connect';
   try {
