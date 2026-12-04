@@ -189,6 +189,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w134_japan_quiz.py` | w134: /japan-quiz, the answer page for the one-question quizzes in our emails (owner, 3 Dec 2026: "push the engagement |
 | `w135_travel_checklist.py` | w135: the travel checklist with dates, on /blog/international-travel-checklist (owner, 3 Dec 2026; Japan first). |
 | `w136_winter_list.py` | w136: the winter packing list that fits the trip, on /blog/winter-travel-packing-list (owner, 4 Dec 2026). |
+| `w137_favicon_v2.py` | w137: the site icon (Packy) under new file names on every page (4 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -212,7 +213,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Images:** 258 files in `public/images/`; site icons and logos in `public/`.
 
-**Other public files:** `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
+**Other public files:** `favicon-v2.ico`, `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 
 ## How to save everything to disk
 
