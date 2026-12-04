@@ -620,7 +620,7 @@ function wordsKey(e){if(e.key==='Escape')closeWords();}
 function openWords(){if(!words){words=document.createElement('div');words.className='jp-words';words.hidden=true;
   words.setAttribute('role','dialog');words.setAttribute('aria-modal','true');words.setAttribute('aria-labelledby','jpWordsT');
   words.innerHTML='<div class="jp-words-in"><button type="button" class="jp-words-x" aria-label="Close">✕</button>'+
-   '<h3 id="jpWordsT">Your first Japanese words <span lang="ja">🇯🇵</span></h3><p class="jp-words-sub">Tap 🔊 to hear each one. A smile and a small bow go a long way.</p><ul>'+
+   '<h3 id="jpWordsT">Fuku’s first Japanese words for you <span lang="ja">🇯🇵</span></h3><p class="jp-words-sub">Tap 🔊 to hear each one. A smile and a small bow go a long way.</p><ul>'+
    WORDS.map(function(w,i){return '<li><i aria-hidden="true">'+w[0]+'</i><div><b>'+esc(w[3])+'<span lang="ja">'+esc(w[2])+'</span></b><small>'+esc(w[1])+'</small></div><button type="button" data-w="'+i+'" aria-label="Play: '+esc(w[1])+'">🔊</button></li>';}).join('')+
    '</ul><div class="jp-words-mail"><button type="button" class="jp-words-mbtn">📩 Email me these words</button></div>'+
       '<p class="jp-words-note">The voice is your phone’s or computer’s own.</p></div>';
