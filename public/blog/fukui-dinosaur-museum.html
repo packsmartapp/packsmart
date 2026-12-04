@@ -1359,7 +1359,8 @@ function upd(){var on=scrollY>150&&!banner;b.classList.toggle('on',on);
  /* the same size as Packy's button */
  var k=document.querySelector('.pk-fab');if(k&&!k.hidden){var r=k.getBoundingClientRect();if(r.width){b.style.width=Math.max(150,Math.round(r.width))+'px';b.style.height=Math.round(r.height)+'px';}}}
 if(bar&&'MutationObserver' in window)new MutationObserver(upd).observe(bar,{attributes:true,attributeFilter:['class']});
-var t=document.querySelector('.jp-bud');if(t&&'IntersectionObserver' in window){new IntersectionObserver(function(e){banner=e[0].isIntersecting;upd();}).observe(t);}
+/* also hide while the Save your first Pocket Guide button (w142) is on screen, 4 Dec 2026 */
+var vis={};['.jp-bud','.ps-save'].forEach(function(q){var t=document.querySelector(q);if(t&&'IntersectionObserver' in window){new IntersectionObserver(function(e){vis[q]=e[0].isIntersecting;banner=!!(vis['.jp-bud']||vis['.ps-save']);upd();}).observe(t);}});
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
