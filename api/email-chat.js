@@ -593,13 +593,13 @@ async function sendGuide(req, res, b, email, origin) {
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
     '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
-    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#9992;&#65039;</h1>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' ' + (g.icon ? esc(g.icon) : '&#9992;&#65039;') + '</h1>' +
     '<p style="color:#5a6378;font-size:14px;margin:0 0 6px;">' + esc(g.name) + '&rsquo;s key facts, from the guide (checked ' + esc(g.checked) + ').</p>' +
     '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open the ' + esc(g.title) + '</a></p>' +
     '<p style="color:#3b4256;font-size:14px;line-height:1.5;margin:8px 0 22px;"><b>Keep it on your phone:</b> add it to your Home Screen first (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for &ldquo;Ready offline &#10003;&rdquo;. Then it works with no signal.</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
     '<p style="font-size:13px;color:#5a6378;margin:8px 4px 0;">Times change: check the operator before you travel. The guide has the floors, the maps and the rest.</p>' +
-    '<h2 style="font-size:17px;color:#0f0f23;margin:26px 0 8px;">Our 7-day Japan route</h2>' +
+    '<h2 style="font-size:17px;color:#0f0f23;margin:26px 0 8px;">Our 7-day Japan route' + (g.far ? ' (Tokyo, Kyoto, Osaka)' : '') + '</h2>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
     GM_ROUTE.map((d, i) => '<tr><td style="padding:9px 14px;' + (i ? 'border-top:1px solid #e3e8ec;' : '') + 'font-size:14px;color:#0f0f23;">' + esc(d) + '</td></tr>').join('') + '</table>' +
     '<p style="margin:10px 4px 0;"><a href="' + esc(route) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">The full 7-day route, day by day &rarr;</a></p>' +
@@ -609,7 +609,7 @@ async function sendGuide(req, res, b, email, origin) {
   const text = head + '\n' + g.name + '\'s key facts, from the guide (checked ' + g.checked + ').\n\nOpen the guide: ' + open +
     '\nKeep it on your phone: add it to your Home Screen first (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for "Ready offline". Then it works with no signal.\n\n' +
     GM_SECTIONS.map(sec => { const fs = g.facts.filter(f => f[0] === sec); return fs.length ? sec.toUpperCase() + '\n' + fs.map(f => '- ' + (f[1] ? f[1] + gmSep(f[2]) : '') + f[2]).join('\n') + '\n' : ''; }).filter(Boolean).join('\n') +
-    '\nTimes change: check the operator before you travel.\n\nOUR 7-DAY JAPAN ROUTE\n' + GM_ROUTE.join('\n') + '\nThe full route: ' + route;
+    '\nTimes change: check the operator before you travel.\n\nOUR 7-DAY JAPAN ROUTE' + (g.far ? ' (TOKYO, KYOTO, OSAKA)' : '') + '\n' + GM_ROUTE.join('\n') + '\nThe full route: ' + route;
   let step = 'connect';
   try {
     step = 'traveller';

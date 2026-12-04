@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 w143: "Email me this guide" on the Pocket Guides (owner, 4 Dec 2026, from tester feedback: capture the email at the moment
-of highest intent; D58: a reader may email themselves what they used on the site). Started with Narita and Haneda; the
-other guides follow after the owner's review (add the key to GUIDES and its facts to api/_guide_mail.js).
+of highest intent; D58: a reader may email themselves what they used on the site). Started with Narita and Haneda; all 17
+guides since 4 Dec 2026 (a new guide: add the key to GUIDES and its facts, blurb and icon to api/_guide_mail.js).
 
 What it does, for each guide in GUIDES:
   1. Checks api/_guide_mail.js against the guide: every sentence of every fact (split on ". ") and every label must be in
@@ -23,9 +23,11 @@ import html, os, re, subprocess, sys, json
 
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
-GUIDES = ["narita", "haneda"]
+GUIDES = ["narita", "haneda", "kix", "new-chitose", "tokyo", "shinjuku", "shibuya", "ueno", "kyoto", "osaka", "sapporo",
+          "hiroshima", "hakata", "kanazawa", "takayama", "nagoya", "miyajima"]
 START, END = "<!-- ps-pg-email -->", "<!-- /ps-pg-email -->"
 ANCHOR = "<!-- ps-social-find -->"
+DEFAULT_BLURB = "ATMs, trains to Tokyo, last trains, help numbers"   # Narita and Haneda; the others set blurb in api/_guide_mail.js
 OUR_LABELS = {"Stations", "Terminal 1", "Terminal 2", "Terminal 3"}   # our own row headings; every other label is the guide's
 
 
@@ -46,7 +48,8 @@ def plain(s):
     s = re.sub(r"'\s*\+\s*'", "", s)
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s).replace("\\'", "'")
-    return re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s+", " ", s)
+    return re.sub(r" ([,.;:])", r"\1", s)   # "B1F <b>,</b>" leaves "B1F ," once the tags go
 
 
 # the 7-day route must be the itinerary's own day headings
@@ -78,8 +81,8 @@ def card(key, g):
     name = g["name"]
     return (START + '\n<section id="psEmail" data-guide="%s" hidden aria-labelledby="psEmailH">'
             '<h3 id="psEmailH"><span aria-hidden="true">&#9993;&#65039;</span> Email me this guide</h3>'
-            '<p class="pe-l">%s&rsquo;s key facts (ATMs, trains to Tokyo, last trains, help numbers), the guide&rsquo;s link, and our '
-            '7-day Japan route. One email, nothing else unless you tick below.</p>'
+            '<p class="pe-l">%s&rsquo;s key facts (%s), the guide&rsquo;s link, and our '
+            '7-day Japan route%s. One email, nothing else unless you tick below.</p>'
             '<form novalidate><label for="psEmailIn" style="position:absolute;left:-9999px;margin:0">Your email address</label>'
             '<input type="email" id="psEmailIn" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>'
             '<button type="submit">Email me</button></form>'
@@ -104,7 +107,8 @@ def card(key, g):
             'if(tips)post({update:true,tips:true,from:"guide-"+k,country:"japan",email:a}).then(function(r){'
             'm.innerHTML+=r&&r.ok?\'<p class="pe-ok">And you are on the trip tips list. Unsubscribe any time.</p>\':\'<p class="pe-err">The trip tips signup did not work. Please try again later.</p>\';},function(){});'
             '},function(){b.disabled=false;m.innerHTML=\'<p class="pe-err">No connection. Please try again when you have signal.</p>\';});});'
-            '})();</script></section>\n' + END + '\n') % (key, html.escape(name))
+            '})();</script></section>\n' + END + '\n') % (key, html.escape(name), html.escape(g.get("blurb", DEFAULT_BLURB)),
+                                            " (Tokyo, Kyoto, Osaka)" if g.get("far") else "")
 
 
 out = {}
