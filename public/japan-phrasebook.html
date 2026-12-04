@@ -127,6 +127,23 @@ main{max-width:640px;margin:0 auto;padding:4px 16px calc(96px + env(safe-area-in
 .sh-l button.lk b{color:#8a93a6}
 .sh-l .tl{flex:1;min-width:0}
 .sh-l em{flex:0 0 auto;font-style:normal;font-size:.74rem;font-weight:700;color:#0a8f78;background:#e6faf5;border-radius:999px;padding:3px 8px;font-size:.7rem!important}
+.wl-top{display:flex;align-items:center;gap:14px;margin:2px 0 12px}
+.wl-top img{flex:0 0 64px;border-radius:16px;box-shadow:0 4px 12px rgba(15,15,35,.12)}
+.wl-top .sh-k{margin:0}
+.wl-top h2{margin:2px 0 0;font-size:1.25rem;line-height:1.2}
+.wl-hi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:0 0 14px;border:1.5px solid var(--primary);border-radius:999px;background:#e6faf5;color:#0a8f78;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
+.wl-hi svg{width:20px;height:20px}.wl-hi:active{transform:scale(.98)}
+.wl-hi.said{background:var(--primary);color:#fff}
+.wl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}
+.wl li{display:flex;gap:12px;align-items:flex-start}
+.wl .hi{flex-basis:36px;height:36px;border-radius:11px}.wl .hi svg{width:20px;height:20px}
+.wl .hi.lv{background:#FFF1F4}
+.wl b{display:block;font-size:.95rem;color:var(--dark)}
+.wl span:not(.hi){display:block;margin-top:1px;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.wl-go{width:100%;height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,#E94560,#ff6b85);color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(233,69,96,.25)}
+.wl-more{margin:16px 0 0;padding:12px 0 0;border-top:1px solid #eef2f4}
+.wl-more h3{margin:0 0 4px;font-size:.92rem;color:var(--dark)}
+.wl-more p{font-size:.86rem!important;color:var(--muted)!important}
 .sh-x{margin-top:12px;width:100%;height:44px;border:0;border-radius:14px;background:#eef3f6;color:var(--dark);font:inherit;font-weight:700;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#lessons li.hot button{animation:none}.sh-in{animation:none}}
 </style>
@@ -136,7 +153,7 @@ main{max-width:640px;margin:0 auto;padding:4px 16px calc(96px + env(safe-area-in
   <a class="bk" href="/japan?src=phrasebook" aria-label="Back to Japan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   <img src="/images/phrasebook-fuku-icon-192.png" width="34" height="34" alt="" class="fk">
   <div class="tt"><h1>Fuku’s <span>Phrasebook</span></h1><span class="sub" id="st">No app · works offline</span></div>
-  <button type="button" class="info" id="info" aria-label="About the voice and offline use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+  <button type="button" class="info" id="info" aria-label="About Fuku’s Phrasebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <main>
   <div class="inst" id="inst" hidden></div>
@@ -174,7 +191,7 @@ function shareText(k){return 'Fuku’s Japanese, '+(k==='0'?'first words':'lesso
 // for people already travelling.
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-var TODAY=ymd(new Date()),START=ls('fukuStart');if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(START||'')){START=TODAY;ls('fukuStart',START);}
+var TODAY=ymd(new Date()),START=ls('fukuStart'),FIRST=false;if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(START||'')){START=TODAY;FIRST=true;ls('fukuStart',START);}
 var DAY=Math.max(1,Math.round((new Date(TODAY+'T00:00:00')-new Date(START+'T00:00:00'))/864e5)+1);
 var ALL=ls('fukuAll')==='1',OPEN={};try{OPEN=JSON.parse(ls('fukuOpen')||'{}')||{};}catch(e){OPEN={};}
 var KEYS=Object.keys(D);
@@ -246,7 +263,7 @@ document.getElementById('askPacky').addEventListener('click',function(){track('p
 var sheet=document.getElementById('sheet'),shIn=document.getElementById('shIn'),shFrom=null;
 function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;document.removeEventListener('keydown',shKey);if(shFrom)try{shFrom.focus();}catch(e){}}
 function shKey(e){if(e.key==='Escape')closeSheet();}
-function openSheet(label,h){shFrom=document.activeElement;shIn.setAttribute('aria-label',label);shIn.innerHTML=h+'<button type="button" class="sh-x">Close</button>';sheet.hidden=false;document.addEventListener('keydown',shKey);try{shIn.querySelector('button,a').focus();}catch(e){}}
+function openSheet(label,h,noX){shFrom=document.activeElement;shIn.setAttribute('aria-label',label);shIn.innerHTML=h+(noX?'':'<button type="button" class="sh-x">Close</button>');sheet.hidden=false;document.addEventListener('keydown',shKey);try{shIn.querySelector('button,a').focus();}catch(e){}}
 sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('.sh-x'))closeSheet();});
 document.getElementById('love').addEventListener('click',function(){var k=KEYS[IX],u=shareUrl(k),t=shareText(k);track('love',k);
  var T=[];if(navigator.share)T.push(['native','share','Share','button']);
@@ -265,14 +282,29 @@ document.getElementById('love').addEventListener('click',function(){var k=KEYS[I
   // Instagram has no share link for web pages: copy the link, then open Instagram to paste it in a story or message
   else if(n==='instagram'){copy(function(ok){msg.hidden=false;msg.textContent=ok?'Link copied ✓ Paste it in your Instagram story or message.':'Copy this link for Instagram: '+u;if(ok)setTimeout(function(){window.open('https://www.instagram.com/','_blank','noopener');},900);});}});});
 document.getElementById('list').addEventListener('click',function(){if(VIEW==='lesson'){track('home');back();}});
-document.getElementById('info').addEventListener('click',function(){track('info');
- openSheet('About Fuku’s Phrasebook','<h2>About the voice</h2><p>The voice is your phone’s or computer’s own, so it can sound a little robotic. Phrases are in polite, everyday Japanese.</p><h2>Offline</h2><p>No app and no sign-up. Add Fuku to your Home Screen and open it once while online; then it works with no signal.</p>');});
+// Welcome (owner, 4 Dec: like the planner's "How it works"): Fuku says hi, and the page explains why most lessons
+// are still shut (one opens each day on this phone). Shown once, on a first visit that does not come from a lesson
+// link; the info button opens it again with the notes on the voice and offline use.
+function welcome(again){var n=KEYS.length-1,shut=KEYS.filter(function(k){return !isOpen(k);}).length;
+ openSheet('Welcome to Fuku’s Phrasebook','<div class="wl-top"><img src="/images/phrasebook-fuku-icon-192.png" width="64" height="64" alt=""><div><span class="sh-k">Fuku’s Phrasebook</span><h2>Konnichiwa! I’m Fuku.</h2></div></div>'+
+  '<button type="button" class="wl-hi" id="wlHi">'+IC.speaker+'Say hi to Fuku</button>'+
+  '<ul class="wl">'+
+  '<li><span class="hi">'+IC.calendar+'</span><div><b>One new lesson opens each day</b><span>'+(!shut?'All '+n+' lessons are open on this phone.':shut===n-1?'Your first words and Lesson 1 are open now. The other '+shut+' lessons open one a day on this phone, so it never feels like too much.':(KEYS.length-shut)+' of '+KEYS.length+' are open now. The other '+shut+' open one a day on this phone.')+'</span></div></li>'+
+  '<li><span class="hi">'+IC.speaker+'</span><div><b>Tap the speaker to hear a phrase</b><span>Say it after Fuku. Polite, everyday Japanese.</span></div></li>'+
+  '<li><span class="hi">'+IC.phone+'</span><div><b>No app, works offline</b><span>Add it to your Home Screen to keep it with no signal. No sign-up.</span></div></li>'+
+  '<li><span class="hi lv">'+IC.heart+'</span><div><b>Learn with your travel buddy</b><span>The heart sends a lesson to a friend.</span></div></li>'+
+  '</ul><button type="button" class="wl-go" id="wlGo">'+(again?'Back to my lessons':'Start with your first words →')+'</button>'+
+  (again?'<div class="wl-more"><h3>About the voice</h3><p>The voice is your phone’s or computer’s own, so it can sound a little robotic.</p><h3>Offline</h3><p>Add Fuku to your Home Screen and open it once while online; then it works with no signal.</p></div>':''),true);
+ document.getElementById('wlHi').addEventListener('click',function(){say('こんにちは','Konnichiwa');this.classList.add('said');track('welcome_hi');});
+ document.getElementById('wlGo').addEventListener('click',function(){closeSheet();if(!again){openLesson(0,true);track('welcome_start');}});
+ ls('fukuHello','1');}
+document.getElementById('info').addEventListener('click',function(){track('info');welcome(true);});
 track('open',(lk||'all')+(src?' '+src:'')+' day '+DAY);
 // start on: the lesson a link names (an email's Hear button, a friend's link); otherwise the "My lessons" home screen
 var hk=(/^#l([0-9])$/.exec(location.hash)||[])[1],at=ls('fukuAt'),seen=+(ls('fukuSeen')||-1),newest=KEYS.filter(isOpen).pop();
 var sk=lk||(D[hk]?hk:'');
 ls('fukuSeen',String(Math.max(seen,+newest)));
-if(sk)openLesson(KEYS.indexOf(sk),false);else showHome();
+if(sk)openLesson(KEYS.indexOf(sk),false);else{showHome();if(FIRST&&ls('fukuHello')!=='1'){welcome(false);track('welcome_view');}}
 if(lk&&pk){var el=document.getElementById('p'+lk+'-'+pk);if(el){el.classList.add('hot');setTimeout(function(){var r=el.getBoundingClientRect();window.scrollBy({top:r.top-innerHeight/2+r.height/2});},80);}}
 setTimeout(fit,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 // Keep Fuku on your phone: the Pocket Guides' way (Add to Home Screen, then open from the icon while online).
@@ -298,7 +330,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 showInst();if(!inst.hidden)track('save_view',isIOS?'ios':'android');
 // offline: the service worker keeps a copy; say so once it is ready
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/japan-phrasebook-sw.js',{scope:'/japan-phrasebook',updateViaCache:'none'})
- .then(function(){return navigator.serviceWorker.ready;}).then(function(){return caches.has('japan-phrasebook-v4');})
+ .then(function(){return navigator.serviceWorker.ready;}).then(function(){return caches.has('japan-phrasebook-v5');})
  .then(function(ok){if(ok)document.getElementById('st').textContent='Ready offline ✓';}).catch(function(){});}
 })();
 </script>
