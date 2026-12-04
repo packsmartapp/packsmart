@@ -128,7 +128,7 @@ The phone shows up to 12 icons per country (three rows of four; tighter spacing 
 **Planned:** a `/pocket-guides` index page (the hub's "See all" button needs it before it is shown).
 
 ### F12 Sharing (Built)
-**Flow:** tap the green "Share this" pill (bottom right, above the tab bar) → WhatsApp opens with a ready message and the guide link ending `?src=wa`.
+**Flow:** tap the green "Send to a buddy" pill ("Share this" until 4 Dec 2026) (bottom right, above the tab bar) → WhatsApp opens with a ready message and the guide link ending `?src=wa`.
 **Criteria:** pill never covers the last lines of a panel; hidden in print; sits below the sheet scrim; tap sends `pg_share` with `via=whatsapp`; opens from the link record `src=wa`.
 
 ### F13 Pocket Guide analytics (Built; follow-ups in progress)

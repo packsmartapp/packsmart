@@ -30,7 +30,7 @@ Call them "Pocket Guides", never "app". Never sell them as "free" (readers suspe
 - **Install wording matters:** on iPhone the home-screen icon keeps its own copy. Tell people to add to Home Screen first, open from the icon while online, and wait for "Ready offline ✓".
 - Header shows "Saved on this phone: date" (localStorage `pgSavedOn`, per home-screen copy) next to "checked <date>". The two dates mean different things.
 - Facts come from official sources (airport and operator sites), written as "checked 21 November 2026" with the source named in plain text, no outbound link (owner, 30 Nov 2026, D59: outbound links only for affiliate partners). Narita and Haneda have an "I'm connecting" sheet that follows the airports' own transit pages.
-- Floating bottom-right "Share this" WhatsApp pill (`id="waShare"`).
+- Floating bottom-right "Send to a buddy" WhatsApp pill (`id="waShare"`; "Share this" until 4 Dec 2026). Its message says "no app", never "free".
 - **GA4 events** via `pgTrack(name, params)`: `pg_open`, `pg_share` (`via`), `pg_connect` (`from`), `pg_xguide_tap`, `pg_partner`, `pg_install_view`. `via` and `from` are not registered as custom dimensions.
 - **`?src=` codes** (sanitised to `[a-z0-9_-]`, 40 chars): `bar box share wa hub hub_japan packy packy_email qr card pk_<guide>`. Future channels: `yt-<creator>`, `agent-<name>`, `wa-<name>`.
 - Test on a phone-width viewport (390px and 360px). Ari tests on iPads (no iPhone), so say what was and was not tested on a real device.
