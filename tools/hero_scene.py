@@ -29,7 +29,9 @@ a line of stops at dusk, left to right Tokyo's towers, Mt Fuji, a Kyoto pagoda, 
 water, with a Shinkansen on a viaduct in front and a dotted route with a stop under each place, no people, kind "route-stops") and w144 (Jigokudani Snow Monkey Park, 5 Dec 2026: snow monkeys sitting in a steaming
 rock pool in a snowy valley at dusk, snow on the rocks and the pines, snow falling, no people, kind "snow-monkeys").
 Ginzan Onsen (w145, 5 Dec 2026: wooden inns on both banks of a narrow river at night, lit windows, gas lamps, a small
-bridge, snow on the roofs, snow falling, no people, kind "ginzan-night").
+bridge, snow on the roofs, snow falling, no people, kind "ginzan-night"). Kusatsu Onsen (w146, 5 Dec 2026: the Yubatake
+at night, rows of wooden channels, a cascade into a green-blue pool, steam, lit inns and lamps, snow, no people, kind
+"kusatsu-yubatake").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -996,10 +998,74 @@ def _ginzan_night():
         (500, 90, 1.5), (310, 110, 1.2), (690, 112, 1.3)))
     return defs + sky + hills + left + right + banks + river + bridge + lamps + snow
 
+def _kusatsu_yubatake():
+    # Kusatsu Onsen in winter (w146, 5 Dec 2026): the Yubatake at night, rows of long wooden channels carrying the hot water
+    # down to a cascade into a green-blue pool, steam rising, lit inns and lamps around it, snow on the roofs and the
+    # banks, snow falling. Drawn, not a copy of any photo; no people. The channels stay centred; the inns run past both edges.
+    defs = ('<defs><linearGradient id="psKsSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#141634" stop-opacity="0"/><stop offset=".55" stop-color="#1d2148"/>'
+            '<stop offset="1" stop-color="#3a3f72"/></linearGradient>'
+            '<linearGradient id="psKsPool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd3c4"/>'
+            '<stop offset="1" stop-color="#1f7f86"/></linearGradient>'
+            '<radialGradient id="psKsGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/>'
+            '<stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="psKsSteam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>'
+            '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psKsSky)"/>'
+    hills = '<path d="M-600 50 Q-200 0 200 40 Q500 4 800 34 Q1200 0 1800 44 V120 H-600Z" fill="#2a2f5c"/>'
+    def inn(x, w, floors, wood):
+        top = 150 - floors * 28
+        out = '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, top, w, 150 - top, wood)
+        for f in range(floors):
+            y = top + 7 + f * 28
+            n = max(2, w // 26)
+            gap = (w - 12) / n
+            for k in range(n):
+                out += '<rect x="%.1f" y="%d" width="%.1f" height="14" fill="#ffcf73" opacity=".9"/>' % (x + 8 + k * gap, y, gap - 6)
+        out += '<path d="M%d %d L%d %d L%d %d Z" fill="#2b1b14"/>' % (x - 10, top + 2, x + w * .5, top - 20, x + w + 10, top + 2)
+        out += '<path d="M%d %d L%d %d L%d %d Q%d %d %d %dZ" fill="#f2f4fb"/>' % (x - 12, top, x + w * .5, top - 23, x + w + 12, top, x + w * .5, top - 12, x - 12, top)
+        return out
+    inns = (inn(-420, 120, 3, "#5a3a26") + inn(-290, 110, 4, "#6b4630") + inn(-170, 120, 3, "#5d3c28") + inn(-40, 110, 3, "#6e4831")
+            + inn(80, 120, 4, "#5a3a26") + inn(210, 90, 3, "#684330")
+            + inn(700, 90, 3, "#5d3c28") + inn(800, 120, 4, "#684330") + inn(930, 110, 3, "#5a3a26") + inn(1050, 120, 4, "#6e4831")
+            + inn(1180, 110, 3, "#6b4630") + inn(1300, 120, 3, "#5a3a26"))
+    ground = '<path d="M-600 150 H1800 V200 H-600Z" fill="#e9edf8"/>'
+    # the field of wooden channels: seven long troughs, narrowing towards the back, with green water in each
+    chans = '<path d="M330 98 H670 L700 160 H300Z" fill="#cfd6ea"/>'
+    for k in range(7):
+        y0, y1 = 100 + k * 8.4, 106 + k * 8.4
+        x0 = 330 - k * 4.3
+        x1 = 670 + k * 4.3
+        chans += '<rect x="%.1f" y="%.1f" width="%.1f" height="6.4" fill="#7a5034"/>' % (x0, y0, x1 - x0)
+        chans += '<rect x="%.1f" y="%.1f" width="%.1f" height="2.6" fill="#7fe0cf"/>' % (x0 + 3, y0 + 1.6, x1 - x0 - 6)
+    # the cascade and the pool at the front
+    pool = ('<path d="M420 160 H580 L560 168 V176 H440 V168Z" fill="#7a5034"/>'
+            '<path d="M446 160 H554 V176 H446Z" fill="#a7efe3" opacity=".85"/>'
+            '<path d="M452 162 V176 M470 162 V176 M488 162 V176 M506 162 V176 M524 162 V176 M542 162 V176" stroke="#ffffff" stroke-width="1.6" opacity=".7"/>'
+            '<ellipse cx="500" cy="186" rx="120" ry="12" fill="url(#psKsPool)"/>'
+            '<path d="M392 186 Q500 206 608 186" stroke="#5a3a26" stroke-width="4" fill="none"/>'
+            '<path d="M392 184 Q500 204 608 184" stroke="#f2f4fb" stroke-width="2" fill="none"/>')
+    steam = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="url(#psKsSteam)"/>' % e for e in (
+        (380, 84, 46, 26), (450, 70, 52, 30), (520, 60, 58, 34), (600, 74, 50, 28), (660, 88, 40, 22),
+        (420, 40, 40, 24), (560, 26, 46, 28), (500, 150, 60, 20), (480, 0, 36, 22)))
+    fence = ('<path d="M300 160 H700" stroke="#3a2418" stroke-width="3"/>'
+             + "".join('<rect x="%d" y="150" width="3" height="12" fill="#3a2418"/>' % x for x in range(300, 701, 25)))
+    def lamp(x):
+        return ('<circle cx="%d" cy="132" r="22" fill="url(#psKsGlow)"/>' % x
+                + '<rect x="%d" y="132" width="3" height="30" fill="#2a2a33"/>' % (x - 1)
+                + '<rect x="%d" y="124" width="10" height="12" rx="2" fill="#ffe3a0" stroke="#2a2a33" stroke-width="1.5"/>' % (x - 5)
+                + '<path d="M%d 123 h14" stroke="#f2f4fb" stroke-width="3" stroke-linecap="round"/>' % (x - 7))
+    lamps = "".join(lamp(x) for x in (-300, -160, -20, 120, 270, 730, 880, 1020, 1160, 1300))
+    snow = "".join('<circle cx="%d" cy="%d" r="%s" fill="#fff" opacity=".8"/>' % (x, y, r) for x, y, r in (
+        (30, 20, 1.6), (110, 52, 1.2), (190, 12, 1.8), (260, 60, 1.3), (350, 10, 1.6), (430, 104, 1.2), (480, 16, 1.7), (620, 40, 1.3),
+        (640, 110, 1.6), (720, 66, 1.2), (800, 30, 1.8), (880, 56, 1.3), (950, 14, 1.6), (990, 80, 1.2), (150, 100, 1.4), (850, 106, 1.4),
+        (310, 110, 1.2), (690, 12, 1.3)))
+    return defs + sky + hills + inns + ground + chans + fence + pool + steam + lamps + snow
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

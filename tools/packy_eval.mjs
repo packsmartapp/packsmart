@@ -450,6 +450,17 @@ const CASES = [
   ['When does the JR Pass pay off?', 'japan', /52,600/],
   ['How long is the train from Tokyo to Kanazawa?', 'japan', /2 h(ours?)? 27|Kagayaki/i],
   ['Can I use the Nozomi with the JR Pass?', 'japan', /NOZOMI MIZUHO Ticket/i],
+  // 5 Dec 2026 (w146): the Kusatsu Onsen article's questions (kusatsu-sources.md)
+  ['How do I get from Tokyo to Kusatsu Onsen?', '', /Kusatsu-Shima|Naganohara/i],
+  ['How much is the bus from Naganohara-Kusatsuguchi to Kusatsu Onsen?', '', /900/],
+  ['Can I book the bus to Kusatsu Onsen?', '', /予約できません|queue|並び/i],
+  ['Are there free baths in Kusatsu?', '', /無料|free|Shirahata|白旗/i],
+  ['When is the yumomi show in Kusatsu in winter?', '', /10:00|10:30|11:00/],
+  ['What are the winter hours of Sainokawara open-air bath?', '', /9:00|20:00/],
+  ['Is the Yubatake lit up at night in winter?', '', /17時|17:00|24時|24:00|midnight/i],
+  ['Is Route 292 from Kusatsu to Shiga Kogen open in winter?', '', /2027年4月21日|21 Apr|April 21|冬期閉鎖/i],
+  ['Can I visit the Yugama crater lake?', '', /500/],
+  ['How much is the Otaki-no-yu bath in Kusatsu?', '', /1,200/],
   // 5 Dec 2026 (w145): the Ginzan Onsen article's questions (ginzan-sources.md)
   ['Do I need to book to visit Ginzan Onsen in winter?', '', /Taisho Roman-kan|大正ろまん館|shuttle/i],
   ['How much is the Ginzan Onsen shuttle bus?', '', /1,000|700|1,200/],

@@ -48,6 +48,7 @@ TARGETS = [
     "hakone-day-trip",   # 4 Dec 2026 (w140)
     "jigokudani-snow-monkey-park",   # 5 Dec 2026 (w144)
     "ginzan-onsen-winter",   # 5 Dec 2026 (w145)
+    "kusatsu-onsen",   # 5 Dec 2026 (w146)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",

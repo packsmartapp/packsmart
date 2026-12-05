@@ -67,7 +67,10 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                               "Snow Monkey Park", "How do I get to the Snow Monkey Park?"),
                                              # Ginzan Onsen (w145, 5 Dec 2026): another snowy day out from Tokyo, after the Snow Monkey Park
                                              ("ginzan", "銀山温泉", "From Tokyo, about 3 h to Oishida", "ginzan-onsen-winter",
-                                              "Ginzan Onsen", "How do I get to Ginzan Onsen in winter?")]}
+                                              "Ginzan Onsen", "How do I get to Ginzan Onsen in winter?"),
+                                             # Kusatsu Onsen (w146, 5 Dec 2026): the next snowy onsen town from Tokyo, after Ginzan
+                                             ("kusatsu", "草津温泉", "From Ueno, about 2 h 20 min and a bus", "kusatsu-onsen",
+                                              "Kusatsu Onsen", "How do I get from Tokyo to Kusatsu Onsen?")]}
 STATIONS = ["tokyo-station-guide", "shinjuku-station-guide", "shibuya-station-guide", "ueno-station-guide", "kyoto-station-guide",
             "osaka-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide", "sapporo-station-guide", "hiroshima-station-guide", "hakata-station-guide"]   # Kanazawa (w109, 1 Dec 2026): Central Japan, so with the stations, not Beyond
 
@@ -919,6 +922,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Ginzan Onsen (w145, 5 Dec 2026)
                  "ginzan": {"name": "Ginzan Onsen", "blurb": "The snowy onsen town in Yamagata this winter: the booked shuttle from Taisho Roman-kan, the bus tour from Oishida, the Tsubasa from Tokyo and the rules in town.",
                             "checked": "5 DEC<br>2026", "top": "乗車券</span> · Shuttle ticket", "stub": "温泉</span> · ONSEN", "note": "Shuttle, train<br>Winter rules", "ask": "Ginzan Onsen"},
+                 # Kusatsu Onsen (w146, 5 Dec 2026)
+                 "kusatsu": {"name": "Kusatsu Onsen", "blurb": "The onsen town in Gunma this winter: the Kusatsu-Shima from Ueno and the bus, the Yubatake lights, the free baths, the three big baths and the yumomi show.",
+                             "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "湯畑</span> · YUBATAKE", "note": "Train, bus<br>Baths, yumomi", "ask": "Kusatsu Onsen"},
                  "fuji": {"name": "Mt Fuji day trips", "blurb": "The bus and trains from Shinjuku, Fuji-Q Highland's winter closed days, Lake Kawaguchi, the Chureito Pagoda, Gotemba and Fuji Safari Park.",
                           "checked": "2 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "富士山</span> · FUJI", "note": "Bus, train<br>Fuji-Q, Gotemba", "ask": "Mt Fuji"},
                  "dazaifu": {"name": "Dazaifu", "blurb": "Dazaifu Tenmangu by train from Tenjin or the Tabito bus from Hakata: fares, last trains back, the museums and New Year 2026/27.",

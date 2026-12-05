@@ -156,6 +156,9 @@ PAGES = {
     # 5 Dec 2026 (w145): Ginzan Onsen via the Yamagata Shinkansen from Tokyo, Tokyo ticked, Narita and Haneda offered
     "ginzan-onsen-winter": dict(tag="ginzan", pre=["Tokyo"], arrivals=["narita", "haneda"],
                                 title="Going to Ginzan Onsen? Get the guides on your phone."),
+    # 5 Dec 2026 (w146): Kusatsu Onsen by the Kusatsu-Shima from Ueno, Tokyo ticked, Narita and Haneda offered
+    "kusatsu-onsen": dict(tag="kusatsu", pre=["Tokyo"], arrivals=["narita", "haneda"],
+                          title="Going to Kusatsu Onsen? Get the guides on your phone."),
     # 4 Dec 2026 (w141): Japan itinerary for 10 and 14 days, Tokyo, Kyoto and Osaka ticked, Narita and Haneda offered
     "japan-itinerary-10-14-days": dict(tag="japan-itin14", pre=["Tokyo", "Kyoto", "Osaka"], arrivals=["narita", "haneda"],
                                        title="Landing in Tokyo, then on to Kyoto and beyond? Get the guides on your phone."),
