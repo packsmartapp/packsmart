@@ -454,6 +454,16 @@ const CASES = [
   ['How do I use an onsen?', '', /kakeyu|wash|towel/i],
   ['Do I have to be naked in an onsen?', '', /swimsuit|naked|kashikiri/i],
   ['Are there free footbaths in Japan?', '', /footbath|足湯|ashiyu/i],
+  // 5 Dec 2026 (w148): the Kinosaki Onsen article's questions (kinosaki-sources.md)
+  ['Can I go to Kinosaki Onsen with a tattoo?', '', /tattoos of all sizes|tattoo-friendly/i],
+  ['How do I get to Kinosaki Onsen from Kyoto?', '', /Kinosaki 1|7:32|Limited Express Kinosaki/i],
+  ['How do I get from Osaka to Kinosaki Onsen?', '', /Kounotori/i],
+  ['Which baths are open in Kinosaki?', '', /Kono-yu|Goshono-yu|Ichino-yu/i],
+  ['How much is the Yumepa day pass in Kinosaki?', '', /1,500/],
+  ['Is Satono-yu open?', '', /renovation|1 Apr(il)? 2024/i],
+  ['Can I use the JR Pass to Kinosaki Onsen?', '', /JR Pass|Kansai WIDE/i],
+  ['How long is the ropeway to Onsenji in Kinosaki?', '', /7 minutes|about 7/i],
+  ['Is there an ATM in Kinosaki Onsen?', '', /FamilyMart|Lawson/i],
   // 5 Dec 2026 (w146): the Kusatsu Onsen article's questions (kusatsu-sources.md)
   ['How do I get from Tokyo to Kusatsu Onsen?', '', /Kusatsu-Shima|Naganohara/i],
   ['How much is the bus from Naganohara-Kusatsuguchi to Kusatsu Onsen?', '', /900/],
