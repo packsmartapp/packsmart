@@ -626,7 +626,7 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-fukuoka-yatai").replace("__HEAD__", 
            .replace("__BLURB__", "Guided yatai and food tours in Fukuoka, as listed by our partner. Check what is included, and the meeting point, before you book.")
            .replace("__MORE__", "See more food tours in Fukuoka")
            .replace("__PARTNER__", GYG_PARTNER).replace("__SEARCH__", html.escape(GYG_SEARCH))
-           .replace("__Q__", "Fukuoka yatai").replace("__CMP__", GYG_CMP))
+           .replace("__Q__", "hakata yatai").replace("__CMP__", GYG_CMP))
 
 # ---- targeted tour searches under the tours box (as w98's and w99's rows): our own words, no partner name; outside the box, so
 #      the row stays if the widget does not load.

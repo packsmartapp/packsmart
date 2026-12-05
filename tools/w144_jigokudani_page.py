@@ -32,7 +32,7 @@ checked date, in the getting-there table only); the admission fee, the Oyu and Z
 names never appear in our own words (D47).
 
 Partner blocks (no Klook, no Booking.com, no luggage storage, no transfer box, no car rental: a train, bus and walk day
-trip in snow): a tours box with a search for "snow monkey park" (placement gyg-jigokudani-snow-monkey-park, cmp
+trip in snow): a tours box with a search for "snow monkey" (placement gyg-jigokudani-snow-monkey-park, cmp
 ps-jigokudani-snow-monkey-park) after the getting-there section, and a row of two targeted searches under it (placement
 gyg-jigokudani-snow-monkey-park-picks, cmp -1 and -2); the eSIM tiles copied from the Japan guide (placement
 airalo-jigokudani-snow-monkey-park) before "Plan the trip". SafetyWing from w64.
@@ -643,7 +643,7 @@ if(phone.addEventListener){phone.addEventListener('change',function(){if(started
 
 
 
-GYG_Q = "snow monkey park"
+GYG_Q = "snow monkey"   # 5 Dec 2026: "snow monkey park" made the widget show Menorca tours
 GYG_CMP = "ps-" + SLUG
 GYG_SEARCH = "https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=%s" % (quote(GYG_Q), GYG_PARTNER, GYG_CMP)
 GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-" + SLUG).replace("__HEAD__", "Tours to the snow monkeys")

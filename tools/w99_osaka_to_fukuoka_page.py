@@ -674,7 +674,7 @@ GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-osaka-to-fukuoka").replace("__HEAD__
            .replace("__BLURB__", "Popular tours and tickets in Fukuoka, as listed by our partner. Check what is included, and the meeting point, before you book.")
            .replace("__MORE__", "See more tours and tickets in Fukuoka")
            .replace("__PARTNER__", GYG_PARTNER).replace("__SEARCH__", html.escape(GYG_SEARCH))
-           .replace("__Q__", "Fukuoka").replace("__CMP__", GYG_CMP))
+           .replace("__Q__", "hakata").replace("__CMP__", GYG_CMP))
 
 # ---- targeted tour searches under the tours box (as w98's row): our own words, no partner name; outside the box, so
 #      the row stays if the widget does not load.
