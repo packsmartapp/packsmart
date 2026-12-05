@@ -43,6 +43,8 @@ Great Buddha seated in the open air at dusk, its green-grey bronze, wooded hills
 on the left the sea with a small two-car local train running along the shore, no people, kind "kamakura-daibutsu"). Nikko
 (w152, 5 Dec 2026: the red arched Shinkyo bridge on its stone piers over a fast river at dusk in winter, tall cedars on
 both banks, snow on the banks and the bridge's rail, snowy mountains behind, snow falling, no people, kind "nikko-shinkyo").
+Kamikochi (w153, 5 Dec 2026): a spring morning, the Kappa-bashi suspension footbridge over the clear Azusa river, the
+snowy Hotaka peaks behind, fresh-green larches and white birches, no people, kind "kamikochi-kappabashi").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1411,10 +1413,75 @@ def _nikko_shinkyo():
         (330, 110, 1.2), (690, 118, 1.2), (520, 60, 1.0), (240, 130, 1.2), (760, 140, 1.2)))
     return defs + sky + mts + back + banks + river + piers + deck + front + snow
 
+def _kamikochi_kappabashi():
+    # Kamikochi (w153, 5 Dec 2026): spring morning. The jagged Hotaka peaks with snow left in their gullies, the clear
+    # blue-green Azusa river across the scene, the Kappa-bashi, a wooden suspension footbridge on two small towers,
+    # fresh-green larches and white birches on both banks. Drawn, not a copy of any photo; no people. The bridge stays
+    # centred; the mountains, the river and the trees run past both edges.
+    defs = ('<defs><linearGradient id="psKkSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#14143a" stop-opacity="0"/><stop offset=".55" stop-color="#34427a"/>'
+            '<stop offset="1" stop-color="#d9a7a0"/></linearGradient>'
+            '<linearGradient id="psKkWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb7b0"/>'
+            '<stop offset="1" stop-color="#2c6f86"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psKkSky)"/>'
+    ridge = ('M-600 104 L-500 60 L-440 74 L-360 30 L-300 46 L-240 12 L-190 26 L-130 -4 L-70 18 L-10 -26 L30 -12 L80 -40 '
+             'L120 -22 L170 -58 L210 -40 L250 -66 L300 -30 L340 -72 L380 -50 L420 -86 L470 -60 L500 -78 L540 -52 L590 -80 '
+             'L640 -44 L690 -70 L740 -36 L790 -54 L850 -18 L900 -34 L960 4 L1020 -14 L1090 22 L1160 6 L1240 40 L1330 24 '
+             'L1440 56 L1560 40 L1800 84 V130 H-600Z')
+    far = ('<path d="M-600 96 L-420 50 L-260 70 L-60 30 L120 56 L300 20 L520 44 L700 16 L900 46 L1100 24 L1300 56 L1500 36 '
+           'L1800 70 V130 H-600Z" fill="#8f97bf" opacity=".55"/>')
+    snowline = ('M-600 -200 H1800 V30 L1500 20 L1380 34 L1260 10 L1150 22 L1040 -2 L960 12 L880 -14 L800 0 L730 -22 '
+                'L660 -8 L600 -30 L540 -14 L480 -34 L420 -20 L360 -36 L300 -16 L240 -30 L180 -12 L120 -24 L60 -6 L0 -18 '
+                'L-60 4 L-140 -8 L-220 18 L-300 10 L-400 40 L-600 36Z')
+    rock = (far + '<clipPath id="psKkSnow"><path d="%s"/></clipPath>' % snowline
+            + '<path d="%s" fill="#56607c"/>' % ridge
+            + '<path d="%s" fill="#e6eaf4" clip-path="url(#psKkSnow)"/>' % ridge
+            + "".join('<path d="M%d %d l-%d %d" stroke="#5f5b78" stroke-width="2.2" opacity=".8"/>' % (x, y, d, l)
+                      for x, y, d, l in ((170, -50, 10, 34), (340, -64, 8, 40), (420, -78, 12, 48), (500, -70, 6, 40),
+                                         (590, -72, 10, 42), (690, -62, 8, 36), (250, -58, 6, 30), (80, -32, 6, 24),
+                                         (850, -10, 6, 16), (-130, 2, 6, 12)))
+            + "".join('<path d="M%d %d l%d %d" stroke="#c9cfe3" stroke-width="1.6" opacity=".9"/>' % (x, y, d, l)
+                      for x, y, d, l in ((440, -40, 6, 36), (610, -50, 4, 30), (360, -30, 5, 28), (720, -10, 4, 22))))
+    snowcaps = gullies = ""
+    shade = '<path d="M-600 112 Q-200 96 200 108 Q500 98 800 108 Q1200 96 1800 108 V140 H-600Z" fill="#3f5a5a"/>'
+    def larch(x, y, h, c="#5fae5a"):
+        w = h * .26
+        return ('<path d="M%.1f %.1f V%.1f" stroke="#5a4636" stroke-width="2"/>' % (x, y, y - h * .2)
+                + '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>' % (x, y - h, x - w, y - h * .18, x + w, y - h * .18, c)
+                + '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#a6d98c" opacity=".55"/>' % (x, y - h, x - w * .4, y - h * .5, x + w * .1, y - h * .62))
+    def birch(x, y, h):
+        return ('<path d="M%.1f %.1f V%.1f" stroke="#f3f1ea" stroke-width="3"/>' % (x, y, y - h)
+                + '<path d="M%.1f %.1f h3 M%.1f %.1f h3" stroke="#3a3a3a" stroke-width="1.2"/>' % (x - 1.5, y - h * .4, x - 1.5, y - h * .7)
+                + '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#9fd47e" opacity=".9"/>' % (x, y - h, h * .22, h * .16))
+    back = "".join(larch(x, 132, h, "#4e9a58") for x, h in (
+        (-560, 54), (-500, 64), (-440, 50), (-370, 66), (-300, 56), (-230, 68), (-160, 54), (-90, 62), (-20, 58),
+        (50, 66), (120, 54), (190, 62), (810, 62), (880, 54), (950, 66), (1020, 56), (1090, 64), (1160, 52),
+        (1230, 62), (1300, 56), (1370, 66), (1440, 54), (1510, 62), (1580, 56), (1650, 64), (1720, 54)))
+    banks = ('<path d="M-600 132 H320 Q350 136 360 160 L350 200 H-600Z" fill="#7aa06a"/>'
+             '<path d="M1800 132 H680 Q650 136 640 160 L650 200 H1800Z" fill="#7aa06a"/>'
+             '<path d="M-600 154 H340 L350 200 H-600Z" fill="#c9c2ad" opacity=".75"/>'
+             '<path d="M1800 154 H660 L650 200 H1800Z" fill="#c9c2ad" opacity=".75"/>')
+    river = ('<path d="M-600 150 Q-100 142 330 152 Q500 140 670 152 Q1100 142 1800 150 L1800 200 H-600Z" fill="url(#psKkWater)" opacity=".0"/>'
+             '<path d="M340 138 Q500 144 660 138 L700 200 H300Z" fill="url(#psKkWater)"/>'
+             + "".join('<path d="M%d %d q14 -4 28 0" stroke="#e6fbf7" stroke-width="1.4" fill="none" opacity=".75"/>' % (x, y) for x, y in (
+                 (380, 158), (440, 170), (500, 156), (560, 174), (610, 162), (470, 186), (540, 192), (400, 188), (620, 186))))
+    towers = "".join('<path d="M%d 150 V104 M%d 150 V104 M%d 108 H%d" stroke="#6b4b34" stroke-width="3"/>' % (x, x + 8, x - 2, x + 10)
+                     for x in (356, 636))
+    cables = ('<path d="M360 104 Q500 136 640 104" stroke="#3b3b44" stroke-width="2" fill="none"/>'
+              + "".join('<path d="M%d %.1f V%.1f" stroke="#3b3b44" stroke-width="1"/>' % (
+                  x, 104 + 32 * (1 - ((x - 500) / 140.0) ** 2), 140 + 6 * (1 - ((x - 500) / 140.0) ** 2)) for x in range(380, 630, 16)))
+    deck = ('<path d="M352 140 Q500 152 648 140 L648 145 Q500 157 352 145Z" fill="#8a6446"/>'
+            '<path d="M352 133 Q500 145 648 133" stroke="#a37a56" stroke-width="2" fill="none"/>')
+    front = (''.join(larch(x, 200, h) for x, h in ((-420, 140), (-290, 160), (-170, 140), (170, 150), (260, 170),
+                                                   (740, 170), (840, 150), (1180, 150), (1300, 160), (1420, 140)))
+             + ''.join(birch(x, 200, h) for x, h in ((-230, 120), (90, 110), (320, 96), (690, 100), (930, 116), (1240, 110))))
+    return defs + sky + rock + snowcaps + gullies + shade + back + banks + river + towers + cables + deck + front
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
