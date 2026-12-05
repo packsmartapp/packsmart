@@ -611,6 +611,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 /* small phones: a tighter label so the stamp never covers it (360px) */
 @media (max-width:400px){.jp-namesign-e small{letter-spacing:.06em;padding:5px 10px;font-size:.7rem}}
 </style>
+<style id="ps-gyg-sec-css">@media(max-width:600px){.ps-gyg-sec .ps-gyg-w{min-height:400px}}</style>
 <style id="ps-hubc-css">
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
 .hubc{max-width:800px;margin:2.6rem auto 0;padding:0 2rem;box-sizing:border-box}
@@ -658,7 +659,6 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 .ps-bud-wrap{margin:32px 0}.ps-bud-wrap .jp-bud{margin:0;font-family:inherit}.ps-bud-wrap .jp-bud-h{font-family:inherit}
 </style>
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
-<style id="ps-gyg-sec-css">@media(max-width:600px){.ps-gyg-sec .ps-gyg-w{min-height:400px}}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -1062,6 +1062,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <li>Journey times above are from Kintetsu&rsquo;s own chart, as &ldquo;about&rdquo;. The <strong>KINTETSU RAIL PASS</strong> has been digital only since 1 April 2025; Kintetsu&rsquo;s English site gives the passes and prices.</li>
 </ul>
 <p class="ps-note">Times are a sample from the timetable: check your train.</p>
+<p class="ps-matsumoto-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">The Shinano runs from Nagoya to Matsumoto in about 2 hours. Our <a href="/blog/matsumoto-castle?src=nagoya_matsumoto" style="color:#00C9A7;text-decoration:underline;">Matsumoto Castle guide</a> has the times back, the castle&rsquo;s timed tickets and this winter&rsquo;s light show.</p>
 <h2 id="ghibli">Ghibli Park: tickets, closed days, getting there</h2>
 <p>Ghibli Park: &ldquo;Ghibli Park is a park that represents the world of Studio Ghibli, and the five areas are spread out across the massive grounds of Expo 2005 Aichi Commemorative Park (Moricoro Park).&rdquo; The five areas are Ghibli&rsquo;s Grand Warehouse (indoors), Hill of Youth, Dondoko Forest (with Satsuki and Mei&rsquo;s House), Mononoke Village and Valley of Witches. It is not the Ghibli Museum in Mitaka, Tokyo: &ldquo;Ghibli Park tickets are not valid at Ghibli Museum, Mitaka, and vice versa.&rdquo;</p>
 
@@ -1670,6 +1671,7 @@ document.addEventListener('click', function(e) {
   window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME')eng(a.closest('[data-ps-placement]'));},0);});
 })();
 </script>
+<script src="/packy.js?v=62ffd24119" data-country="japan" data-topic="nagoya" data-starters="nagoya" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
@@ -1700,6 +1702,5 @@ var vis={};['.jp-bud','.ps-save'].forEach(function(q){var t=document.querySelect
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
-<script src="/packy.js?v=3e9a49dbb0" data-country="japan" data-topic="nagoya" data-starters="nagoya" defer></script>
 </body>
 </html>

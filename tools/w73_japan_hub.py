@@ -45,7 +45,10 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                               "Mt Fuji day trips", "How do I get from Shinjuku to Kawaguchiko by bus?"),
                                              # Hakone day trip (w140, 4 Dec 2026): the Romancecar leaves from Shinjuku, so after Mt Fuji
                                              ("hakone", "箱根", "From Shinjuku, about 80 min by Romancecar", "hakone-day-trip",
-                                              "Hakone day trip", "How do I get from Tokyo to Hakone?")],
+                                              "Hakone day trip", "How do I get from Tokyo to Hakone?"),
+                                             # Matsumoto Castle (w150, 5 Dec 2026): the Azusa leaves from Shinjuku, so after Hakone
+                                             ("matsumoto", "松本城", "From Shinjuku, about 2 h 30 by train", "matsumoto-castle",
+                                              "Matsumoto Castle", "How do I get from Tokyo to Matsumoto?")],
                   # Nara day trip (w139, 4 Dec 2026): by Kintetsu or JR from Kyoto Station, so right after the Kyoto card
                   "kyoto-station-guide": [("nara", "奈良", "From Kyoto, about 35 to 50 min by train", "nara-day-trip",
                                            "Nara day trip", "How do I get from Kyoto to Nara?"),
@@ -924,6 +927,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Arima Onsen (w149, 5 Dec 2026)
                  "arima": {"name": "Arima Onsen", "blurb": "Kobe's hot spring town: trains and buses from Osaka, Kyoto and Kobe, Kin no Yu and Gin no Yu (tattoo-friendly), their hours, the ropeway and winter.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "金泉</span> · KINSEN", "note": "Buses, baths<br>Tattoos OK", "ask": "Arima Onsen"},
+                 # Matsumoto Castle (w150, 5 Dec 2026)
+                 "matsumoto": {"name": "Matsumoto Castle", "blurb": "The black castle under the Alps: the Azusa from Shinjuku and the Shinano from Nagoya, the timed tickets, the climb inside, the old town and the winter light show.",
+                               "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "松本城</span> · CASTLE", "note": "Trains, tickets<br>Light show", "ask": "Matsumoto Castle"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
                               "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
                  "alpine": {"name": "Tateyama Kurobe Alpine Route", "blurb": "Across the North Japan Alps from Toyama to Nagano by train, cable car, bus and ropeway: the 2027 season, the snow walls at Murodo, timed boarding and luggage forwarding.",

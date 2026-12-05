@@ -52,6 +52,7 @@ TARGETS = [
     "kusatsu-onsen",   # 5 Dec 2026 (w146)
     "kinosaki-onsen",   # 5 Dec 2026 (w148)
     "arima-onsen",   # 5 Dec 2026 (w149)
+    "matsumoto-castle",   # 5 Dec 2026 (w150)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",

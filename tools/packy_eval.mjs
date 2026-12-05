@@ -464,6 +464,15 @@ const CASES = [
   ['Can I use the JR Pass to Kinosaki Onsen?', '', /JR Pass|Kansai WIDE/i],
   ['How long is the ropeway to Onsenji in Kinosaki?', '', /7 minutes|about 7/i],
   ['Is there an ATM in Kinosaki Onsen?', '', /FamilyMart|Lawson/i],
+  // 5 Dec 2026 (w150): the Matsumoto Castle article's questions (matsumoto-sources.md)
+  ['How do I get from Tokyo to Matsumoto?', '', /Azusa/i],
+  ['Is Matsumoto Castle open over New Year?', '', /10:00/],
+  ['Do I need to book Matsumoto Castle tickets?', '', /e-ticket|time slot|timed/i],
+  ['How much is a Matsumoto Castle ticket?', '', /1,200/],
+  ['When is the Matsumoto Castle projection mapping?', '', /12 Dec|18:00/i],
+  ['Is the Kaichi School open on Tuesdays in winter?', '', /Tuesday/i],
+  ['Is Matsumoto Castle called Crow Castle?', '', /Fukashi/i],
+  ['Where is the Yayoi Kusama exhibition in Matsumoto?', '', /Museum of Art/i],
   // 5 Dec 2026 (w149): the Arima Onsen article's questions (arima-sources.md)
   ['Can I go to Arima Onsen with a tattoo?', '', /tattoo-friendly/i],
   ['How do I get to Arima Onsen from Osaka?', '', /Umeda|Sannomiya/i],

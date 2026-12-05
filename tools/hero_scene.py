@@ -36,7 +36,9 @@ wooden roof, a bamboo fence, a lit stone lantern, snowy pines and mountains, no 
 (w148, 5 Dec 2026: the willow-lined canal at night, an arched stone bridge, lit wooden inns, lanterns, steam, snow, no
 people, kind "kinosaki-willow"). Arima Onsen (w149, 5 Dec 2026: the town at dusk, wooden houses
 stepping up both sides of the valley, a steaming spring source, a footbath of the brown golden water, lamps, a ropeway
-line on the right, no people, kind "arima-kinsen").
+line on the right, no people, kind "arima-kinsen"). Matsumoto Castle (w150, 5 Dec 2026: the black keep lit up at night with
+its white upper bands, the smaller keep and the red-railed moon-viewing tower, the stone base, the moat with the keep's
+reflection and the snowy Northern Alps behind, no people, kind "matsumoto-night").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1244,10 +1246,65 @@ def _arima_kinsen():
     lamps = "".join(lamp(x, 136) for x in (-380, -160, 60, 330, 670, 900, 1120, 1360))
     return defs + sky + hills + rope + slope + houses + ground + source + bath + lamps
 
+def _matsumoto_night():
+    # Matsumoto Castle (w150, 5 Dec 2026): the black keep lit up at night (the castle is lit from sundown all year), its
+    # black lower walls and white upper bands under dark tiered roofs, the smaller keep joined on the left by a low tower,
+    # the moon-viewing tower with its red railing on the right, all on a stone base above the moat, the keep's reflection
+    # in the water and the snowy Northern Alps behind. Drawn, not a copy of any photo; no people. The keep stays centred;
+    # the mountains, the moat and the far lights run past both edges.
+    defs = ('<defs><linearGradient id="psMtSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#11122b" stop-opacity="0"/><stop offset=".55" stop-color="#1b1d45"/>'
+            '<stop offset="1" stop-color="#2c3266"/></linearGradient>'
+            '<radialGradient id="psMtGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".22"/>'
+            '<stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psMtSky)"/>'
+    stars = "".join('<circle cx="%d" cy="%d" r="1.2" fill="#fff" opacity=".55"/>' % (x, y) for x, y in (
+        (60, 14), (170, 34), (260, 8), (720, 18), (820, 40), (930, 12), (-200, 30), (1180, 26)))
+    alps = ('<path d="M-600 96 L-420 40 L-340 66 L-240 22 L-150 58 L-40 30 L60 70 L150 36 L250 74 L330 56 L420 92 L580 92 '
+            'L660 50 L740 76 L830 28 L920 62 L1010 34 L1110 72 L1220 30 L1330 64 L1450 38 L1560 70 L1800 50 V120 H-600Z" fill="#dfe4f3"/>'
+            '<path d="M-240 22 L-226 60 L-262 110 H-300Z M150 36 L164 74 L130 110 H96Z M830 28 L846 70 L810 110 H776Z '
+            'M1220 30 L1236 70 L1200 110 H1166Z" fill="#b7c0dd"/>'
+            '<path d="M-600 100 Q-200 86 200 100 Q500 90 800 100 Q1200 86 1800 100 V130 H-600Z" fill="#1d2448"/>')
+    town = "".join('<circle cx="%d" cy="%d" r="1.6" fill="#ffd98a" opacity=".75"/>' % (x, y) for x, y in (
+        (-380, 116), (-300, 112), (-220, 118), (-120, 114), (20, 118), (120, 112), (230, 117), (760, 116), (860, 112),
+        (960, 118), (1080, 113), (1200, 117), (1320, 112)))
+    glow = '<ellipse cx="500" cy="80" rx="260" ry="110" fill="url(#psMtGlow)"/>'
+    base = ('<path d="M372 146 L384 120 H616 L628 146Z" fill="#7d7f99"/>'
+            + "".join('<path d="M%d 145 L%d 121" stroke="#64667e" stroke-width="1"/>' % (x, x + 4) for x in range(392, 616, 18)))
+    def tier(cx, y, w, h, white=0.45):
+        x0 = cx - w / 2
+        wh = h * white
+        out = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#f1f0ea"/>' % (x0 + 6, y, w - 12, wh)
+        out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#16161c"/>' % (x0 + 6, y + wh, w - 12, h - wh)
+        out += "".join('<rect x="%.1f" y="%.1f" width="5" height="4" fill="#ffd98a" opacity=".85"/>' % (x, y + wh + 3)
+                       for x in [x0 + 14 + k * 14 for k in range(int((w - 24) // 14))])
+        out += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="#2a2b38"/>'
+                % (x0 - 8, y + 1, cx, y - 6, x0 + w + 8, y + 1, x0 + w - 4, y - 7, cx, y - 15, x0 + 4, y - 7))
+        out += '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="#4a4c60" stroke-width="1.5" fill="none"/>' % (x0 - 8, y + 1, cx, y - 6, x0 + w + 8, y + 1)
+        return out
+    main = tier(520, 100, 120, 20) + tier(520, 80, 104, 18) + tier(520, 61, 88, 17) + tier(520, 43, 72, 16) + tier(520, 26, 56, 15)
+    main += '<path d="M500 12 L520 2 L540 12Z" fill="#2a2b38"/><path d="M496 12 H544" stroke="#4a4c60" stroke-width="3" stroke-linecap="round"/>'
+    small = tier(410, 100, 64, 20) + tier(410, 80, 54, 18) + tier(410, 61, 42, 16)
+    link = tier(458, 104, 44, 16, white=.4)
+    moonview = ('<rect x="590" y="102" width="62" height="18" fill="#16161c"/>'
+                '<rect x="590" y="96" width="62" height="6" fill="#b8323f"/>'
+                + "".join('<path d="M%d 96 v6" stroke="#7a1e28" stroke-width="1"/>' % x for x in range(594, 652, 6))
+                + '<path d="M582 97 Q621 88 660 97 L654 90 Q621 82 588 90Z" fill="#2a2b38"/>')
+    water = ('<path d="M-600 146 H1800 V200 H-600Z" fill="#141a3a"/>'
+             '<path d="M-600 146 H1800" stroke="#3a4070" stroke-width="2"/>')
+    refl = ('<g opacity=".28" transform="translate(0 292) scale(1 -1)">'
+            '<rect x="466" y="26" width="108" height="120" fill="#1a1a22"/><rect x="382" y="60" width="56" height="86" fill="#1a1a22"/>'
+            + "".join('<rect x="%d" y="%d" width="5" height="3" fill="#ffd98a"/>' % (x, y) for x, y in (
+                (478, 100), (494, 100), (520, 100), (546, 100), (486, 80), (512, 80), (538, 80), (500, 62), (530, 62), (398, 80), (414, 80)))
+            + '</g>'
+            + "".join('<path d="M%d %d h%d" stroke="#5e6ab0" stroke-width="1.2" opacity=".45"/>' % (x, y, w) for x, y, w in (
+                (300, 160, 80), (560, 166, 120), (420, 176, 70), (700, 158, 60), (-200, 170, 140), (1000, 172, 160))))
+    return defs + sky + stars + alps + town + glow + base + small + link + main + moonview + water + refl
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
