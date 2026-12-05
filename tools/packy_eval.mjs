@@ -485,6 +485,17 @@ const CASES = [
   ['How long is the walk from Kappa-bashi to Taisho-ike?', '', /75|80/],
   ['Are there bears in Kamikochi?', '', /bear/i],
   ['How much is the bus from Shin-Shimashima to Kamikochi?', '', /3,100/],
+  // 5 Dec 2026 (w155): the Himeji article's questions (himeji-sources.md)
+  ['How do I get from Osaka to Himeji Castle?', '', /Special Rapid|新快速/i],
+  ['Do I need to book Himeji Castle tickets?', '', /500|90/],
+  ['When is Himeji Castle closed?', '', /12月29日|29 and 30 December|29日・30日/],
+  ['What time does Himeji Castle open?', '', /9:00|午前9時/],
+  ['How much is Himeji Castle?', '', /2,500/],
+  ['Is the JR Pass valid to Himeji?', '', /NOZOMI|Hikari/i],
+  ['Is the Shosha ropeway open in 2027?', '', /2月5日|5 Feb/i],
+  ['Can I bring a stroller into Himeji Castle?', '', /ベビーカー|stroller/i],
+  ['How long does it take to see Himeji Castle?', '', /90|約１時間/],
+  ['What is the last train from Himeji to Kyoto?', '', /22:56/],
   // 5 Dec 2026 (w154): the Snow Festival article's questions (snow-festival-sources.md)
   ['When is the Sapporo Snow Festival 2027?', '', /2月4日|4 Feb/i],
   ['Is the Sapporo Snow Festival free?', '', /無料|free/i],

@@ -178,6 +178,10 @@ ARTICLES = {
     # before the example day
     "kinosaki-onsen": ("kinosaki", ["kyoto", "osaka"], "Going to Kinosaki Onsen? Get the guides on your phone.", SUB_NEXT,
                        "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w155): Himeji Castle, the trains leave from Shin-Osaka, Osaka and Kyoto; the card sits after Mt Shosha,
+    # before the example day
+    "himeji-castle-day-trip": ("himeji", ["osaka", "kyoto"], "Going to Himeji? Get the guides on your phone.", SUB_NEXT,
+                               "before", '<h2 id="example-day">'),
     # 5 Dec 2026 (w154): the Sapporo Snow Festival, most visitors fly into New Chitose and take the train to Sapporo; the
     # card sits after the example day, before the weather
     "sapporo-snow-festival": ("snowfes", ["new-chitose", "sapporo"], "Going to the Snow Festival? Get the guides on your phone.", SUB_NEXT,

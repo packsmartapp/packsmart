@@ -69,7 +69,10 @@ STATION_EXTRAS = {# Sapporo Snow Festival (w154, 5 Dec 2026): in Sapporo itself,
                                            "Kinosaki Onsen", "Can I go to Kinosaki Onsen with a tattoo?")],
                   # Arima Onsen (w149, 5 Dec 2026): about an hour from Osaka by train or bus, so right after the Osaka card
                   "osaka-station-guide": [("arima", "有馬温泉", "From Osaka, about 1 h by train or bus", "arima-onsen",
-                                           "Arima Onsen", "Can I go to Arima Onsen with a tattoo?")],
+                                           "Arima Onsen", "Can I go to Arima Onsen with a tattoo?"),
+                                          # Himeji Castle (w155, 5 Dec 2026): by Special Rapid or Shinkansen from Osaka, after Arima
+                                          ("himeji", "姫路城", "From Osaka, about 1 h by train", "himeji-castle-day-trip",
+                                           "Himeji Castle day trip", "Do I need to book Himeji Castle tickets?")],
                   # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
                   "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
                                               "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?"),
@@ -951,6 +954,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Sapporo Snow Festival (w154, 5 Dec 2026)
                  "snowfes": {"name": "Sapporo Snow Festival 2027", "blurb": "Odori, Susukino and Tsudome, 4 to 11 February 2027: the lighting hours, the subway and the shuttle, what to wear and how to walk on ice.",
                              "checked": "5 DEC<br>2026", "top": "雪まつり</span> · Festival", "stub": "札幌</span> · SAPPORO", "note": "Free entry<br>Hours, shuttle", "ask": "the festival"},
+                 # Himeji Castle (w155, 5 Dec 2026)
+                 "himeji": {"name": "Himeji Castle day trip", "blurb": "The white castle west of Kobe: trains from Osaka, Kyoto and Kobe, the timed tickets, opening hours, shoes off and the stairs, Koko-en and Mt Shosha.",
+                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "姫路城</span> · CASTLE", "note": "Trains, tickets<br>Hours", "ask": "Himeji Castle"},
                  # Kamikochi (w153, 5 Dec 2026)
                  "kamikochi": {"name": "Kamikochi in spring", "blurb": "The Alps valley that opens each April: the usual opening dates, no cars, the booked bus from Matsumoto, the shuttle from Takayama, the walks and the bears.",
                                "checked": "5 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "上高地</span> · KAMIKOCHI", "note": "Buses, walks<br>Opening dates", "ask": "Kamikochi"},
