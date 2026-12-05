@@ -877,7 +877,9 @@ def plan_html():
             # first trip, manners (owner, 2 Dec 2026: the etiquette article, w115), the same quiet line style
             '<p class="jp-esim-line" style="margin:8px 0 0">🙇 First time in Japan? <a href="/blog/japan-etiquette?src=hub_plan" data-board="etiquette">Japanese etiquette, and the rules that carry fines &rarr;</a></p>'
             # onsen (5 Dec 2026, w147: the onsen hub), the same quiet line style
-            '<p class="jp-esim-line" style="margin-top:8px">♨️ First time in an onsen? <a href="/blog/japan-onsen-guide?src=hub_plan" data-board="onsen">How to bathe, tattoos, and the onsen towns we cover &rarr;</a></p>'
+            '<p class="jp-esim-line" style="margin:8px 0 0">♨️ First time in an onsen? <a href="/blog/japan-onsen-guide?src=hub_plan" data-board="onsen">How to bathe, tattoos, and the onsen towns we cover &rarr;</a></p>'
+            # cherry blossoms 2027 (w156, 5 Dec 2026): a quiet line after the onsen one
+            '<p class="jp-esim-line" style="margin-top:8px">🌸 Coming for the cherry blossoms? <a href="/blog/japan-cherry-blossoms-2027?src=hub_plan" data-board="sakura">When they bloom in 14 cities, and where to go in 2027 &rarr;</a></p>'
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}

@@ -50,6 +50,7 @@ PAGES = [
     ("kyoto-travel-guide", r'<h2\b[^>]*>\s*Getting to and around Kyoto\s*</h2>', True, [KYOTO]),
     ("kyoto-station-guide", r'<h2\b[^>]*>\s*Leaving Kyoto by train or bus\s*</h2>', True, [KYOTO]),
     ("osaka-travel-guide", r'<h2\b[^>]*>\s*Getting to and around Osaka\s*</h2>', True, [OSAKA]),
+    ("japan-cherry-blossoms-2027", r'<h2\b[^>]*id="kyoto"', True, ALL),   # 5 Dec 2026 (w156)
 ]
 
 

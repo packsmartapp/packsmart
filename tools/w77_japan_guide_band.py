@@ -84,6 +84,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "kamakura-day-trip": ("鎌倉", "Kamakura Day Trip", "kanto"),   # 5 Dec 2026 (w151): on the hub after the Tokyo Station card
     "matsumoto-castle": ("松本城", "Matsumoto Castle", "central"),   # 5 Dec 2026 (w150): on the hub after the Hakone card, under Shinjuku
     "japan-onsen-guide": ("温泉", "Onsen in Japan", "trip"),   # 5 Dec 2026 (w147)
+    "japan-cherry-blossoms-2027": ("桜", "Cherry blossoms 2027", "trip"),   # 5 Dec 2026 (w156)
     "jigokudani-snow-monkey-park": ("地獄谷野猿公苑", "Snow Monkey Park", "central"),   # 5 Dec 2026 (w144): on the hub after the Hakuba card   # 4 Dec 2026 (w140): on the hub after the Mt Fuji card, under Stations (Shinjuku)
     "nara-day-trip": ("奈良", "Nara Day Trip", "city"),   # 4 Dec 2026 (w139): on the hub after the Kyoto Station card
     "fukui-dinosaur-museum": ("福井県立恐竜博物館", "Fukui Dinosaur Museum", "central"),   # 2 Dec 2026 (w130): on the hub after the Shirakawa-go card, under Stations (Kanazawa)   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)

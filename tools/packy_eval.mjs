@@ -485,6 +485,18 @@ const CASES = [
   ['How long is the walk from Kappa-bashi to Taisho-ike?', '', /75|80/],
   ['Are there bears in Kamikochi?', '', /bear/i],
   ['How much is the bus from Shin-Shimashima to Kamikochi?', '', /3,100/],
+  // 5 Dec 2026 (w156): the cherry blossom article's questions (cherry-blossom-sources.md)
+  ['When do the cherry blossoms bloom in Tokyo?', '', /3月24日|24 Mar/i],
+  ['When is cherry blossom season in Kyoto?', '', /26 Mar|4 Apr/i],
+  ['When will the 2027 cherry blossom forecast come out?', '', /2010|Japan Weather Association/i],
+  ['Do I need to book Shinjuku Gyoen for the cherry blossoms?', '', /予約|booking/i],
+  ['Can I drink alcohol at hanami?', '', /酒類|alcohol/i],
+  ['Where can I see cherry blossoms in late April?', '', /Hirosaki|弘前/i],
+  ['When is the Hirosaki Sakura Matsuri 2027?', '', /4月16日|16 April/i],
+  ['How do I book the Japan Mint cherry blossom walk?', '', /先着順|first come/i],
+  ['What are the rules at the Meguro River cherry blossoms?', '', /9つ|一方通行|one way/i],
+  ['Is there a cherry blossom festival at the Chureito Pagoda?', '', /2026|overtourism/i],
+  ['When is Golden Week 2027?', '', /29|5 May|5月5日/i],
   // 5 Dec 2026 (w155): the Himeji article's questions (himeji-sources.md)
   ['How do I get from Osaka to Himeji Castle?', '', /Special Rapid|新快速/i],
   ['Do I need to book Himeji Castle tickets?', '', /500|90/],

@@ -23,7 +23,7 @@ Source: https://www.nta.go.jp/publication/pamph/koho/campaign/r4/Apr/01.htm (Nat
 - The law also says parents or guardians must stop those under 20 from drinking, and businesses must not sell or serve
   alcohol to anyone they know is under 20.
 
-## Drinking in public
+## Can I drink beer or alcohol in a park or on the street? Drinking in public
 Source: https://www.japan.travel/en/plan/local-laws/ (JNTO, "Local Laws", checked 26 Nov 2026)
 - "Drinking outside on the other hand doesn't violate any laws—in fact, it's part of the culture, especially during the
   hanami season in spring when picnics under the cherry blossoms are common."
