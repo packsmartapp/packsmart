@@ -48,6 +48,8 @@ snowy Hotaka peaks behind, fresh-green larches and white birches, no people, kin
 Sapporo Snow Festival (w154, 5 Dec 2026): a winter night in Odori Park, the lit TV Tower, a row of drawn snow sculptures
 (a snow hall, owls, bears, a snow house; not any year's real sculptures), lit trees and lamps, snow falling, no people,
 kind "snowfes-odori").
+Himeji Castle (w155, 5 Dec 2026): the white main keep at dusk on its tall curved stone walls, grey-white tiered roofs
+with triangular and curved gables, two smaller keeps, pines in front, a low sun, no people, kind "himeji-white").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1556,10 +1558,63 @@ def _snowfes_odori():
     return defs + sky + city + tower + glow + trees + hall + sculpt + ground + flakes
 
 
+def _himeji_white():
+    # Himeji Castle (w155, 5 Dec 2026): the white main keep at dusk, its white plaster walls under grey-white tiered roofs
+    # with triangular and curved gables, two smaller keeps joined to it, all on tall curved stone walls, pines in front,
+    # a pale sky with a low sun, the city's lights in the plain below. Drawn, not a copy of any photo; no people. The keep
+    # stays centred; the hills and the lights run past both edges.
+    defs = ('<defs><linearGradient id="psHjSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#1b1d45" stop-opacity="0"/><stop offset=".6" stop-color="#3b3a72"/>'
+            '<stop offset="1" stop-color="#8a6f8f"/></linearGradient>'
+            '<radialGradient id="psHjGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2c4" stop-opacity=".35"/>'
+            '<stop offset="1" stop-color="#ffe2c4" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psHjSky)"/>'
+    sun = '<circle cx="790" cy="70" r="20" fill="#f6b48f" opacity=".85"/><circle cx="790" cy="70" r="36" fill="#f6b48f" opacity=".15"/>'
+    hills = ('<path d="M-600 112 Q-380 78 -160 102 Q60 84 260 106 Q520 92 760 104 Q980 86 1200 104 Q1500 90 1800 106 V150 H-600Z" fill="#4a4576"/>')
+    town = "".join('<circle cx="%d" cy="%d" r="1.6" fill="#ffd98a" opacity=".7"/>' % (x, y) for x, y in (
+        (-420, 128), (-330, 124), (-240, 130), (-140, 126), (0, 130), (110, 124), (220, 129), (780, 126), (880, 130),
+        (990, 124), (1100, 129), (1230, 125), (1350, 130)))
+    glow = '<ellipse cx="500" cy="70" rx="250" ry="110" fill="url(#psHjGlow)"/>'
+    # tall stone walls with the curved (ogi-no-kobai) batter
+    wall = ('<path d="M352 160 Q376 150 382 112 H618 Q624 150 648 160Z" fill="#8d8aa0"/>'
+            + "".join('<path d="M%d %d H%d" stroke="#6f6c84" stroke-width="1"/>' % (360 + (160 - y) // 2, y, 640 - (160 - y) // 2) for y in range(120, 160, 8)))
+    roofc, edge, white = "#c9ccd8", "#8c90a6", "#f5f4ef"
+    def tier(cx, y, w, h, gable=None):
+        x0 = cx - w / 2
+        out = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x0 + 6, y, w - 12, h, white)
+        out += "".join('<rect x="%.1f" y="%.1f" width="4" height="4" fill="#3b3a52" opacity=".7"/>' % (x, y + h / 2 - 2)
+                       for x in [x0 + 14 + k * 13 for k in range(int((w - 24) // 13))])
+        out += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
+                % (x0 - 9, y + 1, cx, y - 5, x0 + w + 9, y + 1, x0 + w - 4, y - 7, cx, y - 13, x0 + 4, y - 7, roofc))
+        out += '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="1.5" fill="none"/>' % (x0 - 9, y + 1, cx, y - 5, x0 + w + 9, y + 1, edge)
+        if gable == "tri":
+            out += '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1fZ" fill="%s" stroke="%s" stroke-width="1"/>' % (cx - 14, y - 6, cx, y - 20, cx + 14, y - 6, white, edge)
+        elif gable == "curve":
+            out += '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1fZ" fill="%s" stroke="%s" stroke-width="1"/>' % (
+                cx - 16, y - 6, cx - 8, y - 6, cx, y - 16, cx + 8, y - 6, cx + 16, y - 6, white, edge)
+        return out
+    main = (tier(500, 92, 126, 20, "curve") + tier(500, 72, 108, 18, "tri") + tier(500, 53, 92, 17, "curve")
+            + tier(500, 35, 76, 16, "tri") + tier(500, 18, 58, 15))
+    main += '<path d="M478 4 L500 -6 L522 4Z" fill="%s"/><path d="M474 4 H526" stroke="%s" stroke-width="3" stroke-linecap="round"/>' % (roofc, edge)
+    main += '<path d="M474 2 q-4 -6 0 -9 M526 2 q4 -6 0 -9" stroke="#e8d9a8" stroke-width="2" fill="none"/>'
+    west = tier(408, 96, 58, 16) + tier(408, 79, 46, 15, "tri") + tier(408, 63, 34, 14)
+    east = tier(594, 96, 56, 16, "tri") + tier(594, 80, 42, 14)
+    walls2 = ('<rect x="380" y="104" width="240" height="8" fill="%s"/>' % white
+              + '<path d="M376 104 H624" stroke="%s" stroke-width="2"/>' % edge)
+    def pine(x, y, s):
+        return ('<path d="M%.1f %.1f v%.1f" stroke="#2a2433" stroke-width="%.1f"/>' % (x, y, 18 * s, 3 * s)
+                + "".join('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#22324a"/>' % (x + dx * s, y + dy * s, rx * s, 5 * s)
+                          for dx, dy, rx in ((-10, 0, 16), (8, -9, 14), (-4, -17, 11))))
+    pines = "".join(pine(x, y, s) for x, y, s in ((300, 150, 1.3), (338, 158, 1.0), (680, 152, 1.25), (716, 160, .95),
+                                                  (-120, 156, 1.1), (1130, 156, 1.1)))
+    ground = '<path d="M-600 162 Q500 150 1800 162 V200 H-600Z" fill="#1b1d42"/>'
+    return defs + sky + sun + glow + hills + town + wall + walls2 + west + east + main + pines + ground
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
