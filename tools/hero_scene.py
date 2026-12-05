@@ -40,7 +40,9 @@ line on the right, no people, kind "arima-kinsen"). Matsumoto Castle (w150, 5 De
 its white upper bands, the smaller keep and the red-railed moon-viewing tower, the stone base, the moat with the keep's
 reflection and the snowy Northern Alps behind, no people, kind "matsumoto-night"). Kamakura (w151, 5 Dec 2026: the
 Great Buddha seated in the open air at dusk, its green-grey bronze, wooded hills and pines behind, a stone lantern, and
-on the left the sea with a small two-car local train running along the shore, no people, kind "kamakura-daibutsu").
+on the left the sea with a small two-car local train running along the shore, no people, kind "kamakura-daibutsu"). Nikko
+(w152, 5 Dec 2026: the red arched Shinkyo bridge on its stone piers over a fast river at dusk in winter, tall cedars on
+both banks, snow on the banks and the bridge's rail, snowy mountains behind, snow falling, no people, kind "nikko-shinkyo").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1361,10 +1363,58 @@ def _kamakura_daibutsu():
     ground = '<path d="M-600 176 H1800 V200 H-600Z" fill="#17142a"/>'
     return defs + sky + sun + sea + hills + shore + train + glow + base + buddha + pines + lantern + ground
 
+def _nikko_shinkyo():
+    # Nikko (w152, 5 Dec 2026): the red arched Shinkyo bridge on its stone piers over the Daiya river at dusk in winter,
+    # tall dark cedars on both banks, snow on the banks and the rail, snowy mountains behind, snow falling. Drawn, not a
+    # copy of any photo; no people. The bridge stays centred; the mountains, the river and the trees run past both edges.
+    defs = ('<defs><linearGradient id="psNkSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#14143a" stop-opacity="0"/><stop offset=".6" stop-color="#2f2f63"/>'
+            '<stop offset="1" stop-color="#6a5a86"/></linearGradient>'
+            '<linearGradient id="psNkWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a73"/>'
+            '<stop offset="1" stop-color="#18284a"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psNkSky)"/>'
+    mts = ('<path d="M-600 92 L-430 40 L-330 70 L-200 30 L-80 66 L60 20 L170 58 L300 34 L420 74 L520 26 L640 64 L760 18 '
+           'L880 60 L1000 32 L1120 70 L1260 28 L1400 62 L1560 40 L1800 80 V130 H-600Z" fill="#dfe4f3"/>'
+           '<path d="M60 20 L76 60 L40 110 H10Z M520 26 L536 66 L500 110 H470Z M760 18 L778 62 L740 110 H708Z '
+           'M1260 28 L1276 66 L1240 110 H1210Z" fill="#b7c0dd"/>'
+           '<path d="M-600 96 Q-200 84 200 98 Q500 88 800 98 Q1200 86 1800 98 V140 H-600Z" fill="#2a3358"/>')
+    def cedar(x, y, h, c="#16263a"):
+        w = h * .32
+        return ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>' % (x, y - h, x - w, y, x + w, y, c)
+                + '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#e8ecf7" opacity=".55"/>' % (x, y - h, x - w * .35, y - h * .62, x + w * .2, y - h * .7))
+    back = "".join(cedar(x, 128, h, "#1c2d45") for x, h in (
+        (-560, 60), (-500, 70), (-430, 58), (-360, 72), (-290, 62), (-220, 74), (-150, 60), (-80, 70), (-10, 64),
+        (60, 76), (130, 62), (200, 70), (800, 70), (870, 62), (940, 76), (1010, 64), (1080, 72), (1150, 60),
+        (1220, 70), (1290, 62), (1360, 74), (1430, 60), (1500, 70), (1570, 64), (1640, 72), (1710, 60)))
+    banks = ('<path d="M-600 132 H330 Q360 136 372 160 L360 200 H-600Z" fill="#e9edf6"/>'
+             '<path d="M1800 132 H670 Q640 136 628 160 L640 200 H1800Z" fill="#e9edf6"/>'
+             '<path d="M-600 150 H350 L360 200 H-600Z" fill="#c9d0e4" opacity=".6"/>'
+             '<path d="M1800 150 H650 L640 200 H1800Z" fill="#c9d0e4" opacity=".6"/>')
+    river = ('<path d="M350 140 Q500 146 650 140 L700 200 H300Z" fill="url(#psNkWater)"/>'
+             + "".join('<path d="M%d %d q14 -4 28 0" stroke="#cfe0f5" stroke-width="1.4" fill="none" opacity=".7"/>' % (x, y) for x, y in (
+                 (380, 160), (430, 172), (500, 158), (560, 176), (610, 164), (470, 186), (540, 192), (400, 190))))
+    piers = "".join('<path d="M%d 150 L%d 194 H%d L%d 150Z" fill="#8a8798"/>'
+                    '<path d="M%d 160 H%d M%d 172 H%d M%d 184 H%d" stroke="#6c697c" stroke-width="1"/>' % (
+                        x, x - 4, x + 22, x + 18, x - 1, x + 19, x - 2, x + 20, x - 3, x + 21) for x in (430, 548))
+    deck = ('<path d="M360 134 Q500 92 640 134 L640 142 Q500 101 360 142Z" fill="#c8323f"/>'
+            '<path d="M360 142 Q500 101 640 142 L640 148 Q500 108 360 148Z" fill="#8f1f2b"/>'
+            '<path d="M362 120 Q500 78 638 120" stroke="#d8424f" stroke-width="3" fill="none"/>'
+            + "".join('<path d="M%d %.1f V%.1f" stroke="#c8323f" stroke-width="3"/>' % (
+                x, 120 - 21 * (1 - ((x - 500) / 138.0) ** 2) + 0, 134 - 21 * (1 - ((x - 500) / 140.0) ** 2) + 0) for x in range(372, 640, 18))
+            + '<path d="M362 119 Q500 76 638 119" stroke="#f4f6fb" stroke-width="2" fill="none" opacity=".9"/>'
+            + "".join('<rect x="%d" y="%.1f" width="6" height="5" rx="1" fill="#e2b04a"/>' % (x - 3, 117 - 21 * (1 - ((x - 500) / 138.0) ** 2)) for x in (372, 446, 554, 628)))
+    front = "".join(cedar(x, 200, h) for x, h in ((-420, 150), (-300, 170), (-170, 150), (150, 160), (250, 180), (330, 150),
+                                                  (680, 160), (760, 184), (860, 160), (1180, 160), (1300, 170), (1420, 150)))
+    snow = "".join('<circle cx="%d" cy="%d" r="%.1f" fill="#fff" opacity=".7"/>' % (x, y, r) for x, y, r in (
+        (40, 20, 1.6), (120, 60, 1.2), (210, 10, 1.4), (290, 80, 1.2), (380, 30, 1.6), (470, 64, 1.2), (560, 14, 1.4),
+        (640, 50, 1.6), (720, 90, 1.2), (810, 30, 1.4), (900, 70, 1.2), (980, 16, 1.6), (-100, 40, 1.4), (1100, 50, 1.4),
+        (330, 110, 1.2), (690, 118, 1.2), (520, 60, 1.0), (240, 130, 1.2), (760, 140, 1.2)))
+    return defs + sky + mts + back + banks + river + piers + deck + front + snow
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
