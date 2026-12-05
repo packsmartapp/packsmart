@@ -38,7 +38,10 @@ DESC = ("Every PackSmart guide for Japan in one place: trip planning, the Narita
 PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide"]
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
 # articles shown as a ticket card right after their station's card (owner, 1 Dec 2026: Golden Gai on the hub)
-STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街", "In Shinjuku, 2 to 5 min on foot", "golden-gai-omoide-yokocho",
+STATION_EXTRAS = {# Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo Station, so right after the Tokyo Station card
+                  "tokyo-station-guide": [("kamakura", "鎌倉", "From Tokyo, about 1 h by JR", "kamakura-day-trip",
+                                           "Kamakura day trip", "How do I get from Tokyo to Kamakura?")],
+                  "shinjuku-station-guide": [("goldengai", "ゴールデン街", "In Shinjuku, 2 to 5 min on foot", "golden-gai-omoide-yokocho",
                                               "Golden Gai and Omoide Yokocho", "Is there a cover charge in Golden Gai?"),
                                              # Mt Fuji day trips (w122, 2 Dec 2026): the bus and trains leave from Shinjuku, so after Golden Gai
                                              ("fuji", "富士山", "From Shinjuku, about 1 h 45 by bus", "mt-fuji-day-trip",
@@ -930,6 +933,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Matsumoto Castle (w150, 5 Dec 2026)
                  "matsumoto": {"name": "Matsumoto Castle", "blurb": "The black castle under the Alps: the Azusa from Shinjuku and the Shinano from Nagoya, the timed tickets, the climb inside, the old town and the winter light show.",
                                "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "松本城</span> · CASTLE", "note": "Trains, tickets<br>Light show", "ask": "Matsumoto Castle"},
+                 # Kamakura (w151, 5 Dec 2026)
+                 "kamakura": {"name": "Kamakura day trip", "blurb": "The Great Buddha, Hasedera and the Zen temples an hour from Tokyo: the JR times there and back, the Enoden, the manners rules and New Year.",
+                              "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "大仏</span> · DAIBUTSU", "note": "Trains, Enoden<br>Hours, manners", "ask": "Kamakura"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
                               "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
                  "alpine": {"name": "Tateyama Kurobe Alpine Route", "blurb": "Across the North Japan Alps from Toyama to Nagano by train, cable car, bus and ropeway: the 2027 season, the snow walls at Murodo, timed boarding and luggage forwarding.",

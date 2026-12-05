@@ -464,6 +464,16 @@ const CASES = [
   ['Can I use the JR Pass to Kinosaki Onsen?', '', /JR Pass|Kansai WIDE/i],
   ['How long is the ropeway to Onsenji in Kinosaki?', '', /7 minutes|about 7/i],
   ['Is there an ATM in Kinosaki Onsen?', '', /FamilyMart|Lawson/i],
+  // 5 Dec 2026 (w151): the Kamakura article's questions (kamakura-sources.md)
+  ['How do I get from Tokyo to Kamakura?', '', /Yokosuka/i],
+  ['What time does the Great Buddha in Kamakura open?', '', /8:00/],
+  ['How much is the Great Buddha in Kamakura?', '', /300 yen/],
+  ['Is there an Enoden day pass?', '', /Noriorikun|のりおりくん/i],
+  ['Can I eat while walking in Kamakura?', '', /does not prohibit|nuisance|manners/i],
+  ['How do I get from Kamakura Station to Hasedera?', '', /Hase/i],
+  ['What is the last train from Kamakura to Tokyo?', '', /23:07/],
+  ['Is Kenchoji cash only?', '', /cash/i],
+  ['Can I use my JR Pass on the Enoden?', '', /cannot be used|private railway/i],
   // 5 Dec 2026 (w150): the Matsumoto Castle article's questions (matsumoto-sources.md)
   ['How do I get from Tokyo to Matsumoto?', '', /Azusa/i],
   ['Is Matsumoto Castle open over New Year?', '', /10:00/],

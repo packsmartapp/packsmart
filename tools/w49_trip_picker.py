@@ -162,6 +162,9 @@ PAGES = {
     # 5 Dec 2026 (w148): Kinosaki Onsen from Kyoto or Osaka, both ticked, Kansai Airport offered
     "kinosaki-onsen": dict(tag="kinosaki", pre=["Kyoto", "Osaka"], arrivals=["kix"],
                            title="Going to Kinosaki Onsen? Get the guides on your phone."),
+    # 5 Dec 2026 (w151): Kamakura from Tokyo, ticked, Narita and Haneda offered
+    "kamakura-day-trip": dict(tag="kamakura", pre=["Tokyo"], arrivals=["narita", "haneda"],
+                              title="Going to Kamakura? Get the guides on your phone."),
     # 5 Dec 2026 (w150): Matsumoto Castle from Tokyo or Nagoya, both ticked, Narita and Haneda offered
     "matsumoto-castle": dict(tag="matsumoto", pre=["Tokyo", "Nagoya"], arrivals=["narita", "haneda"],
                              title="Going to Matsumoto? Get the guides on your phone."),
