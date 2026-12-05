@@ -450,6 +450,15 @@ const CASES = [
   ['When does the JR Pass pay off?', 'japan', /52,600/],
   ['How long is the train from Tokyo to Kanazawa?', 'japan', /2 h(ours?)? 27|Kagayaki/i],
   ['Can I use the Nozomi with the JR Pass?', 'japan', /NOZOMI MIZUHO Ticket/i],
+  // 5 Dec 2026 (w145): the Ginzan Onsen article's questions (ginzan-sources.md)
+  ['Do I need to book to visit Ginzan Onsen in winter?', '', /Taisho Roman-kan|大正ろまん館|shuttle/i],
+  ['How much is the Ginzan Onsen shuttle bus?', '', /1,000|700|1,200/],
+  ['Can I walk from Taisho Roman-kan to Ginzan Onsen?', '', /徒歩移動をしないでください|do not walk/i],
+  ['How do I get from Tokyo to Ginzan Onsen?', '', /Oishida|Tsubasa/i],
+  ['Is there a bus tour to Ginzan Onsen from Oishida Station?', '', /14:30|16:10|West Exit/i],
+  ['When does the Ginzan Onsen winter car restriction start?', '', /19 Dec|2026年12月19日|December 19/i],
+  ['What are the opening hours of the Oyu bath in Ginzan Onsen?', '', /8:00|20:00/],
+  ['Can I visit the silver mine at Ginzan Onsen in winter?', '', /Greenery Day|みどりの日|first snow|初雪/i],
   // 5 Dec 2026 (w144): the Snow Monkey Park article's questions (jigokudani-sources.md)
   ['How do I get to the Snow Monkey Park from Nagano?', '', /Ex24|East Exit|Yudanaka/i],
   ['When do the snow monkeys bathe?', '', /December to March/i],

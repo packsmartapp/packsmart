@@ -73,6 +73,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "tateyama-kurobe-alpine-route": ("立山黒部アルペンルート", "Tateyama Kurobe Alpine Route", "central"),   # 3 Dec 2026 (w131): on the hub after the Takayama card, before Hakuba
     "japan-itinerary-10-14-days": ("日本・10日間と14日間", "Japan in 10 and 14 days", "itinerary"),   # 4 Dec 2026 (w141)
     "hakone-day-trip": ("箱根", "Hakone Day Trip", "central"),
+    "ginzan-onsen-winter": ("銀山温泉", "Ginzan Onsen", "tohoku"),   # 5 Dec 2026 (w145)
     "jigokudani-snow-monkey-park": ("地獄谷野猿公苑", "Snow Monkey Park", "central"),   # 5 Dec 2026 (w144): on the hub after the Hakuba card   # 4 Dec 2026 (w140): on the hub after the Mt Fuji card, under Stations (Shinjuku)
     "nara-day-trip": ("奈良", "Nara Day Trip", "city"),   # 4 Dec 2026 (w139): on the hub after the Kyoto Station card
     "fukui-dinosaur-museum": ("福井県立恐竜博物館", "Fukui Dinosaur Museum", "central"),   # 2 Dec 2026 (w130): on the hub after the Shirakawa-go card, under Stations (Kanazawa)   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)
@@ -89,7 +90,8 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "itinerary": ("旅程", "Itinerary", "Plan your trip", "/japan#plan"),
         "beyond": ("西へ", "Route guide", "Beyond the Golden Route", "/japan#beyond"),
         "living": ("暮らし", "Living in Japan", "Plan your trip", "/japan#plan"),
-        "central": ("中部", "Destination guide", "Central Japan", "/japan#stations")}
+        "central": ("中部", "Destination guide", "Central Japan", "/japan#stations"),
+        "tohoku": ("東北", "Destination guide", "Tohoku", "/japan#stations")}   # 5 Dec 2026 (w145): Ginzan Onsen, its card on the hub after the Snow Monkey Park
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"
 OLD_TINTS = (OLD_TINT, "linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7))",

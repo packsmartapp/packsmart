@@ -166,6 +166,10 @@ ARTICLES = {
     # after the walk and the rules, before the example day
     "jigokudani-snow-monkey-park": ("monkey", ["tokyo", "kanazawa"], "Going to see the snow monkeys? Get the guides on your phone.", SUB_NEXT,
                                     "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w145): Ginzan Onsen, reached by the Yamagata Shinkansen from Tokyo or Ueno; the card sits after the trains
+    # from Tokyo, before the example day
+    "ginzan-onsen-winter": ("ginzan", ["tokyo", "ueno"], "Going to Ginzan Onsen? Get the guides on your phone.", SUB_NEXT,
+                            "before", '<h2 id="example-day">'),
     # 4 Dec 2026 (w141): Japan itinerary for 10 and 14 days; the card sits after the three routes, before the JR Pass sum
     "japan-itinerary-10-14-days": ("japan-itin14", ["narita", "haneda"],
                                    "Landing in Tokyo, then on to Kyoto and beyond? Get the guides on your phone.", SUB_TRIP,

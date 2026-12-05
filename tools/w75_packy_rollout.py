@@ -73,6 +73,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/tateyama-kurobe-alpine-route.html": ("japan", "japan", ' data-starters="alpine"'),   # 3 Dec 2026 (w131): no Pocket Guide of its own, so the Japan topic (as Hakuba)
     "blog/japan-itinerary-10-14-days.html": ("japan", "japan", ' data-starters="itinerary"'),   # 4 Dec 2026 (w141): as the 7-day itinerary (its starters ask about the JR Pass)
     "blog/hakone-day-trip.html": ("japan", "hakone", ' data-starters="hakone"'),
+    "blog/ginzan-onsen-winter.html": ("japan", "japan", ' data-starters="ginzan"'),   # 5 Dec 2026 (w145): no Pocket Guide of its own, so the Japan topic
     "blog/jigokudani-snow-monkey-park.html": ("japan", "japan", ' data-starters="monkey"'),   # 5 Dec 2026 (w144): no Pocket Guide of its own, so the Japan topic (as Hakuba)   # 4 Dec 2026 (w140): its own topic (Hakone notes first); the Shinjuku Station Pocket Guide in the chat
     "blog/nara-day-trip.html": ("japan", "nara", ' data-starters="nara"'),   # 4 Dec 2026 (w139): its own topic (Nara notes first); the Kyoto Station Pocket Guide in the chat
     "blog/fukui-dinosaur-museum.html": ("japan", "kanazawa", ' data-starters="dinosaur"'),   # 2 Dec 2026 (w130): the Kanazawa topic (as Shirakawa-go)   # 2 Dec 2026 (w122): no Pocket Guide of its own, so the Japan topic (as Hakuba)
