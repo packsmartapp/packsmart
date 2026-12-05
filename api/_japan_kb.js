@@ -3857,6 +3857,13 @@ export default [
 "u": []
 },
 {
+"t": "haneda > Haneda Airport: sources and facts (research for Packy, B54) > Refund machines after security: cash in yen (Haneda Airport, read 5 Dec 2026)",
+"x": "Source: https://tokyo-haneda.com/en/service/facilities/tax_refund.html\n- Procedure terminals are before the 3F security check; the money is paid after it. Terminal 1 has none.\n- T2: procedure terminals 6:00 to 2:00 (8 units); \"Self Tax Refund Haneda Airport Terminal 2\" after security, 6:45 to\n  1:30 (5 units). T3: procedure terminals 24 hours (13 units); \"Self Tax Refund Haneda Airport Terminal 3 CENTRAL\" after\n  security, 24 hours (5 units).\n- \"you just need to scan your passport, and you can receive your sales tax refund in about one minute ... in cash\n  (Japanese yen) on the spot.\" Some shops are not covered: \"please check with the store where you made your purchase\".",
+"u": [
+"https://tokyo-haneda.com/en/service/facilities/tax_refund.html"
+]
+},
+{
 "t": "hiroshima castle shukkeien > Hiroshima Castle and Shukkeien garden: official sources",
 "x": "How this note was made: written 3 Dec 2026 for the trip cost calculator's Hiroshima cards. Every fact below was read\non 3 Dec 2026 from the castle's and the garden's own websites (Japanese pages; neither site's /en/ page exists). The\nJapanese is quoted with an English translation. Name the source in plain text; no outbound links on our pages (D59).",
 "u": []
@@ -15079,5 +15086,13 @@ export default [
 "t": "ueno > Ueno Station: sources and facts (research for the Ueno guide, B42) > ATMs (Seven Bank ATM locator, checked 24 Nov 2026 in a browser; Japanese pages, \"その他\" = location note)",
 "x": "- Searches for atre Ueno and ecute Ueno found no Seven Bank ATM. No ATM inside JR's gates found on the pages read. No currency exchange found.",
 "u": []
+},
+{
+"t": "ueno > Ueno Station: sources and facts (research for the Ueno guide, B42) > Tokyo Tourist Information Center, Keisei Ueno (GO TOKYO, read 5 Dec 2026)",
+"x": "Source: https://www.gotokyo.org/en/plan/tourist-info-center/index.html (Tokyo Convention & Visitors Bureau's official site)\n- \"Keisei Ueno (In front of the ticket gate)\", address \"In front of Keisei Ueno Station ticket gate, 1-60 Ueno-Koen,\n  Taito-ku, Tokyo\", business hours \"9:30 a.m. to 6:30 p.m., seven days a week\". \"Operating hours are subject to change\n  under certain circumstances, such as facility closure or a natural disaster.\" Information in Japanese, English, Chinese\n  (simplified and traditional) and Korean. Unlike the Tokyo Metropolitan Government centre, no year-end closure is listed.\n- Keisei's own page (https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/index.php, read 5 Dec 2026) lists at\n  Keisei Ueno only a \"Ticket Counter\", 5:00 a.m. to 8:20 p.m., Japanese.",
+"u": [
+"https://www.gotokyo.org/en/plan/tourist-info-center/index.html",
+"https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/index.php"
+]
 }
 ];

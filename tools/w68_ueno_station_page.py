@@ -461,7 +461,7 @@ FINDER_DATA = {
             "T2": "JR East's map shows coin lockers on 1F near the Main Exit (taxi side), and inside the gates by the Transfer to Shinkansen gate. We did not find their sizes or prices."}],
         ["info", "Information", {
             "T1": "The Question & Answer counter is on 1F, beside the Central Gate (JR East map). On 3F, ask station staff.",
-            "T2": "Question & Answer counter beside the Central Gate (1F). The JR EAST Travel Service Center is by the Central Gate ticket hall (1F)."}],
+            "T2": "Question & Answer counter beside the Central Gate (1F). The JR EAST Travel Service Center is by the Central Gate ticket hall (1F). Tokyo tourist information center: in front of the Keisei Ueno ticket gate, 9:30 to 18:30 every day (GO TOKYO)."}],
         ["tickets", "Tickets and passes", {
             "T1": "JR East's map shows ticket machines and a fare adjustment machine beside the Park Gate (3F). The ticket office and the passport-reader machines are on 1F, by the Central Gate.",
             "T2": "Ticket Office and JR EAST Travel Service Center by the Central Gate ticket hall (1F). The Passport Reader & Reserved Seat Ticket Vending Machine is by the Central Gate tickets."}],
@@ -567,6 +567,7 @@ HELP = """<h2 id="help">Help for older travellers and anyone who needs assistanc
 <li><strong>JR EAST Travel Service Center and ticket office.</strong> On 1F, by the Central Gate ticket hall.</li>
 <li><strong>Lifts.</strong> JR East's map letters them A to I: A to F go from 3F to platforms 1 to 12, G and H to the Shinkansen platforms, and I to the 2F concourse outside the ticket gates.</li>
 <li><strong>Station staff.</strong> Tell staff at a ticket gate if you need help or are not sure which way to go.</li>
+<li><strong>Tourist information.</strong> A Tokyo Tourist Information Center is in front of the Keisei Ueno ticket gate, open 9:30 to 18:30 every day, with information in Japanese, English, Chinese and Korean (GO TOKYO, checked 5 December 2026).</li>
 <li><strong>Tokyo Metro.</strong> The Metro station office number is 03-3832-6629 (Tokyo Metro).</li>
 <li><strong>Allow extra time.</strong> We did not find official walking times between gates and platforms, so add a buffer, especially with luggage.</li>
 <li><strong>Visitor hotline.</strong> The Japan Visitor Hotline, 050-3816-2787, is open 24 hours and helps in English, Chinese and Korean. In an emergency, call 119.</li>
@@ -1540,7 +1541,7 @@ POCKET_HTML = """<!DOCTYPE html>
 <p class="sec-h">Emergency (free, 24 hours)</p>
 <div class="numgrid"><a class="num em" href="tel:119"><span class="ni" aria-hidden="true">&#128657;</span><span class="nt"><b>Ambulance or fire</b><span>119</span></span></a><a class="num em" href="tel:110"><span class="ni" aria-hidden="true">&#128659;</span><span class="nt"><b>Police</b><span>110</span></span></a></div>
 <p class="sec-h">At the station</p>
-<p class="small" style="margin-top:0">JR: the Question &amp; Answer counter is beside the Central Gate (1F). Lost &amp; Found is on 2F, by the Panda Bridge Exit stairs. Staff will help, so just ask.</p>
+<p class="small" style="margin-top:0">JR: the Question &amp; Answer counter is beside the Central Gate (1F). Lost &amp; Found is on 2F, by the Panda Bridge Exit stairs. Staff will help, so just ask. Sightseeing questions: the tourist information center in front of the Keisei Ueno ticket gate, 9:30 to 18:30 every day (GO TOKYO, checked 5 December 2026).</p>
 <a class="num air" href="tel:+81338326629"><span class="ni" aria-hidden="true">&#128647;</span><span class="nt"><b>Tokyo Metro Ueno station office</b><span>03-3832-6629</span><small>Ginza and Hibiya lines</small></span></a>
 <p class="sec-h">Help or travel questions</p>
 <a class="num hot" href="tel:+815038162787"><span class="ni" aria-hidden="true">&#128222;</span><span class="nt"><b>Japan Visitor Hotline</b><span>050-3816-2787</span><small>24 hours. English, Chinese, Korean</small></span></a>
@@ -1774,7 +1775,7 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function syncReset(){ $('arrReset').hidden=!doneA.some(Boolean); $('depReset').hidden=!doneD.some(Boolean); }
   var ARR=[['Find your level','3F: Park Gate and Panda Bridge, for Ueno Park. 1F: Central Gate, Main Exit and the taxi stop. M2: Shinobazu Gate.'],
-    ['Came on the Skyliner?','You arrive at Keisei Ueno, a separate station from JR Ueno. Follow the signs, or ask staff.'],
+    ['Came on the Skyliner?','You arrive at Keisei Ueno, a separate station from JR Ueno. Follow the signs, or ask staff. A tourist information center is in front of the Keisei Ueno ticket gate, 9:30 to 18:30.'],
     ['Changing to the Metro','Ginza Line G16, Hibiya Line H18. Follow the “for Tokyo Metro” signs by the Central Gate (1F).'],
     ['Need help or a locker','Question & Answer counter beside the Central Gate (1F). Coin lockers on 1F, 2F and 3F.']];
   var DEP=[['Flying from Narita?','Go to Keisei Ueno for the Skyliner. Not JR’s Narita Line (tracks 10 to 12): it goes to Narita city.'],

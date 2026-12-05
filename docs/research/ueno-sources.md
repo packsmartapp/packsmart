@@ -116,3 +116,12 @@ Each listing: https://location.sevenbank.co.jp/sevenbank/spot/detail?code=<code>
 - 0000008310 Keisei Ueno station (Keisei Main Line): 2 ATMs, 5:00-24:00, "B1 ATM corner" (地下1階 ATMコーナー); about 1 min from Keisei Ueno main exit.
 - 0000026243 7-Eleven Ueno Ekimae-dori (上野駅前通り店), Ueno 6-14-4: 2 ATMs, open 24 hours.
 - Searches for atre Ueno and ecute Ueno found no Seven Bank ATM. No ATM inside JR's gates found on the pages read. No currency exchange found.
+
+## Tokyo Tourist Information Center, Keisei Ueno (GO TOKYO, read 5 Dec 2026)
+Source: https://www.gotokyo.org/en/plan/tourist-info-center/index.html (Tokyo Convention & Visitors Bureau's official site)
+- "Keisei Ueno (In front of the ticket gate)", address "In front of Keisei Ueno Station ticket gate, 1-60 Ueno-Koen,
+  Taito-ku, Tokyo", business hours "9:30 a.m. to 6:30 p.m., seven days a week". "Operating hours are subject to change
+  under certain circumstances, such as facility closure or a natural disaster." Information in Japanese, English, Chinese
+  (simplified and traditional) and Korean. Unlike the Tokyo Metropolitan Government centre, no year-end closure is listed.
+- Keisei's own page (https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/index.php, read 5 Dec 2026) lists at
+  Keisei Ueno only a "Ticket Counter", 5:00 a.m. to 8:20 p.m., Japanese.

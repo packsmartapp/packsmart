@@ -277,3 +277,12 @@ Source: https://tokyo-haneda.com/en/access/bus/index.html
 ## Re-read 5 Dec 2026 (tokyo-haneda.com)
 - Exchange: T2 1F Shinhan Bank Japan 9:00-18:00; T2 3F Japan Airport Terminal Foreign Currency Exchange 6:30-22:00; T2 2F International Gate Area Shinhan Bank Japan 7:00-15:30; T2 Travelex after the 3F security check 7:00-23:00 (/en/service/facilities/exchange.html).
 - T1 "Airport Service Center ... 6:00-22:00, 1F Market Place"; general information "Operating Hours 5:00-24:00 (Domestic), 24 hours (International) phone number 03-5757-8111" (/en/service/facilities/info_center.html).
+
+## Refund machines after security: cash in yen (Haneda Airport, read 5 Dec 2026)
+Source: https://tokyo-haneda.com/en/service/facilities/tax_refund.html
+- Procedure terminals are before the 3F security check; the money is paid after it. Terminal 1 has none.
+- T2: procedure terminals 6:00 to 2:00 (8 units); "Self Tax Refund Haneda Airport Terminal 2" after security, 6:45 to
+  1:30 (5 units). T3: procedure terminals 24 hours (13 units); "Self Tax Refund Haneda Airport Terminal 3 CENTRAL" after
+  security, 24 hours (5 units).
+- "you just need to scan your passport, and you can receive your sales tax refund in about one minute ... in cash
+  (Japanese yen) on the spot." Some shops are not covered: "please check with the store where you made your purchase".
