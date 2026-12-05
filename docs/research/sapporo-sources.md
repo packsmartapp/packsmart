@@ -400,6 +400,7 @@ Source: https://www.hokkaido-airports.com/en/new-chitose/access/bus/ [cts/access
   (つどーむ) same dates; Susukino site (すすきの) same dates. I.e. **Thu 4 Feb to Thu 11 Feb 2027 (national holiday)** at all three.
   Source: https://www.snowfes.com/, fetched 24 Nov 2026. [snow_top.html] Same page lists news "2027さっぽろ雪まつり ボランティア募集" (23 Oct 2026).
 - The menu also lists "大和ハウス プレミストドーム会場" (Daiwa House Premist Dome site) but gives no 2027 dates for it. Gap.
+  Update 5 Dec 2026 (snow-festival-sources.md, news 948): the Premist Dome is not a festival site; the Sapporo Snow Sports Park 2027 runs there 12–14 Feb 2027 as a linked event. Hours, the Tsudome shuttle and the rest of the festival are in snow-festival-sources.md.
 - The English page https://www.snowfes.com/en/ is stale (shows 2024 and 2025 text). Do not quote it for dates.
 - Site descriptions (from the JP page, written for 2024, still current text): Odori "大通公園の西1丁目から西11丁目" (Odori Park
   Nishi 1-chome to Nishi 11-chome), large snow sculptures, projection mapping; Susukino: ice sculptures; Tsudome: slides, snow

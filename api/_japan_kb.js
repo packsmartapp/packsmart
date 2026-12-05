@@ -13853,7 +13853,7 @@ export default [
 },
 {
 "t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > SAPPORO STATION > 8. Sapporo Snow Festival 2027",
-"x": "- **2027 dates are published** on the Japanese top page: Odori site (大通公園) \"2027年 2月4日 (木) – 2月11日 (木・祝)\"; Tsudome site\n  (つどーむ) same dates; Susukino site (すすきの) same dates. I.e. **Thu 4 Feb to Thu 11 Feb 2027 (national holiday)** at all three.\n  Source: https://www.snowfes.com/, fetched 24 Nov 2026. Same page lists news \"2027さっぽろ雪まつり ボランティア募集\" (23 Oct 2026).\n- The menu also lists \"大和ハウス プレミストドーム会場\" (Daiwa House Premist Dome site) but gives no 2027 dates for it. Gap.\n- The English page https://www.snowfes.com/en/ is stale (shows 2024 and 2025 text). Do not quote it for dates.",
+"x": "- **2027 dates are published** on the Japanese top page: Odori site (大通公園) \"2027年 2月4日 (木) – 2月11日 (木・祝)\"; Tsudome site\n  (つどーむ) same dates; Susukino site (すすきの) same dates. I.e. **Thu 4 Feb to Thu 11 Feb 2027 (national holiday)** at all three.\n  Source: https://www.snowfes.com/, fetched 24 Nov 2026. Same page lists news \"2027さっぽろ雪まつり ボランティア募集\" (23 Oct 2026).\n- The menu also lists \"大和ハウス プレミストドーム会場\" (Daiwa House Premist Dome site) but gives no 2027 dates for it. Gap.\n  Update 5 Dec 2026 (snow-festival-sources.md, news 948): the Premist Dome is not a festival site; the Sapporo Snow Sports Park 2027 runs there 12–14 Feb 2027 as a linked event. Hours, the Tsudome shuttle and the rest of the festival are in snow-festival-sources.md.\n- The English page https://www.snowfes.com/en/ is stale (shows 2024 and 2025 text). Do not quote it for dates.",
 "u": [
 "https://www.snowfes.com/",
 "https://www.snowfes.com/en/"
@@ -14653,6 +14653,173 @@ export default [
 "https://shirakawa-go.gr.jp/en/events/104/",
 "https://www.vill.shirakawa.lg.jp/1467.htm"
 ]
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources",
+"x": "Read 5 Dec 2026 for the \"Sapporo Snow Festival 2027\" article. Official sources only: the festival's own site, run by the Sapporo Snow Festival Executive Committee (さっぽろ雪まつり実行委員会, office in the Sapporo Tourism Association; www.snowfes.com, Japanese: the top page, 会場一覧, the Odori (大通会場), Tsudome (つどーむ会場) and Susukino (すすきの会場) site pages, アクセス, よくあるご質問 (FAQ), 凍った路面の歩き方 (/how-to-walk/), 貸出物品 (/rental-items/), 冬の札幌の天気・服装, 雪像ができるまで, 国際雪像コンクール, 各種お問い合わせ, the News list and news items 842, 852, 880, 907, 936, 944, 945, 946, 947, 948, 949, 950, 951, 952 and 953, and the two 2026 results PDFs linked from news 946: \"2026さっぽろ雪まつり（第76回）開催結果（大通会場・つどーむ会場）について\" and \"すすきのアイスワールド202６（第4６回）開催結果について\"); the Sapporo Tourism Association's official site ようこそさっぽろ (www.sapporo.travel: the Snow Festival, Otaru Snow Light Path and White Illumination event pages in Japanese and English, the feature \"冬の札幌はどんな服装？ 12月1月2月のおすすめの装い\", and the \"2026 さっぽろ雪まつり 公式ガイドブック\" PDF linked from /pamphlets/2026snowfes-guidebook/, dated January 2026); Sapporo City Transportation Bureau (www.city.sapporo.jp/st/: the station map index s110/23641.html and its 大通 (PDF created 4 Nov 2026), すすきの (PDF modified 2 Feb 2024) and 栄町 (PDF modified 15 Sep 2023) maps, read as images; the journey-time table s110/23601.html); the Japan Meteorological Agency (www.data.jma.go.jp, 平年値 for 札幌, block 47412, 1991–2020); the Winter Life Promotion Council's \"Walk Smart\" site (tsurutsuru.jp, Japanese home and English pages english01–04; a Sapporo-based council of members with government advisers, not the city itself); the Otaru Snow Light Path official site (yukiakarinomichi.org: home, 会場について, news ?p=3062); the Asahikawa Winter Festival official site (asahikawa-winterfes.jp: home and news 5034); JNTO (www.japan.travel, the Hokkaido and Sapporo-and-around destination pages). Reused without re-reading: subway and airport facts \"from sapporo-sources.md\" and Otaru train facts \"from sapporo-daytrips-sources.md\".",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources",
+"x": "Not usable or not found: www.snowfes.com/en/ (stale, still 2024–2025 text; never quote it for 2027); the snowfes アクセス page (maps are images, no text); the snowfes \"How to enjoy Sapporo Snow Fest\" PDF (says \"based on that of 2019\"); the 2025 foreign-language guidebook PDF (images only, no text extracted); Sapporo City's own Snow Festival page (www.city.sapporo.jp/keizai/kanko/event/snowfes.html 404; no city page found); the White Illumination site's dates per venue (the page loads them by script; only the overall period on sapporo.travel was readable); otaru-yukiakarinomichi.org (no connection; the official site is yukiakarinomichi.org, which still shows the 2026 edition); JNTO (no festival page found; the Hokkaido page only says \"Find the latest information on the Sapporo Snow Festival at https://www.snowfes.com/\"); a Sapporo City page on winter walking (not found; the festival's own how-to-walk page and the Walk Smart site are used instead).",
+"u": [
+"https://www.snowfes.com/"
+]
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources",
+"x": "2027 status: on 5 Dec 2026 the official site gives the 2027 dates and sites, but every site page says \"下記の情報は2026年開催内容となります。2027年開催内容は2026年12月中旬より更新予定です。\" (the details below are the 2026 edition; 2027 details will be posted from mid-December 2026). So: 2027 for dates, sites, the Odori layout and the pre-opening tour; everything else is labelled \"2026 (last edition)\" and must be written as \"in 2026\" or \"usually\", and re-checked after mid-December.\n\nPrices: entry is free (a fact the body may state). Shuttle fare, attraction fees, luggage storage and grip prices stay out of the body (Packy only, see \"Prices\"). The Tsudome shuttle fare is a 2026 bus fare (D64 would allow it in a getting-there table with \"Hokkaido Chuo Bus (協力), checked 5 December 2026\"), but the 2027 fare is not published.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > 2027 (published)",
+"x": "- All three sites, Thu 4 Feb to Thu 11 Feb 2027 (national holiday), 8 days. Top page: Odori \"2027年 2月4日(木) 2月11日(木・祝)\", Tsudome and Susukino the same (snowfes.com top). News 948 (13 Jul 2026, \"2027さっぽろ雪まつり（第77回）の開催概要について\"): \"会 期 2027年2月4日（木）から11日（木・祝）の8日間\". FAQ: \"大通会場・つどーむ会場・すすきの会場で2027年2月4日（木）から2月11日（・祝）の8日間の会期で実施予定です。\" sapporo.travel (JP and EN event pages) agrees: \"2027年2月4日(木)～11日(木・祝)\" / \"February 4 – 11, 2027\". It is the 77th festival (第77回).\n- Sites 2027 (news 948): \"大通会場 西1丁目から西11丁目\"; \"つどーむ会場 札幌市スポーツ交流施設「つどーむ」\"; \"すすきの会場 南4条通から南6条通までの駅前通\".\n- Daiwa House Premist Dome: not a festival site. News 948 lists it as a \"特別連携行事\" (special linked event): \"さっぽろスノースポーツパーク2027 （大和ハウス プレミストドーム会場） 2027年2月12日（金）～14日（日）の3日間\", i.e. the three days after the festival. No details read.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > 2027 (published)",
+"x": "- 2027 Odori layout (news 948, \"予定\"): \"さっぽろ雪まつりの象徴である大雪像5基を中心として、中小雪像、ウインターアトラクションなどを展開予定。\" By block: 1-chome winter attractions etc.; 2-chome Sapporo International Art Festival 2027 (札幌国際芸術祭2027); 3-chome small sculptures etc.; 4, 5, 7, 8 and 10-chome large sculptures (大雪像); 6 and 9-chome medium and small sculptures etc.; 11-chome International Snow Sculpture Contest etc.\n- Citizens' sculptures 2027: about 80 at Odori, \"3丁目 32 基程度、9丁目 48 基程度（予定）\" (news 952; in 2026 they stood in 2 and 9-chome).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > Hours (2026 wording on the current pages; 2027 hours not yet restated except where said)",
+"x": "- Odori: open at all times; lit until 22:00. Odori page, under the 2027 dates: \"ライトアップは22:00まで\". FAQ: \"大通会場：公園なので期間中いつでも自由に見学でき、夜は午後10時までライトアップされています。\" 2026 guidebook: \"◎大通会場の照明は22：00に消灯いたします。\" sapporo.travel: \"日没～22時にはライトアップも施されます\" (EN: \"lit up from sun down to 10:00pm\").\n- Susukino: ice sculptures viewable at any time; lit until 23:00, last day 22:00. FAQ: \"すすきの会場：すすきののメインストリートに立ち並ぶ氷像を期間中いつでも自由に見学できます。ライトアップは午後11時（最終日は午後10時）まで行っています。\" 2026 guidebook: \"ライトアップは23：00まで ※最終日11日（水・祝）は22：00まで\".\n- Susukino pedestrian-only street, 2026 (last edition): \"2月4日（水）～6日（金）・9日（月）・10日（火）／15:00～23:00\", \"2月7日（土）～8日（日）／10:00～23:00\", \"2月11日（水・祝）／10:00～22:00\"; \"上記時間帯は、「歩行者天国」となり氷像を間近でご覧になれます。歩行者天国終了後は、速やかに歩道へ移動してください。\" (Susukino page). I.e. weekdays from 15:00, weekends and the holiday from 10:00. 2027 hours not published.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > Hours (2026 wording on the current pages; 2027 hours not yet restated except where said)",
+"x": "- Tsudome: 10:00–16:00. Tsudome page, under the 2027 dates: \"10:00~16:00 ※混雑状況により一部アトラクションの受付時間を早めに終了する場合がございます。\" FAQ the same.\n- Projection mapping, 2026: \"毎日１７時半以降には５丁目と８丁目の大雪像でプロジェクションマッピングが実施され\" (2026 results PDF); guidebook: 5-chome Thoroughbred mapping \"毎日開催 17：30 〜 21：45\". 2027 programme not published.\n- Opening ceremonies, 2026: Odori 4 Feb 10:15 at 7-chome; Tsudome 4 Feb 13:00; Susukino 4 Feb 18:00 in front of the main ice sculpture at Minami 4 Nishi 4 (2026 guidebook; Susukino page). Susukino closing ceremony 11 Feb 21:45 (Susukino page).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > Before the festival (what visitors can and cannot watch)",
+"x": "- Odori and Tsudome cannot be entered before opening: \"大通会場・つどーむ会場は、残念ながら会期前に会場に入ることはできません。\" Susukino: \"すすきの会場は、会期前3日頃から氷像の制作が始まり、直前にはその制作風景を見ることができます。\" (FAQ). 2026 guidebook: \"※2月3日（火）までの準備期間は会場に入ることはできません\".\n- Large-sculpture building tour, 2027 (news 953, 25 Nov 2026): Sat 23 Jan 2027, two sessions 13:00–14:15 and 15:00–16:15, 50 people each, lottery if oversubscribed; place \"大通公園4・5・ 7・8丁目（予定）\"; apply 25 Nov to 13 Dec 2026 by the city call centre's web form or phone 011-222-4894 (8:00–21:00); winners notified by post in late December. The page is in Japanese only.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > Before the festival (what visitors can and cannot watch)",
+"x": "- How the sculptures are made (FAQ): work starts with the snow-transport ceremony on 7 January and takes \"約1か月間\"; snow is brought in over about two weeks from Sapporo and nearby (Satoland, Moerenuma Park, Takino, Hoheikyo Dam, Tobetsu); large sculptures are built by the Ground Self-Defense Force and the large-sculpture committee. \"ビルに例えると4階から5階位の高さ\" (process page); tour page \"高さ約10メートルを超える大雪像\".\n- International Snow Sculpture Contest, 2026 (last edition): 50th contest, 2–7 Feb 2026 at 11-chome \"国際広場\", 10 teams; \"2月3日（火）制作開始（6日まで）※4日(水)～ 6日(金)は、会場で雪像制作の様子をご覧いただけます。\" Awards 7 Feb 11:00 at 10-chome. Winner Finland (\"Momentary Stillness\"), 2nd Indonesia, 3rd Mongolia (Odori page; contest page; results PDF). So visitors can watch teams carve in the first days of the festival. 2027 contest dates and teams: not published.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > Before the festival (what visitors can and cannot watch)",
+"x": "- Susukino ice-carving contest, 2026: carved overnight from 4 Feb 14:30 to 5 Feb 10:30, awards 5 Feb 11:00 (Susukino page).\n- After the festival: sculptures are knocked down the next morning for safety: \"雪氷像の倒壊事故が起きないように、会期終了後翌朝には雪氷像が壊されます。\" (FAQ).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 2. What each site has",
+"x": "- Overview (会場一覧): Odori \"大通公園の西1丁目から西11丁目にわたって雪の世界が出現。大雪像5基を中心として、中小雪像、市民雪像、ウィンターアトラクションなどを展開\"; Tsudome \"すべり台やスノーラフトなどが人気\"; Susukino \"氷像を見て・ふれて氷の世界を体感することができる会場\".\n- Odori length: the official sources disagree. snowfes FAQ: \"大通西1丁目から西11丁目までを会場としており、距離にして約1.1キロメートルあります。\" sapporo.travel JP: \"1丁目～11丁目の約1キロメートル\". sapporo.travel EN: \"the 1.5 kilometer stretch spanning from 1 to 12 chome\" (and the stale snowfes English page \"approximately 1.5 kilometers\", from sapporo-sources.md). Write \"about 1 km, from Nishi 1-chome to Nishi 11-chome\" (the Japanese pages); never \"12-chome\".",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 2. What each site has",
+"x": "- Odori in 2026 (last edition; Odori page, guidebook, results PDF): 5 large sculptures at 4, 5, 7, 8 and 10-chome (e.g. a 13 m Jomon clay figure at 4-chome, Aizu Tsuruga Castle at 8-chome, a Star Wars sculpture at 10-chome); citizens' sculptures at 2 and 9-chome (79 made) with a popularity vote; an ice-skating rink and a hydrogen-heated free rest area at 3-chome (\"サッポロスマイルひろば\", rink from 28 Jan, 10:00–21:00); snow sculpture art at 6-chome; medium sculptures with slides at 7-chome (\"滑り台付き中雪像\") and the Cup Noodle slider at 10-chome; a stand-up bar, foot bath and food and drink booths; projection mapping at 5 and 8-chome. Sculpture count: guidebook \"大5・中24・小107\" (136); FAQ \"大通会場では136基\"; results PDF \"大通会場：135 基\". Say \"about 135\".\n- Odori one-way flow (2026 guidebook): \"● 大通会場は一方通行 会場内案内看板にしたがってお進みください。\"",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 2. What each site has",
+"x": "- Susukino (\"すすきのアイスワールド\"), 2026: on Sapporo Ekimae-dori from Minami 4-jo to Minami 6-jo, \"西3・4丁目線（札幌駅前通）\"; 60 ice sculptures including fish frozen in ice (\"魚入り氷像\"); blocks A–D: welcome tower and main sculpture (A), ice-carving contest pieces (C), live carving demonstrations, free photo-card service and an information point (D) (Susukino page). The site was \"昨年比、3分の2の規模に縮小して開催\" in 2026 (Susukino results PDF). Extent disagreement: snowfes and news 948 say \"南4条通から南6条通\"; sapporo.travel says \"南4条～南7条西3・4丁目\" (JP) / \"from Minami 4 jo to Minami 7 jo\" (EN). Use the festival's own \"Minami 4-jo to Minami 6-jo\".",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 2. What each site has",
+"x": "- Tsudome, 2026 (Tsudome page, guidebook): outdoor tube slider (4 and over, one person; numbered tickets on weekends and holidays from 10:00 and 12:00), family tube slider, sledding slope (sleds to borrow), snow raft pulled by a snowmobile (paid), ice slide, snow maze, snow play areas with free snow toys; indoors \"高さ約12mの「巨大すべり台タイタン」\", inflatable play, a paid kids' park, 12 food booths (\"北海道＆札幌 グルメ LIVE！！\") and heated rest areas; high-school snow-object contest (13 or 14 pieces). \"各アトラクションのご利用には帽子、手袋の着用が必要となります。\" Tsudome is the indoor and outdoor family site; address 札幌市東区栄町885番地1.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 2. What each site has",
+"x": "- Closures and changes: no block closure for 2027 announced (pages read 5 Dec 2026). In 2026 Susukino was cut to two-thirds; one ice sculpture fell in mild weather on the night of 10 Feb 2026 with no one hurt, and the viewing distance was widened from 50 cm to 90 cm (Susukino results PDF). Festival pages: \"内容は、都合により変更になる場合があります。\"\n- Sapporo Snow Festival Museum (さっぽろ雪まつり資料館, inside Sapporo Hitsujigaoka Observation Hill): open until 31 Mar 2027, then the hill closes for renewal from 1 Apr 2027, reopening planned around summer 2028 (news 950).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 3. Getting there",
+"x": "- Festival FAQ: \"大通会場：地下鉄南北線、東西線、東豊線で大通駅下車すぐ\"; \"つどーむ会場：地下鉄東豊線栄町駅からシャトルバス運行、または徒歩15分程度\"; \"すすきの会場：地下鉄南北線すすきの駅下車すぐ\". The festival asks visitors to use public transport (guidebook; news 852).\n- From Sapporo Station (from sapporo-sources.md): Namboku Line from N06 さっぽろ to N07 Odori 2 min, N08 Susukino 3 min; the subway station is written さっぽろ; changing between the Namboku and Toho Lines at さっぽろ means leaving the gates and re-entering within 30 minutes.\n- Odori Station (N07, T09, H08) map, PDF created 4 Nov 2026: \"3番出入口閉鎖 7/9~\" and \"※4番・9番出入口 5/8～閉鎖中\" (exits 3, 4 and 9 closed; no year or reopening date shown). Which exit is nearest to which block: not on the map as read. Gap.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 3. Getting there",
+"x": "- Susukino Station (N08) map: exits 1 and 3 at \"南4条西3丁目\"; exits 2, 4 and 5 at \"南4条西4丁目\"; exits 2 and 4 are marked for the streetcar stop \"すすきの\". The Susukino site starts at Minami 4-jo, so every exit comes up at its north end.\n- Tsudome shuttle bus, 2026 (last edition; news 842, 8 Jan 2026, and guidebook): \"地下鉄東豊線「栄町駅」 ⇔ つどーむ会場 （協力：北海道中央バス）\". Stops: \"2026年2月4日（水）～ 6日（金）、9日（月）、10日（火）／栄町駅2番出口前\"; \"2026年2月7日（土）、8日（日）、11日（水・祝）／栄町駅1番出口前\" (weekdays exit 2, weekends and the holiday exit 1). Times: \"栄町駅発 9:40～14:30／随時運行（概ね5分～10分間隔）\"; \"つどーむ会場発 12:00～16:20\". Cash only; no subway transfer discount (\"地下鉄⇔シャトルバス利用の乗り継ぎは不可\"); IC passes not accepted. Fare in \"Prices\". 2027 shuttle details not published.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 3. Getting there",
+"x": "- Sakaemachi Station (H01) map: exit 2 is signed \"コミュニティドーム（つどーむ）\"; the station has one gate area with toilets and an accessible toilet. Journey time (Transportation Bureau table): Sakaemachi to さっぽろ (H07) 11 min, to 大通 (H08) 13 min on the Toho Line.\n- Tsudome by car: none. \"一般用駐車場はございません（送迎のための停車場所もございません）\" ; taxis may enter (\"タクシーの乗り入れはできます\"); 7 disabled parking spaces, no booking, original disability certificate required (Tsudome page; news 842).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 3. Getting there",
+"x": "- From New Chitose Airport (festival FAQ): \"大通・すすきの会場からは、大通公園からバスで約1時間10分、札幌駅からはJRで約1時間です。\" From Tsudome: Toho Line to Sapporo, then JR. JR Hokkaido's own figure is \"33 mins to Sapporo (fastest)\" by the Special Rapid Airport (from sapporo-sources.md), so \"about 40 minutes to an hour\" covers both; the airport buses (Hokkaido Chuo Bus and Hokuto Kotsu, timetable from 11 Dec 2026) stop at \"Minami 3-jo Susukino\" and \"Odori Park\" on the way to Sapporo Ekimae (from sapporo-sources.md).\n- Traffic: roads around all three sites have restrictions during the festival (news 852, 2024; guidebook 2026 \"各会場周辺での交通規制については、さっぽろ雪まつり公式ウェブサイトをご確認ください\"). 2027 map not published.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 4. Entry and booking",
+"x": "- Free: FAQ \"入場料は必要？ 全会場無料です。\" No ticket or reservation for any site.\n- Paid extras exist inside (2026): Tsudome snow raft, kids' park, horse-carriage feeding, cloakroom; the Odori skating rink (a separate event, \"スマイルリンクさっぽろ\", tickets sold ahead through a ticket seller); food and drink. No paid seats or paid viewing areas found on any official page.\n- Donations: a PayPay cashless \"応援協力金\" box at five points in 2026 (news 936).\n- Hotels: no official festival or city page read says anything about booking accommodation (searched all pages read). Do not write \"book early\" as the festival's advice.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 5. Rules, manners and help (2026, last edition, unless said)",
+"x": "- Drones: \"● 無人航空機（ドローン等）の飛行禁止 会場内での無人航空機（ドローン等）の飛行については、禁止されています。\" (2026 guidebook, Odori notices). Tsudome: \"会場内へのドローン・風船等の持ち込みはできません。\" (Tsudome page).\n- Smoking: Odori \"● 会場内禁煙 喫煙所以外でのおタバコはご遠慮ください。\" (guidebook; smoking areas are marked on the maps). Tsudome: \"会場内全面禁煙 ※つどーむ会場内喫煙所はございません。\" City-wide: Sapporo's ordinance bans littering everywhere and, inside the smoking-restricted area, \"歩きたばこ\" and smoking where there is no ashtray, \"（携帯灰皿での喫煙も禁止）\"; \"この規定は観光客にも適用され、違反した場合には1,000円の過料が科されます。\" (guidebook).\n- Pets: Tsudome \"会場内へのペットの同伴はできません。（聴導犬、盲導犬等の介助犬を除く）\". Odori pet rule: not found. Gap.\n- Climbing or touching snow sculptures: no official rule found in the pages read (Susukino invites visitors to touch some ice: \"氷を楽しむ・触れる\" and the 2026 report mentions people picking up heart and fish ice pieces at the demonstration corner). Gap: do not write a rule.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 5. Rules, manners and help (2026, last edition, unless said)",
+"x": "- Slipping (festival): \"●会場内は大変すべりやすいので、足元にお気を付けください\" (guidebook). The festival's \"凍った路面の歩き方\" page: walk on the sanded parts, carry a stick, wear winter shoes or grips (\"コンビニや大通会場のオフィシャルショップで買えます\"), wear a hat and gloves so a fall hurts less, take care on crossings (\"横断歩道は滑りやすいので気をつけよう\") and at the edges of heated pavement (\"ロードヒーティングの切れ目は段差があり転びやすい\").\n- Free loans (rental-items page): anti-fall walking sticks at the Odori official shops (1, 3–6, 8–11-chome) and the welfare volunteer house; \"大通会場６丁目福祉ボランティアハウスにて雪上用車イスの貸出を行っております。※数に限りがございます。※ご利用は雪上での歩行が困難な方のみ\"; wheelchair loans can be reserved (\"車いす貸出の予約を承っております\").\n- Odori 6-chome services, 2026 guidebook: \"◎落とし物などのお問い合わせは会場内の中央警察署現地警備本部（６丁目）\", \"◎迷子センターは6丁目（tel.011-281-5505）\", \"◎臨時観光案内所は6丁目（tel.011-281-8300）\", \"◎救急センターは6丁目（tel.011-281-7900）\", \"◎福祉ボランティアハウスは6丁目（tel.011-281-5511）\"; operations HQ 011-281-5001. 2027 numbers not published.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 5. Rules, manners and help (2026, last edition, unless said)",
+"x": "- Lost property after the festival, 2026 (news 947): Odori, Chuo Police Station 011-242-0110; Tsudome 011-787-5000 (to 11 Feb) / 011-784-2106 (from 12 Feb). Tsudome during the festival: indoor information desk (lost children: 迷子センター).\n- Foreign-language help (FAQ): tourist guidance at the Odori information office by Sapporo City tourism volunteers, and \"外国人観光客の外国語での会場案内においては、札幌国際プラザの「外国語ボランティア」の皆さん\"; care help at Odori by the NPO \"手と手\". The 2026 guidebook also lists an AI chatbot for venue questions and free \"Sapporo City Wi-Fi\" at Odori. Susukino had an information point (block D) and a multilingual guidebook (1,000 copies, all handed out in 2026; Susukino results PDF).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 5. Rules, manners and help (2026, last edition, unless said)",
+"x": "- Toilets and warm rest stops near Odori 1–2-chome, 2026 (guidebook list \"無料休憩施設・トイレ［大通会場1丁目〜2丁目周辺］\"): Chuo Bus Sapporo Terminal, Sapporo TV Tower, Sapporo Hokko Church, Marui Imai department store, the Aurora Town underground mall; each with its own days and hours. Barrier-free and ostomate toilets are marked on the Odori map. Tsudome: \"アリーナ内のトイレは大変混み合いますのでなるべく屋外トイレをご利用ください。\"\n- Luggage: Sapporo City opens temporary luggage storage for the festival (FAQ). 2026: inside Odori subway station, B1 near the Tozai Line west gate, 3–12 Feb, 9:00–19:30; and in the Hokkaido-Sapporo tourist information centre, JR Sapporo Station west concourse, 20 Jan–28 Feb, 9:00–19:30; \"※冷蔵、冷凍が必要なものはお預かりできません。\" (guidebook). Tsudome cloakroom at the indoor information desk, last drop-off 15:00 (Tsudome page).\n- Strollers: no official wording found. Gap.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 6. Weather in February and what to wear to the Snow Festival (clothing, shoes, walking on ice)",
+"x": "- JMA normals, Sapporo (札幌, 1991–2020), February: mean −2.7 °C, daily max 0.4 °C, daily min −6.2 °C; precipitation 91.9 mm; snowfall 116 cm for the month, up to 24 cm in a day; deepest snow cover 95 cm; 25.3 days with snow. January: mean −3.2, max −0.4, min −6.4, snowfall 137 cm (data.jma.go.jp 平年値（年・月ごとの値）, 札幌).\n- Other official figures disagree: snowfes FAQ \"2月の平均気温は、-2.3℃です\" and \"札幌は、1月下旬から2月上旬が1年の中で最も寒い時期です\"; sapporo.travel's clothing feature, February \"平均気温 －3.1℃\", \"最高0.1℃／最低－6.6℃\", \"降雪量 147センチ\" (period not stated; older normals). Use the JMA 1991–2020 figures with their source.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 6. Weather in February and what to wear to the Snow Festival (clothing, shoes, walking on ice)",
+"x": "- Clothing (snowfes FAQ): layers of shirt and sweater under a proper overcoat or parka, \"薄いコートでは寒い可能性が高いです。また帽子や耳あて、手袋も必要です。\" Shoes: \"冬用の裏面に溝を切ってある靴でないと滑ります\", else buy slip-on grips (\"滑り止め\") at the Odori official shop, convenience stores and JR and subway kiosks. sapporo.travel (February): down jacket or long wool coat, thick sweater, windproof trousers, thermal underwear top and bottom, snow boots, scarf, gloves, knit hat, ear muffs; \"凍った路面は、靴の裏全体を道路につけるようにして歩きます。歩幅は小さく、すり足やペンギン歩きをイメージすると良いでしょう。\" Buildings are well heated, so layers you can take off are best (sapporo.travel).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 6. Weather in February and what to wear to the Snow Festival (clothing, shoes, walking on ice)",
+"x": "- Walk Smart (Winter Life Promotion Council, English pages): four tips \"Take short steps\", \"Keep your whole sole in contact with the ground\", \"Take your time\", watch your step when starting or changing pace; slippery places: pedestrian crossings (the white lines can carry an ice film), edges of heated pavement, entrances to subway stations and underground malls, driveways, bus stops and taxi stands, and tiled floors indoors (\"The metal parts of detachable non-slip attachments slip on tile floors. It's a good idea to detach them when walking inside.\"); public gravel boxes at major downtown crossings (\"They're for public use\"). Risky behaviour: hurrying, walking drunk, looking at a phone or map, both hands full.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 7. Crowds: how many people visit the Snow Festival (official visitor numbers)",
+"x": "- 2026 (76th), 4–11 Feb 2026: Odori 1,926,000; Tsudome 613,000; together 2,539,000 (109.1% of 2025) (results PDF, 11 Feb 2026). Susukino counted separately: 1,378,000 (up 35% on 2025's 1,022,000) (Susukino results PDF).\n- 2025: Odori 1,770,000, Tsudome 557,000; 2024: Odori 1,763,000, Tsudome 626,000 (results PDF).\n- Record since the 7-day format: 2,737,000 in 2019 (70th) (FAQ, \"第70回（2019年）の273万7千人が最高\").\n- Busiest times: the 2026 report says Saturday 7 Feb, a fine day all day, was \"非常に多くの来場者で賑わい\"; snow on 6 and 8 Feb kept numbers down; Tsudome is busiest with families on weekends and holidays (results PDF). The festival posts live crowd and weather updates on its X account (\"混雑状況、会場の天気をチェック！\", top page). The Tsudome tube slider uses numbered tickets on weekends and holidays (Tsudome page).\n- General line: \"今では国内外から200万人以上が訪れる\" (Odori page; sapporo.travel).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 8. Other official events in the same weeks",
+"x": "- Otaru Snow Light Path 2027: 6 to 13 Feb 2027 (Sat to Sat), \"小樽運河、旧国鉄手宮線、朝里川温泉ほか市内各所\" (sapporo.travel JP and EN event pages; contact \"0134-32-4111 内線267（小樽雪あかりの路実行委員会事務局）\"). The festival's own site (yukiakarinomichi.org) does not show 2027 yet; it shows the 28th edition, 7–14 Feb 2026, \"2/14をもちまして終了\" (news ?p=3062). Venues on its own site: the canal, the old Temiya Line, Otaru Art Base, Mt Tengu, and citizens' venues around town. Hours: not found. Trains: Rapid Airport Sapporo to Otaru about 35 min (from sapporo-daytrips-sources.md).\n- Sapporo White Illumination: 20 Nov 2026 to 14 Mar 2027 overall; places Odori Park 1–5-chome, Ekimae-dori, Minami 1-jo-dori, Akapla, the JR Sapporo Station south plaza (sapporo.travel EN event page). The end date of the Odori Park part (it may differ from the overall period): not readable. Gap.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 8. Other official events in the same weeks",
+"x": "- Asahikawa Winter Festival 2027 (68th): \"２０２７年２月６日（土）～２月１１日（木・祝日） ６日間\"; \"詳細は、順次公式ホームページ・SNS でお知らせします。\" (asahikawa-winterfes.jp news 5034, 17 Feb 2026).\n- Sapporo Snow Sports Park 2027 at the Daiwa House Premist Dome, 12–14 Feb 2027 (news 948), right after the festival.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 9. Hotels and booking",
+"x": "- Nothing on the official festival, Sapporo Tourism Association or city pages read about booking hotels early or availability. Write nothing from the festival's mouth about hotels.",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > Prices (Packy only; all read 5 Dec 2026; 2026 figures unless said)",
+"x": "- Entry: free at all sites (FAQ). (May appear in the body.)\n- Tsudome shuttle (news 842; Hokkaido Chuo Bus cooperating): \"片道 大人片道200円（支払いは現金のみ）\"; free for primary-school children and younger, people 65 and over (with ID showing date of birth or a senior pass), and people with a disability certificate. 2026 fare; 2027 not published.\n- Tsudome snow raft: \"大人1,200円、小学生以下600円（税込）\". Kids' park points: \"1ポイント/130円、11ポイントセット/1300円\". Horse-carriage feeding and photo: 1,000 yen per person. Cloakroom: \"手荷物1つ300円\" (Tsudome page).\n- City luggage storage (2026 guidebook): \"手荷物１個につき、1,000 円\" whatever the size.\n- Slip-on grips: \"1つ1,000円くらい\" (snowfes FAQ); \"1,000円～2000円台\" in convenience and shoe stores, sole fitting at shoe repair shops \"2,000円～3,000円台で40分前後\" (sapporo.travel clothing feature).",
+"u": []
+},
+{
+"t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > Prices (Packy only; all read 5 Dec 2026; 2026 figures unless said)",
+"x": "- Smile Rink Sapporo at Odori 3-chome, 2026 (a separate event on the festival's page): advance adults 2,500 yen, high school and under 800; on the day 3,000 / 1,000, skates included.\n- Littering and smoking-restriction fine in Sapporo: 1,000 yen (過料) (2026 guidebook).",
+"u": []
 },
 {
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources)",

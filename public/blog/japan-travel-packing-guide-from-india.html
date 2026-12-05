@@ -790,8 +790,8 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 .jp-bud-s{border-left:2px solid #1e2433;border-top:3px dashed #1e2433;border-radius:0 0 22px 22px;padding:18px}.jp-bud-s:before,.jp-bud-s:after{display:none}}
 .ps-bud-wrap{margin:32px 0}.ps-bud-wrap .jp-bud{margin:0;font-family:inherit}.ps-bud-wrap .jp-bud-h{font-family:inherit}
 </style>
-<style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-save-css">.ps-save{margin:14px 0 12px;font-family:"DM Sans",sans-serif}.ps-save-b{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;padding:12px 14px;border:2px solid #0f0f23;border-radius:16px;background:#141a33;box-shadow:0 3px 0 #FACC15;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.ps-save-b:active{transform:translateY(2px);box-shadow:0 1px 0 #FACC15}.ps-save-b:focus-visible{outline:3px solid #00C9A7;outline-offset:3px}.ps-save-b .ic{font-size:1.7rem;line-height:1;flex:none}.ps-save-b .tx{flex:1;min-width:0}.ps-save-b b{display:block;font-size:1.08rem;line-height:1.25;color:#fff}.ps-save-b small{display:block;font-size:.86rem;color:#C9D1F0;margin-top:2px}.ps-save-b .ch{font-size:1.4rem;color:#FACC15;flex:none;transition:transform .15s}.ps-save-b[aria-expanded="true"] .ch{transform:rotate(90deg)}.ps-save-p{margin-top:10px}.ps-save-p[hidden]{display:none}.ps-save-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ps-save-g a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:2px solid #0f0f23;border-radius:14px;background:#fff;box-shadow:0 3px 0 #0f0f23;color:#0f0f23;text-decoration:none;font-weight:700;font-size:.95rem}.ps-save-g a:active{transform:translateY(2px);box-shadow:0 1px 0 #0f0f23}.ps-save-g img{width:48px;height:48px;border-radius:12px}.ps-save-g small{font-weight:600;color:#5a6378;font-size:.75rem}.ps-save-p p{margin:10px 2px 0;font-size:.88rem;line-height:1.5;color:#3d4659}.ps-save-p p a{color:#0a8f78;font-weight:700}</style>
+<style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -1827,6 +1827,7 @@ document.addEventListener('click', function(e) {
   window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME')eng(a.closest('[data-ps-placement]'));},0);});
 })();
 </script>
+<script src="/packy.js?v=5d3edbbdab" data-country="japan" data-topic="japan" data-starters="india" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
@@ -1857,6 +1858,5 @@ var vis={};['.jp-bud','.ps-save'].forEach(function(q){var t=document.querySelect
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
-<script src="/packy.js?v=79d168001d" data-country="japan" data-topic="japan" data-starters="india" defer></script>
 </body>
 </html>

@@ -38,7 +38,10 @@ DESC = ("Every PackSmart guide for Japan in one place: trip planning, the Narita
 PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide"]
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
 # articles shown as a ticket card right after their station's card (owner, 1 Dec 2026: Golden Gai on the hub)
-STATION_EXTRAS = {# Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo Station, so right after the Tokyo Station card
+STATION_EXTRAS = {# Sapporo Snow Festival (w154, 5 Dec 2026): in Sapporo itself, after the Sapporo Station card
+                  "sapporo-station-guide": [("snowfes", "雪まつり", "In Sapporo, 4 to 11 February 2027", "sapporo-snow-festival",
+                                             "Sapporo Snow Festival 2027", "When is the Sapporo Snow Festival 2027?")],
+                  # Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo Station, so right after the Tokyo Station card
                   "tokyo-station-guide": [("kamakura", "鎌倉", "From Tokyo, about 1 h by JR", "kamakura-day-trip",
                                            "Kamakura day trip", "How do I get from Tokyo to Kamakura?"),
                                           # Nikko (w152, 5 Dec 2026): the Shinkansen from Tokyo, after Kamakura
@@ -268,7 +271,7 @@ def links(title, lead, items):
 
 
 HOKKAIDO = links("Hokkaido this winter", "Snow, ski buses and day trips from Sapporo.", [
-    ("/blog/sapporo-station-guide#snow-festival", "&#10052;&#65039;", "Sapporo Snow Festival 2027", "4 to 11 February 2027: the sites and how to get there"),
+    ("/blog/sapporo-snow-festival", "&#10052;&#65039;", "Sapporo Snow Festival 2027", "4 to 11 February 2027: the sites, the hours and what to wear"),
     ("/blog/new-chitose-airport-guide#ski", "&#9975;&#65039;", "Ski buses from the airport", "Niseko ski bus times and how to book"),
     ("/blog/sapporo-station-guide#day-trips", "&#127956;&#65039;", "Day trips from Sapporo by train", "Otaru, Noboribetsu, Asahikawa, Biei and Furano"),
     ("/blog/sapporo-station-guide#hotels", "&#127976;", "Staying by Sapporo Station", "Hotels at or near the station"),
@@ -945,6 +948,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Nikko (w152, 5 Dec 2026)
                  "nikko": {"name": "Nikko day trip", "blurb": "Toshogu, Rinnoji and the Shinkyo bridge about two hours from Tokyo: the Tobu and JR times there and back, the passes, the loop bus and the winter hours.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "東照宮</span> · TOSHOGU", "note": "Trains, passes<br>Winter hours", "ask": "Nikko"},
+                 # Sapporo Snow Festival (w154, 5 Dec 2026)
+                 "snowfes": {"name": "Sapporo Snow Festival 2027", "blurb": "Odori, Susukino and Tsudome, 4 to 11 February 2027: the lighting hours, the subway and the shuttle, what to wear and how to walk on ice.",
+                             "checked": "5 DEC<br>2026", "top": "雪まつり</span> · Festival", "stub": "札幌</span> · SAPPORO", "note": "Free entry<br>Hours, shuttle", "ask": "the festival"},
                  # Kamikochi (w153, 5 Dec 2026)
                  "kamikochi": {"name": "Kamikochi in spring", "blurb": "The Alps valley that opens each April: the usual opening dates, no cars, the booked bus from Matsumoto, the shuttle from Takayama, the walks and the bears.",
                                "checked": "5 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "上高地</span> · KAMIKOCHI", "note": "Buses, walks<br>Opening dates", "ask": "Kamikochi"},

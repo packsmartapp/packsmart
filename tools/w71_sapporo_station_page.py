@@ -9,12 +9,13 @@ Then, as for the other guides: the rest of the page generators, w44-w49 (pocket 
 w55, w56, w59 (Travel Essentials card), w64, w65, w66, w67 and w69 (read times).
 
 Facts: ONLY from docs/research/sapporo-sources.md (JR Hokkaido, the Sapporo City Transportation Bureau, the Sapporo
-Snow Festival's Japanese site and the Sapporo Tourist Association; checked 24 November 2026). Anything not in that file
+Snow Festival's Japanese site and the Sapporo Tourist Association; checked 24 November 2026; the Snow Festival's Tsudome hours and shuttle, lighting
+times and free entry from docs/research/snow-festival-sources.md, 5 Dec 2026). Anything not in that file
 is left out, or written as "We did not find this on the official pages. Please ask station staff." (_NONE).
 The station is being rebuilt for the Hokkaido Shinkansen: JR shows its map "as of 21 October 2026" and says it may
 change. Left out on purpose: the platform for the Airport Train at Sapporo (only a 2022 press release names one), the
 (first and last Airport Trains added 24 Nov 2026 from JR's station timetables), locker locations and prices, the length and hours of the underground
-walkway to Odori, Snow Festival opening hours and the Premist Dome site's dates, and toilets. (ATMs added 24 Nov 2026 from Seven Bank's locator.)
+walkway to Odori, Snow Festival 2027 details beyond the dates (posted from mid-December 2026), and toilets. (ATMs added 24 Nov 2026 from Seven Bank's locator.)
 JR Hokkaido group hotels (section hotels, Pocket Guide sheet hotelHTML; placements hotels-sapporo-station, hotel-jr-inn-asahikawa,
 hotel-jr-inn-hakodate): tracked hotel links made by the owner (D52); descriptions only from JR's own hotel list.
 Day trips and ski buses (section day-trips, Pocket Guide sheets dayHTML and skiHTML) come from docs/research/sapporo-daytrips-sources.md
@@ -214,7 +215,7 @@ FAQ = [
      "The Namboku Line from Sapporo (N06) to Susukino (N08) takes 3 minutes, according to the Sapporo City Transportation Bureau."),
     ("When is the Sapporo Snow Festival 2027?",
      "The festival's official Japanese site gives Thursday 4 February to Thursday 11 February 2027 (a national holiday) at all three main sites: "
-     "Odori Park, Tsudome and Susukino. It also lists a Premist Dome site, with no 2027 dates yet. Opening and lighting times were not on the page."),
+     "Odori Park, Tsudome and Susukino. Entry is free. Odori is lit until 22:00 and Susukino until 23:00; Tsudome is open 10:00 to 16:00."),
     ("Is Sapporo Station under construction?",
      "Yes. JR Hokkaido is rebuilding parts of the station for the Hokkaido Shinkansen extension to Sapporo. Its station map is dated 21 October 2026 "
      "and JR says it may change as work goes on. The map shows some areas under construction, and some lifts and escalators by the East gate out of use."),
@@ -656,9 +657,9 @@ SNOW = """<h2 id="snow-festival">Sapporo Snow Festival 2027</h2>
 <ul>
 <li><strong>Odori Park site.</strong> Odori Park from Nishi 1-chome to Nishi 11-chome: the big snow sculptures and projection mapping. Subway Namboku Line from Sapporo to Odori, 2 minutes.</li>
 <li><strong>Susukino site.</strong> Ice sculptures. Namboku Line from Sapporo to Susukino, 3 minutes.</li>
-<li><strong>Tsudome site.</strong> Slides, snow rafts and indoor food booths. We did not find the way there on the pages we read, so check the festival's site.</li>
-<li><strong>Premist Dome site.</strong> Listed on the festival's site, with no 2027 dates yet.</li>
-<li><strong>Opening hours and lighting times.</strong> Not on the festival's top page yet. Check nearer the time.</li>
+<li><strong>Tsudome site.</strong> Slides, snow rafts and indoor food booths, 10:00 to 16:00. In 2026 a shuttle bus ran from Sakaemachi Station on the Toho Line; it is also about 15 minutes on foot.</li>
+<li><strong>Lighting.</strong> Odori is lit until 22:00, Susukino until 23:00 (22:00 on the last day). Entry to all three sites is free.</li>
+<li class="ps-snowfes-link"><strong>More:</strong> our <a href="/blog/sapporo-snow-festival?src=sapporo_snowfes" style="color:#00C9A7;text-decoration:underline;">Sapporo Snow Festival 2027 guide</a> has each site, the Tsudome shuttle, what to wear and how to walk on ice. The festival posts its 2027 details from mid-December 2026.</li>
 <li><strong>Dress for it.</strong> The Sapporo Tourist Association says it is very cold outside and recommends warm clothing and shoes with good grip for snowy roads.</li>
 </ul>
 """ + sources(["snow", "subtime", "stvnews"], "Dates and sites can change, so check the festival's site.")
@@ -1726,9 +1727,9 @@ POCKET_HTML = """<!DOCTYPE html>
     return '<p class="n2">Sapporo Snow Festival 2027: <b>Thu 4 to Thu 11 February 2027</b>.</p>'
       +'<ul class="pl"><li><b>Odori Park</b> (Nishi 1 to 11-chome): big snow sculptures, projection mapping. Namboku Line to Odori, 2 min.</li>'
       +'<li><b>Susukino:</b> ice sculptures. Namboku Line to Susukino, 3 min.</li>'
-      +'<li><b>Tsudome:</b> slides, snow rafts, indoor food booths. Check the festival site for the way.</li>'
-      +'<li>Opening and lighting times were not published yet. Dress warmly, with shoes that grip on snow.</li></ul>'
-      +'<p class="sm">Source: Sapporo Snow Festival official site (Japanese), checked 24 November 2026.</p>'+more('#snow-festival');
+      +'<li><b>Tsudome:</b> slides, snow rafts, indoor food booths, 10:00 to 16:00. In 2026 a shuttle bus ran from Sakaemachi Station (Toho Line); or walk about 15 min.</li>'
+      +'<li>Entry is free. Odori is lit until 22:00, Susukino until 23:00 (22:00 on the last day). Dress warmly, with shoes that grip on snow.</li></ul>'
+      +'<p class="sm">Source: Sapporo Snow Festival official site (Japanese), checked 5 December 2026. 2027 details from mid-December 2026.</p>'+more('#snow-festival');
   }
   function airportHTML(){
     return '<p class="n2">JR <b>Airport Train</b> to New Chitose Airport: fastest <b>33 min</b> (Special Rapid), 37 min (Rapid), 43 min (Semi-Rapid).</p>'

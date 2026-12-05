@@ -178,6 +178,10 @@ ARTICLES = {
     # before the example day
     "kinosaki-onsen": ("kinosaki", ["kyoto", "osaka"], "Going to Kinosaki Onsen? Get the guides on your phone.", SUB_NEXT,
                        "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w154): the Sapporo Snow Festival, most visitors fly into New Chitose and take the train to Sapporo; the
+    # card sits after the example day, before the weather
+    "sapporo-snow-festival": ("snowfes", ["new-chitose", "sapporo"], "Going to the Snow Festival? Get the guides on your phone.", SUB_NEXT,
+                              "before", '<h2 id="weather">'),
     # 5 Dec 2026 (w153): Kamikochi, the Azusa to Matsumoto leaves from Shinjuku and the buses to Hirayu from Takayama; the
     # card sits after the Takayama section, before the direct buses
     "kamikochi-spring": ("kamikochi", ["shinjuku", "takayama"], "Going to Kamikochi? Get the guides on your phone.", SUB_NEXT,

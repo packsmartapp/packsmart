@@ -81,6 +81,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/kamakura-day-trip.html": ("japan", "japan", ' data-starters="kamakura"'),   # 5 Dec 2026 (w151)
     "blog/nikko-day-trip.html": ("japan", "japan", ' data-starters="nikko"'),   # 5 Dec 2026 (w152)
     "blog/kamikochi-spring.html": ("japan", "japan", ' data-starters="kamikochi"'),   # 5 Dec 2026 (w153)
+    "blog/sapporo-snow-festival.html": ("japan", "sapporo", ' data-starters="snowfes"'),   # 5 Dec 2026 (w154)
     "blog/japan-onsen-guide.html": ("japan", "japan", ' data-starters="onsen"'),   # 5 Dec 2026 (w147)   # 5 Dec 2026 (w145): no Pocket Guide of its own, so the Japan topic
     "blog/jigokudani-snow-monkey-park.html": ("japan", "japan", ' data-starters="monkey"'),   # 5 Dec 2026 (w144): no Pocket Guide of its own, so the Japan topic (as Hakuba)   # 4 Dec 2026 (w140): its own topic (Hakone notes first); the Shinjuku Station Pocket Guide in the chat
     "blog/nara-day-trip.html": ("japan", "nara", ' data-starters="nara"'),   # 4 Dec 2026 (w139): its own topic (Nara notes first); the Kyoto Station Pocket Guide in the chat

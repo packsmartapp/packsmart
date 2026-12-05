@@ -162,6 +162,9 @@ PAGES = {
     # 5 Dec 2026 (w148): Kinosaki Onsen from Kyoto or Osaka, both ticked, Kansai Airport offered
     "kinosaki-onsen": dict(tag="kinosaki", pre=["Kyoto", "Osaka"], arrivals=["kix"],
                            title="Going to Kinosaki Onsen? Get the guides on your phone."),
+    # 5 Dec 2026 (w154): the Sapporo Snow Festival, Sapporo ticked
+    "sapporo-snow-festival": dict(tag="snowfes", pre=["Sapporo"],
+                                  title="Going to the Snow Festival? Get the guides on your phone."),
     # 5 Dec 2026 (w153): Kamikochi from Tokyo (the Azusa) or Takayama, both ticked, Narita and Haneda offered
     "kamikochi-spring": dict(tag="kamikochi", pre=["Tokyo", "Takayama"], arrivals=["narita", "haneda"],
                              title="Going to Kamikochi? Get the guides on your phone."),

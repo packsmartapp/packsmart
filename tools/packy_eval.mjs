@@ -485,6 +485,16 @@ const CASES = [
   ['How long is the walk from Kappa-bashi to Taisho-ike?', '', /75|80/],
   ['Are there bears in Kamikochi?', '', /bear/i],
   ['How much is the bus from Shin-Shimashima to Kamikochi?', '', /3,100/],
+  // 5 Dec 2026 (w154): the Snow Festival article's questions (snow-festival-sources.md)
+  ['When is the Sapporo Snow Festival 2027?', '', /2月4日|4 Feb/i],
+  ['Is the Sapporo Snow Festival free?', '', /無料|free/i],
+  ['How do I get to the Tsudome site of the Snow Festival?', '', /Sakaemachi|栄町/i],
+  ['Until what time are the snow sculptures lit up at Odori?', '', /22:00/],
+  ['What should I wear to the Sapporo Snow Festival?', '', /coat|コート|down jacket/i],
+  ['How cold is Sapporo in February?', '', /-2\.7|−2\.7/],
+  ['How many people visit the Sapporo Snow Festival?', '', /1,926,000|2,539,000/],
+  ['When are the Otaru Snow Light Path dates in 2027?', '', /6 to 13 Feb|2月6日/i],
+  ['How much is the Tsudome shuttle bus?', '', /200/],
   // 5 Dec 2026 (w151): the Kamakura article's questions (kamakura-sources.md)
   ['How do I get from Tokyo to Kamakura?', '', /Yokosuka/i],
   ['What time does the Great Buddha in Kamakura open?', '', /8:00/],

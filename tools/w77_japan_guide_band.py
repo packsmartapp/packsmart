@@ -77,6 +77,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "kusatsu-onsen": ("草津温泉", "Kusatsu Onsen", "kanto"),   # 5 Dec 2026 (w146)
     "kinosaki-onsen": ("城崎温泉", "Kinosaki Onsen", "kansai"),   # 5 Dec 2026 (w148): on the hub after the Nara card, under Kyoto Station
     "arima-onsen": ("有馬温泉", "Arima Onsen", "kansai"),   # 5 Dec 2026 (w149): on the hub after the Osaka Station card
+    "sapporo-snow-festival": ("さっぽろ雪まつり", "Sapporo Snow Festival", "hokkaido"),   # 5 Dec 2026 (w154): on the hub after the Sapporo Station card
     "kamikochi-spring": ("上高地", "Kamikochi in Spring", "central"),   # 5 Dec 2026 (w153): on the hub after the Matsumoto Castle card
     "nikko-day-trip": ("日光", "Nikko Day Trip", "kanto"),   # 5 Dec 2026 (w152): on the hub after the Kamakura card
     "kamakura-day-trip": ("鎌倉", "Kamakura Day Trip", "kanto"),   # 5 Dec 2026 (w151): on the hub after the Tokyo Station card
@@ -101,6 +102,7 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "central": ("中部", "Destination guide", "Central Japan", "/japan#stations"),
         "tohoku": ("東北", "Destination guide", "Tohoku", "/japan#stations"),
         "kanto": ("関東", "Destination guide", "Kanto", "/japan#stations"),
+        "hokkaido": ("北海道", "Event guide", "Hokkaido", "/japan#stations"),
         "kansai": ("関西", "Destination guide", "Kansai", "/japan#stations")}   # 5 Dec 2026 (w145): Ginzan Onsen, its card on the hub after the Snow Monkey Park
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"
