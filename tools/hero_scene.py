@@ -52,6 +52,8 @@ Himeji Castle (w155, 5 Dec 2026): the white main keep at dusk on its tall curved
 with triangular and curved gables, two smaller keeps, pines in front, a low sun, no people, kind "himeji-white").
 Cherry blossoms 2027 (w156, 5 Dec 2026): a river at dusk lined with cherry trees in full bloom, paper lanterns along
 the bank, a small red arched footbridge, a pagoda on the hill behind, petals falling, no people, kind "sakura-river").
+Fushimi Inari and Arashiyama (w157, 5 Dec 2026): a tunnel of vermilion torii climbing a slope at dusk, two stone foxes,
+stone lanterns and bamboo past both edges, no people, kind "inari-bamboo").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1664,10 +1666,75 @@ def _sakura_river():
     return defs + sky + hill + pag + far + bank + water + line + lanterns + bridge + near + petals
 
 
+def _inari_bamboo():
+    # Fushimi Inari and Arashiyama (w157, 5 Dec 2026): a tunnel of vermilion torii climbing a wooded slope at dusk, seen
+    # from its foot, two stone fox statues at the entrance, stone lanterns glowing, and tall bamboo stalks rising past
+    # both edges. Drawn, not a copy of any photo; no people. The tunnel stays centred; the bamboo runs past both edges.
+    defs = ('<defs><linearGradient id="psIbSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#1b1d45" stop-opacity="0"/><stop offset=".6" stop-color="#3b2f5e"/>'
+            '<stop offset="1" stop-color="#b8654a"/></linearGradient>'
+            '<radialGradient id="psIbGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd59a" stop-opacity=".6"/>'
+            '<stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="350" fill="url(#psIbSky)"/>'
+    hill = ('<path d="M-600 90 Q-200 40 200 70 Q420 20 560 34 Q720 24 900 60 Q1300 30 1800 80 V200 H-600Z" fill="#2c2a40"/>'
+            '<path d="M-600 140 Q0 110 360 150 Q500 120 640 150 Q1000 112 1800 140 V200 H-600Z" fill="#232136"/>')
+    def torii(cx, base, s, dim):
+        w, h = 90 * s, 80 * s
+        o = ('<g opacity="%.2f">' % dim + '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#d8482a"/>' % (cx - w / 2, base - h, 7 * s, h)
+             + '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#d8482a"/>' % (cx + w / 2 - 7 * s, base - h, 7 * s, h)
+             + '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#c43e22"/>' % (cx - w / 2 - 6 * s, base - h + 14 * s, w + 12 * s, 5 * s)
+             + '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#e2552a"/>' % (cx - w / 2 - 10 * s, base - h - 2 * s, w + 20 * s, 7 * s)
+             + '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1fZ" fill="#231a22"/>' % (
+                 cx - w / 2 - 16 * s, base - h - 4 * s, cx, base - h - 8 * s, cx + w / 2 + 16 * s, base - h - 4 * s,
+                 cx + w / 2 + 12 * s, base - h - 10 * s, cx, base - h - 14 * s, cx - w / 2 - 12 * s, base - h - 10 * s)
+             + '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#231a22"/>' % (cx - w / 2 - 1 * s, base - 6 * s, 9 * s, 6 * s)
+             + '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#231a22"/>' % (cx + w / 2 - 8 * s, base - 6 * s, 9 * s, 6 * s) + '</g>')
+        return o
+    gates = ""
+    n = 16
+    for k in range(n - 1, -1, -1):              # far to near
+        t = k / (n - 1)
+        s = 1.75 - 1.45 * t
+        cx = 500 + 70 * t * t
+        base = 198 - 120 * t
+        gates += torii(cx, base, s, 1 - .45 * t)
+    def bamboo(x, w, c, lean):
+        o = '<path d="M%d 200 Q%d 40 %d -160" stroke="%s" stroke-width="%d" fill="none"/>' % (x, x + lean, x + 2 * lean, c, w)
+        for y in range(180, -150, -38):
+            o += '<path d="M%d %d h%d" stroke="#1d3326" stroke-width="2" transform="translate(%d 0)"/>' % (x - w // 2, y, w, int(lean * (200 - y) / 360))
+        return o
+    stalks = "".join(bamboo(x, w, c, l) for x, w, c, l in (
+        (-560, 14, "#3d6b4a", 8), (-470, 10, "#4f7f57", -6), (-390, 16, "#365f43", 10), (-300, 11, "#4f7f57", 4),
+        (-220, 15, "#3d6b4a", -8), (-140, 10, "#56875d", 6), (-60, 13, "#365f43", 10), (10, 9, "#4f7f57", -4),
+        (60, 12, "#3d6b4a", 6), (110, 8, "#56875d", -3),
+        (900, 8, "#56875d", 3), (950, 12, "#3d6b4a", -6), (1000, 9, "#4f7f57", 4), (1070, 13, "#365f43", -10),
+        (1150, 10, "#56875d", -6), (1230, 15, "#3d6b4a", 8), (1310, 11, "#4f7f57", -4), (1400, 16, "#365f43", -10),
+        (1490, 10, "#4f7f57", 6), (1570, 14, "#3d6b4a", -8)))
+    leaves = "".join('<path d="M%d %d q%d -6 %d -2 q-%d 4 -%d 2Z" fill="#4f7f57" opacity=".9"/>' % (x, y, d, 2 * d, d, 2 * d)
+                     for x, y, d in ((-500, -40, 18), (-330, -10, -16), (-180, 10, 16), (40, -30, 14), (100, 20, -12),
+                                     (920, -20, 14), (1000, 10, -16), (1120, -30, 16), (1270, 0, -14), (1440, -20, 16)))
+    def fox(x, flip):
+        f = -1 if flip else 1
+        return ('<g transform="translate(%d 0) scale(%d 1)">' % (x, f)
+                + '<rect x="-14" y="176" width="28" height="22" fill="#6d6a78"/>'
+                + '<path d="M-8 176 Q-10 150 -2 142 L-6 128 L2 138 L8 128 L6 144 Q12 156 10 176Z" fill="#cfcbd6"/>'
+                + '<path d="M10 172 Q22 160 18 146" stroke="#cfcbd6" stroke-width="5" fill="none"/>'
+                + '<rect x="-6" y="150" width="12" height="4" fill="#d8482a"/></g>')
+    foxes = fox(360, False) + fox(640, True)
+    def lantern(x, y):
+        return ('<circle cx="%d" cy="%d" r="16" fill="url(#psIbGlow)"/>' % (x, y - 18)
+                + '<rect x="%d" y="%d" width="6" height="18" fill="#5c5866"/>' % (x - 3, y - 12)
+                + '<rect x="%d" y="%d" width="14" height="10" fill="#ffd59a" stroke="#4a4654" stroke-width="2"/>' % (x - 7, y - 24)
+                + '<path d="M%d %d h22 l-5 -6 h-12Z" fill="#4a4654"/>' % (x - 11, y - 24))
+    lamps = lantern(300, 198) + lantern(700, 198) + lantern(220, 194) + lantern(780, 194)
+    return defs + sky + hill + gates + stalks + leaves + foxes + lamps
+
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
