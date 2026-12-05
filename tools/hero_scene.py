@@ -56,6 +56,9 @@ Fushimi Inari and Arashiyama (w157, 5 Dec 2026): a tunnel of vermilion torii cli
 stone lanterns and bamboo past both edges, no people, kind "inari-bamboo").
 Asakusa and Senso-ji (w158, 5 Dec 2026): a great temple gate at dusk with a huge red lantern, a pagoda behind, a tall tower
 far off, small lanterns along a shopping street, no people and no lettering, kind "asakusa-kaminarimon").
+Otaru day trip (w159, 5 Dec 2026): the canal on a snowy night, old stone warehouses with snowy roofs on the far bank,
+gas lamps on the canal walk and their reflections, small floating candle lanterns, falling snow, no people, kind
+"otaru-canal").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1781,11 +1784,56 @@ def _asakusa_kaminarimon():
     return defs + sky + tower + pag + city + lamps + glow + gate + lantern
 
 
+def _otaru_canal():
+    # Otaru day trip (w159, 5 Dec 2026): the canal on a snowy winter night: a row of old stone warehouses with snow on
+    # their dark roofs along the far bank, gas lamps on the canal walk, their glow and reflections in the water, small
+    # floating candle lanterns, snow falling. Drawn, not a copy of any photo; no people, no lettering. The warehouses
+    # and lamps repeat past both edges; the brightest stretch stays in the middle.
+    defs = ('<defs><linearGradient id="psOtSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#141838" stop-opacity="0"/><stop offset=".7" stop-color="#26305a"/>'
+            '<stop offset="1" stop-color="#3d4a78"/></linearGradient>'
+            '<radialGradient id="psOtGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".6"/>'
+            '<stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="psOtWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2448"/>'
+            '<stop offset="1" stop-color="#0f1430"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="300" fill="url(#psOtSky)"/>'
+    hills = '<path d="M-600 70 Q-300 30 0 60 Q300 20 600 55 Q900 25 1200 60 Q1500 35 1800 65 V120 H-600Z" fill="#1d2346"/>'
+    ware = ""
+    for i, x in enumerate(range(-600, 1800, 120)):
+        w = 104 if i % 2 else 112
+        h = 44 if i % 3 else 52
+        top = 124 - h
+        ware += ('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, top, w, h, "#4a4a5e" if i % 2 else "#55536a")
+                 + '<path d="M%d %d L%d %d L%d %dZ" fill="#2a2638"/>' % (x - 4, top, x + w / 2, top - 22, x + w + 4, top)
+                 + '<path d="M%d %d L%d %d L%d %d L%d %d L%d %dZ" fill="#eef2fb"/>' % (
+                     x - 4, top, x + w / 2, top - 22, x + w + 4, top, x + w / 2 + 2, top - 17, x + 2, top + 1)
+                 + "".join('<rect x="%d" y="%d" width="9" height="12" rx="1" fill="%s"/>' % (
+                     x + 14 + k * 26, top + 12, "#ffcf7a" if (i + k) % 3 == 0 else "#2b2a3c") for k in range(4)))
+    bank = '<path d="M-600 124 H1800 V134 H-600Z" fill="#dfe6f5"/><path d="M-600 134 H1800 V138 H-600Z" fill="#7e869e"/>'
+    water = '<rect x="-600" y="138" width="2400" height="70" fill="url(#psOtWater)"/>'
+    lamps = ""
+    for x in range(-560, 1800, 90):
+        lamps += ('<circle cx="%d" cy="100" r="26" fill="url(#psOtGlow)"/>' % x
+                  + '<rect x="%d" y="104" width="3" height="22" fill="#1a1a26"/>' % (x - 1.5)
+                  + '<rect x="%d" y="94" width="10" height="11" rx="2" fill="#ffd690"/>' % (x - 5)
+                  + '<path d="M%d 94 L%d 89 L%d 94Z" fill="#1a1a26"/>' % (x - 7, x, x + 7)
+                  + '<rect x="%d" y="146" width="3" height="26" fill="#ffcf8a" opacity=".35"/>' % (x - 1.5))
+    candles = "".join('<ellipse cx="%d" cy="%d" rx="5" ry="2" fill="#e9eef8" opacity=".8"/><circle cx="%d" cy="%d" r="2.4" fill="#ffb24a"/>'
+                      '<circle cx="%d" cy="%d" r="8" fill="url(#psOtGlow)"/>' % (x, y, x, y - 2, x, y - 2)
+                      for x, y in ((-420, 168), (-250, 182), (-90, 162), (60, 178), (210, 160), (360, 186), (470, 166),
+                                   (560, 180), (690, 160), (820, 184), (960, 168), (1120, 178), (1290, 162), (1450, 182), (1620, 166)))
+    flakes = "".join('<circle cx="%d" cy="%d" r="%.1f" fill="#ffffff" opacity=".75"/>' % (x, y, r)
+                     for x, y, r in ((-500, -60, 1.6), (-380, 10, 1.2), (-260, -110, 1.8), (-140, 40, 1.3), (-30, -20, 1.6),
+                                     (90, -90, 1.2), (200, 20, 1.7), (310, -50, 1.3), (430, -120, 1.5), (520, 30, 1.2),
+                                     (610, -70, 1.8), (730, 0, 1.3), (840, -100, 1.6), (950, 35, 1.2), (1060, -40, 1.7),
+                                     (1180, -120, 1.3), (1300, 20, 1.6), (1420, -80, 1.2), (1560, 0, 1.6), (1700, -50, 1.3)))
+    return defs + sky + flakes + hills + ware + bank + water + lamps + candles
+
 
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
