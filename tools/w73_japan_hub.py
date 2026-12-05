@@ -934,7 +934,8 @@ BEYOND = [("station", "hiroshima", "広島", "", "hiroshima-station-guide", "Hir
           ("article", "dazaifu", "太宰府", "From Hakata, about 40 min by bus", "dazaifu", "Dazaifu Day Trip", "How do I get from Hakata to Dazaifu?"),
           ("article", "kumamoto", "熊本", "From Hakata, about 33 min by Shinkansen", "kumamoto", "Kumamoto Day Trip", "Is Kumamoto Castle open?"),   # 2 Dec 2026 (w114)
           ("article", "nagasaki", "長崎", "From Hakata, about 1 h 25 by train", "nagasaki-day-trip", "Nagasaki Day Trip", "How do I get from Fukuoka to Nagasaki?"),
-          ("onsen", "beppu", "別府", "From Hakata, about 2 hours by train", "beppu-hells", "Beppu Hells", "How do I get from Beppu Station to the hells?")]
+          ("onsen", "beppu", "別府", "From Hakata, about 2 hours by train", "beppu-hells", "Beppu Hells", "How do I get from Beppu Station to the hells?"),
+          ("article", "okinawa", "沖縄", "By air, to Naha", "okinawa-guide", "Okinawa travel guide", "Can I visit Shuri Castle now?")]   # 5 Dec 2026 (w161)
 # articles without a Pocket Guide: no checked date to read from a guide, so the article's own check date
 ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum and its WEB-ticket hours, the Atomic Bomb Dome, the memorials and the free guided walks.",
                            "checked": "30 NOV<br>2026", "top": "入場券</span> · Museum ticket", "stub": "平和</span> · PEACE", "note": "Museum, Dome<br>Memorials, walks", "ask": "the park"},
@@ -972,6 +973,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  "nikko": {"name": "Nikko day trip", "blurb": "Toshogu, Rinnoji and the Shinkyo bridge about two hours from Tokyo: the Tobu and JR times there and back, the passes, the loop bus and the winter hours.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "東照宮</span> · TOSHOGU", "note": "Trains, passes<br>Winter hours", "ask": "Nikko"},
                  # Sapporo Snow Festival (w154, 5 Dec 2026)
+                 # Okinawa (w161, 5 Dec 2026): at the end of Beyond the Golden Route
+                 "okinawa": {"name": "Okinawa travel guide", "blurb": "Okinawa this winter and spring: Yui Rail from Naha Airport and which IC cards work, the buses to Churaumi, Shuri Castle's rebuilt Seiden, the Kerama ferries and the whales.",
+                             "checked": "5 DEC<br>2026", "top": "航空券</span> · Air ticket", "stub": "沖縄</span> · OKINAWA", "note": "Monorail, buses<br>Ferries", "ask": "Okinawa"},
                  # Hakodate (w160, 5 Dec 2026)
                  "hakodate": {"name": "Hakodate travel guide", "blurb": "Hakodate this winter and spring: the trains from Sapporo and Tokyo and the last ones out, Mt Hakodate by ropeway, Christmas Fantasy, Winter Lights, Goryokaku and the Morning Market.",
                               "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "函館</span> · HAKODATE", "note": "Trains, ropeway<br>Winter", "ask": "Hakodate"},
@@ -1089,7 +1093,7 @@ def beyond_html():
                    % (top, kanji, g["name"], serves, g["blurb"], q, label, slug, guide, stamp_of(key), stub, key, key, g["name"]))
     return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
             '<h2 id="jpByT">Beyond the Golden Route</h2>'
-            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Kumamoto, Nagasaki and Beppu, with the same offline Pocket Guides.</p></div>'
+            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Kumamoto, Nagasaki and Beppu, with the same offline Pocket Guides; and Okinawa, a flight away in the far south.</p></div>'
             '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
             '<p class="jp-esim-line">🧾 Heading southwest? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
 

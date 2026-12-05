@@ -183,6 +183,9 @@ PAGES = {
     # 5 Dec 2026 (w149): Arima Onsen from Osaka or Kyoto, both ticked, Kansai Airport offered
     "arima-onsen": dict(tag="arima", pre=["Osaka", "Kyoto"], arrivals=["kix"],
                         title="Going to Arima Onsen? Get the guides on your phone."),
+    # 5 Dec 2026 (w161): Okinawa, by air from Tokyo or Osaka, Tokyo ticked
+    "okinawa-guide": dict(tag="okinawa", pre=["Tokyo"],
+                          title="Flying to Okinawa? Get the airport guides on your phone."),
     # 5 Dec 2026 (w160): Hakodate, Sapporo ticked (as Otaru)
     "hakodate-guide": dict(tag="hakodate", pre=["Sapporo"],
                            title="Going to Hakodate? Get the guides on your phone."),

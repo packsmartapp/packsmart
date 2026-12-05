@@ -7,6 +7,7 @@ nearest city the car rental widget serves. Cities were checked on 2 Dec 2026 aga
 japan/<city>: hiroshima, fukuoka, kanazawa, nagoya, nagano, kumamoto, oita and nagasaki are served; takayama, hakuba,
 beppu and hakata are not (they return the widget's not-found page), so those pages use Nagoya, Nagano, Oita and Fukuoka.
 Toyama (w131, 3 Dec 2026) was checked the same way on 3 Dec 2026 and is served.
+Naha (w161, 5 Dec 2026) was checked the same way on 5 Dec 2026 and is served ("okinawa" lists no locations).
 No place slug: the widget then searches the whole city. The reader can change the city in the widget.
 
 Goes before the FAQ heading (<h2 id="faq">), with a short h2 and line. One car box per page (CLAUDE.md). Idempotent
@@ -73,6 +74,11 @@ PAGES = [
     ("jigokudani-snow-monkey-park", "nagano", "Nagano", "Car rental for the Snow Monkey Park",
      "With your own car you can add Shibu Onsen and Zenko-ji to the same day; the park has a free car park in Kanbayashi Onsen.",
      "Pick up in Nagano, where the Shinkansen stops. This winter the Shibu Onsen road to the park is closed: park in Kanbayashi Onsen. Mountain roads are snowy in winter: ask for winter tyres or chains."),
+    # 5 Dec 2026 (w161): Naha is served (the widget lists Naha Airport (OKA), Naha Downtown, Tomari Port and others; "okinawa"
+    # itself has no locations); the bus lanes are the prefectural police's (okinawa-sources.md)
+    ("okinawa-guide", "naha", "Naha", "Car rental for the north and the south",
+     "Churaumi, the north of the island and the sights in the south are spread out; with your own car you are not tied to bus times.",
+     "Pick up in Naha, at the airport or in town. In Naha, keep out of the bus lanes on weekdays from 7:30 to 9:00 and 17:30 to 19:00."),
     ("osaka-to-fukuoka", "fukuoka", "Fukuoka", "Car rental at the Fukuoka end",
      "The Shinkansen is the quick way to Kyushu; a car is for the onsen towns and coast once you are there.",
      "Pick up in Fukuoka as you head out of town."),
