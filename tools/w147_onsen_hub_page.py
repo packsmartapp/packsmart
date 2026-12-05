@@ -5,7 +5,7 @@ that sends readers to the onsen pages we already have: how to bathe (JNTO and th
 (JNTO's own hedged wording: rules differ by facility, check in advance, private baths), private baths and footbaths for
 people who would rather not bathe naked, the onsen towns we cover (Kusatsu, Ginzan, Shibu Onsen and the Snow Monkey Park,
 Hakone, Beppu, Gero from Takayama, Noboribetsu and the New Chitose Airport Onsen, Hakuba's footbaths, and since 5 Dec 2026
-(w148) Kinosaki) with a line each and a
+(w148) Kinosaki and (w149) Arima) with a line each and a
 link to our page, free footbaths, onsen towns in winter, and staying well in hot water. An article without its own Pocket
 Guide: it points to the station guides on the way (Ueno, Shinjuku, Hakata, Takayama, New Chitose). Built from the Kusatsu
 generator (w146): same template, helpers, TOC tiles, FAQ, related posts and the one Sources list. Official sources are
@@ -20,8 +20,8 @@ and one at the end of the etiquette guide's onsen section (before "Taking pictur
 
 Facts: ONLY from the notes that docs/research/onsen-hub-sources.md lists (etiquette, daily life, Kusatsu, Ginzan,
 Jigokudani, Hakone, Beppu, Takayama, Sapporo and Sapporo day trips, Hakuba), each read on the date its note gives. The
-note's "Gaps" are obeyed: no town's own tattoo rule except Kinosaki's (its tourism association's own page, kinosaki-sources.md),
-no prices, nothing on Hakone's public baths or Arima. Body
+note's "Gaps" are obeyed: no town's own tattoo rule except Kinosaki's (its tourism association's own page, kinosaki-sources.md) and Arima's two
+public baths (the Kobe Tourism Bureau's pages, arima-sources.md), no prices, nothing on Hakone's public baths. Body
 copy carries no prices at all. Partner names never appear in our own words (D47).
 
 Partner blocks (no Klook, no Booking.com, no luggage storage, no transfer box, no car rental): a tours box with a search for
@@ -85,6 +85,7 @@ SRC = {
     "hokkaido": "New Chitose Airport (the airport onsen), Donan Bus (the airport to Noboribetsu Onsen bus) and JR Hokkaido (Noboribetsu)",
     "hakuba": "Hakuba Valley Promotion Board: hot springs",
     "kinosaki": "Kinosaki Onsen Tourism Association (Visit Kinosaki): the bathhouses and tattoos in Kinosaki Onsen; JR West (see our Kinosaki Onsen guide)",
+    "arima": "Kobe Tourism Bureau (Feel KOBE): Arima Onsen, Kin no Yu and Gin no Yu; the Arima Onsen tourism association: access (see our Arima Onsen guide)",
 }
 def sources(keys, extra=""):
     """A section's sources, gathered into the one Sources list before the FAQ (names only, no links: D59)."""
@@ -177,7 +178,8 @@ FAQ = [
      "It depends on the bath. JNTO says tattoos are generally not permitted in hot springs and public baths, with exceptions "
      "depending on the place and the owner, and that baths run by the town, including in some regional hot spring towns, tend "
      "to be more tolerant. Check in advance, or book a private bath. Cover sheets are only suitable for very small tattoos. "
-     "One town says it plainly: Kinosaki Onsen's tourism association says all its public baths allow tattoos of all sizes."),
+     "Two towns say it plainly: Kinosaki Onsen's tourism association says all its public baths allow tattoos of all sizes, and the "
+     "Kobe Tourism Bureau lists Arima Onsen's two public baths, Kin no Yu and Gin no Yu, as tattoo-friendly."),
     ("Do I have to be naked in an onsen?",
      "In the shared baths, yes: the Tokyo Sento Association says swimsuits and underwear cannot be worn. If you would rather "
      "not, JNTO suggests a private bath (kashikiri), a room with its own bath, or a footbath."),
@@ -424,9 +426,9 @@ QUICK = """<div class="ps-card" id="quick">
 <h2>Quick answer: onsen in Japan</h2>
 <ul>
 <li><strong>Wash first,</strong> then ease in. The small towel stays out of the water, long hair is tied up, and you bathe without a swimsuit in shared baths.</li>
-<li><strong>Tattoos:</strong> rules differ by bath. JNTO says they are generally not permitted, with exceptions; check in advance, or book a private bath. Kinosaki Onsen&rsquo;s public baths allow them, its tourism association says.</li>
+<li><strong>Tattoos:</strong> rules differ by bath. JNTO says they are generally not permitted, with exceptions; check in advance, or book a private bath. Kinosaki Onsen&rsquo;s public baths allow them, its tourism association says, and Arima Onsen&rsquo;s two public baths call themselves tattoo-friendly.</li>
 <li><strong>Rather not bathe naked?</strong> A private bath, a room with its own bath, or a footbath.</li>
-<li><strong>Easiest from Tokyo:</strong> Hakone (about 80 minutes from Shinjuku by Romancecar) and Kusatsu (a train from Ueno and a bus). From Kyoto: Kinosaki, direct by train.</li>
+<li><strong>Easiest from Tokyo:</strong> Hakone (about 80 minutes from Shinjuku by Romancecar) and Kusatsu (a train from Ueno and a bus). From Kyoto: Kinosaki, direct by train. From Kobe: Arima, about 30 minutes.</li>
 <li><strong>In the snow:</strong> Ginzan, Kusatsu and Shibu Onsen by the Snow Monkey Park. This winter Ginzan&rsquo;s day visitors need a booked shuttle.</li>
 <li><strong>No phones or cameras</strong> in the bathing area, and no alcohol before you bathe.</li>
 </ul>
@@ -452,12 +454,12 @@ TATTOOS = """<h2 id="tattoos">Tattoos: what the official guides say</h2>
 <p>JNTO says tattoos are &ldquo;generally not permitted in hot springs, public bathhouses, swimming pools, or gyms&rdquo;, with exceptions depending on the type of place and the owner. Baths run by the town, including in some regional hot spring towns, &ldquo;tend to be more tolerant&rdquo;, and local sento often allow tattoos.</p>
 </div>
 <ul>
-<li><strong>Check in advance</strong> with the bath or your inn. Of the towns on this page, only Kinosaki publishes one rule for all its public baths: its tourism association says they allow tattoos of all sizes, with no need to cover them. Inns&rsquo; own baths may differ.</li>
+<li><strong>Check in advance</strong> with the bath or your inn. Of the towns on this page, two give an official word. Kinosaki&rsquo;s tourism association says all its public baths allow tattoos of all sizes, with no need to cover them. At Arima, the Kobe Tourism Bureau&rsquo;s pages for the two public baths, Kin no Yu and Gin no Yu, say: &ldquo;We are a tattoo-friendly facility and welcome all guests to enjoy our springs.&rdquo; Inns&rsquo; own baths may differ.</li>
 <li><strong>Cover sheets:</strong> many onsen offer or sell small tattoo cover sheets, JNTO says, but they suit only very small tattoos.</li>
 <li><strong>A private bath</strong> (kashikiri) or a room with its own bath avoids the question; ryokan often have private baths.</li>
 <li><strong>A phrase to ask:</strong> &ldquo;Tatu shiiru ga arimasu ka?&rdquo; (Do you have tattoo cover sheets?)</li>
 </ul>
-""" + sources(["jnto", "tokyo", "kinosaki"])
+""" + sources(["jnto", "tokyo", "kinosaki", "arima"])
 
 PRIVATE = """<h2 id="private">Private baths and footbaths</h2>
 <p>Most public onsen are separated into men&rsquo;s (often blue) and women&rsquo;s (often red) baths, though mixed baths do exist. If you would rather not bathe with strangers, JNTO suggests:</p>
@@ -500,9 +502,12 @@ TOWNS = """<h2 id="towns">The onsen towns we cover</h2>
     ("Kinosaki Onsen, Hyogo", "From Kyoto: the Limited Express Kinosaki, direct, about 2 h 20 to 2 h 35",
      "Six public bathhouses along a willow-lined canal, walked between in a yukata; all of them allow tattoos, the tourism association says. A day pass covers them all.",
      '<a href="/blog/kinosaki-onsen?src=__SRCQ__">Kinosaki Onsen guide &rarr;</a>'),
+    ("Arima Onsen, Hyogo", "From Kobe Sannomiya: the subway and the Shintetsu line, about 30 minutes",
+     "Two waters, the brown golden kinsen and the clear silver ginsen, at the two public baths, Kin no Yu and Gin no Yu, which call themselves tattoo-friendly; a free footbath beside Kin no Yu.",
+     '<a href="/blog/arima-onsen?src=__SRCQ__">Arima Onsen guide &rarr;</a>'),
 ]).replace("__SRCQ__", SRCQ) + """
 </div>
-""" + sources(["kusatsu", "ginzan", "shibu", "hakone", "beppu", "gero", "hokkaido", "hakuba", "kinosaki", "jnto"])
+""" + sources(["kusatsu", "ginzan", "shibu", "hakone", "beppu", "gero", "hokkaido", "hakuba", "kinosaki", "arima", "jnto"])
 
 FOOTBATHS = """<h2 id="footbaths">Free footbaths and free baths</h2>
 <ul>
@@ -560,10 +565,11 @@ SAVE_BOX = ("""<div class="ps-about" id="save-offline">
 
 ABOUT = """<div class="ps-about" id="about-this-guide">
 <h2>About this guide</h2>
-<p>Written by PackSmart. Every fact comes from official pages we read for our onsen town guides (each guide says when), and from JNTO, GO TOKYO and the Tokyo Sento Association on bathing and tattoos. Kinosaki is the only town here with an official tattoo rule for its public baths; for the others we give JNTO&rsquo;s general wording and say to check with the bath. There are no prices on this page; each town&rsquo;s guide and the official pages have them. Spotted something out of date? <a href="/contact">Tell us</a>.</p>
+<p>Written by PackSmart. Every fact comes from official pages we read for our onsen town guides (each guide says when), and from JNTO, GO TOKYO and the Tokyo Sento Association on bathing and tattoos. Kinosaki and Arima are the only towns here with an official word on tattoos for their public baths; for the others we give JNTO&rsquo;s general wording and say to check with the bath. There are no prices on this page; each town&rsquo;s guide and the official pages have them. Spotted something out of date? <a href="/contact">Tell us</a>.</p>
 <ul>
 <li><strong>5 Dec 2026:</strong> first version: how to bathe, tattoos, private baths and footbaths, eight onsen towns we cover, free footbaths, winter, staying well, and help.</li>
 <li><strong>5 Dec 2026:</strong> Kinosaki Onsen added, with its tattoo rule.</li>
+<li><strong>5 Dec 2026:</strong> Arima Onsen added, with what its two public baths say on tattoos.</li>
 </ul>
 </div>"""
 
@@ -838,7 +844,7 @@ for _q, _a in FAQ:
 # the official wording the notes require (onsen-hub-sources.md): said, not guessed
 for _need in ("generally not permitted", "tend to be more tolerant", "check in advance", "only very small tattoos", "private bath",
               "absolutely forbidden", "kakeyu", "out of the water", "No alcohol", "19 December 2026 to 7 March 2027", "21 April 2027",
-              "1 December 2026 to 31 March 2027", "bring no valuables", "Tatu shiiru ga arimasu ka", "tattoos of all sizes"):
+              "1 December 2026 to 31 March 2027", "bring no valuables", "Tatu shiiru ga arimasu ka", "tattoos of all sizes", "tattoo-friendly facility"):
     if _need.lower() not in _text.lower():
         die("missing on the page: %r" % _need)
 # not verified or prices kept off the page (onsen-hub-sources.md Gaps): prices, a town's own tattoo rule, Hakone's baths

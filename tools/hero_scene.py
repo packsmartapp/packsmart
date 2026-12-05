@@ -34,7 +34,9 @@ at night, rows of wooden channels, a cascade into a green-blue pool, steam, lit 
 "kusatsu-yubatake"). The onsen hub (w147, 5 Dec 2026: an open-air rock bath at dusk in the snow, steam, a
 wooden roof, a bamboo fence, a lit stone lantern, snowy pines and mountains, no people, kind "rotenburo-snow"). Kinosaki Onsen
 (w148, 5 Dec 2026: the willow-lined canal at night, an arched stone bridge, lit wooden inns, lanterns, steam, snow, no
-people, kind "kinosaki-willow").
+people, kind "kinosaki-willow"). Arima Onsen (w149, 5 Dec 2026: the town at dusk, wooden houses
+stepping up both sides of the valley, a steaming spring source, a footbath of the brown golden water, lamps, a ropeway
+line on the right, no people, kind "arima-kinsen").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1181,10 +1183,71 @@ def _kinosaki_willow():
         (640, 10, 1.6), (720, 46, 1.2), (800, 30, 1.8), (880, 50, 1.3), (950, 14, 1.6), (990, 62, 1.2), (150, 80, 1.4), (850, 88, 1.4)))
     return defs + sky + hills + inns + bank + willows + water + bridge + steam + lamps + snow
 
+def _arima_kinsen():
+    # Arima Onsen (w149, 5 Dec 2026): the town at dusk in its valley under the Rokko hills, wooden houses stepping up the
+    # slopes on both sides with lit windows, a steaming spring source in a stone enclosure in the middle, and in front a stone
+    # footbath of the brown "golden" water (kinsen) with steam over it. A thin ropeway line climbs the hill on the right.
+    # Drawn, not a copy of any photo; no people. The footbath stays centred; the houses run past both edges.
+    defs = ('<defs><linearGradient id="psArSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#161735" stop-opacity="0"/><stop offset=".5" stop-color="#2a2552"/>'
+            '<stop offset="1" stop-color="#7a4f6a"/></linearGradient>'
+            '<linearGradient id="psArKin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9772f"/>'
+            '<stop offset="1" stop-color="#7d3f18"/></linearGradient>'
+            '<radialGradient id="psArGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/>'
+            '<stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="psArSteam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>'
+            '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psArSky)"/>'
+    hills = ('<path d="M-600 10 Q-300 -60 0 -10 Q250 -70 520 -30 Q800 -80 1100 -20 Q1400 -70 1800 0 V120 H-600Z" fill="#2c2a55"/>'
+             '<path d="M-600 50 Q-200 0 200 40 Q500 10 760 44 Q1100 6 1800 40 V140 H-600Z" fill="#232046"/>')
+    rope = ('<path d="M1000 40 L1700 -110" stroke="#c9cee0" stroke-width="1.2"/>'
+            '<path d="M1230 -9 v8" stroke="#c9cee0" stroke-width="1.2"/>'
+            '<rect x="1218" y="-1" width="24" height="16" rx="3" fill="#e94560"/><rect x="1222" y="3" width="16" height="6" fill="#ffe3a0"/>')
+    def house(x, base, w, h, wood):
+        top = base - h
+        out = '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, top, w, h, wood)
+        n = max(1, w // 22)
+        gap = (w - 10) / n
+        for k in range(n):
+            out += '<rect x="%.1f" y="%d" width="%.1f" height="11" fill="#ffcf73" opacity=".88"/>' % (x + 7 + k * gap, top + 9, gap - 6)
+        out += '<path d="M%d %d L%d %d L%d %d Z" fill="#2b1b14"/>' % (x - 8, top + 2, x + w * .5, top - 14, x + w + 8, top + 2)
+        return out
+    # bases climb away from the centre, so the houses step up the valley sides (back rows first, drawn behind)
+    left = [(-600, 46, 90, 40, "#5a3a26"), (-500, 54, 80, 38, "#6b4630"), (-400, 62, 90, 40, "#5d3c28"), (-300, 70, 80, 38, "#6e4831"),
+            (-200, 80, 90, 42, "#5a3a26"), (-100, 90, 90, 40, "#684330"), (0, 100, 90, 42, "#5d3c28"), (100, 110, 80, 40, "#4a2f20"),
+            (190, 122, 90, 42, "#6b4630"), (290, 134, 80, 40, "#5a3a26")]
+    right = [(630, 134, 80, 40, "#5a3a26"), (720, 122, 90, 42, "#6e4831"), (820, 110, 80, 40, "#5d3c28"), (910, 100, 90, 42, "#684330"),
+             (1010, 90, 80, 40, "#4a2f20"), (1100, 80, 90, 42, "#6b4630"), (1200, 70, 80, 38, "#5a3a26"), (1290, 62, 90, 40, "#5d3c28"),
+             (1390, 54, 80, 38, "#6e4831"), (1480, 46, 90, 40, "#684330")]
+    left.reverse()
+    houses = "".join(house(*h) for h in left + right[::-1])
+    slope = ('<path d="M-600 46 L-100 90 L100 110 L300 134 H-600Z" fill="#2a2140"/>'
+             '<path d="M1600 46 L1100 80 L900 100 L700 134 H1600Z" fill="#2a2140"/>')
+    ground = '<path d="M-600 134 H1800 V200 H-600Z" fill="#3a3046"/><path d="M-600 134 H1800 V138 H-600Z" fill="#5a4a5e"/>'
+    # the spring source: a low stone enclosure with pipes, steam rising high
+    source = ('<rect x="430" y="104" width="140" height="30" fill="#8a8299"/>'
+              '<path d="M430 104 h140" stroke="#b8b0c6" stroke-width="4"/>'
+              + "".join('<path d="M%d 104 v-14" stroke="#6d6578" stroke-width="5"/>' % x for x in (452, 486, 520, 552))
+              + "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="url(#psArSteam)"/>' % e for e in (
+                  (470, 80, 40, 22), (530, 62, 46, 26), (500, 36, 56, 30), (540, 6, 60, 30), (500, -24, 60, 28))))
+    # the footbath: a stone rim and the brown golden water, centred in front
+    bath = ('<ellipse cx="500" cy="170" rx="210" ry="26" fill="#9a93aa"/>'
+            '<ellipse cx="500" cy="168" rx="190" ry="19" fill="url(#psArKin)"/>'
+            + "".join('<path d="M%d %d q14 -4 28 0" stroke="#f0b070" stroke-width="2" fill="none" opacity=".6"/>' % (x, y) for x, y in (
+                (360, 166), (430, 172), (520, 164), (590, 171)))
+            + "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="url(#psArSteam)"/>' % e for e in (
+                (400, 150, 60, 16), (520, 146, 70, 18), (620, 152, 50, 14))))
+    def lamp(x, y):
+        return ('<circle cx="%d" cy="%d" r="20" fill="url(#psArGlow)"/>' % (x, y)
+                + '<rect x="%d" y="%d" width="3" height="18" fill="#2a2a33"/>' % (x - 1, y)
+                + '<rect x="%d" y="%d" width="12" height="13" rx="3" fill="#ffe3a0" stroke="#2a2a33" stroke-width="1.5"/>' % (x - 6, y - 11))
+    lamps = "".join(lamp(x, 136) for x in (-380, -160, 60, 330, 670, 900, 1120, 1360))
+    return defs + sky + hills + rope + slope + houses + ground + source + bath + lamps
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

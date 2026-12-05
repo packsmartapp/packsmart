@@ -464,6 +464,16 @@ const CASES = [
   ['Can I use the JR Pass to Kinosaki Onsen?', '', /JR Pass|Kansai WIDE/i],
   ['How long is the ropeway to Onsenji in Kinosaki?', '', /7 minutes|about 7/i],
   ['Is there an ATM in Kinosaki Onsen?', '', /FamilyMart|Lawson/i],
+  // 5 Dec 2026 (w149): the Arima Onsen article's questions (arima-sources.md)
+  ['Can I go to Arima Onsen with a tattoo?', '', /tattoo-friendly/i],
+  ['How do I get to Arima Onsen from Osaka?', '', /Umeda|Sannomiya/i],
+  ['How do I get from Kyoto to Arima Onsen?', '', /Hachijo|H2/i],
+  ['How do I get from Kobe to Arima Onsen?', '', /Tanigami|Shintetsu/i],
+  ['When is Kin no Yu closed?', '', /2nd and 4th Tuesday/i],
+  ['What time does Gin no Yu open?', '', /9:00/],
+  ['How much is Kin no Yu?', '', /800/],
+  ['What is the difference between kinsen and ginsen?', '', /carbonated|iron/i],
+  ['What are the winter hours of the Rokko-Arima Ropeway?', '', /9:30/],
   // 5 Dec 2026 (w146): the Kusatsu Onsen article's questions (kusatsu-sources.md)
   ['How do I get from Tokyo to Kusatsu Onsen?', '', /Kusatsu-Shima|Naganohara/i],
   ['How much is the bus from Naganohara-Kusatsuguchi to Kusatsu Onsen?', '', /900/],

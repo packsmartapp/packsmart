@@ -178,6 +178,10 @@ ARTICLES = {
     # before the example day
     "kinosaki-onsen": ("kinosaki", ["kyoto", "osaka"], "Going to Kinosaki Onsen? Get the guides on your phone.", SUB_NEXT,
                        "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w149): Arima Onsen, the trains and buses leave from Osaka and Kyoto; the card sits after the bus times,
+    # before the example day
+    "arima-onsen": ("arima", ["osaka", "kyoto"], "Going to Arima Onsen? Get the guides on your phone.", SUB_NEXT,
+                    "before", '<h2 id="example-day">'),
     # 4 Dec 2026 (w141): Japan itinerary for 10 and 14 days; the card sits after the three routes, before the JR Pass sum
     "japan-itinerary-10-14-days": ("japan-itin14", ["narita", "haneda"],
                                    "Landing in Tokyo, then on to Kyoto and beyond? Get the guides on your phone.", SUB_TRIP,

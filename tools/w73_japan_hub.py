@@ -52,6 +52,9 @@ STATION_EXTRAS = {"shinjuku-station-guide": [("goldengai", "ゴールデン街",
                                           # Kinosaki Onsen (w148, 5 Dec 2026): direct from Kyoto Station, after Nara
                                           ("kinosaki", "城崎温泉", "From Kyoto, about 2 h 20 direct", "kinosaki-onsen",
                                            "Kinosaki Onsen", "Can I go to Kinosaki Onsen with a tattoo?")],
+                  # Arima Onsen (w149, 5 Dec 2026): about an hour from Osaka by train or bus, so right after the Osaka card
+                  "osaka-station-guide": [("arima", "有馬温泉", "From Osaka, about 1 h by train or bus", "arima-onsen",
+                                           "Arima Onsen", "Can I go to Arima Onsen with a tattoo?")],
                   # Shirakawa-go (w110, 1 Dec 2026): reached by bus from Kanazawa Station, so right after the Kanazawa card
                   "kanazawa-station-guide": [("shirakawago", "白川郷", "From Kanazawa, about 1 h 15 by bus", "shirakawa-go",
                                               "Shirakawa-go", "Do I need to book the bus to Shirakawa-go?"),
@@ -918,6 +921,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Kinosaki Onsen (w148, 5 Dec 2026)
                  "kinosaki": {"name": "Kinosaki Onsen", "blurb": "The onsen town in northern Hyogo: the direct trains from Kyoto and Osaka, the six public baths that allow tattoos, their hours, yukata and winter.",
                               "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "外湯</span> · SOTOYU", "note": "Trains, baths<br>Tattoos OK", "ask": "Kinosaki Onsen"},
+                 # Arima Onsen (w149, 5 Dec 2026)
+                 "arima": {"name": "Arima Onsen", "blurb": "Kobe's hot spring town: trains and buses from Osaka, Kyoto and Kobe, Kin no Yu and Gin no Yu (tattoo-friendly), their hours, the ropeway and winter.",
+                           "checked": "5 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "金泉</span> · KINSEN", "note": "Buses, baths<br>Tattoos OK", "ask": "Arima Onsen"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
                               "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
                  "alpine": {"name": "Tateyama Kurobe Alpine Route", "blurb": "Across the North Japan Alps from Toyama to Nagano by train, cable car, bus and ropeway: the 2027 season, the snow walls at Murodo, timed boarding and luggage forwarding.",
