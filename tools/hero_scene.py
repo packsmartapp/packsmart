@@ -45,6 +45,9 @@ on the left the sea with a small two-car local train running along the shore, no
 both banks, snow on the banks and the bridge's rail, snowy mountains behind, snow falling, no people, kind "nikko-shinkyo").
 Kamikochi (w153, 5 Dec 2026): a spring morning, the Kappa-bashi suspension footbridge over the clear Azusa river, the
 snowy Hotaka peaks behind, fresh-green larches and white birches, no people, kind "kamikochi-kappabashi").
+Sapporo Snow Festival (w154, 5 Dec 2026): a winter night in Odori Park, the lit TV Tower, a row of drawn snow sculptures
+(a snow hall, owls, bears, a snow house; not any year's real sculptures), lit trees and lamps, snow falling, no people,
+kind "snowfes-odori").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1478,10 +1481,85 @@ def _kamikochi_kappabashi():
     return defs + sky + rock + snowcaps + gullies + shade + back + banks + river + towers + cables + deck + front
 
 
+def _snowfes_odori():
+    # Sapporo Snow Festival (w154, 5 Dec 2026): a winter night in Odori Park. The lit TV Tower at the east end, a long
+    # row of snow sculptures down the park (a large generic snow hall with columns and steps, smaller sculptures of an
+    # owl, a bear and a snow house), lit from below in pale blue, snow banks, bare trees with little lights, snow
+    # falling. Drawn, not a copy of any year's sculptures or any photo; no people. The hall stays centred.
+    defs = ('<defs><linearGradient id="psSfSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#0f0f23" stop-opacity="0"/><stop offset=".6" stop-color="#1d2a55"/>'
+            '<stop offset="1" stop-color="#3b4f86"/></linearGradient>'
+            '<linearGradient id="psSfSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+            '<stop offset="1" stop-color="#b9d3f2"/></linearGradient>'
+            '<radialGradient id="psSfGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".55"/>'
+            '<stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psSfSky)"/>'
+    # city blocks behind the park, a few lit windows
+    city = ""
+    for i, (x, w, h) in enumerate(((-600, 120, 70), (-470, 90, 96), (-370, 140, 60), (-220, 100, 84), (-110, 130, 66),
+                                   (30, 90, 92), (130, 120, 58), (880, 120, 64), (1010, 100, 90), (1120, 140, 60),
+                                   (1270, 90, 86), (1370, 130, 70), (1510, 110, 94), (1630, 170, 62))):
+        city += '<rect x="%d" y="%d" width="%d" height="%d" fill="#26325c"/>' % (x, 130 - h, w, h)
+        for k in range(3):
+            for j in range(int(w / 30)):
+                if (i + j + k) % 3:
+                    city += '<rect x="%d" y="%d" width="8" height="6" fill="#f3d27a" opacity=".55"/>' % (x + 10 + j * 30, 130 - h + 12 + k * 18)
+    # TV Tower at the left (east end of the park)
+    tower = ('<path d="M150 132 L170 -40 L190 132 M156 80 H184 M161 40 H179 M165 4 H175 M150 132 L190 132" stroke="#e8a35a" '
+             'stroke-width="3" fill="none"/>'
+             '<path d="M152 120 L188 92 M188 120 L152 92 M158 74 L182 50 M182 74 L158 50" stroke="#e8a35a" stroke-width="1.4"/>'
+             '<rect x="160" y="-14" width="20" height="14" rx="2" fill="#2e3d6e" stroke="#e8a35a" stroke-width="2"/>'
+             '<rect x="163" y="-11" width="14" height="8" fill="#7fe0c8"/>'
+             '<path d="M170 -40 V-62" stroke="#e8a35a" stroke-width="2"/><circle cx="170" cy="-63" r="2.5" fill="#E94560"/>')
+    glow = '<ellipse cx="500" cy="120" rx="260" ry="80" fill="url(#psSfGlow)"/>'
+    # the big snow hall
+    cols = "".join('<rect x="%d" y="66" width="14" height="58" fill="url(#psSfSnow)" stroke="#a9c4e6" stroke-width="1"/>' % x
+                   for x in range(398, 600, 30))
+    hall = ('<path d="M372 66 L500 22 L628 66 Z" fill="url(#psSfSnow)" stroke="#a9c4e6" stroke-width="1.2"/>'
+            '<path d="M404 60 L500 30 L596 60" stroke="#c7dbf3" stroke-width="2" fill="none"/>'
+            '<circle cx="500" cy="48" r="7" fill="#dbeafb" stroke="#a9c4e6"/>'
+            '<rect x="376" y="62" width="248" height="7" fill="#ffffff" stroke="#a9c4e6" stroke-width="1"/>'
+            + cols +
+            '<rect x="384" y="124" width="232" height="6" fill="#eef5ff"/><rect x="372" y="130" width="256" height="6" fill="#dfeafa"/>'
+            '<rect x="360" y="136" width="280" height="6" fill="#cfdff5"/>')
+    def owl(x):
+        return ('<ellipse cx="%d" cy="118" rx="22" ry="26" fill="url(#psSfSnow)" stroke="#a9c4e6"/>' % x
+                + '<path d="M%d 96 l6 -10 l6 10 M%d 96 l6 -10 l6 10" fill="#fff" stroke="#a9c4e6"/>' % (x - 18, x + 6)
+                + '<circle cx="%d" cy="108" r="6" fill="#fff" stroke="#9bb6dd"/><circle cx="%d" cy="108" r="6" fill="#fff" stroke="#9bb6dd"/>' % (x - 8, x + 8)
+                + '<circle cx="%d" cy="108" r="2" fill="#6b84b0"/><circle cx="%d" cy="108" r="2" fill="#6b84b0"/>' % (x - 8, x + 8)
+                + '<path d="M%d 114 l3 5 l3 -5" fill="#c9d6ea"/>' % (x - 3))
+    def bear(x):
+        return ('<ellipse cx="%d" cy="122" rx="30" ry="20" fill="url(#psSfSnow)" stroke="#a9c4e6"/>' % x
+                + '<circle cx="%d" cy="104" r="14" fill="#fff" stroke="#a9c4e6"/>' % (x + 22)
+                + '<circle cx="%d" cy="92" r="4" fill="#fff" stroke="#a9c4e6"/><circle cx="%d" cy="93" r="4" fill="#fff" stroke="#a9c4e6"/>' % (x + 15, x + 30)
+                + '<circle cx="%d" cy="104" r="1.6" fill="#6b84b0"/>' % (x + 27))
+    def igloo(x):
+        return ('<path d="M%d 140 A34 30 0 0 1 %d 140 Z" fill="url(#psSfSnow)" stroke="#a9c4e6"/>' % (x - 34, x + 34)
+                + '<path d="M%d 140 A10 12 0 0 1 %d 140 Z" fill="#f3c46a" opacity=".85"/>' % (x - 10, x + 10)
+                + '<path d="M%d 126 Q%d 118 %d 126 M%d 116 Q%d 110 %d 116" stroke="#c7dbf3" fill="none"/>' % (x - 26, x, x + 26, x - 18, x, x + 18))
+    sculpt = owl(270) + bear(700) + igloo(820) + owl(-300) + bear(-140) + igloo(1180) + owl(1340) + bear(1460)
+    def tree(x, h):
+        t = '<path d="M%d 150 V%d M%d %d l-14 -16 M%d %d l14 -18 M%d %d l-10 -12 M%d %d l10 -10" stroke="#3a3550" stroke-width="2.4"/>' % (
+            x, 150 - h, x, 150 - h * .6, x, 150 - h * .75, x, 150 - h * .9, x, 150 - h * .4)
+        t += "".join('<circle cx="%.1f" cy="%.1f" r="1.6" fill="#ffe7a0"/>' % (x + dx, 150 - h * f)
+                     for dx, f in ((-8, .7), (6, .8), (-4, .95), (9, .55), (-11, .5), (3, .65)))
+        return t
+    trees = "".join(tree(x, h) for x, h in ((-520, 60), (-400, 70), (-40, 66), (60, 58), (230, 64), (330, 50), (660, 52),
+                                            (760, 64), (900, 60), (1060, 70), (1260, 58), (1600, 66), (1700, 56)))
+    ground = ('<path d="M-600 140 Q-200 132 200 140 Q500 134 800 140 Q1200 132 1800 140 V200 H-600Z" fill="#e9f1fb"/>'
+              '<path d="M-600 158 Q-100 150 400 160 Q800 152 1800 158 V200 H-600Z" fill="#d4e2f4"/>'
+              + "".join('<rect x="%d" y="150" width="3" height="18" fill="#3a3550"/><circle cx="%d" cy="148" r="4" fill="#ffe9a8"/>'
+                        '<circle cx="%d" cy="148" r="10" fill="#ffe9a8" opacity=".25"/>' % (x, x + 1.5, x + 1.5)
+                        for x in (-450, -200, 100, 340, 650, 900, 1150, 1400, 1650)))
+    flakes = "".join('<circle cx="%d" cy="%d" r="%.1f" fill="#ffffff" opacity="%.2f"/>' % (
+        (i * 137) % 2400 - 600, (i * 53) % 280 - 140, 1 + (i % 3) * .6, .5 + (i % 4) * .12) for i in range(150))
+    return defs + sky + city + tower + glow + trees + hall + sculpt + ground + flakes
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
