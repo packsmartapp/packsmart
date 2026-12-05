@@ -55,6 +55,7 @@ TARGETS = [
     "matsumoto-castle",   # 5 Dec 2026 (w150)
     "kamakura-day-trip",   # 5 Dec 2026 (w151)
     "nikko-day-trip",   # 5 Dec 2026 (w152)
+    "kamikochi-spring",   # 5 Dec 2026 (w153)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",

@@ -62,6 +62,7 @@ JAPAN = {  # the w77 pages
     "matsumoto-castle",   # 5 Dec 2026 (w150)
     "kamakura-day-trip",   # 5 Dec 2026 (w151)
     "nikko-day-trip",   # 5 Dec 2026 (w152)
+    "kamikochi-spring",   # 5 Dec 2026 (w153)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "japan-travel-medical-insurance",   # 2 Dec 2026 (w90, published)
 }

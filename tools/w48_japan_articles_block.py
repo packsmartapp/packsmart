@@ -178,6 +178,10 @@ ARTICLES = {
     # before the example day
     "kinosaki-onsen": ("kinosaki", ["kyoto", "osaka"], "Going to Kinosaki Onsen? Get the guides on your phone.", SUB_NEXT,
                        "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w153): Kamikochi, the Azusa to Matsumoto leaves from Shinjuku and the buses to Hirayu from Takayama; the
+    # card sits after the Takayama section, before the direct buses
+    "kamikochi-spring": ("kamikochi", ["shinjuku", "takayama"], "Going to Kamikochi? Get the guides on your phone.", SUB_NEXT,
+                         "before", '<h2 id="direct">'),
     # 5 Dec 2026 (w152): Nikko, the JR trains leave from Tokyo Station and Ueno, the Spacia Nikko from Shinjuku; the card
     # sits after the passes, before the buses
     "nikko-day-trip": ("nikko", ["tokyo", "ueno", "shinjuku"], "Going to Nikko? Get the guides on your phone.", SUB_NEXT,

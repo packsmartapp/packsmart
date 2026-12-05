@@ -54,7 +54,10 @@ STATION_EXTRAS = {# Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo St
                                               "Hakone day trip", "How do I get from Tokyo to Hakone?"),
                                              # Matsumoto Castle (w150, 5 Dec 2026): the Azusa leaves from Shinjuku, so after Hakone
                                              ("matsumoto", "松本城", "From Shinjuku, about 2 h 30 by train", "matsumoto-castle",
-                                              "Matsumoto Castle", "How do I get from Tokyo to Matsumoto?")],
+                                              "Matsumoto Castle", "How do I get from Tokyo to Matsumoto?"),
+                                              # Kamikochi (w153, 5 Dec 2026): on from Matsumoto by train and bus, after Matsumoto
+                                              ("kamikochi", "上高地", "From Matsumoto, about 2 h by train and bus", "kamikochi-spring",
+                                               "Kamikochi in spring", "How do I get to Kamikochi?")],
                   # Nara day trip (w139, 4 Dec 2026): by Kintetsu or JR from Kyoto Station, so right after the Kyoto card
                   "kyoto-station-guide": [("nara", "奈良", "From Kyoto, about 35 to 50 min by train", "nara-day-trip",
                                            "Nara day trip", "How do I get from Kyoto to Nara?"),
@@ -942,6 +945,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Nikko (w152, 5 Dec 2026)
                  "nikko": {"name": "Nikko day trip", "blurb": "Toshogu, Rinnoji and the Shinkyo bridge about two hours from Tokyo: the Tobu and JR times there and back, the passes, the loop bus and the winter hours.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "東照宮</span> · TOSHOGU", "note": "Trains, passes<br>Winter hours", "ask": "Nikko"},
+                 # Kamikochi (w153, 5 Dec 2026)
+                 "kamikochi": {"name": "Kamikochi in spring", "blurb": "The Alps valley that opens each April: the usual opening dates, no cars, the booked bus from Matsumoto, the shuttle from Takayama, the walks and the bears.",
+                               "checked": "5 DEC<br>2026", "top": "乗車券</span> · Bus ticket", "stub": "上高地</span> · KAMIKOCHI", "note": "Buses, walks<br>Opening dates", "ask": "Kamikochi"},
                  "dinosaur": {"name": "Fukui Dinosaur Museum", "blurb": "The museum's timed tickets, the Shinkansen to Fukui, Echizen Railway and the bus from Katsuyama, the winter closed days, and Eiheiji and Tojinbo.",
                               "checked": "2 DEC<br>2026", "top": "入館券</span> · Timed ticket", "stub": "恐竜</span> · DINOSAURS", "note": "Tickets, trains<br>Winter days", "ask": "the museum"},
                  "alpine": {"name": "Tateyama Kurobe Alpine Route", "blurb": "Across the North Japan Alps from Toyama to Nagano by train, cable car, bus and ropeway: the 2027 season, the snow walls at Murodo, timed boarding and luggage forwarding.",

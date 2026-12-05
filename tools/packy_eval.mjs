@@ -474,6 +474,17 @@ const CASES = [
   ['Is the Akechidaira Ropeway open?', '', /suspended|August 31, 2027|31 August 2027/i],
   ['How do I get to Kegon Falls from Nikko Station?', '', /Chuzenji/i],
   ['What is the last train from Nikko to Tokyo?', '', /21:52|18:41/],
+  // 5 Dec 2026 (w153): the Kamikochi article's questions (kamikochi-sources.md)
+  ['When does Kamikochi open in 2027?', '', /April 17|17 April/i],
+  ['How do I get from Matsumoto to Kamikochi?', '', /Shin-Shimashima/i],
+  ['Can I drive to Kamikochi?', '', /Sawando|Akandana/i],
+  ['Do I need to book the bus to Kamikochi?', '', /reservation/i],
+  ['How do I get from Takayama to Kamikochi?', '', /Hirayu/i],
+  ['Is there an ATM in Kamikochi?', '', /ATM/i],
+  ['What is the last bus from Kamikochi to Matsumoto?', '', /17:55/],
+  ['How long is the walk from Kappa-bashi to Taisho-ike?', '', /75|80/],
+  ['Are there bears in Kamikochi?', '', /bear/i],
+  ['How much is the bus from Shin-Shimashima to Kamikochi?', '', /3,100/],
   // 5 Dec 2026 (w151): the Kamakura article's questions (kamakura-sources.md)
   ['How do I get from Tokyo to Kamakura?', '', /Yokosuka/i],
   ['What time does the Great Buddha in Kamakura open?', '', /8:00/],
