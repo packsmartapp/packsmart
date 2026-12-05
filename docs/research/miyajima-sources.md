@@ -151,6 +151,10 @@ https://www.miyajima-matsudai.co.jp/en/
 - Combined ticket: Matsudai round trip (including the 100 yen visitor tax) plus Miyajima Ropeway round trip, adult 2,100
   yen ("Save 400 yen"), child 1,100 yen. Sold only at the Matsudai "Miyajima-guchi" counter, 8:30 to 15:00, valid 2
   days including the day of purchase, "Not sold on Miyajima Island", not sold 31 Dec to 1 Jan.
+- Re-read 5 Dec 2026 (https://miyajima-matsudai.co.jp/en/ticket.html): also "*Not for sale during periodic inspection and
+  maintenance." and "*Sales may be canceled due to weather conditions." Refund when the ropeway is suspended by bad
+  weather: adult 1,660 yen, child 830 yen, at the Miyajima-guchi or Miyajima counter (9:00-17:45). So not sold during
+  the ropeway's 18 Jan to 1 Mar 2027 closure.
 
 ## JR West passes and the ferry (JR West, read 30 Nov 2026)
 Source: https://www.westjr.co.jp/global/en/ticket/pass/hiroshima_yamaguchi/ (also
@@ -238,7 +242,7 @@ https://miyajima-ropeway.info/english/access/
 - Ropeway Information Center "in front of Miyajima Pier": ropeway tickets, island information, souvenirs, "English-speaking
   staff available", 9:00 to 12:00 and 13:00 to 17:30.
 
-- Inspection closure (news page https://miyajima-ropeway.info/857/ , posted 24 Nov 2026, read 5 Dec 2026): "宮島ロープウエーは定期点検のため、下記の期間について全線運休いたします。２０２７年１月１８日（月） から ２０２７年３月１日（月） ４３日間" (the whole line closes 18 Jan to 1 Mar 2027, 43 days). Matsudai's combined ticket page does not say whether it is sold in that period.
+- Inspection closure (news page https://miyajima-ropeway.info/857/ , posted 24 Nov 2026, read 5 Dec 2026): "宮島ロープウエーは定期点検のため、下記の期間について全線運休いたします。２０２７年１月１８日（月） から ２０２７年３月１日（月） ４３日間" (the whole line closes 18 Jan to 1 Mar 2027, 43 days). Matsudai's combined ticket page says it is "Not for sale during periodic inspection and maintenance" (read 5 Dec 2026).
 
 ## On the island: other practical facts (Miyajima Tourist Association, Dive Hiroshima, read 30 Nov 2026)
 Sources: https://www.miyajima.or.jp/faq.html (Japanese), https://www.miyajima.or.jp/map/map_kanko.html (Japanese),
@@ -316,9 +320,12 @@ Source: https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.html
   shrine says the repairs were completed in December 2022.
 - Shrine hours in early January: the shrine's own page says 1 Jan 0:00 to 18:30, 2 to 3 Jan 6:30 to 18:30, from 4 Jan
   6:30 to 17:30; the Tourist Association's July 2026 list says 1 to 5 Jan "depending on the situation" and 6:30 to
-  17:30 from 6 Jan. Use the shrine's page.
+  17:30 from 6 Jan. Use the shrine's page (re-read 5 Dec 2026: unchanged, "Open year-round", 1 January from 12 a.m.).
 - Hiroshima Port boat fare: the Tourist Association's July 2026 list says 2,300 / 1,150 yen; the operator's page says
   2,500 / 1,250 yen from 1 September 2026. Use the operator's.
+- High-speed boat round trip and the visitor tax, re-read 5 Dec 2026: no conflict. The page says the tax is "別途" (separate) for one-way fares, and for the round trip
+  "※往復券の料金内訳（大人　往路2,600円／復路2,300円）...※入島税含む": the outward 2,600 yen is the 2,500-yen fare plus the
+  100-yen tax, so the 4,900-yen round trip includes the tax. One-way riders pay the tax on top.
 - Coin lockers: Dive! Hiroshima confirms lockers at Miyajimaguchi (station and ferry terminal) and in the Miyajima
   Passenger Terminal, but gives no sizes, prices or counts; its locker-map link for Miyajimaguchi points to a JR
   premises page that refused the request.

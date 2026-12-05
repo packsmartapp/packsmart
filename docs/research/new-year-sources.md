@@ -309,7 +309,9 @@ https://www.japan.travel/en/sg/guide/countdowns-hatsuuri-and-hatsumode-guide-new
 - **Meiji Jingu** 2026/27 special hours on 1 to 3 January (only "open all night on December 31" from GO TOKYO, updated 1
   Dec 2026; 2019 hours from JNTO). Meiji Jingu's own site has no notice yet.
 - **Fushimi Inari** 2026/27 office hours and notices (only the New Year 2026 table). Grounds have no stated hours.
-- **Itsukushima Shrine** current New Year opening times (only an old, hidden 2015/16 block); January days of the JR
+- **Itsukushima Shrine**: resolved 5 Dec 2026, the shrine's admission page (https://www.itsukushimajinja.jp/en/admission.html)
+  gives the year-round hours: 1 January 0:00 to 18:30, 2 to 3 January 6:30 to 18:30, then 6:30 to 17:30 (see
+  miyajima-sources.md). Still open: January days of the JR
   Miyajima ferry calendar; the Miyajima Matsudai Kisen ferry was not checked; whether Mt Misen ropeway runs for the first
   sunrise (not checked).
 - **Dazaifu Tenmangu** New Year information (none on its site).

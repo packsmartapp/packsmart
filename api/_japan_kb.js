@@ -9509,6 +9509,13 @@ export default [
 "u": []
 },
 {
+"t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > The two ferries: Miyajima Matsudai Kisen (read 30 Nov 2026)",
+"x": "- Re-read 5 Dec 2026 (https://miyajima-matsudai.co.jp/en/ticket.html): also \"*Not for sale during periodic inspection and\n  maintenance.\" and \"*Sales may be canceled due to weather conditions.\" Refund when the ropeway is suspended by bad\n  weather: adult 1,660 yen, child 830 yen, at the Miyajima-guchi or Miyajima counter (9:00-17:45). So not sold during\n  the ropeway's 18 Jan to 1 Mar 2027 closure.",
+"u": [
+"https://miyajima-matsudai.co.jp/en/ticket.html"
+]
+},
+{
 "t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > JR West passes and the ferry (JR West, read 30 Nov 2026)",
 "x": "Source: https://www.westjr.co.jp/global/en/ticket/pass/hiroshima_yamaguchi/ (also\nhttps://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/hiroshima_yamaguchi/)\n- Hiroshima-Yamaguchi Area Pass: 5-day, 15,000 yen adult, 7,500 yen child. Valid ferry: \"JR West Miyajima Ferry\n  (Miyajimaguchi⇔Miyajima)\".\n- \"Only JR West Miyajima Ferry is valid. When visiting Miyajima, a visitation tax of 100 yen must be paid upon boarding\n  the Miyajima Ferry (as of October 2023).\"\n- \"A rail pass user must be holding a passport issued by a foreign government.\"",
 "u": [
@@ -9584,7 +9591,7 @@ export default [
 },
 {
 "t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > Miyajima Ropeway (Miyajima Ropeway, read 30 Nov 2026)",
-"x": "- Free shuttle bus from Momijidani Park entrance (紅葉谷公園入口) to Momijidani Station, about every 20 minutes from 9:50;\n  last bus 15:45; no buses 12:10 to 13:10 towards Momijidani Station.\n- Ropeway Information Center \"in front of Miyajima Pier\": ropeway tickets, island information, souvenirs, \"English-speaking\n  staff available\", 9:00 to 12:00 and 13:00 to 17:30.\n- Inspection closure (news page https://miyajima-ropeway.info/857/ , posted 24 Nov 2026, read 5 Dec 2026): \"宮島ロープウエーは定期点検のため、下記の期間について全線運休いたします。２０２７年１月１８日（月） から ２０２７年３月１日（月） ４３日間\" (the whole line closes 18 Jan to 1 Mar 2027, 43 days). Matsudai's combined ticket page does not say whether it is sold in that period.",
+"x": "- Free shuttle bus from Momijidani Park entrance (紅葉谷公園入口) to Momijidani Station, about every 20 minutes from 9:50;\n  last bus 15:45; no buses 12:10 to 13:10 towards Momijidani Station.\n- Ropeway Information Center \"in front of Miyajima Pier\": ropeway tickets, island information, souvenirs, \"English-speaking\n  staff available\", 9:00 to 12:00 and 13:00 to 17:30.\n- Inspection closure (news page https://miyajima-ropeway.info/857/ , posted 24 Nov 2026, read 5 Dec 2026): \"宮島ロープウエーは定期点検のため、下記の期間について全線運休いたします。２０２７年１月１８日（月） から ２０２７年３月１日（月） ４３日間\" (the whole line closes 18 Jan to 1 Mar 2027, 43 days). Matsudai's combined ticket page says it is \"Not for sale during periodic inspection and maintenance\" (read 5 Dec 2026).",
 "u": [
 "https://miyajima-ropeway.info/857/"
 ]

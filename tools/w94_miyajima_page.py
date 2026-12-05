@@ -553,7 +553,7 @@ FERRIES = """<h2 id="ferries">The two ferries compared: JR or Matsudai?</h2>
 <p>JR ferries leaving Miyajimaguchi between 9:10 and 16:10 (shown in blue in the timetable) take the Great Torii route; the travel time is the same. It runs only towards Miyajima. JR&rsquo;s tip: &ldquo;Enjoy the breathtaking view on the right side when facing the forward direction.&rdquo; When high tides affect them, these sailings take a different route. JR&rsquo;s notice for December 2026 gives these times, approximately: on 24 December a different route from about 10:55 to 11:10; on 25 December about 9:40 to 11:55; on 26 December about 10:25 to 12:40; on 27 December about 11:10 to 13:25. JR adds that the plan may change if a low-pressure system pushes the tide higher than forecast (__JFHOME__, Japanese).</p>
 
 <h3>Ferry and ropeway in one ticket (Matsudai)</h3>
-<p>Matsudai Kisen sells a combined ticket: its ferry both ways (with the 100-yen visitor tax) plus the Miyajima Ropeway both ways, 2,100 yen for adults (Matsudai says &ldquo;Save 400 yen&rdquo;) and 1,100 yen for children. It is sold only at the Matsudai counter at Miyajima-guchi, 8:30 to 15:00, is valid for 2 days including the day you buy it, is not sold on the island, and is not sold on 31 December and 1 January (__MKTICKET__).</p>
+<p>Matsudai Kisen sells a combined ticket: its ferry both ways (with the 100-yen visitor tax) plus the Miyajima Ropeway both ways, 2,100 yen for adults (Matsudai says &ldquo;Save 400 yen&rdquo;) and 1,100 yen for children. It is sold only at the Matsudai counter at Miyajima-guchi, 8:30 to 15:00, is valid for 2 days including the day you buy it, is not sold on the island, and is not sold on 31 December and 1 January (__MKTICKET__). Matsudai also does not sell it while the ropeway is closed for inspection, which this winter is 18 January to 1 March 2027 (Matsudai Kisen and Miyajima Ropeway, checked 5 December 2026).</p>
 """ + sources(["jftt", "jfpeak", "jfny", "jffare", "jfic", "jfroute", "jfhome", "mksched", "mkprice", "mkticket", "jrwpass", "hd1day"], "Timetables change, so check the operator.")
 FERRIES = (FERRIES.replace("__JFTT__", ext("jftt", "JR timetable")).replace("__JFFARE__", ext("jffare", "JR fares, Japanese"))
            .replace("__MKSCHED__", ext("mksched", "Matsudai timetable")).replace("__MKPRICE__", ext("mkprice", "Matsudai fares"))
@@ -621,7 +621,7 @@ ISLAND = """<h2 id="island">On the island: shrine, ropeway, deer, cash and help<
 
 <h3>The Miyajima Ropeway (up Mt. Misen)</h3>
 <ul>
-<li><strong>Hours:</strong> up 9:00 to 16:00, down 9:20 to 16:30; the last ride down leaves at 16:30. It stops in bad weather (strong winds, thunderstorms) and for maintenance twice a year, around February and July. On 30 November 2026 it showed &ldquo;Normal service&rdquo;.</li>
+<li><strong>Hours:</strong> up 9:00 to 16:00, down 9:20 to 16:30; the last ride down leaves at 16:30. It stops in bad weather (strong winds, thunderstorms) and for maintenance twice a year. This winter the whole line is closed for inspection from 18 January to 1 March 2027 (Miyajima Ropeway, checked 5 December 2026).</li>
 <li><strong>Fares</strong> (__ROPEFARE__, checked 30 Nov 2026): adults (12 and over) 2,000 yen round trip, 1,100 yen one way; children (6 to 12) 1,000 and 550 yen; seniors 65 and over, with ID, 1,800 and 1,000 yen. One preschool child per adult rides free.</li>
 <li><strong>Booking days:</strong> on some peak days you must book online in advance; the ropeway&rsquo;s top page lists them for the next three months. None were listed for December 2026 or January 2027 when we checked.</li>
 <li><strong>Paying:</strong> at Momijidani Station (the bottom station) by credit card, transit IC card or PayPay. &ldquo;Cashless payments are not accepted at Shishiiwa Station.&rdquo;</li>
@@ -1631,7 +1631,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +src('JR West Miyajima Ferry and Matsudai Kisen')+more('#ferries');
   }
   function comboHTML(){
-    return '<p class="n2">Matsudai ferry both ways (tax included) plus the ropeway both ways: <b>2,100 yen</b> (child 1,100 yen).</p>'
+    return '<p class="n2">Matsudai ferry both ways (tax included) plus the ropeway both ways: <b>2,100 yen</b> (child 1,100 yen). Not sold 31 Dec and 1 Jan, or while the ropeway is closed, 18 Jan to 1 Mar 2027.</p>'
       +'<ul class="pl"><li>Sold only at the Matsudai counter at <b>Miyajima-guchi</b>, 8:30 to 15:00. Not sold on the island.</li>'
       +'<li>Valid 2 days, including the day you buy it. Not sold on 31 Dec and 1 Jan.</li></ul>'
       +src('Miyajima Matsudai Kisen')+more('#ferries');
@@ -1639,7 +1639,7 @@ POCKET_HTML = """<!DOCTYPE html>
   /* Island tab */
   function shrineHTML(){
     return '<p class="n2">Itsukushima Shrine, open every day. <b>December: 6:30 to 17:00.</b></p>'
-      +'<ul class="pl"><li>1 Jan 0:00 to 18:30; 2 to 3 Jan 6:30 to 18:30; 4 Jan to Feb 6:30 to 17:30; 1 Mar to 14 Oct 6:30 to 18:00; 15 Oct to 30 Nov 6:30 to 17:30.</li>'
+      +'<ul class="pl"><li>1 Jan 0:00 to 18:30; 2 to 3 Jan 6:30 to 18:30; 4 Jan to Feb 6:30 to 17:30; 1 Mar to 14 Oct 6:30 to 18:00; 15 Oct to 30 Nov 6:30 to 17:30; 1 to 31 Dec 6:30 to 17:00.</li>'
       +'<li><b>Admission:</b> 300 yen adults, 200 yen high school, 100 yen elementary and junior high. With the Treasure Hall: 500, 300, 150 yen (sold only at the shrine entrance).</li>'
       +'<li><b>Treasure Hall:</b> 8:00 to 17:00. No credit cards.</li>'
       +'<li><b>Works:</b> East Corridor to Dec 2026; five-storey pagoda to 20 Nov 2027.</li>'
