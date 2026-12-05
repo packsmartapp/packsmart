@@ -54,6 +54,8 @@ Cherry blossoms 2027 (w156, 5 Dec 2026): a river at dusk lined with cherry trees
 the bank, a small red arched footbridge, a pagoda on the hill behind, petals falling, no people, kind "sakura-river").
 Fushimi Inari and Arashiyama (w157, 5 Dec 2026): a tunnel of vermilion torii climbing a slope at dusk, two stone foxes,
 stone lanterns and bamboo past both edges, no people, kind "inari-bamboo").
+Asakusa and Senso-ji (w158, 5 Dec 2026): a great temple gate at dusk with a huge red lantern, a pagoda behind, a tall tower
+far off, small lanterns along a shopping street, no people and no lettering, kind "asakusa-kaminarimon").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1731,10 +1733,59 @@ def _inari_bamboo():
 
 
 
+def _asakusa_kaminarimon():
+    # Asakusa and Senso-ji (w158, 5 Dec 2026): a great temple gate at dusk with a huge red paper lantern hanging in its
+    # opening, red pillars and a dark tiled roof, a five-storey pagoda behind on the left, a tall broadcast tower far off
+    # on the right, rows of small lanterns along a shopping street. Drawn, not a copy of any photo; no people, no
+    # lettering. The gate stays centred; the street lanterns run past both edges.
+    defs = ('<defs><linearGradient id="psAkSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#1b1d45" stop-opacity="0"/><stop offset=".6" stop-color="#36306a"/>'
+            '<stop offset="1" stop-color="#c07052"/></linearGradient>'
+            '<radialGradient id="psAkGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb27a" stop-opacity=".55"/>'
+            '<stop offset="1" stop-color="#ffb27a" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="psAkLan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9e1c1c"/>'
+            '<stop offset=".5" stop-color="#d93a2b"/><stop offset="1" stop-color="#9e1c1c"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="350" fill="url(#psAkSky)"/>'
+    tower = ('<path d="M868 128 L878 -40 L888 128Z" fill="#2c2850"/>'
+             '<rect x="872" y="-6" width="12" height="8" fill="#3a3466"/><rect x="874" y="-30" width="8" height="6" fill="#3a3466"/>'
+             '<path d="M878 -40 V-70" stroke="#2c2850" stroke-width="2"/>')
+    def pagoda(cx, base, s):
+        out = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#2a2147"/>' % (cx - 1.2 * s, base - 70 * s, 2.4 * s, 14 * s)
+        for k in range(5):
+            y = base - k * 12 * s
+            w = (24 - k * 2.8) * s
+            out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#4a1f2a"/>' % (cx - w * .55, y - 9 * s, w * 1.1, 9 * s)
+            out += '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1fZ" fill="#231b3e"/>' % (
+                cx - w - 5 * s, y - 8 * s, cx, y - 11 * s, cx + w + 5 * s, y - 8 * s, cx + w * .8, y - 12 * s, cx, y - 14 * s, cx - w * .8, y - 12 * s)
+        return out
+    pag = pagoda(180, 118, 1.5)
+    city = '<path d="M-600 128 H1800 V200 H-600Z" fill="#241f3c"/>'
+    def street(x0, x1, y):
+        return "".join('<circle cx="%d" cy="%d" r="12" fill="url(#psAkGlow)"/><rect x="%d" y="%d" width="8" height="11" rx="3" fill="#e8553f"/>' % (x, y, x - 4, y - 5)
+                       for x in range(x0, x1, 46))
+    lamps = ('<path d="M-600 150 H1800" stroke="#1a1630" stroke-width="1"/>' + street(-580, 330, 156) + street(680, 1800, 156))
+    gate = ('<rect x="330" y="40" width="340" height="160" fill="#1f1a33"/>'
+            '<rect x="338" y="44" width="22" height="156" fill="#b8282a"/><rect x="640" y="44" width="22" height="156" fill="#b8282a"/>'
+            '<rect x="366" y="52" width="16" height="148" fill="#9c2024"/><rect x="618" y="52" width="16" height="148" fill="#9c2024"/>'
+            '<rect x="330" y="40" width="340" height="12" fill="#b8282a"/>'
+            '<path d="M300 40 Q500 22 700 40 L686 20 Q500 4 314 20Z" fill="#2a2433"/>'
+            '<path d="M314 20 Q500 4 686 20 L660 6 Q500 -10 340 6Z" fill="#3a3344"/>'
+            '<path d="M296 40 H704" stroke="#1a1520" stroke-width="3"/>')
+    glow = '<circle cx="500" cy="122" r="90" fill="url(#psAkGlow)"/>'
+    lantern = ('<path d="M470 64 H530" stroke="#2a2433" stroke-width="4"/>'
+               '<rect x="456" y="66" width="88" height="8" rx="2" fill="#1f1a24"/>'
+               '<path d="M460 74 Q440 122 460 170 H540 Q560 122 540 74Z" fill="url(#psAkLan)"/>'
+               + "".join('<path d="M%d 76 Q%d 122 %d 168" stroke="#7a1414" stroke-width="1.2" fill="none" opacity=".7"/>' % (x, x + (x - 500) * .35, x) for x in (468, 484, 500, 516, 532))
+               + '<rect x="456" y="170" width="88" height="8" rx="2" fill="#1f1a24"/>'
+               + '<rect x="484" y="104" width="32" height="38" rx="3" fill="#1a1316" opacity=".55"/>')
+    return defs + sky + tower + pag + city + lamps + glow + gate + lantern
+
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
