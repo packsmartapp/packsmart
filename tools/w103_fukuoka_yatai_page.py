@@ -454,7 +454,7 @@ GETTING = """<h2 id="getting-there">Getting there by subway</h2>
 <li><strong>From Hakata Station</strong> (Airport Line): Nakasu-Kawabata about 4 minutes, Tenjin about 6, Akasaka (for Nagahama) about 8. The Nanakuma Line from Hakata reaches Kushida Shrine in about 1 minute and Tenjin-minami in about 3.</li>
 <li><strong>From Fukuoka Airport</strong> (Airport Line): Nakasu-Kawabata about 9 minutes, Tenjin about 11, Akasaka about 13.</li>
 <li><strong>Fares:</strong> the subway&rsquo;s 1 Day Pass is 640 yen (child 320); a contactless card is capped at the same 640 yen a day.</li>
-<li><strong>Last trains:</strong> the Airport Line runs until about 0:25, and the last trains from Hakata towards Tenjin and on the Nanakuma Line leave around 0:30 to 0:40. We could not read the last trains back from Tenjin or Nakasu-Kawabata, so check them at the station before a late night.</li>
+<li><strong>Last trains:</strong> the subway timetables show the last trains from Hakata at 0:38 towards the airport and 0:40 towards Tenjin, and around 0:30 on the Nanakuma Line. We could not read the last trains back from Tenjin or Nakasu-Kawabata, so check them at the station before a late night.</li>
 <li><strong>Hopping between areas:</strong> Nakasu-Kawabata and Tenjin are next to each other on the Airport Line.</li>
 </ul>
 <p>Coming from Hakata Station? Its two gates, the subway entrances and the lockers by floor are in our <a href="/blog/hakata-station-guide">Hakata Station guide</a>.</p>

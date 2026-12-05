@@ -576,7 +576,7 @@ SEASONS = """<h2 id="seasons">Weather and crowds</h2>
 <ul>
 <li><strong>Colder than Tokyo:</strong> Hakone Navi gives average temperatures of 7°C in winter at Hakone-Yumoto, and 3 to 4 degrees less at Lake Ashi and Owakudani. Its winter averages: December 3.4°C, January 0.4°C, February 1.7°C, with lows below minus 6. There are snowy days: bring a thick coat, hat and gloves.</li>
 <li><strong>Hakone Ekiden, 2 and 3 January:</strong> the university relay race from Tokyo to Lake Ashi; some roads on the course are closed, so expect bus delays.</li>
-<li><strong>Busy times:</strong> Golden Week (late April to early May), Obon (about 10 to 16 August) and the autumn leaves in November. Leaves along the ropeway turn from late October to mid November.</li>
+<li><strong>Busy times:</strong> Golden Week (late April to early May), Obon (about 10 to 16 August) and the autumn leaves in November.</li>
 <li><strong>Through the year:</strong> 1 January first shrine visits at Hakone Shrine; 5 January the Lake Ashi opening at Moto-Hakone; 3 February Setsubun at Hakone Shrine; hydrangeas along the Tozan Train from around mid June.</li>
 </ul>
 """ + sources(["navi"])

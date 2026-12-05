@@ -337,7 +337,7 @@ DAYTRIPS = ("""<h2 id="day-trips">Day trips from Osaka</h2>
           img=("osaka-box-hiroshima.webp", "Itsukushima Shrine's vermilion halls and five-storey pagoda on Miyajima at low tide", "Photo: Pakutaso")) + """
 
 <h3>Nara</h3>
-<p>Nara is the easiest day trip from Osaka. Nara City's tourism site gives about 40 minutes from Osaka Namba to Kintetsu-Nara on a direct Kintetsu service, and about 50 minutes from Osaka Station to Nara on the direct JR Yamatoji Rapid. Todai-ji and about 1,400 wild deer, according to Visit Nara, are in and around Nara Park. Our <a href="/blog/kyoto-travel-guide">Kyoto travel guide</a> has the Todai-ji opening hours and the deer rules.</p>
+<p>Nara is the easiest day trip from Osaka. Nara City's tourism site gives about 40 minutes from Osaka Namba to Kintetsu-Nara on a direct Kintetsu service, and about 50 minutes from Osaka Station to Nara on the direct JR Yamatoji Rapid. Todai-ji and about 1,700 deer (1,687 in Nara Prefecture's July 2026 count) are in and around Nara Park. Our <a href="/blog/kyoto-travel-guide">Kyoto travel guide</a> has the Todai-ji opening hours and the deer rules.</p>
 """ + exp("klook-osaka-dt-nara", "Guided day tour",
           "Kyoto and Nara highlights from Osaka",
           ["A group bus tour of 10 to 11 hours, with an English or Mandarin guide.",
@@ -350,7 +350,7 @@ DAYTRIPS = ("""<h2 id="day-trips">Day trips from Osaka</h2>
 # ---- 7. sights
 SIGHTS = ("""<h2 id="sights">The main sights in the city</h2>
 <h3>Osaka Castle</h3>
-<p>Toyotomi Hideyoshi began the castle in 1583. The main tower you see today was rebuilt in 1931 and has 8 floors inside, with a view of the city from the top. Osaka Info gives a walk of just under 20 minutes to the keep from JR Osakajokoen Station, over Gokuraku-bashi Bridge, or from Morinomiya Station. Its pages list the museum hours as 9:00 to 17:00 or 18:00 depending on the season, with the last entry 30 minutes before closing, and the castle is closed from 28 December to 1 January. Check the """ + official("https://www.osakacastle.net/", "castle's own site") + """ for your date.</p>
+<p>Toyotomi Hideyoshi began the castle in 1583. The main tower you see today was rebuilt in 1931 and has 8 floors inside, with a view of the city from the top. Osaka Info gives a walk of just under 20 minutes to the keep from JR Osakajokoen Station, over Gokuraku-bashi Bridge, or from Morinomiya Station. Its pages list the museum hours as 9:00 to 18:00 all year since 1 April 2025, with the last entry at 17:30 (the queue can be closed earlier when busy), and the castle is closed from 28 December to 1 January (checked 2 December 2026). Check the """ + official("https://www.osakacastle.net/", "castle's own site") + """ for your date.</p>
 <h3>Dotonbori and Namba</h3>
 <p>Dotonbori is Osaka's best-known dining and entertainment district, with neon signs along the canal, the Glico sign and the giant crab above the Kani Doraku restaurant. JNTO suggests walking it at night. It is in the Minami area, close to Namba.</p>
 <h3>Umeda Sky Building</h3>

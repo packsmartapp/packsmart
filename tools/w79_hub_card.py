@@ -12,8 +12,8 @@ never interrupts the article or pushes down the partner boxes:
     The script removes the card from any article outside the Japan list. The "art" copy is kept for a later trial.
 
 The card previews the hub's look: washi pink with the wave print, a drawn Mount Fuji with a red sun and a sakura
-branch, a few falling petals (still when the reader prefers reduced motion), what the hub holds (4 airports,
-6 stations, 10 offline Pocket Guides, Ask Packy) and a button in our outline style. A click sends the GA4 event
+branch, a few falling petals (still when the reader prefers reduced motion), what the hub holds (the airport, station and
+Pocket Guide counts from tools/pocket_guides.json, Ask Packy) and a button in our outline style. A click sends the GA4 event
 "hub_card" (status = jp or art). It is one link, with no partner links and no prices.
 
 The card sits between <!-- ps-hub-card --> markers and its CSS is one <style id="ps-hubc-css"> block in <head>; both are
@@ -21,9 +21,14 @@ replaced as a whole, so re-running is safe. w69 leaves the card out of the read 
 Run after w77 and w78, before w76 and w72:  python3 tools/w79_hub_card.py
 Stops without writing if an article has neither anchor, or no single </head> line.
 """
-import glob, os, re, sys
+import glob, json, os, re, sys
 
 ROOT = os.getcwd()
+# the chips count the Pocket Guides from the registry, so a new guide updates every card on the next run
+_PG = json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]
+N_AIR = sum(1 for g in _PG if g["type"] == "Airport")
+N_ST = sum(1 for g in _PG if g["type"] == "Station" and g["key"] != "miyajima")  # Miyajima is the island and its ferry piers
+N_PG = len(_PG)
 BLOG = os.path.join(ROOT, "public", "blog")
 JAPAN = {  # the w77 pages
     "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
@@ -92,9 +97,9 @@ def card(kind):
             "onclick=\"try{if(window.gtag)gtag('event','hub_card',{event_category:'navigation',status:'%s',page_path:location.pathname});}catch(e){}\">"
             '<span class="hubc-art" aria-hidden="true">%s%s</span>'
             '<span class="hubc-txt"><small class="hubc-k">%s</small><b class="hubc-t">%s</b><span class="hubc-p">%s</span>'
-            '<span class="hubc-chips"><i>✈️ 4 airports</i><i>🚉 6 stations</i><i>📱 10 offline Pocket Guides</i><i>💬 Ask Packy</i></span>'
+            '<span class="hubc-chips"><i>✈️ %d airports</i><i>🚉 %d stations</i><i>📱 %d offline Pocket Guides</i><i>💬 Ask Packy</i></span>'
             '<span class="hubc-btn">Explore the Japan hub <span aria-hidden="true">→</span></span></span></a></aside>\n'
-            '<!-- /ps-hub-card -->\n') % (kind, kind, ART, FALL, kick, title, text)
+            '<!-- /ps-hub-card -->\n') % (kind, kind, ART, FALL, kick, title, text, N_AIR, N_ST, N_PG)
 
 
 CSS = """<style id="ps-hubc-css">

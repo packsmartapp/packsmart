@@ -463,7 +463,7 @@ BILLS = """<h2 id="bills">Electricity, gas and water</h2>
 <ul>
 <li><strong>What households pay:</strong> 24,544 yen a month for electricity, gas and water for households of two or more (2025, all Japan), 13,333 yen for people living alone, of which electricity 7,337 yen.</li>
 <li><strong>Electricity in Tokyo:</strong> the Retail Price Survey&rsquo;s sample bill for 402 kWh a month was <strong>15,775 yen</strong> in November 2026 (14,340 yen a year earlier).</li>
-<li><strong>Gas:</strong> Tokyo Gas&rsquo;s standard household bill, for 30 m&sup3; a month, is <strong>6,718 yen</strong> for December 2026 meter readings and 6,726 yen for January 2027, after a government subsidy of 4 yen per m&sup3;. On Tokyo Gas&rsquo;s rate for 21 to 80 m&sup3; a month, the basic charge is 1,206 yen a month.</li>
+<li><strong>Gas:</strong> Tokyo Gas&rsquo;s standard household bill, for 30 m&sup3; a month, is <strong>6,718 yen</strong> for December 2026 meter readings and 6,726 yen for January 2027 readings, the January bill after a government subsidy of 4 yen per m&sup3; (6,846 yen without it). On Tokyo Gas&rsquo;s rate for 21 to 80 m&sup3; a month, the basic charge is 1,206 yen a month.</li>
 <li><strong>Water:</strong> in Tokyo&rsquo;s 23 wards, 20 m&sup3; a month cost 2,475 yen for water and 2,068 yen for sewerage in November 2026, the same as a year before. The basic water charge for the pipe most homes have is 860 yen a month before tax; Tokyo waived it for four months in the summers of 2025 and 2026.</li>
 </ul>
 """ + sources(["fies", "rps", "tgas", "water"], "TEPCO&rsquo;s own electricity examples could not be read for this guide, so the electricity figure is the Statistics Bureau&rsquo;s.")

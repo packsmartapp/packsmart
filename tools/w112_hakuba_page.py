@@ -501,7 +501,7 @@ QUICK = """<div class="ps-card" id="quick">
 <h2>Quick answer: Hakuba in winter</h2>
 <ul>
 <li><strong>From Tokyo:</strong> the Hokuriku Shinkansen to <strong>Nagano</strong> (about 1 h 20 on a Kagayaki), then the <strong>Alpico express bus</strong> from Nagano Station East Exit, about 1 h 10 to Happo on the direct runs, <strong>3,500 yen</strong>. The Hakuba Valley Promotion Board: from 2 h 50 in all.</li>
-<li><strong>Booking the bus:</strong> this winter (12 December 2026 to 26 March 2027) there are <strong>reserved</strong> runs (book online from two months ahead) and <strong>non-reserved</strong> runs (same-day tickets only, first come, first served). Last bus from Nagano: <strong>20:30</strong>.</li>
+<li><strong>Booking the bus:</strong> this winter (12 December 2026 to 26 March 2027) there are <strong>reserved</strong> runs (book online from two months ahead) and <strong>non-reserved</strong> runs (same-day tickets only, first come, first served). Last bus from Nagano: <strong>20:30</strong>. Until 11 December 2026 the spring-to-autumn timetable runs instead.</li>
 <li><strong>Direct from Shinjuku:</strong> the highway bus from Busta Shinjuku, about 5 h 13, 6,400 to 7,800 yen; or the Azusa 5 train, Shinjuku 8:00 to Hakuba 11:40.</li>
 <li><strong>Airport buses</strong> from Narita and Haneda: <strong>not confirmed</strong> for 2026/27.</li>
 <li><strong>In the valley:</strong> shuttle buses link the ten resorts, free with the All-Mountain Pass on the days you ski. <strong>No cash</strong> on Line-V.</li>

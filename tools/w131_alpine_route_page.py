@@ -253,7 +253,7 @@ FAQ = [
     ("Is the Kurobe Gorge Railway open again?",
      "Yes. After damage from the 2024 Noto Peninsula Earthquake, the full line from Unazuki to Keyakidaira reopened on 1 October 2026, but you cannot "
      "go beyond Keyakidaira Station and its visitor centre, trains to Keyakidaira have a limited number of places and trains no longer stop at Nekomata. "
-     "The 2026 season ended on 6 December; the 2027 dates had not been announced when we checked."),
+     "The 2026 season ends on 6 December; the 2027 dates had not been announced when we checked."),
 ]
 FAQ_STYLE = ('<details style="margin-bottom:12px;background:#f8f9fa;border-radius:10px;border:1px solid #e9ecef;">\n'
              '  <summary style="padding:16px 20px;font-weight:600;cursor:pointer;color:#0f0f23;font-size:1.05rem;">%s</summary>\n'
@@ -644,7 +644,7 @@ KUROBE = """<h2 id="kurobe-gorge">Add-on: the Kurobe Gorge Railway</h2>
 <ul>
 <li><strong>Reopened after the earthquake:</strong> rockfall in the 2024 Noto Peninsula Earthquake damaged the bridge at Kanetsuri, and in 2024 the trains ran only from Unazuki to Nekomata. In 2026 they ran to Nekomata from 20 April to 30 September, and from the first train on <strong>1 October 2026</strong> the full line from Unazuki to Keyakidaira reopened.</li>
 <li><strong>Still limited:</strong> recovery work goes on, so you cannot go beyond Keyakidaira Station and the Keyakidaira Visitor Center (you can see part of the station square, the view from the roof and the visitor centre). Trains to Keyakidaira have a limited number of places, and since 1 October trains no longer stop at Nekomata. Allow at least 20 minutes at Kanetsuri or Keyakidaira, even if you come straight back.</li>
-<li><strong>2027:</strong> the season dates are not announced yet (the 2026 season ended on 6 December 2026 with a short shuttle to Sasadaira). Seats can be booked from three months ahead until 15:00 the day before; bookings for April to June open on 1 April. Same-day tickets are sold at Unazuki from 7:40.</li>
+<li><strong>2027:</strong> the season dates are not announced yet (the 2026 season ends on 6 December 2026 with a short shuttle to Sasadaira). Seats can be booked from three months ahead until 15:00 the day before; bookings for April to June open on 1 April. Same-day tickets are sold at Unazuki from 7:40.</li>
 <li><strong>Times, for an idea:</strong> in autumn 2026 the first train left Unazuki at 8:17 and reached Keyakidaira at 9:33; the last left at 14:56 and arrived at 16:18. The 2027 timetable may differ.</li>
 <li><strong>On board:</strong> &ldquo;There are no toilet facilities on the train&rdquo;. Coin lockers at Unazuki and Keyakidaira (up to 80 &times; 35 &times; 48 cm); bigger bags can be left at Unazuki, Kanetsuri or Keyakidaira stations for a fee.</li>
 <li><strong>Getting there:</strong> Toyama Chihou Railway says &ldquo;about 90 minutes to Unazuki-Onsen Station and a 10 minute walk after that&rdquo;; the gorge railway asks you to allow at least 20 minutes for that change. Or take the Hokuriku Shinkansen to Kurobe-Unazukionsen (about 35 minutes from Kanazawa) and change to Toyama Chihou Railway at Shin-Kurobe.</li>

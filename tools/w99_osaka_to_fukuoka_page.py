@@ -474,7 +474,7 @@ TRAINS = """<h2 id="trains">The trains: Nozomi, Mizuho, Sakura, Hikari, Kodama</
 </tbody></table></div>
 <ul>
 <li><strong>Stops:</strong> JNTO says the Nozomi &ldquo;stops at fewer stations&rdquo;. Every Nozomi, Mizuho and Sakura in the Shin-Osaka to Hakata examples stops at Hiroshima and Kokura; check where a Kodama ends before you board.</li>
-<li><strong>Busy periods:</strong> &ldquo;All seats on Nozomi trains on the Tokaido and Sanyo Shinkansen are reserved seats during the major peak periods&rdquo; (JR Central). JR Kyushu&rsquo;s timetable marks some Nozomi from Hakata as all-reserved on stated peak days, for example 25 December to 5 January.</li>
+<li><strong>Busy periods:</strong> &ldquo;All seats on Nozomi trains on the Tokaido and Sanyo Shinkansen are reserved seats during the major peak periods&rdquo; (JR Central). JR Kyushu&rsquo;s timetable marks some Nozomi from Hakata as all-reserved on stated peak days. This winter every seat on every Nozomi is reserved from 25 December 2026 to 5 January 2027 and from 9 to 11 January 2027 (JR Central and JR West, checked 1 December 2026).</li>
 <li><strong>Tickets:</strong> JR West says you need a limited express ticket (reserved or non-reserved) in addition to the basic fare ticket. You can book Sanyo Shinkansen seats online with JR West from one month before, from 10:00 Japan time.</li>
 <li><strong>The fare:</strong> the regular fare from Shin-Osaka to Hakata was not on the official pages we could read. Check it at a JR ticket machine or in JR West&rsquo;s online ticket search before you buy, and compare the tickets below.</li>
 </ul>

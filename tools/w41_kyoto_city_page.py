@@ -290,13 +290,13 @@ DAYTRIPS = ("""<h2 id="day-trips">Day trips from Kyoto</h2>
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Place</th><th>From Kyoto Station</th><th>Good to know</th></tr></thead>
 <tbody>
-<tr><td><strong>Nara</strong></td><td data-label="From Kyoto Station">JR Rapid to JR Nara Station, about 41 minutes. Kintetsu Limited Express to Kintetsu-Nara, about 34 minutes.</td><td data-label="Good to know">Todai-ji and the deer in Nara Park. Take the Rapid, not the local train, which is about 25 minutes slower.</td></tr>
+<tr><td><strong>Nara</strong></td><td data-label="From Kyoto Station">JR Rapid to JR Nara Station, about 45 minutes. Kintetsu Limited Express to Kintetsu-Nara, about 35 minutes.</td><td data-label="Good to know">Todai-ji and the deer in Nara Park. Take the Rapid, not the local train, which is about 25 minutes slower.</td></tr>
 <tr><td><strong>Amanohashidate</strong></td><td data-label="From Kyoto Station">Hashidate Limited Express, about 2 to 2.5 hours. An express bus from Kyoto Station takes about 2 hours.</td><td data-label="Good to know">A pine-covered sandbar and one of Japan's three scenic views. The limited express has reserved seats, so check the timetable and booking rules.</td></tr>
 <tr><td><strong>Ine Funaya</strong></td><td data-label="From Kyoto Station">Train to Amanohashidate, then a local bus of about 60 minutes, roughly once an hour.</td><td data-label="Good to know">A fishing village of boat houses built at the water's edge. Remote: reached only by bus or car.</td></tr>
 </tbody></table></div>
 
 <h3>Nara: Todai-ji and the deer</h3>
-<p>Nara is about 35 to 45 minutes from Kyoto, depending on the train. JR Nara and Kintetsu-Nara are different stations, and Visit Nara gives a 22-minute walk from Kintetsu-Nara to Todai-ji. The Great Buddha Hall opens 8:00 to 17:00 from November to March, and 7:30 to 17:30 from April to October, with an entrance fee. Todai-ji's own site calls it the largest wooden building in the world. Visit Nara says about 1,400 wild deer live around Nara Park. They are protected as natural monuments, and the special deer crackers (shika senbei) sold in the park are the only food you may give them. If you have no food, show your empty hands and they usually leave you alone. Read the """ + official("https://www.visitnara.jp/venues/S01487/", "official Nara deer page") + """ before you go.</p>
+<p>Nara is about 35 to 45 minutes from Kyoto, depending on the train. JR Nara and Kintetsu-Nara are different stations, and Visit Nara gives a 22-minute walk from Kintetsu-Nara to Todai-ji. The Great Buddha Hall opens 8:00 to 17:00 from November to March, and 7:30 to 17:30 from April to October, with an entrance fee. Todai-ji's own site calls it the largest wooden building in the world. Nara Prefecture counted 1,687 deer around Nara Park in July 2026. They are protected as natural monuments, and the special deer crackers (shika senbei) sold in the park are the only food you may give them. If you have no food, show your empty hands and they usually leave you alone. Read the """ + official("https://www.visitnara.jp/venues/S01487/", "official Nara deer page") + """ before you go.</p>
 """ + gyg("gyg-kyoto-nara-bus", "Nara, Fushimi Inari and Arashiyama day tours",
           "Bus tours that start in Kyoto or Osaka and end in either.", ["851858", "179654"], "packsmart-kyoto-nara") +
        exp("klook-kyoto-dt-nara", "Guided day tour", "Nara and Kyoto highlights",
@@ -337,7 +337,7 @@ SIGHTS = ("""<h2 id="sights">The main sights in the city</h2>
 <h3>Ginkaku-ji (the Silver Pavilion)</h3>
 <p>Hours are 8:30 to 17:00 from 1 March to 30 November, and 9:00 to 16:30 from 1 December to the end of February. Normally only the gardens can be visited, not the buildings.</p>
 <h3>Nijo Castle</h3>
-<p>The castle grounds open at 8:45, with last entry at 16:00 and closing at 17:00. Ninomaru Palace admits visitors until 16:10. The castle is closed 29 to 31 December. Ninomaru Palace is also closed every Tuesday in December, from 26 to 28 December, and from 1 to 3 January. On Sunday 6 December 2026, a commemorative event marks 400 years since the Imperial visit of 1626, and last admission is brought forward to 12:00 for the grounds and 12:10 for Ninomaru Palace. See the """ + official("https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en", "castle's hours page") + """.</p>
+<p>The castle grounds open at 8:45, with last entry at 16:00 and closing at 17:00. Ninomaru Palace admits visitors until 16:10. The castle is closed 29 to 31 December. Ninomaru Palace is also closed every Tuesday in January, July, August and December (the next day if the Tuesday is a public holiday), from 26 to 28 December, and from 1 to 3 January. On Sunday 6 December 2026, a commemorative event marks 400 years since the Imperial visit of 1626, and last admission is brought forward to 12:00 for the grounds and 12:10 for Ninomaru Palace. See the """ + official("https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en", "castle's hours page") + """.</p>
 <h3>Arashiyama</h3>
 <p>Arashiyama is the western district known for the bamboo grove, Tenryu-ji and the Togetsukyo Bridge. From Kyoto Station it is about 11 minutes by Rapid on the JR Sagano Line. Kyoto City's visitor guidelines include a request to protect the bamboo, and Kyoto's tourism site lists Arashiyama among the busy areas where you should not block the road.</p>
 <h3>Nishiki Market</h3>
@@ -382,7 +382,7 @@ AROUND = """<h2 id="getting-around">Getting to and around Kyoto</h2>
 # ---- FAQ
 FAQ = [
     ("How do I get from Kyoto to Nara?",
-     "Visit Nara gives about 41 minutes by JR Rapid from Kyoto Station to JR Nara Station, and about 34 minutes by Kintetsu Limited Express to Kintetsu-Nara. The Kintetsu train needs a limited express ticket. Make sure you take the Rapid, because JNTO says the local train takes about 25 minutes longer."),
+     "Visit Nara gives about 45 minutes by JR Rapid from Kyoto Station to JR Nara Station, and about 35 minutes by Kintetsu Limited Express to Kintetsu-Nara. The Kintetsu train needs a limited express ticket. Make sure you take the Rapid, because JNTO says the local train takes about 25 minutes longer."),
     ("How long does it take to reach Amanohashidate and Ine from Kyoto?",
      "JNTO gives about 2 to 2.5 hours by Hashidate Limited Express from Kyoto Station to Amanohashidate Station. A bus from Amanohashidate Station to Ine takes about 60 minutes and runs roughly once an hour. Day tours from Kyoto run about 10 hours in total."),
     ("What time does Fushimi Inari close?",

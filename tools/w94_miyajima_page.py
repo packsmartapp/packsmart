@@ -854,7 +854,7 @@ share = re.sub(r"media=[^&\"']*", "media=" + quote(SITE + "/og-default.png", saf
 share = re.sub(r"description=[^\"']*", "description=" + enc_title, share)
 
 BODY = "\n\n".join([
-    '<p style="font-size:0.85rem;color:#666;margin:0 0 0.6rem;">Published November 30, 2026 · Last updated November 2026 · Facts checked 30 Nov 2026</p>',
+    '<p style="font-size:0.85rem;color:#666;margin:0 0 0.6rem;">Published November 30, 2026 · Last updated December 2026 · Facts checked 5 Dec 2026</p>',
     AFFILIATE_P,
     share,
     PRINT_CSS,
