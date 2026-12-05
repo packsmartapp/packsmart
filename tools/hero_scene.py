@@ -61,7 +61,9 @@ gas lamps on the canal walk and their reflections, small floating candle lantern
 "otaru-canal").
 Hakodate (w160, 5 Dec 2026): the night view from Mt Hakodate in winter, the city's lights on the hourglass neck of
 land between two dark bays, the mainland's lights on the far shore, stars, the snowy slope and bare trees in front, no
-people, kind "hakodate-night").
+people, kind "hakodate-night"). Okinawa (w161, 5 Dec 2026: a shisa on the ridge of a red-tiled roof with white mortar lines
+above a turquoise sea in the late afternoon, reef shallows, low islands on the horizon, a low sun, white sand, a stone
+wall with hibiscus in front, no people, kind "okinawa-shisa").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1896,10 +1898,70 @@ def _hakodate_night():
     return defs + sky + stars + hills + sea + land + glow + streets + lights + shore + refl + slope + trees
 
 
+def _okinawa_shisa():
+    # Okinawa (w161, 5 Dec 2026): a shisa lion-dog on the ridge of a red-tiled roof with white mortar lines, looking out
+    # over a turquoise sea in the late afternoon: pale shallows over the reef, deeper blue beyond, low islands on the
+    # horizon, a low sun, white sand, a stone wall and hibiscus in front. Drawn, not a copy of any photo; no people, no
+    # lettering. Sea, sand and islands repeat past both edges.
+    defs = ('<defs><linearGradient id="psOkSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="96">'
+            '<stop offset="0" stop-color="#2a6fb0" stop-opacity="0"/><stop offset=".55" stop-color="#5aa6d8"/>'
+            '<stop offset="1" stop-color="#ffe2a8"/></linearGradient>'
+            '<linearGradient id="psOkSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6fa8"/>'
+            '<stop offset=".5" stop-color="#1aa3b8"/><stop offset="1" stop-color="#5fe0d0"/></linearGradient>'
+            '<radialGradient id="psOkSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/>'
+            '<stop offset=".35" stop-color="#ffe6a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="250" fill="url(#psOkSky)"/>'
+    sun = '<circle cx="250" cy="70" r="70" fill="url(#psOkSun)"/><circle cx="250" cy="70" r="13" fill="#fff8e4"/>'
+    clouds = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#ffffff" opacity=".55"/>' % c for c in (
+        (-300, 20, 70, 9), (-240, 14, 40, 8), (520, 10, 80, 10), (580, 4, 46, 9), (900, 30, 60, 8), (1400, 16, 70, 9)))
+    isles = ('<path d="M-380 92 Q-330 78 -270 86 Q-230 80 -200 92Z" fill="#3f7f8f"/>'
+             '<path d="M420 92 Q470 74 530 84 Q570 76 620 92Z" fill="#3f7f8f"/>'
+             '<path d="M640 92 Q670 84 700 92Z" fill="#4f8f9c"/>'
+             '<path d="M1250 92 Q1310 76 1380 88 Q1420 82 1450 92Z" fill="#3f7f8f"/>')
+    sea = '<rect x="-600" y="92" width="2400" height="82" fill="url(#psOkSea)"/>'
+    glint = "".join('<rect x="%d" y="%d" width="%d" height="1.6" rx=".8" fill="#fff6d8" opacity=".7"/>' % g for g in (
+        (236, 96, 28), (226, 101, 46), (240, 107, 22), (214, 113, 60), (244, 120, 30)))
+    waves = "".join('<path d="M%d %d q10 -3 20 0 t20 0" stroke="#e8fffb" stroke-width="1.2" fill="none" opacity=".55"/>' % w
+                    for w in ((-420, 140), (-120, 150), (60, 132), (340, 146), (520, 136), (700, 152), (1020, 140), (1300, 150)))
+    reef = '<path d="M-600 160 Q-300 150 0 158 Q300 150 600 160 Q900 150 1200 158 Q1500 150 1800 160 V176 H-600Z" fill="#8ff0e0" opacity=".7"/>'
+    sand = ('<path d="M-600 172 Q-200 164 200 172 Q600 180 1000 170 Q1400 164 1800 172 V214 H-600Z" fill="#fbf1d8"/>'
+            '<path d="M-600 172 Q-200 164 200 172 Q600 180 1000 170 Q1400 164 1800 172" stroke="#ffffff" stroke-width="2.2" fill="none"/>')
+    # stone wall in the front left, hibiscus over it
+    wall = '<path d="M-600 186 H330 V214 H-600Z" fill="#c9b48e"/><path d="M-600 230 H330 V186 H-600Z" fill="#c9b48e"/>' + "".join(
+        '<rect x="%d" y="%d" width="%d" height="9" rx="2" fill="%s"/>' % (x, y, w, "#d8c59e" if (x // 40) % 2 else "#bba57d")
+        for y in (188, 199) for x, w in ((-600 + i * 46 + (20 if y > 190 else 0), 42) for i in range(20)) if x < 320)
+    leaves = "".join('<ellipse cx="%d" cy="%d" rx="13" ry="6" transform="rotate(%d %d %d)" fill="%s"/>' % (x, y, a, x, y, c)
+                     for x, y, a, c in ((40, 180, -25, "#2f7a3e"), (70, 176, 20, "#3a8f49"), (110, 182, -10, "#2f7a3e"),
+                                        (150, 178, 30, "#3a8f49"), (190, 183, -30, "#2f7a3e"), (-40, 180, 15, "#3a8f49"),
+                                        (230, 181, 10, "#3a8f49"), (270, 184, -20, "#2f7a3e")))
+    def flower(x, y):
+        pet = "".join('<ellipse cx="%d" cy="%d" rx="7" ry="4.5" transform="rotate(%d %d %d)" fill="#e8324a"/>' % (
+            x + dx, y + dy, a, x + dx, y + dy) for dx, dy, a in ((0, -6, 90), (6, -2, 18), (4, 5, -54), (-4, 5, 54), (-6, -2, -18)))
+        return pet + '<circle cx="%d" cy="%d" r="2.4" fill="#ffd23a"/>' % (x, y)
+    flowers = flower(60, 172) + flower(132, 175) + flower(206, 174) + flower(-10, 173)
+    # red-tiled roof in the front right, the shisa on its ridge
+    roof = ('<path d="M690 214 L770 158 H1060 L1140 214 V232 H690Z" fill="#c8452e"/>'
+            + "".join('<path d="M%d 158 L%d 214" stroke="#f4efe6" stroke-width="2.4"/>' % (770 + i * 24, 690 + i * 37.5) for i in range(1, 13))
+            + '<path d="M760 158 H1070" stroke="#f4efe6" stroke-width="7" stroke-linecap="round"/>'
+            + '<path d="M760 158 H1070" stroke="#c8452e" stroke-width="2"/>')
+    shisa = ('<g transform="translate(905 156)">'
+             '<path d="M-26 0 V-30 Q-26 -40 -16 -42 L4 -42 Q16 -40 18 -28 L22 0Z" fill="#b86a3a"/>'       # body
+             '<path d="M-30 -36 Q-40 -60 -22 -70 Q-4 -80 12 -70 Q26 -60 18 -38 Q0 -30 -30 -36Z" fill="#c97a46"/>'  # head
+             '<path d="M-34 -50 Q-46 -64 -34 -78 Q-20 -90 0 -86 Q22 -88 30 -72 Q38 -58 24 -46" stroke="#8e4a22" stroke-width="6" fill="none" stroke-linecap="round"/>'  # mane
+             '<circle cx="-16" cy="-58" r="4.5" fill="#fff6e6"/><circle cx="-15" cy="-58" r="2.2" fill="#2a1a10"/>'
+             '<circle cx="4" cy="-58" r="4.5" fill="#fff6e6"/><circle cx="5" cy="-58" r="2.2" fill="#2a1a10"/>'
+             '<path d="M-20 -44 Q-6 -36 10 -44 Q-6 -40 -20 -44Z" fill="#7a2c18"/>'
+             '<path d="M-17 -44 v4 M-11 -42 v4 M1 -42 v4 M7 -44 v4" stroke="#fff6e6" stroke-width="1.6"/>'
+             '<path d="M18 -20 Q34 -26 30 -42 Q40 -34 34 -18Z" fill="#8e4a22"/>'                         # tail
+             '<rect x="-30" y="-2" width="56" height="5" rx="2" fill="#7a5a3e"/></g>')
+    return (defs + sky + clouds + sun + isles + sea + glint + waves + reef + sand
+            + '<g transform="translate(0 -16)">' + roof + shisa + wall + leaves + flowers + '</g>')
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
