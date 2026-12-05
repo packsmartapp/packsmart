@@ -46,7 +46,10 @@ STATION_EXTRAS = {# Asakusa and Senso-ji (w158, 5 Dec 2026): the Ginza Line from
                                              "Sapporo Snow Festival 2027", "When is the Sapporo Snow Festival 2027?"),
                                             # Otaru day trip (w159, 5 Dec 2026): the Rapid Airport from Sapporo, after the Snow Festival
                                             ("otaru", "小樽", "From Sapporo, about 35 min by train", "otaru-day-trip",
-                                             "Otaru day trip", "What time is the last train from Otaru back to Sapporo?")],
+                                             "Otaru day trip", "What time is the last train from Otaru back to Sapporo?"),
+                                            # Hakodate (w160, 5 Dec 2026): the Hokuto from Sapporo, after Otaru
+                                            ("hakodate", "函館", "From Sapporo, about 3 h 30 min by train", "hakodate-guide",
+                                             "Hakodate travel guide", "Can I go up Mt Hakodate in winter?")],
                   # Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo Station, so right after the Tokyo Station card
                   "tokyo-station-guide": [("kamakura", "鎌倉", "From Tokyo, about 1 h by JR", "kamakura-day-trip",
                                            "Kamakura day trip", "How do I get from Tokyo to Kamakura?"),
@@ -969,6 +972,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  "nikko": {"name": "Nikko day trip", "blurb": "Toshogu, Rinnoji and the Shinkyo bridge about two hours from Tokyo: the Tobu and JR times there and back, the passes, the loop bus and the winter hours.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "東照宮</span> · TOSHOGU", "note": "Trains, passes<br>Winter hours", "ask": "Nikko"},
                  # Sapporo Snow Festival (w154, 5 Dec 2026)
+                 # Hakodate (w160, 5 Dec 2026)
+                 "hakodate": {"name": "Hakodate travel guide", "blurb": "Hakodate this winter and spring: the trains from Sapporo and Tokyo and the last ones out, Mt Hakodate by ropeway, Christmas Fantasy, Winter Lights, Goryokaku and the Morning Market.",
+                              "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "函館</span> · HAKODATE", "note": "Trains, ropeway<br>Winter", "ask": "Hakodate"},
                  # Otaru day trip (w159, 5 Dec 2026)
                  "otaru": {"name": "Otaru day trip", "blurb": "The port town 35 minutes from Sapporo: the trains and the last train back, the canal's gas lamps, the cruise in winter, the Snow Light Path 2027, Tenguyama and Yoichi.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "運河</span> · CANAL", "note": "Trains, canal<br>Winter", "ask": "Otaru"},

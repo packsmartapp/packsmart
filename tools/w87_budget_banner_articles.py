@@ -60,6 +60,7 @@ JAPAN = {  # the w77 pages
     "fushimi-inari-arashiyama",   # 5 Dec 2026 (w157)
     "asakusa-senso-ji",   # 5 Dec 2026 (w158)
     "otaru-day-trip",   # 5 Dec 2026 (w159)
+    "hakodate-guide",   # 5 Dec 2026 (w160)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
 }
 BLOCK = re.compile(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->\n", re.S)

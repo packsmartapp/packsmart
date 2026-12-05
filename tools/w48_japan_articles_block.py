@@ -206,6 +206,9 @@ ARTICLES = {
     # before the example day
     "arima-onsen": ("arima", ["osaka", "kyoto"], "Going to Arima Onsen? Get the guides on your phone.", SUB_NEXT,
                     "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w160): Hakodate, by the Hokuto from Sapporo or the Shinkansen from Tokyo; the card sits before the two days
+    "hakodate-guide": ("hakodate", ["sapporo", "tokyo"], "Going to Hakodate? Get the guides on your phone.", SUB_NEXT,
+                       "before", '<h2 id="two-days">'),
     # 5 Dec 2026 (w159): Otaru from Sapporo, or straight from New Chitose Airport; the card sits before the example day
     "otaru-day-trip": ("otaru", ["sapporo", "new-chitose"], "Going to Otaru? Get the guides on your phone.", SUB_NEXT,
                        "before", '<h2 id="example-day">'),
