@@ -128,7 +128,7 @@ FAQ = [
      "You do not need one, but it saves buying a ticket for every ride. ICOCA is the local card from JR West, and Osaka Metro says it sells ICOCA at its pink ticket machines, with a 500 yen refundable deposit. "
      "Card types and sales points change, so check before you buy."),
     ("Does the Japan Rail Pass work on every Shinkansen from Shin-Osaka?",
-     "No. According to JR West's FAQ, the Japan Rail Pass is not valid on Nozomi and Mizuho trains. Check your pass and the train name before you board."),
+     "Not the Nozomi or Mizuho on its own. JR West's FAQ says the Japan Rail Pass is not valid on Nozomi and Mizuho trains, but a pass holder may ride one after buying an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding, one for each ride (JAPAN RAIL PASS official site, checked 5 December 2026). Otherwise take a Hikari, Sakura or Kodama, which the pass covers."),
     ("How do I get from Osaka to Kansai Airport?",
      "From Shin-Osaka, the Haruka limited express takes about 50 minutes. From Osaka Station, the Kansai Airport Rapid takes about 65 minutes, and the airport limousine bus from Osaka Station (Umeda) takes about 60 minutes (1,800 yen one way, according to the bus company). "
      "Our Kansai Airport guide has the details. Fares and times change, so check the operator."),
@@ -412,8 +412,8 @@ FINDER_DATA = {
             "T1": "Travel Service Center SHIN-OSAKA is on the 3rd floor concourse, outside the central gate for the Shinkansen lines (8 am to 10 pm daily). It gives tourist and railway information, and exchanges and sells rail passes for overseas visitors.",
             "T2": "Tourist Information OSAKA is on the 1st floor in front of the JR Central Gate (7 am to 10 pm daily). Staff speak English, Chinese and Korean. Hankyu Tourist Center Osaka-Umeda is on the 1st floor of Hankyu's station (English, Chinese, Korean and Japanese, free Wi-Fi)."}],
         ["tickets", "Tickets and passes", {
-            "T1": "Shinkansen platforms are 20 to 27. Reserved tickets can be collected at machines and ticket offices with the 5489 Service sign. For rail pass exchange, JR West lists Shin-Osaka Station (6 am to 10 pm) and Travel Service Center SHIN-OSAKA (8 am to 10 pm). The Japan Rail Pass is not valid on Nozomi and Mizuho.",
-            "T2": "Reserved tickets can be collected at machines and ticket offices with the 5489 Service sign. For rail pass exchange, JR West lists Osaka Station (6 am to 10 pm). The Japan Rail Pass is not valid on Nozomi and Mizuho trains."}],
+            "T1": "Shinkansen platforms are 20 to 27. Reserved tickets can be collected at machines and ticket offices with the 5489 Service sign. For rail pass exchange, JR West lists Shin-Osaka Station (6 am to 10 pm) and Travel Service Center SHIN-OSAKA (8 am to 10 pm). On a Japan Rail Pass, a Nozomi or Mizuho needs an extra NOZOMI MIZUHO Ticket, bought before boarding.",
+            "T2": "Reserved tickets can be collected at machines and ticket offices with the 5489 Service sign. For rail pass exchange, JR West lists Osaka Station (6 am to 10 pm). On a Japan Rail Pass, a Nozomi or Mizuho needs an extra NOZOMI MIZUHO Ticket, bought before boarding."}],
         ["help", "Wheelchair, lifts and help", {
             "T1": "Ask station staff, or the Travel Service Center on the 3rd floor concourse. JR West's map marks lifts, and says you can go from the Shinkansen concourse to platform 20 by lift. In an emergency, call 119.",
             "T2": "Ask station staff, or Tourist Information OSAKA in front of the Central Gate. JR West's map marks lifts, a barrier-free route and wheelchair-accessible toilets at Osaka Station. In an emergency, call 119."}],
@@ -746,7 +746,7 @@ SHINKANSEN = """<h2 id="shinkansen">Shin-Osaka: the bullet train station</h2>
 <li><strong>Two sets of ticket gates.</strong> JR West's map shows a Shinkansen concourse and a separate local-line concourse, with their own ticket gates and a transfer ticket gate between them. If you change from a local train to the Shinkansen, use the transfer gate.</li>
 <li><strong>Lift to platform 20.</strong> JR West says you can go from the Shinkansen concourse to the platform for track 20 by lift.</li>
 <li><strong>Tourist information and rail passes.</strong> The Travel Service Center SHIN-OSAKA is on the 3rd floor concourse, outside the central gate for the Shinkansen lines (8 am to 10 pm daily). JR West lists tourist and railway information and the exchange and sale of rail passes for overseas visitors.</li>
-<li><strong>Japan Rail Pass.</strong> According to JR West's FAQ, the Japan Rail Pass is not valid on Nozomi and Mizuho trains. Check the train name on your ticket.</li>
+<li><strong>Japan Rail Pass.</strong> Not valid on Nozomi and Mizuho trains on their own (JR West's FAQ). Pass holders can buy an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding, one for each ride, at a reserved-seat ticket machine or a JR ticket office (JAPAN RAIL PASS official site, checked 5 December 2026), or take a Hikari, Sakura or Kodama.</li>
 <li><strong>Collecting a reserved ticket.</strong> JR West says reserved tickets can be collected at machines and ticket offices that show the 5489 Service sign.</li>
 <li><strong>Buses to Osaka (Itami) Airport.</strong> JR West's map marks the bus stop. Itami is for domestic flights only.</li>
 </ul>
@@ -894,7 +894,7 @@ LEAVING = """<h2 id="leaving">Leaving Osaka by train</h2>
 <li><strong>To Kyoto.</strong> The JR Kyoto Line serves Osaka Station, and the Shinkansen to Kyoto leave from Shin-Osaka.</li>
 <li><strong>Allow time for the stations themselves.</strong> Umeda and Shin-Osaka are big. We did not find official walking times between gates, so we give none: add a buffer, especially with luggage.</li>
 <li><strong>Last trains.</strong> We did not confirm last-train times, so check the timetable for your route before a late evening journey.</li>
-<li><strong>Taking a Shinkansen?</strong> Check your platform on the departure board, and your train name against your pass. The Japan Rail Pass is not valid on Nozomi and Mizuho.</li>
+<li><strong>Taking a Shinkansen?</strong> Check your platform on the departure board, and your train name against your pass. On a Japan Rail Pass, a Nozomi or Mizuho needs an extra NOZOMI MIZUHO Ticket, bought before you board.</li>
 </ul>"""
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
@@ -1669,7 +1669,7 @@ POCKET_HTML = """<!DOCTYPE html>
     ['Ticket gate','Use the Shinkansen ticket gate. If you came by a local train, use the transfer gate between the local-line and Shinkansen concourses.'],
     ['Bags','Coin lockers and baggage rooms are marked on the station map. Crosta Shin-Osaka on 1F keeps bags (9 am to 8 pm).'],
     ['Toilets and lifts','Toilets are on the Shinkansen concourse, by the waiting room. A lift goes from the concourse to platform 20.'],
-    ['Go to your platform','Check the display for your train, and your ticket for your car and seat. The Japan Rail Pass is not valid on Nozomi or Mizuho.']];
+    ['Go to your platform','Check the display for your train, and your ticket for your car and seat. On a Japan Rail Pass, a Nozomi or Mizuho needs an extra NOZOMI MIZUHO Ticket, bought before you board.']];
   function renderDep(){ renderSteps($('depSteps'),DEP,doneD); }
   renderSteps($('arrSteps'),ARR,doneA); renderDep();
   $('arrReset').addEventListener('click',function(){ doneA.length=0; renderSteps($('arrSteps'),ARR,doneA); syncReset(); });
@@ -1690,7 +1690,7 @@ POCKET_HTML = """<!DOCTYPE html>
   function passHTML(){
     return '<ul class="pl"><li><b>Reserved ticket:</b> collect it at machines and ticket offices that show the 5489 Service sign.</li>'
       +'<li><b>Rail pass exchange:</b> JR West lists Shin-Osaka Station 6 am to 10 pm, Travel Service Center SHIN-OSAKA 8 am to 10 pm (3rd floor concourse), and Osaka Station 6 am to 10 pm.</li>'
-      +'<li><b>Japan Rail Pass:</b> not valid on Nozomi and Mizuho trains. Check the train name.</li></ul>'
+      +'<li><b>Japan Rail Pass:</b> not valid on Nozomi and Mizuho on their own. Buy a NOZOMI MIZUHO Ticket before boarding, at a reserved-seat ticket machine or a JR ticket office (JAPAN RAIL PASS official site, checked 5 December 2026), or take a Hikari, Sakura or Kodama.</li></ul>'
       +'<p class="sm">Hours change. Confirm with JR West.</p>'
       +'<p class="sm">You can also book online (partner link): <a href="https://klook.tpo.lu/C5ZXAVkJ" target="_blank" rel="sponsored nofollow noopener">Shinkansen tickets from Osaka to Tokyo</a>.</p>';
   }

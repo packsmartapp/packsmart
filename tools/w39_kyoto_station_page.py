@@ -136,7 +136,7 @@ FAQ = [
      "The Haruka limited express takes about 75 minutes. The airport limousine bus (KATE) leaves from stop H2 at the Hachijo Exit, takes about 1 hour 25 to 1 hour 30 minutes to Terminal 1, and costs 2,800 yen one way according to the bus company. "
      "Our Kansai Airport guide has the details. Fares and times change, so check the operator."),
     ("Does the Japan Rail Pass work on every Shinkansen from Kyoto?",
-     "No. Kyoto City's tourism site says the Japan Rail Pass cannot be used on the Nozomi Shinkansen. Check the train name on your ticket and your pass before you board."),
+     "Not the Nozomi on its own. Kyoto City's tourism site says the Japan Rail Pass cannot be used on the Nozomi Shinkansen, but a pass holder may ride one after buying an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding, one for each ride (JAPAN RAIL PASS official site, checked 5 December 2026). Otherwise take a Hikari or Kodama, which the pass covers."),
 ]
 def faq_html():
     out = ['<h2 id="faq">Frequently Asked Questions</h2>']
@@ -415,7 +415,7 @@ FINDER_DATA = {
             "T2": "The main tourist counters are on the Central side. From the Hachijo side, walk through the station by the north-south passage on the 2nd floor to Kyo-Navi (8:30 am to 7 pm). For luggage, the Hachijo Gate Delivery Service is on 1F. Or ask station staff."}],
         ["tickets", "Tickets and passes", {
             "T1": "The Subway & Bus 1-Day Pass (1,100 yen adult, 550 yen child) is sold at Kyo-Navi and at the Bus Information Office, and in vending machines at bus stops and subway stations (Kyoto City). The pass works only on the day you first use it.",
-            "T2": "JNTO says the Shinkansen Hachijo entrance is the most convenient for the Shinkansen. JR West's map marks ticket vending machines, a Midori-no-madoguchi ticket office, rail pass collection and purchase, and fare adjustment. The Japan Rail Pass cannot be used on Nozomi."}],
+            "T2": "JNTO says the Shinkansen Hachijo entrance is the most convenient for the Shinkansen. JR West's map marks ticket vending machines, a Midori-no-madoguchi ticket office, rail pass collection and purchase, and fare adjustment. On a Japan Rail Pass, a Nozomi needs an extra NOZOMI MIZUHO Ticket, bought before boarding."}],
         ["help", "Wheelchair, lifts and help", {
             "T1": "Ask station staff, or Kyo-Navi on the 2nd floor. JR West's map marks lifts, escalators and wheelchair-accessible toilets. For the subway with large luggage, or if you are an older traveller, Kyoto City suggests the Underground East Exit route. In an emergency, call 119.",
             "T2": "Ask station staff. JR West's map marks lifts, escalators and wheelchair-accessible toilets. In an emergency, call 119."}],
@@ -741,7 +741,7 @@ SHINKANSEN = """<h2 id="shinkansen">Bullet trains at Kyoto Station</h2>
 <ul>
 <li><strong>Which exit.</strong> JNTO says the Shinkansen Hachijo entrance, on the south side, is the most convenient for the Shinkansen. The station map names Shinkansen gates that include the Central Gate, the Hachijo Gate and transfer gates to the local lines.</li>
 <li><strong>Changing to a local JR train.</strong> Kyoto City's tourism site says the Shinkansen Central Transfer exit serves all local JR lines, with escalators, lifts and a multipurpose restroom just outside it, and the Nara Line platforms 8 to 10 are immediately to the right. It recommends the East Transfer exit for the Kyoto Line, Kosei Line and Nara Line.</li>
-<li><strong>Japan Rail Pass.</strong> Kyoto City's tourism site says the Japan Rail Pass cannot be used on the Nozomi. Check the train name on your ticket.</li>
+<li><strong>Japan Rail Pass.</strong> Not valid on the Nozomi on its own (Kyoto City's tourism site). Pass holders can buy an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding, one for each ride, at a reserved-seat ticket machine or a JR ticket office (JAPAN RAIL PASS official site, checked 5 December 2026), or take a Hikari or Kodama.</li>
 <li><strong>Tickets.</strong> JR West's station map marks ticket vending machines, a Midori-no-madoguchi ticket office, and rail pass collection and purchase.</li>
 </ul>
 """ + JB_SHINKANSEN + """
@@ -886,7 +886,7 @@ LEAVING = """<h2 id="leaving">Leaving Kyoto by train or bus</h2>
 <li><strong>To Tokyo.</strong> The fastest Shinkansen take about 130 minutes (JR Central).</li>
 <li><strong>Allow time for the station itself.</strong> Kyoto Station is big, and the Sagano Line platforms for Arashiyama are far from the others. We did not find official walking times between gates, so we give none: add a buffer, especially with luggage.</li>
 <li><strong>Last trains.</strong> We did not confirm last-train times, so check the timetable for your route before a late evening journey.</li>
-<li><strong>Taking a Shinkansen?</strong> Check your platform on the departure board, and your train name against your pass. The Japan Rail Pass is not valid on Nozomi and Mizuho.</li>
+<li><strong>Taking a Shinkansen?</strong> Check your platform on the departure board, and your train name against your pass. On a Japan Rail Pass, a Nozomi needs an extra NOZOMI MIZUHO Ticket, bought before you board.</li>
 </ul>"""
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
@@ -1657,7 +1657,7 @@ POCKET_HTML = """<!DOCTYPE html>
     ['Ticket gate','Use a Shinkansen gate, Central or Hachijo. If you came by a local train, use a transfer gate.'],
     ['Bags','Coin lockers and a baggage room are marked on the station map. Crosta KYOTO on B1 keeps bags (8 am to 8 pm).'],
     ['Toilets and lifts','Toilets, lifts and escalators are marked on JR West&rsquo;s map. A multipurpose restroom is just outside the Shinkansen Central Transfer exit.'],
-    ['Go to your platform','Check the display for your train, and your ticket for your car and seat. The Japan Rail Pass is not valid on Nozomi.']];
+    ['Go to your platform','Check the display for your train, and your ticket for your car and seat. On a Japan Rail Pass, a Nozomi needs an extra NOZOMI MIZUHO Ticket, bought before you board.']];
   function renderDep(){ renderSteps($('depSteps'),DEP,doneD); }
   renderSteps($('arrSteps'),ARR,doneA); renderDep();
   $('arrReset').addEventListener('click',function(){ doneA.length=0; renderSteps($('arrSteps'),ARR,doneA); syncReset(); });
@@ -1671,14 +1671,14 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li>JNTO says the Shinkansen Hachijo entrance (south) is the most convenient.</li>'
       +'<li>The Shinkansen has its own gates, with transfer gates to the local JR lines.</li>'
       +'<li>Kyoto to Tokyo is about 130 min on the fastest trains. Kyoto to Shin-Osaka is about 15 min.</li>'
-      +'<li>The Japan Rail Pass is not valid on Nozomi. Check the train name.</li></ul>'
-      +'<p class="sm">Source: JR Central and Kyoto City, checked 19 November 2026.</p>'
+      +'<li>Japan Rail Pass: not valid on Nozomi on its own. Buy a NOZOMI MIZUHO Ticket before each Nozomi ride, or take a Hikari or Kodama.</li></ul>'
+      +'<p class="sm">Source: JR Central and Kyoto City, checked 19 November 2026; the Japan Rail Pass line: JAPAN RAIL PASS official site, checked 5 December 2026.</p>'
       +'<p class="sm"><a href="'+GUIDE+'#shinkansen">More in the full guide</a> (needs internet)</p>';
   }
   function passHTML(){
     return '<ul class="pl"><li><b>Tickets:</b> JR West&rsquo;s map marks ticket vending machines and a Midori-no-madoguchi ticket office.</li>'
       +'<li><b>Rail passes:</b> the map marks rail pass collection and purchase.</li>'
-      +'<li><b>Japan Rail Pass:</b> not valid on Nozomi trains. Check the train name.</li>'
+      +'<li><b>Japan Rail Pass:</b> not valid on Nozomi on its own. Buy a NOZOMI MIZUHO Ticket before boarding, at a reserved-seat ticket machine or a JR ticket office (JAPAN RAIL PASS official site, checked 5 December 2026), or take a Hikari or Kodama.</li>'
       +'<li><b>City travel:</b> the Subway &amp; Bus 1-Day Pass is 1,100 yen for adults and works only on the day you first use it.</li></ul>'
       +'<p class="sm">Hours and prices change. Confirm with JR West or Kyoto City.</p>';
   }

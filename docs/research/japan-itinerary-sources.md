@@ -25,6 +25,8 @@ Source: https://japanrailpass.net/en/use/special-ticket/ , read 4 Dec 2026
   if a JAPAN RAIL PASS holder additionally purchases an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding
   the train, the PASS holder may use a 'NOZOMI' or 'MIZUHO' Shinkansen bullet train." "Please purchase an [ONLY WITH
   JAPAN RAIL PASS] NOZOMI MIZUHO Ticket each time you use a 'NOZOMI' or 'MIZUHO' train."
+- Read again 5 Dec 2026: the same wording and main prices. The Kyoto Station and Shin-Osaka/Osaka Station guides and
+  their Pocket Guides now say this (they had said only that the pass is not valid on Nozomi).
 - Main prices (yen, tax included): Tokyo - Nagoya 4,180; Tokyo - Kyoto 4,960; Tokyo - Shin-Osaka 4,960; Tokyo -
   Hiroshima 6,500; Shin-Osaka - Hakata 4,960; Hakata - Kagoshima-Chuo 5,150. "The same prices apply to Green Car tickets,
   reserved seat tickets in an ordinary car and non-reserved seat tickets in an ordinary car." Shin-Osaka - Hiroshima

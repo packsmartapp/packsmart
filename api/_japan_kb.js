@@ -6857,7 +6857,7 @@ export default [
 },
 {
 "t": "japan itinerary > Japan itinerary for 10 and 14 days, and is the Japan Rail Pass worth it: verified facts and sources > The NOZOMI MIZUHO Ticket for JR Pass holders, read again 4 Dec 2026 (JAPAN RAIL PASS official site)",
-"x": "Source: https://japanrailpass.net/en/use/special-ticket/ , read 4 Dec 2026\n- \"'NOZOMI' and 'MIZUHO' trains on the Tokaido and Sanyo Shinkansen Lines are not covered by the JAPAN RAIL PASS. However,\n  if a JAPAN RAIL PASS holder additionally purchases an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding\n  the train, the PASS holder may use a 'NOZOMI' or 'MIZUHO' Shinkansen bullet train.\" \"Please purchase an [ONLY WITH\n  JAPAN RAIL PASS] NOZOMI MIZUHO Ticket each time you use a 'NOZOMI' or 'MIZUHO' train.\"",
+"x": "Source: https://japanrailpass.net/en/use/special-ticket/ , read 4 Dec 2026\n- \"'NOZOMI' and 'MIZUHO' trains on the Tokaido and Sanyo Shinkansen Lines are not covered by the JAPAN RAIL PASS. However,\n  if a JAPAN RAIL PASS holder additionally purchases an [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket before boarding\n  the train, the PASS holder may use a 'NOZOMI' or 'MIZUHO' Shinkansen bullet train.\" \"Please purchase an [ONLY WITH\n  JAPAN RAIL PASS] NOZOMI MIZUHO Ticket each time you use a 'NOZOMI' or 'MIZUHO' train.\"\n- Read again 5 Dec 2026: the same wording and main prices. The Kyoto Station and Shin-Osaka/Osaka Station guides and\n  their Pocket Guides now say this (they had said only that the pass is not valid on Nozomi).",
 "u": [
 "https://japanrailpass.net/en/use/special-ticket/"
 ]
