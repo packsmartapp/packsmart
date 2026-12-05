@@ -64,6 +64,9 @@ STATION_EXTRAS = {# Sapporo Snow Festival (w154, 5 Dec 2026): in Sapporo itself,
                   # Nara day trip (w139, 4 Dec 2026): by Kintetsu or JR from Kyoto Station, so right after the Kyoto card
                   "kyoto-station-guide": [("nara", "奈良", "From Kyoto, about 35 to 50 min by train", "nara-day-trip",
                                            "Nara day trip", "How do I get from Kyoto to Nara?"),
+                                          # Fushimi Inari and Arashiyama (w157, 5 Dec 2026): JR from Kyoto Station, after Nara
+                                          ("inari", "伏見稲荷・嵐山", "From Kyoto, 5 and 11 min by JR", "fushimi-inari-arashiyama",
+                                           "Fushimi Inari and Arashiyama", "How long does the Fushimi Inari hike take?"),
                                           # Kinosaki Onsen (w148, 5 Dec 2026): direct from Kyoto Station, after Nara
                                           ("kinosaki", "城崎温泉", "From Kyoto, about 2 h 20 direct", "kinosaki-onsen",
                                            "Kinosaki Onsen", "Can I go to Kinosaki Onsen with a tattoo?")],
@@ -938,6 +941,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                             "checked": "4 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "箱根</span> · HAKONE", "note": "Trains, loop<br>Ropeway", "ask": "Hakone"},
                  "nara": {"name": "Nara day trip", "blurb": "Kintetsu or JR from Kyoto and Osaka, the official deer rules, Todai-ji, Kasuga Taisha, Naramachi, luggage and the winter deer calling.",
                           "checked": "4 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "鹿</span> · DEER", "note": "Trains, deer<br>Temples", "ask": "Nara"},
+                 # Fushimi Inari and Arashiyama (w157, 5 Dec 2026)
+                 "inari": {"name": "Fushimi Inari and Arashiyama", "blurb": "Both in one day from Kyoto Station: the torii walk up Mt Inari, the Bamboo Grove and Tenryu-ji, the trains between them, the last trains back and what runs this winter.",
+                           "checked": "5 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "鳥居</span> · TORII", "note": "Trains, torii<br>Bamboo", "ask": "Fushimi Inari"},
                  # Kinosaki Onsen (w148, 5 Dec 2026)
                  "kinosaki": {"name": "Kinosaki Onsen", "blurb": "The onsen town in northern Hyogo: the direct trains from Kyoto and Osaka, the six public baths that allow tattoos, their hours, yukata and winter.",
                               "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "外湯</span> · SOTOYU", "note": "Trains, baths<br>Tattoos OK", "ask": "Kinosaki Onsen"},

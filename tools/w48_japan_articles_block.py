@@ -206,6 +206,10 @@ ARTICLES = {
     # before the example day
     "arima-onsen": ("arima", ["osaka", "kyoto"], "Going to Arima Onsen? Get the guides on your phone.", SUB_NEXT,
                     "before", '<h2 id="example-day">'),
+    # 5 Dec 2026 (w157): Fushimi Inari and Arashiyama, both from Kyoto Station, many from Osaka; the card sits before the
+    # example day
+    "fushimi-inari-arashiyama": ("inari", ["kyoto", "osaka"], "Going to Fushimi Inari and Arashiyama? Get the guides on your phone.", SUB_NEXT,
+                                 "before", '<h2 id="example-day">'),
     # 5 Dec 2026 (w156): cherry blossoms 2027, most trips land at Narita or Haneda; the card sits after Osaka, before
     # Nara and Yoshino
     "japan-cherry-blossoms-2027": ("sakura", ["narita", "haneda"],

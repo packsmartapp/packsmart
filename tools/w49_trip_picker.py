@@ -183,6 +183,9 @@ PAGES = {
     # 5 Dec 2026 (w149): Arima Onsen from Osaka or Kyoto, both ticked, Kansai Airport offered
     "arima-onsen": dict(tag="arima", pre=["Osaka", "Kyoto"], arrivals=["kix"],
                         title="Going to Arima Onsen? Get the guides on your phone."),
+    # 5 Dec 2026 (w157): Fushimi Inari and Arashiyama, Kyoto and Osaka ticked, Kansai Airport offered
+    "fushimi-inari-arashiyama": dict(tag="inari", pre=["Kyoto", "Osaka"], arrivals=["kix"],
+                                     title="Going to Fushimi Inari and Arashiyama? Get the guides on your phone."),
     # 5 Dec 2026 (w156): cherry blossoms 2027, Tokyo, Kyoto and Osaka ticked, Narita and Haneda offered
     "japan-cherry-blossoms-2027": dict(tag="sakura", pre=["Tokyo", "Kyoto", "Osaka"], arrivals=["narita", "haneda"],
                                        title="Landing in Tokyo for the cherry blossoms? Get the guides on your phone."),
