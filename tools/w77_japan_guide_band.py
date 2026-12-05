@@ -85,6 +85,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "matsumoto-castle": ("松本城", "Matsumoto Castle", "central"),   # 5 Dec 2026 (w150): on the hub after the Hakone card, under Shinjuku
     "japan-onsen-guide": ("温泉", "Onsen in Japan", "trip"),   # 5 Dec 2026 (w147)
     "japan-cherry-blossoms-2027": ("桜", "Cherry blossoms 2027", "trip"),   # 5 Dec 2026 (w156)
+    "otaru-day-trip": ("小樽", "Otaru Day Trip", "hokkaido-day"),   # 5 Dec 2026 (w159): on the hub after the Snow Festival card
     "asakusa-senso-ji": ("浅草・浅草寺", "Asakusa and Senso-ji", "city"),   # 5 Dec 2026 (w158): on the hub after the Ueno Station card
     "fushimi-inari-arashiyama": ("伏見稲荷・嵐山", "Fushimi Inari and Arashiyama", "kansai"),   # 5 Dec 2026 (w157): on the hub after the Nara card
     "jigokudani-snow-monkey-park": ("地獄谷野猿公苑", "Snow Monkey Park", "central"),   # 5 Dec 2026 (w144): on the hub after the Hakuba card   # 4 Dec 2026 (w140): on the hub after the Mt Fuji card, under Stations (Shinjuku)
@@ -107,6 +108,7 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "tohoku": ("東北", "Destination guide", "Tohoku", "/japan#stations"),
         "kanto": ("関東", "Destination guide", "Kanto", "/japan#stations"),
         "hokkaido": ("北海道", "Event guide", "Hokkaido", "/japan#stations"),
+        "hokkaido-day": ("北海道", "Destination guide", "Hokkaido", "/japan#stations"),   # 5 Dec 2026 (w159): Otaru
         "kansai": ("関西", "Destination guide", "Kansai", "/japan#stations")}   # 5 Dec 2026 (w145): Ginzan Onsen, its card on the hub after the Snow Monkey Park
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"

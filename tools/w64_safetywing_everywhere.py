@@ -61,6 +61,7 @@ TARGETS = [
     "japan-cherry-blossoms-2027",   # 5 Dec 2026 (w156)
     "fushimi-inari-arashiyama",   # 5 Dec 2026 (w157)
     "asakusa-senso-ji",   # 5 Dec 2026 (w158)
+    "otaru-day-trip",   # 5 Dec 2026 (w159)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",

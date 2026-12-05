@@ -212,6 +212,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w156_cherry_blossoms_page.py` | w156: new page /blog/japan-cherry-blossoms-2027 (5 Dec 2026, owner's go-ahead: "yes, start with the cherry blossoms |
 | `w157_fushimi_arashiyama_page.py` | w157: new page /blog/fushimi-inari-arashiyama (5 Dec 2026, owner's go-ahead: "yes, start with Fushimi Inari and |
 | `w158_asakusa_page.py` | w158: new page /blog/asakusa-senso-ji (5 Dec 2026, owner's go-ahead: "yes, start with Asakusa and Senso-ji"). Tokyo's |
+| `w159_otaru_page.py` | w159: new page /blog/otaru-day-trip (5 Dec 2026, owner's go-ahead: "yes, start with Otaru from Sapporo"). The port |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -229,11 +230,11 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 **Pocket Guides (17):** `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
-**Blog and guides (`public/blog/`, 114 pages).** Japan-related (19): `cost-of-living-japan.html`, `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-cherry-blossoms-2027.html`, `japan-etiquette.html`, `japan-itinerary-10-14-days.html`, `japan-onsen-guide.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-to-fukuoka.html`, `osaka-to-hiroshima.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
+**Blog and guides (`public/blog/`, 115 pages).** Japan-related (19): `cost-of-living-japan.html`, `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-cherry-blossoms-2027.html`, `japan-etiquette.html`, `japan-itinerary-10-14-days.html`, `japan-onsen-guide.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-to-fukuoka.html`, `osaka-to-hiroshima.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 281 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 282 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon-v2.ico`, `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

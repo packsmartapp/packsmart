@@ -386,7 +386,7 @@ https://www.sapporo.travel/en/spot/feature/clothes_winter/ , read 3 Dec 2026)
 - More on winter travel in Sapporo (delays, warm clothes advice) is in `sapporo-sources.md`; Hakuba skiing in
   `hakuba-sources.md`.
 
-## What to eat in Sapporo (Sapporo Tourist Association, read 3 Dec 2026)
+## What should I eat in Sapporo? Miso ramen, soup curry and Genghis Khan (Sapporo Tourist Association, read 3 Dec 2026)
 - "Genghis Khan (Mongolian barbecue), soup curry, seafood rice bowl, and more": "Sapporo must-try gourmet choices, from
   local favorites to Hokkaido soul food."
 - Genghis Khan (jingisukan): "soul food of the people of Hokkaido", "enjoyed by many Sapporo residents in their

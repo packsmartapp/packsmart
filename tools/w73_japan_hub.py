@@ -43,7 +43,10 @@ STATION_EXTRAS = {# Asakusa and Senso-ji (w158, 5 Dec 2026): the Ginza Line from
                                           "Asakusa and Senso-ji", "What time does Senso-ji open and close?")],
                   # Sapporo Snow Festival (w154, 5 Dec 2026): in Sapporo itself, after the Sapporo Station card
                   "sapporo-station-guide": [("snowfes", "雪まつり", "In Sapporo, 4 to 11 February 2027", "sapporo-snow-festival",
-                                             "Sapporo Snow Festival 2027", "When is the Sapporo Snow Festival 2027?")],
+                                             "Sapporo Snow Festival 2027", "When is the Sapporo Snow Festival 2027?"),
+                                            # Otaru day trip (w159, 5 Dec 2026): the Rapid Airport from Sapporo, after the Snow Festival
+                                            ("otaru", "小樽", "From Sapporo, about 35 min by train", "otaru-day-trip",
+                                             "Otaru day trip", "What time is the last train from Otaru back to Sapporo?")],
                   # Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo Station, so right after the Tokyo Station card
                   "tokyo-station-guide": [("kamakura", "鎌倉", "From Tokyo, about 1 h by JR", "kamakura-day-trip",
                                            "Kamakura day trip", "How do I get from Tokyo to Kamakura?"),
@@ -966,6 +969,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  "nikko": {"name": "Nikko day trip", "blurb": "Toshogu, Rinnoji and the Shinkyo bridge about two hours from Tokyo: the Tobu and JR times there and back, the passes, the loop bus and the winter hours.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "東照宮</span> · TOSHOGU", "note": "Trains, passes<br>Winter hours", "ask": "Nikko"},
                  # Sapporo Snow Festival (w154, 5 Dec 2026)
+                 # Otaru day trip (w159, 5 Dec 2026)
+                 "otaru": {"name": "Otaru day trip", "blurb": "The port town 35 minutes from Sapporo: the trains and the last train back, the canal's gas lamps, the cruise in winter, the Snow Light Path 2027, Tenguyama and Yoichi.",
+                           "checked": "5 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "運河</span> · CANAL", "note": "Trains, canal<br>Winter", "ask": "Otaru"},
                  "snowfes": {"name": "Sapporo Snow Festival 2027", "blurb": "Odori, Susukino and Tsudome, 4 to 11 February 2027: the lighting hours, the subway and the shuttle, what to wear and how to walk on ice.",
                              "checked": "5 DEC<br>2026", "top": "雪まつり</span> · Festival", "stub": "札幌</span> · SAPPORO", "note": "Free entry<br>Hours, shuttle", "ask": "the festival"},
                  # Himeji Castle (w155, 5 Dec 2026)
