@@ -851,7 +851,9 @@ def plan_html():
             # moving or staying long, not visiting (owner, 1 Dec 2026: the cost of living article, w108), one quiet line
             '<p class="jp-esim-line" style="margin:8px 0 0">🏠 Moving to Japan or staying a few months? <a href="/blog/cost-of-living-japan?src=hub_plan" data-board="living">Cost of living in Japan, from official figures &rarr;</a></p>'
             # first trip, manners (owner, 2 Dec 2026: the etiquette article, w115), the same quiet line style
-            '<p class="jp-esim-line" style="margin-top:8px">🙇 First time in Japan? <a href="/blog/japan-etiquette?src=hub_plan" data-board="etiquette">Japanese etiquette, and the rules that carry fines &rarr;</a></p>'
+            '<p class="jp-esim-line" style="margin:8px 0 0">🙇 First time in Japan? <a href="/blog/japan-etiquette?src=hub_plan" data-board="etiquette">Japanese etiquette, and the rules that carry fines &rarr;</a></p>'
+            # onsen (5 Dec 2026, w147: the onsen hub), the same quiet line style
+            '<p class="jp-esim-line" style="margin-top:8px">♨️ First time in an onsen? <a href="/blog/japan-onsen-guide?src=hub_plan" data-board="onsen">How to bathe, tattoos, and the onsen towns we cover &rarr;</a></p>'
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}

@@ -450,6 +450,10 @@ const CASES = [
   ['When does the JR Pass pay off?', 'japan', /52,600/],
   ['How long is the train from Tokyo to Kanazawa?', 'japan', /2 h(ours?)? 27|Kagayaki/i],
   ['Can I use the Nozomi with the JR Pass?', 'japan', /NOZOMI MIZUHO Ticket/i],
+  // 5 Dec 2026 (w147): the onsen hub's opening questions
+  ['How do I use an onsen?', '', /kakeyu|wash|towel/i],
+  ['Do I have to be naked in an onsen?', '', /swimsuit|naked|kashikiri/i],
+  ['Are there free footbaths in Japan?', '', /footbath|足湯|ashiyu/i],
   // 5 Dec 2026 (w146): the Kusatsu Onsen article's questions (kusatsu-sources.md)
   ['How do I get from Tokyo to Kusatsu Onsen?', '', /Kusatsu-Shima|Naganohara/i],
   ['How much is the bus from Naganohara-Kusatsuguchi to Kusatsu Onsen?', '', /900/],

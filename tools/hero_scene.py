@@ -31,7 +31,8 @@ rock pool in a snowy valley at dusk, snow on the rocks and the pines, snow falli
 Ginzan Onsen (w145, 5 Dec 2026: wooden inns on both banks of a narrow river at night, lit windows, gas lamps, a small
 bridge, snow on the roofs, snow falling, no people, kind "ginzan-night"). Kusatsu Onsen (w146, 5 Dec 2026: the Yubatake
 at night, rows of wooden channels, a cascade into a green-blue pool, steam, lit inns and lamps, snow, no people, kind
-"kusatsu-yubatake").
+"kusatsu-yubatake"). The onsen hub (w147, 5 Dec 2026: an open-air rock bath at dusk in the snow, steam, a
+wooden roof, a bamboo fence, a lit stone lantern, snowy pines and mountains, no people, kind "rotenburo-snow").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1062,10 +1063,54 @@ def _kusatsu_yubatake():
         (310, 110, 1.2), (690, 12, 1.3)))
     return defs + sky + hills + inns + ground + chans + fence + pool + steam + lamps + snow
 
+def _rotenburo_snow():
+    # The onsen hub (w147, 5 Dec 2026): an open-air rock bath at dusk in the snow, steam rising from the green-blue water,
+    # a low wooden roof over one end, a bamboo fence, a stone lantern lit, snowy pines and mountains behind, snow falling.
+    # Drawn, not a copy of any photo; no people. The bath stays centred; the fence and pines run past both edges.
+    defs = ('<defs><linearGradient id="psRbSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#141634" stop-opacity="0"/><stop offset=".55" stop-color="#2a2a5c"/>'
+            '<stop offset="1" stop-color="#5a4a7e"/></linearGradient>'
+            '<linearGradient id="psRbWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd8c8"/>'
+            '<stop offset="1" stop-color="#2a8f93"/></linearGradient>'
+            '<radialGradient id="psRbGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/>'
+            '<stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="psRbSteam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>'
+            '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psRbSky)"/>'
+    mts = ('<path d="M-600 70 L-300 -10 L-80 50 L180 -30 L420 40 L640 -20 L900 46 L1160 -24 L1400 40 L1800 0 V140 H-600Z" fill="#3a3f72"/>'
+           '<path d="M-300 -10 L-250 4 L-330 4Z M180 -30 L226 -14 L140 -14Z M640 -20 L690 -4 L600 -4Z M1160 -24 L1206 -8 L1120 -8Z" fill="#eef1fa"/>')
+    def pine(x, h):
+        return ('<path d="M%d %d L%d %d L%d %d Z" fill="#1f3a3a"/>' % (x - h * .3, 150, x, 150 - h, x + h * .3, 150)
+                + '<path d="M%d %d L%d %d L%d %d Z" fill="#f2f4fb" opacity=".9"/>' % (x - h * .12, 150 - h * .62, x, 150 - h, x + h * .12, 150 - h * .62))
+    pines = "".join(pine(x, h) for x, h in ((-520, 90), (-430, 70), (-340, 100), (-240, 80), (-150, 96), (-60, 74), (40, 90), (130, 70),
+                                             (870, 70), (960, 92), (1050, 76), (1140, 100), (1240, 82), (1330, 96), (1420, 70), (1510, 90)))
+    fence = ('<rect x="-600" y="118" width="2400" height="34" fill="#8a6a3a"/>'
+             + "".join('<rect x="%d" y="116" width="2" height="36" fill="#6b4f2a"/>' % x for x in range(-600, 1800, 9))
+             + '<rect x="-600" y="114" width="2400" height="5" fill="#f2f4fb"/>')
+    ground = '<path d="M-600 150 H1800 V200 H-600Z" fill="#e9edf8"/>'
+    roof = ('<rect x="236" y="96" width="6" height="70" fill="#4a2d1e"/><rect x="384" y="96" width="6" height="70" fill="#4a2d1e"/>'
+            '<path d="M214 100 L313 70 L412 100 Z" fill="#3a2418"/><path d="M210 98 L313 66 L416 98 Q313 84 210 98Z" fill="#f2f4fb"/>')
+    rocks = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="%s"/>' % e for e in (
+        (300, 176, 40, 14, "#5b5f72"), (360, 168, 34, 12, "#6b6f84"), (430, 160, 30, 11, "#5b5f72"), (700, 160, 30, 11, "#6b6f84"),
+        (760, 168, 36, 12, "#5b5f72"), (820, 178, 42, 14, "#6b6f84"), (560, 194, 300, 12, "#5b5f72")))
+    snowcaps = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#f2f4fb"/>' % e for e in (
+        (300, 166, 30, 6), (360, 160, 24, 5), (430, 152, 20, 5), (700, 152, 20, 5), (760, 160, 26, 5), (820, 168, 30, 6)))
+    water = '<ellipse cx="560" cy="178" rx="250" ry="20" fill="url(#psRbWater)"/><path d="M420 176 q20 -4 40 0 M560 182 q24 -4 48 0 M650 174 q18 -3 36 0" stroke="#d8fff6" stroke-width="2" fill="none" opacity=".7"/>'
+    lantern = ('<circle cx="930" cy="132" r="30" fill="url(#psRbGlow)"/>'
+               '<rect x="918" y="146" width="24" height="6" fill="#7b7f90"/><rect x="926" y="136" width="8" height="12" fill="#8b8fa0"/>'
+               '<rect x="916" y="124" width="28" height="14" rx="2" fill="#ffe3a0" stroke="#7b7f90" stroke-width="3"/>'
+               '<path d="M910 124 L930 110 L950 124 Z" fill="#7b7f90"/><path d="M910 122 L930 107 L950 122 Q930 116 910 122Z" fill="#f2f4fb"/>')
+    steam = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="url(#psRbSteam)"/>' % e for e in (
+        (460, 150, 60, 24), (560, 140, 70, 28), (660, 150, 56, 22), (520, 100, 50, 26), (620, 92, 46, 24), (570, 50, 40, 22)))
+    snow = "".join('<circle cx="%d" cy="%d" r="%s" fill="#fff" opacity=".8"/>' % (x, y, r) for x, y, r in (
+        (30, 20, 1.6), (110, 52, 1.2), (190, 12, 1.8), (260, 60, 1.3), (350, 10, 1.6), (430, 40, 1.2), (480, 16, 1.7), (720, 40, 1.3),
+        (640, 10, 1.6), (780, 66, 1.2), (850, 30, 1.8), (900, 76, 1.3), (950, 14, 1.6), (990, 60, 1.2), (150, 90, 1.4), (820, 100, 1.4)))
+    return defs + sky + mts + pines + fence + ground + roof + water + rocks + snowcaps + steam + lantern + snow
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

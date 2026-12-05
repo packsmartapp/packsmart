@@ -75,6 +75,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "hakone-day-trip": ("箱根", "Hakone Day Trip", "central"),
     "ginzan-onsen-winter": ("銀山温泉", "Ginzan Onsen", "tohoku"),   # 5 Dec 2026 (w145)
     "kusatsu-onsen": ("草津温泉", "Kusatsu Onsen", "kanto"),   # 5 Dec 2026 (w146)
+    "japan-onsen-guide": ("温泉", "Onsen in Japan", "trip"),   # 5 Dec 2026 (w147)
     "jigokudani-snow-monkey-park": ("地獄谷野猿公苑", "Snow Monkey Park", "central"),   # 5 Dec 2026 (w144): on the hub after the Hakuba card   # 4 Dec 2026 (w140): on the hub after the Mt Fuji card, under Stations (Shinjuku)
     "nara-day-trip": ("奈良", "Nara Day Trip", "city"),   # 4 Dec 2026 (w139): on the hub after the Kyoto Station card
     "fukui-dinosaur-museum": ("福井県立恐竜博物館", "Fukui Dinosaur Museum", "central"),   # 2 Dec 2026 (w130): on the hub after the Shirakawa-go card, under Stations (Kanazawa)   # 2 Dec 2026 (w122): on the hub after the Golden Gai card, under Stations (Shinjuku)

@@ -41,6 +41,7 @@ TARGETS = [
     "dazaifu",   # 1 Dec 2026 (w113)
     "kumamoto",   # 2 Dec 2026 (w114)
     "japan-etiquette",   # 2 Dec 2026 (w115)
+    "japan-onsen-guide",   # 5 Dec 2026 (w147)
     "mt-fuji-day-trip",   # 2 Dec 2026 (w122)
     "fukui-dinosaur-museum",   # 2 Dec 2026 (w130)
     "tateyama-kurobe-alpine-route",   # 3 Dec 2026 (w131)

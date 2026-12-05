@@ -59,6 +59,7 @@
         dinosaur: ['Do I need to book tickets for the Fukui Dinosaur Museum?', 'How do I get from Kanazawa to the Fukui Dinosaur Museum?', 'When is the Fukui Dinosaur Museum closed in January?'],
         etiquette: ['Do I need to tip in Japan?', 'Can I go to an onsen with a tattoo?', 'Is there a fine for smoking on the street?'],
         hakone: ['How do I get from Tokyo to Hakone?', 'Is the Hakone Freepass worth it for a day trip?', 'Is the Hakone Ropeway open this winter?'],
+        onsen: ['How do I use an onsen?', 'Can I go to an onsen with a tattoo?', 'Which onsen town is easiest from Tokyo?'],
         kusatsu: ['How do I get from Tokyo to Kusatsu Onsen?', 'Are there free baths in Kusatsu?', 'When is the yumomi show in winter?'],
         ginzan: ['Do I need to book to visit Ginzan Onsen in winter?', 'How do I get from Tokyo to Ginzan Onsen?', 'Can I walk to Ginzan Onsen from Taisho Roman-kan?'],
         monkey: ['How do I get to the Snow Monkey Park from Nagano?', 'When do the snow monkeys bathe?', 'Do I need to book the bus to the Snow Monkey Park?'],

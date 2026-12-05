@@ -88,6 +88,8 @@ const GUIDES = [
   ['Japan itinerary for 10 and 14 days', '/blog/japan-itinerary-10-14-days', 'itinerary fortnight weeks worth'],
   // 2 Dec 2026 (w115): the etiquette guide before the Japan travel guide, so manners, tipping, onsen and tattoo questions get it on a tie;
   // guideFor() also sends any clear manners question here (ETQ_GUIDE)
+  // 5 Dec 2026 (w147): the onsen hub; guideFor() sends onsen questions that name no town here
+  ['Onsen guide', '/blog/japan-onsen-guide', 'onsen onsens ashiyu footbath footbaths kashikiri rotenburo'],
   ['Japanese etiquette guide', '/blog/japan-etiquette', 'etiquette manners rude polite tipping tip tattoo tattoos onsen sento shoes slippers bow bowing chopsticks escalator escalators smoking smoke rubbish litter trash shrine temple geisha maiko'],
   ['Japan travel guide', '/blog/japan-travel-packing-guide', 'visa season packing jr pass budget weather cherry blossom tipping etiquette money cash plug onsen tattoo tattoos alcohol passport smoking'],
 ];
@@ -176,6 +178,7 @@ function search(q, n, topicWords, chat) {
     if (nosheet && priceQ(qLow) && s > 0 && /\d yen|¥\s?\d/.test(KB[i].x)) s += 3;   // and a cost question there, the pieces that give a price
     if (nosheet && priceQ(qLow) && s > 0) { const head = KB[i].t.split(' > ').pop().toLowerCase(); s += 1.5 * base.filter(w => w.length > 3 && head.includes(w)).length; }   // 2 Dec 2026 (w123): and the section headed with the thing asked about ("the seven hells"), as the larger notes base shifted the weights
     if (/\blate\b|delay/.test(qLow) && /hours? late|delayed by/i.test(KB[i].x) && s > 0) s += 2;   // 2 Dec 2026 (w123): a delay question gets the pieces about late trains (the refund rule)
+    if (/\bonsens?\b|\bsento\b|public baths?|hot springs?/.test(qLow) && !/tattoo/.test(qLow) && /^etiquette > .* > 6\. Onsen and public baths$/.test(KB[i].t) && s > 0) s += 4;   // 5 Dec 2026 (w147): a general onsen question gets JNTO's bathing steps before a single town's bath rules
     if (/\bfined?\b|\bfines\b|penalt/.test(qLow) && /ordinances with fines/i.test(KB[i].t) && s > 0) s += 4;   // 2 Dec 2026 (w115): a fine question gets the etiquette note's table of fines
     if (FOODQ.test(qLow) && KB[i].t.startsWith('osaka kyoto food >') && s > 0) s += 3;
     if (JRPWQ.test(qLow) && KB[i].t.startsWith('japan itinerary >') && /Japan Rail Pass worth it|pass pay off/.test(KB[i].t) && s > 0) s += 6;   // 4 Dec 2026 (w141): "is the JR Pass worth it" gets the itinerary note's sums   // 2 Dec 2026 (w116): a local food question gets the Osaka and Kyoto food note
@@ -319,6 +322,7 @@ function guideFor(q, topic) {
   if (/\bfuji\b|mt\.? ?fuji|fuji-?q|kawaguchi|chureito|gotemba|fuji safari/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/mt-fuji-day-trip');
   if (/romance ?car/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/hakone-day-trip');   // 4 Dec 2026 (w140): the Romancecar to Gotemba stays with Mt Fuji (above)
   if (/alpine route|tateyama|kurobe|murodo|yuki-no-otani|snow walls?|ogizawa/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/tateyama-kurobe-alpine-route');   // 3 Dec 2026 (w131): "Takayama to Toyama for the Alpine Route" would score the Takayama guide on a tie   // 2 Dec 2026 (w122): "Shinjuku to Kawaguchiko" would score the Shinjuku guide higher
+  if (/\bonsens?\b|hot springs?|foot ?baths?|ashiyu|kashikiri|rotenburo|\bsento\b|public baths?/.test(q.toLowerCase()) && !PLACE_Q.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-onsen-guide');   // 5 Dec 2026 (w147): an onsen question that names no town gets the onsen hub (town questions are caught above)
   if (ETQ_GUIDE.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-etiquette');   // 2 Dec 2026 (w115): "smoke on the street in Tokyo" would score the Tokyo Station guide
   const qs = new Set(words(q));
   let best = GUIDES.find(g => g[0] === TOPIC_GUIDE[topic]) || GUIDES[GUIDES.length - 1], bs = 0;

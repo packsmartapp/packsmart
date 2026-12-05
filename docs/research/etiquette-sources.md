@@ -346,6 +346,7 @@ Eating while walking
 
 ## 6. Onsen and public baths
 
+- How to use an onsen, in short (from the JNTO onsen guide and GO TOKYO below, read 2 Dec 2026): use the locker for valuables, undress fully in the changing room, wash at a washing station first, pour hot water over yourself (kakeyu), keep the small towel out of the water, tie up long hair, ease in slowly, speak softly, no phones, no swimming or splashing, no alcohol before bathing.
 - Nudity and swimsuits: "Most facilities have separate baths for male and female guests. In these facilities, remove all
   clothing before entering. A few facilities will have shared baths, and in these places, a swimsuit is required."
   (Source: JNTO manners guide,

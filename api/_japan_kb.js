@@ -1030,6 +1030,11 @@ export default [
 },
 {
 "t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
+"x": "- How to use an onsen, in short (from the JNTO onsen guide and GO TOKYO below, read 2 Dec 2026): use the locker for valuables, undress fully in the changing room, wash at a washing station first, pour hot water over yourself (kakeyu), keep the small towel out of the water, tie up long hair, ease in slowly, speak softly, no phones, no swimming or splashing, no alcohol before bathing.",
+"u": []
+},
+{
+"t": "etiquette > Japanese etiquette for visitors: official sources > 6. Onsen and public baths",
 "x": "- Nudity and swimsuits: \"Most facilities have separate baths for male and female guests. In these facilities, remove all\n  clothing before entering. A few facilities will have shared baths, and in these places, a swimsuit is required.\"\n  (Source: JNTO manners guide,\n  https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/ , read 2 Dec 2026.) JNTO\n  FAQ: \"Swimsuits are not worn; bathing is done without clothing.\" Some mixed baths \"require you to wear a provided\n  bathing suit, called yuami-gi. If you are unsure, just ask.\" (JNTO manners guide, read 2 Dec 2026.) Tokyo Sento\n  Association: \"Swimsuits and underwear can not be worn.\" (https://www.1010.or.jp/english/how-to-enjoy-sento/ , read\n  2 Dec 2026)",
 "u": [
 "https://www.japan.travel/en/guide/understanding-and-mastering-japanese-manners-and-etiquette/",
@@ -11664,6 +11669,31 @@ export default [
 {
 "t": "new year > Year-end holidays 2026/27: official sources > 7. JNTO advice for New Year visitors (read 1 Dec 2026)",
 "x": "- 2019 story: \"Major train lines operate through the night to cater these crowds, but this also means that public\n  transport during this period is bound to be packed, so be mindful when planning your itinerary.\" (Old: in 2026/27\n  Osaka has no all-night trains; see section 3.)\n- To avoid crowds at shrines: \"visiting on weekdays or early in the morning is recommended\" (JNTO, general).",
+"u": []
+},
+{
+"t": "onsen hub > Onsen in Japan (hub page): where its facts come from",
+"x": "Written 5 Dec 2026 for the onsen hub (`/blog/japan-onsen-guide`, generator `tools/w147_onsen_hub_page.py`). The hub adds no new research: every fact on it comes from a section of another note, read on the date that note gives. This file only says which section, so a reviewer can trace each line. It repeats no facts, so Packy's search does not count them twice.",
+"u": []
+},
+{
+"t": "onsen hub > Onsen in Japan (hub page): where its facts come from > Which note answers which part of the page",
+"x": "- How to bathe (wash first, kakeyu, the small towel out of the water, long hair tied up, speak softly, no phones or cameras, no swimming or splashing, no alcohol before bathing, valuables in a locker): `etiquette-sources.md`, section \"Onsen and public baths\" (JNTO \"How to Best Enjoy Japan's Onsen\", the JNTO manners guide, GO TOKYO, the Tokyo handbook, the Tokyo Sento Association; read 2 Dec 2026). Swimsuits: Tokyo Sento Association.\n- Men and women, private baths, footbaths for people not comfortable with nudity: `japan-daily-life-sources.md`, \"Onsen (hot spring) etiquette\" (JNTO UK and Canada, checked 26 Nov 2026).",
+"u": []
+},
+{
+"t": "onsen hub > Onsen in Japan (hub page): where its facts come from > Which note answers which part of the page",
+"x": "- Tattoos (JNTO's \"generally not permitted ... some exceptions\", municipal and regional baths \"tend to be more tolerant\", check in advance, cover sheets only for small tattoos, private baths): `etiquette-sources.md`, \"Tattoos, official wording\". Keep the hedges; rules differ by facility. No town in this hub has an official tattoo rule we read (Beppu, Hakuba, Shibu and Kusatsu notes say so).\n- Kusatsu Onsen: `kusatsu-sources.md` (the trains from Ueno and the bus, Yubatake lights, Yukemuri-tei, the communal baths, the three day baths, the acidic water, Route 292 and the Yugama crater; read 5 Dec 2026).\n- Ginzan Onsen: `ginzan-sources.md` (the winter rules 19 Dec 2026 to 7 Mar 2027, the booked shuttle, Tsubasa to Oishida, the Oyu, the Waraku footbath; read 5 Dec 2026).",
+"u": []
+},
+{
+"t": "onsen hub > Onsen in Japan (hub page): where its facts come from > Which note answers which part of the page",
+"x": "- Shibu Onsen and the Snow Monkey Park: `jigokudani-sources.md` (the nine public baths for guests only, Kubanyu Oyu for day visitors, no showers or soap, the extremely hot water, the Shibu car park closed in winter; read 5 Dec 2026).\n- Hakone: `hakone-sources.md` (the Romancecar from Shinjuku to Hakone-Yumoto, about 80 minutes; the forest footbath at the Hakone Open-Air Museum; read 4 Dec 2026).\n- Beppu: `beppu-sources.md` (Takegawara Onsen, the city's bath manners, the free footbaths at four of the hells, the Sonic from Hakata; read 30 Nov 2026).\n- Gero Onsen: `takayama-sources.md`, \"Gero Onsen, a nearby trip\" (one of Japan's three famous hot springs with Arima and Kusatsu; free footbaths around town; about an hour from Takayama by bus or JR; read 1 Dec 2026).",
+"u": []
+},
+{
+"t": "onsen hub > Onsen in Japan (hub page): where its facts come from > Which note answers which part of the page",
+"x": "- Noboribetsu Onsen and the New Chitose Airport Onsen: `sapporo-daytrips-sources.md` (JNTO: about 8 km from JR Noboribetsu Station, hotel baths open to day visitors; checked 24 Nov 2026) and `sapporo-sources.md` (the airport onsen on the domestic terminal's 4F, open 23 hours).\n- Hakuba: `hakuba-sources.md` (six spring sources, warm-water footbaths around the village; read 1 Dec 2026).",
 "u": []
 },
 {
