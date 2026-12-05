@@ -273,3 +273,7 @@ Source: https://tokyo-haneda.com/en/access/bus/index.html
 - Keikyu fares by station: the guide's fare list is in a PDF; the small preview image showed older times, so its fares
   were not used.
 - Flat-rate taxi fares: on the Tokyo Hire-Taxi Association's page, not the airport's.
+
+## Re-read 5 Dec 2026 (tokyo-haneda.com)
+- Exchange: T2 1F Shinhan Bank Japan 9:00-18:00; T2 3F Japan Airport Terminal Foreign Currency Exchange 6:30-22:00; T2 2F International Gate Area Shinhan Bank Japan 7:00-15:30; T2 Travelex after the 3F security check 7:00-23:00 (/en/service/facilities/exchange.html).
+- T1 "Airport Service Center ... 6:00-22:00, 1F Market Place"; general information "Operating Hours 5:00-24:00 (Domestic), 24 hours (International) phone number 03-5757-8111" (/en/service/facilities/info_center.html).

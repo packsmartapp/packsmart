@@ -183,8 +183,9 @@ Hotline 050-3816-2787, Seven Bank and Japan Post Bank card rules) are in `japan-
   "車いす対応 ○", "ベビーシート対応 ○", "オストメイト対応 ○". (Source: JR Central,
   https://railway.jr-central.co.jp/station-guide/tokai/takayama/barrier-free.html , read 1 Dec 2026)
 - Wi-Fi in the station: "JR-Central Wi-Fi ... Conventional Line Stations: Nagoya, Takayama"; select
-  "JR-Central_Free", register an e-mail address or SNS account; "will be asked to re-login every 30 minutes". (Source:
-  JR Central, https://global.jr-central.co.jp/en/info/wireless/ , read 1 Dec 2026)
+  "JR-Central_Free", register an e-mail address or SNS account; "will be asked to re-login every 60 minutes" (corrected 5 Dec
+  2026: the 30 minutes on the same page is for "Shinkansen_Free_Wi-Fi"). (Source: JR Central,
+  https://global.jr-central.co.jp/en/info/wireless/ , read 1 Dec 2026, re-read 5 Dec 2026)
 - Town Wi-Fi: "Free Wi-Fi connection is available in downtown Takayama for 7 days per person." Select "Free Wi-Fi
   Takayama", follow the instructions, receive an e-mail with user ID and password; "*Gmail is not supported". Contact
   "Takayama City (+81-577-35-3346)". (Source: hida.jp, updated 29 Nov 2022,

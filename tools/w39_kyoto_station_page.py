@@ -879,7 +879,7 @@ FACILITIES = """<h2 id="facilities">Facilities in the station</h2>
 LEAVING = """<h2 id="leaving">Leaving Kyoto by train or bus</h2>
 <ul>
 <li><strong>Know your side.</strong> Bullet trains and the airport limousine bus are on the Hachijo side. Local JR trains, the Haruka and city buses are on the Central side.</li>
-<li><strong>To Kansai Airport.</strong> The Haruka limited express takes about 75 minutes (Kansai Airport's own page) and uses platform 6, 7 or 30 (Kyoto City). The airport limousine bus leaves from stop H2 at the Hachijo Exit, takes about 1 hour 25 to 1 hour 30 minutes to Terminal 1 and costs 2,800 yen one way (bus company's fare). We have left out the discounted WEST QR HARUKA fare, because the JR West pages we read disagree on the current price. See our <a href="/blog/kansai-airport-guide">Kansai Airport guide</a>.</li>
+<li><strong>To Kansai Airport.</strong> The Haruka limited express takes about 75 minutes (Kansai Airport's own page) and uses platform 6, 7 or 30 (Kyoto City). The airport limousine bus leaves from stop H2 at the Hachijo Exit, takes about 1 hour 25 to 1 hour 30 minutes to Terminal 1 and costs 2,800 yen one way (bus company's fare). JR West's discounted WEST QR HARUKA ticket, for visitors with Temporary Visitor status, is 2,700 yen to Kyoto (adult, from 1 November 2026; JR West, checked 5 December 2026). See our <a href="/blog/kansai-airport-guide">Kansai Airport guide</a>.</li>
 <li data-ps-placement="klook-kyoto-station-haruka"><strong>Haruka tickets online.</strong> Klook lists a <a href="https://klook.tpo.lu/kPxcRyJj" target="_blank" rel="nofollow noopener sponsored">JR Haruka ticket</a> (partner link) with Kyoto Station departures. It is for visitors with Temporary Visitor status, not for Japanese passport holders or permanent residents.</li>
 <li><strong>To Osaka.</strong> The JR Special Rapid takes about 30 minutes to Osaka Station (Kyoto City). The Shinkansen takes about 15 minutes to Shin-Osaka. See our <a href="/blog/osaka-station-guide">Osaka station guide</a>.</li>
 <li><strong>To Nara.</strong> The JR Miyakoji Rapid takes about 45 minutes, and the Kintetsu limited express about 35 minutes.</li>
@@ -1685,7 +1685,7 @@ POCKET_HTML = """<!DOCTYPE html>
   function kixHTML(){
     return '<ul class="pl"><li><b>Haruka limited express:</b> about 75 min to Kansai Airport, from platform 6, 7 or 30. It needs a limited express ticket on top of the basic fare.</li>'
       +'<li><b>Limousine bus:</b> from stop H2 at the Hachijo Exit, about 1 hr 25 to 1 hr 30 min to Terminal 1, 2,800 yen one way (bus company fare).</li>'
-      +'<li>We left out the discounted WEST QR HARUKA fare, because the JR West pages we read disagree on the current price.</li></ul>'
+      +'<li>JR West&rsquo;s discounted WEST QR HARUKA ticket, for visitors with Temporary Visitor status: 2,700 yen to Kyoto (adult, from 1 November 2026; JR West, checked 5 December 2026).</li></ul>'
       +'<p class="sm">You can also book online (partner link): <a href="https://klook.tpo.lu/kPxcRyJj" target="_blank" rel="sponsored nofollow noopener">JR Haruka ticket</a>, for visitors with Temporary Visitor status.</p>'
       +'<div class="tipbox">We did not confirm last-train or first-train times. Check the timetable the day before a very early or late flight.</div>'
       +'<p class="sm">Times and prices are approximate and change. Check the operator.</p>'

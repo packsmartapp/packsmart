@@ -70,7 +70,7 @@ JR East's main site (`www.jreast.co.jp`), Tokyo Metro (`www.tokyometro.jp`) and 
 
 ## Odakyū Sightseeing Service Center, Shinjuku West (`https://odakyu-global.com/services/odakyu-sightseeing-service-center-west/`)
 - Hakone tourist information; Romancecar limited express tickets; Hakone Freepass, Hakone-Kamakura Pass, Fuji Hakone Pass
-- Hours 08:00–16:00, 365 days a year; baggage storage 08:00–16:00 (pick-up until 19:00); currency exchange 08:00–16:00
+- Hours 08:00–16:00, 365 days a year; baggage storage 08:00–16:00 (pick-up until 19:00; New Year, read 5 Dec 2026 from the same page, updated 4 Dec: "Date: Dec 30 – Jan 3 Business hours: 8:00 – 16:00 (Baggage pick-up also available until 16:00)"); currency exchange 08:00–16:00
 - Location (Odakyū page via search): Odakyū Line Shinjuku Station B1, West Underground Exit
 
 ## GO TOKYO "Around Shinjuku Station" map (`https://www.gotokyo.org/book/wp-content/uploads/2025/10/2510_sinjukueki_EN_low.pdf`, Oct 2025)

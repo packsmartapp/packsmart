@@ -166,7 +166,7 @@ FAQ = [
     ("Where can I leave my luggage at Shinjuku Station?",
      "Busta Shinjuku has coin lockers on the 4th floor, for up to 72 hours. You need the QR code on the receipt to open them. "
      "The Tokyo Tourist Information Center on Busta's 3rd floor (6:30 to 21:00) offers temporary safekeeping and parcel delivery. "
-     "The Odakyū Sightseeing Service Center keeps bags from 8:00 to 16:00, with pick-up until 19:00. JR East's map shows coin lockers in the station too, but we did not find their prices."),
+     "The Odakyū Sightseeing Service Center keeps bags from 8:00 to 16:00, with pick-up until 19:00 (16:00 from 30 December to 3 January). JR East's map shows coin lockers in the station too, but we did not find their prices."),
     ("Where is the JR EAST Travel Service Center at Shinjuku?",
      "JR East says it is on the right after you exit the New South Ticket Gate, on the 2nd floor. It is open 8:00 to 19:00 all year, sells JR East passes and tickets, hands out tickets booked on JR-EAST Train Reservation, exchanges currency (Travelex) and has free Wi-Fi. It does not list luggage storage."),
     ("Where is there an ATM at Shinjuku Station?",
@@ -451,7 +451,7 @@ FINDER_DATA = {
             "T1": "JR East's station map shows restrooms, but we did not find a list in words. In the Metro Marunouchi Line station, Tokyo Metro's map shows toilets and an accessible toilet near exit A8. Follow the signs, or ask station staff.",
             "T2": "Busta Shinjuku has multipurpose, wheelchair-accessible toilets with ostomate facilities. JR East's station map shows other restrooms. Follow the signs, or ask station staff."}],
         ["lockers", "Luggage lockers and storage", {
-            "T1": "The Odakyū Sightseeing Service Center (B1, West Underground Exit) keeps bags from 8:00 to 16:00, with pick-up until 19:00. JR East's map shows coin lockers in the station, but we did not find their prices.",
+            "T1": "The Odakyū Sightseeing Service Center (B1, West Underground Exit) keeps bags from 8:00 to 16:00, with pick-up until 19:00 (16:00 from 30 December to 3 January). JR East's map shows coin lockers in the station, but we did not find their prices.",
             "T2": "Busta Shinjuku 4F coin lockers, up to 72 hours, from 30 minutes before the first bus to the last bus. Keep the receipt: its QR code opens the locker. The Tokyo Tourist Information Center (Busta 3F, 6:30 to 21:00) offers temporary safekeeping and parcel delivery."}],
         ["info", "Tourist information", {
             "T1": "English information inside the B1 West Gate, 10:00 to 17:00 (JR East). The Odakyū Sightseeing Service Center (B1, West Underground Exit, 8:00 to 16:00) has Hakone information.",
@@ -547,7 +547,7 @@ LUGGAGE = """<h2 id="luggage">Lockers and luggage</h2>
 <ul>
 <li><strong>Busta Shinjuku coin lockers (4th floor).</strong> Up to 72 hours. Small lockers cost &yen;100 per 60 minutes (then &yen;500 per 6 hours), medium &yen;100 per 40 minutes (then &yen;600 per 6 hours) and large &yen;100 per 30 minutes (then &yen;900 per 6 hours). They can be used from 30 minutes before the first bus until the last bus. Keep the receipt: you need its QR code to open the locker.</li>
 <li><strong>Tokyo Tourist Information Center, Busta 3rd floor.</strong> 6:30 to 21:00, seven days a week. GO TOKYO says it offers delivery of parcels and temporary safekeeping of personal belongings (only at Busta Shinjuku).</li>
-<li><strong>Odakyū Sightseeing Service Center (West side).</strong> Baggage storage from 8:00 to 16:00, with pick-up until 19:00. It is at the Odakyū Line B1, West Underground Exit.</li>
+<li><strong>Odakyū Sightseeing Service Center (West side).</strong> Baggage storage from 8:00 to 16:00, with pick-up until 19:00 (16:00 from 30 December to 3 January). It is at the Odakyū Line B1, West Underground Exit.</li>
 <li><strong>JR coin lockers.</strong> JR East's station map shows several coin lockers inside the station. We did not find their sizes or prices, so we give none.</li>
 <li><strong>JR EAST Travel Service Center.</strong> Its page does not list luggage storage or delivery.</li>
 <li><strong>Keep with you:</strong> medicines, valuables, chargers and a change of clothes.</li>
@@ -831,7 +831,7 @@ FACILITIES = """<h2 id="facilities">Facilities in the station</h2>
 <tr><td><strong>JR ticket office</strong></td><td>Midori-no-madoguchi, beside the B1 Free Passage near the West Gate</td></tr>
 <tr><td><strong>Busta Shinjuku</strong></td><td>Departures 4F, arrivals 3F, station level 2F. Waiting room 3:30 to 25:00. Information counter 7:00 to 23:00. Coin lockers (4F), Seven Bank ATM, convenience store (3:30 to 25:00), wheelchair-accessible toilets with ostomate facilities, nursing room, free Wi-Fi</td></tr>
 <tr><td><strong>Tokyo Tourist Information Center</strong></td><td>Busta 3F, 6:30 to 21:00, seven days a week. Parcel delivery, temporary safekeeping and ticket sales</td></tr>
-<tr><td><strong>Odakyū Sightseeing Service Center, Shinjuku West</strong></td><td>Odakyū B1, West Underground Exit. 8:00 to 16:00, 365 days a year. Hakone information, Romancecar tickets and passes, baggage storage (pick-up until 19:00), currency exchange, SIM cards and eSIMs</td></tr>
+<tr><td><strong>Odakyū Sightseeing Service Center, Shinjuku West</strong></td><td>Odakyū B1, West Underground Exit. 8:00 to 16:00, 365 days a year. Hakone information, Romancecar tickets and passes, baggage storage (pick-up until 19:00, or 16:00 from 30 December to 3 January), currency exchange, SIM cards and eSIMs</td></tr>
 <tr><td><strong>JR coin lockers</strong></td><td>Several on JR East's map. No official prices found</td></tr>
 <tr><td><strong>Toilets, lifts, nursery</strong></td><td>Restrooms, accessible facilities, a nursery symbol and lifts A to O are on JR East's map. In the Metro station, toilets, an accessible toilet and a baby room near exit A8 (Tokyo Metro)</td></tr>
 <tr><td><strong>Food</strong></td><td>-</td></tr>
@@ -946,7 +946,7 @@ LEAVING = """<h2 id="leaving">Leaving Shinjuku: a checklist</h2>
 <li><strong>Flying from Narita?</strong> The last Narita Express from Shinjuku is at 19:39 (first 5:55), platforms 5 and 6. Airport Limousine Buses leave from Busta Shinjuku, 4F. See our <a href="/blog/narita-airport-guide">Narita Airport guide</a>.</li>
 <li><strong>Flying from Haneda?</strong> Airport Limousine Buses leave from Busta Shinjuku, 4F, with an early-morning bus at 3:50. Check the last bus on the live timetable. See our <a href="/blog/haneda-airport-guide">Haneda Airport guide</a>.</li>
 <li><strong>Early start for the bus?</strong> The New South Gate opens at 5:45 (Busta). Before then, use the South Gate.</li>
-<li><strong>Collect your bags.</strong> Busta's coin lockers need the QR code on your receipt. The Odakyū center's bag pick-up ends at 19:00.</li>
+<li><strong>Collect your bags.</strong> Busta's coin lockers need the QR code on your receipt. The Odakyū center's bag pick-up ends at 19:00 (16:00 from 30 December to 3 January).</li>
 <li><strong>Cash for the trip.</strong> The Seven Bank ATM in the Busta waiting room is open 3:30 to 25:00 (1 am).</li>
 <li><strong>Allow time for the station itself.</strong> We did not find official walking times between gates and platforms, so add a buffer, especially with luggage.</li>
 <li><strong>Going on by bullet train?</strong> JR East's list of Shinjuku platforms (1 to 16) has no Shinkansen. See our <a href="/blog/tokyo-station-guide">Tokyo Station guide</a>.</li>
@@ -1702,7 +1702,7 @@ POCKET_HTML = """<!DOCTYPE html>
   function bagsHTML(){
     return '<ul class="pl"><li><b>Busta Shinjuku 4F coin lockers:</b> up to 72 hours. Small &yen;100 per 60 min, medium &yen;100 per 40 min, large &yen;100 per 30 min, then a 6-hour rate. Keep the receipt: its QR code opens the locker.</li>'
       +'<li><b>Tokyo Tourist Information Center, Busta 3F:</b> 6:30 to 21:00. Temporary safekeeping and parcel delivery.</li>'
-      +'<li><b>Odakyū Sightseeing Service Center (West side):</b> bags 8:00 to 16:00, pick-up until 19:00.</li>'
+      +'<li><b>Odakyū Sightseeing Service Center (West side):</b> bags 8:00 to 16:00, pick-up until 19:00 (16:00 from 30 December to 3 January).</li>'
       +'<li><b>JR coin lockers:</b> on JR East&rsquo;s map, but we did not find their prices.</li>'
       +'<li>Write down your hotel name, address and phone number. Keep medicines, valuables and chargers with you.</li></ul>'
       +'<p class="sm">Source: Busta Shinjuku, GO TOKYO, Odakyū and JR East, checked 22 November 2026. Hours change.</p>';
@@ -1751,7 +1751,7 @@ POCKET_HTML = """<!DOCTYPE html>
     ['Need help or storage','JR EAST Travel Service Center: right after the New South Gate, 2F, 8:00 to 19:00. Bags: Busta 4F coin lockers, or the Tourist Information Center on Busta 3F.']];
   var DEP=[['Know your platform','Narita Express: platforms 5 and 6 (last 19:39). Chūō limited express: 9 and 10. Yamanote: 14 and 15. Check the board.'],
     ['Pick your gate','Airport buses: Busta 4F, through the New South Gate (5:45 to 24:00, otherwise the South Gate). Keiō: Central West Gate. Odakyū: West side.'],
-    ['Bags','Busta 4F coin lockers need the QR code on your receipt. The Odakyū center bag pick-up ends at 19:00.'],
+    ['Bags','Busta 4F coin lockers need the QR code on your receipt. The Odakyū center bag pick-up ends at 19:00 (16:00 from 30 December to 3 January).'],
     ['Allow walking time','We did not find official walking times between gates and platforms. Add a buffer with luggage.'],
     ['Go to your platform','Check the display for your train, and your ticket for your car and seat.']];
   function renderDep(){ renderSteps($('depSteps'),DEP,doneD); }

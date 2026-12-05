@@ -238,6 +238,8 @@ https://miyajima-ropeway.info/english/access/
 - Ropeway Information Center "in front of Miyajima Pier": ropeway tickets, island information, souvenirs, "English-speaking
   staff available", 9:00 to 12:00 and 13:00 to 17:30.
 
+- Inspection closure (news page https://miyajima-ropeway.info/857/ , posted 24 Nov 2026, read 5 Dec 2026): "宮島ロープウエーは定期点検のため、下記の期間について全線運休いたします。２０２７年１月１８日（月） から ２０２７年３月１日（月） ４３日間" (the whole line closes 18 Jan to 1 Mar 2027, 43 days). Matsudai's combined ticket page does not say whether it is sold in that period.
+
 ## On the island: other practical facts (Miyajima Tourist Association, Dive Hiroshima, read 30 Nov 2026)
 Sources: https://www.miyajima.or.jp/faq.html (Japanese), https://www.miyajima.or.jp/map/map_kanko.html (Japanese),
 https://www.miyajima.or.jp/timetable/newryoukin.pdf , https://dive-hiroshima.com/en/information/post-38345/

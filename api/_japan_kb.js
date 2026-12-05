@@ -3845,6 +3845,11 @@ export default [
 "u": []
 },
 {
+"t": "haneda > Haneda Airport: sources and facts (research for Packy, B54) > Re-read 5 Dec 2026 (tokyo-haneda.com)",
+"x": "- Exchange: T2 1F Shinhan Bank Japan 9:00-18:00; T2 3F Japan Airport Terminal Foreign Currency Exchange 6:30-22:00; T2 2F International Gate Area Shinhan Bank Japan 7:00-15:30; T2 Travelex after the 3F security check 7:00-23:00 (/en/service/facilities/exchange.html).\n- T1 \"Airport Service Center ... 6:00-22:00, 1F Market Place\"; general information \"Operating Hours 5:00-24:00 (Domestic), 24 hours (International) phone number 03-5757-8111\" (/en/service/facilities/info_center.html).",
+"u": []
+},
+{
 "t": "hiroshima castle shukkeien > Hiroshima Castle and Shukkeien garden: official sources",
 "x": "How this note was made: written 3 Dec 2026 for the trip cost calculator's Hiroshima cards. Every fact below was read\non 3 Dec 2026 from the castle's and the garden's own websites (Japanese pages; neither site's /en/ page exists). The\nJapanese is quoted with an English translation. Name the source in plain text; no outbound links on our pages (D59).",
 "u": []
@@ -8348,6 +8353,13 @@ export default [
 ]
 },
 {
+"t": "kansai > Kansai Airport (KIX): sources and facts (research for Packy, B54) > HARUKA one-way tickets (JR West, read 25 Nov 2026)",
+"x": "- Read again 5 Dec 2026 on the WEST QR HARUKA page (https://www.westjr.co.jp/global/en/ticket/westqr/haruka/): adult / child, Kansai-airport to Osaka, Shin-Osaka 1,900 / 950 YEN; Kyoto 2,700 / 1,350 YEN. (Its footer still shows an older \"as of\" date; travel-agency package prices on it differ.)",
+"u": [
+"https://www.westjr.co.jp/global/en/ticket/westqr/haruka/"
+]
+},
+{
 "t": "kansai > Kansai Airport (KIX): sources and facts (research for Packy, B54) > Nankai Line to Namba (Nankai's English site, read 25 Nov 2026)",
 "x": "Sources: https://www.nankai.co.jp/en_railway/rapit/ , https://www.nankai.co.jp/en_railway/access-fromkix/ ,\nhttps://www.nankai.co.jp/en_railway/access-ride/ , https://www.nankai.co.jp/en_railway/access-timetable/ ,\nhttps://www.nankai.co.jp/en_railway/ticket/\n- Kansai Airport to Namba: Limited Express Rapi:t \"fastest 34 mins.\", Airport Express \"about 45 mins.\" Rapi:t is all\n  reserved seats; \"Upgrade to the Rapi:t for just 520 yen!\" (a Limited Express ticket is needed on top of the normal\n  fare). Super Seat cars 5 and 6 (3 seats per row), Regular Seat cars 1 to 4; luggage space near each door.\n- Buying Rapi:t seats at Kansai Airport station: the Limited Express ticket counter; people who bought online or from a\n  travel agency abroad queue on the left, people buying on the spot on the right. A \"Rapi:t Digital Ticket\" (one way,\n  on your phone, no queue) can be bought online.",
 "u": [
@@ -9565,8 +9577,10 @@ export default [
 },
 {
 "t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > Miyajima Ropeway (Miyajima Ropeway, read 30 Nov 2026)",
-"x": "- Free shuttle bus from Momijidani Park entrance (紅葉谷公園入口) to Momijidani Station, about every 20 minutes from 9:50;\n  last bus 15:45; no buses 12:10 to 13:10 towards Momijidani Station.\n- Ropeway Information Center \"in front of Miyajima Pier\": ropeway tickets, island information, souvenirs, \"English-speaking\n  staff available\", 9:00 to 12:00 and 13:00 to 17:30.",
-"u": []
+"x": "- Free shuttle bus from Momijidani Park entrance (紅葉谷公園入口) to Momijidani Station, about every 20 minutes from 9:50;\n  last bus 15:45; no buses 12:10 to 13:10 towards Momijidani Station.\n- Ropeway Information Center \"in front of Miyajima Pier\": ropeway tickets, island information, souvenirs, \"English-speaking\n  staff available\", 9:00 to 12:00 and 13:00 to 17:30.\n- Inspection closure (news page https://miyajima-ropeway.info/857/ , posted 24 Nov 2026, read 5 Dec 2026): \"宮島ロープウエーは定期点検のため、下記の期間について全線運休いたします。２０２７年１月１８日（月） から ２０２７年３月１日（月） ４３日間\" (the whole line closes 18 Jan to 1 Mar 2027, 43 days). Matsudai's combined ticket page does not say whether it is sold in that period.",
+"u": [
+"https://miyajima-ropeway.info/857/"
+]
 },
 {
 "t": "miyajima > Miyajima (Itsukushima): sources and facts (research for the Miyajima Pocket Guide) > On the island: other practical facts (Miyajima Tourist Association, Dive Hiroshima, read 30 Nov 2026)",
@@ -12721,7 +12735,7 @@ export default [
 },
 {
 "t": "shinjuku > Shinjuku Station guide: verified facts and sources > Odakyū Sightseeing Service Center, Shinjuku West (`https://odakyu-global.com/services/odakyu-sightseeing-service-center-west/`)",
-"x": "- Hakone tourist information; Romancecar limited express tickets; Hakone Freepass, Hakone-Kamakura Pass, Fuji Hakone Pass\n- Hours 08:00–16:00, 365 days a year; baggage storage 08:00–16:00 (pick-up until 19:00); currency exchange 08:00–16:00\n- Location (Odakyū page via search): Odakyū Line Shinjuku Station B1, West Underground Exit",
+"x": "- Hakone tourist information; Romancecar limited express tickets; Hakone Freepass, Hakone-Kamakura Pass, Fuji Hakone Pass\n- Hours 08:00–16:00, 365 days a year; baggage storage 08:00–16:00 (pick-up until 19:00; New Year, read 5 Dec 2026 from the same page, updated 4 Dec: \"Date: Dec 30 – Jan 3 Business hours: 8:00 – 16:00 (Baggage pick-up also available until 16:00)\"); currency exchange 08:00–16:00\n- Location (Odakyū page via search): Odakyū Line Shinjuku Station B1, West Underground Exit",
 "u": []
 },
 {
@@ -13701,7 +13715,7 @@ export default [
 },
 {
 "t": "takayama > Takayama Station and Takayama: official sources > Takayama Station: exits, platforms, ticket office, toilets and Wi-Fi",
-"x": "- Wi-Fi in the station: \"JR-Central Wi-Fi ... Conventional Line Stations: Nagoya, Takayama\"; select\n  \"JR-Central_Free\", register an e-mail address or SNS account; \"will be asked to re-login every 30 minutes\". (Source:\n  JR Central, https://global.jr-central.co.jp/en/info/wireless/ , read 1 Dec 2026)\n- Town Wi-Fi: \"Free Wi-Fi connection is available in downtown Takayama for 7 days per person.\" Select \"Free Wi-Fi\n  Takayama\", follow the instructions, receive an e-mail with user ID and password; \"*Gmail is not supported\". Contact\n  \"Takayama City (+81-577-35-3346)\". (Source: hida.jp, updated 29 Nov 2022,\n  https://www.hida.jp/english/traveltips/practicalguide/4000197/4000198.html , read 1 Dec 2026)",
+"x": "- Wi-Fi in the station: \"JR-Central Wi-Fi ... Conventional Line Stations: Nagoya, Takayama\"; select\n  \"JR-Central_Free\", register an e-mail address or SNS account; \"will be asked to re-login every 60 minutes\" (corrected 5 Dec\n  2026: the 30 minutes on the same page is for \"Shinkansen_Free_Wi-Fi\"). (Source: JR Central,\n  https://global.jr-central.co.jp/en/info/wireless/ , read 1 Dec 2026, re-read 5 Dec 2026)\n- Town Wi-Fi: \"Free Wi-Fi connection is available in downtown Takayama for 7 days per person.\" Select \"Free Wi-Fi\n  Takayama\", follow the instructions, receive an e-mail with user ID and password; \"*Gmail is not supported\". Contact\n  \"Takayama City (+81-577-35-3346)\". (Source: hida.jp, updated 29 Nov 2022,\n  https://www.hida.jp/english/traveltips/practicalguide/4000197/4000198.html , read 1 Dec 2026)",
 "u": [
 "https://global.jr-central.co.jp/en/info/wireless/",
 "https://www.hida.jp/english/traveltips/practicalguide/4000197/4000198.html"

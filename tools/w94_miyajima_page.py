@@ -1655,7 +1655,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +src('Miyajima Tourist Association')+more('#torii');
   }
   function ropeHTML(){
-    return '<ul class="pl"><li><b>Hours:</b> up 9:00 to 16:00; last ride down 16:30. Stops in strong wind or storms, and for maintenance around February and July.</li>'
+    return '<ul class="pl"><li><b>Hours:</b> up 9:00 to 16:00; last ride down 16:30. Closed for inspection 18 January to 1 March 2027 (Miyajima Ropeway, checked 5 December 2026). Also stops in strong wind or storms.</li>'
       +'<li><b>Fares:</b> 2,000 yen round trip, 1,100 yen one way (12 and over); children 6 to 12: 1,000 and 550 yen; 65 and over with ID: 1,800 and 1,000 yen.</li>'
       +'<li><b>Pay</b> at Momijidani Station: card, IC card or PayPay. No cashless payments at Shishiiwa Station.</li>'
       +'<li>Some peak days need an online booking: see the ropeway&rsquo;s page.</li>'

@@ -461,10 +461,10 @@ FINDER_DATA = {
             "T2": "In the 2F domestic gate area, after domestic security. These small spaces are mainly for people who find crowds or noise very hard, such as some people with developmental or intellectual disabilities.",
             "T3": "Marked on the 3F floor map, in the departure area. These small spaces are mainly for people who find crowds or noise very hard. Ask at an information counter for the exact spot."}],
         ["info", "Information counter", {
-            "T1": "Airport Service Center on 1F (6 am to 8 pm). More information counters are marked on the 2F floor map.",
+            "T1": "Airport Service Center on 1F (6 am to 10 pm). More information counters are marked on the 2F floor map.",
             "T2": "Information counters are marked on B1F, 1F and 2F. A Tourist Information Center is on 2F, south terminal lobby (5:45 am to 11 pm).",
             "T3": "Tourist Information Center on 2F, arrival lobby: open 24 hours. It handles JR tickets, sightseeing tickets and hotel bookings. More information counters are marked on the other floors."}],
-        ["help", "Wheelchair and help", _T_ALL("Go to an information counter. Wheelchair and stroller rental and special assistance are listed in Haneda's service guide, and your airline can arrange help for you if you ask when you book. Haneda general information: +81 3-5757-8111 (5 am to midnight). In an emergency, call 119.")],
+        ["help", "Wheelchair and help", _T_ALL("Go to an information counter. Wheelchair and stroller rental and special assistance are listed in Haneda's service guide, and your airline can arrange help for you if you ask when you book. Haneda general information: +81 3-5757-8111 (24 hours for international flights, 5 am to midnight for domestic). In an emergency, call 119.")],
         ["lockers", "Luggage lockers and storage", {
             "T1": "Coin lockers are marked on B1F, 1F and 2F. Baggage storage and cleaning: B1F (8 am to 7:30 pm). Delivery counters (Yamato, JAL and Sagawa): 1F.",
             "T2": "Coin lockers are marked on 1F, 2F and 3F. Baggage storage and cleaning: B1F. Bonded baggage storage, international side: 2F, open 24 hours. Delivery: Yamato on 1F, 2F (5:45 am to 11 pm) and 3F (6 am to 11 pm), Sagawa on 1F (7 am to 8 pm).",
@@ -489,7 +489,7 @@ FINDER_DATA = {
         ["charge", "Phone charging", _T_ALL("Power outlets and charging corners are marked on the terminal floor maps. Ask at an information counter for the nearest.")],
         ["money", "Money and ATMs", {
             "T1": "Currency exchange: Travelex on 1F (9 am to 7 pm). ATMs: B1F, 1F, 2F and 3F (Seven Bank, Japan Post Bank, Mizuho, MUFG and others). Exchange rates differ from shop to shop, so check the rate before you exchange.",
-            "T2": "Currency exchange: SBJ Bank on 1F (9 am to 6 pm); in the international area, 3F (Japan Airport Terminal exchange, 6:30 am to 9:30 pm, and Travelex) and 2F (SBJ Bank, 7 am to 1:30 pm). ATMs: B1F, 1F and 2F. Exchange rates differ from shop to shop, so check the rate before you exchange.",
+            "T2": "Currency exchange: Shinhan Bank Japan on 1F (9 am to 6 pm); in the international area, 3F (Japan Airport Terminal exchange, 6:30 am to 10 pm, and Travelex) and 2F (Shinhan Bank Japan, 7 am to 3:30 pm). ATMs: B1F, 1F and 2F. Exchange rates differ from shop to shop, so check the rate before you exchange.",
             "T3": "Currency exchange: 2F (Japan Airport Terminal exchange and Travelex) and 3F (Japan Airport Terminal exchange, Travelex and SBJ Bank). ATMs: 1F, 2F (Japan Post Bank, Seven Bank) and 3F. Exchange rates differ from shop to shop, so check the rate before you exchange."}],
         ["unwell", "Feeling unwell", {
             "T1": "Tokyo International Medical Office on 1F (9 am to noon, and 1 pm to 5 pm; reception closes 11:50 am and 4:50 pm). Outside those hours, ask at an information counter. In an emergency, call 119.",
@@ -586,7 +586,7 @@ HELP = """<h2 id="help">Help for older travellers and anyone who needs assistanc
 <p>You do not have to cope alone. Haneda is set up to help, and asking early is easier than struggling.</p>
 <ul>
 <li><strong>Information counters.</strong> Every terminal has them, and Haneda's floor maps show where. Staff can answer questions and solve problems.</li>
-<li><strong>Phone help.</strong> Haneda's general information line is +81 3-5757-8111, open every day from 5 am to midnight.</li>
+<li><strong>Phone help.</strong> Haneda's general information line is +81 3-5757-8111, open 24 hours for international flights (5 am to midnight for domestic).</li>
 <li><strong>Special assistance.</strong> Haneda's service guide lists wheelchair and stroller rental and special-assistance services. To arrange help from the aircraft door to baggage claim or the station, contact your airline.</li>
 <li><strong>Trains and buses.</strong> Tell station or bus staff if you need help. Haneda's website also lists accessibility information for trains and buses.</li>
 <li><strong>Before you fly.</strong> Ask your airline to arrange assistance at the airport when you book.</li>
@@ -675,7 +675,7 @@ CARD = """<div class="ps-card" id="one-page">
 <li><strong>After landing:</strong> immigration, then baggage, then customs, then the arrival lobby on the 2nd floor.</li>
 <li><strong>In the arrival lobby:</strong> the Tourist Information Center (open 24 hours), SIM and Wi-Fi counters, cash machines, and the gates for the Keikyu Line and Tokyo Monorail.</li>
 <li><strong>Free Wi-Fi:</strong> connect to HANEDA-FREE-WIFI for quick messages.</li>
-<li><strong>Need help?</strong> Every terminal has information counters, or call +81 3-5757-8111 (5 am to midnight).</li>
+<li><strong>Need help?</strong> Every terminal has information counters, or call +81 3-5757-8111 (24 hours for international flights, 5 am to midnight for domestic).</li>
 </ul>
 <div class="ps-qr ps-qr-screen">__QR_SCREEN__<p><strong>Want it on your phone?</strong> Point your phone camera at this code. It opens the Haneda Pocket Guide: no app to install, and it works without internet once opened.<span class="u">packsmartapp.com/haneda-pocket</span></p></div>
 <div class="ps-qr ps-qr-print">__QR_PRINT__<p><strong>Haneda Pocket Guide. No app needed.</strong> Point your phone camera at this code. Open it once with signal and it works without internet.<span class="u">packsmartapp.com/haneda-pocket</span></p></div>
@@ -926,7 +926,7 @@ FACILITIES = """<h2 id="facilities">Facilities by terminal</h2>
 <tr><td><strong>Prayer room</strong></td><td>None</td><td>International area: 3F, before security (2 rooms); 2F, after security (2 rooms)</td><td>3F, before security (2 rooms)</td></tr>
 <tr><td><strong>Nursing room</strong></td><td>Marked on B1F, 1F and the 2F gate area</td><td>Marked on 1F, 3F and 4F</td><td>Marked on 1F to 4F</td></tr>
 <tr><td><strong>Quiet space</strong> ("Calm down, cool down")</td><td>2F domestic gate area</td><td>2F domestic gate area</td><td>Marked on 3F</td></tr>
-<tr><td><strong>Information counter</strong></td><td>1F Airport Service Center (6 am to 8 pm); others on 2F</td><td>B1F, 1F, 2F; Tourist Information Center on 2F (5:45 am to 11 pm)</td><td>Tourist Information Center on 2F (24 hours); others on every floor</td></tr>
+<tr><td><strong>Information counter</strong></td><td>1F Airport Service Center (6 am to 10 pm); others on 2F</td><td>B1F, 1F, 2F; Tourist Information Center on 2F (5:45 am to 11 pm)</td><td>Tourist Information Center on 2F (24 hours); others on every floor</td></tr>
 <tr><td><strong>Coin lockers</strong></td><td>B1F, 1F, 2F</td><td>1F, 2F, 3F</td><td>2F, 3F</td></tr>
 <tr><td><strong>Showers</strong></td><td>-</td><td>1F (5 am to 10 pm)</td><td>2F (24 hours)</td></tr>
 <tr><td><strong>Wi-Fi rental counter</strong></td><td>-</td><td>2F, 3F</td><td>2F, 3F</td></tr>
@@ -1492,7 +1492,7 @@ POCKET_HTML = """<!DOCTYPE html>
 <p class="sec-h">Emergency (free, 24 hours)</p>
 <div class="numgrid"><a class="num em" href="tel:119"><span class="ni" aria-hidden="true">&#128657;</span><span class="nt"><b>Ambulance or fire</b><span>119</span></span></a><a class="num em" href="tel:110"><span class="ni" aria-hidden="true">&#128659;</span><span class="nt"><b>Police</b><span>110</span></span></a></div>
 <p class="sec-h">At Haneda Airport only</p>
-<a class="num air" href="tel:+81357578111"><span class="ni" aria-hidden="true">&#8505;&#65039;</span><span class="nt"><b>Haneda Airport Information</b><span>+81 3-5757-8111</span><small>5 am to midnight</small></span></a>
+<a class="num air" href="tel:+81357578111"><span class="ni" aria-hidden="true">&#8505;&#65039;</span><span class="nt"><b>Haneda Airport Information</b><span>+81 3-5757-8111</span><small>24 hours (international)</small></span></a>
 <p class="small" style="margin-top:8px">Every terminal has information counters. Staff will help, so just ask.</p>
 <p class="sec-h">Help or travel questions</p>
 <a class="num hot" href="tel:+815038162787"><span class="ni" aria-hidden="true">&#128222;</span><span class="nt"><b>Japan Visitor Hotline</b><span>050-3816-2787</span><small>24 hours. English, Chinese, Korean</small></span></a>

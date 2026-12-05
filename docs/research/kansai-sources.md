@@ -13,6 +13,8 @@ Source: JR West news release "Price Revision for HARUKA One-way Tickets Purchase
   1,900 yen (1,800) · Kyoto City Zone 2,700 yen (2,200) · Kobe City Zone 2,300 yen (2,000) · Nara 2,200 yen (1,800).
 - "Child prices are half the adult prices." Validity and other conditions are unchanged.
 
+- Read again 5 Dec 2026 on the WEST QR HARUKA page (https://www.westjr.co.jp/global/en/ticket/westqr/haruka/): adult / child, Kansai-airport to Osaka, Shin-Osaka 1,900 / 950 YEN; Kyoto 2,700 / 1,350 YEN. (Its footer still shows an older "as of" date; travel-agency package prices on it differ.)
+
 ## Nankai Line to Namba (Nankai's English site, read 25 Nov 2026)
 Sources: https://www.nankai.co.jp/en_railway/rapit/ , https://www.nankai.co.jp/en_railway/access-fromkix/ ,
 https://www.nankai.co.jp/en_railway/access-ride/ , https://www.nankai.co.jp/en_railway/access-timetable/ ,

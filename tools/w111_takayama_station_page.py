@@ -561,7 +561,7 @@ STATION = """<h2 id="at-the-station">At the station: information, lockers, bags,
 
 <h3>Wi-Fi and getting online</h3>
 <ul>
-<li><strong>In the station:</strong> JR-Central Wi-Fi. Choose &ldquo;JR-Central_Free&rdquo; and register an e-mail address or social media account; you log in again every 30 minutes. The Hida trains have it in every car.</li>
+<li><strong>In the station:</strong> JR-Central Wi-Fi. Choose &ldquo;JR-Central_Free&rdquo; and register an e-mail address or social media account; you log in again every 60 minutes. The Hida trains have it in every car.</li>
 <li><strong>In town:</strong> &ldquo;Free Wi-Fi Takayama&rdquo; downtown, for 7 days per person. Choose it, follow the steps and you get a user ID and password by e-mail (Gmail is not supported).</li>
 <li><strong>eSIM:</strong> set it up on your phone before the trip and switch it on when you need it. It needs an eSIM-ready, unlocked phone.</li>
 </ul>
@@ -1549,7 +1549,7 @@ _BAGS = ("Too big for a locker: the Nohi Bus Center keeps it for 500 yen a day. 
 _CASH = ("ATM: none confirmed in or next to the station. " + _ASK_TIC + " Cards from abroad work at Seven Bank (7-Eleven) and Japan Post Bank ATMs. "
          "Money exchange machines (19 currencies): Nohi Bus Center 6:00 to 19:00; Hidashinyo Bank Honmachi Satellite, 1-2 Honmachi, 7:00 to 21:00 (closed at New Year); "
          "Funasaka Shuzo, 105 Kamisannomachi, 8:30 to 20:00; Hotel Associa Takayama Resort, 24 hours. Town buses: cash only, no 2,000, 5,000 or 10,000-yen notes in the change machine.")
-_WIFI = ("Station: JR-Central Wi-Fi, choose JR-Central_Free, register an e-mail or social account, log in again every 30 min. The Hida trains have it in every car. "
+_WIFI = ("Station: JR-Central Wi-Fi, choose JR-Central_Free, register an e-mail or social account, log in again every 60 min. The Hida trains have it in every car. "
          "Downtown: Free Wi-Fi Takayama, 7 days per person, user ID and password by e-mail (not Gmail).")
 _TOILET = ("Inside the ticket gates (2nd floor): a wheelchair-accessible toilet with a baby seat and an ostomate facility. Lifts and up escalators to every track; "
            "no down escalators. Waiting rooms and shops upstairs too.")
