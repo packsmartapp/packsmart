@@ -68,6 +68,11 @@ PAGES = [
     ("japan-itinerary-10-14-days", "kanazawa", "Kanazawa", "Car rental for the mountain route",
      "On the 14-day mountain route, Shirakawa-go and the villages around it are a long way from any station.",
      "Skip the car in Tokyo, Kyoto and Osaka, where trains are quicker. Pick up in Kanazawa, or search another pick-up place. In winter, ask for winter tyres."),
+    # 5 Dec 2026 (w144): Nagano is served (as for Hakuba); the Shibu side road and car park close 1 Dec 2026 to 31 Mar 2027,
+    # drivers use the Kanbayashi Onsen car park (jigokudani-sources.md)
+    ("jigokudani-snow-monkey-park", "nagano", "Nagano", "Car rental for the Snow Monkey Park",
+     "With your own car you can add Shibu Onsen and Zenko-ji to the same day; the park has a free car park in Kanbayashi Onsen.",
+     "Pick up in Nagano, where the Shinkansen stops. This winter the Shibu Onsen road to the park is closed: park in Kanbayashi Onsen. Mountain roads are snowy in winter: ask for winter tyres or chains."),
     ("osaka-to-fukuoka", "fukuoka", "Fukuoka", "Car rental at the Fukuoka end",
      "The Shinkansen is the quick way to Kyushu; a car is for the onsen towns and coast once you are there.",
      "Pick up in Fukuoka as you head out of town."),
