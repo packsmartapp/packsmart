@@ -12198,6 +12198,181 @@ export default [
 "u": []
 },
 {
+"t": "nikko > Nikko: verified facts and sources",
+"x": "Read 5 Dec 2026 for the Nikko day-trip article. Official sources only: the Nikko City Tourism Association (nikko-kankou.org, Japanese: the spot pages for Toshogu, Rinnoji, Futarasan, Shinkyo, Kanmangafuchi (spot 25), Kegon Falls, Lake Chuzenji, Irohazaka, Yumoto, the tourist information page, the events pages for Light Up Okunikko, the Yunishigawa Kamakura Festival and Heike Akari; and its English site www.visitnikko.jp/en/ (\"© Nikko City Tourism Association\"): Access, First-time visitors, FAQ, Basic information (lockers, money, weather, emergencies), Tourist information centres, JR East regional passes, and the spot pages for Nikko Toshogu Shrine, Nikkosan Rinnoji Temple, Taiyuin Temple, Nikko Futarasan Jinja Shrine, Shinkyo Bridge, Lake Chuzenji, Kegon Falls and Kanmangafuchi Abyss); Tobu Railway (tobu.co.jp English access page, limited express pages for SPACIA X, Revaty and Spacia Nikko/Kinugawa, the English limited express timetable PDF revised 14 Mar 2026, the NIKKO PASS World Heritage Area and All Area pages); Tobu Bus Nikko (tobu-bus.com: the winter timetable 1 Dec 2026 to 31 Mar 2027 and its English PDF, notice 242 (winter timetable), notice 243 and its calendar PDF (World Heritage loop bus detour), notice 211 (Chuzenji bus stops), the riding guide, the fares pages, the passes page, the Nikko–Kinugawa bus calendar PDF); JR East (timetables.jreast.co.jp, December 2026: Nikko list1180, Utsunomiya list0248, Tokyo list1039 and their train pages); JAPAN RAIL PASS official site (japanrailpass.net, \"Routes\" page); Nikko Toshogu (toshogu.jp, Japanese: visiting hours and fees, the visiting area, the buildings, the treasure museum and art museum, the current exhibit notice, the access page); Nikkozan Rinnoji (rinnoji.or.jp: hours and fees, closed-for-viewing days, New Year events, the English leaflet PDF); Nikko Futarasan Jinja (futarasan.jp: notices, Mt Nantai climbing, Chugushi treasure hall, New Year); Shinkyo (shinkyo.net, an old site with history only); Kegon Falls elevator (kegon.jp); Nikko City (city.nikko.lg.jp: page 4166 winter driving, the tourism division contacts, the barrier-free maps page, the wildlife warnings). Not usable or not read: tobujapantrip.com (redirects to an unrelated site, never cite), visit-tochigi.com (401), www.nikko-nsm.jp, env.go.jp (Nikko National Park pages 404), JNTO's Nikko page (not read).",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources",
+"x": "Fares and prices: shrine, temple, elevator and pass prices stay out of the body (Packy only, see \"Prices\"). D64: the Tobu Bus fares below may appear in the getting-there table with \"Tobu Bus, checked 5 December 2026\". No Tobu or JR train fares (not read). NIKKO PASS prices for Packy only.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Tourism association (English Access page): Nikko is \"only two hours away from Tokyo\". Limited express trains run from Asakusa and from Shinjuku, about 2 hours from either. Local trains from Asakusa take about an hour longer at about half the fare. The Shinkansen from Tokyo or Ueno to Utsunomiya, then the JR Nikko Line, is \"more expensive and requires a transfer, but is fully covered by the Japan Rail Pass.\"\n- Tobu (English access page): Asakusa to Tobu-Nikko by Limited Express SPACIA, about 1 h 50 min, direct. Shinjuku to Tobu-Nikko about 2 h direct, Ikebukuro about 1 h 55 min; for the Shinjuku and Ikebukuro route: \"This route is not covered by Nikko pass\".",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Toshogu (access page): Asakusa to Tobu-Nikko by the limited express Kegon about 1 h 50 min, by the Tobu rapid about 2 h 05 min; Shinjuku by the JR limited express Nikko about 2 h; Utsunomiya to Nikko by the JR Nikko Line about 45 min.\n- Tobu (limited express pages): SPACIA X and Revaty: \"All seats are reserved.\" \"Purchase limited express tickets before boarding.\" The Revaty has free Wi-Fi and power outlets. \"You cannot board the Spacia Nikko or Kinugawa trains with PASMO/Suica or a regular pass. Please purchase a limited express ticket and a basic fare ticket separately, in advance.\" At JR Shinjuku the Spacia Nikko and Kinugawa trains leave from Track 5 or 6.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Tobu English limited express timetable (PDF, revised 14 March 2026), Asakusa → Tobu-Nikko (trains also stop at Tokyo Skytree about 3 min and Kita-Senju about 13 min after Asakusa): Revaty Kegon 1 6:30 → 8:25; Revaty Kegon 3 7:00 → 8:54 (Saturdays and holidays); Spacia X 1 7:50 → 9:39; Spacia X 3 9:00 → 10:50; Revaty Kegon 13 9:30 → 11:22; Spacia X 5 10:00 → 11:49; Kegon 17 10:30 → 12:21 (Saturdays and holidays); Revaty Kegon 19 11:00 → 12:51; Kegon 21 11:30 → 13:17; Kegon 25 13:00 → 14:47; Revaty Kegon 27 13:30 → 15:23; Revaty Kegon 31 14:30 → 16:23; Spacia X 11 15:00 → 16:49; Revaty Kegon 35 15:30 → 17:18 (Saturdays and holidays); Kegon 37 16:00 → 17:48; later trains 18:19, 19:19, 19:59 and 20:59. So about 1 h 50 min to 1 h 55 min. Spacia X 7 (12:30) and 9 (14:00) go to Kinugawa-Onsen, not Tobu-Nikko.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Same timetable, from Shinjuku: Spacia Nikko 1, daily, Shinjuku 9:34, Ikebukuro 9:40, Urawa 9:58, Omiya 10:04 → Tobu-Nikko 11:31. Kinugawa 3: Shinjuku 10:31 → Kinugawa-Onsen 12:36.\n- Same timetable, Tobu-Nikko → Asakusa: Kegon 12 7:37 → 9:33; Revaty Kegon 14 8:50 → 10:45; Spacia X 2 10:20 → 12:15; Spacia X 4 11:55 → 13:45; Revaty Kegon 28 12:18 → 14:15; Spacia X 6 12:55 → 14:45; Kegon 32 13:35 → 15:25; Kegon 34 14:10 → 16:05 (Saturdays and holidays); Revaty Kegon 36 14:23 → 16:16; Kegon 38 14:57 → 16:45; Revaty Kegon 42 16:20 → 18:15; Revaty Kegon 46 17:22 → 19:15; Spacia X 12 17:44 → 19:35; Revaty Kegon 50 18:10 → 20:05 (Saturdays and holidays); Kegon 52 18:41 → 20:35, the last daily limited express from Tobu-Nikko.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Same timetable, to Shinjuku: Spacia Nikko 4, daily, Tobu-Nikko 16:38 → Omiya 18:03, Urawa 18:10, Ikebukuro 18:29, Shinjuku 18:35. (The tourism association FAQ says three direct limited expresses run daily between Shinjuku and Kinugawa-Onsen, all seats reserved; Tobu's timetable shows fewer. See Gaps.)\n- Same timetable: Kinu 156 leaves Kinugawa-Onsen 19:28, Shimo-Imaichi 19:53 → Asakusa 21:35. Tobu local trains leave Tobu-Nikko 19:10 and 19:43 for Shimo-Imaichi (19:19, 19:52). That these connect is our own reading of the timetable; do not present it as a Tobu connection.\n- JR way, weekday, December 2026 (JR East train pages). Tohoku Shinkansen Tokyo → Utsunomiya: Yamabiko 125 7:40 → 8:28; Yamabiko 205 7:44 → 8:38; Yamabiko/Tsubasa 127 8:07 → 9:00; Nasuno 253 8:26 → 9:18; Yamabiko 53 8:45 → 9:34. About 48 to 54 min.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- JR Nikko Line, Utsunomiya → Nikko, about hourly (5:57, 6:30, 7:02, 7:38, 8:11, 8:46, 9:36, 10:31, 11:22, 12:15, 13:07, 14:12, 15:15, 16:16, then hourly to 21:02, 22:01, 22:48; some evening trains run only to Kanuma). Read on train pages: 8:46 → 9:28; 9:36 → 10:18; 10:31 → 11:15. About 42 to 44 min. Stops: Tsuruta, Kanuma, Fubasami, Shimotsuke-Osawa, Imaichi, Nikko.\n- JR Nikko → Utsunomiya: 5:07, 6:00, 6:46, 7:18, 7:52, 8:48, 9:39, 10:34, 11:25, 12:19, 13:10, then hourly at :19 from 14:19 to 19:19, then 20:04, 21:04, 21:52 (the last). Read: 15:19 → 16:01; 17:19 → 18:02; 19:19 → 20:02; 21:04 → 21:46; 21:52 → 22:32.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Utsunomiya → Tokyo, last Shinkansen (read): Yamabiko 66 20:23 → 21:12; Yamabiko 220 20:47 → 21:44; Yamabiko 68 21:10 → 22:00; Yamabiko 222 21:54 → 22:48; Yamabiko 70 22:27 → 23:20; Yamabiko 72 22:54 → Ueno 23:38, Tokyo 23:44. Last way back by JR: Nikko 21:52 → Utsunomiya 22:32 → Yamabiko 72 → Tokyo 23:44. Easier: Nikko 19:19 → 20:02 → Yamabiko 66 20:23 → Tokyo 21:12.\n- JAPAN RAIL PASS (official site, \"Routes\"): \"When using a private railway, the fare and fee for the section used must be paid.\" Its table of JR trains through non-JR lines lists the \"Nikko\" (Shinjuku–Tobu Nikko, separate fare Kurihashi–Tobu Nikko, Tobu Railway) and the \"Kinugawa\" and \"SPACIA Kinugawa\" (Shinjuku–Kinugawa Onsen, separate fare Kurihashi–Kinugawa Onsen). So the JR Pass covers the Shinkansen and the JR Nikko Line in full, and only the JR part of the Shinjuku through trains.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Tourism association (JR East regional passes page): the JR TOKYO Wide Pass, JR EAST PASS (Tohoku), JR EAST PASS (Nagano, Niigata) and the JR East-South Hokkaido Rail Pass are valid on reserved seats in ordinary cars of the through trains \"Nikko\", \"Kinugawa\" and \"SPACIA Kinugawa\", on Tobu local and rapid trains Shimo-Imaichi–Tobu-Nikko and Shimo-Imaichi–Kinugawa-Onsen, and on local JR buses. They are not valid on Tobu-only limited expresses such as those from Asakusa.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- NIKKO PASS, in Tobu's words. WORLD HERITAGE AREA: \"ideal for travelers who want to tour the temples and shrines of Nikko's world heritage area and enjoy… Kinugawa Onsen\"; valid 2 days; one round trip Asakusa–Shimo-Imaichi, all Tobu trains between Shimo-Imaichi, Tobu-Nikko and Shin-Fujiwara, and Tobu Bus lines in the world heritage area. ALL AREA: valid 4 days; adds all Tobu Bus lines in Nikko (Lake Chuzenji, Yumoto), the Lake Chuzenji cruise (mid-April to 30 November), the Edomura shuttle, the Nikko–Kinugawa bus (Saturdays and holidays), the hybrid bus, a one-time day-use bath at Nikko Astraea Hotel and, in winter, a 4-ride lift ticket at Yumoto Ski Resort. Both: \"A limited express ticket needs to be purchased separately.\"; shrine and temple admission not included; \"only available to foreign travelers\" (Japanese nationals travelling with them may buy it); board at Asakusa or Tokyo Skytree; sold from one month before at the Tobu Tourist Information Center Asakusa and two Ginza hotels, and as a digital ticket. (Tobu NIKKO PASS pages)",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Getting there",
+"x": "- Tourism association (FAQ): from Narita there is no direct transport; either the \"Maronier-go\" bus to Utsunomiya (about 2 h 45 min), then the JR Nikko Line (about 45 min), or the Skyliner into Tokyo, then Tobu. From Haneda: Keikyu to Asakusa about 40 min, then Tobu, just under 2 h.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > At the stations",
+"x": "- Tourist information (tourism association; all centres speak English and Japanese): Tobu-Nikko Station tourist information centre, open 365 days, 8:30–17:00; JR Nikko Station, 9:00–17:30; Nikko Tourist Information Center (Gokomachi, on the main street), 9:00–17:00; Michi-no-Eki Nikko, 9:00–17:00; Oku-Nikko Information Center (Chugushi), 9:00–17:00, closed Mondays 1 November–31 May. Phone 0288-22-1525.\n- Tobu Bus (passes page): the Tobu-Nikko Station Tourist Center sells the bus passes, 8:20–16:20, open all year, 0288-54-0864. Toshogu vouchers bought online are exchanged there, not at the shrine (tourism association, Toshogu spot page).",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > At the stations",
+"x": "- Coin lockers (tourism association, Basic information): at Tobu-Nikko Station, JR Nikko Station, the tourist information centre at Tobu-Nikko, Chuzenji Onsen Bus Terminal, Kinugawa-Onsen, Shimo-Imaichi and the Yunishigawa roadside station. \"Most of them charge from 400 yen per day.\" Luggage delivery from Tobu-Nikko Station to the World Heritage area, Lake Chuzenji and Yumoto: accepted until 14:00, delivered by 17:00, fee by size.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > At the stations",
+"x": "- Money (same page and FAQ): currency exchange machines in the Tobu-Nikko Station waiting room, Toko Bussan, the Toshogu Museum and Lawson Toshogu-mae. ATMs that take overseas cards: banks, post offices, 7-Eleven. \"Most accommodation facilities accept credit cards, but the number of restaurants and souvenir shops that accept credit cards is limited.\" Buses in the Nikko and Oku-Nikko areas take contactless credit cards; buses in Kinugawa and further north are generally cash only.\n- Tobu-Nikko Station has prayer spaces (tourism association).",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Buses (Tobu Bus Nikko, 0288-54-1138)",
+"x": "- Winter timetable: 1 December 2026 to 31 March 2027 (notice 242).\n- World Heritage loop bus (route W): JR Nikko → Tobu-Nikko → Hotel Seikoen-mae → Shodo Shonin-zo-mae → Omotesando → Taiyuin Futarasan Jinja-mae → Nishisando Chaya → Shinkyo → back to the stations. Winter: first 8:22 from JR Nikko, last 16:35, about every 10 to 15 min; some departures (8:52, 12:44, 13:44, 14:44) run Saturdays, Sundays and holidays only. JR Nikko to Taiyuin about 16 min. (winter timetable) Tourism association: stations to Shinkyo about 5–7 min, Omotesando about 10–13 min, Taiyuin/Futarasan about 15–16 min.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Buses (Tobu Bus Nikko, 0288-54-1138)",
+"x": "- Loop bus detour (notice 243 and calendar): from 1 December 2026 to 31 March 2027, on weekends, holidays, some Mondays and at New Year, the loop bus turns back at Taiyuin Futarasan Jinja-mae (stop 85) or Nishisando (stop 86). On those days \"The nearest bus stop to Toshogu Shrine is ⑧ Yasukawacho\". Calendar: turn back at Taiyuin on 5–6, 12–13 and 19–31 December and 4–11, 16–17, 23–24 and 30–31 January; at Nishisando on 1–3 January. (The notice body says \"2026年3月31日まで\"; its title says 2027. Treat 31 March 2027 as the end.)",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Buses (Tobu Bus Nikko, 0288-54-1138)",
+"x": "- To Lake Chuzenji and Yumoto (routes Y, YK, C, EX): tourism association: JR Nikko to Chuzenji-onsen about 50 min, to Kegon Falls about 40 min, to Yumoto about 90 min. English winter timetable: \"The closest bus stop to Toshogu, Rinnoji Temple, and Futarasan Jinja Shrine is 'Nishisando Iriguchi'.\" Sample winter buses: JR Nikko 9:32 → Chuzenji-onsen 10:20; express EX via the toll road, Tobu-Nikko 9:35 → Chuzenji 10:20 and 11:05 → 11:50 (from stop 2E); back, EX Chuzenji 15:20 → Tobu-Nikko 15:50 and 16:25 → 16:55; regular Chuzenji-onsen 9:05 → JR Nikko 9:45; last buses back 18:32 → 19:12 and 20:02 → 20:42.\n- Chuzenji-onsen stops since 24 September 2026, because the terminal is being renovated (notice 211): 26A for Yumoto, 26B for JR/Tobu Nikko, 26C for Hangetsusan and Tachiki Kannon.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Buses (Tobu Bus Nikko, 0288-54-1138)",
+"x": "- Not in winter: the Kirifuri Kogen Line and the Hangetsusan and Yuransen lines. In winter route T runs to Kirifuri no Taki via the skating centre. (winter timetable)\n- Nikko–Kinugawa bus: Saturdays, Sundays and holidays only (calendar PDF). Tourism association FAQ: Kinugawa-Onsen Sta. 10:40 → Taiyuin/Futarasan 11:20; back 15:40 → 16:20.\n- Riding (riding guide): stops are numbered; if paying cash, take a numbered ticket when you board. IC cards, credit card tap and QR codes are accepted.\n- Fares from JR/Tobu Nikko (fares pages; D64, \"Tobu Bus, checked 5 December 2026\"): Shinkyo 220 yen; Nishisando Iriguchi 350 yen; Kirifuri no Taki 380 yen; Chuzenji-onsen 1,250 yen; Ryuzu no Taki 1,600 yen; Akanuma 1,700 yen; Kotoku-onsen 1,900 yen; Yumoto-onsen 1,950 yen; loop-bus stops 220 or 350 yen. Tobu-Nikko to Kinugawa-onsen 600 yen.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Buses (Tobu Bus Nikko, 0288-54-1138)",
+"x": "- Passes: sold at the Tobu-Nikko Station Tourist Center, and as mobile tickets in NIKKO MaaS and the Jorudan app. The Kirifuri pass is not sold 1 December–31 March. (passes page)",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Toshogu (toshogu.jp, Japanese only)",
+"x": "- Hours: 1 April–31 October 9:00–17:00; 1 November–31 March 9:00–16:00. Admission ends 30 min before closing.\n- Visiting area: from the Omotemon gate to the Yomeimon, the haiden, the ishi-no-ma, the east cloister with the sleeping cat, the Okumiya and the Honjido (the crying dragon). \"※祭典・諸行事や修理工事等により一部拝観の制限される場合があります\" (some areas may be closed for festivals, events or repair work).\n- Buildings: the Yomeimon (National Treasure), more than 500 carvings, also called \"Higurashi-no-mon\" (the gate you could gaze at all day); the Shinkyusha (sacred stable) with eight panels of monkeys, among them the three monkeys \"see no evil, speak no evil, hear no evil\"; the sleeping cat (National Treasure) attributed to Hidari Jingoro, beyond which steps lead to the Okumiya, Ieyasu's tomb.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Toshogu (toshogu.jp, Japanese only)",
+"x": "- History: founded 1617; rebuilt by Iemitsu in 1636; World Heritage 1999 (with Futarasan and Rinnoji, \"Shrines and Temples of Nikko\"). Tourism association: 55 buildings, 8 National Treasures and 34 Important Cultural Properties.\n- Audio guide in Japanese, English and Chinese, lent just inside the Omotemon gate; November–March 9:00–15:00.\n- Treasure Museum and Art Museum: same hours as the shrine, open all year.\n- Until 27 December 2026: two JoJo prints by Araki Hirohiko shown near the sleeping cat in the east cloister; viewed while walking.\n- Tourism association: wheelchair ramp from the Omotemon up to the steps below the Yomeimon. visitnikko: \"*Cash payments only at the ticket counter.\" Car park for 200 cars.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Toshogu (toshogu.jp, Japanese only)",
+"x": "- New Year (visitnikko annual events): 除夜祭 (New Year's Eve rite) on 31 December; 歳旦祭 (New Year's Day rite) and 新年特別祈祷 (special New Year prayers, hatsumode) in January. No special New Year hours read.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Rinnoji and Taiyuin (rinnoji.or.jp)",
+"x": "- Hours: April–October 8:00–17:00; November–March 8:00–16:00. The Jogyodo opens at 9:00. Admission ends 30 min before closing.\n- November–March the Rinnoji set ticket (Sanbutsudo and Taiyuin) is sold until 13:30.\n- \"社寺共通拝観券\" (the common ticket for the shrines and temple) is suspended.\n- Closed for viewing: Sanbutsudo on 14 December in the morning, 3 February all day, 1 April from 11:00 and 2 April all day; Taiyuin worship hall on 18–20 April, 17 May and 14–15 July; Treasure Hall and Shoyoen garden on 27 January 2027 and 25 March 2027. The Gomado is closed for prayers on 14 December and limited on 10 December.\n- Special display of the secret Bishamonten statue until 31 March 2027.\n- New Year: 除夜の鐘 (the 108 strokes of the bell) from 0:00 on 1 January, about an hour; 新春祈祷 (New Year prayers) at 0:00 in the main hall.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Rinnoji and Taiyuin (rinnoji.or.jp)",
+"x": "- English leaflet: founded in 766 by Shodo Shonin. The Sanbutsudo holds three large statues: Senju Kannon (thousand-armed), Amida and Bato Kannon (horse-headed). Taiyuin is the mausoleum of Iemitsu, with 22 National Treasures and Important Cultural Properties. Goma fire prayers daily from 7:30. Shoyoen garden is attributed to Kobori Enshu. The Yakushido's \"Roaring Dragon\" belongs to Toshogu.\n- visitnikko: allow about 30 min for the Sanbutsudo and about an hour for Taiyuin.\n- Chuzenji (Tachiki Kannon, by Lake Chuzenji, part of Rinnoji): December–February 8:30–15:30.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Futarasan and Shinkyo",
+"x": "- Futarasan (tourism association spot page): April–October 8:00–17:00; November–March 9:00–16:00; admission (to the Shinen garden) ends 30 min before closing. visitnikko: founded in 766 by Shodo Shonin; the grounds cover 3,400 ha, including Mt Nantai and Kegon Falls; cash only at the ticket counter.\n- Futarasan (futarasan.jp): Mt Nantai is \"入山禁止\" (no entry) until 24 April; climbing season 25 April–11 November. Chugushi treasure hall (by Lake Chuzenji): November–March 9:30–15:30, closed Tuesdays and Wednesdays. New Year amulet desks staffed 1–5 January, 8:00–17:00.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Futarasan and Shinkyo",
+"x": "- Shinkyo (tourism association; Shinkyo site): owned by Futarasan Shrine; 28 m long, 7.4 m wide, 10.6 m above the Daiya River. Rebuilt 1636, washed away 1902, rebuilt 1904. One of Japan's \"three unusual bridges\" (三奇橋). Open to walk on since 1973. Crossing hours April–October 8:30–16:30, November–March 9:30–15:30 (tourism association); cash only. Lit up at night. About 20 min on foot from the stations, or about 5 min by bus.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Kanmangafuchi",
+"x": "- Tourism association (spot 25; visitnikko): a small gorge by the Daiya River made by an eruption of Mt Nantai about 7,000 years ago; about 70 jizo statues on the riverside path, \"the number changes each time you try to count them\"; Sanskrit characters carved in the cliff, said to be by Kobo Daishi. Open all year.\n- Access: visitnikko says 15 min by bus bound for Chuzenji/Yumoto, then 15 min walk from Sogokaikan-mae; the tourism association says about 8 min by bus to Yasukawacho, then about 20 min on foot. Leech warning June–October (city).",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Lake Chuzenji, Kegon Falls, Irohazaka, Yumoto",
+"x": "- Lake Chuzenji (visitnikko; tourism association): formed about 20,000 years ago by an eruption of Mt Nantai; 1,269 m above sea level, \"Japan's highest natural lake\"; about 25 km round, about 163 m deep. Embassy villas from the 19th and 20th centuries. Winter: splash ice at Utagahama; wear chain spikes.\n- Kegon Falls (visitnikko; kegon.jp): 97 m high, about 7 m wide, flowing from Lake Chuzenji; among Japan's three most beautiful falls; \"the waterfall freezes solid in winter\" (ice falls in January–February). Paid elevator to a platform at the base: down 100 m in about a minute. Hours 1 December–28 February 9:00–16:30; 1 March–30 November 8:00–17:00; last entry 20 min before closing (tourism association). No pets, no food or drink in the elevator. About 5 min on foot from the Chuzenji-onsen bus stop. Phone 0288-55-0030.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Lake Chuzenji, Kegon Falls, Irohazaka, Yumoto",
+"x": "- Akechidaira Ropeway: suspended \"from January 16, 2026 to August 31, 2027\" (Tobu NIKKO PASS pages; tourism association).\n- Irohazaka (tourism association): 48 hairpin bends; the first road is one-way downhill, the second one-way uphill; about 440 m climb. About 20 min normally, 2–3 h in jams. Mid-October to mid-November the trip from Nikko Station to Lake Chuzenji can take over 4 h instead of the usual 45 min.\n- Yumoto (tourism association): the free footbath \"Anyo no Yu\" is closed in winter; the Yumoto ryokan association's information office is closed in winter.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Winter and New Year",
+"x": "- Weather (tourism association, Basic information): in winter \"an overcoat is necessary. Wear shoes with grippy soles to avoid slipping on snow and ice.\" Oku-Nikko (Lake Chuzenji, Yumoto) can be 5°C or more colder than the town. Average high/low in central Nikko: December 8.5/−1.6°C, January 5.8/−4.2°C, February 6.3/−3.8°C.\n- Nikko City (page 4166): winter tyres are needed; roads can be icy even on sunny days, especially in Oku-Nikko.\n- Shorter winter hours everywhere: Toshogu 9:00–16:00, Rinnoji and Taiyuin 8:00–16:00, Futarasan 9:00–16:00, Shinkyo 9:30–15:30, all with last entry 30 min before; Kegon elevator 9:00–16:30. Last loop bus 16:35.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Winter and New Year",
+"x": "- Events: Light Up Okunikko, lakeside illumination until about mid-December, 16:30–21:00. Far from central Nikko: Yunishigawa Kamakura Festival (snow huts), 29 January–28 February 2027, Friday to Sunday, 17:30–21:00; Heike Akari at Heike no Sato, 8–24 January 2027. (tourism association events pages)\n- New Year: Rinnoji's bell at midnight; Toshogu's New Year rites and prayers; Futarasan's desks staffed 1–5 January; loop bus turns back at Nishisando 1–3 January (see Buses).",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Help",
+"x": "- Emergency: 119 (fire, ambulance), 110 (police). (tourism association)\n- Nikko City Tourism Association 0288-22-1525; Nikko City Tourism Division 0288-53-3795; Tobu Bus Nikko 0288-54-1138.\n- Nikko City publishes barrier-free maps for the route from the stations to Shinkyo and for the shrines and temple. It advises visiting off-peak. City warnings: bears, hornets, leeches (not winter).",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Prices (Packy only; all read 5 Dec 2026)",
+"x": "- Toshogu (toshogu.jp): adults 1,600 yen, children 550; set with the Treasure Museum 2,400 / 870; Treasure Museum 1,000 / 400; Art Museum 800 / 400; audio guide 500 yen a day; car park 600 yen.\n- Rinnoji (rinnoji.or.jp): Sanbutsudo 400 / 200; Taiyuin 550 / 250; Treasure Hall and Shoyoen 300 / 100; Rinnoji set ticket (Sanbutsudo and Taiyuin) 900 / 400; set with Treasure Hall 1,000 / 500; Chuzenji (Tachiki Kannon) 500 / 200.\n- Futarasan Shinen garden: 500 / 200 on the tourism association page, 300 on visitnikko (they disagree; say \"a fee\").\n- Shinkyo: 300 yen adults, 200 high school, 100 children (tourism association).\n- Kegon Falls elevator: 600 / 400 round trip (kegon.jp).\n- Tobu Bus passes: Yumoto Onsen free pass 3,500; Chuzenji Onsen free pass 2,300; Kirifuri pass 1,500 (not sold in winter); Sekai-isan Meguri Tegata (loop bus day pass) 600 / 300, for the day of use only.",
+"u": []
+},
+{
+"t": "nikko > Nikko: verified facts and sources > Prices (Packy only; all read 5 Dec 2026)",
+"x": "- NIKKO PASS (Tobu): World Heritage Area 3,000 / 1,500 yen (children); All Area 8,000 / 4,000. Limited express tickets extra.\n- Coin lockers from 400 yen a day (tourism association).\n- Tourism association FAQ: \"Maronier-go\" Narita–Utsunomiya bus 4,800 yen; JR Nikko Line Utsunomiya–Nikko 680 yen.\n- Akechidaira Ropeway: closed until 31 August 2027.",
+"u": []
+},
+{
 "t": "onsen hub > Onsen in Japan (hub page): where its facts come from",
 "x": "Written 5 Dec 2026 for the onsen hub (`/blog/japan-onsen-guide`, generator `tools/w147_onsen_hub_page.py`). The hub adds no new research: every fact on it comes from a section of another note, read on the date that note gives. This file only says which section, so a reviewer can trace each line. It repeats no facts, so Packy's search does not count them twice.",
 "u": []

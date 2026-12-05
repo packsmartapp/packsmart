@@ -464,6 +464,16 @@ const CASES = [
   ['Can I use the JR Pass to Kinosaki Onsen?', '', /JR Pass|Kansai WIDE/i],
   ['How long is the ropeway to Onsenji in Kinosaki?', '', /7 minutes|about 7/i],
   ['Is there an ATM in Kinosaki Onsen?', '', /FamilyMart|Lawson/i],
+  // 5 Dec 2026 (w152): the Nikko article's questions (nikko-sources.md)
+  ['How do I get from Tokyo to Nikko?', '', /Asakusa|Tobu/i],
+  ['What time does Toshogu in Nikko open in winter?', '', /9:00/],
+  ['How much is Toshogu in Nikko?', '', /1,600/],
+  ['Does the JR Pass cover Nikko?', '', /Kurihashi|Utsunomiya/i],
+  ['What is the NIKKO PASS?', '', /foreign travel/i],
+  ['Where does the loop bus stop for Toshogu on weekends?', '', /Yasukawacho/i],
+  ['Is the Akechidaira Ropeway open?', '', /suspended|August 31, 2027|31 August 2027/i],
+  ['How do I get to Kegon Falls from Nikko Station?', '', /Chuzenji/i],
+  ['What is the last train from Nikko to Tokyo?', '', /21:52|18:41/],
   // 5 Dec 2026 (w151): the Kamakura article's questions (kamakura-sources.md)
   ['How do I get from Tokyo to Kamakura?', '', /Yokosuka/i],
   ['What time does the Great Buddha in Kamakura open?', '', /8:00/],

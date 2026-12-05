@@ -77,6 +77,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "kusatsu-onsen": ("草津温泉", "Kusatsu Onsen", "kanto"),   # 5 Dec 2026 (w146)
     "kinosaki-onsen": ("城崎温泉", "Kinosaki Onsen", "kansai"),   # 5 Dec 2026 (w148): on the hub after the Nara card, under Kyoto Station
     "arima-onsen": ("有馬温泉", "Arima Onsen", "kansai"),   # 5 Dec 2026 (w149): on the hub after the Osaka Station card
+    "nikko-day-trip": ("日光", "Nikko Day Trip", "kanto"),   # 5 Dec 2026 (w152): on the hub after the Kamakura card
     "kamakura-day-trip": ("鎌倉", "Kamakura Day Trip", "kanto"),   # 5 Dec 2026 (w151): on the hub after the Tokyo Station card
     "matsumoto-castle": ("松本城", "Matsumoto Castle", "central"),   # 5 Dec 2026 (w150): on the hub after the Hakone card, under Shinjuku
     "japan-onsen-guide": ("温泉", "Onsen in Japan", "trip"),   # 5 Dec 2026 (w147)
