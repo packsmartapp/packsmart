@@ -162,3 +162,34 @@ Approximate prices a first-time visitor asks about, from official pages only (op
 ## Cars added 28 Nov 2026
 - Rental car: since 29 Nov 2026 the budget calculator uses the prices found on our car rental partner's own search (8 days from Narita, by car class; recorded in `tools/w86_japan_budget.py`). Not given to Packy, because car hire is booked through the compare-car-hire search on our guides.
 - Pre-booked airport pickup with driver (the airport-transfer partner's booking page, a partner price, owner's screenshots, 28 Nov 2026), quoted for Monday 30 November at 12:00, 4 people and 4 bags, taxes and fees included: Narita Airport to Tokyo Station, sedan, EUR 112; Haneda Airport to Tokyo Station, sedan, EUR 87; Kansai Airport to Osaka Station, minivan, EUR 155. The price depends on the time and the address. The calculator converts at 170 yen to the euro, one vehicle per 4 people. New Chitose and Kyoto: not checked.
+
+## Prices on the 7-day itinerary (read 5 Dec 2026 on the operators' and venues' own sites)
+- Kinkaku-ji: "Admission / General / 500 yen / Primary and Middle School Students / 300 yen"; "The admission fee may change
+  for special exhibitions." Source: https://www.shokoku-ji.jp/en/kinkakuji/access/
+- Ryoan-ji: "Admission / Adult / 600yen / High school student / 500yen / Elementary/Junior high school student / 300yen".
+  Source: http://www.ryoanji.jp/smph/eng/
+- Todai-ji Great Buddha Hall: "Adult ¥800", "6 – 12 years old ¥400"; with the Todai-ji Museum ¥1,200 (child ¥600).
+  Source: https://www.todaiji.or.jp/en/information/haikan/
+- Osaka Castle Nishinomaru Garden: 入園料 大人300円 (adults 300 yen; free for junior high age and under); the FAQ says
+  "大人：200円 ※2026年4月1日から大人300円となります" (300 yen from 1 April 2026). Closed Mondays (the next day if a holiday)
+  and 28 Dec to 4 Jan. Castle tower 大人1,200円. Source: Osaka Castle Park, https://www.osakacastlepark.jp/ (garden page
+  and FAQ, read through the site's data feed /cms/public/api/v1/articles/72 and /articles/3)
+- Kyoto City Bus flat fare: "市バス普通運賃（均一運賃区間）大人 230円 / 小児 120円" (page dated 10 Nov 2026,
+  https://www.city.kyoto.lg.jp/kotsu/page/0000240682.html). Subway & Bus 1-Day Pass "発売額 大人1,100円 小児550円"
+  (https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html). Bus-only 1-day pass: "令和5年9月30日をもって発売を終了しました"
+  (sales ended 30 Sep 2023; https://www.city.kyoto.lg.jp/kotsu/page/0000019521.html). Planned change (notice of 11 Nov
+  2026): a flat fare of "350円～400円程度" for non-residents and 200 yen for residents "令和9年度中" (April 2027 to March
+  2028), still needing national approval; the day pass price "検討中" (https://www.city.kyoto.lg.jp/kotsu/page/0000351261.html).
+- JR Kyoto to Nara: 乗車券 720円, こども 360円 (JR West MyDia fare search for 10 Dec 2026; some trains add a 330-yen seat
+  charge). Source: https://mydia.jr-odekake.net/cgi-bin/mydia.cgi
+- Kintetsu-Nara to Osaka-Namba: "Regular fare：\680". Source: https://eki.kintetsu.co.jp/english/N2?sf=Kintetsu-Nara&st=Osaka-Namba
+- Nankai Namba to Kansai Airport: "片道運賃（大人） 970 円" (42.8 km); Rapi:t seat ticket 700 yen (child 350 yen), Super
+  Seat 910 yen. Sources: https://kensaku.nankai.co.jp/pc/U1 , https://www.nankai.co.jp/traffic/express/rapit.html
+- Yamato TA-Q-BIN, Kanto to Kansai (rates revised 1 Oct 2025): 100 size 1,650 yen, 120 size 1,970 yen, 140 size 2,310
+  yen, 160 size 2,630 yen; 60 yen less cashless, 100 yen less if you drop it off yourself. Source:
+  https://www.kuronekoyamato.co.jp/ytc/customer/send/services/takkyubin/
+- Osaka Metro single fares: adults 190, 240, 290, 340 and 390 yen by distance; children 100 to 200 yen. Source:
+  https://subway.osakametro.co.jp/guide/fare/fare/price.php
+- Not found on an official site: the deer cracker price on naradeer.com (only the Nara City Tourism Association's "200 yen
+  (2024)", nara-sights-sources.md); overnight bus lowest fares (JR Bus Kanto: "check the fare on the booking site"; only
+  Dream Rurie printed, 9,000 yen plus a seat-class charge); Tokyo Metro fares (tokyometro.jp answers 403).

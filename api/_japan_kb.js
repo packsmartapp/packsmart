@@ -7307,6 +7307,49 @@ export default [
 "u": []
 },
 {
+"t": "japan prices > Japan prices: official sources (for Packy) > Prices on the 7-day itinerary (read 5 Dec 2026 on the operators' and venues' own sites)",
+"x": "- Kinkaku-ji: \"Admission / General / 500 yen / Primary and Middle School Students / 300 yen\"; \"The admission fee may change\n  for special exhibitions.\" Source: https://www.shokoku-ji.jp/en/kinkakuji/access/\n- Ryoan-ji: \"Admission / Adult / 600yen / High school student / 500yen / Elementary/Junior high school student / 300yen\".\n  Source: http://www.ryoanji.jp/smph/eng/\n- Todai-ji Great Buddha Hall: \"Adult ¥800\", \"6 – 12 years old ¥400\"; with the Todai-ji Museum ¥1,200 (child ¥600).\n  Source: https://www.todaiji.or.jp/en/information/haikan/",
+"u": [
+"https://www.shokoku-ji.jp/en/kinkakuji/access/",
+"http://www.ryoanji.jp/smph/eng/",
+"https://www.todaiji.or.jp/en/information/haikan/"
+]
+},
+{
+"t": "japan prices > Japan prices: official sources (for Packy) > Prices on the 7-day itinerary (read 5 Dec 2026 on the operators' and venues' own sites)",
+"x": "- Osaka Castle Nishinomaru Garden: 入園料 大人300円 (adults 300 yen; free for junior high age and under); the FAQ says\n  \"大人：200円 ※2026年4月1日から大人300円となります\" (300 yen from 1 April 2026). Closed Mondays (the next day if a holiday)\n  and 28 Dec to 4 Jan. Castle tower 大人1,200円. Source: Osaka Castle Park, https://www.osakacastlepark.jp/ (garden page\n  and FAQ, read through the site's data feed /cms/public/api/v1/articles/72 and /articles/3)",
+"u": [
+"https://www.osakacastlepark.jp/"
+]
+},
+{
+"t": "japan prices > Japan prices: official sources (for Packy) > Prices on the 7-day itinerary (read 5 Dec 2026 on the operators' and venues' own sites)",
+"x": "- Kyoto City Bus flat fare: \"市バス普通運賃（均一運賃区間）大人 230円 / 小児 120円\" (page dated 10 Nov 2026,\n  https://www.city.kyoto.lg.jp/kotsu/page/0000240682.html). Subway & Bus 1-Day Pass \"発売額 大人1,100円 小児550円\"\n  (https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html). Bus-only 1-day pass: \"令和5年9月30日をもって発売を終了しました\"\n  (sales ended 30 Sep 2023; https://www.city.kyoto.lg.jp/kotsu/page/0000019521.html). Planned change (notice of 11 Nov\n  2026): a flat fare of \"350円～400円程度\" for non-residents and 200 yen for residents \"令和9年度中\" (April 2027 to March\n  2028), still needing national approval; the day pass price \"検討中\" (https://www.city.kyoto.lg.jp/kotsu/page/0000351261.html).\n- JR Kyoto to Nara: 乗車券 720円, こども 360円 (JR West MyDia fare search for 10 Dec 2026; some trains add a 330-yen seat\n  charge). Source: https://mydia.jr-odekake.net/cgi-bin/mydia.cgi",
+"u": [
+"https://www.city.kyoto.lg.jp/kotsu/page/0000240682.html",
+"https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html",
+"https://www.city.kyoto.lg.jp/kotsu/page/0000019521.html",
+"https://www.city.kyoto.lg.jp/kotsu/page/0000351261.html",
+"https://mydia.jr-odekake.net/cgi-bin/mydia.cgi"
+]
+},
+{
+"t": "japan prices > Japan prices: official sources (for Packy) > Prices on the 7-day itinerary (read 5 Dec 2026 on the operators' and venues' own sites)",
+"x": "- Kintetsu-Nara to Osaka-Namba: \"Regular fare：\\680\". Source: https://eki.kintetsu.co.jp/english/N2?sf=Kintetsu-Nara&st=Osaka-Namba\n- Nankai Namba to Kansai Airport: \"片道運賃（大人） 970 円\" (42.8 km); Rapi:t seat ticket 700 yen (child 350 yen), Super\n  Seat 910 yen. Sources: https://kensaku.nankai.co.jp/pc/U1 , https://www.nankai.co.jp/traffic/express/rapit.html\n- Yamato TA-Q-BIN, Kanto to Kansai (rates revised 1 Oct 2025): 100 size 1,650 yen, 120 size 1,970 yen, 140 size 2,310\n  yen, 160 size 2,630 yen; 60 yen less cashless, 100 yen less if you drop it off yourself. Source:\n  https://www.kuronekoyamato.co.jp/ytc/customer/send/services/takkyubin/\n- Osaka Metro single fares: adults 190, 240, 290, 340 and 390 yen by distance; children 100 to 200 yen. Source:\n  https://subway.osakametro.co.jp/guide/fare/fare/price.php",
+"u": [
+"https://eki.kintetsu.co.jp/english/N2?sf=Kintetsu-Nara&st=Osaka-Namba",
+"https://kensaku.nankai.co.jp/pc/U1",
+"https://www.nankai.co.jp/traffic/express/rapit.html",
+"https://www.kuronekoyamato.co.jp/ytc/customer/send/services/takkyubin/",
+"https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+]
+},
+{
+"t": "japan prices > Japan prices: official sources (for Packy) > Prices on the 7-day itinerary (read 5 Dec 2026 on the operators' and venues' own sites)",
+"x": "- Not found on an official site: the deer cracker price on naradeer.com (only the Nara City Tourism Association's \"200 yen\n  (2024)\", nara-sights-sources.md); overnight bus lowest fares (JR Bus Kanto: \"check the fare on the booking site\"; only\n  Dream Rurie printed, 9,000 yen plus a seat-class charge); Tokyo Metro fares (tokyometro.jp answers 403).",
+"u": []
+},
+{
 "t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy)",
 "x": "How this note was made: written 2 Dec 2026 for Packy's answers on personal safety and natural hazards. Every fact below\nwas read on 2 Dec 2026 from an official or primary source, fetched directly that day: the Tokyo Metropolitan Police\nDepartment (keishicho.metro.tokyo.lg.jp, its English \"Multilingual\" pages and two Japanese pages), the Japan Tourism\nAgency's \"Safety tips for travelers\" site (jnto.go.jp/safety-tips), JNTO (japan.travel), the Japan Meteorological Agency\n(jma.go.jp, English pages), the Ministry of the Environment's heat illness site (wbgt.env.go.jp) and its bear pages\n(env.go.jp), the Ministry of Health, Labour and Welfare and its Narcotics Control Department (mhlw.go.jp, ncd.mhlw.go.jp),\nthe Casino Regulatory Commission (jcrc.go.jp), Osaka City's IR pages, Japan's official law database (e-Gov, laws.e-gov.go.jp),\nHokkaido Prefecture, the Hokkaido Regional Forest Office (Forestry Agency), Sapporo City, the Ministry of the Environment's\nKinki office, Nara Prefecture, Nagano Prefecture and JR Central. Quotes are exact; Japanese pages are translated faithfully\nand marked \"(translated)\". Where a page is old or two official pages differ, that is said. Medical emergencies (119,\nambulances, English-speaking doctors, the Japan Visitor Hotline 050-3816-2787, insurance) are in `japan-health-sources.md`;\nthe touting ban and the Shinjuku police drinking flyer for Kabukicho are in `golden-gai-sources.md`; women-only train cars\nare in `etiquette-sources.md`; drinking age, drinking in public and smoking are in `japan-daily-life-sources.md`; customs\nrules and typhoon and rainy-season averages are in `japan-basics-sources.md`; bringing controlled prescription drugs is in\n`japan-customs-medicines-sources.md`; Mt Fuji climbing rules are in `fuji-sources.md`. They are only pointed to here.",
 "u": []
