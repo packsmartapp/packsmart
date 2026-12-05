@@ -122,6 +122,10 @@ https://www.nishitetsu.jp/bus/rosen/airportexpress (Japanese)
   on board by credit card or transit IC card, 20 yen is taken off the fare above." "This route is running a trial as a
   fully cashless bus" (完全キャッシュレスバス実証運行中): pay by IC card or contactless credit card; from Hakata, board by
   the middle or rear door and touch on boarding and alighting. Journey time not given on the page.
+- Re-read 5 Dec 2026 (https://www.nishitetsu.jp/bus/rosen/akeito/): the same 400 yen and 20-yen card discount, and the
+  cashless trial still running, so every rider pays 380 yen. Boarding "福岡空港国際線発について 乗車時に運賃収受いたします。乗車時
+  前ドアよりご乗車ください" (from the airport: pay when boarding, board at the front door); from Hakata: "中ドアと後ろドアよりご乗車
+  ください", get off at the front, fare taken when getting off (since 1 Oct 2025).
 - Direct bus to Tenjin (Nishitetsu, translated): "Airport Express" from the Nishitetsu Tenjin Expressway Bus Terminal
   (stand 6) to the international terminal (stand 8), "does not stop at stops on the way". Adult 500 yen (480 yen with a
   transit IC card), child 250 yen (240 yen); "Credit cards cannot be used." Journey time not given.

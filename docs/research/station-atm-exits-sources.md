@@ -182,3 +182,8 @@ JR West Osaka Station map ("Current as of January 14, 2026"), https://www.westjr
 - Walk times to Grand Front Osaka, Hankyu or Hanshin stations, Kitashinchi from JR Osaka (official pages give direction only; Grand Front's own site is blocked; OSAKA-INFO's Grand Front page lists stations but no minutes).
 - Umeda Sky Building's own access page (blocked).
 - Japan Post Bank ATMs in Umeda (JP Bank blocked).
+
+## Tokyo Station baggage (Tokyo Station City, read 5 Dec 2026)
+Source: http://www.tokyostationcity.com/en/information/
+- "Shinkansen Parcel Service & Baggage Storage Location: Outside Yaesu South Gate Hours: 5:30 to 23:00 Service Details : luggage transportation (Hakobyun Quick), temporary luggage storage"; Hakobyun Quick is "for city to city delivered by JR-East Shinkansen", requests "until 30 minutes before each train leaves", no pre-registration. The page also lists a JR EAST Travel Service Center baggage storage (1F Marunouchi North Gate) and a cloak service (B1, inside GRANSTA TOKYO), and a "Same-day baggage hotel delivery service" heading without details.
+- Not settled: the Airport Limousine Bus stop. The bus company (via the generator's sources) lists the Tekko Building by the Yaesu North Exit; Tokyo Station City's access page says the bus from Haneda is "Bound for Tokyo Station Yaesu South Exit" (where it arrives). limousinebus.co.jp answers 403.

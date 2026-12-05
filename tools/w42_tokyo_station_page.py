@@ -615,7 +615,7 @@ EXITS = """<h2 id="exits">Which exit for where?</h2>
 <tr><td><strong>Marunouchi Building and Shin-Marunouchi Building</strong></td><td>Marunouchi side (west)</td><td>About 1 minute from the station (GO TOKYO).</td></tr>
 <tr><td><strong>Tokyo Station Hotel (red-brick building)</strong></td><td>Marunouchi South Gate</td><td>The hotel entrance is on the ground floor, direct from the gate.</td></tr>
 <tr><td><strong>JR EAST Travel Service Center</strong></td><td>Marunouchi North Gate, 1F</td><td>Outside the ticket gates. Rail passes, tickets and currency exchange.</td></tr>
-<tr><td><strong>Narita Express</strong></td><td>Marunouchi Central Gate</td><td>Then down to B1, B4 and the B5 platforms. Tokyo Station City's 1F map (August 2026) marks the Marunouchi Central Gate &ldquo;9:30 to 17:00, IC card only&rdquo;. If it is closed to you, ask station staff.</td></tr>
+<tr><td><strong>Narita Express</strong></td><td>Marunouchi Central Gate</td><td>Then down to B1, B4 and the B5 platforms. Tokyo Station City's 1F map (August 2026) marks the Marunouchi Central Gate &ldquo;9:30 to 17:00, IC card only&rdquo;. If it is closed to you (a paper ticket or rail pass, or outside those hours), use a staffed gate and ask station staff for the Narita Express.</td></tr>
 <tr><td><strong>Bullet trains (Shinkansen)</strong></td><td>Yaesu side (east)</td><td>Tokyo Station City recommends the Yaesu side for Smart EX tickets.</td></tr>
 <tr><td><strong>JR Expressway Bus and Tokyo Station Yaesu Gate buses</strong></td><td>Yaesu South Gate, 1F</td><td>JR Expressway Bus: directly in front of the ticket gates. Yaesu Gate buses: go straight on from the gate.</td></tr>
 <tr><td><strong>Bus Terminal Tokyo Yaesu</strong></td><td>Yaesu side (east)</td><td>In Tokyo Midtown Yaesu, B1 and B2F. GO TOKYO says it is connected to the Yaesu central gate. We did not find an official walking time.</td></tr>
@@ -1602,7 +1602,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li><b>Marunouchi Building:</b> Marunouchi side, about 1 min.</li>'
       +'<li><b>Tokyo Station Hotel (red-brick building):</b> Marunouchi South Gate.</li>'
       +'<li><b>Travel Service Center (passes, currency exchange):</b> outside the 1F Marunouchi North Gate.</li>'
-      +'<li><b>Narita Express:</b> Marunouchi Central Gate, then down to B5. The map marks this gate 9:30 to 17:00, IC card only.</li>'
+      +'<li><b>Narita Express:</b> Marunouchi Central Gate, then down to B5. The map marks this gate 9:30 to 17:00, IC card only: with a paper ticket or a rail pass, or outside those hours, use a staffed gate and ask for the Narita Express.</li>'
       +'<li><b>Bullet trains:</b> Yaesu side.</li>'
       +'<li><b>JR Expressway Bus and Yaesu Gate buses:</b> 1F Yaesu South Gate.</li>'
       +'<li><b>Bus Terminal Tokyo Yaesu:</b> Tokyo Midtown Yaesu, B1 and B2F, connected to the Yaesu central gate.</li>'
@@ -1631,7 +1631,7 @@ POCKET_HTML = """<!DOCTYPE html>
   function bagsHTML(){
     return '<ul class="pl"><li><b>Coin lockers:</b> around the station. Tokyo Station City links to a locker search tool. Big-station lockers fill up fast (JNTO).</li>'
       +'<li><b>JR East Travel Service Center:</b> keeps luggage for the day only. On your left after the Marunouchi North ticket gate, 1F. Check JR East for hours.</li>'
-      +'<li><b>Sending a bag to your hotel:</b> check JR East&rsquo;s page for the delivery counter.</li>'
+      +'<li><b>Bags:</b> Shinkansen Parcel Service &amp; Baggage Storage, outside the Yaesu South Gate, 5:30 to 23:00, keeps bags for the day and sends them to other cities by JR East Shinkansen (Tokyo Station City, checked 5 December 2026). Ask there about delivery to your hotel.</li>'
       +'<li><b>Big bags on the Shinkansen:</b> on the Tokaido and Sanyo lines, over 160 cm (sum of three sides) up to 250 cm needs a seat with an oversized baggage area, reserved in advance. 160 cm or less goes on the racks or the deck. JR East&rsquo;s lines have no designated seats for oversized luggage.</li>'
       +'<li>Write down your hotel name, address and phone number. Keep medicines, valuables and chargers with you.</li></ul>'
       +klp('klook-tokyo-station-luggage','Luggage storage listing')
@@ -1680,7 +1680,7 @@ POCKET_HTML = """<!DOCTYPE html>
     ['Check the board','Check your platform on the board inside the gate. Several lines share platform numbers 1 to 4, so read the line name too.'],
     ['Need help or storage','JR East Travel Service Center: left after the Marunouchi North ticket gate, 1F. It keeps bags for the day only.']];
   var DEP=[['Know your platform','Tokaido and Sanyo Shinkansen: platforms 14 to 19. Tohoku, Joetsu and Hokuriku: 20 to 23. Narita Express: usually 3 or 4, underground.'],
-    ['Pick your side','Yaesu side for bullet trains and airport buses. Marunouchi Central Gate for the Narita Express (down to B1, B4, then B5).'],
+    ['Pick your side','Yaesu side for bullet trains and airport buses. Marunouchi Central Gate for the Narita Express (down to B1, B4, then B5); with a paper ticket or rail pass, ask at a staffed gate.'],
     ['Bags','Coin lockers are around the station. The Travel Service Center keeps bags for the day only.'],
     ['Allow walking time','The two sides are about a 10-minute walk apart (Tokyo Station City). Add a buffer with luggage.'],
     ['Go to your platform','Check the display for your train, and your ticket for your car and seat. Wait at your car number.']];

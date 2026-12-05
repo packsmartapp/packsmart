@@ -211,10 +211,10 @@ FAQ = [
     ("How do I get from Fukuoka Airport to Hakata Station?",
      "From the domestic terminal, take the subway Airport Line: Hakata is the second stop, about 5 minutes. The subway station is connected by escalator "
      "to the south side of the domestic terminal. From the international terminal there is no subway: take the free shuttle bus from stop 5 to the domestic "
-     "terminal (about 10 minutes), or the direct bus from stops 6 and 7 to Hakata Station's Chikushi Exit, 400 yen, which takes no cash."),
+     "terminal (about 10 minutes), or the direct bus from stops 6 and 7 to Hakata Station's Chikushi Exit, 380 yen by IC card or contactless card (no cash)."),
     ("Can I pay cash on the bus from the international terminal to Hakata Station?",
      "No. Nishitetsu runs the Hakata Station (Chikushi Exit) to international terminal route as a fully cashless trial: pay with a transit IC card or a "
-     "contactless credit card. The adult fare is 400 yen, and 20 yen less when you pay by card or IC card on board. With cash only, take the free shuttle "
+     "contactless credit card. The adult fare is 400 yen, 20 yen less when you pay by card or IC card on board, which is how everyone pays, so 380 yen. With cash only, take the free shuttle "
      "to the domestic terminal and the subway instead."),
     ("Where are the coin lockers at Hakata Station?",
      "In the JR Hakata City building: Amu Plaza B1F (5:30 to 24:00), Amu Plaza 3F near the 3F ticket gate (9:30 to 21:30), Kooten 9F and 10F (10:00 to 23:00, "
@@ -463,7 +463,7 @@ QUICK = """<div class="ps-card" id="quick">
 <h2>Quick answer: Hakata Station</h2>
 <ul>
 <li><strong>Two sides:</strong> the <strong>Hakata Gate</strong> faces Tenjin and the Hakata Bus Terminal; the <strong>Chikushi Gate</strong> faces the airport side and the bus to the international terminal. The subway has entrances on both.</li>
-<li><strong>From Fukuoka Airport:</strong> the subway Airport Line from the <strong>domestic terminal</strong>, about 5 minutes to Hakata, 11 to Tenjin. From the <strong>international terminal</strong>: the free shuttle bus to the domestic terminal, or the bus to the Chikushi Exit, 400 yen, <strong>no cash</strong> (IC card or contactless card only).</li>
+<li><strong>From Fukuoka Airport:</strong> the subway Airport Line from the <strong>domestic terminal</strong>, about 5 minutes to Hakata, 11 to Tenjin. From the <strong>international terminal</strong>: the free shuttle bus to the domestic terminal, or the bus to the Chikushi Exit, 380 yen by IC card or contactless card, <strong>no cash</strong>.</li>
 <li><strong>Shinkansen:</strong> tracks 11 to 16. About 1 hour to Hiroshima, 2 hours 30 minutes to Shin-Osaka, 5 hours to Tokyo, 30 to 40 minutes to Kumamoto on the fastest trains. JR lines: tracks 1 to 8.</li>
 <li><strong>Japan Rail Pass:</strong> not valid on Nozomi or Mizuho on its own. Take a Hikari, Sakura, Kodama or Tsubame, or buy the extra NOZOMI MIZUHO ticket (Hakata to Shin-Osaka 4,960 yen).</li>
 <li><strong>Lockers:</strong> in the JR Hakata City building, 500 to 1,200 yen; the Kooten 9F and 10F lockers take <strong>cashless payment only</strong>.</li>
@@ -578,7 +578,7 @@ AIRPORT = """<h2 id="airport">Fukuoka Airport to Hakata and Tenjin</h2>
 <tbody>
 <tr><td><strong>Domestic terminal</strong></td><td>Subway Airport Line from Fukuoka-kuko (Airport) station</td><td>About 5 min (Tenjin about 11 min)</td><td>By distance; contactless cards, IC cards and tickets</td></tr>
 <tr><td><strong>International terminal</strong></td><td>Free shuttle bus from stop 5 to the domestic terminal, then the subway</td><td>About 10 min on the shuttle, then 5 min</td><td>Shuttle free</td></tr>
-<tr><td><strong>International terminal</strong></td><td>Direct bus from stops 6 and 7 to <strong>Hakata Station, Chikushi Exit</strong></td><td>Journey time not confirmed</td><td><strong>400 yen, no cash:</strong> IC card or contactless card</td></tr>
+<tr><td><strong>International terminal</strong></td><td>Direct bus from stops 6 and 7 to <strong>Hakata Station, Chikushi Exit</strong></td><td>Journey time not confirmed</td><td><strong>380 yen, no cash:</strong> IC card or contactless card (400 yen less the 20-yen card discount)</td></tr>
 </tbody></table></div>
 
 <h3>The subway from the domestic terminal</h3>
@@ -594,7 +594,7 @@ AIRPORT = """<h2 id="airport">Fukuoka Airport to Hakata and Tenjin</h2>
 <h3>From the international terminal</h3>
 <ul>
 <li><strong>Free shuttle bus:</strong> &ldquo;exit through the arrival gate and board the free shuttle bus at bus stop 5&rdquo;, then get off at the next stop, the Domestic Passenger Terminal Building South Bus Boarding Area, near the subway entrances. About 10 minutes. From the international terminal first about 6:17, then every 6 to 7 minutes, last about 23:21; back from the domestic terminal first about 6:00, last about 23:19. Departure times are estimates; all buses have wheelchair ramps.</li>
-<li><strong>Direct bus to Hakata Station (Chikushi Exit):</strong> Nishitetsu, from stops 6 and 7. Adult 400 yen, 20 yen less when you pay by credit card or IC card on board. It runs as a <strong>fully cashless trial</strong>: pay with a transit IC card or a contactless credit card; cash is not taken. Since 26 April 2025 it stops at the Chikushi Exit, not the Hakata Bus Terminal. From Hakata, board by the middle or rear door and touch your card when you get on and off. Its journey time and first and last buses were not on the page: ask at the airport&rsquo;s tourist information (below) and check before you travel.</li>
+<li><strong>Direct bus to Hakata Station (Chikushi Exit):</strong> Nishitetsu, from stops 6 and 7. Adult 400 yen, 20 yen less when you pay by credit card or IC card on board, so 380 yen, because it runs as a <strong>fully cashless trial</strong>: pay with a transit IC card or a contactless credit card; cash is not taken. Since 26 April 2025 it stops at the Chikushi Exit, not the Hakata Bus Terminal. From Hakata, board by the middle or rear door and touch your card when you get on and off; from the airport, board at the front door and pay as you get on (Nishitetsu, checked 5 December 2026). Its journey time and first and last buses were not on the page: ask at the airport&rsquo;s tourist information (below) and check before you travel.</li>
 <li><strong>To Tenjin:</strong> the Airport Express runs between the international terminal (stand 8) and the Nishitetsu Tenjin Expressway Bus Terminal (stand 6), with no stops on the way. Adult 500 yen (480 yen with an IC card), child 250 yen. &ldquo;Credit cards cannot be used.&rdquo;</li>
 <li>Other buses to Hakata and Tenjin leave from stand 11; we could not read their operator&rsquo;s page.</li>
 </ul>
@@ -1506,7 +1506,7 @@ FINDER_DATA = {
         ["bus", "Buses", {
             "T1": "Hakata Bus Terminal is on this side: city and highway buses, with an information desk. Its floors, counters and hours were not confirmed: ask at its information desk. "
                   "City buses within Hakata Station, Tenjin, Kuramoto and Yakuin-ekimae: 150 yen. The bus to the airport's international terminal leaves from the other side, the Chikushi Exit.",
-            "T2": "Nishitetsu bus stops are on this side, including the bus to the airport's international terminal (from the Chikushi Exit since 26 April 2025): 400 yen, no cash, IC card or contactless card only. "
+            "T2": "Nishitetsu bus stops are on this side, including the bus to the airport's international terminal (from the Chikushi Exit since 26 April 2025): 380 yen by IC card or contactless card, no cash. Board by the middle or rear door and touch your card on and off. "
                   "Hakata Bus Terminal (highway buses) is on the other side, the Hakata Gate.",
         }],
         ["wifi", "Wi-Fi", {"T1": _WIFI, "T2": _WIFI}],
@@ -1565,7 +1565,7 @@ POCKET_HTML = """<!DOCTYPE html>
 <div class="heroline"><span class="big2">5&nbsp;min</span><span><b>Subway: domestic terminal to Hakata.</b><br>Airport Line, 2 stops. Tenjin about 11 min.</span></div>
 <ul class="lastl">
 <li class="hot"><span class="tm">Intl</span><span class="wh"><b>Arriving from abroad?</b>No subway at the international terminal: free shuttle from stop 5 (about 10 min), or the bus to Hakata</span></li>
-<li><span class="tm q">No cash</span><span class="wh"><b>Bus to Hakata, Chikushi Exit</b>Stops 6 and 7, 400 yen. IC card or contactless card only</span></li>
+<li><span class="tm q">No cash</span><span class="wh"><b>Bus to Hakata, Chikushi Exit</b>Stops 6 and 7, 380 yen by IC card or contactless card. Board at the front door</span></li>
 <li><span class="tm">5:43</span><span class="wh"><b>First subway from the airport</b>Last about 0:35</span></li>
 <li><span class="tm">0:38</span><span class="wh"><b>Last subway from Hakata to the airport</b>First about 5:50</span></li>
 </ul>
@@ -1753,8 +1753,8 @@ POCKET_HTML = """<!DOCTYPE html>
       +src('Fukuoka Airport')+more('#airport');
   }
   function airBusHTML(){
-    return '<p class="n2">Bus from the international terminal, stops 6 and 7, to <b>Hakata Station, Chikushi Exit</b>: <b>400 yen, no cash.</b></p>'
-      +'<ul class="pl"><li>A <b>fully cashless trial</b>: pay with a transit IC card or a contactless credit card. 20 yen less when you pay by card or IC card on board.</li>'
+    return '<p class="n2">Bus from the international terminal, stops 6 and 7, to <b>Hakata Station, Chikushi Exit</b>: <b>380 yen, no cash.</b></p>'
+      +'<ul class="pl"><li>A <b>fully cashless trial</b>: pay with a transit IC card or a contactless credit card. The fare is 400 yen less the 20-yen card discount. At the airport, board at the front door and pay as you get on.</li>'
       +'<li>From Hakata: the Chikushi Exit (since 26 April 2025). Board by the middle or rear door; touch your card when you get on and off.</li>'
       +'<li>Journey time and first and last buses were not on Nishitetsu&rsquo;s page: ask at the airport&rsquo;s tourist information (international terminal 1F, 8:00 to 21:00).</li>'
       +'<li>Only cash? Take the free shuttle and the subway.</li></ul>'

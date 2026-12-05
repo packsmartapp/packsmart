@@ -2248,7 +2248,14 @@ export default [
 },
 {
 "t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > International terminal: shuttle and direct buses (Fukuoka Airport, Nishitetsu, read 30 Nov 2026)",
-"x": "- Direct bus to Tenjin (Nishitetsu, translated): \"Airport Express\" from the Nishitetsu Tenjin Expressway Bus Terminal\n  (stand 6) to the international terminal (stand 8), \"does not stop at stops on the way\". Adult 500 yen (480 yen with a\n  transit IC card), child 250 yen (240 yen); \"Credit cards cannot be used.\" Journey time not given.\n- The airport bus page also lists HEARTS buses \"Hakata Station/ Tenjin Station\" from stand 11 (only HEARTS uses it);\n  its operator site could not be read (Gaps).\n- Taxi enquiries: Fukuoka City Taxi Association 092-434-5100 (\"Weekdays, 9:00 -17:00\", \"Japanese only\").",
+"x": "- Re-read 5 Dec 2026 (https://www.nishitetsu.jp/bus/rosen/akeito/): the same 400 yen and 20-yen card discount, and the\n  cashless trial still running, so every rider pays 380 yen. Boarding \"福岡空港国際線発について 乗車時に運賃収受いたします。乗車時\n  前ドアよりご乗車ください\" (from the airport: pay when boarding, board at the front door); from Hakata: \"中ドアと後ろドアよりご乗車\n  ください\", get off at the front, fare taken when getting off (since 1 Oct 2025).\n- Direct bus to Tenjin (Nishitetsu, translated): \"Airport Express\" from the Nishitetsu Tenjin Expressway Bus Terminal\n  (stand 6) to the international terminal (stand 8), \"does not stop at stops on the way\". Adult 500 yen (480 yen with a\n  transit IC card), child 250 yen (240 yen); \"Credit cards cannot be used.\" Journey time not given.",
+"u": [
+"https://www.nishitetsu.jp/bus/rosen/akeito/"
+]
+},
+{
+"t": "fukuoka > Hakata Station and Fukuoka: sources and facts (research for the Hakata Station Pocket Guide and article, a Fukuoka Airport section, and the Osaka to Fukuoka and Hiroshima to Fukuoka route articles) > International terminal: shuttle and direct buses (Fukuoka Airport, Nishitetsu, read 30 Nov 2026)",
+"x": "- The airport bus page also lists HEARTS buses \"Hakata Station/ Tenjin Station\" from stand 11 (only HEARTS uses it);\n  its operator site could not be read (Gaps).\n- Taxi enquiries: Fukuoka City Taxi Association 092-434-5100 (\"Weekdays, 9:00 -17:00\", \"Japanese only\").",
 "u": []
 },
 {
@@ -13540,6 +13547,18 @@ export default [
 {
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Osaka Station / Umeda > Not verified (Osaka)",
 "x": "- Floor of the Seven Bank \"JR Osaka Station\" ATM (Seven Bank says 3F Tourist Service Center; other sources put the tourist centre on 1F).\n- Any staffed currency-exchange counter at JR Osaka Station (Travelex site blocked).\n- Walk times to Grand Front Osaka, Hankyu or Hanshin stations, Kitashinchi from JR Osaka (official pages give direction only; Grand Front's own site is blocked; OSAKA-INFO's Grand Front page lists stations but no minutes).\n- Umeda Sky Building's own access page (blocked).\n- Japan Post Bank ATMs in Umeda (JP Bank blocked).",
+"u": []
+},
+{
+"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Tokyo Station baggage (Tokyo Station City, read 5 Dec 2026)",
+"x": "Source: http://www.tokyostationcity.com/en/information/\n- \"Shinkansen Parcel Service & Baggage Storage Location: Outside Yaesu South Gate Hours: 5:30 to 23:00 Service Details : luggage transportation (Hakobyun Quick), temporary luggage storage\"; Hakobyun Quick is \"for city to city delivered by JR-East Shinkansen\", requests \"until 30 minutes before each train leaves\", no pre-registration. The page also lists a JR EAST Travel Service Center baggage storage (1F Marunouchi North Gate) and a cloak service (B1, inside GRANSTA TOKYO), and a \"Same-day baggage hotel delivery service\" heading without details.",
+"u": [
+"http://www.tokyostationcity.com/en/information/"
+]
+},
+{
+"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Tokyo Station baggage (Tokyo Station City, read 5 Dec 2026)",
+"x": "- Not settled: the Airport Limousine Bus stop. The bus company (via the generator's sources) lists the Tekko Building by the Yaesu North Exit; Tokyo Station City's access page says the bus from Haneda is \"Bound for Tokyo Station Yaesu South Exit\" (where it arrives). limousinebus.co.jp answers 403.",
 "u": []
 },
 {
