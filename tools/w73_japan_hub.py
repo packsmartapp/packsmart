@@ -38,7 +38,10 @@ DESC = ("Every PackSmart guide for Japan in one place: trip planning, the Narita
 PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide"]
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]
 # articles shown as a ticket card right after their station's card (owner, 1 Dec 2026: Golden Gai on the hub)
-STATION_EXTRAS = {# Sapporo Snow Festival (w154, 5 Dec 2026): in Sapporo itself, after the Sapporo Station card
+STATION_EXTRAS = {# Asakusa and Senso-ji (w158, 5 Dec 2026): the Ginza Line from Ueno, so right after the Ueno Station card
+                  "ueno-station-guide": [("asakusa", "浅草寺", "From Ueno, on the Ginza Line", "asakusa-senso-ji",
+                                          "Asakusa and Senso-ji", "What time does Senso-ji open and close?")],
+                  # Sapporo Snow Festival (w154, 5 Dec 2026): in Sapporo itself, after the Sapporo Station card
                   "sapporo-station-guide": [("snowfes", "雪まつり", "In Sapporo, 4 to 11 February 2027", "sapporo-snow-festival",
                                              "Sapporo Snow Festival 2027", "When is the Sapporo Snow Festival 2027?")],
                   # Kamakura (w151, 5 Dec 2026): the Yokosuka Line from Tokyo Station, so right after the Tokyo Station card
@@ -944,6 +947,9 @@ ARTICLE_CARDS = {"peace": {"name": "Peace Memorial Park", "blurb": "The museum a
                  # Fushimi Inari and Arashiyama (w157, 5 Dec 2026)
                  "inari": {"name": "Fushimi Inari and Arashiyama", "blurb": "Both in one day from Kyoto Station: the torii walk up Mt Inari, the Bamboo Grove and Tenryu-ji, the trains between them, the last trains back and what runs this winter.",
                            "checked": "5 DEC<br>2026", "top": "乗車券</span> · Day-trip ticket", "stub": "鳥居</span> · TORII", "note": "Trains, torii<br>Bamboo", "ask": "Fushimi Inari"},
+                 # Asakusa and Senso-ji (w158, 5 Dec 2026)
+                 "asakusa": {"name": "Asakusa and Senso-ji", "blurb": "Tokyo's oldest temple: the hours and evening lights, which of the four stations and exits, the Hagoita Market and New Year, the free terrace and the river walk to TOKYO SKYTREE.",
+                             "checked": "5 DEC<br>2026", "top": "参拝券</span> · Temple visit", "stub": "雷門</span> · GATE", "note": "Hours, exits<br>Winter events", "ask": "Senso-ji"},
                  # Kinosaki Onsen (w148, 5 Dec 2026)
                  "kinosaki": {"name": "Kinosaki Onsen", "blurb": "The onsen town in northern Hyogo: the direct trains from Kyoto and Osaka, the six public baths that allow tattoos, their hours, yukata and winter.",
                               "checked": "5 DEC<br>2026", "top": "乗車券</span> · Train ticket", "stub": "外湯</span> · SOTOYU", "note": "Trains, baths<br>Tattoos OK", "ask": "Kinosaki Onsen"},
