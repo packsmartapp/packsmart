@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://www.packsmartapp.com/japan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -705,6 +705,12 @@
   <url>
     <loc>https://www.packsmartapp.com/blog/japan-itinerary-10-14-days</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.packsmartapp.com/blog/jigokudani-snow-monkey-park</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

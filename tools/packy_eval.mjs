@@ -450,6 +450,14 @@ const CASES = [
   ['When does the JR Pass pay off?', 'japan', /52,600/],
   ['How long is the train from Tokyo to Kanazawa?', 'japan', /2 h(ours?)? 27|Kagayaki/i],
   ['Can I use the Nozomi with the JR Pass?', 'japan', /NOZOMI MIZUHO Ticket/i],
+  // 5 Dec 2026 (w144): the Snow Monkey Park article's questions (jigokudani-sources.md)
+  ['How do I get to the Snow Monkey Park from Nagano?', '', /Ex24|East Exit|Yudanaka/i],
+  ['When do the snow monkeys bathe?', '', /December to March/i],
+  ['Do I need to book the bus to the Snow Monkey Park?', '', /Snow Monkey Pass for Bus|セットチケット|このチケットがないと/i],
+  ['How much is the Snow Monkey Pass?', '', /5,100|6,800/],
+  ['What are the opening hours of the Jigokudani Monkey Park?', '', /9:00|16:00/],
+  ['Can I use the public baths in Shibu Onsen if I am not staying there?', '', /Oyu|大湯/i],
+  ['What time does Zenko-ji open?', '', /O-ASAJI|morning service/i],
   // 4 Dec 2026 (w140): the Hakone day trip article's questions (hakone-sources.md)
   ['How do I get from Tokyo to Hakone?', 'hakone', /Romancecar|80 min/i],
   ['How do I get from Shinjuku to Hakone?', '', /platforms 2 and 3|Romancecar/i],

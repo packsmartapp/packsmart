@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 04 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 05 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -197,6 +197,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w141_japan_10_14_day_itinerary_page.py` | w141: new page /blog/japan-itinerary-10-14-days (4 Dec 2026, backlog B110 step 4). A Japan itinerary for 10 days and for |
 | `w142_save_first_guide.py` | w142: one main button, "Save your first Pocket Guide in 10 seconds" (owner, 4 Dec 2026, from tester feedback: |
 | `w143_pocket_email.py` | w143: "Email me this guide" on the Pocket Guides (owner, 4 Dec 2026, from tester feedback: capture the email at the moment |
+| `w144_jigokudani_page.py` | w144: new page /blog/jigokudani-snow-monkey-park (5 Dec 2026, owner's go-ahead after the Keyword Planner data: "jigokudani |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -214,11 +215,11 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 **Pocket Guides (17):** `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
-**Blog and guides (`public/blog/`, 99 pages).** Japan-related (17): `cost-of-living-japan.html`, `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-etiquette.html`, `japan-itinerary-10-14-days.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-to-fukuoka.html`, `osaka-to-hiroshima.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
+**Blog and guides (`public/blog/`, 100 pages).** Japan-related (17): `cost-of-living-japan.html`, `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-etiquette.html`, `japan-itinerary-10-14-days.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-to-fukuoka.html`, `osaka-to-hiroshima.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 266 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 267 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `favicon-v2.ico`, `favicon.ico`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

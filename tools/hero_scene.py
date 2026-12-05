@@ -26,7 +26,8 @@ lantern, pines and three deer on the lawn, no people, kind "nara-deer-pagoda") a
 with two gondolas over a steaming volcanic valley at dusk, Lake Ashi below with a red torii standing in the water and a
 small sailing boat, wooded hills, no people, kind "hakone-ropeway") and w141 (Japan itinerary for 10 and 14 days, 4 Dec 2026:
 a line of stops at dusk, left to right Tokyo's towers, Mt Fuji, a Kyoto pagoda, Osaka Castle and Miyajima's torii in the
-water, with a Shinkansen on a viaduct in front and a dotted route with a stop under each place, no people, kind "route-stops").
+water, with a Shinkansen on a viaduct in front and a dotted route with a stop under each place, no people, kind "route-stops") and w144 (Jigokudani Snow Monkey Park, 5 Dec 2026: snow monkeys sitting in a steaming
+rock pool in a snowy valley at dusk, snow on the rocks and the pines, snow falling, no people, kind "snow-monkeys").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -890,10 +891,65 @@ def _route_stops():
     ground = '<rect x="-600" y="165" width="2400" height="45" fill="#1a1d42"/>'
     return defs + sky + stars + fuji + tok + pag + cas + sea + tor + via + train + ground + route
 
+def _snow_monkeys():
+    # Jigokudani Snow Monkey Park (w144, 5 Dec 2026): a steaming rock pool in a snowy valley at dusk, three snow monkeys
+    # in the water (a mother with a baby, one with its eyes shut) and one on a snowy rock at the edge; snowy pines on the
+    # slopes and snow falling. Drawn, not a copy of any photo; no people. The pool stays centred; the slopes run past both edges.
+    defs = ('<defs><linearGradient id="psSmSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="170">'
+            '<stop offset="0" stop-color="#1f2252" stop-opacity="0"/><stop offset=".5" stop-color="#2c3168"/>'
+            '<stop offset=".85" stop-color="#5d5d92"/><stop offset="1" stop-color="#9aa0cc"/></linearGradient>'
+            '<radialGradient id="psSmPool" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#7fd0d6"/><stop offset="1" stop-color="#2f6f8e"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="320" fill="url(#psSmSky)"/>'
+    slopes = ('<path d="M-600 100 Q-300 60 0 86 Q160 50 300 92 Q380 112 420 132 L580 132 Q640 104 760 82 Q900 58 1050 84 Q1400 56 1800 96 V200 H-600Z" fill="#dfe4f3"/>'
+              '<path d="M-600 130 Q-250 104 100 122 Q260 116 360 140 L640 140 Q760 112 920 122 Q1300 100 1800 130 V200 H-600Z" fill="#c7cee6"/>')
+    def pine(x, base, h):
+        out = '<rect x="%d" y="%d" width="4" height="10" fill="#1c2236"/>' % (x - 2, base - 10)
+        for k in range(3):
+            w = 15 - k * 4
+            y = base - 8 - k * h // 3
+            out += '<path d="M%d %d L%d %d L%d %d Z" fill="#1f3a40"/>' % (x - w, y, x, y - h // 2, x + w, y)
+            out += '<path d="M%d %d L%d %d L%d %d Q%d %d %d %dZ" fill="#f4f6fc"/>' % (x - w * .55, y - h // 5, x, y - h // 2, x + w * .55, y - h // 5, x, y - h // 4, x - w * .55, y - h // 5)
+        return out
+    pines = "".join(pine(x, b, h) for x, b, h in ((-260, 112, 48), (-170, 104, 56), (-80, 100, 44), (20, 96, 52), (120, 92, 58), (210, 104, 46),
+                                                  (790, 96, 52), (870, 90, 58), (960, 96, 46), (1060, 100, 54), (1160, 104, 48), (1250, 110, 52)))
+    rocks = ('<g fill="#4a4f6e"><ellipse cx="330" cy="168" rx="62" ry="24"/><ellipse cx="672" cy="166" rx="66" ry="26"/>'
+             '<ellipse cx="430" cy="186" rx="60" ry="14"/><ellipse cx="590" cy="188" rx="64" ry="14"/></g>'
+             '<g fill="#f4f6fc"><path d="M272 160 Q330 136 390 158 Q330 150 272 160Z"/><path d="M610 158 Q672 132 736 156 Q672 148 610 158Z"/></g>')
+    pool = ('<ellipse cx="500" cy="168" rx="150" ry="24" fill="url(#psSmPool)"/>'
+            '<ellipse cx="470" cy="160" rx="70" ry="4" fill="#d9f6f7" opacity=".5"/>')
+    fur, face = "#8c7f7a", "#e58f8c"
+    def monkey(x, y, s=1.0, closed=False):
+        # head and shoulders above the water: a round furry head, a pink face, two dark eyes (or shut)
+        g = '<g transform="translate(%s %s) scale(%s)">' % (x, y, s)
+        g += '<ellipse cx="0" cy="8" rx="17" ry="9" fill="%s"/>' % fur                         # shoulders in the water
+        g += '<circle cx="0" cy="-6" r="13" fill="%s"/>' % fur                                 # head
+        g += '<path d="M-12 -12 Q-6 -20 0 -19 Q6 -20 12 -12" fill="#a59792"/>'                 # fur on the crown, frosted
+        g += '<ellipse cx="0" cy="-3" rx="8" ry="8.5" fill="%s"/>' % face                     # face
+        if closed:
+            g += '<path d="M-5 -5 q2 1.6 4 0 M1 -5 q2 1.6 4 0" stroke="#3b2a2a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+        else:
+            g += '<circle cx="-3" cy="-5" r="1.4" fill="#2a1d1d"/><circle cx="3" cy="-5" r="1.4" fill="#2a1d1d"/>'
+        g += '<path d="M-2 1 q2 1.2 4 0" stroke="#7a4a4a" stroke-width="1" fill="none"/>'
+        g += '<path d="M-13 -9 q-3 -3 -1 -6 M13 -9 q3 -3 1 -6" stroke="#a59792" stroke-width="2" fill="none" opacity=".8"/>'
+        return g + '</g>'
+    sitting = ('<g transform="translate(676 120)"><ellipse cx="0" cy="22" rx="20" ry="18" fill="%s"/>' % fur
+               + '<circle cx="2" cy="-2" r="13" fill="%s"/><ellipse cx="4" cy="1" rx="8" ry="8.5" fill="%s"/>' % (fur, face)
+               + '<circle cx="1" cy="-1" r="1.4" fill="#2a1d1d"/><circle cx="7" cy="-1" r="1.4" fill="#2a1d1d"/>'
+               + '<path d="M-8 -13 Q2 -20 12 -12" stroke="#f4f6fc" stroke-width="3" fill="none" stroke-linecap="round"/></g>')
+    swimmers = monkey(448, 162) + monkey(470, 166, .62) + monkey(540, 164, 1.05, closed=True)
+    def plume(x, y, o):
+        return '<path d="M%d %d q-12 -14 0 -28 q12 -14 0 -28 q-9 -11 3 -22" stroke="#f6f7fc" stroke-width="10" fill="none" stroke-linecap="round" opacity="%s"/>' % (x, y, o)
+    steam = plume(420, 154, ".35") + plume(500, 150, ".4") + plume(585, 154, ".33")
+    snow = "".join('<circle cx="%d" cy="%d" r="%s" fill="#fff" opacity=".75"/>' % (x, y, r) for x, y, r in (
+        (30, 30, 1.6), (110, 62, 1.2), (190, 22, 1.8), (260, 70, 1.3), (350, 40, 1.6), (420, 84, 1.2), (480, 26, 1.7), (560, 60, 1.3),
+        (640, 30, 1.6), (720, 76, 1.2), (800, 40, 1.8), (880, 66, 1.3), (950, 24, 1.6), (990, 90, 1.2), (150, 110, 1.4), (850, 116, 1.4)))
+    ground = '<rect x="-600" y="188" width="2400" height="30" fill="#c7cee6"/>'
+    return defs + sky + slopes + pines + rocks + pool + steam + swimmers + sitting + ground + snow
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
