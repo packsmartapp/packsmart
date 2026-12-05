@@ -1807,6 +1807,7 @@ POCKET_HTML = """<!DOCTYPE html>
     return '<p class="n2">The Japan Rail Pass is <b>not valid on Nozomi or Mizuho</b>. Take a <b>Hikari, Sakura, Kodama or Tsubame</b>.</p>'
       +'<ul class="pl"><li><b>Or buy the extra ticket</b> before you board: [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket. From Hakata: Hiroshima 3,400 yen, Shin-Osaka 4,960, Kyoto 5,390, Tokyo 8,140, Kumamoto 2,890, Kagoshima-Chuo 5,150 (adult).</li>'
       +'<li>Not valid where the Nozomi or Mizuho does not stop.</li>'
+      +'<li><b>25 Dec 2026 to 5 Jan 2027, and 9 to 11 Jan 2027:</b> every seat on every Nozomi is reserved. Book a seat before you board (JR Central and JR West, checked 1 December 2026).</li>'
       +'<li>Covers the <b>Kamome</b> to Nagasaki; DX Green seats cost extra. Not the Hakata to Busan ferry.</li>'
       +'<li>JR West&rsquo;s Kansai-Hiroshima Area Pass does not reach Hakata.</li></ul>'
       +src('the Japan Rail Pass site and JR West')+more('#shinkansen');

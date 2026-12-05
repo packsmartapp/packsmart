@@ -128,3 +128,10 @@ Source: https://www.narita-airport.jp/en/service/transportation/bus-ticket/
   before Packy says which table to use.
 - Bus routes and times (the bus page loads them separately), taxi stands and fixed fares, lockers.
 - Last trains from the airport (Keisei and JR East timetables).
+
+## Airport Bus TYO-NRT (official site, read 5 Dec 2026)
+Source: https://tyo-nrt.com/en/
+- "Fastest travel time between Tokyo Station and Narita Airport: 65 minutes." "One-way ticket for 1,500 yen" (the site
+  marks it with a note; late-night and early-morning services cost more).
+- Not checked: the first Skyliner and first bus times, the one-way Narita Express fare (JR East's pages answer 403) and
+  luggage delivery prices; the guide gives none of them since 5 Dec 2026.

@@ -18,8 +18,8 @@ KL_LBL = "display:block;font-weight:700;color:#0a8f78;font-size:0.76rem;letter-s
 KL_VAL = "display:block;font-size:0.92rem;line-height:1.35;color:#0f0f23;"
 KL_ROWS = [
     ("skyliner", "Keisei Skyliner", "Ueno, Nippori", "40 to 45 min", "&yen;2,500 to &yen;2,600", "Fastest train. Seats are reserved.", "https://klook.tpx.li/gIYih1CY", "See Skyliner tickets", KL_SKY),
-    ("nex", "JR Narita Express (N'EX)", "Tokyo Station, Shinjuku, Shibuya, Yokohama", "About 1 hour to Tokyo Station", "&yen;3,100 to &yen;3,300", "Direct, with luggage racks. Seats are reserved.", "https://klook.tpx.li/tX4jclRv", "See N'EX tickets", KL_NEX),
-    ("limousine", "Airport Limousine Bus", "Major hotels, Tokyo Disney Resort", "75 to 90 min", "&yen;3,200 or more", "Hotel-direct; easy with heavy luggage.", "https://klook.tpx.li/SISnlOYP", "See Limousine tickets", KL_BUS),
+    ("nex", "JR Narita Express (N'EX)", "Tokyo Station, Shinjuku, Shibuya, Yokohama", "About 1 hour to Tokyo Station", "Round trip &yen;5,200 (visitors)", "Direct, with luggage racks. Seats are reserved.", "https://klook.tpx.li/tX4jclRv", "See N'EX tickets", KL_NEX),
+    ("limousine", "Airport Limousine Bus", "Major hotels, Tokyo Disney Resort", "75 to 90 min", "&yen;3,100 or more", "Hotel-direct; easy with heavy luggage.", "https://klook.tpx.li/SISnlOYP", "See Limousine tickets", KL_BUS),
 ]
 
 

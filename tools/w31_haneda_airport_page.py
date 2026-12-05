@@ -575,7 +575,7 @@ LUGGAGE = """<h2 id="luggage">Sending your suitcase to your hotel</h2>
 <ul>
 <li><strong>Terminal 3.</strong> Delivery counters (Yamato and JAL) are on the 2nd floor, in the arrival area, and on the 3rd floor, in the departure area.</li>
 <li><strong>Usually next day.</strong> JAL ABC says the earliest delivery from the airport is the next day. Some same-day services exist for limited areas, with cut-off times, so do not plan around same-day.</li>
-<li><strong>Prices vary by size and company.</strong> JAL ABC lists ¥1,950 for a bag up to 120 cm (length, width and height added together) sent to Tokyo, Kanagawa, Chiba or Saitama. Ask for the price at the counter before you hand your bag over.</li>
+<li><strong>Prices vary by size and company.</strong> The price depends on the bag's size and where it goes. Ask at the counter.</li>
 <li><strong>Have these ready:</strong> your hotel name, address and phone number, written down.</li>
 <li><strong>Keep with you:</strong> medicines, valuables, chargers and a change of clothes.</li>
 </ul>
@@ -800,7 +800,7 @@ KL_CAR = '<svg aria-hidden="true" focusable="false" style="display:block;width:1
 KL_LBL = "display:block;font-weight:700;color:#0a8f78;font-size:0.76rem;letter-spacing:.03em;text-transform:uppercase;"
 KL_VAL = "display:block;font-size:0.92rem;line-height:1.35;color:#0f0f23;"
 KL_ROWS = [
-    ("limousine", "Airport Limousine Bus", "Shinjuku, Ikebukuro, Tokyo Disney Resort and other stops", "About 45 to 80 min", "About &yen;1,000 to &yen;1,300", "Board by scanning a QR code. Easy with heavy luggage.", KL_LIMO_LINK, "See Limousine Bus tickets", KL_BUS),
+    ("limousine", "Airport Limousine Bus", "Shinjuku, Ikebukuro, Tokyo Disney Resort and other stops", "About 35 to 55 min", "&yen;1,200 to Tokyo Station, &yen;1,400 to Shinjuku", "Board by scanning a QR code. Easy with heavy luggage.", KL_LIMO_LINK, "See Limousine Bus tickets", KL_BUS),
     ("car", "Private car transfer", "Your hotel in Tokyo, door to door", "Depends on the traffic", "From about US$54 per car", "A driver meets you at arrivals and helps with bags.", KL_CAR_LINK, "See private transfers", KL_CAR),
 ]
 
@@ -842,10 +842,10 @@ TO_TOKYO = """<h2 id="to-tokyo">Getting to Tokyo</h2>
 <table class="checklist-table">
 <thead><tr><th>Option</th><th>Goes to</th><th>About how long</th><th>About how much</th><th>Good to know</th></tr></thead>
 <tbody>
-<tr><td><strong>Keikyu Line</strong></td><td>Shinagawa, Yokohama, Asakusa</td><td>Shinagawa about 15 min; Yokohama about 30; Asakusa about 40</td><td>About ¥510 to Tokyo Station, changing at Shinagawa</td><td>Gates for Tokyo and Yokohama are on the 2nd-floor arrival lobby. Check the train type on the display.</td></tr>
-<tr><td><strong>Tokyo Monorail</strong></td><td>Hamamatsucho, then JR trains</td><td>Hamamatsucho about 20 min; Tokyo Station about 30 min with the change</td><td>About ¥690 to Tokyo Station</td><td>Good for Tokyo Station and the Yamanote Line. Gates are on the 2nd and 3rd floors of Terminal 3.</td></tr>
-<tr><td><strong>Airport Limousine Bus</strong></td><td>Shinjuku, Shibuya, Tokyo Station, large hotels, Tokyo Disney Resort</td><td>About 45 to 80 min, depending on where you go and the traffic</td><td>About ¥1,000 to ¥1,300 to the main stops</td><td>Buy a ticket from a machine or the bus counter in the 2nd-floor arrival lobby. No changing trains.</td></tr>
-<tr><td><strong>Taxi</strong></td><td>Door to door</td><td>Depends on the area and the traffic</td><td>Haneda lists fixed fares on most routes to Tokyo and Kanagawa; tolls are added. Ask the company for the fare</td><td>Taxis leave from stop 21 on the 1st floor. A late-night surcharge may apply. Check the fare before you set off.</td></tr>
+<tr><td><strong>Keikyu Line</strong></td><td>Shinagawa, Yokohama, Asakusa</td><td>Shinagawa about 15 min; Yokohama about 30; Asakusa about 40</td><td>330 yen to Shinagawa (Keikyu, checked 24 November 2026), then the JR fare</td><td>Gates for Tokyo and Yokohama are on the 2nd-floor arrival lobby. Check the train type on the display.</td></tr>
+<tr><td><strong>Tokyo Monorail</strong></td><td>Hamamatsucho, then JR trains</td><td>Hamamatsucho about 20 min; Tokyo Station about 30 min with the change</td><td>Check the fare at the ticket machine</td><td>Good for Tokyo Station and the Yamanote Line. Gates are on the 2nd and 3rd floors of Terminal 3.</td></tr>
+<tr><td><strong>Airport Limousine Bus</strong></td><td>Shinjuku, Shibuya, Tokyo Station, large hotels, Tokyo Disney Resort</td><td>About 35 min to Tokyo Station and Shinjuku, 55 to Ikebukuro, longer in traffic</td><td>¥1,200 to Tokyo Station, ¥1,400 to Shinjuku (Airport Limousine Bus, checked 24 November 2026)</td><td>Buy a ticket from a machine or the bus counter in the 2nd-floor arrival lobby. No changing trains.</td></tr>
+<tr><td><strong>Taxi</strong></td><td>Door to door</td><td>Depends on the area and the traffic</td><td>Haneda lists fixed fares on most routes to Tokyo and Kanagawa; tolls are added. Ask the company for the fare</td><td>Taxis leave from the 1st floor: stop 21 at Terminal 3, the stands outside arrivals at Terminals 1 and 2. A late-night surcharge may apply. Check the fare before you set off.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1638,10 +1638,10 @@ POCKET_HTML = """<!DOCTYPE html>
   function trainHTML(){
     var st={T1:'Terminal 1: <b>Keikyu Terminal 1&middot;2</b> or <b>Monorail Terminal 1</b> station (basement floor).',T2:'Terminal 2: <b>Keikyu Terminal 1&middot;2</b> or <b>Monorail Terminal 2</b> station (basement floor).',T3:'Terminal 3: its own <b>Keikyu</b> and <b>Monorail</b> stations. Ticket gates are on 2F, the arrival lobby.'};
     var h='<p class="n2">'+(term==='ALL'?[st.T3,st.T1,st.T2].join('<br>'):st[term])+'</p>';
-    h+='<ul class="pl"><li><b>Keikyu Line:</b> about 15 min to Shinagawa, 30 to Yokohama, 40 to Asakusa. About &yen;510 to Tokyo Station with a change at Shinagawa.</li>'
-      +'<li><b>Tokyo Monorail:</b> about 20 min to Hamamatsucho, about 30 min to Tokyo Station with a change. About &yen;690.</li>'
-      +'<li><b>Limousine bus:</b> about 45 to 80 min to Shinjuku, Tokyo Station and large hotels. About &yen;1,000 to &yen;1,300 to the main stops. Tickets from machines in the 2F arrival lobby.</li>'
-      +'<li><b>Taxi:</b> from stop 21 on 1F. Haneda lists fixed fares on most routes to Tokyo and Kanagawa; tolls are added. Check the fare first.</li>'
+    h+='<ul class="pl"><li><b>Keikyu Line:</b> about 15 min to Shinagawa, 30 to Yokohama, 40 to Asakusa. 330 yen to Shinagawa, then the JR fare to Tokyo Station.</li>'
+      +'<li><b>Tokyo Monorail:</b> about 20 min to Hamamatsucho, about 30 min to Tokyo Station with a change.</li>'
+      +'<li><b>Limousine bus:</b> about 35 min to Tokyo Station and Shinjuku, longer to hotels and in traffic. &yen;1,200 to Tokyo Station, &yen;1,400 to Shinjuku. Tickets from machines in the 2F arrival lobby.</li>'
+      +'<li><b>Taxi:</b> 1F: stop 21 at Terminal 3, the stands outside arrivals at Terminals 1 and 2. Haneda lists fixed fares on most routes to Tokyo and Kanagawa; tolls are added. Check the fare first.</li>'
       +'<li><b>Private car:</b> a fixed-price transfer is about &euro;45 per car (figure from the company, Nov 2026).</li></ul>';
     h+='<div class="tipbox">Trains run from about 5 am until around midnight. After that, late-night buses and taxis run. Check the last train for your route.</div>';
     h+='<p class="sm">Times and prices are approximate and change. Check the operator.</p>';
@@ -1673,7 +1673,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<p class="sm"><a href="'+GUIDE+'#rent-a-car">Compare car prices in the full guide</a> (needs internet)</p>';
   }
   function bagsHTML(){
-    return '<ul class="pl"><li>Haneda lists luggage delivery counters (<b>Yamato</b>, <b>JAL</b> and <b>Sagawa</b>) in all three terminals. Ask which counter is in your terminal.</li>'
+    return '<ul class="pl"><li>Haneda lists luggage delivery counters in every terminal: <b>JAL ABC</b> and <b>Yamato</b> in Terminal 3 (2F), <b>Sagawa</b> and <b>Yamato</b> in Terminals 1 and 2 (1F).</li>'
       +'<li>Usually arrives <b>the next day</b>.</li>'
       +'<li>Write down your hotel name, address and phone number.</li>'
       +'<li>Keep medicines, valuables and chargers with you.</li></ul>'
@@ -1733,7 +1733,7 @@ POCKET_HTML = """<!DOCTYPE html>
     var h='<p class="n2">'+(term==='ALL'?[st.T3,st.T1,st.T2].join('<br>'):st[term])+'</p>';
     h+='<ul class="pl"><li><b>Keikyu Line:</b> about 15 min from Shinagawa, 30 from Yokohama, 40 from Asakusa.</li>'
       +'<li><b>Tokyo Monorail:</b> about 20 min from Hamamatsucho, about 30 min from Tokyo Station with a change.</li>'
-      +'<li><b>Limousine bus from hotels:</b> about 45 to 80 min, about &yen;1,000 to &yen;1,300 from the main stops.</li>'
+      +'<li><b>Limousine bus from hotels:</b> about 35 min from Tokyo Station and Shinjuku, longer from hotels and in traffic. Check the fare when you buy.</li>'
       +'<li><b>Taxi or private car:</b> door to door. Haneda lists fixed taxi fares on most routes to Tokyo and Kanagawa; tolls are added. A fixed-price private car is about &euro;45 per car (figure from the company, Nov 2026).</li></ul>';
     h+='<div class="tipbox"><b>Early flight?</b> Trains start around 5 am. Check first-train times for your route the day before. For a very early flight you may need a taxi, a late-night bus, or a hotel near the airport the night before.</div>';
     h+='<p class="sm">Times and prices are approximate and change. Check the operator.</p>';

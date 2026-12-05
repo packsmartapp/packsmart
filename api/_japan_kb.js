@@ -10988,6 +10988,13 @@ export default [
 ]
 },
 {
+"t": "narita > Narita Airport: sources and facts (research for Packy, B54) > Airport Bus TYO-NRT (official site, read 5 Dec 2026)",
+"x": "Source: https://tyo-nrt.com/en/\n- \"Fastest travel time between Tokyo Station and Narita Airport: 65 minutes.\" \"One-way ticket for 1,500 yen\" (the site\n  marks it with a note; late-night and early-morning services cost more).\n- Not checked: the first Skyliner and first bus times, the one-way Narita Express fare (JR East's pages answer 403) and\n  luggage delivery prices; the guide gives none of them since 5 Dec 2026.",
+"u": [
+"https://tyo-nrt.com/en/"
+]
+},
+{
 "t": "new year > Year-end holidays 2026/27: official sources",
 "x": "(Research for the Japan hub's \"New Year in Japan 2026/27\" section, w73.)\n\nStarted 1 Dec 2026, for visitors travelling roughly 28 December 2026 to 4 January 2027. Facts come only from official\nsources: Japanese law (e-Gov law database), the Cabinet Office holiday list, JNTO (www.japan.travel), GO TOKYO (Tokyo\nConvention & Visitors Bureau), Japan Post Bank, Seven Bank, JR Central, JR West, JR East (its own media site, and its\nOsaka Metro, JR West Miyajima Ferry, the Miyajima Tourist Association, the shrines' own sites, the museums' own sites,\nteamLab and Universal Studios Japan. Japanese pages are translated faithfully and marked \"(translated)\". Everything was\nread on 1 Dec 2026.",
 "u": []

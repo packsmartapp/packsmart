@@ -1726,6 +1726,7 @@ POCKET_HTML = """<!DOCTYPE html>
   function jrpHTML(){
     return '<p class="n2">The Japan Rail Pass is <b>not valid on Nozomi or Mizuho</b>. Take a <b>Hikari, Sakura or Kodama</b>.</p>'
       +'<ul class="pl"><li><b>Or buy the extra ticket</b> before you board: [ONLY WITH JAPAN RAIL PASS] NOZOMI MIZUHO Ticket, one per ride, valid one day. Tokyo to Hiroshima 6,500 yen; Shin-Osaka to Hakata 4,960 yen.</li>'
+      +'<li><b>25 Dec 2026 to 5 Jan 2027, and 9 to 11 Jan 2027:</b> every seat on every Nozomi is reserved. Book a seat before you board (JR Central and JR West, checked 1 December 2026).</li>'
       +'<li>Sold from one month before, at reserved-seat ticket machines and JR ticket offices. It can sell out.</li>'
       +'<li><b>Kansai-Hiroshima Area Pass</b> (JR West): reserved seats Shin-Osaka to Hiroshima only, not to Hakata or Tokyo. Which train types it covers is not stated: ask JR West.</li></ul>'
       +src('the Japan Rail Pass site and JR West')+more('#shinkansen');

@@ -460,11 +460,11 @@ FINDER_DATA = {
             "T2": "Free power outlets are in a number of places in every terminal. Ask at an information counter for the nearest. Paid power bank rental (ChargeSPOT) is before security in every terminal, open 24 hours.",
             "T3": "Free power outlets are in a number of places in every terminal. Ask at an information counter for the nearest. Paid power bank rental (ChargeSPOT) is before security in every terminal, open 24 hours."}],
         ["money", "Money and ATMs", {
-            "T1": "ATMs: 1F, 3F and 4F. Currency exchange: B1F, 1F, 3F and 4F. Exchange rates differ from shop to shop, so check the rate before you exchange.",
-            "T2": "ATMs: B1F, 1F, 2F and 3F (Main Building). Currency exchange: B1F, 1F and 3F (Main Building). Exchange rates differ from shop to shop, so check the rate before you exchange.",
-            "T3": "ATMs: 1F and 2F (Main Building). Currency exchange: 2F (Main Building), and a self-service currency machine on 3F after passport control. Exchange rates differ from shop to shop, so check the rate before you exchange."}],
+            "T1": "ATMs: 1F, 3F and 4F. Currency exchange: B1F, 1F, 3F and 4F. Exchange rates differ from shop to shop, so check the rate before you exchange. The airport says some ATM services may close over Christmas and New Year.",
+            "T2": "ATMs: B1F, 1F, 2F and 3F (Main Building). Currency exchange: B1F, 1F and 3F (Main Building). Exchange rates differ from shop to shop, so check the rate before you exchange. The airport says some ATM services may close over Christmas and New Year.",
+            "T3": "ATMs: 1F and 2F (Main Building). Currency exchange: 2F (Main Building), and a self-service currency machine on 3F after passport control. Exchange rates differ from shop to shop, so check the rate before you exchange. The airport says some ATM services may close over Christmas and New Year."}],
         ["unwell", "Feeling unwell", {
-            "T1": "There is a clinic on B1F. Opening hours are not shown on the airport list, so ask at an information counter (? sign) first. Narita Airport Information: +81 476-34-8000, open 24 hours. In an emergency, call 119 for an ambulance.",
+            "T1": "The Narita International Airport Clinic is on B1F of the Central Building, 9:00 to 17:00 every day. Narita Airport Information: +81 476-34-8000, open 24 hours. In an emergency, call 119 for an ambulance.",
             "T2": "The airport list does not show a clinic in Terminal 2. Go to an information counter (? sign) and ask for help. Narita Airport Information: +81 476-34-8000, open 24 hours. In an emergency, call 119 for an ambulance.",
             "T3": "The airport list does not show a clinic in Terminal 3. Go to an information counter (? sign) and ask for help. Narita Airport Information: +81 476-34-8000, open 24 hours. In an emergency, call 119 for an ambulance."}],
     ],
@@ -561,7 +561,7 @@ LUGGAGE = """<h2 id="luggage">Sending your suitcase to your hotel</h2>
 <p>If you do not want to carry heavy bags on a crowded train, you can post them ahead. Two companies, JAL ABC and Yamato, run delivery counters at Narita. Ask which counter is in your terminal.</p>
 <ul>
 <li><strong>Usually next day.</strong> JAL ABC says the earliest delivery from the airport is the next day. Some same-day services exist for limited areas, with cut-off times, so do not plan around same-day.</li>
-<li><strong>Prices vary by size.</strong> JAL ABC lists ¥1,950 for a bag up to 120 cm (length, width and height added together) sent to Tokyo, Kanagawa, Chiba or Saitama. Bigger bags cost more.</li>
+<li><strong>Prices vary by size.</strong> The price depends on the bag's size and where it goes. Ask at the counter.</li>
 <li><strong>Have these ready:</strong> your hotel name, address and phone number, written down.</li>
 <li><strong>Keep with you:</strong> medicines, valuables, chargers and a change of clothes.</li>
 </ul>
@@ -774,8 +774,8 @@ KL_LBL = "display:block;font-weight:700;color:#0a8f78;font-size:0.76rem;letter-s
 KL_VAL = "display:block;font-size:0.92rem;line-height:1.35;color:#0f0f23;"
 KL_ROWS = [
     ("skyliner", "Keisei Skyliner", "Ueno, Nippori", "40 to 45 min", "&yen;2,500 to &yen;2,600", "Fastest train. Seats are reserved.", "https://klook.tpx.li/gIYih1CY", "See Skyliner tickets", KL_SKY),
-    ("nex", "JR Narita Express (N'EX)", "Tokyo Station, Shinjuku, Shibuya, Yokohama", "About 1 hour to Tokyo Station", "&yen;3,100 to &yen;3,300", "Direct, with luggage racks. Seats are reserved.", "https://klook.tpx.li/tX4jclRv", "See N'EX tickets", KL_NEX),
-    ("limousine", "Airport Limousine Bus", "Major hotels, Tokyo Disney Resort", "75 to 90 min", "&yen;3,200 or more", "Hotel-direct; easy with heavy luggage.", "https://klook.tpx.li/SISnlOYP", "See Limousine tickets", KL_BUS),
+    ("nex", "JR Narita Express (N'EX)", "Tokyo Station, Shinjuku, Shibuya, Yokohama", "About 1 hour to Tokyo Station", "Round trip &yen;5,200 (visitors)", "Direct, with luggage racks. Seats are reserved.", "https://klook.tpx.li/tX4jclRv", "See N'EX tickets", KL_NEX),
+    ("limousine", "Airport Limousine Bus", "Major hotels, Tokyo Disney Resort", "75 to 90 min", "&yen;3,100 or more", "Hotel-direct; easy with heavy luggage.", "https://klook.tpx.li/SISnlOYP", "See Limousine tickets", KL_BUS),
 ]
 
 
@@ -816,10 +816,10 @@ TO_TOKYO = """<h2 id="to-tokyo">Getting to Tokyo</h2>
 <thead><tr><th>Option</th><th>Goes to</th><th>About how long</th><th>About how much</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td><strong>Keisei Skyliner</strong></td><td>Nippori, Ueno</td><td>40 to 45 min</td><td>¥2,500 to ¥2,600</td><td>Fastest train. Seats are reserved.</td></tr>
-<tr><td><strong>JR Narita Express (N'EX)</strong></td><td>Tokyo Station, Shinjuku, Shibuya, Yokohama</td><td>About 1 hour to Tokyo Station; longer to Shinjuku and Shibuya</td><td>¥3,100 to ¥3,300</td><td>Direct, with luggage racks. Seats are reserved.</td></tr>
-<tr><td><strong>Keisei Access Express</strong></td><td>Asakusa, Ueno area</td><td>60 to 75 min</td><td>About ¥1,300</td><td>Cheapest train. A normal commuter train, so no seat reservation.</td></tr>
+<tr><td><strong>JR Narita Express (N'EX)</strong></td><td>Tokyo Station, Shinjuku, Shibuya, Yokohama</td><td>About 1 hour to Tokyo Station; longer to Shinjuku and Shibuya</td><td>N'EX TOKYO Round Trip Ticket for visitors ¥5,200 (JR East)</td><td>Direct, with luggage racks. Seats are reserved.</td></tr>
+<tr><td><strong>Keisei Access Express</strong></td><td>Asakusa, Ueno area</td><td>About 50 min to Asakusa</td><td>¥1,290 to Asakusa (Keisei, checked 24 November 2026)</td><td>Cheapest train. A normal commuter train, so no seat reservation.</td></tr>
 <tr><td><strong>TYO-NRT bus</strong></td><td>Tokyo Station (Yaesu South Exit)</td><td>65 to 90 min</td><td>About ¥1,500 (more late at night and early morning)</td><td>Cheapest direct option.</td></tr>
-<tr><td><strong>Airport Limousine Bus</strong></td><td>Major hotels, Tokyo Disney Resort</td><td>75 to 90 min</td><td>¥3,200 or more</td><td>Hotel-direct; easy with heavy luggage.</td></tr>
+<tr><td><strong>Airport Limousine Bus</strong></td><td>Major hotels, Tokyo Disney Resort</td><td>75 to 90 min</td><td>¥3,100 to Tokyo Station, ¥3,600 to Shinjuku</td><td>Hotel-direct; easy with heavy luggage.</td></tr>
 <tr><td><strong>Taxi</strong></td><td>Door to door</td><td>60 to 90 min</td><td>Very expensive, often over ¥20,000</td><td>A fixed-price private transfer (below) is usually the better car option.</td></tr>
 </tbody>
 </table>
@@ -1615,10 +1615,10 @@ POCKET_HTML = """<!DOCTYPE html>
     var st={T1:'Terminal 1: <b>Narita Airport Station</b>.',T2:'Terminal 2: <b>Airport Terminal 2&middot;3 Station</b>.',T3:'Terminal 3: <b>Airport Terminal 2&middot;3 Station</b>. Walk about 15 minutes, or take the shuttle bus (about 3 minutes).'};
     var h='<p class="n2">'+(term==='ALL'?[st.T1,st.T2,st.T3].join('<br>'):st[term])+'</p>';
     h+='<ul class="pl"><li><b>Skyliner:</b> about 40 to 45 min to Nippori or Ueno, &yen;2,500 to &yen;2,600. Reserved seats.</li>'
-      +'<li><b>Narita Express:</b> about 1 hour to Tokyo Station, &yen;3,100 to &yen;3,300. Reserved seats.</li>'
-      +'<li><b>Access Express:</b> 60 to 75 min to the Asakusa and Ueno area, about &yen;1,300. No seat booking.</li>'
+      +'<li><b>Narita Express:</b> about 1 hour to Tokyo Station. Reserved seats. Visitors: round-trip ticket &yen;5,200.</li>'
+      +'<li><b>Access Express:</b> about 50 min to Asakusa, &yen;1,290. No seat booking.</li>'
       +'<li><b>Bus to Tokyo Station:</b> 65 to 90 min, about &yen;1,500.</li>'
-      +'<li><b>Limousine bus to hotels:</b> 75 to 90 min, from &yen;3,200.</li>'
+      +'<li><b>Limousine bus to hotels:</b> 75 to 90 min, from &yen;3,100.</li>'
        +'<li><b>Taxi or private car:</b> door to door, 60 to 90 min. A metered taxi is often over &yen;20,000. A fixed-price private car is about &euro;139 per car (figure from the company, Nov 2026).</li></ul>';
     h+='<div class="tipbox">The Skyliner and Access Express can leave from the same platform. Check the train name and time. Trains are reported to stop around 11 pm.</div>';
     h+='<p class="sm">Times and prices are approximate and change. Check the operator.</p>';
@@ -1651,7 +1651,7 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function bagsHTML(){
     return '<ul class="pl"><li><b>JAL ABC</b> and <b>Yamato</b> run luggage delivery counters at Narita. Ask which counter is in your terminal.</li>'
-      +'<li>Usually arrives <b>the next day</b>. A medium suitcase starts from about &yen;1,950.</li>'
+      +'<li>Usually arrives <b>the next day</b>.</li>'
       +'<li>Write down your hotel name, address and phone number.</li>'
       +'<li>Keep medicines, valuables and chargers with you.</li></ul>'
       +'<p class="sm">Prices and cut-off times change. Confirm at the counter.</p>'
@@ -1708,12 +1708,12 @@ POCKET_HTML = """<!DOCTYPE html>
     var st={T1:'Terminal 1: get off at <b>Narita Airport Station</b>.',T2:'Terminal 2: get off at <b>Airport Terminal 2&middot;3 Station</b>.',T3:'Terminal 3: get off at <b>Airport Terminal 2&middot;3 Station</b>, then walk about 15 minutes or take the shuttle bus (about 3 minutes).'};
     var h='<p class="n2">'+(term==='ALL'?[st.T1,st.T2,st.T3].join('<br>'):st[term])+'</p>';
     h+='<ul class="pl"><li><b>Skyliner:</b> about 40 to 45 min from Ueno, &yen;2,500 to &yen;2,600. Reserved seats.</li>'
-      +'<li><b>Narita Express:</b> about 1 hour from Tokyo Station, &yen;3,100 to &yen;3,300. Reserved seats.</li>'
-      +'<li><b>Access Express:</b> 60 to 75 min, about &yen;1,300. No seat booking.</li>'
+      +'<li><b>Narita Express:</b> about 1 hour from Tokyo Station. Reserved seats. Visitors: round-trip ticket &yen;5,200.</li>'
+      +'<li><b>Access Express:</b> about 50 min from Asakusa, &yen;1,290. No seat booking.</li>'
       +'<li><b>Bus from Tokyo Station:</b> 65 to 90 min, about &yen;1,500.</li>'
-      +'<li><b>Limousine bus from hotels:</b> 75 to 90 min, from &yen;3,200.</li>'
+      +'<li><b>Limousine bus from hotels:</b> 75 to 90 min, from &yen;3,100.</li>'
        +'<li><b>Taxi or private car:</b> door to door, 60 to 90 min. A metered taxi is often over &yen;20,000. A fixed-price private car is about &euro;139 per car (figure from the company, Nov 2026).</li></ul>';
-    h+='<div class="tipbox"><b>Early flight?</b> The first Skyliner leaves Keisei-Ueno at about 5:40 and the first Tokyo Station bus at about 5:00. Check first-train times the day before. For a very early flight you may need a bus, a taxi, or a hotel near the airport the night before.</div>';
+    h+='<div class="tipbox"><b>Early flight?</b> Check the first Skyliner and bus times the day before. For a very early flight you may need a bus, a taxi, or a hotel near the airport the night before.</div>';
     h+='<p class="sm">Times and prices are approximate and change. Check the operator.</p>';
     h+='<p class="sm">You can book tickets here (partner links): <a href="https://klook.tpx.li/gIYih1CY" target="_blank" rel="sponsored nofollow noopener">Skyliner</a> &middot; <a href="https://klook.tpx.li/tX4jclRv" target="_blank" rel="sponsored nofollow noopener">Narita Express</a> &middot; <a href="https://klook.tpx.li/SISnlOYP" target="_blank" rel="sponsored nofollow noopener">Limousine bus</a> &middot; <a href="https://tpx.li/qYFLwgZ8" target="_blank" rel="sponsored nofollow noopener">Private car</a></p>';
     return h;
@@ -1722,9 +1722,9 @@ POCKET_HTML = """<!DOCTYPE html>
     return '<ul class="pl"><li><b>JAL ABC</b> and <b>Yamato</b> can collect your suitcase from your hotel and leave it at a Narita counter for you.</li>'
       +'<li>Book ahead: ask your hotel front desk or book online, <b>2 to 3 days before</b> your flight. Bags usually need to reach the airport the day before, so ask when to hand yours over.</li>'
       +'<li>On departure day, show your receipt and ID at the counter, collect the bag, then go to check-in.</li>'
-      +'<li>Counters are in Terminals 1 and 2. Ask which one and its opening hours, especially for an early or late flight.</li>'
+      +'<li>Counters are in all three terminals (at Terminal 3, Yamato on 1F, 6:30 to 22:30). Ask which one and its opening hours, especially for an early or late flight.</li>'
       +'<li>Keep your passport, medicines and valuables with you.</li></ul>'
-      +'<p class="sm">A medium suitcase starts from about &yen;1,950. Rules, prices and cut-off times change: confirm with the company.</p>'
+      +'<p class="sm">Rules, prices and cut-off times change: confirm with the company.</p>'
        +'<p class="sm">You can book it here (partner link): <a href="https://klook.tpo.lu/dc2ejBgY" target="_blank" rel="sponsored nofollow noopener">Luggage delivery between Tokyo hotels and Narita</a> (Terminals 1 and 2).</p>';
   }
   function taxHTML(){

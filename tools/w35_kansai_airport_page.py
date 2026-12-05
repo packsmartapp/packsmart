@@ -149,7 +149,7 @@ FAQ = [
     ("Which terminal will my flight use?",
      "International flights arrive at Terminal 1, on the 1st floor. Peach, Jeju Air and Spring Airlines use Terminal 2. A free shuttle bus links the two terminals. Check your ticket or airline app, because airlines can change terminals."),
     ("How do I get from Kansai Airport to Osaka?",
-     "Kansai Airport lists about 65 minutes to Osaka Station by Kansai Airport Rapid (JR), about 50 minutes to Shin-Osaka by Haruka, and about 34 to 43 minutes to Namba by Nankai, depending on the train. "
+     "Kansai Airport lists about 65 minutes to Osaka Station by Kansai Airport Rapid (JR), about 50 minutes to Shin-Osaka by Haruka, and about 34 to 45 minutes to Namba by Nankai, depending on the train. "
      "The Airport Limousine Bus to Osaka Station (Umeda) costs 1,800 yen one way, according to the bus company, KATE. Fares and times change, so check the operator before you go."),
     ("How do I get from Kansai Airport to Kyoto?",
      "The Haruka limited express runs from the airport to Kyoto Station in about 75 minutes. The Airport Limousine Bus to Kyoto costs 2,800 yen one way (KATE), and the bus takes about 1 hour 25 to 1 hour 30 minutes, depending on traffic."),
@@ -522,7 +522,7 @@ CHOOSER = """<h3>Where are you staying?</h3>
 <table class="checklist-table">
 <thead><tr><th>You are going to</th><th>Easiest choice</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td><strong>Namba and the south side of central Osaka</strong></td><td>Nankai Line (Rapi:t or Airport Express)</td><td>Nankai trains end at Namba, about 34 to 43 minutes from the airport.</td></tr>
+<tr><td><strong>Namba and the south side of central Osaka</strong></td><td>Nankai Line (Rapi:t or Airport Express)</td><td>Nankai trains end at Namba, about 34 to 45 minutes from the airport.</td></tr>
 <tr><td><strong>Osaka Station, Umeda or Shin-Osaka</strong></td><td>JR Kansai Airport Rapid, Haruka or the limousine bus</td><td>Rapid about 65 minutes to Osaka Station; Haruka about 50 minutes to Shin-Osaka; the bus goes to Osaka Station (Umeda).</td></tr>
 <tr><td><strong>Kyoto</strong></td><td>Haruka limited express</td><td>About 75 minutes to Kyoto Station with no change.</td></tr>
 <tr><td><strong>Tennoji</strong></td><td>Haruka or Rapid</td><td>About 30 minutes by Haruka, about 45 by Rapid.</td></tr>
@@ -626,7 +626,7 @@ HERO_URL, HERO_NOTE = prepare_hero()
 CARD = """<div class="ps-card" id="one-page">
 <h2>Kansai Airport on one page</h2>
 <ul>
-<li><strong>Where:</strong> Kansai Airport (KIX) serves Osaka, Kyoto, Nara and Kobe. By train it is about 34 to 43 minutes to Namba, about 50 minutes by Haruka to Shin-Osaka, and about 75 minutes by Haruka to Kyoto.</li>
+<li><strong>Where:</strong> Kansai Airport (KIX) serves Osaka, Kyoto, Nara and Kobe. By train it is about 34 to 45 minutes to Namba, about 50 minutes by Haruka to Shin-Osaka, and about 75 minutes by Haruka to Kyoto.</li>
 <li><strong>Terminals:</strong> there are 2. International flights arrive at Terminal 1. Peach, Jeju Air and Spring Airlines use Terminal 2. A free shuttle bus links them.</li>
 <li><strong>Before you fly:</strong> register on Visit Japan Web (free) and keep the QR codes on your phone.</li>
 <li><strong>After landing:</strong> immigration, then baggage, then customs, then the arrival area on the 1st floor.</li>
@@ -806,7 +806,7 @@ TO_CITY = """<h2 id="to-city">Getting to Osaka and Kyoto</h2>
 <tr><td><strong>JR Haruka (limited express)</strong></td><td>Tennoji, Shin-Osaka, Kyoto</td><td>Tennoji about 30 min; Shin-Osaka about 50; Kyoto about 75</td><td>Basic fare plus a limited express ticket</td><td>Boards outside Terminal 1, 2nd floor. Visitors with Temporary Visitor status can buy the discounted WEST QR HARUKA ticket through travel agencies. JR West listed 2,700 yen to Kyoto and 1,900 yen to Osaka or Shin-Osaka (adult) on 18 Nov 2026.</td></tr>
 <tr><td><strong>JR Kansai Airport Rapid</strong></td><td>Osaka Station, Tennoji</td><td>Osaka about 65 min; Tennoji about 45</td><td>Basic fare, no limited express ticket</td><td>Slower than the Haruka, with more stops. ICOCA works.</td></tr>
 <tr><td><strong>Nankai Rapi:t</strong></td><td>Namba</td><td>About 34 min (alpha) or 39 min (beta)</td><td>Normal fare plus a limited express ticket (the upgrade is 520 yen on Nankai's page)</td><td>All seats are reserved, with luggage space near each door. Nankai lists a one-way digital ticket at 1,410 yen (regular seat) or 1,590 yen (super seat), adult.</td></tr>
-<tr><td><strong>Nankai Airport Express</strong></td><td>Namba</td><td>About 43 min</td><td>Normal ticket only</td><td>No extra ticket needed. Ask at the Nankai ticket office if you are unsure which train to board.</td></tr>
+<tr><td><strong>Nankai Airport Express</strong></td><td>Namba</td><td>About 45 min</td><td>Normal ticket only</td><td>No extra ticket needed. Ask at the Nankai ticket office if you are unsure which train to board.</td></tr>
 <tr><td><strong>Airport Limousine Bus to Osaka Station</strong></td><td>Osaka Station (Umeda)</td><td>About 60 min</td><td>1,800 yen one way</td><td>Buses to Osaka Station leave from stop 5 on the 1st floor of Terminal 1. Buy a ticket from the window or machines on the 1st floor.</td></tr>
 <tr><td><strong>Airport Limousine Bus to Kyoto</strong></td><td>Kyoto Station</td><td>About 1 h 25 to 1 h 30</td><td>2,800 yen one way</td><td>Buses to Kyoto leave from stop 8 on the 1st floor of Terminal 1. No train change.</td></tr>
 </tbody>
@@ -817,7 +817,7 @@ TO_CITY = """<h2 id="to-city">Getting to Osaka and Kyoto</h2>
     <strong>Check the train name.</strong> The Haruka and the Rapi:t both need an extra ticket, while the Rapid and the Airport Express do not. Look at the train type and destination on the display before you get on, and ask staff if you are unsure.
 </div>
 """ + KLOOK_TRANSPORT + """
-<p><strong>Late arrival?</strong> Trains and buses stop in the late evening, so a very late flight may miss the last one. We did not confirm last-train times, so check the JR West and Nankai timetables for your route before you book, and see Kansai Airport's page for late-night and early-morning passengers.</p>
+<p><strong>Late arrival?</strong> Trains and buses stop in the late evening, so a very late flight may miss the last one. The last Nankai train to Namba leaves the airport at 23:55 (Namba 0:39) every day (Nankai, checked 25 November 2026). We did not confirm JR's last trains, so check JR West's timetable before you book, and see Kansai Airport's page for late-night and early-morning passengers.</p>
 <p><strong>Haruka tickets and the Shinkansen.</strong> The Haruka goes straight to Shin-Osaka, where the Shinkansen (bullet trains) leave. See the box below if you are going on to Tokyo or Hiroshima.</p>
 """ + JB_SHINKANSEN + """
 <p>If you would rather have a driver waiting for you after a long flight, you can book a fixed-price private transfer in advance:</p>
@@ -1587,9 +1587,9 @@ POCKET_HTML = """<!DOCTYPE html>
     var h='<p class="n2">'+(term==='T2'?'Terminal 2: use the free shuttle bus to Terminal 1 for the trains. Limousine buses stop at both terminals.':'Kansai Airport Station is joined to Terminal 1 on the <b>2nd floor</b>. <b>Haruka</b> and <b>Rapi:t</b> trains board outside Terminal 1, 2nd floor. Buses leave from the <b>1st floor</b>.')+'</p>';
     h+='<ul class="pl"><li><b>JR Haruka:</b> about 30 min to Tennoji, 50 to Shin-Osaka, 75 to Kyoto. Needs a limited express ticket on top of the basic fare.</li>'
       +'<li><b>JR Kansai Airport Rapid:</b> about 65 min to Osaka Station, about 45 to Tennoji. No extra ticket.</li>'
-      +'<li><b>Nankai to Namba:</b> Rapi:t about 34 to 39 min (extra ticket, the upgrade is 520 yen). Airport Express about 43 min (normal ticket only).</li>'
+      +'<li><b>Nankai to Namba:</b> Rapi:t about 34 to 39 min (extra ticket, the upgrade is 520 yen). Airport Express about 45 min (normal ticket only).</li>'
       +'<li><b>Limousine bus:</b> 1,800 yen to Osaka Station (about 60 min, stop 5) and 2,800 yen to Kyoto Station (about 1 h 25 to 1 h 30, stop 8), one way. Tickets from the window or machines on the 1st floor.</li></ul>';
-    h+='<div class="tipbox">Trains and buses stop in the late evening. We did not confirm last-train times, so check JR West and Nankai for your route.</div>';
+    h+='<div class="tipbox">The last Nankai train to Namba leaves at 23:55 (Namba 0:39), every day (Nankai, checked 25 November 2026). We did not confirm JR&rsquo;s last trains: check JR West for Haruka and the Kansai Airport Rapid.</div>';
     h+='<p class="sm">Times and prices are approximate and change. Check the operator.</p>';
     h+='<p class="sm">You can book here (partner links): <a href="https://klook.tpo.lu/h5bWYxiJ" target="_blank" rel="sponsored nofollow noopener">Bus to Osaka</a> &middot; <a href="https://klook.tpo.lu/tP1t7fQO" target="_blank" rel="sponsored nofollow noopener">Bus to Kyoto</a> &middot; <a href="https://klook.tpo.lu/0HgyOcKK" target="_blank" rel="sponsored nofollow noopener">Haruka</a> &middot; <a href="https://klook.tpo.lu/7ZUxBiZ1" target="_blank" rel="sponsored nofollow noopener">Rapi:t</a></p>';
     return h;
@@ -1675,7 +1675,7 @@ POCKET_HTML = """<!DOCTYPE html>
     var h='<p class="n2">By train, Kansai Airport Station is joined to Terminal 1 on the <b>2nd floor</b>. By bus, the airport limousine bus arrives at Terminal 1, <b>4th floor</b>, the international departure floor.</p>';
     h+='<ul class="pl"><li><b>JR Haruka:</b> about 75 min from Kyoto, 50 from Shin-Osaka, 30 from Tennoji.</li>'
       +'<li><b>JR Kansai Airport Rapid:</b> about 65 min from Osaka Station. The train splits at Hineno on the way to the airport: ride one of the first four cars.</li>'
-      +'<li><b>Nankai:</b> about 34 to 43 min from Namba.</li>'
+      +'<li><b>Nankai:</b> about 34 to 45 min from Namba.</li>'
       +'<li><b>Limousine bus from the city:</b> about 60 min from Osaka Station (1,800 yen) and about 1 h 25 to 1 h 30 from Kyoto Station (2,800 yen), one way.</li></ul>';
     h+='<div class="tipbox"><b>Early flight?</b> We did not confirm first-train times, so check JR West and Nankai for your route the day before. For a very early flight you may need a bus, a taxi, or a hotel at the airport the night before.</div>';
     h+='<p class="sm">Times and prices are approximate and change. Check the operator.</p>';
@@ -1700,7 +1700,7 @@ POCKET_HTML = """<!DOCTYPE html>
   }
   function earlyHTML(){
     return '<p class="n2">For an international flight, about <b>2 hours</b> before departure is a common guide. Your airline sets its own advice, so check your ticket.</p>'
-      +'<ul class="pl"><li>Add the journey: about <b>75 minutes</b> by Haruka from Kyoto, <b>50</b> from Shin-Osaka, and <b>34 to 43</b> by Nankai from Namba.</li>'
+      +'<ul class="pl"><li>Add the journey: about <b>75 minutes</b> by Haruka from Kyoto, <b>50</b> from Shin-Osaka, and <b>34 to 45</b> by Nankai from Namba.</li>'
       +'<li>Add time to reach your station, and a little extra.</li>'
       +'<li>Shopped tax-free? Add time for the tax-free procedure terminal.</li></ul>'
       +'<div class="tipbox"><b>Example:</b> flight at 12:00. Be at the airport by 10:00. From Kyoto by Haruka, leave Kyoto Station by about 8:30 to keep a buffer.</div>'
