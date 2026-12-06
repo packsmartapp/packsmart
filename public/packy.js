@@ -19,7 +19,7 @@
   var COUNTRIES = {
     japan: {
       name: 'Japan', flag: '🇯🇵',
-      hello: 'Konnichiwa! 👋 I’m Packy, your Japan travel buddy. Ask me about getting around: trains, airports, money, luggage and more. My answers come from official sources like JR, the airports and JNTO.',
+      hello: 'Konnichiwa! 👋 I’m Packy, your Japan travel buddy. Ask me about getting around: trains, airports, money, luggage and more. My answers come from official sources like JR, the airports and JNTO. You can ask in your own language too: हिन्दी, Español, Français…',
       starters: {
         '': ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Can I use the JR Pass on the Nozomi?'],
         sapporo: ['How do I get from Sapporo Station to New Chitose Airport?', 'Where are the ATMs at Sapporo Station?', 'How do I get to Otaru from Sapporo?'],
@@ -35,7 +35,7 @@
         japan: ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Do I need cash in Japan?'],
         itinerary: ['Plan 7 days in Tokyo and Kyoto for me', 'How long is the Shinkansen from Tokyo to Kyoto?', 'Is the Japan Rail Pass worth it?'],
         guide: ['What should I pack for Japan in winter?', 'Do I need a visa for Japan?', 'What plug do I need in Japan?'],
-        india: ['Do Indian passport holders need a visa for Japan?', 'Can I use my card in Japan?', 'Do I need cash in Japan?'],
+        india: ['Do Indian passport holders need a visa for Japan?', 'Can I use my card in Japan?', 'नरीता एयरपोर्ट से टोक्यो कैसे जाएँ?'],   // a Hindi starter shows readers they can ask in Hindi (6 Dec 2026)
         'kyoto-city': ['How do I get to Fushimi Inari?', 'How do I get around Kyoto by bus?', 'How do I get from Kyoto to Osaka?'],
         miyajima: ['How do I get from Hiroshima to Miyajima?', 'Is the Miyajima ferry covered by the JR Pass?', 'When can I walk to the floating torii?'],
         hiroshima: ['How do I get from Hiroshima Station to the Atomic Bomb Dome?', 'How long is the Shinkansen from Hiroshima to Osaka?', 'How do I get from Hiroshima Station to the airport?'],

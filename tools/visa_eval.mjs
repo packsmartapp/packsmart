@@ -121,6 +121,7 @@ const TR = {
   'Brauche ich ein Visum für Japan als Inder, wohnhaft in Dubai?': ['German', 'Do I need a visa for Japan as an Indian living in Dubai?', true],
   'soy mexicano': ['Spanish', 'I am Mexican', true],
   '¿Puedo pagar con Visa en Japón?': ['Spanish', 'Can I pay with Visa in Japan?', false],
+  'नरीता एयरपोर्ट से टोक्यो कैसे जाएँ?': ['Hindi', 'How do I get from Narita Airport to Tokyo?', false],
   '¿Necesito visa para Tailandia con pasaporte indio?': ['Spanish', 'Do I need a visa for Thailand with an Indian passport?', true],
 };
 let prompt = '', aiDown = false;
@@ -149,6 +150,16 @@ for (const [q, prev, rx, lang] of FLOW) {
 aiDown = true;
 const down = await ask('necesito visa para japon con pasaporte mexicano');
 if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa needed\.\*\* Mexico/.test(down.answer)) ok++; else bad('AI down, Spanish: ' + (down && down.answer));
+// every question in another language (6 Dec 2026), not only visa questions: searched in English, answered in the reader's language;
+// an English question makes no translation call
+{ let calls = 0; const f0 = globalThis.fetch; globalThis.fetch = async (u, o) => { calls++; return f0(u, o); };
+  aiDown = false;
+  const titles = () => (prompt.match(/NOTE \d+ \([^)]*\)/g) || []).join(' | ');
+  await ask('नरीता एयरपोर्ट से टोक्यो कैसे जाएँ?'); const hiCalls = calls, hi = titles(), hiPrompt = prompt;
+  calls = 0; await ask('How do I get from Narita Airport to Tokyo?'); const en = titles();
+  if (hiCalls === 2 && calls === 1 && hi && hi === en && /ANSWER LANGUAGE: Hindi/.test(hiPrompt) && !/VISA CHECK/.test(hiPrompt) && !/ANSWER LANGUAGE/.test(prompt)) ok += 2;
+  else bad('Hindi vs English: ' + hiCalls + '/' + calls + ' calls, same notes ' + (hi === en));
+  globalThis.fetch = f0; }
 globalThis.fetch = realFetch;
 
 // 6. a visa for another country (6 Dec 2026): Packy checks Japan only, never Japan's verdict for another country
@@ -177,5 +188,5 @@ const d3 = await ask('¿Necesito visa para Tailandia con pasaporte indio?');
 if (d3 && /OTHER COUNTRY: .*Thailand/.test(prompt) && !/NOTE 1|Passport: India/.test(prompt) && /ANSWER LANGUAGE: Spanish/.test(prompt)) ok++; else bad('other country, Spanish: ' + prompt.slice(0, 300));
 globalThis.fetch = realFetch;
 
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);

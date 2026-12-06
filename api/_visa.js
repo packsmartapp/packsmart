@@ -230,16 +230,21 @@ export function otherDestAnswer(name, alsoJapan) {
 // (api/ask.js), then the English check above decides the verdict, and the AI writes it in the reader's language.
 // These words only decide whether to translate; the verdict never comes from them.
 const VISA_WORDS = /visa|visado|visto|visum|vízum|vize|wiz[ay]|vīza|viisa|виз|віз|تأشير|فيزا|ویزا|वीज़ा|वीजा|विज़ा|विजा|ভিসা|விசா|వీసా|ವೀಸಾ|വിസ|ビザ|査証|签证|簽證|비자|วีซ่า|thị thực|pasaporte|passaporte|passeport|reisepass|paspor|паспорт/i;
-const EN_WORDS = /(?:^|[^a-z'])(?:i|i'm|im|do|does|need|for|the|an?|my|to|is|are|can|what|how|with|from|am|have|has|live|living|which|should|will|get|it)(?![a-z'])/gi;
+const EN_WORDS = /(?:^|[^a-z'])(?:i|i'm|im|do|does|did|need|for|the|an?|my|to|is|are|was|can|could|what|how|with|from|am|have|has|live|living|which|should|will|get|it|its|in|on|at|of|by|and|or|when|where|there|open|closed|best|worth|near|any|from|this|that|these|about|much|many|cost|price|fee|free|take|cards?|number|time|times|way|go|going|visit|visiting|day|days|night|you|your|me|we|our|us|be|if|after|before|than|then|still|why|who|kids?|plan|trip|cheap|cheapest|how|tell|show|which|vs|or|not|no|yes|there|here|walk|train|bus|airport|station|ticket|tickets|open|lit|up|season|expected|legal|cover|entrance|close)(?![a-z'])/gi;
+// common words of other languages written in Latin letters (Spanish, Portuguese, French, German, Italian, Dutch, Indonesian/Malay, Tagalog, Hindi/Urdu in English letters, Turkish, Vietnamese without marks)
+const FO_WORDS = /(?:^|[^a-z'])(?:de|da|do|llego|ir|için|icin|mi|mı|gerekli|var|nasıl|para|por|como|que|el|la|los|las|del|en|es|una|un|y|necesito|puedo|hay|donde|cuanto|cuanta|soy|vivo|tengo|quiero|se|con|com|não|nao|uma|você|voce|eu|preciso|sou|moro|onde|quanto|je|le|les|des|est|pour|avec|une|du|au|j'ai|suis|ai|besoin|ich|und|der|die|das|ist|nicht|für|fur|mit|wie|wo|kann|brauche|bin|ein|eine|il|di|che|per|sono|posso|dove|ho|bisogno|het|een|van|voor|ik|heb|apakah|saya|ke|yang|dan|untuk|bisa|berapa|dari|ada|perlu|tidak|ang|ng|sa|po|mga|ba|kya|hai|hain|mujhe|liye|chahiye|kaise|kahan|kitna|mein|ka|ki|ko|hoon|hu|aap|nahi|bhi|ye|yeh|kaun|ben|bir|mi|nasil|nerede|toi|ban|khong|co|di|bao|nhieu)(?![a-z'])/gi;
 export function looksEnglish(text) {
   const t = String(text || '');
-  if (/[^\u0000-\u024F\u2018-\u201F\u00BF\u00A1]/.test(t)) return false;   // another script: Devanagari, Arabic, CJK, Cyrillic...
-  if ((t.match(EN_WORDS) || []).length >= 2) return true;
-  // a short message ("visa for Japan?", "Indian passport", "UK"): English if every word is an English word or an English country name
+  if (/[^\u0000-ɏ‘-‟¿¡]/.test(t)) return false;   // another script: Devanagari, Arabic, CJK, Cyrillic...
+  if (/[¿¡]/.test(t)) return false;
+  const en = (t.match(EN_WORDS) || []).length, fo = (t.match(FO_WORDS) || []).length;
+  if (en || fo) return en > fo;
+  if (/[ñãõçàâêîôûèìòùäöüß¿¡]/i.test(t)) return false;
+  // no common word either way ("Narita Shinjuku", "mexicano"): English unless it is one or two unknown words
   const words = t.toLowerCase().replace(/[?!.,;:()"]/g, ' ').split(/\s+/).filter(Boolean);
-  return words.length <= 5 && words.every(w => EN_SHORT.test(w) || Object.values(RX).some(rx => rx.test(' ' + w + ' ')));
+  return words.length > 2 || words.every(w => EN_SHORT.test(w) || Object.values(RX).some(rx => rx.test(' ' + w + ' ')));
 }
-const EN_SHORT = /^(?:visas?|e-?visas?|japan|japanese|need|needed|required|for|to|a|an|the|i|i'm|im|am|my|do|passport|passports|holder|holders|citizen|national|living|live|in|from|and|resident|yes|no|ok|thanks|please|tourist|tourism|entry|how|what|which)$/;
+const EN_SHORT = /^(?:visas?|e-?visas?|japan|japanese|need|needed|required|for|to|a|an|the|i|i'm|im|am|my|do|passport|passports|holder|holders|citizen|national|living|live|in|from|and|resident|yes|no|ok|okay|thanks|thank|please|tourist|tourism|entry|how|what|which|hi|hello|tokyo|kyoto|osaka)$/;
 export function isForeignVisaQ(text) { return !looksEnglish(text) && VISA_WORDS.test(String(text || '')); }
 
 // where a phrase sits: "I live in Dubai" (residence) or "Indian passport" (passport)

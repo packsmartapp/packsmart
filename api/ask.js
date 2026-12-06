@@ -630,10 +630,11 @@ export default async function handler(req, res) {
 
   const t0 = Date.now();
   const API_KEY = process.env.GEMINI_API_KEY;
-  // a visa question in another language, or a reply in another language to Packy's "which passport?" (B114)
+  // a question in another language (B114, D68; every question since 6 Dec 2026): the AI translates it into English first,
+  // the English search, visa check and buttons run on that, and the answer is written in the reader's language
   const earlierVisa = [prev].concat(ctx.map(x => x.q).reverse()).find(x => x && (isVisaQ(x) || isForeignVisaQ(x))) || '';
   let qv = q, lang = '', entry = false;
-  if (API_KEY && !looksEnglish(q) && (isForeignVisaQ(q) || (earlierVisa && q.length < 120))) {
+  if (API_KEY && !looksEnglish(q)) {
     const tr = await toEnglish(q, API_KEY);
     if (tr && !/^english$/i.test(tr.language)) { qv = tr.english; lang = tr.language; entry = tr.entry; }   // a Visa-card question goes on in English words too, answered in the reader's language
   }
@@ -650,7 +651,7 @@ export default async function handler(req, res) {
   const destOnly = dest && !/japan/i.test(qv);
   if (destOnly) visa = `OTHER COUNTRY: the traveller asks about a visa for ${dest}, not Japan. You check Japan's visa rules only: say so kindly in one sentence, say to check ${dest}'s official immigration or government visa website, or its embassy or consulate, and state no rule for ${dest}. Then offer to check Japan if Japan is on the trip (their passport and where they live). Nothing else.`;
   else if (dest) visa += `\nThe traveller also mentions ${dest}: add one sentence that you can only check Japan, and that for ${dest} they should check its own official visa website.`;
-  const guide = guideFor(q + ' ' + prev, topic);
+  const guide = guideFor(qv + ' ' + prev, topic);
   const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0], visa: visa ? 1 : 0, lang: lang || undefined };
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
 
@@ -670,15 +671,15 @@ export default async function handler(req, res) {
     const note = noteFallback(notes, qv + ' ' + (visa ? 'visa' : ''));
     const v = destOnly ? { text: otherDestAnswer(dest), next: [] } : visa ? visaAnswer(vtext, true) : null;
     const text = visa ? (lang ? 'Sorry, I can only answer in English right now.\n\n' : '') + (destOnly ? v.text : (visaParse(vtext).nat && v ? v.text.split('\n\nRules can change')[0] + '\n\n' : '') + (note || (v ? v.text : '')))
-      : (note || `Packy is taking a short break and can't write an answer right now. Please ask again in a little while. Meanwhile, our ${guide[0]} has checked answers to most trip questions.`);
-    return res.status(200).json({ ok: true, answer: text, next: visa && v ? v.next : [], offer: visa ? null : offerFor(q, prev, topic), fact: null, guide: { title: guide[0], url: guide[1] }, fallback: true });
+      : (lang && note ? 'Sorry, I can only answer in English right now.\n\n' : '') + (note || `Packy is taking a short break and can't write an answer right now. Please ask again in a little while. Meanwhile, our ${guide[0]} has checked answers to most trip questions.`);
+    return res.status(200).json({ ok: true, answer: text, next: visa && v ? v.next : [], offer: visa ? null : offerFor(qv, prev, topic), fact: null, guide: { title: guide[0], url: guide[1] }, fallback: true });
   };
 
   if (!API_KEY) return fallback('no key');
   const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet and tip, including the "rules can change" and "a visa does not guarantee entry" lines, and the NEXT suggestions. No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
+    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet, tip and caveat (for a visa answer also the "rules can change" and "a visa does not guarantee entry" lines), and the NEXT suggestions. A place name may add its English name in brackets where it helps. No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
   };
   try {
@@ -696,7 +697,7 @@ export default async function handler(req, res) {
     // the optional "Did you know?" fact: shown only if its key words really appear in the notes Packy was given
     let fact = null;
     const fm = text.match(/\n?[ \t]*FACT:[ \t]*(.*)[ \t]*$/im);
-    if (fm) { text = (text.slice(0, fm.index) + text.slice(fm.index + fm[0].length)).trim(); fact = factOk(fm[1], notes); }
+    if (fm) { text = (text.slice(0, fm.index) + text.slice(fm.index + fm[0].length)).trim(); fact = lang ? null : factOk(fm[1], notes); }   // a fact in another language cannot be checked against the notes
     text = tidy(text);
     const offer = visa && !CAREQ.test(qv.toLowerCase()) ? null : offerFor(qv, prev, topic);   // D66: no partner button on a visa answer
     return res.status(200).json({ ok: true, answer: text, next, offer, fact, guide: { title: guide[0], url: guide[1] } });
