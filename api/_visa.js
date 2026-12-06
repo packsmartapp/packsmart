@@ -189,6 +189,22 @@ const MONEYQ = /\b(?:pay|paying|payment|card|cards|atm|atms|cash|withdraw\w*|acc
 const ENTRYQ = /\b(?:need|apply|applying|application|passport|embassy|consulate|vfs|e-?visa|entry|enter|exempt\w*|holders?)\b/i;
 export function isVisaQ(text) { return VISAQ.test(text) && !NOT_VISA.test(text) && !(MONEYQ.test(text) && !ENTRYQ.test(text)); }
 
+// Visa questions in other languages (6 Dec 2026, B114). Packy has the AI translate such a question into English first
+// (api/ask.js), then the English check above decides the verdict, and the AI writes it in the reader's language.
+// These words only decide whether to translate; the verdict never comes from them.
+const VISA_WORDS = /visa|visado|visto|visum|vízum|vize|wiz[ay]|vīza|viisa|виз|віз|تأشير|فيزا|ویزا|वीज़ा|वीजा|विज़ा|विजा|ভিসা|விசா|వీసా|ವೀಸಾ|വിസ|ビザ|査証|签证|簽證|비자|วีซ่า|thị thực|pasaporte|passaporte|passeport|reisepass|paspor|паспорт/i;
+const EN_WORDS = /(?:^|[^a-z'])(?:i|i'm|im|do|does|need|for|the|an?|my|to|is|are|can|what|how|with|from|am|have|has|live|living|which|should|will|get|it)(?![a-z'])/gi;
+export function looksEnglish(text) {
+  const t = String(text || '');
+  if (/[^\u0000-\u024F\u2018-\u201F\u00BF\u00A1]/.test(t)) return false;   // another script: Devanagari, Arabic, CJK, Cyrillic...
+  if ((t.match(EN_WORDS) || []).length >= 2) return true;
+  // a short message ("visa for Japan?", "Indian passport", "UK"): English if every word is an English word or an English country name
+  const words = t.toLowerCase().replace(/[?!.,;:()"]/g, ' ').split(/\s+/).filter(Boolean);
+  return words.length <= 5 && words.every(w => EN_SHORT.test(w) || Object.values(RX).some(rx => rx.test(' ' + w + ' ')));
+}
+const EN_SHORT = /^(?:visas?|e-?visas?|japan|japanese|need|needed|required|for|to|a|an|the|i|i'm|im|am|my|do|passport|passports|holder|holders|citizen|national|living|live|in|from|and|resident|yes|no|ok|thanks|please|tourist|tourism|entry|how|what|which)$/;
+export function isForeignVisaQ(text) { return !looksEnglish(text) && VISA_WORDS.test(String(text || '')); }
+
 // where a phrase sits: "I live in Dubai" (residence) or "Indian passport" (passport)
 const RES_CUE = /(?:live|living|lives|reside|residing|resident|based|settled)\s+(?:in|at|of)\s+(?:the\s+)?([a-z .'-]{2,40})/gi;
 const cut = x => ' ' + x.split(/\b(?:with|for|on|and|but|as|holding|hold|have|having|do|does|can|need|needs|travel\w*|visit\w*|going)\b|[,.?!]/)[0] + ' ';

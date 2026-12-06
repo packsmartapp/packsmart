@@ -9,12 +9,13 @@ const src = fs.readFileSync('api/ask.js', 'utf8');
 const kbMod = await import(process.cwd() + '/api/_japan_kb.js');
 const KB = kbMod.KB || kbMod.default;
 const { ITINQ, BUDGETQ } = await import(process.cwd() + '/api/_offers.js');
+const { isVisaQ } = await import(process.cwd() + '/api/_visa.js');
 // rebuild search() exactly as ask.js defines it (same words, stemming, aliases and weights)
 const stopLine = src.match(/const STOP = new Set\([^\n]*\n/)[0];
 const start = src.indexOf('const words = s =>');
 const end = src.indexOf('\n}\n', src.indexOf('function search(')) + 3;
 const twm = src.match(/const TOPIC_WORDS = \{[^\n]*\n/)[0];
-const { search, TOPIC_WORDS, words } = new Function('KB', 'ITINQ', 'BUDGETQ', stopLine + src.slice(start, end) + twm + 'return {search, TOPIC_WORDS, words};')(KB, ITINQ, BUDGETQ);
+const { search, TOPIC_WORDS, words } = new Function('KB', 'ITINQ', 'BUDGETQ', 'isVisaQ', stopLine + src.slice(start, end) + twm + 'return {search, TOPIC_WORDS, words};')(KB, ITINQ, BUDGETQ, isVisaQ);
 
 const N = 9;   // what ask.js passes to the model
 // [question, page topic ('' = the hub or a general page), what a right note contains (regex on title + text),
@@ -146,6 +147,7 @@ const CASES = [
   // 30 Nov 2026: Fukuoka and Hakata Station (docs/research/fukuoka-sources.md, w98); the article's opening questions first
   ['How do I get from Fukuoka Airport to Hakata Station?', '', /5 minutes|airport line|K11/i],
   ['Do yatai in Fukuoka take cards?', '', /cash/i],
+  ['Can I pay with Visa in Japan?', '', /card|cash|cashless|credit/i],   // a Visa card, not a visa (6 Dec 2026)
   ['How long is the Shinkansen from Hakata to Hiroshima?', '', /Nozomi 20|1 h 2 min/],
   ['How do I get from the international terminal to Hakata by bus?', '', /Chikushi/],
   ['Can I pay cash on the airport bus to Hakata Station?', 'fukuoka', /cashless/i],

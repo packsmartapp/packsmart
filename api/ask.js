@@ -6,7 +6,7 @@
 // a daily cap per instance. Questions are logged without personal data, so the owner can see what travellers ask.
 import JAPAN_KB from './_japan_kb.js';
 import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
-import { isVisaQ, parse as visaParse, visaCheck, visaAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
+import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, looksEnglish, isForeignVisaQ } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
 // knowledge pack exists (built like tools/w74_japan_ask_kb.py) and its pages load /packy.js with data-country.
@@ -172,7 +172,8 @@ function search(q, n, topicWords, chat) {
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
   if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));
-  if (/\bvisas?\b|visa-free/.test(qLow)) {   // 6 Dec 2026 (D66): readers say "Americans" or "without a visa"; MOFA says "Exemption of Visa"; family visits are VFS's "Visiting Relatives"
+  if (/\bvisas?\b|visa-free/.test(qLow) && isVisaQ(qLow)) {   // not a Visa card question (6 Dec 2026, B114)
+   // 6 Dec 2026 (D66): readers say "Americans" or "without a visa"; MOFA says "Exemption of Visa"; family visits are VFS's "Visiting Relatives"
     if (/need|without|free|countries|nationals?|citizens?|passports?|\b[a-z]+(?:ans|ese|ish|is|ers)\b/.test(qLow) && !/document|fee|cost|how long|photo|form|multiple/.test(qLow)) qs.push(stem('exemption'), stem('exempted'));
     if (/sister|brother|famil|relative|friend|parent|mother|father|\bson\b|daughter|wife|husband|cousin|uncle|aunt|invit/.test(qLow)) qs.push(stem('relatives'), stem('inviter'), stem('guarantor'));
   }
@@ -506,7 +507,7 @@ Rules:
 - Never mention notes or sources in your sentences: never write "the notes", "my notes", "I only have", "the information I have" or "I don't have information about". Say what is known; for a missing part say naturally that you don't have a checked answer for it yet and who to ask (station staff, the official site).
 - Health, illness, injury, doctors, hospitals, insurance or emergencies: if the notes give Japan's emergency numbers or the Japan Visitor Hotline, start with them (ambulance 119, police 110, and the hotline's number, hours and languages), then add anything else relevant from the notes. Keep it calm and practical. For a question about medical costs, give the examples of high bills the notes give, the tip to ask for an estimate at reception, and the advice to buy travel insurance; mention exceptions (such as care that insurance does not cover) only after that.
 - Shape: the first sentence answers the question directly; when it matters, say who says so (for example "Japan's tourism body JNTO recommends…" or "JR says…"). Then two to four short facts or steps from the notes. When the notes hold one, end with one practical local tip in its own sentence starting "Tip:". Mention rare exceptions only if asked or if they matter for safety, and never end on a caveat that undercuts the answer.
-- Plain, short English: at most about 130 words. Use short bullet points ("- ") for steps or lists.
+- If ANSWER LANGUAGE is given, write the whole answer, the NEXT suggestions and the FACT in that language, in the same friendly tone; keep official names as they are (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and keep the Source line and links unchanged. Otherwise plain, short English: at most about 130 words. Use short bullet points ("- ") for steps or lists.
 - Give times, dates, platforms and rules exactly as the notes state them, with the checked date when the notes give one (for example "JR timetable, 24 Nov 2026"). Times change, so say to check before travelling when you give times.
 - If asked how far apart two places are and the notes give a travel time but no distance, answer with the travel time (for example "about 2.5 hours by Shinkansen").
 - If two official sources in the notes give different figures, give both briefly (for example "about 2 to 2.5 hours").
@@ -574,6 +575,29 @@ function factOk(raw, notes) {
   return { t: tidy(t0), q };
 }
 
+// Visa questions in other languages (6 Dec 2026, B114): the AI only translates the question into English, so the
+// English visa check in api/_visa.js picks the verdict; the answer is then written in the reader's language.
+async function toEnglish(q, key) {
+  const ask = 'Translate this message, sent to a Japan travel helper, into plain English. Keep every country, nationality and city exactly ' +
+    '(for example "mexicano" becomes "Mexican", "vivo en España" becomes "I live in Spain"). Reply only with JSON: ' +
+    '{"language": "<the language of the message, in English>", "english": "<the translation>", "entry_visa": <true if it is about a visa, ' +
+    'passport, permit or entering Japan, or says which passport someone holds or where they live; false if it is about a Visa card or anything else>}' +
+    '\n\nMESSAGE: ' + q;
+  const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 6000);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ac.signal,
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: ask }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 250, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } }),
+    });
+    const d = await r.json();
+    const j = JSON.parse(((d.candidates || [])[0] || {}).content.parts.map(x => x.text || '').join(''));
+    const english = String(j.english || '').replace(/\s+/g, ' ').trim().slice(0, MAX_Q);
+    const language = String(j.language || '').replace(/[^A-Za-z ()-]/g, '').trim().slice(0, 30);
+    return english && language ? { english, language, entry: j.entry_visa === true } : null;
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
+
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ORIGIN_OK.test(origin)) {
@@ -605,20 +629,29 @@ export default async function handler(req, res) {
   if (lim) return res.status(429).json({ ok: false, error: lim === 'daily' ? 'The assistant is busy today. Please try again tomorrow.' : 'That is a lot of questions in a short time. Please try again in a few minutes.' });
 
   const t0 = Date.now();
+  const API_KEY = process.env.GEMINI_API_KEY;
+  // a visa question in another language, or a reply in another language to Packy's "which passport?" (B114)
+  const earlierVisa = [prev].concat(ctx.map(x => x.q).reverse()).find(x => x && (isVisaQ(x) || isForeignVisaQ(x))) || '';
+  let qv = q, lang = '', entry = false;
+  if (API_KEY && !looksEnglish(q) && (isForeignVisaQ(q) || (earlierVisa && q.length < 120))) {
+    const tr = await toEnglish(q, API_KEY);
+    if (tr && !/^english$/i.test(tr.language)) { qv = tr.english; lang = tr.language; entry = tr.entry; }   // a Visa-card question goes on in English words too, answered in the reader's language
+  }
+  const vsuffix = lang && entry && !isVisaQ(qv) ? ' . do I need a visa for Japan' : '';
   // follow-ups: the words of the previous question and of the chat's earlier questions (2 Dec 2026: "what about ticket
   // price?" after a suggested question about snacks had lost "LEGOLAND", asked two questions before)
-  const notes = search(q, 9, TOPIC_WORDS[topic] || [], [prev].concat(ctx.map(x => x.q)).join(' '));
+  const notes = search(qv, 9, TOPIC_WORDS[topic] || [], [prev].concat(ctx.map(x => x.q)).join(' '));
   // the visa check (D66): a visa question, or the answer to Packy's "which passport?" ("Indian, living in Dubai")
-  const earlierVisa = [prev].concat(ctx.map(x => x.q).reverse()).find(x => x && isVisaQ(x)) || '';
-  const vp = visaParse(q);
-  const visa = isVisaQ(q) ? visaCheck(q + ' . ' + earlierVisa) : (earlierVisa && (vp.nat || vp.res) && q.length < 120 ? visaCheck(q + ' . ' + earlierVisa) : '');
+  const vp = visaParse(qv);
+  const visa = isVisaQ(qv) || (lang && vsuffix && !earlierVisa) ? visaCheck(qv + vsuffix + ' . ' + earlierVisa)
+    : (earlierVisa && (vp.nat || vp.res) && qv.length < 160 ? visaCheck(qv + ' . ' + earlierVisa + vsuffix) : '');
   const guide = guideFor(q + ' ' + prev, topic);
-  const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0], visa: visa ? 1 : 0 };
+  const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0], visa: visa ? 1 : 0, lang: lang || undefined };
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
 
   // 6 Dec 2026 (D66): a plain "do I need a visa?" gets the verdict in fixed words from api/_visa.js, no AI in between
-  const vtext = visa ? q + ' . ' + earlierVisa : '';
-  const direct = visa ? visaAnswer(vtext) : null;
+  const vtext = visa ? qv + ' . ' + earlierVisa + vsuffix : '';
+  const direct = visa && !lang ? visaAnswer(vtext) : null;   // in another language the AI writes the verdict in the reader's words
   if (direct) {
     console.log(JSON.stringify({ ...log, answered: 'visa_direct' }));
     return res.status(200).json({ ok: true, answer: direct.text, next: direct.next, offer: null, fact: null, guide: { title: guide[0], url: guide[1] } });
@@ -627,19 +660,18 @@ export default async function handler(req, res) {
   const fallback = (why) => {
     console.log(JSON.stringify({ ...log, answered: 'fallback', why: String(why || '').slice(0, 120) }));
     // a specific visa question (documents, fees, times): the best visa note, with the verdict first when the passport is known
-    const note = noteFallback(notes, q + ' ' + (visa ? 'visa' : ''));
+    const note = noteFallback(notes, qv + ' ' + (visa ? 'visa' : ''));
     const v = visa ? visaAnswer(vtext, true) : null;
-    const text = visa ? (visaParse(vtext).nat && v ? v.text.split('\n\nRules can change')[0] + '\n\n' : '') + (note || (v ? v.text : ''))
+    const text = visa ? (lang ? 'Sorry, I can only answer in English right now.\n\n' : '') + (visaParse(vtext).nat && v ? v.text.split('\n\nRules can change')[0] + '\n\n' : '') + (note || (v ? v.text : ''))
       : (note || `Packy is taking a short break and can't write an answer right now. Please ask again in a little while. Meanwhile, our ${guide[0]} has checked answers to most trip questions.`);
     return res.status(200).json({ ok: true, answer: text, next: visa && v ? v.next : [], offer: visa ? null : offerFor(q, prev, topic), fact: null, guide: { title: guide[0], url: guide[1] }, fallback: true });
   };
 
-  const API_KEY = process.env.GEMINI_API_KEY;
   if (!API_KEY) return fallback('no key');
   const notesText = (visa ? visa + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` }] }],
+    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}` : '') }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
   };
   try {
@@ -659,7 +691,7 @@ export default async function handler(req, res) {
     const fm = text.match(/\n?[ \t]*FACT:[ \t]*(.*)[ \t]*$/im);
     if (fm) { text = (text.slice(0, fm.index) + text.slice(fm.index + fm[0].length)).trim(); fact = factOk(fm[1], notes); }
     text = tidy(text);
-    const offer = visa && !CAREQ.test(q.toLowerCase()) ? null : offerFor(q, prev, topic);   // D66: no partner button on a visa answer
+    const offer = visa && !CAREQ.test(qv.toLowerCase()) ? null : offerFor(qv, prev, topic);   // D66: no partner button on a visa answer
     return res.status(200).json({ ok: true, answer: text, next, offer, fact, guide: { title: guide[0], url: guide[1] } });
   } catch (e) {
     return fallback(e && e.message);

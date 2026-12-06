@@ -103,5 +103,52 @@ for (const [k] of V.PASSPORTS) for (const [r] of V.RESIDENCES) {
 }
 if (V.PASSPORTS.length < 195 || V.RESIDENCES.length !== 21) bad('PASSPORTS or RESIDENCES changed size');
 for (const q of NOTVISA) { if (V.isVisaQ(q)) bad('card question read as a visa question: ' + q); else ok++; }
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+// 5. other languages (6 Dec 2026, B114): which messages Packy translates first, then Packy's flow with the AI stubbed
+//    (the stub returns the translation a person would give; the verdict must come from api/_visa.js, the language passed on)
+const LANG = [
+  ['necesito visa para japon con pasaporte mexicano', true], ['Preciso de visto para o Japão com passaporte brasileiro?', true],
+  ["Est-ce que j'ai besoin d'un visa pour le Japon ?", true], ['Brauche ich ein Visum für Japan?', true], ['Apakah saya perlu visa ke Jepang?', true],
+  ['kya mujhe japan ke liye visa chahiye', true], ['क्या मुझे जापान के लिए वीज़ा चाहिए?', true], ['日本のビザは必要ですか', true],
+  ['去日本需要签证吗？', true], ['일본 비자가 필요한가요?', true], ['Нужна ли виза в Японию?', true], ['هل أحتاج تأشيرة لليابان؟', true],
+  ['Do I need a visa for Japan?', false], ['visa for Japan?', false], ['Indian passport', false], ['Can I pay with Visa in Japan?', false],
+];
+for (const [q, want] of LANG) { if (V.isForeignVisaQ(q) === want) ok++; else bad('language check: ' + q + ' read as ' + (want ? 'English' : 'another language')); }
+process.env.GEMINI_API_KEY = 'test';
+const { default: handler } = await import(process.cwd() + '/api/ask.js');
+const TR = {
+  'necesito visa para japon con pasaporte mexicano': ['Spanish', 'Do I need a visa for Japan with a Mexican passport?', true],
+  '¿Necesito visa para Japón? Soy camerunés y vivo en España': ['Spanish', 'Do I need a visa for Japan? I am Cameroonian and I live in Spain', true],
+  'Brauche ich ein Visum für Japan als Inder, wohnhaft in Dubai?': ['German', 'Do I need a visa for Japan as an Indian living in Dubai?', true],
+  'soy mexicano': ['Spanish', 'I am Mexican', true],
+  '¿Puedo pagar con Visa en Japón?': ['Spanish', 'Can I pay with Visa in Japan?', false],
+};
+let prompt = '', aiDown = false;
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, o) => {
+  const t = JSON.parse(o.body).contents[0].parts[0].text;
+  if (t.startsWith('Translate')) { const [language, english, entry_visa] = TR[t.split('MESSAGE: ')[1]]; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ language, english, entry_visa }) }] } }] }) }; }
+  prompt = t;
+  return aiDown ? { ok: false, status: 402, json: async () => ({ error: { status: 'PAYMENT' } }) } : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) };
+};
+const log0 = console.log; let n = 0;
+const ask = async (q, prev = '') => { let out; prompt = ''; console.log = () => {}; const r = { setHeader() {}, status() { return this; }, json(j) { out = j; return this; }, end() {} };
+  await handler({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': '10.0.0.' + (++n) }, body: { q, prev, country: 'japan' } }, r); console.log = log0; return out; };
+const FLOW = [
+  ['necesito visa para japon con pasaporte mexicano', '', /Passport: Mexico\. Mexico is on MOFA's list/, 'Spanish'],
+  ['¿Necesito visa para Japón? Soy camerunés y vivo en España', '', /Passport: Cameroon\. .*a visa is needed/, 'Spanish'],
+  ['Brauche ich ein Visum für Japan als Inder, wohnhaft in Dubai?', '', /Passport: India\..*United Arab Emirates/, 'German'],
+  ['soy mexicano', '¿Necesito visa para Japón?', /Passport: Mexico\./, 'Spanish'],
+  ['¿Puedo pagar con Visa en Japón?', '', null, 'Spanish'],
+];
+for (const [q, prev, rx, lang] of FLOW) {
+  const o = await ask(q, prev);
+  const good = o && o.ok && (!rx || !o.offer) && (rx ? rx.test(prompt) : !/VISA CHECK/.test(prompt)) && prompt.includes('ANSWER LANGUAGE: ' + lang);
+  if (good) ok++; else bad('other language: ' + q + '\n     ' + prompt.slice(0, 300));
+}
+aiDown = true;
+const down = await ask('necesito visa para japon con pasaporte mexicano');
+if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa needed\.\*\* Mexico/.test(down.answer)) ok++; else bad('AI down, Spanish: ' + (down && down.answer));
+globalThis.fetch = realFetch;
+
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);
