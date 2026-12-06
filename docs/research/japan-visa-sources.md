@@ -365,16 +365,67 @@ Source: VFS Global's Japan visa site for India, "Apply for a visa" > "E-Visa"; o
   ("Enjoy a faster, more convenient and more luxurious application"). VFS's optional extras; the Embassy says the only
   payments for a visa are the visa fee and the service charge.
 
+## MOFA: How to display "visa issuance notice" (image)
+
+Source: "How to display 'visa issuance notice'", MOFA's JAPAN eVISA instruction sheet linked from VFS's E-Visa tab and
+MOFA's eVISA page; owner's screenshot, read 6 Dec 2026.
+
+- "When checking-in at the airport, you will be requested to display a 'visa issuance notice' on your device. Travel
+  agency will provide you a 'Visa Issuance Notice' (printed or pdf data) with two dimensional barcode."
+- "Please scan the two dimensional barcode with your device and enter the required information to display the notice."
+- "By tapping 'Display', the electronic 'visa issuance notice' appears and the countdown timer shown at the top right
+  starts immediately. This countdown proves that the notice is valid."
+- Steps under the pictures: "1. Scan the two dimensional barcode printed on the 'Visa Issuance Notice' (pdf). Please note
+  that the two dimensional barcode will be given individually." "2. Please enter required information then tap
+  'Display'." "3. 'visa issuance notice' will be displayed on your device. Make sure the timer counts down at the top
+  right."
+- (The specimen shows a "Visa Issuance Authentication" page with two fields; what the two fields are is not labelled
+  in the screenshot, so do not say which details are asked.)
+- So: in India VFS (the accredited agency) hands over a printed or PDF notice with a QR code; that paper or PDF is not
+  what you show at check-in, but what you scan to open the live notice, whose running timer is the proof.
+
+## VFS Global: Japan in India, "Visiting Relatives/Friends/Acquaintances"
+
+Source: VFS Global's Japan visa site for India, "Visa Types" > "Visiting Relatives/Friends/Acquaintances" (Overview,
+Visa Fees, Photo Specifications tabs: owner's screenshots) and VFS's PDF "DOCUMENTS REQUIRED / VISITING RELATIVES,
+FRIENDS, ACQUAINTANCES" (file created 12 Nov 2026), uploaded by the owner; read 6 Dec 2026.
+
+- Overview: "This visa allows people to visit Japan for a holiday or recreation, or to visit family and/or friends for a
+  stay up to 90 days."
+- Fees and photo rules: the same as the Tourism Visa tabs (INR 500 Indian nationals single or multiple from 01 July 2026;
+  service charge INR 800; optional courier INR 550; New Delhi cash and card; demand drafts at Gurugram, Chandigarh,
+  Lucknow, Guwahati and Bhutan; the six photo rules).
+- Documents, "Important - All photocopies should be on A4 size only":
+  - Prepared by the applicant: valid passport with more than two blank pages, and old passports; photocopy of the bio
+    data page (first and last page); completely filled and signed application form; one photo within the last 6 months
+    (passport size, white background, good quality paper); "Covering letter (if any special explanation is needed)";
+    flight or cruise schedule to and from Japan; "Income Tax Return last 3 years (if not available, bank statement of
+    last 6 months & a letter for not providing Income Tax Return)"; students and dependants: consent from parents or
+    spouse and their ITR (or bank statements); proof of relationship for an accompanying dependant (passport copy,
+    marriage or birth certificate).
+  - Prepared by the inviter: "Invitation Letter"; "Document to prove kinship": relatives "Birth Certificate, Marriage
+    certificate, Family Register Certificate (Kosekitohon)", friends and acquaintances "photos, mails, chat, etc";
+    "Itinerary in Japan (including hotel information, contact information while in Japan)"; "List of applicants (when
+    there are multiple applicants)".
+  - Prepared by the guarantor who pays for the travel expenses: "Letter of Guarantee"; more than one of: A) a
+    certificate of income or taxation from the local government, or a certificate of tax payment (Form 2) from the tax
+    office, showing the previous year's gross income ("Statement of Tax Withholding (Gensenchoshuhyo) is not
+    acceptable"); B) a copy of the final tax return counterfoil with the tax office's reception seal (e-Tax: the Receipt
+    Notification and Final Tax Return); C) "A certificate of bank deposit balance"; and the "Certificate of Residence
+    'Jyuminhyo'" showing family relationships. If the inviter or guarantor is a foreign national: passport copy, residence
+    card copy (front and back), and the Jyuminhyo (without the individual number "My Number" and resident record code).
+  - Note: a guide only; the Embassy may ask for an interview or more documents; documents are not returned except the
+    passport.
+
 ## Not verified (do not state)
 
-- How the visa issuance notice reaches an eVISA holder in India (email? link?) and how to display it: MOFA's "How to
-  display the visa issuance notice" PDF.
+- Which two details the "Visa Issuance Authentication" page asks for (not labelled on MOFA's sheet).
 - "At least 5 working days" (in our from-India guide until fixed): on no official page. Use VFS's "minimum gap of seven
   to ten working days between the date of applying and proposed date of travel", the Embassy's "can vary
   significantly" and MOFA's "approximately one week".
 - Whether the fee notes (cash and card in New Delhi, demand drafts at drop-off offices) are the same in the Mumbai,
   Kolkata, Chennai and Bengaluru districts; the centres' addresses and hours; passport collection.
-- The documents lists "with guarantor", for visiting relatives or friends, and for students and graduates.
+- The documents list for the students and graduates tourism visa.
 - Whether any document list asks for travel insurance (none of the lists read does; MOFA, the Embassy and JNTO only
   recommend it): never present insurance as a visa requirement.
 - The Immigration Services Agency's site only offers machine translation; nothing to cite from it so far.
