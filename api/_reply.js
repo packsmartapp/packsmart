@@ -148,3 +148,38 @@ export function isThanks(text) {
   return /^\W*(thanks?|thank you|thank u|thx|ty|cheers|great|perfect|awesome|got it|ok(ay)?|noted|dhanyavaad|shukriya|gracias|merci|danke|arigato|arigatou)\b[\w\s,.!'\u2019:)(-]{0,40}$/i.test(String(text || '').trim())
     && !/\?/.test(String(text || ''));
 }
+
+// Thread memory (owner, 6 Dec 2026, "do 2 and 3"): Packy remembers the conversation it is answering, so "and how long can
+// I stay?" after a visa answer makes sense. Packy's own replies carry the last three exchanges (the reader's questions and
+// Packy's answers, both already in the email's body) in a hidden header, X-Packy-Thread, in 600-character pieces so no
+// header line gets too long; the next reply finds that email in "Packy Sent" by its Message-ID and reads them back.
+// Context only: ask.js never takes facts from it.
+export const THREAD_HEADER = 'X-Packy-Thread';
+export function threadHeader(items) {
+  const keep = (items || []).filter(x => x && x.q).slice(-3)
+    .map(x => ({ q: String(x.q).slice(0, 300), a: String(x.a || '').replace(/\n?\s*Source:[\s\S]*$/i, '').trim().slice(0, 500) }));
+  const s = Buffer.from(JSON.stringify(keep), 'utf8').toString('base64url');
+  const out = [];
+  for (let i = 0; i < s.length; i += 600) out.push(s.slice(i, i + 600));
+  return out;
+}
+export function threadFrom(headers) {
+  try {
+    const v = headers && headers.get ? headers.get(THREAD_HEADER.toLowerCase()) : null;
+    if (!v) return [];
+    const s = [].concat(v).map(x => String(x && x.text || x).replace(/\s+/g, '')).join('');
+    const j = JSON.parse(Buffer.from(s, 'base64url').toString('utf8'));
+    return Array.isArray(j) ? j.filter(x => x && typeof x.q === 'string' && x.q).slice(-3).map(x => ({ q: x.q.slice(0, 300), a: String(x.a || '').slice(0, 500) })) : [];
+  } catch (e) { return []; }
+}
+// A first reply to an email from the site: the questions the reader quoted, where the mail app quotes the text version
+// ("> Q: ..." in a Packy chat email, "> You wrote: ..." in one of Packy's replies). Best effort; the last two.
+export function quotedQuestions(text) {
+  const out = [];
+  for (const l of String(text || '').replace(/\r/g, '').split('\n')) {
+    if (!/^\s*>/.test(l)) continue;
+    const m = l.replace(/^[\s>]+/, '').match(/^(?:Q|You wrote):\s*(.{5,300})$/);
+    if (m) out.push({ q: m[1].trim() });
+  }
+  return out.slice(-2);
+}

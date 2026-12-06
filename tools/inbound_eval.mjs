@@ -65,9 +65,12 @@ const notified = [];
 inbound.deps.notify = async (c, m) => { notified.push(c ? 'imap' : 'smtp'); sent.push(m); };
 let asked = [];
 inbound.deps.packy = async (q, ctx) => { asked.push({ q, ctx }); return { ok: true, answer: 'France is visa-exempt for up to 90 days.\n\n- Check the **Ministry of Foreign Affairs of Japan** visa page.\n\nSource: [MOFA](https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html)', guide: { title: 'Japan travel guide', url: '/blog/japan-travel-packing-guide' }, offer: null }; };
-function fakeImap(recentCount = 0) {
+// sentSource: one of Packy's earlier replies in "Packy Sent", found by the Message-ID the reader replied to
+function fakeImap(recentCount = 0, sentSource = null) {
   const appended = [];
-  return { appended, namespace: { prefix: 'INBOX.' }, mailboxOpen: async () => ({}), search: async () => new Array(recentCount).fill(1),
+  return { appended, namespace: { prefix: 'INBOX.' }, mailboxOpen: async () => ({}),
+    search: async (q) => q && q.header ? (sentSource ? [9] : []) : new Array(recentCount).fill(1),
+    fetchOne: async () => ({ source: sentSource }),
     append: async (path, raw) => { appended.push({ path, raw: raw.toString() }); return { uid: 41, uidValidity: 7 }; } };
 }
 const base = { from: 'reader@example.com', fromName: 'Reader', subject: 'Your Japan visa check: no visa needed (France passport)', messageId: '<CAF123@mail.gmail.com>',
@@ -114,7 +117,7 @@ delete process.env.PACKY_REPLY_MODE;
 const realAsk = (await import('../api/ask.js')).default;
 inbound.deps.packy = async (q, ctx) => {
   let out = null; const res = { setHeader() {}, status() { return this; }, json(o) { out = o; return this; }, end() { return this; } };
-  await realAsk({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': 'eval' }, body: { country: 'japan', topic: ctx.topic, q, prev: ctx.prev } }, res);
+  await realAsk({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': 'eval' }, body: { country: 'japan', topic: ctx.topic, q, prev: ctx.prev, ctx: ctx.thread || [] } }, res);
   return out;
 };
 const keySave = process.env.GEMINI_API_KEY; delete process.env.GEMINI_API_KEY;
@@ -158,5 +161,36 @@ const nx = inbound.nextCtx({ k: 'chat', c: 'japan', t: 'narita' }, 'do i need vi
 ok(nx.t === 'visa' && /visa/i.test(askContext(nx, {}).prev), 'answer to a visa question carries the visa topic', nx);
 ok(inbound.nextCtx({ k: 'visa', n: 'france' }, 'where do I find out more?').n === 'france', 'a visa check keeps its passport');
 ok(inbound.nextCtx({ k: 'chat', t: 'narita' }, 'is there a late bus?').t === 'narita', 'no new topic: the old one stays');
+// 11. a warmer voice (owner, 6 Dec 2026): "Hi <first name>,", a plain letter, signed by Packy
+ok(inbound.firstName('Aritra Sen') === 'Aritra' && inbound.firstName('Sen, Aritra') === 'Aritra' && inbound.firstName('ARITRA') === 'Aritra' && inbound.firstName('josé') === 'José', 'first name from the display name');
+ok(inbound.firstName('') === '' && inbound.firstName('info') === '' && inbound.firstName('a@b.com') === '' && inbound.firstName('Dr. Who') === '' && inbound.firstName('X') === '', 'no first name: roles, addresses, initials');
+const L = inbound.replyMail({ from: 'r@example.com', fromName: 'Aritra Sen', q: 'Do I need a visa?', subject: 'x' }, { answer: 'No visa needed.\n\nSource: MOFA' }, { k: 'visa' }, 'your visa check', 'https://www.packsmartapp.com');
+ok(/<p[^>]*>Hi Aritra,<\/p>/.test(L.html) && /^Hi Aritra,\n/.test(L.text), 'greets by first name', L.text.slice(0, 30));
+ok(/>Packy<br><span[^>]*>PackSmart's travel helper<\/span>/.test(L.html) && /\nPacky\nPackSmart's travel helper\n/.test(L.text), 'signed by Packy');
+ok(!/Pack<span/.test(L.html) && !/border-radius:12px;padding:12px 16px/.test(L.html) && /background:#ffffff/.test(L.html), 'plain letter: no logo, no card');
+ok(/^Hi there,/.test(inbound.replyMail({ from: 'r@example.com', fromName: '', q: 'Hi?', subject: 'x' }, { answer: 'Yes.' }, null, '', 'https://www.packsmartapp.com').text), 'no name: "Hi there,"');
+
+// 12. thread memory (owner, 6 Dec 2026): Packy's reply carries the conversation in X-Packy-Thread; the next reply reads it back
+const { threadHeader, threadFrom, quotedQuestions } = await import('../api/_reply.js');
+const big = Array.from({ length: 5 }, (_, i) => ({ q: 'Question ' + i + ' ' + 'x'.repeat(290), a: 'Answer ' + 'y'.repeat(600) + '\nSource: MOFA' }));
+const th = threadHeader(big);
+ok(th.every(x => x.length <= 600) && threadFrom(new Map([['x-packy-thread', th]])).length === 3 && /^Question 2/.test(threadFrom(new Map([['x-packy-thread', th]]))[0].q), 'thread header: last three, in short pieces');
+ok(!/Source/.test(threadFrom(new Map([['x-packy-thread', th]]))[0].a), 'thread header: no source line');
+ok(threadFrom(new Map([['x-packy-thread', 'not-json']])).length === 0 && threadFrom(new Map()).length === 0, 'thread header: junk or none gives nothing');
+const draftParsed = await simpleParser(rawDraft);
+const t1 = threadFrom(draftParsed.headers);
+ok(t1.length === 1 && t1[0].q === 'where do I get further information?' && /visa-exempt/.test(t1[0].a), 'the draft carries this exchange in X-Packy-Thread', t1);
+inbound.deps.packy = async (q, ctx) => { asked.push({ q, ctx }); return { ok: true, answer: 'Up to 90 days.', guide: null, offer: null }; };
+asked = []; sent.length = 0; c = fakeImap(0, rawDraft);
+await inbound.handleOne(c, { ...base, inReplyTo: draftParsed.messageId, plain: 'and how long can I stay?' }, 'https://www.packsmartapp.com');
+ok(asked.length === 1 && asked[0].ctx.thread.length === 1 && asked[0].ctx.thread[0].q === 'where do I get further information?', 'next reply: Packy gets the earlier exchange', asked[0] && asked[0].ctx.thread);
+const t2 = threadFrom((await simpleParser(c.appended[0].raw)).headers);
+ok(t2.length === 2 && t2[1].q === 'and how long can I stay?', 'and the new reply carries both exchanges', t2.map(x => x.q));
+ok(quotedQuestions('ok\n\nOn Sun wrote:\n> Q: How do I get from Narita to Shinjuku?\n> Take the train.\n> Q: And the last train?').map(x => x.q).join('|') === 'How do I get from Narita to Shinjuku?|And the last train?', 'quoted "Q:" lines from a chat email');
+asked = []; c = fakeImap(0, null);
+await inbound.handleOne(c, { ...base, plain: 'what about a late one?\n\nOn Sun wrote:\n> Q: Is there a bus from Narita to Shinjuku?' }, 'https://www.packsmartapp.com');
+ok(asked[0] && asked[0].ctx.thread.length === 1 && /Narita/.test(asked[0].ctx.thread[0].q), 'first reply to a site email: the quoted question', asked[0] && asked[0].ctx.thread);
+ok(quotedQuestions('no quote here\nQ: not quoted').length === 0, 'unquoted "Q:" lines are not read');
+
 console.log(`${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

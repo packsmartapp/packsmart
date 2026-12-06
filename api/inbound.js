@@ -3,7 +3,7 @@
 // A reader replies to any email we sent (chat, words, budget, checklist, winter list, Pocket Guide, visa check). Those
 // emails say Reply-To: packy@packsmartapp.com (PACKY_REPLY_TO). packy@ is an alias of the hello@ mailbox (the Hostinger
 // plan has one mailbox; owner, 6 Dec 2026), so replies land in hello@'s inbox. A scheduled GitHub Action
-// (.github/workflows/packy-inbox.yml) calls this function every 10 minutes with INBOUND_SECRET; it logs in to hello@ over
+// (.github/workflows/packy-inbox.yml) calls this function every 15 minutes with INBOUND_SECRET; it logs in to hello@ over
 // IMAP with the same login the site already sends with (EMAIL_USER / EMAIL_PASSWORD), looks ONLY at mail addressed to
 // packy@ (everything else in hello@ is never opened, flagged or moved), and, for each reply:
 //   - skips automatic mail (out of office, bounces, lists), with no answer;
@@ -23,7 +23,7 @@ import MailComposer from 'nodemailer/lib/mail-composer/index.js';
 import { createHash } from 'crypto';
 import ask from './ask.js';
 import { md, srcSplit } from './email-chat.js';
-import { REPLY_TO, chatTopic, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk } from './_reply.js';
+import { REPLY_TO, chatTopic, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk, THREAD_HEADER, threadHeader, threadFrom, quotedQuestions } from './_reply.js';
 import { PASSPORTS, RESIDENCES } from './_visa.js';
 import { GUIDES } from './_guide_mail.js';
 
@@ -59,7 +59,7 @@ async function ensureFolders(c) {
 // Packy's answer, from the same handler the site uses
 async function realPacky(q, ctx) {
   let out = null, code = 200;
-  const req = { method: 'POST', headers: { origin: LIVE, 'x-forwarded-for': 'email-' + hash(ctx.from) }, body: { country: 'japan', topic: ctx.topic, q, prev: ctx.prev } };
+  const req = { method: 'POST', headers: { origin: LIVE, 'x-forwarded-for': 'email-' + hash(ctx.from) }, body: { country: 'japan', topic: ctx.topic, q, prev: ctx.prev, ctx: ctx.thread || [] } };
   const res = { setHeader() {}, status(c) { code = c; return this; }, json(o) { out = o; return this; }, end() { return this; } };
   await ask(req, res);
   return code === 200 && out && out.ok ? out : { ok: false, error: (out && out.error) || 'no answer' };
@@ -75,37 +75,50 @@ export function nextCtx(c, q) {
   if (t) { base.k = base.k === 'reply' ? 'reply' : 'chat'; base.t = t; }
   return base;
 }
-export function replyMail(m, a, c, about, SITE) {
+// The reader's first name for "Hi Aritra," (owner, 6 Dec 2026: a warmer voice, like a letter): the first word of the
+// display name, letters only; "Sen, Aritra" gives Aritra; a role or an address gives nothing, and then "Hi there,"
+export function firstName(n) {
+  let s = String(n || '').replace(/["'()]/g, ' ').trim();
+  if (/,/.test(s)) s = s.split(',')[1] || '';
+  const t = s.trim().split(/\s+/)[0] || '';
+  if (!/^\p{L}[\p{L}-]{1,19}$/u.test(t) || /^(info|hello|hi|admin|support|contact|team|mail|office|noreply|no-reply|the|mr|mrs|ms|miss|dr|sir|madam)$/i.test(t)) return '';
+  return t === t.toUpperCase() || t === t.toLowerCase() ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
+}
+
+// The reply the reader gets: a plain letter from Packy in the reader's thread (owner, 6 Dec 2026: "Hi <name>,", no card,
+// signed by Packy), with the hidden X-Packy-Thread header so the next reply has the conversation
+export function replyMail(m, a, c, about, SITE, thread) {
   const [body, src] = srcSplit(a.answer);
   const visa = c && c.k === 'visa';
+  const name = firstName(m.fromName);
+  const hi = 'Hi ' + (name || 'there') + ',';
+  const P = 'margin:0 0 14px;';
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
-    '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:24px 16px;">' +
-    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
-    '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">Packy here, answering your reply about ' + esc(about) + '.</p>' +
-    '<div style="background:#ffffff;border:1px solid #e3e8ec;border-radius:12px;padding:12px 16px;color:#0f0f23;font-size:15px;line-height:1.55;">' + md(body, SITE) +
-    (a.guide && a.guide.url ? '<p style="margin:10px 0 0;font-size:14px;border-top:1px dashed #D5DCE0;padding-top:8px;">&#128214; More in our <a href="' + SITE + esc(a.guide.url) + '" style="color:#0a8f78;font-weight:bold;">' + esc(a.guide.title) + '</a></p>' : '') +
-    (a.offer && a.offer.url ? '<p style="margin:10px 0 4px;"><a href="' + esc(a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) + '"' + (a.offer.partner ? ' rel="nofollow noopener sponsored"' : '') +
-      ' style="display:block;background:#FFF1F4;border:1.5px solid #F7B9C6;border-radius:12px;padding:10px 12px;color:#0f0f23;text-decoration:none;font-weight:bold;">' +
-      (a.offer.partner ? '&#127903;&#65039; ' : '&#128073; ') + esc(a.offer.label) + (a.offer.partner ? ' <span style="font-weight:normal;font-size:12px;color:#8a5563;">(partner link)</span>' : '') + '</a></p>' : '') +
-    (src ? '<p style="margin:8px 0 0;font-size:11px;color:#8a93a6;">Source: ' + md(src, SITE).replace(/^<p[^>]*>|<\/p>$/g, '').replace(/font-weight:bold;/g, '') + '</p>' : '') +
-    '</div>' +
-    '<p style="font-size:14px;color:#0f0f23;line-height:1.5;margin:16px 0 6px;">&#128172; Anything else? Just reply to this email, or <a href="' + SITE + '/japan?src=packy_reply#ask" style="color:#0a8f78;font-weight:bold;">ask Packy on the site</a>.</p>' +
-    '<p style="font-size:13px;color:#5a6378;border-left:3px solid #d9f0ea;padding:4px 10px;margin:14px 0;">You wrote: ' + esc(m.q) + '</p>' +
-    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:18px;">Packy is PackSmart\'s travel helper: its answers come from official sources, and times and rules change, so check before you travel.' +
+    '<body style="margin:0;padding:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:20px 16px;color:#0f0f23;font-size:15px;line-height:1.6;">' +
+    '<p style="' + P + '">' + esc(hi) + '</p>' + md(body, SITE) +
+    (a.guide && a.guide.url ? '<p style="' + P + '">There is more in our <a href="' + SITE + esc(a.guide.url) + '" style="color:#0a8f78;font-weight:bold;">' + esc(a.guide.title) + '</a>.</p>' : '') +
+    (a.offer && a.offer.url ? '<p style="' + P + '"><a href="' + esc(a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) + '"' + (a.offer.partner ? ' rel="nofollow noopener sponsored"' : '') +
+      ' style="color:#0a8f78;font-weight:bold;">' + esc(a.offer.label) + '</a>' + (a.offer.partner ? ' <span style="font-size:13px;color:#8a5563;">(partner link)</span>' : '') + '</p>' : '') +
+    (src ? '<p style="margin:0 0 14px;font-size:12px;color:#8a93a6;">Source: ' + md(src, SITE).replace(/^<p[^>]*>|<\/p>$/g, '').replace(/font-weight:bold;/g, '') + '</p>' : '') +
+    '<p style="' + P + '">Anything else? Just reply to this email, or <a href="' + SITE + '/japan?src=packy_reply#ask" style="color:#0a8f78;">ask me on the site</a>.</p>' +
+    '<p style="margin:0 0 22px;">Packy<br><span style="font-size:13px;color:#5a6378;">PackSmart\'s travel helper</span></p>' +
+    '<p style="font-size:13px;color:#5a6378;border-left:3px solid #d9f0ea;padding:2px 10px;margin:0 0 18px;">You wrote: ' + esc(m.q) + '</p>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:0;border-top:1px solid #eef1f3;padding-top:12px;">Packy\'s answers come from official sources, and times and rules change, so check before you travel.' +
     (visa ? ' PackSmart is not a visa agent and is not linked to any embassy or visa centre.' : '') +
     (a.offer && a.offer.partner ? ' Partner links are marked; we may earn a commission at no cost to you.' : '') +
     ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
-  const text = 'Packy here, answering your reply about ' + about + '.\n\n' + body.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (x, t, u) => /packsmartapp\.com|^\//.test(u) ? t + ' (' + (u.startsWith('/') ? SITE + u : u) + ')' : t) +
-    (a.guide && a.guide.url ? '\n\nMore in our ' + a.guide.title + ': ' + SITE + a.guide.url : '') +
+  const text = hi + '\n\n' + body.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (x, t, u) => /packsmartapp\.com|^\//.test(u) ? t + ' (' + (u.startsWith('/') ? SITE + u : u) + ')' : t) +
+    (a.guide && a.guide.url ? '\n\nThere is more in our ' + a.guide.title + ': ' + SITE + a.guide.url : '') +
     (a.offer && a.offer.url ? '\n\n' + a.offer.label + (a.offer.partner ? ' (partner link)' : '') + ': ' + (a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) : '') +
     (src ? '\n\nSource: ' + src.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') : '') +
-    '\n\nAnything else? Just reply to this email.\n\nYou wrote: ' + m.q +
-    '\n\nPacky is PackSmart\'s travel helper: its answers come from official sources; check before you travel.' + (visa ? ' PackSmart is not a visa agent.' : '');
+    '\n\nAnything else? Just reply to this email.\n\nPacky\nPackSmart\'s travel helper\n\nYou wrote: ' + m.q +
+    '\n\nPacky\'s answers come from official sources; check before you travel.' + (visa ? ' PackSmart is not a visa agent.' : '');
   const subject = /^re:/i.test(m.subject || '') ? m.subject : 'Re: ' + (m.subject || 'your email from PackSmart');
   const refs = [].concat(m.references || [], m.messageId ? [m.messageId] : []).slice(-10);
   return { from: '"Packy from PackSmart" <' + OWNER + '>', replyTo: REPLY_TO(), to: m.from, subject, html, text,
     inReplyTo: m.messageId || undefined, references: refs.length ? refs : undefined,
-    messageId: messageId(nextCtx(c, m.q)) };
+    messageId: messageId(nextCtx(c, m.q)),
+    headers: { [THREAD_HEADER]: threadHeader([].concat(thread || [], [{ q: m.q, a: body }])) } };
 }
 // tools/inbound_eval.mjs swaps these for fakes, so the whole flow runs with no real mail or AI
 // The owner's notices go straight into hello@'s inbox over IMAP (first live test, 6 Dec 2026: notices sent by SMTP from
@@ -128,6 +141,23 @@ function ownerBox(m, extra) {
 }
 
 // One reply: what to do with it
+// The conversation so far: from Packy's own earlier reply (found in "Packy Sent" by the Message-ID the reader replied to),
+// else the questions the reader's mail app quoted from our email
+async function earlier(c, m) {
+  if (m.inReplyTo) {
+    try {
+      await c.mailboxOpen(box(c, F.sent));
+      const uids = (await c.search({ header: { 'message-id': m.inReplyTo } }, { uid: true })) || [];
+      if (uids.length) {
+        const f = await c.fetchOne(uids[uids.length - 1], { source: true }, { uid: true });
+        const t = f && f.source ? threadFrom((await simpleParser(f.source)).headers) : [];
+        if (t.length) return t;
+      }
+    } catch (e) { log({ step: 'thread_error', err: String(e && e.message).slice(0, 120) }); }
+  }
+  return quotedQuestions(m.plain);
+}
+
 export async function handleOne(c, m, SITE) {
   const why = isAutomatic(m.headers, m.from);
   if (why) { log({ step: 'skip', why }); return F.skipped; }
@@ -150,10 +180,11 @@ export async function handleOne(c, m, SITE) {
 
   const { q, trimmed } = questionOf(m.text);
   m.q = q;
+  ctx.thread = await earlier(c, m);
   const a = await packy(q, ctx);
   if (!a.ok) return toMe('Packy gave no answer: ' + a.error, 'No answer');
   const flags = [trimmed && 'long reply: Packy read the first 300 characters', a.fallback && 'the AI was not available: this is the matching note as it stands'].filter(Boolean);
-  const mail = replyMail(m, a, ctxTok, ctx.about, SITE);
+  const mail = replyMail(m, a, ctxTok, ctx.about, SITE, ctx.thread);
   const auto = process.env.PACKY_REPLY_MODE === 'send' && !flags.length;
   if (auto) {
     await SMTP().sendMail(mail);
