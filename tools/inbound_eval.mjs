@@ -170,6 +170,17 @@ ok(/>Packy<br><span[^>]*>PackSmart's travel helper<\/span>/.test(L.html) && /\nP
 ok(!/Pack<span/.test(L.html) && !/border-radius:12px;padding:12px 16px/.test(L.html) && /background:#ffffff/.test(L.html), 'plain letter: no logo, no card');
 ok(/^Hi there,/.test(inbound.replyMail({ from: 'r@example.com', fromName: '', q: 'Hi?', subject: 'x' }, { answer: 'Yes.' }, null, '', 'https://www.packsmartapp.com').text), 'no name: "Hi there,"');
 
+// 11b. the letter's own lines follow the reader's language (owner, 6 Dec 2026)
+const HG = inbound.replyMail({ from: 'r@example.com', fromName: 'Ivaan C', q: 'visa ke liye kitna time lagta hai?', subject: 'x' }, { answer: 'Lagbhag ek hafta.\n\nSource: MOFA', lang: 'Hindi', guide: { title: 'Japan travel guide', url: '/blog/japan-travel-packing-guide' } }, { k: 'visa' }, '', 'https://www.packsmartapp.com');
+ok(/^Namaste Ivaan,/.test(HG.text) && /Aapne likha: visa ke liye/.test(HG.text) && /PackSmart ka travel helper/.test(HG.text) && /visa agent nahi hai/.test(HG.text) && !/Anything else|You wrote/.test(HG.text + HG.html), 'Hinglish question: Hinglish lines', HG.text.slice(0, 80));
+ok(/Aur jaankari hamari <a [^>]*>Japan travel guide<\/a> mein hai\./.test(HG.html), 'Hinglish: guide line with its link');
+const DV = inbound.replyMail({ from: 'r@example.com', fromName: '', q: 'वीज़ा में कितना समय लगता है?', subject: 'x' }, { answer: 'लगभग एक सप्ताह।', lang: 'Hindi' }, null, '', 'https://www.packsmartapp.com');
+ok(/^नमस्ते,/.test(DV.text) && /आपने लिखा:/.test(DV.text), 'Hindi in Devanagari: Devanagari lines', DV.text.slice(0, 40));
+const ES = inbound.replyMail({ from: 'r@example.com', fromName: 'Ana', q: '¿Cuánto tarda el visado?', subject: 'x' }, { answer: 'Una semana.', lang: 'Spanish', offer: { label: 'Japan eSIM plans', url: 'https://x.tpo.lu/y', partner: true } }, null, '', 'https://www.packsmartapp.com');
+ok(/^Hola, Ana:/.test(ES.text) && /\(enlace de afiliado\)/.test(ES.html) && /comisión/.test(ES.html) && /Privacidad<\/a>/.test(ES.html), 'Spanish lines, partner label and footer', ES.text.slice(0, 40));
+ok(inbound.linesFor('Swahili', 'habari') === inbound.linesFor('', 'x') && /^Hi there,/.test(inbound.linesFor('Swahili').hi('')), 'a language not in the table: English');
+ok(/^Ivaanさん、こんにちは。/.test(inbound.linesFor('Japanese', 'ビザ').hi('Ivaan')), 'Japanese greeting');
+
 // 12. thread memory (owner, 6 Dec 2026): Packy's reply carries the conversation in X-Packy-Thread; the next reply reads it back
 const { threadHeader, threadFrom, quotedQuestions } = await import('../api/_reply.js');
 const big = Array.from({ length: 5 }, (_, i) => ({ q: 'Question ' + i + ' ' + 'x'.repeat(290), a: 'Answer ' + 'y'.repeat(600) + '\nSource: MOFA' }));

@@ -731,7 +731,7 @@ export default async function handler(req, res) {
     if (fm) { text = (text.slice(0, fm.index) + text.slice(fm.index + fm[0].length)).trim(); fact = lang ? null : factOk(fm[1], notes); }   // a fact in another language cannot be checked against the notes
     text = tidy(text);
     const offer = visa && !CAREQ.test(qv.toLowerCase()) ? null : offerFor(qv, prev, topic);   // D66: no partner button on a visa answer
-    return res.status(200).json({ ok: true, answer: text, next, offer, fact, guide: { title: guide[0], url: guide[1] } });
+    return res.status(200).json({ ok: true, answer: text, next, offer, fact, guide: { title: guide[0], url: guide[1] }, lang: lang || undefined });   // lang: for the email reply's own lines (api/inbound.js)
   } catch (e) {
     return fallback(e && e.message);
   }

@@ -21,7 +21,7 @@ import { simpleParser } from 'mailparser';
 import nodemailer from 'nodemailer';
 import MailComposer from 'nodemailer/lib/mail-composer/index.js';
 import { createHash } from 'crypto';
-import ask from './ask.js';
+import ask, { latinOnly } from './ask.js';
 import { md, srcSplit } from './email-chat.js';
 import { REPLY_TO, chatTopic, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk, THREAD_HEADER, threadHeader, threadFrom, quotedQuestions } from './_reply.js';
 import { PASSPORTS, RESIDENCES } from './_visa.js';
@@ -85,34 +85,74 @@ export function firstName(n) {
   return t === t.toUpperCase() || t === t.toLowerCase() ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
 }
 
+// The letter's own lines in the reader's language (owner, 6 Dec 2026): the languages Packy is asked in most, each written
+// out here (no AI, so the visa and partner lines stay exact); Hindi typed in Latin letters gets Hinglish; any other
+// language keeps English. The partner's button label and the source names stay as they are.
+const LINES = {
+  en: { hi: n => 'Hi ' + (n || 'there') + ',', more: g => ['There is more in our ', g, '.'], any: ['Anything else? Just reply to this email, or ', 'ask me on the site', '.'], anyT: 'Anything else? Just reply to this email.',
+    role: "PackSmart's travel helper", wrote: 'You wrote:', partner: '(partner link)', source: 'Source:', foot: "Packy's answers come from official sources, and times and rules change, so check before you travel.",
+    visa: ' PackSmart is not a visa agent and is not linked to any embassy or visa centre.', comm: ' Partner links are marked; we may earn a commission at no cost to you.', privacy: 'Privacy' },
+  hinglish: { hi: n => 'Namaste' + (n ? ' ' + n : '') + ',', more: g => ['Aur jaankari hamari ', g, ' mein hai.'], any: ['Kuch aur poochna hai? Bas is email ka reply karein, ya ', 'site par mujhse poochein', '.'], anyT: 'Kuch aur poochna hai? Bas is email ka reply karein.',
+    role: 'PackSmart ka travel helper', wrote: 'Aapne likha:', partner: '(partner link)', source: 'Source:', foot: 'Packy ke jawab official sources se aate hain. Samay aur niyam badal sakte hain, isliye travel se pehle check kar lein.',
+    visa: ' PackSmart visa agent nahi hai aur kisi embassy ya visa centre se juda nahi hai.', comm: ' Partner links mark kiye gaye hain; inse humein commission mil sakta hai, aapko koi extra kharch nahi.', privacy: 'Privacy' },
+  hindi: { hi: n => 'नमस्ते' + (n ? ' ' + n : '') + ',', more: g => ['और जानकारी हमारी ', g, ' में है।'], any: ['कुछ और पूछना है? बस इस ईमेल का जवाब दें, या ', 'साइट पर मुझसे पूछें', '।'], anyT: 'कुछ और पूछना है? बस इस ईमेल का जवाब दें।',
+    role: 'PackSmart का ट्रैवल हेल्पर', wrote: 'आपने लिखा:', partner: '(पार्टनर लिंक)', source: 'स्रोत:', foot: 'Packy के जवाब आधिकारिक स्रोतों से आते हैं। समय और नियम बदल सकते हैं, इसलिए यात्रा से पहले जाँच लें।',
+    visa: ' PackSmart वीज़ा एजेंट नहीं है और किसी दूतावास या वीज़ा केंद्र से जुड़ा नहीं है।', comm: ' पार्टनर लिंक चिह्नित हैं; इनसे हमें कमीशन मिल सकता है, आपको कोई अतिरिक्त खर्च नहीं।', privacy: 'गोपनीयता' },
+  spanish: { hi: n => 'Hola' + (n ? ', ' + n : '') + ':', more: g => ['Más información en ', g, '.'], any: ['¿Algo más? Responde a este correo o ', 'pregúntame en la web', '.'], anyT: '¿Algo más? Responde a este correo.',
+    role: 'el asistente de viaje de PackSmart', wrote: 'Escribiste:', partner: '(enlace de afiliado)', source: 'Fuente:', foot: 'Las respuestas de Packy se basan en fuentes oficiales, y los horarios y las normas cambian, así que compruébalo antes de viajar.',
+    visa: ' PackSmart no es una agencia de visados ni tiene relación con ninguna embajada o centro de visados.', comm: ' Los enlaces de afiliado están marcados; podemos recibir una comisión sin coste para ti.', privacy: 'Privacidad' },
+  french: { hi: n => 'Bonjour' + (n ? ' ' + n : '') + ',', more: g => ['Plus d’informations dans ', g, '.'], any: ['Autre chose ? Répondez simplement à cet e-mail, ou ', 'posez-moi la question sur le site', '.'], anyT: 'Autre chose ? Répondez simplement à cet e-mail.',
+    role: 'l’assistant voyage de PackSmart', wrote: 'Vous avez écrit :', partner: '(lien partenaire)', source: 'Source :', foot: 'Les réponses de Packy viennent de sources officielles ; les horaires et les règles changent, alors vérifiez avant de partir.',
+    visa: ' PackSmart n’est pas une agence de visas et n’est lié à aucune ambassade ni aucun centre de visas.', comm: ' Les liens partenaires sont signalés ; nous pouvons toucher une commission, sans frais pour vous.', privacy: 'Confidentialité' },
+  german: { hi: n => 'Hallo' + (n ? ' ' + n : '') + ',', more: g => ['Mehr dazu in ', g, '.'], any: ['Noch etwas? Antworte einfach auf diese E-Mail oder ', 'frag mich auf der Website', '.'], anyT: 'Noch etwas? Antworte einfach auf diese E-Mail.',
+    role: 'der Reisehelfer von PackSmart', wrote: 'Du hast geschrieben:', partner: '(Partnerlink)', source: 'Quelle:', foot: 'Packys Antworten stammen aus offiziellen Quellen. Zeiten und Regeln ändern sich, also prüfe sie vor der Reise.',
+    visa: ' PackSmart ist keine Visaagentur und mit keiner Botschaft und keinem Visazentrum verbunden.', comm: ' Partnerlinks sind gekennzeichnet; wir erhalten eventuell eine Provision, für dich ohne Mehrkosten.', privacy: 'Datenschutz' },
+  italian: { hi: n => 'Ciao' + (n ? ' ' + n : '') + ',', more: g => ['Maggiori informazioni in ', g, '.'], any: ['Altro? Rispondi a questa email oppure ', 'chiedimelo sul sito', '.'], anyT: 'Altro? Rispondi a questa email.',
+    role: 'l’assistente di viaggio di PackSmart', wrote: 'Hai scritto:', partner: '(link partner)', source: 'Fonte:', foot: 'Le risposte di Packy vengono da fonti ufficiali; orari e regole cambiano, quindi verifica prima di partire.',
+    visa: ' PackSmart non è un’agenzia visti e non è collegata ad alcuna ambasciata o centro visti.', comm: ' I link partner sono segnalati; potremmo ricevere una commissione, senza costi per te.', privacy: 'Privacy' },
+  portuguese: { hi: n => 'Olá' + (n ? ' ' + n : '') + ',', more: g => ['Mais informações em ', g, '.'], any: ['Mais alguma coisa? É só responder a este e-mail ou ', 'falar comigo no site', '.'], anyT: 'Mais alguma coisa? É só responder a este e-mail.',
+    role: 'o assistente de viagem da PackSmart', wrote: 'Você escreveu:', partner: '(link de parceiro)', source: 'Fonte:', foot: 'As respostas do Packy vêm de fontes oficiais; horários e regras mudam, por isso confirme antes de viajar.',
+    visa: ' A PackSmart não é uma agência de vistos e não tem ligação com nenhuma embaixada ou centro de vistos.', comm: ' Os links de parceiros estão marcados; podemos receber uma comissão, sem custo para você.', privacy: 'Privacidade' },
+  japanese: { hi: n => (n ? n + 'さん、' : '') + 'こんにちは。', more: g => ['詳しくは「', g, '」をご覧ください。'], any: ['ほかにご質問があれば、このメールに返信するか、', 'サイトで質問してください', '。'], anyT: 'ほかにご質問があれば、このメールに返信してください。',
+    role: 'PackSmartの旅行ヘルパー', wrote: 'あなたのメッセージ：', partner: '（パートナーリンク）', source: '出典：', foot: 'Packyの回答は公式情報に基づいています。時刻や規則は変わることがあるため、旅行前にご確認ください。',
+    visa: ' PackSmartはビザ代理店ではなく、大使館やビザセンターとは関係ありません。', comm: ' パートナーリンクには表示があります。追加費用なしで当社が手数料を受け取る場合があります。', privacy: 'プライバシー' },
+};
+export function linesFor(lang, q) {
+  const l = String(lang || '').toLowerCase();
+  if (/hinglish/.test(l) || (/hindi/.test(l) && latinOnly(q || ''))) return LINES.hinglish;
+  const k = Object.keys(LINES).find(x => x !== 'en' && x !== 'hinglish' && l.startsWith(x));
+  return LINES[k] || LINES.en;
+}
+
 // The reply the reader gets: a plain letter from Packy in the reader's thread (owner, 6 Dec 2026: "Hi <name>,", no card,
 // signed by Packy), with the hidden X-Packy-Thread header so the next reply has the conversation
 export function replyMail(m, a, c, about, SITE, thread) {
   const [body, src] = srcSplit(a.answer);
   const visa = c && c.k === 'visa';
   const name = firstName(m.fromName);
-  const hi = 'Hi ' + (name || 'there') + ',';
+  const T = linesFor(a.lang, m.q);
+  const hi = T.hi(name);
+  const lk = (u, t, extra) => '<a href="' + u + '" style="color:#0a8f78;' + (extra || '') + '">' + esc(t) + '</a>';
   const P = 'margin:0 0 14px;';
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:20px 16px;color:#0f0f23;font-size:15px;line-height:1.6;">' +
     '<p style="' + P + '">' + esc(hi) + '</p>' + md(body, SITE) +
-    (a.guide && a.guide.url ? '<p style="' + P + '">There is more in our <a href="' + SITE + esc(a.guide.url) + '" style="color:#0a8f78;font-weight:bold;">' + esc(a.guide.title) + '</a>.</p>' : '') +
+    (a.guide && a.guide.url ? '<p style="' + P + '">' + T.more(a.guide.title).map((x, i) => i === 1 ? lk(SITE + esc(a.guide.url), x, 'font-weight:bold;') : esc(x)).join('') + '</p>' : '') +
     (a.offer && a.offer.url ? '<p style="' + P + '"><a href="' + esc(a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) + '"' + (a.offer.partner ? ' rel="nofollow noopener sponsored"' : '') +
-      ' style="color:#0a8f78;font-weight:bold;">' + esc(a.offer.label) + '</a>' + (a.offer.partner ? ' <span style="font-size:13px;color:#8a5563;">(partner link)</span>' : '') + '</p>' : '') +
-    (src ? '<p style="margin:0 0 14px;font-size:12px;color:#8a93a6;">Source: ' + md(src, SITE).replace(/^<p[^>]*>|<\/p>$/g, '').replace(/font-weight:bold;/g, '') + '</p>' : '') +
-    '<p style="' + P + '">Anything else? Just reply to this email, or <a href="' + SITE + '/japan?src=packy_reply#ask" style="color:#0a8f78;">ask me on the site</a>.</p>' +
-    '<p style="margin:0 0 22px;">Packy<br><span style="font-size:13px;color:#5a6378;">PackSmart\'s travel helper</span></p>' +
-    '<p style="font-size:13px;color:#5a6378;border-left:3px solid #d9f0ea;padding:2px 10px;margin:0 0 18px;">You wrote: ' + esc(m.q) + '</p>' +
-    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:0;border-top:1px solid #eef1f3;padding-top:12px;">Packy\'s answers come from official sources, and times and rules change, so check before you travel.' +
-    (visa ? ' PackSmart is not a visa agent and is not linked to any embassy or visa centre.' : '') +
-    (a.offer && a.offer.partner ? ' Partner links are marked; we may earn a commission at no cost to you.' : '') +
-    ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+      ' style="color:#0a8f78;font-weight:bold;">' + esc(a.offer.label) + '</a>' + (a.offer.partner ? ' <span style="font-size:13px;color:#8a5563;">' + esc(T.partner) + '</span>' : '') + '</p>' : '') +
+    (src ? '<p style="margin:0 0 14px;font-size:12px;color:#8a93a6;">' + esc(T.source) + ' ' + md(src, SITE).replace(/^<p[^>]*>|<\/p>$/g, '').replace(/font-weight:bold;/g, '') + '</p>' : '') +
+    '<p style="' + P + '">' + esc(T.any[0]) + lk(SITE + '/japan?src=packy_reply#ask', T.any[1]) + esc(T.any[2]) + '</p>' +
+    '<p style="margin:0 0 22px;">Packy<br><span style="font-size:13px;color:#5a6378;">' + esc(T.role) + '</span></p>' +
+    '<p style="font-size:13px;color:#5a6378;border-left:3px solid #d9f0ea;padding:2px 10px;margin:0 0 18px;">' + esc(T.wrote) + ' ' + esc(m.q) + '</p>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:0;border-top:1px solid #eef1f3;padding-top:12px;">' + esc(T.foot) +
+    (visa ? esc(T.visa) : '') + (a.offer && a.offer.partner ? esc(T.comm) : '') +
+    ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">' + esc(T.privacy) + '</a></p></div></body></html>';
   const text = hi + '\n\n' + body.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (x, t, u) => /packsmartapp\.com|^\//.test(u) ? t + ' (' + (u.startsWith('/') ? SITE + u : u) + ')' : t) +
-    (a.guide && a.guide.url ? '\n\nThere is more in our ' + a.guide.title + ': ' + SITE + a.guide.url : '') +
-    (a.offer && a.offer.url ? '\n\n' + a.offer.label + (a.offer.partner ? ' (partner link)' : '') + ': ' + (a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) : '') +
-    (src ? '\n\nSource: ' + src.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') : '') +
-    '\n\nAnything else? Just reply to this email.\n\nPacky\nPackSmart\'s travel helper\n\nYou wrote: ' + m.q +
-    '\n\nPacky\'s answers come from official sources; check before you travel.' + (visa ? ' PackSmart is not a visa agent.' : '');
+    (a.guide && a.guide.url ? '\n\n' + T.more(a.guide.title).join('') + ' ' + SITE + a.guide.url : '') +
+    (a.offer && a.offer.url ? '\n\n' + a.offer.label + (a.offer.partner ? ' ' + T.partner : '') + ': ' + (a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) : '') +
+    (src ? '\n\n' + T.source + ' ' + src.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') : '') +
+    '\n\n' + T.anyT + '\n\nPacky\n' + T.role + '\n\n' + T.wrote + ' ' + m.q +
+    '\n\n' + T.foot + (visa ? T.visa : '') + (a.offer && a.offer.partner ? T.comm : '');
   const subject = /^re:/i.test(m.subject || '') ? m.subject : 'Re: ' + (m.subject || 'your email from PackSmart');
   const refs = [].concat(m.references || [], m.messageId ? [m.messageId] : []).slice(-10);
   return { from: '"Packy from PackSmart" <' + OWNER + '>', replyTo: REPLY_TO(), to: m.from, subject, html, text,
