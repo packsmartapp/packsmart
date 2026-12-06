@@ -650,8 +650,12 @@ export default async function handler(req, res) {
   const notes = search(qv, 9, TOPIC_WORDS[topic] || [], [prev].concat(ctx.map(x => x.q)).join(' '));
   // the visa check (D66): a visa question, or the answer to Packy's "which passport?" ("Indian, living in Dubai")
   const vp = visaParse(qv);
+  const lonePass = !isVisaQ(qv) && !earlierVisa && vp.nat && /\bpassports?\b/i.test(qv) && qv.length < 160 && !isForeignVisaQ(qv);
   let visa = isVisaQ(qv) || (lang && vsuffix && !earlierVisa) ? visaCheck(qv + vsuffix + ' . ' + earlierVisa)
-    : (earlierVisa && (vp.nat || vp.res) && qv.length < 160 ? visaCheck(qv + ' . ' + earlierVisa + vsuffix) : '');
+    : (earlierVisa && (vp.nat || vp.res) && qv.length < 160 ? visaCheck(qv + ' . ' + earlierVisa + vsuffix)
+    // "I have a French passport" with no visa word anywhere (live email reply, 6 Dec 2026): a passport named on its own is
+    // the answer to "which passport?", so it gets the visa check too
+    : (lonePass ? visaCheck(qv + ' . do I need a visa for Japan') : ''));
   // a visa for another country (6 Dec 2026): Packy checks Japan only and never gives Japan's verdict for it
   const dest = visa ? otherDest(qv) : '';
   const destOnly = dest && !/japan/i.test(qv);
@@ -662,7 +666,7 @@ export default async function handler(req, res) {
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
 
   // 6 Dec 2026 (D66): a plain "do I need a visa?" gets the verdict in fixed words from api/_visa.js, no AI in between
-  const vtext = visa ? qv + ' . ' + earlierVisa + vsuffix : '';
+  const vtext = visa ? qv + ' . ' + (lonePass ? 'do I need a visa for Japan' : earlierVisa) + vsuffix : '';
   let direct = visa && !lang && !destOnly ? visaAnswer(vtext) : null;
   if (destOnly && !lang) direct = { text: otherDestAnswer(dest), next: ['Do I need a visa for Japan?', 'What should I pack for Japan?'] };
   else if (direct && dest) direct.text = direct.text.replace(/\n\nRules can change/, `\n\nFor ${dest}, I can only check Japan: please check its own official visa website.\n\nRules can change`);   // in another language the AI writes the verdict in the reader's words

@@ -147,6 +147,14 @@ for (const [q, prev, rx, lang] of FLOW) {
   const good = o && o.ok && (!rx || !o.offer) && (rx ? rx.test(prompt) : !/VISA CHECK/.test(prompt)) && prompt.includes('ANSWER LANGUAGE: ' + lang);
   if (good) ok++; else bad('other language: ' + q + '\n     ' + prompt.slice(0, 300));
 }
+// a passport named on its own, no visa word (live email reply, 6 Dec 2026): the fixed visa answer; other passport talk is not a visa question
+aiDown = false;
+for (const [q, rx] of [['I have french passport.', /No visa needed\.\*\* France/], ['French passport holder here', /No visa needed\.\*\* France/], ['I have an Indian passport', /You need a visa\.\*\* India/],
+  ['I lost my passport at Narita, what do I do?', null], ['Can I use my passport to buy a Suica?', null]]) {
+  const o = await ask(q);
+  const good = rx ? (o && rx.test(o.answer || '')) : !/VISA CHECK/.test(prompt);
+  if (good) ok++; else bad('lone passport: ' + q + '\n     ' + String(o && o.answer).slice(0, 200));
+}
 aiDown = true;
 const down = await ask('necesito visa para japon con pasaporte mexicano');
 if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa needed\.\*\* Mexico/.test(down.answer)) ok++; else bad('AI down, Spanish: ' + (down && down.answer));
@@ -188,5 +196,5 @@ const d3 = await ask('¿Necesito visa para Tailandia con pasaporte indio?');
 if (d3 && /OTHER COUNTRY: .*Thailand/.test(prompt) && !/NOTE 1|Passport: India/.test(prompt) && /ANSWER LANGUAGE: Spanish/.test(prompt)) ok++; else bad('other country, Spanish: ' + prompt.slice(0, 300));
 globalThis.fetch = realFetch;
 
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2 + 5) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);
