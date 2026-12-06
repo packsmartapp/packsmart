@@ -142,6 +142,9 @@ const CARE = ['ambulance', 'emergency', 'illness', 'hotline'];
 const ALIAS = { tourist: ['centre', 'center'], stopover: ['break', 'stop'], doctor: CARE, hospital: CARE, clinic: CARE, sick: CARE, ill: CARE, illness: CARE, injured: CARE, injury: CARE, medical: CARE, pharmacy: CARE, ambulance: CARE, unwell: CARE, emergency: ['ambulance', 'hotline', 'police'], insurance: ['medical', 'hospital', 'illness'], stolen: ['police', 'lost'], pass: ['rail', 'japan'], rent: ['rental'], hire: ['rental'], car: ['rental'], kansai: ['osaka', 'kyoto', 'kix'], kix: ['kansai'], kanto: ['tokyo'], hakata: ['fukuoka'], fukuoka: ['hakata'], chitose: ['new-chitose', 'cts'], cts: ['chitose'], kasai: ['kansai', 'osaka', 'kyoto'], shinkansen: ['bullet'], bullet: ['shinkansen'], suitcase: ['baggage', 'luggage'], luggage: ['baggage'], bag: ['baggage'], bags: ['baggage'], big: ['oversized'], large: ['oversized'], alcohol: ['alcoholic'], cigarette: ['cigarettes', 'tobacco'], phone: ['sim', 'wi-fi'], sim: ['esim'], money: ['cash', 'atm'], weather: ['season'], rain: ['rainy'], recharge: ['charge', 'add money', 'top'], topup: ['charge'], top: ['charge'], suica: ['ic', 'pasmo', 'icoca'], pasmo: ['suica', 'ic'], icoca: ['ic', 'suica'], airport: ['international'], osaka: ['kansai', 'itami'], kyoto: ['kansai'] };
 // places the official price sheet does not cover: their own note answers cost questions (30 Nov 2026: Beppu's hells ticket)
 // living in Japan, not visiting (1 Dec 2026, w108): the cost of living note answers these, not the visitor price sheet
+// eating on a budget (6 Dec 2026, tokyo-budget-food-sources.md): "cheap food in Tokyo" is a food question, not a fare question
+const MEALQ = /\bmeals?\b|breakfast|lunch|dinner|\bfood|\beat\b|\beats\b|eating|konbini|convenience stores?|depa-?chika|food halls?|food courts?|izakaya|yokocho|ramen|\bsoba\b|\budon\b|bento|ekiben|ticket machines?|meal tickets?|restaurants?|street food|gyudon|beef bowl|teishoku|set meals?|tachigui|standing soba|onigiri/;
+const NOTMEALQ = /\bfares?\b|hotel|hostel|accommodation|train ticket|rail pass|jr pass|\bflights?\b|taxi|admission|entrance fee/;
 const LIVINGQ = /cost of living|living costs?|cost to live|live in japan|living in japan|move to japan|moving to japan|\brent\b(?! an? (?:wheelchair|stroller|pram|car|bike|bicycle|kimono|scooter))|apartment|salary|\bwages?\b|pension|national health|\bnhi\b|foreign residents?|household|minimum wage|inflation|consumption tax/;
 // A question that names a place starts a new topic: the chat's earlier questions do not steer its notes or its button
 // (2 Dec 2026: "what can we visit in Kanazawa?" after a Ueno-Narita question got Ueno Park and a Skyliner button)
@@ -166,7 +169,8 @@ function search(q, n, topicWords, chat) {
   // itinerary questions name no place or topic: bring in the regions and the city-to-city train times
   const itin = ITINQ.test(qLow) && !/\bpass\b|ticket|visa/.test(qLow) ? ['kyoto', 'osaka', 'shinkansen', 'tokai', 'kansai', 'destinations'] : [];
   // whole-trip budget questions: bring in the costs every trip has (city transport, taxis, airport to city, departure tax)
-  const budget = BUDGETQ.test(qLow) ? ['subway', 'ticket', 'taxi', 'departure', 'tax', 'child', 'airport'] : [];
+  const cheapFood = MEALQ.test(qLow) && !NOTMEALQ.test(qLow) && !LIVINGQ.test(qLow);
+  const budget = BUDGETQ.test(qLow) && !cheapFood ? ['subway', 'ticket', 'taxi', 'departure', 'tax', 'child', 'airport'] : [];
   // a city "day pass" or subway pass is not the Japan Rail Pass (30 Nov 2026: Fukuoka's subway 1 Day Pass had been pushed out by JR Pass notes)
   const cityPass = /day pass|subway|metro|\btram|\bbus pass/.test(qLow);
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
@@ -226,6 +230,8 @@ function search(q, n, topicWords, chat) {
     if (/tattoo/.test(qLow) && !/kinosaki|\barima\b|kin ?no ?yu|gin ?no ?yu|beppu|kusatsu|ginzan|hakone|shibu|gero|hakuba/.test(qLow) && /^etiquette > /.test(KB[i].t) && /generally not permitted/.test(KB[i].x) && s > 0) s += 3;   // 5 Dec 2026 (w148): a tattoo question naming no town gets JNTO's general wording before Kinosaki's own rule
     if (/\bfined?\b|\bfines\b|penalt/.test(qLow) && /ordinances with fines/i.test(KB[i].t) && s > 0) s += 4;   // 2 Dec 2026 (w115): a fine question gets the etiquette note's table of fines
     if (FOODQ.test(qLow) && KB[i].t.startsWith('osaka kyoto food >') && s > 0) s += 3;
+    if (!MEALQ.test(qLow) && KB[i].t.startsWith('tokyo budget food >')) s *= 0.3;   // only for food questions ("can I drink beer at 19?" had got its izakaya piece)
+    if (cheapFood && KB[i].t.startsWith('tokyo budget food >') && s > 0 && (!namedPlaces.length || /tokyo|shinjuku|shibuya|ueno|tsukiji|ameyoko|asakusa|ginza|shimbashi|ikebukuro/.test(qLow))) { const head = KB[i].t.split(' > ').pop().toLowerCase(); s += 4 + 1.5 * qLow.split(/[^a-z-]+/).filter(w => w.length > 3 && !/tokyo|cheap|where|food/.test(w) && head.includes(w)).length; }   // 6 Dec 2026: and the section headed with the question's words
     if (FOODQ.test(qLow) && namedPlaces.length && s > 0) { const head = KB[i].t.split(' > ').pop().toLowerCase(); if (/\beat\b|food/.test(head) && namedPlaces.some(w => head.includes(w))) s += 4; }   // 5 Dec 2026 (w159): "What should I eat in Sapporo?" gets the piece headed with Sapporo's food once the Otaru note shifted the weights
     if (JRPWQ.test(qLow) && KB[i].t.startsWith('japan itinerary >') && /Japan Rail Pass worth it|pass pay off/.test(KB[i].t) && s > 0) s += 6;   // 4 Dec 2026 (w141): "is the JR Pass worth it" gets the itinerary note's sums   // 2 Dec 2026 (w116): a local food question gets the Osaka and Kyoto food note
     if (KB[i].t === 'etiquette > Japanese etiquette for visitors: official sources' || KB[i].t === 'osaka kyoto food > Food in Osaka and Kyoto: official sources') s *= 0.3;   // 2 Dec 2026 (w115, and w116's food note): the note's opening says how it was made and which notes cover what, no facts
@@ -243,7 +249,7 @@ function search(q, n, topicWords, chat) {
   }).filter(x => x[0] > 0).map(([s, i]) => [s / (0.75 + 0.25 * LEN[i] / AVG_LEN), i]).sort((a, b) => b[0] - a[0]);   // long notes no longer win by length alone
   // cost questions: the best few pieces from the official price sheet come first
   let list = scored;
-  if ((priceQ(qLow) || budget.length) && !nosheet && !LIVINGQ.test(qLow)) {
+  if ((priceQ(qLow) || budget.length) && !nosheet && !LIVINGQ.test(qLow) && !cheapFood) {
     // a whole-trip budget always gets the costs every trip has: city transport (with taxis) and the departure tax
     const must = budget.length ? scored.filter(x => /> (?:City transport|Taxes and fees)$/.test(KB[x[1]].t)) : [];
     const prices = must.concat(scored.filter(x => KB[x[1]].t.startsWith('japan prices') && !must.includes(x)).slice(0, budget.length ? 3 : 3));

@@ -18538,6 +18538,174 @@ export default [
 ]
 },
 {
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources",
+"x": "official or primary source: GO TOKYO (gotokyo.org/en, the official Tokyo travel guide of the Tokyo Convention & Visitors\nBureau; footer \"Copyright © Tokyo Convention & Visitors Bureau\"), JNTO (japan.travel/en, the Japan National Tourism\nOrganization) and the National Tax Agency (nta.go.jp, Japanese page, marked \"(translated)\"). The JNTO konbini page is an\ninterview with a Tokyo-based writer that JNTO published in its own magazine; its lines are kept as \"JNTO magazine\". No\nrestaurant or shop names and no prices are kept (several pages give yen figures; they are left out on purpose).\nTypical prices: see japan-cost-of-living-sources.md, '5. Food prices (Tokyo ward area)'. Table manners, chopsticks,\neating while walking elsewhere and rubbish rules in general are in `etiquette-sources.md` (sections 4 and 8); more\nkonbini facts (alcohol) are in `japan-daily-life-sources.md`. Neither is repeated here.",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Where to find cheap food in Tokyo: budget meals at a glance",
+"x": "Source: https://www.gotokyo.org/en/plan/discount/index.html (GO TOKYO, \"Tokyo at a Discount: Your Guide to Free and Cheap Tokyo Fun\", updated 1 Sep 2026)\nSource: https://www.japan.travel/en/guide/japan-on-a-budget/ (JNTO, \"Guide to Traveling Japan on a Budget\")\n- \"Some of the best deals on meals are served at Japan's home-grown fast-food restaurants. You'll find gyudon (beef\n  bowls), udon and soba with tempura, ramen and Japanese-style curry at very reasonable prices.\" (GO TOKYO, Tokyo at a\n  Discount, read 6 Dec 2026)\n- \"Extensive menus can be found at Japan's cheap family restaurants. Depending on the chain, drink bars, salad bars and\n  all-you-can-eat options provide extra value.\" (GO TOKYO, Tokyo at a Discount, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/discount/index.html",
+"https://www.japan.travel/en/guide/japan-on-a-budget/"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Where to find cheap food in Tokyo: budget meals at a glance",
+"x": "- \"Dine shoulder-to-shoulder with locals in yokocho alleyways like Shinjuku Golden Gai. The small pub-like izakaya that\n  line the alleyways serve standard Japanese alcohol and a variety of no-frills Japanese dishes.\" (GO TOKYO, Tokyo at a\n  Discount, read 6 Dec 2026)\n- Groceries: \"In Tokyo, wholesale supermarkets offer great deals on groceries. Pick up home-cooked dishes at independent\n  shops on shotengai shopping streets, and check out markets and convenience stores. 100 yen and 300 yen shops offer\n  groceries and daily essentials at low, set prices\" (GO TOKYO, Tokyo at a Discount, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Where to find cheap food in Tokyo: budget meals at a glance",
+"x": "- \"Dining out in Japan doesn't have to be expensive, and is often better value for money than most other world\n  capitals. Wherever you travel, restaurants in popular tourist areas will always cost more. Follow the locals and you\n  will generally find both lower prices and more authentic Japanese cuisine. Avoid restaurants that don't list their\n  prices outside the door.\" (JNTO, Guide to Traveling Japan on a Budget, read 6 Dec 2026)\n- \"Budget dining can usually be enjoyed at more casual establishments such as izakaya (Japanese pubs), shokudo (small\n  casual restaurants, often with set meals), kaitenzushi (conveyor belt sushi) and okonomiyaki restaurants.\" (JNTO,\n  Guide to Traveling Japan on a Budget, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Where to find cheap food in Tokyo: budget meals at a glance",
+"x": "- Soba and udon \"make for cheap, filling meals for busy students and office workers.\" (GO TOKYO, \"Japanese Cuisine\",\n  https://www.gotokyo.org/en/see-and-do/drinking-and-dining/japanese-cuisine/index.html , read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/see-and-do/drinking-and-dining/japanese-cuisine/index.html"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Convenience stores (konbini): cheap meals any time",
+"x": "Source: https://www.japan.travel/en/japan-magazine/2002_konbini/ (JNTO magazine, \"How to get the most out of konbini; Japanese convenience store\")\nSource: https://www.japan.travel/en/gastronomy/local-street-food-favorites-budget-restaurant-japan/ (JNTO, \"Local Street Food Favorites & Budget Restaurants in Japan\")\n- \"Japan's pervasive convenience stores are a cultural staple found on almost any corner in metropolis areas. The\n  well-stocked shelves and counter hot boxes give you access to kara-age, onigiri, bento-boxes, trendy snacks and\n  sweets, beverages—you name it! Most are open 24 hours.\" (JNTO, Local Street Food Favorites & Budget Restaurants in\n  Japan, read 6 Dec 2026)\n- Konbini are \"equipped with wifi, ATMs, dining spaces, and clean bathrooms\"; you can get food \"relatively cheaply 24\n  hours a day.\" (JNTO magazine, How to get the most out of konbini, read 6 Dec 2026)",
+"u": [
+"https://www.japan.travel/en/japan-magazine/2002_konbini/",
+"https://www.japan.travel/en/gastronomy/local-street-food-favorites-budget-restaurant-japan/"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Convenience stores (konbini): cheap meals any time",
+"x": "- What to start with: onigiri, \"a fist-sized rice ball, covered in dry seaweed (known as nori), and often stuffed a\n  delicious filling\"; cup noodles, with \"hot water dispensers where you can add boiling water to your noodles and make\n  them in-store\"; and bento boxes, \"a great budget-friendly alternative to going out for lunch\", typically \"a bed of\n  rice and a cluster of sides, including fish, meat, vegetables\". (JNTO magazine, How to get the most out of konbini,\n  read 6 Dec 2026)\n- Hot meals too: \"Rice and vegetables, or pasta or gyoza, or even ramen is an everyday offering.\" (JNTO magazine, How\n  to get the most out of konbini, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Convenience stores (konbini): cheap meals any time",
+"x": "- Seating: \"a lot of bigger stores have tables and chairs and dining space too\", convenient \"to rest your legs while you\n  grab a snack and drink that you've purchased at the store.\" (JNTO magazine, How to get the most out of konbini, read\n  6 Dec 2026)\n- Useful words on the shelves: 期間限定 \"Kikan Gentei\" marks seasonal or limited-edition items; ご自由にお使いください\n  \"go jiyū ni o tsukai kudasai\", \"feel free to use it\", is seen above the hot water dispensers or the spare\n  chopsticks. (JNTO magazine, How to get the most out of konbini, read 6 Dec 2026)\n- Paying: \"The same IC cards (Suica, PASMO, etc.) that can be used to pay for rides on public transport can also be used\n  at a variety of shops, including major convenience stores.\" (GO TOKYO, \"Using and Exchanging Money in Japan\",\n  https://www.gotokyo.org/en/plan/money/index.html , read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/money/index.html"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Department store food halls (depachika) and station food",
+"x": "- What a depachika is: \"Depa-chika refers to the basement food and grocery floor of department stores. Simply wandering\n  through the seemingly endless rows of delicatessens alone is a visual, culinary, and cultural experience worth\n  having. Since you can point to what's on display, purchasing is an easy task.\" (JNTO, Local Street Food Favorites &\n  Budget Restaurants in Japan, read 6 Dec 2026)\n- Shinjuku: \"Tokyo's most famous department stores are clustered around Shinjuku Station's exits\", and \"their basement\n  floors overflow with sumptuous edible fare.\" (GO TOKYO, A guide to Shinjuku, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Department store food halls (depachika) and station food",
+"x": "- Tokyo Station: \"There are countless stores to pick up a bento box lunch, with many specializing in ekiben (station\n  lunchboxes), featuring regional produce.\" \"If you're travelling by the Shinkansen or on the Narita Express, pick up a\n  station lunch boxes known as 'ekiben' which feature different local delights from all over Japan.\" (GO TOKYO, Tokyo\n  Station & Marunouchi area travel guide, read 6 Dec 2026)\n- Evening discounts at food halls or supermarkets: no official page read says anything about them; see the last section.",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Ticket machines (shokkenki): how to order at ramen and noodle shops",
+"x": "Source: https://www.gotokyo.org/en/story/guide/oodles-of-noodles-a-guide-to-eating-ramen-in-tokyo/index.html (GO TOKYO, \"Ramen in Tokyo: What to Try, Where to Go and How to Order\", updated 5 Nov 2026)\nSource: https://www.japan.travel/en/guide/ramen/ (JNTO, \"Ramen\")\n- \"Don't be surprised if no one comes to take your order. At many ramen shops, you pay in advance at a ticket vending\n  machine. Buy tickets for your ramen, drinks and side dishes at the machine, then hand them to the staff. At some shops,\n  staff take your order at your seat instead. If you're not sure what to choose, go with the shop's recommendation.\"\n  (GO TOKYO, Ramen in Tokyo, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/story/guide/oodles-of-noodles-a-guide-to-eating-ramen-in-tokyo/index.html",
+"https://www.japan.travel/en/guide/ramen/"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Ticket machines (shokkenki): how to order at ramen and noodle shops",
+"x": "- \"To use the machine, insert money, then select your ramen, drinks and whatever sides you want with the push of a\n  button. Get your change and hand the printed ticket to the staff, then sit down and wait for your food.\" (JNTO,\n  Ramen, read 6 Dec 2026)\n- Cash: \"Many ticket vending machines only accept cash, so it's a good idea to have bills and coins on hand.\" (GO TOKYO,\n  Ramen in Tokyo, read 6 Dec 2026)\n- Standing noodle shops use them too: \"Note that you may need to purchase your meal ticket first from the vending\n  machine provided.\" (JNTO, Local Street Food Favorites & Budget Restaurants in Japan, read 6 Dec 2026)\n- Neither page uses the word \"shokkenki\"; both say \"ticket vending machine\".",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Ramen in Tokyo: a quick, cheap meal",
+"x": "Source: https://www.gotokyo.org/en/story/guide/oodles-of-noodles-a-guide-to-eating-ramen-in-tokyo/index.html (GO TOKYO, \"Ramen in Tokyo: What to Try, Where to Go and How to Order\", updated 5 Nov 2026)\nSource: https://www.japan.travel/en/guide/ramen/ (JNTO, \"Ramen\")\n- \"Ramen is a quick, casual meal in Tokyo\". \"You'll find ramen in every neighborhood, and places such as Tokyo Station\n  and the area north of Shinjuku Station have many shops close together.\" (GO TOKYO, Ramen in Tokyo, read 6 Dec 2026)\n- Where: a row of ramen shops in the basement of the station building \"just outside the ticket gates on the station's\n  Yaesu side\" at Tokyo Station, \"where you can try a range of styles in one place\"; the area north of Shinjuku Station,\n  \"known as a ramen battleground\"; and Shimbashi, an office district. (GO TOKYO, Ramen in Tokyo, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/story/guide/oodles-of-noodles-a-guide-to-eating-ramen-in-tokyo/index.html",
+"https://www.japan.travel/en/guide/ramen/"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Ramen in Tokyo: a quick, cheap meal",
+"x": "- \"Ramen shops are not places to linger, so leave soon after your meal, especially if people are waiting outside\";\n  \"slurping is the standard way to eat ramen and isn't considered rude\". (GO TOKYO, Ramen in Tokyo, read 6 Dec 2026)\n- \"Its low price makes even the best ramen available to anyone.\" \"A line outside a shop is often a mark of quality.\"\n  (JNTO, Ramen, read 6 Dec 2026)\n- Tokyo's own bowl: \"The traditional Tokyo bowl is soy sauce ramen, often listed on menus simply as chuka soba or\n  ramen.\" (GO TOKYO, Ramen in Tokyo, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Standing soba and udon (tachigui) and other station food",
+"x": "Source: https://www.gotokyo.org/en/see-and-do/morning/breakfast/index.html (GO TOKYO, \"Breakfast the Tokyo Way\", updated 5 Nov 2025)\nSource: https://www.japan.travel/en/gastronomy/local-street-food-favorites-budget-restaurant-japan/ (JNTO, \"Local Street Food Favorites & Budget Restaurants in Japan\")\n- \"Stand-up soba and udon restaurants provide a breakfast option that can be eaten quickly when time is of the essence.\n  They can often be found inside or in front of major stations, and are open early in the morning.\" \"There are plenty\n  of toppings to choose from, such as meat, vegetables, and fried foods. There are also shops that serve a wider\n  variety of options such as curry, katsudon, and ramen.\" (GO TOKYO, Breakfast the Tokyo Way, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/see-and-do/morning/breakfast/index.html",
+"https://www.japan.travel/en/gastronomy/local-street-food-favorites-budget-restaurant-japan/"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Standing soba and udon (tachigui) and other station food",
+"x": "- \"While on the move, you can easily eat at stand-up-eating soba/udon noodle shops located around or in stations.\"\n  (JNTO, Local Street Food Favorites & Budget Restaurants in Japan, read 6 Dec 2026)\n- Soba has been Tokyo's \"fast food\" since the mid-Edo period (18th century); \"It's also one of the few dishes that the\n  diner is encouraged to slurp.\" (GO TOKYO, \"Tokyo Local Food\",\n  https://www.gotokyo.org/en/see-and-do/drinking-and-dining/tokyo-local-food/index.html , read 6 Dec 2026)\n- Neither page uses the word \"tachigui\"; GO TOKYO says \"stand-up soba and udon restaurants\".",
+"u": [
+"https://www.gotokyo.org/en/see-and-do/drinking-and-dining/tokyo-local-food/index.html"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Cheap breakfast in Tokyo",
+"x": "Source: https://www.gotokyo.org/en/see-and-do/morning/breakfast/index.html (GO TOKYO, \"Breakfast the Tokyo Way\", updated 5 Nov 2025)\nSource: https://www.japan.travel/en/japan-magazine/breakfast-options-to-fit-your-travel-plans/ (JNTO magazine, \"Starting Your Day in Japan: Breakfast Options to Fit Your Travel Plans\", July 2026)\n- Family and chain restaurants \"offer simple and affordable breakfast options\", \"such as Japanese set meals with rice,\n  miso soup, and grilled fish, as well as Western-style breakfasts with scrambled eggs, sausages, and toast\". \"There is\n  often an all-you-can-drink option at the drink bar\". \"With multilingual touch screens, cashless payment, and free\n  Wi-Fi, these restaurants are easy to use\". \"They are often open 24 hours a day, and also have other menu options such\n  as donburi rice bowls and Japanese curry.\" (GO TOKYO, Breakfast the Tokyo Way, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/see-and-do/morning/breakfast/index.html",
+"https://www.japan.travel/en/japan-magazine/breakfast-options-to-fit-your-travel-plans/"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Cheap breakfast in Tokyo",
+"x": "- Morning ramen (\"asa-raa\"): \"There are a number of popular ramen restaurants in Tokyo Station where you can sample the\n  culture of morning ramen. The breakfast version often has a lighter soup, and many ramen shops offer a variety of\n  early-bird special deals.\" (GO TOKYO, Breakfast the Tokyo Way, read 6 Dec 2026)\n- Konbini: \"Found on nearly every street corner and often open 24 hours a day, they offer a wide variety of on-the-go\n  breakfast options, including onigiri rice balls, sandwiches, fruit, smoothies, coffee, and energy bars.\" (JNTO\n  magazine, Starting Your Day in Japan, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Cheap breakfast in Tokyo",
+"x": "- Chains: \"Restaurant and fast-food chains, affordable, tasty, and efficient, are also a popular morning choice\", with\n  \"classic favorites such as gyudon beef bowls\" and \"Japanese-style set meals\"; \"Some places have multilingual\n  touch-screen ordering systems\". (JNTO magazine, Starting Your Day in Japan, read 6 Dec 2026)\n- Cafés: \"you'll often find breakfast sets, available only during morning hours, that combine toast, eggs, salad, and a\n  drink. Bakeries, usually located near stations and in shopping streets, offer\" breads, pastries, sandwiches and\n  drinks. (JNTO magazine, Starting Your Day in Japan, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Markets and street food: Ameyoko and Tsukiji Outer Market",
+"x": "Source: https://www.gotokyo.org/en/spot/71/index.html (GO TOKYO, \"Ameyoko\", updated 13 Mar 2026)\nSource: https://www.gotokyo.org/en/destinations/northern-tokyo/ueno/index.html (GO TOKYO, \"Ueno travel guide - from Ameyoko to Ueno Park\", updated 28 Jan 2026)\nSource: https://www.gotokyo.org/en/spot/65/index.html (GO TOKYO, \"Tsukiji Outer Market\", updated 20 Aug 2026)\n- Ameyoko \"spans approximately 500 meters from Ueno Station to Okachimachi Station\", with \"approximately 500 shops and\n  stalls, exotic international cuisine, fresh seafood, sweets and snacks\". (GO TOKYO, Ameyoko, read 6 Dec 2026)\n- \"There's a plentiful selection of cheap and delicious street food, sold at stalls and restaurants\"; shoppers come\n  \"to take advantage of low prices on fresh food\". (GO TOKYO, Ueno travel guide, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/spot/71/index.html",
+"https://www.gotokyo.org/en/destinations/northern-tokyo/ueno/index.html",
+"https://www.gotokyo.org/en/spot/65/index.html"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Markets and street food: Ameyoko and Tsukiji Outer Market",
+"x": "- Tsukiji Outer Market: \"home to around 460 shops. You can have fresh sushi for breakfast\". \"It's best to visit Tsukiji\n  Outer Market between 9:00 and 13:00, when it's most lively. Most stores close before evening. The market is closed on\n  Wednesdays, Sundays, and national holidays, so many shops are closed on those days as well.\" (GO TOKYO, Tsukiji Outer\n  Market, read 6 Dec 2026)\n- Tsukiji has a food court: the Tsukiji Uogashi building's \"food court on the third floor\" opens at 7:00, while its\n  first-floor market is \"closed to visitors until 9:00\". (GO TOKYO, Tsukiji Outer Market, read 6 Dec 2026)\n- Cash at Tsukiji: \"Although electronic payments are commonly used throughout Tokyo, most stores in Tsukiji Outer Market\n  are cash only. It's best to prepare lots of cash in advance when you visit.\" (GO TOKYO, Tsukiji Outer Market, read\n  6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Markets and street food: Ameyoko and Tsukiji Outer Market",
+"x": "- No eating while walking at Tsukiji: \"Tsukiji Outer Market doesn't allow visitors to eat while walking, so please eat\n  your purchases in designated areas, such as in front of the store where you bought them.\" \"Throw garbage away at\n  garbage cans in the stores.\" (GO TOKYO, Tsukiji Outer Market, read 6 Dec 2026)\n- Markets in general: \"*Some markets may require not to eat and drink while walking. Please enjoy your meal according\n  to local rules.\" (JNTO, Local Street Food Favorites & Budget Restaurants in Japan, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Izakaya and yokocho alleys: cheap evening food",
+"x": "- \"If you're looking for an expensive, 5-star meal, look elsewhere—as you might expect, these alleyways are packed with\n  affordable, no-frills, laid-back establishments.\" Yokocho are found in \"central Shinjuku and Shibuya, Ebisu to the\n  south, and Shimbashi to the east\", \"usually within walking distance of major train stations\". (GO TOKYO, Yokocho in\n  Tokyo, read 6 Dec 2026)\n- \"Be aware that some bars have cover charges, and may serve you a small appetizer in lieu of a seating charge\"; \"Avoid\n  going in large groups, as many izakayas are very small\". (GO TOKYO, Yokocho in Tokyo, read 6 Dec 2026)\n- At an izakaya, \"Prices are generally reasonable, so you can try a wide variety of items without breaking the bank.\"\n  The small dish called \"otoshi\" comes automatically with a seating charge (\"otoshidai\"). (GO TOKYO, Tokyo Izakaya\n  Guide, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Izakaya and yokocho alleys: cheap evening food",
+"x": "- Shimbashi: \"Enjoy eating affordable yakitori chicken skewers, Korean BBQ, and Chinese food, then mingle with locals at\n  one of the narrow tachinomi standing bars, which provide cheap beer and small plates.\" (GO TOKYO, Shimbashi &\n  Shiodome, read 6 Dec 2026)\n- Street drinking near Shibuya Station: \"Drinking on the street is banned in designated areas around Shibuya Station\n  from 6 p.m. to 5 a.m., so enjoy your drinks inside.\" (GO TOKYO, Yokocho in Tokyo, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Cash or card, tax on food, and restaurant basics",
+"x": "Source: https://www.gotokyo.org/en/plan/money/index.html (GO TOKYO, \"Using and Exchanging Money in Japan\", updated 1 Sep 2026)\nSource: https://www.gotokyo.org/en/plan/diverse-culinary-culture/index.html (GO TOKYO, \"Enjoy Diverse Culinary Culture in Tokyo\", updated 1 Sep 2026)\nSource: https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html (GO TOKYO, \"Tips for Tokyo sightseeing How to 'Hello Tokyo'\")\nSource: https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/01.htm (National Tax Agency, 軽減税率制度の概要, \"Overview of the reduced tax rate system\", Japanese)\n- \"Major credit cards ... are accepted at many stores and facilities. However, some independent shops and establishments\n  may not accept credit cards, so make sure to bring cash as well.\" \"Tokyo is still a relatively cash-based city.\"\n  (GO TOKYO, Using and Exchanging Money in Japan, read 6 Dec 2026)",
+"u": [
+"https://www.gotokyo.org/en/plan/money/index.html",
+"https://www.gotokyo.org/en/plan/diverse-culinary-culture/index.html",
+"https://www.gotokyo.org/en/plan/tips-for-tokyo-sightseeing/index.html",
+"https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/01.htm"
+]
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Cash or card, tax on food, and restaurant basics",
+"x": "- \"Bring cash—many smaller restaurants don't accept credit cards.\" (GO TOKYO, Tokyo Local Food, read 6 Dec 2026)\n- \"Water or tea is served as you are seated at the table. It is usually free and for consumption in house.\" \"At an\n  eatery, it is commonly expected to order at least one dish per person.\" \"There is no custom of tipping in Japanese\n  restaurants. Please ask if the check is to be settled at the table or paid at the register.\" (GO TOKYO, Enjoy Diverse\n  Culinary Culture in Tokyo, read 6 Dec 2026)\n- \"Bringing food from outside and taking home leftovers are usually not allowed.\" Rubbish: \"If there aren't any\n  nearby, carry your trash with you.\" (GO TOKYO, Tips for Tokyo sightseeing, read 6 Dec 2026)",
+"u": []
+},
+{
+"t": "tokyo budget food > Eating cheaply in Tokyo: official sources > Cash or card, tax on food, and restaurant basics",
+"x": "- Consumption tax: since 1 October 2019 the standard rate is 10% and a reduced 8% rate applies to \"food and drink\n  excluding alcohol and eating out\" (「酒類・外食を除く飲食料品」, translated). The page also says: \"For two years from\n  1 April 2027 to 31 March 2029, the consumption tax rate on sales of food and drink will be lowered\" (translated); it\n  points to a special site for details, which was not read. (National Tax Agency, Overview of the reduced tax rate\n  system, read 6 Dec 2026)\n- Vegetarian, vegan and halal: \"some seemingly meat- and fish-free dishes may contain dashi broth or gelatin made from\n  animal ingredients\"; GO TOKYO points to its \"TOKYO Vegan & Vegetarian Restaurant Guide\" and \"TOKYO MUSLIM Travelers'\n  Guide\". (GO TOKYO, Enjoy Diverse Culinary Culture in Tokyo, read 6 Dec 2026)",
+"u": []
+},
+{
 "t": "tokyo sights > Tokyo's main sights for a first-time visitor: official sources",
 "x": "How this note was made: written 2 Dec 2026 so Packy can answer \"what should I see in Tokyo?\" and the basic questions\nabout each main sight (what it is, hours, closed days, admission, nearest station). Every fact below was read on 2 Dec\n2026 from an official source: GO TOKYO, the official Tokyo travel guide of the Tokyo Convention & Visitors Bureau\n(gotokyo.org), JNTO (japan.travel), and each sight's own operator where its site could be read: Senso-ji\n(senso-ji.jp), Meiji Jingu (meijijingu.or.jp), the National Gardens Association and the Ministry of the Environment\n(Shinjuku Gyoen), TOKYO SKYTREE (tokyo-skytree.jp), Tokyo Tower (tokyotower.co.jp), the Imperial Household Agency\n(kunaicho.go.jp), the Tsukiji Outer Market's own site (tsukiji.or.jp, run by the market's shopping street association\nand a local non-profit) and the Tokyo Metropolitan Government's Bureau of Finance (the observatories in its own\nbuilding). Japanese pages are translated faithfully. Where two official pages disagree, both are given. GO TOKYO puts\nthe same line under every sight: \"For updated information on opening hours, closings, prices, and more, please check the\nofficial website or ask the facility directly.\" Hours and fees change: check before you go. Ueno Park is covered in\n`ueno-sources.md`, New Year hours at Meiji Jingu and Senso-ji in `new-year-sources.md`, shrine and temple manners in\n`etiquette-sources.md`, Golden Gai and Omoide Yokocho in `golden-gai-sources.md`, Mt Fuji day trips in\n`fuji-sources.md`; they are only pointed to here. What could not be read is in the last section.",
 "u": []

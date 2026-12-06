@@ -148,6 +148,16 @@ const CASES = [
   ['How do I get from Fukuoka Airport to Hakata Station?', '', /5 minutes|airport line|K11/i],
   ['Do yatai in Fukuoka take cards?', '', /cash/i],
   ['Can I pay with Visa in Japan?', '', /card|cash|cashless|credit/i],   // a Visa card, not a visa (6 Dec 2026)
+  // eating cheaply in Tokyo (6 Dec 2026, tokyo-budget-food-sources.md): a Hinglish tester's "Tokyo mein sasta khana kahan milega?" had found no food note
+  ['Where can I find cheap food in Tokyo?', '', /tokyo budget food/i],
+  ['Budget meals in Tokyo', '', /tokyo budget food/i],
+  ['Cheap breakfast in Tokyo?', '', /Cheap breakfast in Tokyo/],
+  ['Is konbini food good?', '', /konbini/i],
+  ['How do ticket machines at ramen shops work?', '', /ticket vending machine/i],
+  ['What is a depachika?', '', /depa-?chika/i],
+  ['Where are cheap izakaya in Tokyo?', '', /Izakaya and yokocho/],
+  ['Where can I eat standing soba in Tokyo?', '', /stand-up/i],
+  ['Is Tsukiji Outer Market cash only?', '', /cash only/i],
   ['How long is the Shinkansen from Hakata to Hiroshima?', '', /Nozomi 20|1 h 2 min/],
   ['How do I get from the international terminal to Hakata by bus?', '', /Chikushi/],
   ['Can I pay cash on the airport bus to Hakata Station?', 'fukuoka', /cashless/i],
