@@ -153,5 +153,10 @@ ok(chatTopic([{ q: 'visa?' }, { q: 'How do I get from Narita to Tokyo?' }]) === 
 ok(chatTopic([{ q: 'What should I pack?' }]) === '', 'chat topic: none');
 const cv = askContext(contextFrom('<ps1.' + tokenFor({ k: 'chat', c: 'japan', t: 'visa' }) + '.ab12@packsmartapp.com>'), {});
 ok(/visa/i.test(cv.prev) && /visa/.test(cv.about) && !cv.topic, 'chat about a visa gives Packy the visa question', cv);
+// 10. live test, 6 Dec 2026: Packy asked "Which passport do you hold?", so a one-word answer must stay a visa follow-up
+const nx = inbound.nextCtx({ k: 'chat', c: 'japan', t: 'narita' }, 'do i need visa?');
+ok(nx.t === 'visa' && /visa/i.test(askContext(nx, {}).prev), 'answer to a visa question carries the visa topic', nx);
+ok(inbound.nextCtx({ k: 'visa', n: 'france' }, 'where do I find out more?').n === 'france', 'a visa check keeps its passport');
+ok(inbound.nextCtx({ k: 'chat', t: 'narita' }, 'is there a late bus?').t === 'narita', 'no new topic: the old one stays');
 console.log(`${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

@@ -23,7 +23,7 @@ import MailComposer from 'nodemailer/lib/mail-composer/index.js';
 import { createHash } from 'crypto';
 import ask from './ask.js';
 import { md, srcSplit } from './email-chat.js';
-import { REPLY_TO, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk } from './_reply.js';
+import { REPLY_TO, chatTopic, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk } from './_reply.js';
 import { PASSPORTS, RESIDENCES } from './_visa.js';
 import { GUIDES } from './_guide_mail.js';
 
@@ -66,6 +66,15 @@ async function realPacky(q, ctx) {
 }
 
 // The reply the reader gets: Packy's answer in the email style, in the same thread
+// What Packy's own answer carries for the next reply: the same context, plus the topic of the question it just answered,
+// so "French" after "Which passport do you hold?" is read as a visa follow-up (first live test, 6 Dec 2026)
+export function nextCtx(c, q) {
+  const base = c ? { ...c } : { k: 'reply' };
+  if (base.k === 'visa' || base.k === 'guide') return base;
+  const t = chatTopic([{ q }]);
+  if (t) { base.k = base.k === 'reply' ? 'reply' : 'chat'; base.t = t; }
+  return base;
+}
 export function replyMail(m, a, c, about, SITE) {
   const [body, src] = srcSplit(a.answer);
   const visa = c && c.k === 'visa';
@@ -96,7 +105,7 @@ export function replyMail(m, a, c, about, SITE) {
   const refs = [].concat(m.references || [], m.messageId ? [m.messageId] : []).slice(-10);
   return { from: '"Packy from PackSmart" <' + OWNER + '>', replyTo: REPLY_TO(), to: m.from, subject, html, text,
     inReplyTo: m.messageId || undefined, references: refs.length ? refs : undefined,
-    messageId: messageId(c ? { ...c } : { k: 'reply' }) };
+    messageId: messageId(nextCtx(c, m.q)) };
 }
 // tools/inbound_eval.mjs swaps these for fakes, so the whole flow runs with no real mail or AI
 // The owner's notices go straight into hello@'s inbox over IMAP (first live test, 6 Dec 2026: notices sent by SMTP from
