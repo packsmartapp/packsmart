@@ -122,6 +122,63 @@ India is not on the list.
   - Note 11 Uruguay: the new ordinary passport issued after April 16, 2025 without a place of birth "is not recognized
     as valid"; old-version passports stay eligible.
 
+## MOFA: Visa Application Form to Enter Japan (PDF)
+
+Source: "VISA APPLICATION FORM TO ENTER JAPAN", English PDF (file created 8 Feb 2023), uploaded by the owner, read
+6 Dec 2026. Two pages.
+
+- Photo: "45mm x 35mm or 2in x 1.4in", pasted on the form.
+- The form asks for: name as in the passport and other names; date and place of birth; sex; marital status;
+  nationality and any former nationalities; government ID number; passport type, number, place and date of issue,
+  issuing authority and expiry; Certificate of Eligibility number (if any); purpose of visit; intended length of stay;
+  date of arrival; port of entry; ship or airline; hotels or people you will stay with (name, phone, address); dates of
+  previous stays in Japan; current address, phone, mobile, email; occupation and position; employer's name, phone and
+  address; partner's occupation (or parents', for a minor) (marked not mandatory); guarantor or person to be visited in
+  Japan, and the inviter (if any); remarks (not mandatory).
+- Six yes/no questions: any criminal conviction; a sentence of imprisonment of 1 year or more; deportation or removal
+  for overstaying or breaking a law; a drug offence; prostitution-related activity; trafficking in persons. "(Note 2)
+  Please tick 'Yes' if you have received any sentence, even if the sentence was suspended."
+- Declaration: "I understand that immigration status and period of stay to be granted are decided by the Japanese
+  immigration authorities upon my arrival. I understand that possession of a visa does not entitle the bearer to enter
+  Japan upon arrival at port of entry if he or she is found inadmissible." Consent for an accredited travel agent to
+  pass on the applicant's personal information and the visa fee.
+- Signature and date of application.
+
+## Embassy of Japan in India: Application Procedures for Multiple Visa for Nationals of India (PDF)
+
+Source: Embassy of Japan in India, "Application Procedures for Multiple Visa for Nationals of India" (listed on the
+Embassy's visa page as January 1, 2019; PDF created 21 Dec 2018), uploaded by the owner, read 6 Dec 2026. Two pages.
+
+- Temporary visitor multiple entry visa: "period of stay: 90, visa validity: 5 years". "for the purpose of tourism,
+  business affairs, and visits to relatives/acquaintances, so it is not permitted to perform activities to undertake
+  revenue generating business operations or activities to receive remuneration."
+- Who: "Nationals of India with ordinary MRP (Machine Readable Passport)/ e-passport in compliance with the ICAO ...
+  standard", in one of five categories:
+  (1) "travel records as temporary visitor to Japan twice or more in the last three years";
+  (2) "travel record as temporary visitor to Japan in the last three years and has financial capacity to pay the
+      travel expense";
+  (3) "travel record as temporary visitor to Japan and travel records as temporary visitor to G7 countries (except
+      Japan) in the last three years";
+  (4) "Individual with sufficient financial capacity";
+  (5) "Spouse or children of the individuals who are mentioned (4) above".
+- Documents, all categories: application form (with photo); passport (MRP or ICAO e-passport only); if applying from
+  outside India, proof of legal residence there. Plus:
+  (1) current or old passport showing Japanese temporary visitor visas and entry stamps in the last three years;
+  (2) the same, and "Applicant's income tax return (certificate of deposit balance is also acceptable)";
+  (3) passports showing visas and entry stamps of Japan and G7 countries in the last three years;
+  (4) "income tax return to prove the sufficient financial capacity (if necessary, documents such as certificate of
+      deposit balance, stock dividend, pension, retirement allowance, inheritance, lease agreement, real estate
+      register, deed of property, etc. are also acceptable)";
+  (5) documents to prove kinship (and the (4) documents if applying separately; a copy of the spouse's or parent's
+      passport and multiple visa if they already hold one).
+- "If necessary, we might ask for additional documents". "Please note that we may issue a single entry visa after visa
+  examination."
+- Page 2, multiple visas for business and for cultural or intellectual figures (period of stay 15, 30 or 90 days;
+  validity 1, 3, 5 or 10 years; business for the first visit, then tourism or family visits also allowed): seven
+  employee categories (public enterprises, listed companies, Japanese-affiliated firms in the Japan Chamber of Commerce,
+  and others) and six for cultural or intellectual figures (artists, scientists, lawyers, accountants, doctors,
+  professors, officials and others). Out of scope for our tourist pages beyond one line.
+
 ## MOFA: The JAPAN eVISA system (electronic visa), dated "May 15, 2026"
 
 Source: Ministry of Foreign Affairs of Japan, "The JAPAN eVISA system (electronic visa)", dated May 15, 2026; owner's
@@ -206,7 +263,7 @@ Source: JNTO (Japan National Tourism Organization), travel insurance page; owner
   VFS; until read, use the Embassy's and MOFA's words.
 - The VFS service fee amount, VFS centre list and hours, passport collection or courier.
 - The tourism documents list for Indian applicants (employed, self-employed, students, sponsored trips), and the
-  student relaxation (2017) and multiple visa (2019) pages.
+  student relaxation (2017) page. (The multiple visa procedures (2019) are read above.)
 - Whether any document list asks for travel insurance (MOFA, the Embassy and JNTO only recommend it): never present
   insurance as a visa requirement.
 - The Immigration Services Agency's site only offers machine translation; nothing to cite from it so far.
