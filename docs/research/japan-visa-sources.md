@@ -348,10 +348,27 @@ districts' fee notes differ is not read.
   application processing and does not play any role in the decision making process, as this is entirely the
   prerogative of the Japan Embassy, New Delhi."
 
+## VFS Global: Japan in India, "E-Visa" tab
+
+Source: VFS Global's Japan visa site for India, "Apply for a visa" > "E-Visa"; owner's screenshot, read 6 Dec 2026.
+
+- "JAPAN eVISA starts in India from 1 April 2024. You can apply for eVISA through Japan Visa Application Centers (VFS
+  Global)."
+- "Type of VISA: Single entry short term visa for Tourism (up to 90 days)". "Eligibility: Indian and foreign nationals
+  who resides in India."
+- "Please note that applicants have to submit applications to the Visa Application Centers (VFS Global) as before but
+  receive a visa issued in electronic form instead of a visa sticker on their passports."
+- "Those who received eVISA have to show 'visa issuance notice' on a mobile device at the airport (internet access is
+  needed!). In the form of PDF, photo, screenshot or printed copy will not be accepted." A "click here" link explains
+  how to display the notice (MOFA's PDF, not read yet).
+- Below the tab, VFS's own boxes: "Book an appointment", "Track your application", "Find a centre", "Premium services"
+  ("Enjoy a faster, more convenient and more luxurious application"). VFS's optional extras; the Embassy says the only
+  payments for a visa are the visa fee and the service charge.
+
 ## Not verified (do not state)
 
-- How the eVISA works at VFS in India step by step (what you hand in, how the visa issuance notice reaches you): the
-  Embassy's "HERE" eVISA page and VFS's "E-Visa" tab.
+- How the visa issuance notice reaches an eVISA holder in India (email? link?) and how to display it: MOFA's "How to
+  display the visa issuance notice" PDF.
 - "At least 5 working days" (in our from-India guide until fixed): on no official page. Use VFS's "minimum gap of seven
   to ten working days between the date of applying and proposed date of travel", the Embassy's "can vary
   significantly" and MOFA's "approximately one week".
