@@ -7,7 +7,6 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).json({ success: false, error: 'Method not allowed' });
 
     const API_KEY = process.env.GEMINI_API_KEY;
-    if (!API_KEY) return res.status(500).json({ success: false, error: 'API key not configured' });
 
     const input = req.body;
     if (!input || !input.destination) return res.status(400).json({ success: false, error: 'Please enter a destination' });
@@ -202,31 +201,9 @@ Based on their travel dates, generate:
 **My Home Currency:** ${currency} (show all prices and exchange rates relative to this)
 **Special Requirements:** ${specialReqs}`;
 
-    try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
-
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                system_instruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-                generationConfig: { temperature: 0.7, maxOutputTokens: 12000 }
-            })
-        });
-
-        const data = await response.json();
-
-        if (data.error) {
-            return res.status(500).json({ success: false, error: data.error.message || 'Gemini API error' });
-        }
-
-        if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
-            let plan = data.candidates[0].content.parts[0].text;
-
-            // Append affiliate recommendations section
-            // Klook block removed 23 Nov 2026 (B26): its direct link (aid=116473) has no payout set up (D46); GetYourGuide below covers activities.
-            const affiliateSection = `
+    // Append affiliate recommendations section
+    // Klook block removed 23 Nov 2026 (B26): its direct link (aid=116473) has no payout set up (D46); GetYourGuide below covers activities.
+    const affiliateSection = `
 
 ---
 
@@ -260,12 +237,83 @@ Compare prices across hundreds of airlines and hotels worldwide.
 
 *Prices and availability may vary. Some links are affiliate links — we may earn a small commission at no extra cost to you. This helps keep PackSmart free!*`;
 
+    // 6 Dec 2026: when the AI cannot write the plan (key out of credit, quota, outage), the reader still gets a starter
+    // plan and the travel essentials instead of an error. Nothing in it is a destination fact that could be wrong.
+    const fallback = (why) => {
+        console.log(JSON.stringify({ ev: 'plan_fallback', why: String(why || '').slice(0, 160), dest: destination.slice(0, 60) }));
+        return res.status(200).json({ success: true, fallback: true, plan: starterPlan(destination, startDate, endDate, adults, kids, travelMode) + affiliateSection });
+    };
+    if (!API_KEY) return fallback('no key');
+
+    try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                system_instruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                generationConfig: { temperature: 0.7, maxOutputTokens: 12000 }
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.error) return fallback((data.error.status || response.status) + ' ' + (data.error.message || ''));
+
+        if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+            let plan = data.candidates[0].content.parts[0].text;
+
             plan += affiliateSection;
             return res.status(200).json({ success: true, plan });
         }
 
-        return res.status(500).json({ success: false, error: 'Failed to generate plan. Please try again.' });
+        return fallback('empty answer');
     } catch (err) {
-        return res.status(500).json({ success: false, error: err.message || 'Server error' });
+        return fallback(err && err.message);
     }
+}
+
+// The starter plan (6 Dec 2026): a checklist that holds for any trip, plus our own Japan pages for a Japan trip.
+// No prices, rules or opening times: those depend on the destination and are checked on official sites.
+function starterPlan(dest, start, end, adults, kids, mode) {
+    const d = String(dest).replace(/[*_#\[\]()<>]/g, '').trim().slice(0, 80) || 'your trip';
+    const japan = /japan|tokyo|kyoto|osaka|hokkaido|sapporo|okinawa|hiroshima|fukuoka|nagoya|nara|hakone|narita|haneda/i.test(dest);
+    const who = adults + (adults === 1 ? ' adult' : ' adults') + (kids > 0 ? ', ' + kids + (kids === 1 ? ' child' : ' children') : '');
+    const S = 'https://www.packsmartapp.com';
+    let md = `## Your starter plan for ${d}
+
+Our day-by-day plan writer is taking a short break, so here is a starter checklist for ${who}${start && end ? ', ' + start + ' to ' + end : ''}. Try again in a little while for the full day-by-day plan.
+
+## Before you book
+- Check your passport is valid for your whole trip (many countries ask for months beyond your return date)
+- Check the entry and visa rules on the official government or embassy site of ${d} for your passport
+- Get travel medical insurance before you leave
+- Save copies of your passport, tickets and bookings on your phone and in your email
+- Tell your bank you are travelling and carry two different cards
+
+## Packing basics
+- Passport, tickets and a printed copy of your first night's booking
+- Phone charger, power bank and a plug adapter for ${d}
+- Any medicines in their original packaging, with a copy of the prescription
+- Clothes for the weather on your dates (check the forecast a week before)
+- A small day bag, a reusable water bottle and comfortable walking shoes${kids > 0 ? '\n- Snacks, a change of clothes and something to do for the children on the journey' : ''}
+
+## The week before you go
+- Check in online${mode === 'flight' ? ' and check your airline\'s baggage allowance' : ' and check your departure time and station or terminal'}
+- Set up mobile data for ${d} (an eSIM works as soon as you land)
+- Book the first ride from the airport or station to your stay
+- Download offline maps of the places you will stay
+`;
+    if (japan) md += `
+## Japan: start here
+- [The Japan hub: every guide in one place](${S}/japan)
+- [Japan travel and packing guide](${S}/blog/japan-travel-packing-guide)
+- [7-day Japan itinerary](${S}/blog/japan-7-day-itinerary-budget) and [10 and 14 days](${S}/blog/japan-itinerary-10-14-days)
+- [Japan trip cost calculator](${S}/japan-budget)
+- [Pocket Guides for Japan's airports and stations (no app, works offline)](${S}/pocket-guides)
+- Visa questions: ask Packy on the Japan hub, it checks your passport against Japan's official list
+`;
+    return md;
 }

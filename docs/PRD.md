@@ -70,7 +70,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 **User:** a reader who wants a day plan or a checklist. **Criteria:** same template and rules as F1; checklists use the `checklist-table` style (teal header, card layout on phones); internal link callouts point to the matching guide. Japan itineraries: the 7-day budget itinerary (hand-maintained) and, since 4 Dec 2026, the 10 and 14 day itinerary (`/blog/japan-itinerary-10-14-days`, w141), whose "Is the Japan Rail Pass worth it?" section is the one place in its body with yen figures (pass prices and Shinkansen fares, each with its source and checked date, D65). The two link to each other.
 
 ### F4 Trip plan generator (Built)
-**User:** a visitor who wants a personalised plan. **Flow:** homepage form (destination, route, dates, departure time, budget, currency, adults, kids and ages, special requests) → `POST /api/generate-plan` (Gemini) → seven sections (packing checklist, destination briefing, local customs, activities, timeline reminders and more) shown on the page.
+**User:** a visitor who wants a personalised plan. **Flow:** homepage form (destination, route, dates, departure time, budget, currency, adults, kids and ages, special requests) → `POST /api/generate-plan` (Gemini; since 6 Dec 2026 a starter plan with the travel essentials when Gemini fails, D67) → seven sections (packing checklist, destination briefing, local customs, activities, timeline reminders and more) shown on the page.
 **Acceptance criteria**
 - A destination is required; otherwise a clear error shows and nothing is sent.
 - The result renders without a page reload and survives a refresh (stored in the browser as `ps_plan`).

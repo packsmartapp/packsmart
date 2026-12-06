@@ -1721,7 +1721,7 @@ async function handleSubmit(e) {
         const res = await fetch('/api/generate-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
         const json = await res.json();
         if (json.success) {
-            gtag('event', 'generate_plan', { event_category: 'engagement', destination: data.destination, trip_type: data.tripType, budget: data.budget });
+            gtag('event', json.fallback ? 'generate_plan_fallback' : 'generate_plan', { event_category: 'engagement', destination: data.destination, trip_type: data.tripType, budget: data.budget });
             document.getElementById('resDest').textContent = data.destination;
             document.getElementById('resBody').innerHTML = mdToHtml(json.plan);
             // Save plan to localStorage for persistence

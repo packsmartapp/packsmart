@@ -67,6 +67,24 @@ for (const [q, nat, res, rx, notRx] of CASES) {
   if (good) ok++; else bad(q + '  read ' + JSON.stringify(p) + ' want ' + JSON.stringify({ nat, res }));
   if (verbose || !good) console.log('     ' + n.split('\n').slice(1, -1).join(' ').slice(0, 400));
 }
+// 3. the fixed-words answer (no AI): [question, regex it must match, or null when the question must go to the AI]
+const DIRECT = [
+  ['Do I need a visa for Japan?', /Which passport do you hold/],
+  ['Do Indians need a visa for Japan?', /\*\*You need a visa\.\*\*.*VFS Global/s],
+  ['Indian passport, I live in Dubai. Do I need a visa for Japan?', /You need a visa.*the United Arab Emirates.*accredited agency/s],
+  ['Do Americans need a visa for Japan?', /No visa needed.*The United States.*up to 90 days/s],
+  ['Do Thai people need a visa for Japan?', /up to 15 days.*ePassport/s],
+  ['Do Pakistanis need a visa for Japan?', /You need a visa.*tell me which/s],
+  ['What documents do I need for a Japan visa?', null],
+  ['How long does the Japan visa take at VFS?', null],
+  ['Can I show a screenshot of my eVISA?', null],
+  ['I am visiting my sister, do I need a visa for Japan?', null],
+];
+for (const [q, rx] of DIRECT) {
+  const a = V.visaAnswer(q);
+  const good = rx ? !!a && rx.test(a.text) && /Source: Ministry of Foreign Affairs of Japan/.test(a.text) && !/\b(?:they|their|themselves)\b/.test(a.text.split("One condition")[0]) : a === null;
+  if (good) ok++; else bad('fixed answer: ' + q + '\n     ' + (a ? a.text.slice(0, 300) : 'null'));
+}
 for (const q of NOTVISA) { if (V.isVisaQ(q)) bad('card question read as a visa question: ' + q); else ok++; }
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);

@@ -166,3 +166,39 @@ export function visaCheck(text) {
   if (r === 'india') t += ' For India the notes give the documents, fees, consular districts, processing time and the eVISA notice: use them.';
   return `${head}\n${t.replace(/\s+/g, ' ').trim()}\n${tail}`;
 }
+
+// The reader-facing answer (6 Dec 2026): Packy says the verdict in these fixed words, with no AI in between, for a plain
+// "do I need a visa?" question or the answer to "which passport?". Returns { text, next } or null for anything more
+// specific (documents, fees, times, the eVISA notice), which goes to the AI with the notes; force: the verdict anyway
+// (when the AI is down).
+const SPECIFIC = /document|paper|fee|cost|price|how (?:long|much|many)|processing|photo|picture|form|appointment|\bvfs\b|cent(?:re|er)|e-?visa|notice|screenshot|qr|multiple|student|relative|famil|sister|brother|parent|friend|invit|insurance|extend|extension|\bwork|study|transit|apply|application|where|bank statement|itr|covering letter|district|jurisdiction|reject|refus|status/i;
+export function visaAnswer(text, force) {
+  if (!isVisaQ(text) || (!force && SPECIFIC.test(text))) return null;
+  const { nat, res } = parse(text);
+  const src = `Source: Ministry of Foreign Affairs of Japan, "Exemption of Visa (Short-Term Stay)" (dated 1 September 2025) and "The JAPAN eVISA system" (dated 15 May 2026), checked ${CHECKED}.`;
+  const care = 'Rules can change, so check the Ministry of Foreign Affairs of Japan\'s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.';
+  const the = n => /^(United|Netherlands|Bahamas|Dominican|Czech|Republic)/.test(n) ? 'the ' + n : n;
+  const you = r => routeFor(r).replace(/\bthey do not\b/g, 'you do not').replace(/\bthemselves\b/g, 'yourself').replace(/\btheir\b/g, 'your').replace(/\bthey live\b/g, 'you live').replace(/Residents of (United|Republic)/, 'Residents of the $1').replace(/\(([^()]*\([^()]*\)[^()]*|[^()]*)\)\.?$/, '').trim().replace(/[;,]$/, '') + '.';
+  if (!nat) {
+    let t = 'It depends on your passport. Japan lets citizens of **74 countries and regions** visit for a short stay without a visa (up to 90 days for most; 15 days for Indonesia and Thailand, 30 days for Brunei and Qatar). Everyone else needs a visa before travelling.';
+    if (res) t += ` If your passport needs a visa, here is how it works where you live: ${you(res)}`;
+    t += '\n\n**Which passport do you hold, and which country do you live in?** Tell me and I\'ll check it against the official list.';
+    return { text: t + '\n\n' + care + '\n' + src, next: ['I have an Indian passport', 'I have a US passport', 'I have a UK passport'] };
+  }
+  const name = the(NAME_OF[nat] || nat), Name = name[0].toUpperCase() + name.slice(1);
+  const ex = EXEMPT.find(e => e[0] === nat);
+  let t;
+  if (ex) {
+    t = `**No visa needed.** ${Name} is on Japan's list of 74 visa-exempt countries and regions, so with a passport from ${name} you can visit for a short stay of **up to ${ex[2]} days** (tourism, business meetings, visiting friends or relatives; no paid work).`;
+    if (ex[3]) t += `\n\nOne condition from the Ministry: ${ex[3]}.`;
+    t += '\n\nTo work, study or stay longer, you need a visa from the Japanese embassy or consulate.';
+    return { text: t + '\n\n' + care + '\n' + src, next: ['What should I pack for Japan?', 'Do I need travel insurance for Japan?', 'How do I get from the airport to Tokyo?'] };
+  }
+  t = `**You need a visa.** ${Name} is not on Japan's list of 74 visa-exempt countries and regions, so with a passport from ${name} you need a visa before you travel, even for tourism. It can't be obtained on arrival.`;
+  if (nat === 'colombia') t += ' ' + COLOMBIA;
+  const r = res || (EVISA_ONLINE.includes(nat) || EVISA_AGENCY.includes(nat) || EVISA_OWN[nat] ? nat : '');
+  if (r) t += `\n\n**How to apply${res ? '' : ' if you live in ' + name}:** ${you(r)}`;
+  if (!res) t += r ? '\n\nLive somewhere else? Tell me the country and I\'ll point you to the right place.' : '\n\nHow you apply depends on the country you live in: tell me which, and I\'ll point you to the right place.';
+  const next = r === 'india' ? ['What documents do I need from India?', 'How long does the Japan visa take at VFS?', 'Which VFS centre covers my state?'] : ['What documents do I need for a Japan visa?', 'Do I need travel insurance for Japan?'];
+  return { text: t + '\n\n' + care + '\n' + src, next };
+}

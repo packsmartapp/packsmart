@@ -6,7 +6,7 @@
 // a daily cap per instance. Questions are logged without personal data, so the owner can see what travellers ask.
 import JAPAN_KB from './_japan_kb.js';
 import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
-import { isVisaQ, parse as visaParse, visaCheck } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
+import { isVisaQ, parse as visaParse, visaCheck, visaAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
 // knowledge pack exists (built like tools/w74_japan_ask_kb.py) and its pages load /packy.js with data-country.
@@ -522,6 +522,26 @@ Rules:
 
 // Safety net (26 Nov): the model sometimes ignores the wording rules and talks about its "notes". Rewrite those phrases
 // so a reader never sees them. Conservative: only these exact patterns change.
+// The best official note, shown as it is when the AI is down (6 Dec 2026): its heading, its first lines (no raw URLs,
+// no lines in Japanese only) and where it comes from. Plainer than Packy's answer, but checked facts and not an error.
+function noteFallback(notes, q) {
+  // only a note whose headings name at least two of the question's own words (a place and a thing), else nothing:
+  // a generic question ("do I need cash?") is better told to come back than shown a stray note
+  const qw = String(q || '').toLowerCase().match(/[a-z]{4,}/g) || [];
+  const keep = qw.filter(w => !/^(japan|what|when|where|which|does|need|from|with|have|there|this|that|should|could|would|about|much|many|best|good|into|your|they|them|then|than|will|just|like|want|going|travel|trip|visit|tell)$/.test(w));
+  const hits = p => new Set(keep.filter(w => p.t.toLowerCase().includes(w.replace(/s$/, '')))).size;
+  const p = (notes || []).slice(0, 5).map(p => [p, hits(p)]).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (!p) return '';
+  const head = p.t.split(' > ').pop().replace(/\s*\(.*?\)\s*$/, '').trim();
+  const lines = String(p.x).replace(/\n[ \t]+(?![-*])/g, ' ').split('\n').filter(l => !/\blink\b|not verified|packy|\bdo not (?:state|write|publish|quote)|screenshot|sandbox|\bnote:/i.test(l)).map(l => l.replace(/https?:\/\/\S+/g, '').replace(/\(\s*(?:;\s*)*\)/g, '').replace(/\bSource: checked\b/g, '(checked').replace(/\(checked ([^.)]*)\.$/, '(checked $1).').replace(/\s+/g, ' ').trim())
+    .filter(l => l.length > 20 && !/^[^a-z]*$/i.test(l) && (l.match(/[a-z]/gi) || []).length > l.length * 0.5);
+  let body = '', n = 0;
+  for (const l of lines) { if (body.length + l.length > 700 || n >= 6) break; body += (/^[-*]/.test(l) ? l : '- ' + l) + '\n'; n++; }
+  if (!body) return '';
+  const src = p.t.split(' > ')[0];
+  return `Packy's writer is taking a short break, so here is the checked note that best matches your question, as it is:\n\n**${head}**\n${body}\nSource: our official-source notes (${src}). Ask again in a little while for a proper answer.`;
+}
+
 function tidy(t) {
   return t
     .replace(/\b(?:My|The) notes (?:cover|include|are about)\b/g, 'I can help with')
@@ -596,8 +616,26 @@ export default async function handler(req, res) {
   const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0], visa: visa ? 1 : 0 };
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
 
+  // 6 Dec 2026 (D66): a plain "do I need a visa?" gets the verdict in fixed words from api/_visa.js, no AI in between
+  const vtext = visa ? q + ' . ' + earlierVisa : '';
+  const direct = visa ? visaAnswer(vtext) : null;
+  if (direct) {
+    console.log(JSON.stringify({ ...log, answered: 'visa_direct' }));
+    return res.status(200).json({ ok: true, answer: direct.text, next: direct.next, offer: null, fact: null, guide: { title: guide[0], url: guide[1] } });
+  }
+  // when the AI cannot answer (no credit, quota, outage): the visa verdict, or the best official note, instead of an error
+  const fallback = (why) => {
+    console.log(JSON.stringify({ ...log, answered: 'fallback', why: String(why || '').slice(0, 120) }));
+    // a specific visa question (documents, fees, times): the best visa note, with the verdict first when the passport is known
+    const note = noteFallback(notes, q + ' ' + (visa ? 'visa' : ''));
+    const v = visa ? visaAnswer(vtext, true) : null;
+    const text = visa ? (visaParse(vtext).nat && v ? v.text.split('\n\nRules can change')[0] + '\n\n' : '') + (note || (v ? v.text : ''))
+      : (note || `Packy is taking a short break and can't write an answer right now. Please ask again in a little while. Meanwhile, our ${guide[0]} has checked answers to most trip questions.`);
+    return res.status(200).json({ ok: true, answer: text, next: visa && v ? v.next : [], offer: visa ? null : offerFor(q, prev, topic), fact: null, guide: { title: guide[0], url: guide[1] }, fallback: true });
+  };
+
   const API_KEY = process.env.GEMINI_API_KEY;
-  if (!API_KEY) return res.status(500).json({ ok: false, error: 'The assistant is not set up yet.' });
+  if (!API_KEY) return fallback('no key');
   const notesText = (visa ? visa + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
@@ -611,10 +649,7 @@ export default async function handler(req, res) {
     const data = await r.json();
     const answer = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
       ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim() : '';
-    if (!r.ok || !answer) {
-      console.log(JSON.stringify({ ...log, answered: 'error', status: r.status }));
-      return res.status(502).json({ ok: false, error: 'Sorry, something went wrong. Please try again.' });
-    }
+    if (!r.ok || !answer) return fallback(r.status + ' ' + String((data && data.error && (data.error.status || data.error.message)) || ''));
     console.log(JSON.stringify({ ...log, answered: 'yes', ms: Date.now() - t0 }));
     let text = answer.replace(/^\s*(?:(?:hi|hello|konnichiwa)[!,.]?\s*)?(?:i(?:'|\u2019)?m|i am)\s+packy\b[^.\n]*[.!]\s*(?:my answers come from[^.\n]*[.!]\s*)?/i, '').trim(), next = [];
     const m = text.match(/\n?\s*NEXT:\s*(.*)\s*$/i);
@@ -627,7 +662,6 @@ export default async function handler(req, res) {
     const offer = visa && !CAREQ.test(q.toLowerCase()) ? null : offerFor(q, prev, topic);   // D66: no partner button on a visa answer
     return res.status(200).json({ ok: true, answer: text, next, offer, fact, guide: { title: guide[0], url: guide[1] } });
   } catch (e) {
-    console.log(JSON.stringify({ ...log, answered: 'error' }));
-    return res.status(502).json({ ok: false, error: 'Sorry, something went wrong. Please try again.' });
+    return fallback(e && e.message);
   }
 }
