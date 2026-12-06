@@ -304,7 +304,9 @@
     tokyo: 'tokyo-station-guide', kyoto: 'kyoto-station-guide', nara: 'kyoto-station-guide', hakone: 'shinjuku-station-guide', osaka: 'osaka-station-guide', miyajima: 'hiroshima-to-miyajima', hiroshima: 'hiroshima-station-guide', fukuoka: 'hakata-station-guide', kanazawa: 'kanazawa-station-guide', takayama: 'takayama-station-guide', nagoya: 'nagoya-station-guide', shibuya: 'shibuya-station-guide' };
   // email and chat stay in step: how many answers the last email held (this visit), and the address, remembered on this
   // device only (localStorage), so an updated chat is one tap away. "Use another email" forgets it.
-  function sentN() { try { return +sessionStorage.getItem('packy_sent_n') || 0; } catch (e) { return 0; } }
+  // how long the chat was when it was last emailed; a new chat (the ↻ button) starts again from 0 (6 Dec 2026: after a
+  // new chat the "Email the updated chat" chip waited until the new chat outgrew the old one)
+  function sentN() { try { var n = +sessionStorage.getItem('packy_sent_n') || 0; return n > history.length ? 0 : n; } catch (e) { return 0; } }
   function markSent() { try { sessionStorage.setItem('packy_sent_n', String(history.length)); } catch (e) {} }
   function savedEmail() { try { var v = localStorage.getItem('packy_email') || ''; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : ''; } catch (e) { return ''; } }
   function keepEmail(v) { try { if (v) localStorage.setItem('packy_email', v); else localStorage.removeItem('packy_email'); } catch (e) {} }
@@ -408,8 +410,13 @@
         var ok = x[0], d = x[1]; wait.remove();
         if (!ok || !d.ok) { botRow(esc((d && d.error) || 'Sorry, something went wrong. Please try again.'), 'pk-err'); chips(STARTERS, 'Or try one of these'); track('error'); return; }
         botRow(answerHtml(d.answer, d.guide, d.offer));
-        var next = (d.next && d.next.length) ? d.next : STARTERS.filter(function (s) { return s !== q; });
-        history.push({ q: q, a: d.answer, guide: d.guide, offer: d.offer || null, next: d.next || [] }); save(history); track('answered');
+        // never offer again a question already asked or already suggested in this chat (6 Dec 2026: "Osaka se Kyoto kaise
+        // jayein?" kept coming back after it was asked)
+        var key = function (s) { return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
+        var seen = {}; history.concat([{ q: q }]).forEach(function (h) { seen[key(h.q)] = 1; (h.next || []).forEach(function (x) { seen[key(x)] = 1; }); });
+        var fresh = (d.next || []).filter(function (x) { return !seen[key(x)]; });
+        var next = fresh.length ? fresh : STARTERS.filter(function (s) { return !seen[key(s)]; });
+        history.push({ q: q, a: d.answer, guide: d.guide, offer: d.offer || null, next: fresh }); save(history); track('answered');
         var n = history.length;
         // the Pocket Guide footnote (owner, 26 Nov): once per place per visit, the first time an answer is about a place
         // that has a guide (Narita, Tokyo Station...); otherwise the general link once, from the second answer on.
@@ -431,7 +438,7 @@
     if (!fromAsk) { var qs = body.querySelectorAll('.pk-me'); scrollToQ(qs[qs.length - 1]); setTimeout(function () { input.focus({ preventScroll: true }); }, 60); }
   }
   function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); syncFab(); fab.focus(); }
-  function reset() { history = []; save(history); body.innerHTML = ''; started = false; start(); input.focus(); track('new_chat'); }
+  function reset() { history = []; save(history); try { sessionStorage.removeItem('packy_sent_n'); } catch (e) {} body.innerHTML = ''; started = false; start(); input.focus(); track('new_chat'); }
   fab.addEventListener('click', function () { open(false); });
   panel.querySelector('.pk-x').addEventListener('click', close);
   panel.querySelector('.pk-new').addEventListener('click', reset);
