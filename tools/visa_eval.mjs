@@ -85,6 +85,12 @@ for (const [q, rx] of DIRECT) {
   const good = rx ? !!a && rx.test(a.text) && /Source: Ministry of Foreign Affairs of Japan/.test(a.text) && !/\b(?:they|their|themselves)\b/.test(a.text.split("One condition")[0]) : a === null;
   if (good) ok++; else bad('fixed answer: ' + q + '\n     ' + (a ? a.text.slice(0, 300) : 'null'));
 }
+// 4. the page's and the email's verdict: every passport in the list, every residence
+for (const [k] of V.PASSPORTS) for (const [r] of V.RESIDENCES) {
+  const v = V.verdictFor(k, r);
+  if (!v || (!v.exempt && !/[a-z]\.$/.test(v.route)) || /\(Ministry|\.\.|\bthey\b|\btheir\b/.test(v.route)) { bad('verdictFor ' + k + ' / ' + r + ': ' + JSON.stringify(v && v.route)); break; }
+}
+if (V.PASSPORTS.length < 100 || V.RESIDENCES.length !== 21) bad('PASSPORTS or RESIDENCES changed size');
 for (const q of NOTVISA) { if (V.isVisaQ(q)) bad('card question read as a visa question: ' + q); else ok++; }
 console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);

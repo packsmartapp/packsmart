@@ -178,7 +178,7 @@ export function visaAnswer(text, force) {
   const src = `Source: Ministry of Foreign Affairs of Japan, "Exemption of Visa (Short-Term Stay)" (dated 1 September 2025) and "The JAPAN eVISA system" (dated 15 May 2026), checked ${CHECKED}.`;
   const care = 'Rules can change, so check the Ministry of Foreign Affairs of Japan\'s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.';
   const the = n => /^(United|Netherlands|Bahamas|Dominican|Czech|Republic)/.test(n) ? 'the ' + n : n;
-  const you = r => routeFor(r).replace(/\bthey do not\b/g, 'you do not').replace(/\bthemselves\b/g, 'yourself').replace(/\btheir\b/g, 'your').replace(/\bthey live\b/g, 'you live').replace(/Residents of (United|Republic)/, 'Residents of the $1').replace(/\(([^()]*\([^()]*\)[^()]*|[^()]*)\)\.?$/, '').trim().replace(/[;,]$/, '') + '.';
+  const you = r => routeYou(r);
   if (!nat) {
     let t = 'It depends on your passport. Japan lets citizens of **74 countries and regions** visit for a short stay without a visa (up to 90 days for most; 15 days for Indonesia and Thailand, 30 days for Brunei and Qatar). Everyone else needs a visa before travelling.';
     if (res) t += ` If your passport needs a visa, here is how it works where you live: ${you(res)}`;
@@ -201,4 +201,27 @@ export function visaAnswer(text, force) {
   if (!res) t += r ? '\n\nLive somewhere else? Tell me the country and I\'ll point you to the right place.' : '\n\nHow you apply depends on the country you live in: tell me which, and I\'ll point you to the right place.';
   const next = r === 'india' ? ['What documents do I need from India?', 'How long does the Japan visa take at VFS?', 'Which VFS centre covers my state?'] : ['What documents do I need for a Japan visa?', 'Do I need travel insurance for Japan?'];
   return { text: t + '\n\n' + care + '\n' + src, next };
+}
+
+// The visa check on the page and its email (6 Dec 2026, B112 step 3). One verdict for a passport and a country of
+// residence, in the same words as visaAnswer; the page gets this data from tools/w162_visa_check.py, the email calls it.
+export const PASSPORTS = [...EXEMPT.map(e => [e[0], e[1]]), ...Object.entries(OTHER).map(([k, v]) => [k, v.replace(/^the /, '')])]
+  .sort((a, b) => a[1].localeCompare(b[1]));
+export const RESIDENCES = [['india', 'India'], ...[...EVISA_ONLINE, ...EVISA_AGENCY.filter(k => k !== 'india'), ...Object.keys(EVISA_OWN)]
+  .map(k => [k, (NAME_OF[k] || k).replace(/^the /, '')]).sort((a, b) => a[1].localeCompare(b[1])), ['other', 'Another country']];
+export function routeYou(res) {
+  if (res === 'other') return 'Apply at the Japanese embassy or consulate that covers the country you live in.';
+  return routeFor(res).replace(/\bthey do not\b/g, 'you do not').replace(/\bthemselves\b/g, 'yourself').replace(/\btheir\b/g, 'your')
+    .replace(/\bthey live\b/g, 'you live').replace(/Residents of (United|Republic)/, 'Residents of the $1')
+    .replace(/\s*\((?:Ministry of Foreign Affairs|\$\{?SRC)[^()]*(?:\([^()]*\)[^()]*)*\)/g, '').replace(/\s*\([^()]*VFS Global; Embassy[^()]*\)/g, '')
+    .replace(/[;,.\s]+$/, '').replace(/\.\./g, '.').trim() + '.';
+}
+export function verdictFor(nat, res) {
+  const ex = EXEMPT.find(e => e[0] === nat);
+  if (!ex && !OTHER[nat]) return null;
+  const name = (NAME_OF[nat] || nat).replace(/^the /, '');
+  const v = { nat, res, name, exempt: !!ex, days: ex ? ex[2] : 0, cond: ex ? ex[3] : '', note: nat === 'colombia' ? COLOMBIA : '', route: '', checked: CHECKED,
+    src: `Ministry of Foreign Affairs of Japan, "Exemption of Visa (Short-Term Stay)" (dated 1 September 2025) and "The JAPAN eVISA system" (dated 15 May 2026), checked ${CHECKED}` };
+  if (!ex) v.route = routeYou(res || 'other');
+  return v;
 }

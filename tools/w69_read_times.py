@@ -46,6 +46,7 @@ def main_text(s):
     s = re.sub(r"<!-- ps-hub-card -->.*?<!-- /ps-hub-card -->", " ", s, flags=re.S)   # nor is w79's Japan hub card
     s = re.sub(r"<!-- ps-budget-banner -->.*?<!-- /ps-budget-banner -->", " ", s, flags=re.S)   # nor w87's budget banner
     s = re.sub(r"<!-- ps-budget-float -->.*?<!-- /ps-budget-float -->", " ", s, flags=re.S)   # nor w92's floating button
+    s = re.sub(r"<!-- ps-visa:start -->.*?<!-- ps-visa:end -->", " ", s, flags=re.S)   # nor w162's visa check (a tool, 121 passports in a list)
     s = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", s, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", s))
 

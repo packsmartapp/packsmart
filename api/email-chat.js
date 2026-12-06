@@ -19,6 +19,7 @@ import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
 import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE } from './_guide_mail.js';
+import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -133,9 +134,9 @@ export default async function handler(req, res) {
     const ip2 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (limited('tips:' + ip2, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
     const gk = /^guide-([a-z-]+)$/.exec(String(b.from || '')), guide = gk && GM_GUIDES[gk[1]] ? gk[1] : '';
-    const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : 'packy';
+    const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : b.from === 'visa' ? 'visa' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
-    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? ['visa'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
     // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
     // even when they first joined through Packy (MailerLite keeps the first door)
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
@@ -147,8 +148,8 @@ export default async function handler(req, res) {
       try {
         const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
         await t.sendMail({ from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
-          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : guide ? ' | from the ' + GM_GUIDES[guide].title : ''),
-          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (' + (guide ? 'ticked "Yes please" when emailing themselves the ' + GM_GUIDES[guide].title : 'tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : 'chat was') + ' emailed') + ')\nTrip month: ' + (trip2 || 'not sure') +
+          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : b.from === 'visa' ? ' | from the visa check' : guide ? ' | from the ' + GM_GUIDES[guide].title : ''),
+          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (' + (guide ? 'ticked "Yes please" when emailing themselves the ' + GM_GUIDES[guide].title : 'tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : b.from === 'visa' ? 'visa check was' : 'chat was') + ' emailed') + ')\nTrip month: ' + (trip2 || 'not sure') +
             '\nCountry: ' + COUNTRIES[country] + '\nTopics: ' + (topics.join(', ') || '-') + '\nMailerLite: ' + ml + '\nTime (UTC): ' + new Date().toISOString() +
             (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
         noted = true;
@@ -163,6 +164,7 @@ export default async function handler(req, res) {
   if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
   if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
   if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
+  if (b.kind === 'visa') return sendVisa(req, res, b, email, origin);
   const items = (Array.isArray(b.items) ? b.items : []).slice(-10)
     .map(x => ({ q: String((x && x.q) || '').slice(0, 300), a: String((x && x.a) || '').slice(0, 4000), o: knownOffer(x && x.offer), g: guideOk(x && x.guide) }))
     .filter(x => x.q && x.a);
@@ -725,5 +727,92 @@ async function mlAdd({ email, country, door, trip, topics }) {
     return r.ok ? 'added' : 'failed ' + r.status;
   } catch (e) {
     return 'failed';
+  }
+}
+
+// "Email me my visa check" on the Japan from India guide and the Japan hub (kind: 'visa', 6 Dec 2026, B112 step 3, D58,
+// D66). Only the passport and residence keys come from the request; the verdict and every word come from api/_visa.js
+// and this file. The partner step is separate and labelled, after the visa answer, never part of it. 3 an hour per address.
+const VZ_SW = 'ari---newsletter---visa-email---dec-2026';
+const VZ_NEXT = [   // [icon, what, why, button, link, partner]
+  ['&#128241;', 'Mobile data from the moment you land', 'An eSIM is set up on your phone before you fly.', 'See eSIM plans for Japan', 'https://airalo.tpo.lu/Clb3c83S', true],
+  ['&#129658;', 'Travel medical insurance', 'JNTO: "It is strongly recommended that all travelers to Japan get travel insurance." It is not a visa requirement.', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + VZ_SW + '&utm_campaign=' + VZ_SW + '&utm_source=26492686&utm_medium=Ambassador', true],
+  ['&#128663;', 'Airport to your hotel', 'A private car that meets you at arrivals.', 'Book a private airport transfer', 'https://tpo.lu/hPV4u7AE', true],
+  ['&#128205;', 'Pocket Guides for Japan\'s airports and stations', 'Exits, trains, ATMs and help, saved on your phone. No app, works offline.', 'See the Pocket Guides', '/pocket-guides?src=visa_email', false]];
+const VZ_INDIA = [   // the from-India guide's visa section, in its words (VFS Global's Japan site and the Embassy of Japan in India, checked 6 December 2026)
+  ['When to apply', 'From 3 months (90 days) before you travel. VFS asks for a gap of at least seven to ten working days between applying and your travel date, and the embassy says processing times can vary and cannot be expedited.'],
+  ['Cost', '₹500 visa fee for Indian nationals (from 1 July 2026), plus VFS\'s service charge of ₹800 per application and an optional courier charge. The embassy says these are the only payments for a visa.'],
+  ['Where', 'A VFS Global Japan visa centre for your state (Mumbai, New Delhi, Kolkata, Chennai or Bengaluru consular district); no prior appointment needed, says the embassy.'],
+  ['Beware of scams', 'The embassy "will never ask for a payment over a telephone call or an e-mail". Its Japan Visa Information Hotline: +91-11-71816614 (24 hours, English only).']];
+const VZ_PER_EMAIL = 3, VZ_PER_IP = 60;
+async function sendVisa(req, res, b, email, origin) {
+  const nat = String(b.nat || ''), rs = String(b.res || '');
+  if (!VZ_PASS.some(p => p[0] === nat)) return res.status(400).json({ ok: false, error: 'Please pick your passport first.' });
+  if (!VZ_RES.some(r => r[0] === rs)) return res.status(400).json({ ok: false, error: 'Please pick the country you live in.' });
+  const v = verdictFor(nat, rs);
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('visa-to:' + email, VZ_PER_EMAIL);
+  if (wait) return res.status(429).json({ ok: false, error: 'You have emailed this visa check to this address ' + VZ_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' });
+  if (limited('visa-ip:' + ip, VZ_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const resName = VZ_RES.find(r => r[0] === rs)[1];
+  const india = !v.exempt && rs === 'india';
+  const head = 'Your Japan visa check';
+  const sub = 'Passport: ' + v.name + ' · Living in: ' + resName;
+  const verdict = v.exempt ? 'No visa needed for a short stay of up to ' + v.days + ' days' : 'You need a visa before you travel';
+  const lines = v.exempt
+    ? [v.name + ' is on Japan\'s list of 74 visa-exempt countries and regions: tourism, business meetings, visiting friends or relatives; no paid work.', ...(v.cond ? ['Condition from the Ministry: ' + v.cond + '.'] : []), 'To work, study or stay longer, you need a visa from the Japanese embassy or consulate.']
+    : [v.name + ' is not on Japan\'s list of 74 visa-exempt countries and regions, so you need a visa even for tourism. It can\'t be obtained on arrival.', ...(v.note ? [v.note] : []), 'How to apply: ' + v.route];
+  const care = 'Rules can change, so check the Ministry of Foreign Affairs of Japan\'s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.';
+  const guide = SITE + '/blog/japan-travel-packing-guide-from-india?src=visa_email#visa';
+  const open = SITE + '/japan?src=visa_email&nat=' + nat + '&res=' + rs + '#visa-check';
+  const btn = (u, t) => '<a href="' + esc(u) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(t) + '</a>';
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#128706;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(sub) + '</p>' +
+    '<div style="background:#ffffff;border:1px solid #d9f0ea;border-left:5px solid ' + (v.exempt ? '#00C9A7' : '#E94560') + ';border-radius:14px;padding:16px 18px;">' +
+    '<p style="font-size:18px;font-weight:bold;color:' + (v.exempt ? '#0a8f78' : '#c62f4b') + ';margin:0 0 8px;">' + esc(verdict) + '</p>' +
+    lines.map(l => '<p style="font-size:14px;color:#3b4256;line-height:1.5;margin:0 0 8px;">' + esc(l) + '</p>').join('') +
+    '<p style="font-size:12px;color:#8a93a6;margin:8px 0 0;">Source: ' + esc(v.src) + '.</p></div>' +
+    (india ? '<h2 style="font-size:16px;color:#0f0f23;margin:22px 0 8px;">Applying in India</h2><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
+      VZ_INDIA.map((x, i) => '<tr><td style="padding:10px 14px;' + (i ? 'border-top:1px solid #e3e8ec;' : '') + '"><div style="font-weight:bold;color:#0f0f23;font-size:14px;">' + esc(x[0]) + '</div><div style="font-size:14px;color:#3b4256;line-height:1.45;">' + esc(x[1]) + '</div></td></tr>').join('') +
+      '</table><p style="font-size:12px;color:#8a93a6;margin:6px 0 0;">VFS Global\'s Japan site and the Embassy of Japan in India, checked 6 December 2026.</p>' +
+      '<p style="margin:10px 0 0;">' + btn(guide, 'The documents list, family visits and students →') + '</p>' : '') +
+    '<p style="font-size:13px;color:#5a6378;line-height:1.5;margin:16px 0 0;">' + esc(care) + '</p>' +
+    '<p style="text-align:center;margin:18px 0 6px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 20px;border-radius:24px;">Open my visa check</a></p>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:28px 0 4px;">Next for your trip</h2>' +
+    '<p style="font-size:12px;color:#8a93a6;margin:0 0 8px;">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
+    VZ_NEXT.map((x, i) => '<tr><td style="padding:12px 14px;' + (i ? 'border-top:1px solid #e3e8ec;' : '') + '"><div style="font-weight:bold;color:#0f0f23;font-size:14px;">' + x[0] + ' ' + esc(x[1]) + '</div>' +
+      '<div style="font-size:13px;color:#3b4256;line-height:1.45;margin:2px 0 6px;">' + esc(x[2]) + '</div>' + btn(x[5] ? x[4] : SITE + x[4], x[3]) + (x[5] ? ' <span style="font-size:12px;color:#8a93a6;">(partner link)</span>' : '') +
+      (/safetywing/.test(x[4]) ? '<div style="margin-top:6px;font-size:12px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('') +
+    '</table>' + askLine(SITE, 'visa_email') +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">PackSmart is not a visa agent and is not linked to any embassy or visa centre. You received this because you asked for your visa check on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + sub + '\n\n' + verdict.toUpperCase() + '\n' + lines.join('\n') + '\nSource: ' + v.src + '.\n' +
+    (india ? '\nAPPLYING IN INDIA\n' + VZ_INDIA.map(x => x[0] + ': ' + x[1]).join('\n') + '\n(VFS Global\'s Japan site and the Embassy of Japan in India, checked 6 December 2026)\nThe documents list: ' + guide + '\n' : '') +
+    '\n' + care + '\n\nOpen my visa check: ' + open + '\n\nNEXT FOR YOUR TRIP (separate from your visa; partner links are marked)\n' +
+    VZ_NEXT.map(x => '- ' + x[1] + ': ' + x[2] + '\n  ' + x[3] + (x[5] ? ' (partner link): ' + x[4] : ': ' + SITE + x[4])).join('\n') +
+    '\n\nPackSmart is not a visa agent and is not linked to any embassy or visa centre.';
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head + ': ' + (v.exempt ? 'no visa needed' : 'visa needed') + ' (' + v.name + ' passport)', html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] visa check only | ' + v.name + ' passport, living in ' + resName,
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the visa check ("Email me my visa check")' +
+        '\nPassport: ' + v.name + '\nLives in: ' + resName + '\nVerdict: ' + verdict + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_visa_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_visa', nat, res: rs, exempt: v.exempt, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_visa', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
