@@ -283,6 +283,19 @@ Each district has a "Click Here" link (to its centres; not read yet).
   Uttarakhand appears under its old name "Uttaranchal". On our pages give VFS's list as written and say "check VFS's
   Japan site for your district" for anything not named.
 
+## VFS Global: Japan in India, "Visa Types" (menu)
+
+Source: VFS Global's Japan visa site for India, "Visa Types"; owner's screenshot of the menu, read 6 Dec 2026.
+"Select the visa type that is right for you to see important information on visa fees, documents required, forms,
+photo specifications and processing times." The menu lists: Tourism Visa; Tourism visa for Indian university students
+and graduates; Short Term Business Visa; Visiting Relatives/Friends/Acquaintances; Long Term Stay with Certificate of
+Eligibility (COE); Medical Stay Visa; J-Find Visa; Multiple 1 - Applicant With Travel Records To Japan Twice Or More In
+The Last Three Years; Multiple 2 - Applicant With Travel Record To Japan In The Last Three Years; Multiple 3 - Applicant
+With Travel Records To Japan And G7 In The Last Three Years; Multiple 4 - Applicant With Sufficient Financial Capacity;
+Multiple 5 - Short Term Business Visa for Business Purpose for Indian Nationals; Multiple 6 - Short Term Business Visa
+for Intellectual Figure (Indian Nationals); Multiple 7 - Spouse or Children of Individual who has Employment Visa in
+Japan. (The pages behind each choice not read yet.)
+
 ## Not verified (do not state)
 
 - How the eVISA works at VFS in India step by step (what you hand in, how the visa issuance notice reaches you): the
