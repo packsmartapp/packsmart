@@ -181,6 +181,16 @@ ok(/^Hola, Ana:/.test(ES.text) && /\(enlace de afiliado\)/.test(ES.html) && /com
 ok(inbound.linesFor('Swahili', 'habari') === inbound.linesFor('', 'x') && /^Hi there,/.test(inbound.linesFor('Swahili').hi('')), 'a language not in the table: English');
 ok(/^Ivaanさん、こんにちは。/.test(inbound.linesFor('Japanese', 'ビザ').hi('Ivaan')), 'Japanese greeting');
 
+// 11c. Hinglish closings are filed quietly (owner, 6 Dec 2026); anything with a question is still answered
+const { isClosing } = await import('../api/_reply.js');
+for (const t of ['thik hai main check kar lunga, aur koi jankari ho to batana.', 'Theek hai, dhanyavaad', 'achha ji, samajh gaya', 'dhanyabad!', 'ok main baad mein dekh lunga', 'shukriya bhai'])
+  ok(isClosing(t), 'closing: ' + t);
+for (const t of ['thik hai, aur hotel kaise book karu', 'achha, Narita se Shinjuku kitna time lagta hai', 'ok what about the JR Pass', 'dhanyabad, visa ke liye kitna time lagta hai?', 'mujhe Osaka jana hai', 'Can I bring medicine?'])
+  ok(!isClosing(t), 'still answered: ' + t);
+sent.length = 0; asked = []; c = fakeImap();
+dest = await inbound.handleOne(c, { ...base, plain: 'thik hai main check kar lunga, aur koi jankari ho to batana.\n\nOn Sun wrote:\n> old' }, 'https://www.packsmartapp.com');
+ok(dest === 'Packy Replies' && asked.length === 0 && sent.length === 0, 'Hinglish closing: filed, no draft, no notice');
+
 // 12. thread memory (owner, 6 Dec 2026): Packy's reply carries the conversation in X-Packy-Thread; the next reply reads it back
 const { threadHeader, threadFrom, quotedQuestions } = await import('../api/_reply.js');
 const big = Array.from({ length: 5 }, (_, i) => ({ q: 'Question ' + i + ' ' + 'x'.repeat(290), a: 'Answer ' + 'y'.repeat(600) + '\nSource: MOFA' }));

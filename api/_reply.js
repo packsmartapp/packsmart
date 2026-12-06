@@ -148,6 +148,16 @@ export function isThanks(text) {
   return /^\W*(thanks?|thank you|thank u|thx|ty|cheers|great|perfect|awesome|got it|ok(ay)?|noted|dhanyavaad|shukriya|gracias|merci|danke|arigato|arigatou)\b[\w\s,.!'\u2019:)(-]{0,40}$/i.test(String(text || '').trim())
     && !/\?/.test(String(text || ''));
 }
+// Hinglish closings (owner, 6 Dec 2026, after "thik hai main check kar lunga, aur koi jankari ho to batana." got a full
+// answer): a short reply with no question that opens with "thik hai", "achha", "dhanyabad"... or says "I'll check" is filed
+// quietly like a thank-you. Anything with a question word (kya, kaise, kitna, kab, kahan...) is still answered.
+const HG_OPEN = /^\W*(th?ee?k hai|thik h|achh?a|acha|accha|ok(ay)?|haan|ha ji|ji|dhanya?[bv]aa?d|shukriya|bahut (badhiya|accha|achha)|badhiya|samajh (gaya|gayi|gaye)|koi baat nahi|perfect|great)\b/i;
+const HG_LATER = /\b(check kar (lunga|lungi|lenge|loonga|loongi)|dekh (lunga|lungi|lenge|loonga)|baad mein (dekh|check|bata)|main dekhta|main dekhti)\b/i;
+const HG_ASK = /\?|\b(kya|kaise|kaisa|kaisi|kitn[aei]|kab|kahan?|kaun|kyun|kyon|kis|kidhar|what|how|where|when|which|why|can i|is there|do i)\b/i;
+export function isClosing(text) {
+  const t = String(text || '').trim();
+  return t.length > 0 && t.length <= 140 && !HG_ASK.test(t) && (HG_OPEN.test(t) || HG_LATER.test(t));
+}
 
 // Thread memory (owner, 6 Dec 2026, "do 2 and 3"): Packy remembers the conversation it is answering, so "and how long can
 // I stay?" after a visa answer makes sense. Packy's own replies carry the last three exchanges (the reader's questions and

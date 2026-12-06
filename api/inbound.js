@@ -23,7 +23,7 @@ import MailComposer from 'nodemailer/lib/mail-composer/index.js';
 import { createHash } from 'crypto';
 import ask, { latinOnly } from './ask.js';
 import { md, srcSplit } from './email-chat.js';
-import { REPLY_TO, chatTopic, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk, THREAD_HEADER, threadHeader, threadFrom, quotedQuestions } from './_reply.js';
+import { REPLY_TO, chatTopic, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, isClosing, questionOf, sign, signOk, THREAD_HEADER, threadHeader, threadFrom, quotedQuestions } from './_reply.js';
 import { PASSPORTS, RESIDENCES } from './_visa.js';
 import { GUIDES } from './_guide_mail.js';
 
@@ -210,7 +210,7 @@ export async function handleOne(c, m, SITE) {
       'From: ' + m.from + '\nSubject: ' + m.subject + '\nAbout: ' + m.about + '\n\n' + m.text + '\n\nPacky did not answer this one (' + reason + ').');
     log({ step: 'owner', why: reason, k: ctxTok && ctxTok.k }); return F.replies;
   };
-  if (isThanks(m.text)) { log({ step: 'thanks' }); return F.replies; }
+  if (isThanks(m.text) || isClosing(m.text)) { log({ step: 'thanks' }); return F.replies; }
   if (isStop(m.text)) return toMe('asks to stop emails: remove them from trip tips in MailerLite', 'Stop request');
   if (!m.text || m.text.length < 3) return toMe('no new words in the reply', 'Empty reply');
   // a fourth reply in 24 hours from one address goes to the owner
