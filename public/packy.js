@@ -259,7 +259,10 @@
       track('fact_shown');
     }
     box.appendChild(el('p', 'pk-lbl', label));
-    var mailChip = history.length >= 2 && history.length > sentN() && !body.querySelector('form.pk-mail');
+    // the chip shows unless the email card sits right above it (6 Dec 2026: an unsent card further up the chat used to hide
+    // the chip for good; a tap now scrolls back to that card)
+    var lastRow = body.lastElementChild;
+    var mailChip = history.length >= 2 && history.length > sentN() && !(lastRow && lastRow.querySelector && lastRow.querySelector('form.pk-mail'));
     var known = savedEmail();
     list.forEach(function (q, i) {
       var b = el('button', '', '<span aria-hidden="true">' + icon(q) + '</span>' + esc(q)); b.type = 'button'; b.style.animationDelay = (i * 0.07) + 's';
@@ -306,8 +309,11 @@
   // device only (localStorage), so an updated chat is one tap away. "Use another email" forgets it.
   // how long the chat was when it was last emailed; a new chat (the ↻ button) starts again from 0 (6 Dec 2026: after a
   // new chat the "Email the updated chat" chip waited until the new chat outgrew the old one)
-  function sentN() { try { var n = +sessionStorage.getItem('packy_sent_n') || 0; return n > history.length ? 0 : n; } catch (e) { return 0; } }
-  function markSent() { try { sessionStorage.setItem('packy_sent_n', String(history.length)); } catch (e) {} }
+  // the count is kept with the chat's first question, so a count left by an earlier chat never counts for this one
+  function chatId() { return history.length ? String(history[0].q || '').slice(0, 80) : ''; }
+  function sentN() { try { var v = String(sessionStorage.getItem('packy_sent_n') || ''), i = v.indexOf('|'); if (i < 0) return 0;
+    var n = +v.slice(0, i) || 0; return v.slice(i + 1) === chatId() && n <= history.length ? n : 0; } catch (e) { return 0; } }
+  function markSent() { try { sessionStorage.setItem('packy_sent_n', history.length + '|' + chatId()); } catch (e) {} }
   function savedEmail() { try { var v = localStorage.getItem('packy_email') || ''; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : ''; } catch (e) { return ''; } }
   function keepEmail(v) { try { if (v) localStorage.setItem('packy_email', v); else localStorage.removeItem('packy_email'); } catch (e) {} }
   function mask(v) { var p = v.split('@'); return p[0].charAt(0) + '…@' + p[1]; }
