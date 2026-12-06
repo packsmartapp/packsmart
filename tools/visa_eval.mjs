@@ -52,6 +52,17 @@ const CASES = [
   ['Do Malaysians need a visa for Japan?', 'malaysia', '', /no visa is needed.*ePassport/s],
   ['Do South Africans need a visa for Japan?', 'southafrica', '', /a visa is needed.*eVISA online/s],
   ['Brazilian living in Canada, visa for Japan?', 'brazil', 'canada', /no visa is needed/],
+  // the rest of the world (6 Dec 2026) and names that hide inside other names
+  ['Do Cameroonians need a visa for Japan?', 'cameroon', '', /a visa is needed.*embassy or consulate/s],
+  ['Papua New Guinea passport, visa for Japan?', 'png', '', /a visa is needed/],
+  ['DR Congo passport, visa for Japan?', 'drc', '', /a visa is needed/],
+  ['South Sudanese, visa for Japan?', 'southsudan', '', /a visa is needed/],
+  ['North Korean passport, do I need a visa for Japan?', 'northkorea', '', /a visa is needed/],
+  ['Do South Koreans need a visa for Japan?', 'korea', '', /no visa is needed/],
+  ['Guinea-Bissau passport, visa for Japan?', 'guineabissau', '', /a visa is needed/],
+  ['Ivorian, do I need a visa for Japan?', 'ivorycoast', '', /a visa is needed/],
+  ['Do Dominicans need a visa for Japan?', 'dominicanrep', '', /no visa is needed/],
+  ['Trinidadian living in Canada, Japan visa?', 'trinidad', 'canada', /a visa is needed.*eVISA online/s],
   ['Do I need a visa for Japan?', '', '', /PASSPORT NOT GIVEN/],
   ['visa for Japan?', '', '', /PASSPORT NOT GIVEN/],
   ['I am from Bangalore, how do I apply for Japan visa?', '', 'india', /PASSPORT NOT GIVEN.*VFS Global/s],
@@ -90,7 +101,7 @@ for (const [k] of V.PASSPORTS) for (const [r] of V.RESIDENCES) {
   const v = V.verdictFor(k, r);
   if (!v || (!v.exempt && !/[a-z]\.$/.test(v.route)) || /\(Ministry|\.\.|\bthey\b|\btheir\b/.test(v.route)) { bad('verdictFor ' + k + ' / ' + r + ': ' + JSON.stringify(v && v.route)); break; }
 }
-if (V.PASSPORTS.length < 100 || V.RESIDENCES.length !== 21) bad('PASSPORTS or RESIDENCES changed size');
+if (V.PASSPORTS.length < 195 || V.RESIDENCES.length !== 21) bad('PASSPORTS or RESIDENCES changed size');
 for (const q of NOTVISA) { if (V.isVisaQ(q)) bad('card question read as a visa question: ' + q); else ok++; }
 console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);
