@@ -38,6 +38,9 @@ const CASES = [
   ['What documents do I need for a Japan tourist visa from India?', '', /Tourism Visa/i],
   ['Which VFS centre handles Kerala for a Japan visa?', '', /jurisdictions/i],
   ['How long does the Japan visa take at VFS?', '', /Tourism Visa|VFS/i],
+  // email reply, 6 Dec 2026 (Hinglish, translated first): the processing pieces, not "no checked time"
+  ['Thank you, how much time does it take for the visa?', '', /seven to ten|approximately one week|vary significantly/i],
+  ['thanks, how long does it take for a visa?', '', /seven to ten|approximately one week|vary significantly/i],
   ['What is the Japan visa fee for Indians?', '', /Embassy of Japan in India|Tourism Visa/i],
   ['I am visiting my sister in Tokyo, which visa documents do I need?', '', /Visiting Relatives/i],
   ['I am a student in India, can I get a Japan tourist visa?', '', /university students/i],

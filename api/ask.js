@@ -176,6 +176,9 @@ function search(q, n, topicWords, chat) {
   const qs = [...new Set(base.concat(...base.map(w => (cityPass && w === 'pass') ? [] : (ALIAS[w] || [])), careCost, itin, budget).map(stem))];
   if (/\bstop\b.*\bon the way\b|\bbreak (the|my|our) (trip|journey)/.test(qLow)) qs.push(stem('break'), stem('journey'));   // a stop on the way = breaking the journey (30 Nov 2026)
   if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));
+  // how long a visa takes (email reply, 6 Dec 2026: "visa ke liye kitna time lagta hai?" got "no checked processing time"
+  // although VFS, the Embassy and MOFA each say something): bring in the processing pieces
+  if (/\bvisa|evisa/.test(qLow) && /how long|how much time|how many days|processing|time (does|will) it take|take(s)? (time|long)|\bwait/.test(qLow)) qs.push(stem('processing'), stem('working'), stem('week'));
   if (/\bvisas?\b|visa-free/.test(qLow) && isVisaQ(qLow)) {   // not a Visa card question (6 Dec 2026, B114)
    // 6 Dec 2026 (D66): readers say "Americans" or "without a visa"; MOFA says "Exemption of Visa"; family visits are VFS's "Visiting Relatives"
     if (/need|without|free|countries|nationals?|citizens?|passports?|\b[a-z]+(?:ans|ese|ish|is|ers)\b/.test(qLow) && !/document|fee|cost|how long|photo|form|multiple/.test(qLow)) qs.push(stem('exemption'), stem('exempted'));
