@@ -121,6 +121,7 @@ const TR = {
   'Brauche ich ein Visum für Japan als Inder, wohnhaft in Dubai?': ['German', 'Do I need a visa for Japan as an Indian living in Dubai?', true],
   'soy mexicano': ['Spanish', 'I am Mexican', true],
   '¿Puedo pagar con Visa en Japón?': ['Spanish', 'Can I pay with Visa in Japan?', false],
+  '¿Necesito visa para Tailandia con pasaporte indio?': ['Spanish', 'Do I need a visa for Thailand with an Indian passport?', true],
 };
 let prompt = '', aiDown = false;
 const realFetch = globalThis.fetch;
@@ -150,5 +151,29 @@ const down = await ask('necesito visa para japon con pasaporte mexicano');
 if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa needed\.\*\* Mexico/.test(down.answer)) ok++; else bad('AI down, Spanish: ' + (down && down.answer));
 globalThis.fetch = realFetch;
 
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+// 6. a visa for another country (6 Dec 2026): Packy checks Japan only, never Japan's verdict for another country
+const DEST = [
+  ['Do US citizens need a visa for Vietnam?', 'Viet Nam'], ['Do Indians need a visa for Thailand?', 'Thailand'], ['Do I need a visa for Korea?', 'the Republic of Korea'],
+  ['Thailand visa for Indians', 'Thailand'], ['Do I need a UK visa?', 'the United Kingdom'], ['Schengen visa for Indians', 'the Schengen area'],
+  ['Do I need a transit visa in China on the way to Japan?', 'China'], ['Indian passport, do I need a visa for South Korea after Japan?', 'the Republic of Korea'],
+  ['Do Indians need a visa for Japan?', ''], ['Japan visa for Indians', ''], ['Can I apply for the Japan visa in Dubai?', ''], ['Canadian visa for Japan?', ''],
+  ['UK passport visa Japan', ''], ['I live in Singapore, Indian passport, visa for Japan', ''], ['Do Thai people need a visa for Japan?', ''],
+  ['Do I need a visa for Japan if I transit through Korea?', ''], ['Do Indians with a US visa need a Japan visa?', ''],
+];
+for (const [q, want] of DEST) { const got = V.otherDest(q); if (got === want) ok++; else bad('other country: ' + q + ' read ' + JSON.stringify(got) + ' want ' + JSON.stringify(want)); }
+globalThis.fetch = async (url, o) => {
+  const t = JSON.parse(o.body).contents[0].parts[0].text;
+  if (t.startsWith('Translate')) { const [language, english, entry_visa] = TR[t.split('MESSAGE: ')[1]]; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ language, english, entry_visa }) }] } }] }) }; }
+  prompt = t; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) };
+};
+aiDown = false;
+const d1 = await ask('Do US citizens need a visa for Vietnam?');
+if (d1 && /only check \*\*Japan's\*\*.*Viet Nam/s.test(d1.answer) && !/No visa needed/.test(d1.answer) && !prompt) ok++; else bad('other country, English: ' + (d1 && d1.answer));
+const d2 = await ask('Indian passport, do I need a visa for South Korea after Japan?');
+if (d2 && /You need a visa\.[\s\S]*For the Republic of Korea, I can only check Japan/.test(d2.answer)) ok++; else bad('Japan and another country: ' + (d2 && d2.answer));
+const d3 = await ask('¿Necesito visa para Tailandia con pasaporte indio?');
+if (d3 && /OTHER COUNTRY: .*Thailand/.test(prompt) && !/NOTE 1|Passport: India/.test(prompt) && /ANSWER LANGUAGE: Spanish/.test(prompt)) ok++; else bad('other country, Spanish: ' + prompt.slice(0, 300));
+globalThis.fetch = realFetch;
+
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);

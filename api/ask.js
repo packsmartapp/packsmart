@@ -6,7 +6,7 @@
 // a daily cap per instance. Questions are logged without personal data, so the owner can see what travellers ask.
 import JAPAN_KB from './_japan_kb.js';
 import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
-import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, looksEnglish, isForeignVisaQ } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
+import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, looksEnglish, isForeignVisaQ, otherDest, otherDestAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
 // knowledge pack exists (built like tools/w74_japan_ask_kb.py) and its pages load /packy.js with data-country.
@@ -643,15 +643,22 @@ export default async function handler(req, res) {
   const notes = search(qv, 9, TOPIC_WORDS[topic] || [], [prev].concat(ctx.map(x => x.q)).join(' '));
   // the visa check (D66): a visa question, or the answer to Packy's "which passport?" ("Indian, living in Dubai")
   const vp = visaParse(qv);
-  const visa = isVisaQ(qv) || (lang && vsuffix && !earlierVisa) ? visaCheck(qv + vsuffix + ' . ' + earlierVisa)
+  let visa = isVisaQ(qv) || (lang && vsuffix && !earlierVisa) ? visaCheck(qv + vsuffix + ' . ' + earlierVisa)
     : (earlierVisa && (vp.nat || vp.res) && qv.length < 160 ? visaCheck(qv + ' . ' + earlierVisa + vsuffix) : '');
+  // a visa for another country (6 Dec 2026): Packy checks Japan only and never gives Japan's verdict for it
+  const dest = visa ? otherDest(qv) : '';
+  const destOnly = dest && !/japan/i.test(qv);
+  if (destOnly) visa = `OTHER COUNTRY: the traveller asks about a visa for ${dest}, not Japan. You check Japan's visa rules only: say so kindly in one sentence, say to check ${dest}'s official immigration or government visa website, or its embassy or consulate, and state no rule for ${dest}. Then offer to check Japan if Japan is on the trip (their passport and where they live). Nothing else.`;
+  else if (dest) visa += `\nThe traveller also mentions ${dest}: add one sentence that you can only check Japan, and that for ${dest} they should check its own official visa website.`;
   const guide = guideFor(q + ' ' + prev, topic);
   const log = { ev: 'ask_' + country, topic, q: redact(q), pieces: notes.length, guide: guide[0], visa: visa ? 1 : 0, lang: lang || undefined };
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
 
   // 6 Dec 2026 (D66): a plain "do I need a visa?" gets the verdict in fixed words from api/_visa.js, no AI in between
   const vtext = visa ? qv + ' . ' + earlierVisa + vsuffix : '';
-  const direct = visa && !lang ? visaAnswer(vtext) : null;   // in another language the AI writes the verdict in the reader's words
+  let direct = visa && !lang && !destOnly ? visaAnswer(vtext) : null;
+  if (destOnly && !lang) direct = { text: otherDestAnswer(dest), next: ['Do I need a visa for Japan?', 'What should I pack for Japan?'] };
+  else if (direct && dest) direct.text = direct.text.replace(/\n\nRules can change/, `\n\nFor ${dest}, I can only check Japan: please check its own official visa website.\n\nRules can change`);   // in another language the AI writes the verdict in the reader's words
   if (direct) {
     console.log(JSON.stringify({ ...log, answered: 'visa_direct' }));
     return res.status(200).json({ ok: true, answer: direct.text, next: direct.next, offer: null, fact: null, guide: { title: guide[0], url: guide[1] } });
@@ -661,17 +668,17 @@ export default async function handler(req, res) {
     console.log(JSON.stringify({ ...log, answered: 'fallback', why: String(why || '').slice(0, 120) }));
     // a specific visa question (documents, fees, times): the best visa note, with the verdict first when the passport is known
     const note = noteFallback(notes, qv + ' ' + (visa ? 'visa' : ''));
-    const v = visa ? visaAnswer(vtext, true) : null;
-    const text = visa ? (lang ? 'Sorry, I can only answer in English right now.\n\n' : '') + (visaParse(vtext).nat && v ? v.text.split('\n\nRules can change')[0] + '\n\n' : '') + (note || (v ? v.text : ''))
+    const v = destOnly ? { text: otherDestAnswer(dest), next: [] } : visa ? visaAnswer(vtext, true) : null;
+    const text = visa ? (lang ? 'Sorry, I can only answer in English right now.\n\n' : '') + (destOnly ? v.text : (visaParse(vtext).nat && v ? v.text.split('\n\nRules can change')[0] + '\n\n' : '') + (note || (v ? v.text : '')))
       : (note || `Packy is taking a short break and can't write an answer right now. Please ask again in a little while. Meanwhile, our ${guide[0]} has checked answers to most trip questions.`);
     return res.status(200).json({ ok: true, answer: text, next: visa && v ? v.next : [], offer: visa ? null : offerFor(q, prev, topic), fact: null, guide: { title: guide[0], url: guide[1] }, fallback: true });
   };
 
   if (!API_KEY) return fallback('no key');
-  const notesText = (visa ? visa + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
+  const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}` : '') }] }],
+    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet and tip, including the "rules can change" and "a visa does not guarantee entry" lines, and the NEXT suggestions. No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
   };
   try {

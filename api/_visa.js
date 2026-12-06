@@ -189,6 +189,42 @@ const MONEYQ = /\b(?:pay|paying|payment|card|cards|atm|atms|cash|withdraw\w*|acc
 const ENTRYQ = /\b(?:need|apply|applying|application|passport|embassy|consulate|vfs|e-?visa|entry|enter|exempt\w*|holders?)\b/i;
 export function isVisaQ(text) { return VISAQ.test(text) && !NOT_VISA.test(text) && !(MONEYQ.test(text) && !ENTRYQ.test(text)); }
 
+// A visa for another country (6 Dec 2026): Packy checks Japan only. "Do US citizens need a visa for Vietnam?" had got
+// Japan's verdict for Americans. Returns the other country's name, or '' when the question is about Japan.
+const DEST_EXTRA = { schengen: [/schengen/i, 'the Schengen area'], europe: [/(?:^|[^a-z])(?:europe|european union|\beu\b)(?![a-z])/i, 'Europe'] };
+const DEST_CUE = /(?:transit(?:ing)?(?: visa)?|visas?|e-?visas?|visa[- ]free|enter|entry|visit|visiting|travel(?:l?ing)? to|go(?:ing)? to|fly(?:ing)? to|trip to)\s+(for|to|into|through|via|in|at)\s+(?:the\s+)?([a-z .'-]{2,40})/gi;
+const dcut = x => ' ' + x.split(/\b(?:after|before|then|from|while|on|with|for|and|or|but|if|as|when|by|during|next|this|in)\b|[,.?!;]/)[0] + ' ';
+const DEMONYM = /(?:ians?|ans|ese|ish|ers|is)$/;   // "visa for Indians" is about the traveller, not where they go
+function countryIn(head) {
+  const k = findIn(head, RX)[0];
+  if (!k) return '';
+  const tok = head.match(RX[k])[0].replace(/[^a-z .'-]/g, '').trim();
+  return DEMONYM.test(tok) && !/^(?:maldives|bahamas|philippines|comoros|seychelles)$/.test(tok) ? '' : k;
+}
+const theName = n => /^(?:the |The )/.test(n) || !/^(?:United|Republic|Netherlands|Bahamas|Dominican Republic|Czech)/.test(n) ? n : 'the ' + n;
+export function otherDest(text) {
+  const s = ' ' + String(text || '').toLowerCase().replace(/[’']/g, "'") + ' ';
+  for (const [, [rx, name]] of Object.entries(DEST_EXTRA)) if (rx.test(s)) return name;
+  for (const m of s.matchAll(DEST_CUE)) {
+    if (/^(?:in|at)$/.test(m[1]) && !/^transit/.test(m[0])) continue;   // "visa in Dubai" is where they apply
+    const head = dcut(m[2]);
+    if (/japan/.test(head)) continue;
+    const k = countryIn(head);
+    if (k) return theName(NAME_OF[k] || k);
+  }
+  // "Thailand visa", "a UK visa": a country noun right before "visa"
+  for (const m of s.matchAll(/([a-z]+(?: [a-z]+){0,2})\s+(?:tourist |transit |e-?)?visas?(?![a-z])/g)) {
+    if (/japan|passport|citizen|national|resident|holder|living|live/.test(m[1])) continue;
+    const k = countryIn(' ' + m[1].split(/\b(?:a|an|the|need|my|get|for)\b/).pop() + ' ');
+    if (k) return theName(NAME_OF[k] || k);
+  }
+  return '';
+}
+export function otherDestAnswer(name, alsoJapan) {
+  const t = `I can only check **Japan's** visa rules, so I can't tell you about ${name}. For ${name}, please check its official immigration or government visa website, or its embassy or consulate where you live, before you book.`;
+  return alsoJapan ? t : t + '\n\nIf Japan is on your trip too, tell me your passport and where you live, and I\'ll check Japan for you.';
+}
+
 // Visa questions in other languages (6 Dec 2026, B114). Packy has the AI translate such a question into English first
 // (api/ask.js), then the English check above decides the verdict, and the AI writes it in the reader's language.
 // These words only decide whether to translate; the verdict never comes from them.
