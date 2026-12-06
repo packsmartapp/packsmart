@@ -41,6 +41,13 @@ export function contextFrom(inReplyTo, references) {
 // What the reply is about, as a "previous question" for Packy (follow-ups like "where do I get further information?")
 const PAGE_TOPIC = [[/narita/, 'narita'], [/haneda/, 'haneda'], [/kansai-airport|kix/, 'kix'], [/new-chitose/, 'new-chitose'], [/sapporo|otaru|hakodate|snow-festival/, 'sapporo'],
   [/shinjuku/, 'shinjuku'], [/shibuya/, 'shibuya'], [/ueno|asakusa/, 'ueno'], [/tokyo/, 'tokyo'], [/kyoto|nara|inari/, 'kyoto'], [/osaka/, 'osaka']];
+// What a Packy chat was about, as one word for the chat email's Message-ID (never the question itself): its last question
+export function chatTopic(items) {
+  const q = String((items && items.length && items[items.length - 1].q) || '').toLowerCase();
+  if (/\bvisa|passport|evisa|immigration|visa-free|entry (rules|requirements)/.test(q)) return 'visa';
+  for (const [re, t] of PAGE_TOPIC) if (re.test(q)) return t;
+  return '';
+}
 export function askContext(c, names) {
   const out = { topic: '', prev: '', about: 'your email from PackSmart' };
   if (!c) return out;
@@ -55,9 +62,13 @@ export function askContext(c, names) {
   } else if (c.k === 'winter') { out.prev = 'About my winter packing list for Japan.'; out.about = 'your winter packing list';
   } else if (c.k === 'words') { out.prev = 'About Japanese words for travellers.'; out.about = 'your Japanese words';
   } else if (c.k === 'chat' || c.k === 'reply') {
-    for (const [re, t] of PAGE_TOPIC) if (re.test(c.p || '') || re.test(c.t || '')) { out.topic = t; break; }
-    if (c.t) out.topic = c.t;
-    out.about = 'your Packy chat';
+    if (c.t === 'visa') {
+      out.prev = 'Do I need a visa for Japan?'; out.about = 'your Packy chat about a Japan visa';
+    } else {
+      for (const [re, t] of PAGE_TOPIC) if (re.test(c.p || '') || re.test(c.t || '')) { out.topic = t; break; }
+      if (c.t) out.topic = c.t;
+      out.about = 'your Packy chat';
+    }
   }
   return out;
 }
@@ -96,14 +107,17 @@ export function newText(text) {
   while (keep.length && !keep[0]) keep.shift();
   if (keep.length > 1 && /^(hi|hello|hey|dear|namaste|hola|bonjour|hallo|ciao|olá|ola)\b[^.?!]{0,30}[,!]?$/i.test(keep[0])) keep.shift();
   while (keep.length && !keep[keep.length - 1]) keep.pop();
+  const OFF = /\s*\b(thanks?( a lot| so much)?( and| &)?( (best|kind|warm))? regards|best regards|kind regards|warm regards|regards|many thanks|thanks? (you|u)( so much)?|thanks|thx|cheers)[,.! ]*$/i;
+  if (keep.length && /[?.!]\s/.test(keep[keep.length - 1]) && OFF.test(keep[keep.length - 1])) keep[keep.length - 1] = keep[keep.length - 1].replace(OFF, '').trim();
   for (let n = 0; n < 3 && keep.length > 1; n++) {
     const last = keep[keep.length - 1];
-    if (/^(thanks?( you)?|thank you( so much)?|cheers|regards|best( regards)?|kind regards|warm regards|many thanks|thx|ty|br|dhanyavaad|gracias|merci|danke)[,.! ]*$/i.test(last)
+    if (/^(thanks?( you)?|thank you( so much)?|thanks?( and| &) (best |kind |warm )?regards|cheers|regards|best( regards)?|kind regards|warm regards|many thanks|thx|ty|br|dhanyavaad|gracias|merci|danke)[,.! ]*$/i.test(last)
       || (/^[A-Z][\w.'-]*( [A-Z][\w.'-]*){0,2}$/.test(last) && keep.length > 1 && /^(thanks?|thank you|cheers|regards|best|kind regards|warm regards|many thanks)\b/i.test(keep[keep.length - 2] || ''))) keep.pop();
     else if (/^[A-Z][\w.'-]*( [A-Z][\w.'-]*){0,2}$/.test(last) && keep.length > 1 && !/[?.!]$/.test(last) && keep[keep.length - 2] === '') keep.pop();
     else break;
     while (keep.length && !keep[keep.length - 1]) keep.pop();
   }
+  if (keep.length && /[?.!]\s/.test(keep[keep.length - 1]) && OFF.test(keep[keep.length - 1])) keep[keep.length - 1] = keep[keep.length - 1].replace(OFF, '').trim();
   return keep.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 

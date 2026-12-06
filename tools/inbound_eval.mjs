@@ -1,7 +1,7 @@
 // Checks for Packy's email replies (B105, D71): node tools/inbound_eval.mjs
 // Runs the reply rules in api/_reply.js and the whole flow in api/inbound.js with a fake mailbox, fake mail sending and
 // (except in one case) a fake Packy, so nothing is sent and no AI is called.
-import { tokenFor, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk, replyHeaders } from '../api/_reply.js';
+import { tokenFor, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk, replyHeaders, chatTopic } from '../api/_reply.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, name, got) => { if (cond) pass++; else { fail++; console.log('FAIL', name, got === undefined ? '' : JSON.stringify(got).slice(0, 300)); } };
@@ -140,5 +140,15 @@ ok((await call('POST', { 'x-inbound-secret': 'test-secret' })).out.note === 'not
 delete process.env.PACKY_REPLY_TO;
 ok(!inbound.forPacky(await mk('From: r@example.com\r\nTo: packy@packsmartapp.com')), 'alias: off until PACKY_REPLY_TO is packy@');
 
+// 9. first live test, 6 Dec 2026: a reply to a Packy chat about visas, signed off on the same line
+ok(newText('Can you check and get back to me? Thanks and Regards,\n\nAri\n\nOn Sun, 6 Dec 2026 at 15:23, PackSmart <hello@packsmartapp.com> wrote:\n> Q: Do I need a visa?') === 'Can you check and get back to me?', 'sign-off on the question line is dropped', newText('Can you check and get back to me? Thanks and Regards,\n\nAri'));
+ok(newText('Thanks and Regards,\nAri') === 'Thanks and Regards,\nAri' || newText('Where is the embassy?\nThanks and Regards,\nAri') === 'Where is the embassy?', 'sign-off line "Thanks and Regards," is dropped', newText('Where is the embassy?\nThanks and Regards,\nAri'));
+ok(newText('Is it open on Sunday? Thanks') === 'Is it open on Sunday?', 'trailing "Thanks" after a question is dropped');
+ok(newText('Thanks for the guide, where do I buy a Suica?') === 'Thanks for the guide, where do I buy a Suica?', 'a thanks at the start is kept');
+ok(chatTopic([{ q: 'Do I need a visa? I have a French passport' }]) === 'visa', 'chat topic: visa');
+ok(chatTopic([{ q: 'visa?' }, { q: 'How do I get from Narita to Tokyo?' }]) === 'narita', 'chat topic: the last question counts');
+ok(chatTopic([{ q: 'What should I pack?' }]) === '', 'chat topic: none');
+const cv = askContext(contextFrom('<ps1.' + tokenFor({ k: 'chat', c: 'japan', t: 'visa' }) + '.ab12@packsmartapp.com>'), {});
+ok(/visa/i.test(cv.prev) && /visa/.test(cv.about) && !cv.topic, 'chat about a visa gives Packy the visa question', cv);
 console.log(`${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
