@@ -296,16 +296,68 @@ Multiple 5 - Short Term Business Visa for Business Purpose for Indian Nationals;
 for Intellectual Figure (Indian Nationals); Multiple 7 - Spouse or Children of Individual who has Employment Visa in
 Japan. (The pages behind each choice not read yet.)
 
+## VFS Global: Japan in India, "Tourism Visa" (overview, fees, documents, photo, processing)
+
+Source: VFS Global's Japan visa site for India, "Visa Types" > "Tourism Visa", tabs Overview, Visa Fees, Documents
+Required (a VFS PDF), Photo Specifications and Processing Time; owner's screenshots, read 6 Dec 2026. The fees tab
+names New Delhi and the drop-off offices of the Delhi district, so it may be the Delhi district's page; whether other
+districts' fee notes differ is not read.
+
+- Overview: "This visa allows people to visit Japan for a holiday or recreation for a stay up to 90 days."
+- Fees: "You must pay the applicable Visa fee and Service charge when submitting your application. The Visa fees are
+  determined based on your Nationality and Type of Entry to Japan." "Visa Fees (Effective 01 July 2026)":
+  Indian, single entry INR 500, multiple entry INR 500; Other Nationals, single INR 8650, multiple INR 17350.
+- "Visa Fee is refunded only if the visa is not approved by the Embassy."
+- "There is a service charge of INR 800 (inclusive of all taxes) levied per application over and above the visa fees."
+  "Service charge will be levied on applicants exempted from paying visa fees."
+- "The courier return service charges (Optional) are INR 550 (inclusive of taxes) per application."
+- "All charges (Visa Fee, Service charges and other optional charges) are to be paid in cash and card only in INR in
+  New Delhi."
+- Gurugram, Chandigarh and Lucknow drop-off offices (heading also names Guwahati): the visa fee, service charge and
+  courier charge are paid "by way of separate Demand Drafts in favour of 'VFS Global Services Pvt. Ltd.'", one
+  set per applicant: DD 1 visa fee, DD 2 service charge INR 800 ("non-refundable"), DD 3 optional return courier
+  INR 550 ("non-refundable"). Bhutan office: the same three drafts, courier INR 2650.
+- Documents Required, VFS PDF "DOCUMENTS REQUIRED / TEMPORARY VISITOR VISA FOR TOURISM WITHOUT GUARANTOR":
+  "Important - All photocopies should be on A4 size only".
+  1. "A valid Passport (with more than two blank pages). Please submit your old passports also, if any."
+  2. "Photocopy of the Bio Data Page of the Current Passport (First and Last Page)"
+  3. "A completely filled and signed Visa Application Form."
+  4. "One photograph taken within the last 6 months. (The photograph should be passport size with white background and
+     printed on good quality paper)"
+  5. "Covering letter stating the purpose of visit"
+  6. "Document to show the flight/cruise schedule to/from Japan"
+  7. "Itinerary in Japan (including hotel information, contact information while in Japan)"
+  8. "Income Tax Return last 3 years (if not available, bank statement of last 6 months & a letter for not providing
+     Income Tax Return)"
+  9. "If the applicant is Student / Dependent: a. Consent from the parents / spouse; b. Income Tax Return last 3 years
+     of parents/spouse (if not available, bank statement of last 6 months & a letter for not providing Income Tax
+     Return)"
+  10. "Proof of Relationship, in case the applicant is accompanied by any dependent (i.e. Passport copy, Marriage
+      Certificate, Birth Certificate)"
+  Note: "The above is a guide to the documents you should provide with your visa application. Japan Embassy may request
+  you for an interview / additional documentation depending on your personal circumstances." "Documents submitted will
+  not be returned (except for the passport)."
+- Photo Specifications: "Please submit one photograph along with your visa application. The photograph must be: Not more
+  than 6 months old; Photo size is passport size (45mm x 35mm); Face visibility should be 70% - 80%; Colored, with plain
+  white background; Taken looking straight forward and face seen clearly; On a good quality paper".
+- Processing Time: "Due to a high number of Japan travellers, processing times may increase or decrease at the
+  discretion of the Japan Embassy, New Delhi. Travelers are requested to plan their travel well in advance to avoid last
+  minute rush and requests. Applicants can typically apply within 90 days before their intended date of entry."
+  "Applicant must ensure that that their proposed travel should have a minimum gap of seven to ten working days between
+  the date of applying and proposed date of travel." "VFS Global is involved only in the non-judgmental task of visa
+  application processing and does not play any role in the decision making process, as this is entirely the
+  prerogative of the Japan Embassy, New Delhi."
+
 ## Not verified (do not state)
 
 - How the eVISA works at VFS in India step by step (what you hand in, how the visa issuance notice reaches you): the
-  Embassy's "HERE" eVISA page and VFS's Japan pages.
-- "At least 5 working days" (in our from-India guide): not on the Embassy's page (it says times "can vary
-  significantly") nor MOFA's ("approximately one week ... provided that all necessary requirements are met"). Probably
-  VFS; until read, use the Embassy's and MOFA's words.
-- The VFS service fee amount, VFS centre list and hours, passport collection or courier.
-- The tourism documents list for Indian applicants (employed, self-employed, students, sponsored trips), and the
-  student relaxation (2017) page. (The multiple visa procedures (2019) are read above.)
-- Whether any document list asks for travel insurance (MOFA, the Embassy and JNTO only recommend it): never present
-  insurance as a visa requirement.
+  Embassy's "HERE" eVISA page and VFS's "E-Visa" tab.
+- "At least 5 working days" (in our from-India guide until fixed): on no official page. Use VFS's "minimum gap of seven
+  to ten working days between the date of applying and proposed date of travel", the Embassy's "can vary
+  significantly" and MOFA's "approximately one week".
+- Whether the fee notes (cash and card in New Delhi, demand drafts at drop-off offices) are the same in the Mumbai,
+  Kolkata, Chennai and Bengaluru districts; the centres' addresses and hours; passport collection.
+- The documents lists "with guarantor", for visiting relatives or friends, and for students and graduates.
+- Whether any document list asks for travel insurance (none of the lists read does; MOFA, the Embassy and JNTO only
+  recommend it): never present insurance as a visa requirement.
 - The Immigration Services Agency's site only offers machine translation; nothing to cite from it so far.
