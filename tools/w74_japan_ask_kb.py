@@ -20,7 +20,7 @@ import glob, json, os, re, sys
 ROOT = os.getcwd()
 NOTES = sorted(glob.glob(os.path.join(ROOT, "docs", "research", "*-sources.md")))
 OUT = os.path.join(ROOT, "api", "_japan_kb.js")
-SKIP_HEAD = re.compile(r"photo|gap|blocked|pakutaso|how the timetable facts were read", re.I)
+SKIP_HEAD = re.compile(r"photo|gap|blocked|pakutaso|how the timetable facts were read|not verified", re.I)
 SKIP_LINE = re.compile(r"confirm before quoting|\bowner\b|TODO|PAKUTASO|sips|sandbox|proxy|curl|Playwright", re.I)
 LOCAL_FILE = re.compile(r"\s*\[[^\]\n]*\.(?:html|pdf|json|png|jpe?g|webp)[^\]\n]*\]")
 URL = re.compile(r"https?://[^\s)\]>\"'`,]+")

@@ -488,26 +488,6 @@ export default [
 "u": []
 },
 {
-"t": "asakusa > Asakusa and Senso-ji: official sources > Not verified / open",
-"x": "Ueno and Kanda, last trains, any New Year's Eve 2026/27 service. Not read.\n- **Toei Subway** (kotsu.metro.tokyo.jp) is behind a bot check (Imperva) and returned nothing, also through WebFetch:\n  the Asakusa station page, its coin-locker page, through-train examples to Haneda and Narita with minutes, last trains,\n  New Year's Eve 2026/27. Not read.\n- **Tobu**: the Asakusa station page (railway.tobu.co.jp) did not load; tobu.co.jp station URLs gave 404. Exits, lifts,\n  lockers and New Year's Eve trains not read.\n- Last trains from Asakusa to Tokyo, Shinjuku and Shibuya: not read on any official page.\n- New Year's Eve 2026/27 extra trains on Tokyo Metro, Toei and Tobu: no official notice read (JR East's outline is in\n  `new-year-sources.md`).",
-"u": []
-},
-{
-"t": "asakusa > Asakusa and Senso-ji: official sources > Not verified / open",
-"x": "- Senso-ji's New Year 2026/27 hours, any crowd-control, one-way or entry-limit measures for hatsumode: not on the\n  temple's site on 5 Dec 2026. Re-check late December.\n- Setsubun 2027 at Senso-ji: date and times not announced (GO TOKYO's page is 2026's: about 11:30 and 13:30 parades,\n  bean-throwing about 16:00).\n- Photography rules inside the Main Hall: no rule found on senso-ji.jp (Japanese or English). Do not state one.\n- Incense-burner (jokoro) instructions: not on the temple's pages read; general manners only (`etiquette-sources.md`).\n- Omikuji fee: not read.\n- Nakamise shops' opening hours: no official hours. The association's site (asakusa-nakamise.jp) is old (© 2008) and\n  gives none; JNTO says the shops \"close around 5 p.m.\" (a general statement). No Nakamise rule on eating while walking\n  found.",
-"u": []
-},
-{
-"t": "asakusa > Asakusa and Senso-ji: official sources > Not verified / open",
-"x": "- Rickshaws: no Taito City ordinance or rule on rickshaws or street touts found on city.taito.lg.jp or TAITO おでかけナビ.\n  Do not write about rules for them.\n- Hoppy-dori: no official page read. Leave out or describe only from the map.\n- Coin lockers and luggage storage in Asakusa: none read on an official page (the Tourist Information Center's service\n  ended 31 Mar 2026).\n- Walking time from Senso-ji to TOKYO SKYTREE, and Ueno to Asakusa minutes: not on an official page read.\n- Tokyo Mizube Line daily timetable (script calendar) and child fares; Tokyo Cruise round-cruise fares and the days\n  those round cruises run: not read.\n- Hanayashiki's closing days (image calendar) and winter hours: not read; say \"10:00-18:00, varies; check the calendar\".\n- Plum blossoms in Asakusa this winter: nothing official read.",
-"u": []
-},
-{
-"t": "asakusa > Asakusa and Senso-ji: official sources > Not verified / open",
-"x": "- Sanja Matsuri 2027: the shrine's schedule (14-16 May) disagrees with its own calendar wording (\"third Friday to\n  Sunday\", which would be 21-23 May 2027); the schedule page is explicit for 令和9年. Re-check in spring.\n- The Taito City manners campaign page for 2026 (city.taito.lg.jp/bunka_kanko/other/campaign2026.html) returned \"page\n  not found\".",
-"u": []
-},
-{
 "t": "beppu > Beppu Hells and Fukuoka to Beppu: sources and facts (research for the \"Beppu Hells and Fukuoka to Beppu\" article)",
 "x": "Started 30 Nov 2026. Facts come from the Beppu Jigoku association's own site (別府地獄組合, beppu-jigoku.com), Kamenoi\nBus (亀の井バス, the Beppu city bus operator), Oita Kotsu (大分交通, the Oita Airport bus operator), JR Kyushu (its\nstation timetable site jrkyushu-timetable.jp, and www.jrkyushu.co.jp, which answered on 30 Nov 2026 although the\nFukuoka note found it blocked), the Japan Rail Pass site of the JR Group, Beppu City (city.beppu.oita.jp) and Beppu\nCity's official tourism site \"Beppu Tabi\" (beppu-tourism.com, run by the city's tourism section). Japanese pages are\ntranslated faithfully and marked \"(translated)\". Where two official sources disagree, both are given. This note restates\nand extends the \"Next phase: Beppu\" section of `fukuoka-sources.md`; the Hakata Shinkansen times are there and are not\nrepeated. Everything was read on 30 Nov 2026.",
 "u": []
@@ -996,16 +976,6 @@ export default [
 {
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Prices (Packy only)",
 "x": "- Shinjuku Gyoen admission: adults 500 yen; 65+ and students 250 yen; junior-high and under free (admission page, read 5 Dec 2026).\n- Daigoji spring season (20 March to the third Sunday of April): three sites (Sanboin, Garan, Reihokan) adults 1,800 yen, junior/senior high 1,300; one site adults 800, 600; normal season three sites 1,500, one site 600 (daigoji.or.jp, read 5 Dec 2026).\n- Osaka Castle Nishinomaru Garden night viewing 2026: 350 yen (high school and over), a limited-period special fee.\n- Yoshino 2026 temporary bus Yoshino Station – Naka-senbon Park: 500 yen one way (Yoshino Visitors Bureau).\n- Yoshino 2027 coach parking: 19,800 yen a day on peak days, 13,200 yen on other days (for tours only).",
-"u": []
-},
-{
-"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Not verified / open",
-"x": "- Every 2027 date except Hirosaki (16 April-5 May 2027) and Yoshino's coach parking period (20 March-10 May 2027): Ueno and Sumida festivals, Chidorigafuchi light-up, Maruyama light-up, Nishinomaru night viewing, the Mint's Torinuke, Expo park, Yoshino light-up, Hakodate fire areas, Matsumae festival, Chureito measures, Shinjuku Gyoen booking days.\n- JNTO's 2027 forecast release date (the page shows no date).\n- Ueno Park's exact 2027 party areas, lantern hours and any alcohol rule.\n- Shinjuku Gyoen bag checks in sakura season.\n- Meguro: the river's tree count and length; a named-bridge photo ban (seen only in a search summary).\n- Chidorigafuchi boat fares (search summary only) and the number of trees.\n- Japan Mint: whether entry is free (not stated on the pages read).\n- Expo '70 park: tree count, light-up and fees (only search-result excerpts).",
-"u": []
-},
-{
-"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Not verified / open",
-"x": "- Osaka Castle Park's general hanami rules (sheets, alcohol, rubbish).\n- Arashiyama: tree numbers, light-up; other Kyoto night viewings (Nijo Castle etc.) not read.\n- Hirosaki: paid-area fees, access from Hirosaki Station, alcohol and sheet rules.\n- Goryokaku tree count on a Japanese official page; Matsumae tree count.\n- Nara Park tree count; Yoshino tree count (\"一目千本\" figures not read).\n- Days from first to full bloom: our arithmetic from JMA normals, not a JMA statement.\n- Railway crowd notices for sakura season (JR, Keihan, Kintetsu, Fujikyu): none found.",
 "u": []
 },
 {
@@ -3760,21 +3730,6 @@ export default [
 "u": []
 },
 {
-"t": "fushimi arashiyama > Fushimi Inari and Arashiyama in one day: verified facts and sources > Not verified / open",
-"x": "- Fushimi Inari: no official time or distance to Okusha, Yotsutsuji or Ichinomine; only \"round the mountain 4 km, about\n  2 hours\" (Kyoto Kanko Navi). No official statement on lighting of the mountain path at night, toilets on the mountain,\n  coin lockers at the shrine, tripods, or barrier-free routes. The 2027 Hatsuuma date is not stated (the shrine says it\n  changes yearly); New Year 2026/27 hours not yet posted (the table is for 2026).\n- JR Inari and JR Saga-Arashiyama station facilities (lockers, lifts, toilets): JR Odekake station pages not found for\n  these two stations. Whether the Sagano Line limited expresses stop at Saga-Arashiyama: not checked.",
-"u": []
-},
-{
-"t": "fushimi arashiyama > Fushimi Inari and Arashiyama in one day: verified facts and sources > Not verified / open",
-"x": "- Keihan, Hankyu and Randen through times for Fushimi Inari to Arashiyama without JR: not checked; Hankyu connections at\n  Katsura for the last trains: not checked. Keihan's \"limited express does not stop\" comes from its station page; its\n  timetable was not read.\n  timetable page shows no revision date. Kimono Forest lighting hours and the foot bath's hours are not stated.\n- Okochi Sanso (okochisanso.com, no connection), Hogon-in (503 / no connection) and Gio-ji (503): no hours or fees read;\n  no Kyoto Kanko Navi page found for them in this session.\n- Hozugawa River Boat: the winter timetable for 14-28 Dec 2026 is not printed (the page lists 10 Mar to 13 Dec 2026 and\n  5 Jan to 9 Mar 2027); the fare page says winter boats run from the second Monday of December.",
-"u": []
-},
-{
-"t": "fushimi arashiyama > Fushimi Inari and Arashiyama in one day: verified facts and sources > Not verified / open",
-"x": "- Sagano Romantic Train: the 2026 adult fare (script-loaded table) and the full 2027 Wednesday closure list beyond June\n  were read from the calendar image only as summarised; confirm dates on the operator's calendar before publishing a list.\n- Monkey Park: entry window after buying \"15 minutes\" (Japanese page) vs \"30 minutes\" (older English page).\n- Bamboo Grove: no official hours, fee, lighting or rules page beyond \"don't damage the bamboo\" (`kyoto-sights-sources.md`).\n- The tourism association's crowd forecast data (hourly levels) sits behind a form; no hourly figures were read.\n- Kyoto City Bus tourist express bus operating days were not clearly stated on the pages read.",
-"u": []
-},
-{
 "t": "ginzan > Ginzan Onsen in winter: verified facts and sources",
 "x": "Collected 5 Dec 2026 for the Ginzan Onsen winter article (`/blog/ginzan-onsen-winter`, generator `tools/w145_ginzan_page.py`). Only facts read on official pages that day are listed; each line names its page. Where a page did not say something, the \"Gaps\" list at the end says so, and the article must not fill it in.\n\nFares and prices: the article body may give an official bus fare with its operator and checked date (D64). The shuttle fares below are a fare product of the Ginzan Onsen association (round trip, by time band) and go only in the getting-there table, in `ps-fare` spans, with \"(Ginzan Onsen association, checked 5 December 2026)\". The official bus tour price and taxi fares stay out of the body; the tour's price is for Packy only.",
 "u": []
@@ -4576,31 +4531,6 @@ export default [
 {
 "t": "hakodate > Hakodate in winter and spring: official sources > How much are the ropeway, tram passes, trains and tower? Prices (Packy only; the article body carries no prices)",
 "x": "- Goryokaku Tower: adult ¥1,200, junior high and high school ¥900, primary ¥600 (under school age free). From 1 Apr 2027:\n  adult (18+) ¥1,500, junior high and high school ¥1,130, primary ¥750. Coin lockers small ¥300, large ¥500.\n- Magistrate's Office: adult ¥500, students ¥250 (groups of 20+: ¥400 / ¥200). Old Public Hall: adult ¥300, students ¥150;\n  combined tickets 4 venues ¥840, 3 ¥720, 2 ¥500 (students ¥420 / ¥360 / ¥250).\n- Tropical Botanical Garden: adult ¥300, primary and junior high ¥100 (city page); monkey food ¥100 (はこぶら, 2025 page).\n- Orthodox Church: ¥200 donation (拝観献金). Christmas Fantasy soup ¥700 a cup. Ropeway-area and tower parking: see pages.\n- JR Hokkaido lockers at Hakodate: medium ¥400 or ¥500, large ¥700 or ¥800; Shin-Hakodate-Hokuto small ¥400 or ¥500, large ¥700.\n- Morning Market parking ¥100 per 20 min (60 min free with ¥2,200 spent at member shops).",
-"u": []
-},
-{
-"t": "hakodate > Hakodate in winter and spring: official sources > Not verified / open",
-"x": "data for 5-6 Dec 2026 only; the Tokyo - Shin-Hakodate-Hokuto fare and seat rules (all reserved or not) were not read.\n- **Timetables beyond 5-6 Dec 2026**: JR's pages show only \"today\" and \"tomorrow\". Later December, the year-end and New Year\n  (extra or cancelled trains), January to March and the March 2027 timetable change were not read. Hokuto times and the\n  last trains must say \"checked 5 December 2026\".\n- **Hakodate Liner fare** and its exact number of daily runs: JR's English page says 16 round trips; the 5 Dec timetable\n  listed 17 departures from Hakodate. Fare not on a JR page read.\n- **IC cards on the Shinkansen** between Shin-Aomori and Shin-Hakodate-Hokuto: not read.\n- **Tram weekend and holiday timetable**: only the weekday PDF (10 May 2026) was read. First trams given loosely.",
-"u": []
-},
-{
-"t": "hakodate > Hakodate in winter and spring: official sources > Not verified / open",
-"x": "- **Ropeway 2027**: the statutory inspection closure dates for 2027, the spring 2027 hours (2026 had 10:00-22:00 from 17 Apr),\n  the 2027 night-time car rules on the summit road and the exact reopening of the road (12 Apr 2027 11:00 is \"予定\") are not\n  announced. Snow can close the summit or change hours at short notice.\n- **Route 2 shuttle bus from April 2027** and the summit bus's 2027 season: not announced.\n- **Night tour bus (函館夜景号)** winter flyer: a 20 MB image PDF, not read.\n- **Christmas Fantasy special fireworks**: the event page lists 5 days (including 1 Dec), the news item 4; past 1 Dec, both\n  agree on 19, 20, 24 and 25 Dec.\n- **Winter Lights official site**: its period figures were partly cut in the page text; dates are taken from はこぶら and\n  Goryokaku Tower. The illumination end times say \"予定\" (planned). The \"その他行事\" (round-the-areas events) page was not read.",
-"u": []
-},
-{
-"t": "hakodate > Hakodate in winter and spring: official sources > Not verified / open",
-"x": "- **Hakodate Winter Festival as a separate event**: no longer separate (merged into Winter Lights from 2026/27).\n- **Goryokaku stone-wall repairs**: Goryokaku Tower says the lights move outside the moat because of the works; which paths\n  or areas are closed, and for how long, was not found.\n- **Goryokaku Tower New Year hours** and **Golden Week 2027 hours**: not announced (2026 GW pattern only).\n- **Cherry blossoms 2027 in Hakodate**: no Hakodate City or はこぶら 2027 notice yet (hanami rules, lights, traffic). 箱館五稜郭祭\n  2027 dates not announced.\n- **Monkey hot spring end date**: \"来年のGW頃までの予定\" (planned until around Golden Week); はこぶら's event page still shows the\n  2025 season.\n- **Tourist information centre languages**: not stated on any page read. The centre's hours (9:00-18:00) come from はこぶら.",
-"u": []
-},
-{
-"t": "hakodate > Hakodate in winter and spring: official sources > Not verified / open",
-"x": "- **Teisan shuttle**: IC card acceptance not stated (web tickets and touch payment are); the timetable after 4 Jan 2027 is\n  not published.\n- **Airport bus fares and minutes** differ between the airport's page and Hakodate Bus's page for the same routes; quote the\n  operator.\n- **hakodate-airport.jp** did not connect; the airport's current official site (hokkaido-airports.com) was used.\n- **JNTO's Hakodate page** (japan.travel/en/destinations/hokkaido/hakodate/) returned \"page not found\"; nothing from JNTO used.\n- **NAOJ** has no Hakodate table and its CGI for a custom place was not used; Hakodate sunset times are only the ropeway's\n  daily figure and はこぶら's rounded figures.\n- **Locker PDF date**: JR Hokkaido's locker list carries no date. **JR fare table** `fare/pdf/02.pdf` carries no date; the\n  \"改定\" figures are assumed current because they match JR's ¥19,540 round-trip figure.",
-"u": []
-},
-{
-"t": "hakodate > Hakodate in winter and spring: official sources > Not verified / open",
-"x": "- **Old figures on official pages**: はこぶら features/9 gives older tram fares (¥210, ¥260) and child ropeway one way ¥550;\n  Goryokaku Tower's access page gives a ¥230 tram fare. Use the City Transportation Bureau and the ropeway's own figures.\n- **Morning Market squid fishing pond** (元祖活いか釣堀): season and hours not read.\n- **Lucky Pierrot and Hasegawa Store**: only はこぶら's pages (Hasegawa feature dated 2020); store hours and counts not checked.\n- **Hakodate Bus \"Hakodate Station to the ropeway\" daytime option in December**: route 3 runs from 9:00 to 16:20; whether the\n  loop or shuttle runs on 31 Dec to 3 Jan was not stated (the route 5 shuttle has New Year breaks).",
 "u": []
 },
 {
@@ -5778,21 +5708,6 @@ export default [
 {
 "t": "himeji > Himeji Castle day trip: verified facts and sources > Prices: how much is Himeji Castle? (Packy only; all read 5 Dec 2026)",
 "x": "- JR West passes (prices \"subject to change\"): Kansai WIDE Area Pass 5-day 12,000 yen adult / 6,000 child; Kansai-Hiroshima Area Pass 5-day 17,000 / 8,500; Kansai Mini Pass 3-day 3,000 / 1,500 (does not reach Himeji). JAPAN RAIL PASS prices and NOZOMI MIZUHO Ticket prices: see `japan-itinerary-sources.md`.",
-"u": []
-},
-{
-"t": "himeji > Himeji Castle day trip: verified facts and sources > Not verified / open",
-"x": "- Shinki Bus's own pages (403): the loop bus hours, frequency, current fare and New Year days; bus times and fare from Himeji Station to Otemon-mae and to the Shoshazan Ropeway on weekdays.\n- JR fares Osaka/Kyoto/Sannomiya – Himeji and Shinkansen fares to Himeji; Sanyo Electric Railway fares and its direct limited express timetable.\n- Whether Kyoto/Osaka – Himeji is a single ICOCA area in JR West's own words (the area map was not read).\n- The station castle view deck (\"キャッスルビュー\"): location, hours and access (only named as a photo spot by Himeji City).\n- The tourist information centre's languages and New Year hours; the two different hours given for the Shinki Bus Himeji Station office (8:00–20:00 weekdays vs 8:00–18:00).",
-"u": []
-},
-{
-"t": "himeji > Himeji Castle day trip: verified facts and sources > Not verified / open",
-"x": "- Castle 2027 cherry blossom dates and any 2027 night-time cherry blossom event; whether keep entry is limited in sakura season in 2027 (JNTO only says \"may also be limited\").\n- The castle moat boat (和船): JNTO's page is outdated; no current official page read (third-party pages say the 2026 season ended on 6 December 2026). Do not mention.\n- The free-admission list for 11 December 2026 beyond the castle (\"Himeji Castle and surrounding facilities\"): which facilities, and whether Koko-en is free that day.\n- Whether the scaffolding (July 2026 – July 2027) closes any part of the route or blocks the view from Sannomaru plaza; ask \"check on the day\".\n- Engyoji opening hours (only the seal office 9:00–16:30 is published); how long the hiking trails take from the nearest bus stop during the ropeway closure, and which bus to use for the trails.",
-"u": []
-},
-{
-"t": "himeji > Himeji Castle day trip: verified facts and sources > Not verified / open",
-"x": "- The bureau's 2023 events page for the castle (cherry blossom party, night sakura): 2027 dates not announced.\n- Lost property at JR Himeji Station (JR West page not read).\n- Whether the summer hours (to 18:00) seen on older pages still apply in summer 2027 (current pages say 9:00–17:00 only).",
 "u": []
 },
 {
@@ -9754,6 +9669,221 @@ export default [
 {
 "t": "japan safety > Japan safety and natural hazards for visitors: official sources (for Packy) > Hiking: climbing plans (tozan keikakusho / tozan todoke) (Nagano Prefecture, read 2 Dec 2026)",
 "x": "- Gifu (as stated on Nagano's page, translated): Gifu's ordinance makes climbing notifications compulsory \"in the Northern\n  Alps area, Ontake, Yakedake and Hakusan\"; for the Northern Alps, Ontake and Yakedake, a plan filed with Nagano counts as\n  filed with Gifu; \"※There are penalty (non-penal fine) provisions.\" (Source: Nagano Prefecture, tozanjorei.html above)\n- Mt Fuji season, trails and rules: see `fuji-sources.md`.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources",
+"x": "Ministry of Foreign Affairs (MOFA), the Embassy of Japan in India or VFS Global (all HTTP 403), so every line below",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Visa (general page, dated \"June 24, 2026\")",
+"x": "- Where details live: \"For details, please check the website of the Embassy, Consulate-General, Consular Office (the\n  Diplomatic Missions abroad) of Japan that have jurisdiction over the country/region where the foreigner visiting\n  Japan resides.\"\n- A visa does not guarantee entry: \"A visa is one of the requirements for entering Japan ... and it does not guarantee\n  to enter Japan. Visas are issued at the Embassy, Consulate-General, Consular Office of Japan abroad. They cannot be\n  obtained when you arrive in Japan or while you are staying in Japan. The 'landing permission' is granted by an\n  immigration officer at the port of entry.\"\n- Scam warning (MOFA notice dated July 5, 2017): \"Be aware of fraudulent website, social media, and emails in an\n  attempt to extract payments from visa applicants\".",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Visa (general page, dated \"June 24, 2026\")",
+"x": "- Procedure, in MOFA's order:\n  1. \"Prepare all the required documents.\"\n  2. \"Inviting organization/guarantor must send the required documents to the visa applicant (NOT to the Ministry of\n     Foreign Affairs or the Diplomatic Mission of Japan).\"\n  3. \"Requirements for visa application may vary depending on the local situation/the purpose of your visit.\" Details\n     are on the website of the mission \"where you will submit your application\".\n  4. \"you may apply for a visa at the consular section of the Diplomatic Mission of Japan with jurisdiction over your\n     place of residence, at an accredited agency, the Japan Visa Application Centre, or online, by the method specified\n     by the Diplomatic Mission of Japan where you will submit your application (visa application cannot be made inside\n     Japan.).\"\n  5. \"It takes approximately one week to process the application, provided that all necessary requirements are met.\n     Additional documents may be required on a case-by-case basis. It may take longer than usual ... in case the\n     Diplomatic Mission of Japan deems necessary to consult with the Ministry of Foreign Affairs in Tokyo.\"\n  6. \"The Diplomatic Mission of Japan or the accredited agency will notify the visa applicant of the result.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Visa (general page, dated \"June 24, 2026\")",
+"x": "- Short-Term Stay: \"A stay of up to 90 days for tourism, business, visiting friends or relatives, etc. that does not\n  include remunerative activities\".\n- JAPAN eVISA, as the page words it: \"[Online application for the visit to Japan with tourism purpose (single-entry)]\n  All foreign nationals/people who need to obtain a short-term visa to Japan AND currently reside in the following\n  countries/region, are eligible to apply for a visa online: Australia, Brazil, Cambodia, Canada, Saudi Arabia, South\n  Africa, Taiwan, United Kingdom, U.S.A.\" India is NOT in this list (see \"Not verified\": our from-India guide says the\n  eVISA has been available in India since 1 April 2024, through VFS).\n- Insurance: \"It is highly recommended to purchase international travel medical insurance for your trip to Japan.\n  Overseas travel medical insurance helps you in case of emergency.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Visa (general page, dated \"June 24, 2026\")",
+"x": "- Work or stays over 90 days: \"you should, in principle, obtain a Certificate of Eligibility from the Immigration\n  Services Agency of Japan before applying for a visa\".\n- Pre-Entry Tuberculosis Screening \"will apply to nationals of the Philippines, Viet Nam, Indonesia, Nepal, Myanmar,\n  and China\" (not India).\n- Forms: \"Company/personal seal on Letter of Guarantee and Letter of Invitation is no longer required.\" Downloadable\n  forms: Visa Application Form (English and five other languages), Letter of Guarantee, Invitation Letter (single- and\n  multiple-entry), List of Visa Applicants, Overview of Company / Organization, Itinerary in Japan.\n- Inquiries: \"Foreign Residents Support Center (FRESC) MOFA Visa Information\", Yotsuya Tower 13F, 1-6-1 Yotsuya,\n  Shinjuku-ku, Tokyo; Navi-Dial 0570-011000 (\"For some IP phones and calls from overseas, please call\n  +81-3-5369-6577\").",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Visa page",
+"x": "6 Dec 2026. This is the page for applicants in India; where it is more specific than MOFA, it wins for India.\n- \"Beware of Fraud! All you have to pay for visa is the visa fee and the service charge mentioned on this page. Embassy\n  will never ask for a payment over a telephone call or an e-mail to verify documents, expedite visa process, etc. In\n  case of receiving such contact, do not respond to the request. Reporting to the police is suggested and informing to\n  our Embassy ... is appreciated.\"\n- Inquiry: \"JAPAN VISA INFORMATION HOTLINE\" +91-(0)11-71816614, \"Open 24 x 7\", \"English only\". VFS Call Centre\n  +91-(0)22-6786-6016; VFS's site for Japan (named, not linked).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Visa page",
+"x": "- Processing: \"Due to increase volume of applications, processing times of Japanese visa can vary significantly. Visa\n  process cannot be expedited or prioritized according to the schedule of applicants.\" \"The Embassy does not take any\n  enquiry regarding the application status, documentation, reason of refusal, etc.\"\n- eVISA: \"eVISA starts in India from 1 April 2024.\" (Details behind a \"HERE\" link, not read.)\n- Submission: \"Submit your application through VFS. (No prior appointment is needed.)\"\n- \"All the applicants are required to plan the trip well in advance. Applications can be accepted from 3 months prior\n  to the travel date.\"\n- The Embassy itself takes only diplomatic and official visas, \"and other cases which require special attention on\n  humanitarian grounds\".",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Visa page",
+"x": "- \"VISA fee (from 1 July 2026)\": \"For Indian Nationals: Single or Multiple visa: 500 INR. Transit visa is abolished.\n  VFS Service Fee will be also charged.\" \"For other nationals: Single visa: 8,650 INR. Multiple or Double visa:\n  17,350 INR. Transit visa is abolished. VFS Service Fee will be also charged.\"\n- \"Visa Relaxation Measures for Indian Nationals\": relaxation in visa requirements for Indian students (January 16,\n  2017); \"Application Procedures for Multiple Visa for Nationals of India (includes for business purpose, and cultural\n  or intellectual figures)\" (January 1, 2019). Neither page read yet.\n- Useful links box: Visit Japan Web, MOFA visa information, JNTO, Japan Rail Pass, \"Do not bring any meat products,\n  vegetables or fruits into Japan.\", \"Prepare overseas travel insurance before going to Japan\", traffic rules video,\n  the fraud warning.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Exemption of Visa (Short-Term Stay), dated \"September 1, 2025\"",
+"x": "India is not on the list.\n- \"Japan has reciprocal visa exemption arrangements with 74 countries and regions listed in the table below.\"\n- Asia: Brunei (30 days), Indonesia (Note 1), Malaysia (Note 3), Republic of Korea, Singapore, Thailand (Note 2)\n  (15 days), Hong Kong (Note 5), Macao (Note 6), Taiwan (Note 4).\n- North America: Canada, United States.\n- Latin America and the Caribbean: Argentina, Bahamas, Barbados (Note 7), Brazil (Note 2), Chile, Costa Rica, Dominican\n  Republic, El Salvador, Guatemala, Honduras, Panama (Note 2), Paraguay (Note 2), Peru (Note 2), Mexico (Note 8),\n  Suriname, Uruguay (Note 11).\n- Oceania: Australia, New Zealand.\n- Middle East: Israel, Qatar (Note 9), Turkiye (Note 7), United Arab Emirates (Note 2).\n- Africa: Lesotho (Note 7), Mauritius, Tunisia.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Exemption of Visa (Short-Term Stay), dated \"September 1, 2025\"",
+"x": "- Europe: Andorra, Austria (Note 8), Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland,\n  France, Germany (Note 8), Greece, Hungary, Iceland, Ireland (Note 8), Italy, Latvia, Liechtenstein (Note 8),\n  Lithuania, Luxembourg, Malta, Monaco, Montenegro (Note 2), Netherlands, North Macedonia, Norway, Poland, Portugal,\n  Romania, San Marino, Serbia (Note 2), Slovakia, Slovenia, Spain, Sweden, Switzerland (Note 8), United Kingdom (Note 8).\n- Period of stay: \"'15 days' for Indonesia and Thailand, '30 days' for Brunei and Qatar, and '90 days' for other\n  countries and regions.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Exemption of Visa (Short-Term Stay), dated \"September 1, 2025\"",
+"x": "- Notes, in short (MOFA's wording where quoted):\n  - Note 1 Indonesia and Note 9 Qatar: only for holders who have \"registered ICAO-compliant ePassport to diplomatic\n    missions of Japan\"; registration valid three years or until the passport expires.\n  - Note 2 (Montenegro, Peru, Paraguay, Panama, Brazil, UAE, Thailand, Serbia): \"visas are not required only for holders\n    of ePassport in compliance with ICAO standards. Those who do not hold such ePassport are requested to obtain a visa\n    in advance, otherwise will be refused to enter Japan.\"\n  - Note 3 Malaysia: ePassport holders only; others \"advised to obtain a visa in advance, otherwise will be strictly\n    examined and may be refused entry\".\n  - Note 4 Taiwan: \"limited to passport holders with a personal ID number\".\n  - Note 5 Hong Kong: HKSAR passports, or BNO passports with the right of residence in Hong Kong. Note 6 Macao: Macao SAR\n    passports.\n  - Note 7 (Barbados, Turkiye, Lesotho): Machine-Readable Passport holders only.\n  - Note 8 (Austria, Germany, Ireland, Liechtenstein, Mexico, Switzerland, UK): exemption permits stays \"of up to 6\n    months\"; to stay more than 90 days, apply for an extension \"to the Ministry of Justice (Regional Immigration Bureau)\n    before the period of permitted stay is to expire\".\n  - Note 10: nationals of Colombia \"are advised to obtain a visa in advance, otherwise will be strictly examined and may\n    be refused entry\".\n  - Note 11 Uruguay: the new ordinary passport issued after April 16, 2025 without a place of birth \"is not recognized\n    as valid\"; old-version passports stay eligible.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Visa Application Form to Enter Japan (PDF)",
+"x": "6 Dec 2026. Two pages.\n- Photo: \"45mm x 35mm or 2in x 1.4in\", pasted on the form.\n- The form asks for: name as in the passport and other names; date and place of birth; sex; marital status;\n  nationality and any former nationalities; government ID number; passport type, number, place and date of issue,\n  issuing authority and expiry; Certificate of Eligibility number (if any); purpose of visit; intended length of stay;\n  date of arrival; port of entry; ship or airline; hotels or people you will stay with (name, phone, address); dates of\n  previous stays in Japan; current address, phone, mobile, email; occupation and position; employer's name, phone and\n  address; partner's occupation (or parents', for a minor) (marked not mandatory); guarantor or person to be visited in\n  Japan, and the inviter (if any); remarks (not mandatory).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: Visa Application Form to Enter Japan (PDF)",
+"x": "- Six yes/no questions: any criminal conviction; a sentence of imprisonment of 1 year or more; deportation or removal\n  for overstaying or breaking a law; a drug offence; prostitution-related activity; trafficking in persons. \"(Note 2)\n  Please tick 'Yes' if you have received any sentence, even if the sentence was suspended.\"\n- Declaration: \"I understand that immigration status and period of stay to be granted are decided by the Japanese\n  immigration authorities upon my arrival. I understand that possession of a visa does not entitle the bearer to enter\n  Japan upon arrival at port of entry if he or she is found inadmissible.\" Consent for an accredited travel agent to\n  pass on the applicant's personal information and the visa fee.\n- Signature and date of application.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Application Procedures for Multiple Visa for Nationals of India (PDF)",
+"x": "Source: Embassy of Japan in India, \"Application Procedures for Multiple Visa for Nationals of India\" (listed on the\n- Temporary visitor multiple entry visa: \"period of stay: 90, visa validity: 5 years\". \"for the purpose of tourism,\n  business affairs, and visits to relatives/acquaintances, so it is not permitted to perform activities to undertake\n  revenue generating business operations or activities to receive remuneration.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Application Procedures for Multiple Visa for Nationals of India (PDF)",
+"x": "- Who: \"Nationals of India with ordinary MRP (Machine Readable Passport)/ e-passport in compliance with the ICAO ...\n  standard\", in one of five categories:\n  (1) \"travel records as temporary visitor to Japan twice or more in the last three years\";\n  (2) \"travel record as temporary visitor to Japan in the last three years and has financial capacity to pay the\n      travel expense\";\n  (3) \"travel record as temporary visitor to Japan and travel records as temporary visitor to G7 countries (except\n      Japan) in the last three years\";\n  (4) \"Individual with sufficient financial capacity\";\n  (5) \"Spouse or children of the individuals who are mentioned (4) above\".",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Application Procedures for Multiple Visa for Nationals of India (PDF)",
+"x": "- Documents, all categories: application form (with photo); passport (MRP or ICAO e-passport only); if applying from\n  outside India, proof of legal residence there. Plus:\n  (1) current or old passport showing Japanese temporary visitor visas and entry stamps in the last three years;\n  (2) the same, and \"Applicant's income tax return (certificate of deposit balance is also acceptable)\";\n  (3) passports showing visas and entry stamps of Japan and G7 countries in the last three years;\n  (4) \"income tax return to prove the sufficient financial capacity (if necessary, documents such as certificate of\n      deposit balance, stock dividend, pension, retirement allowance, inheritance, lease agreement, real estate\n      register, deed of property, etc. are also acceptable)\";\n  (5) documents to prove kinship (and the (4) documents if applying separately; a copy of the spouse's or parent's\n      passport and multiple visa if they already hold one).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in India: Application Procedures for Multiple Visa for Nationals of India (PDF)",
+"x": "- \"If necessary, we might ask for additional documents\". \"Please note that we may issue a single entry visa after visa\n  examination.\"\n- Page 2, multiple visas for business and for cultural or intellectual figures (period of stay 15, 30 or 90 days;\n  validity 1, 3, 5 or 10 years; business for the first visit, then tourism or family visits also allowed): seven\n  employee categories (public enterprises, listed companies, Japanese-affiliated firms in the Japan Chamber of Commerce,\n  and others) and six for cultural or intellectual figures (artists, scientists, lawyers, accountants, doctors,\n  professors, officials and others). Out of scope for our tourist pages beyond one line.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: The JAPAN eVISA system (electronic visa), dated \"May 15, 2026\"",
+"x": "screenshot, read 6 Dec 2026.\n- \"Foreign nationals/people who wish to travel to Japan for tourism for a short-term period can apply for a visa online\n  and receive an electronic visa (eVISA) through the JAPAN eVISA system. As of May 15 2026, the JAPAN eVISA system is\n  available for nationals/people residing in the following countries/regions.\"\n- Eligibility, group 1: Australia, Brazil, Cambodia, Canada, Saudi Arabia, South Africa, Taiwan, United Kingdom, U.S.A.:\n  apply \"through the JAPAN eVISA website\".",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: The JAPAN eVISA system (electronic visa), dated \"May 15, 2026\"",
+"x": "- Eligibility, group 2: \"Application should be made through an accredited agency in countries/regions below. For details,\n  applicants are advised to check the website of the Japanese overseas establishment with jurisdiction over their place\n  of residence.\" Item (4): \"Hong Kong, India, Indonesia, Macau, Mongolia, the Republic of Korea, Singapore and United Arab\n  Emirates. All foreign nationals/people residing in Hong Kong, India, Indonesia, Macau, Mongolia, the Republic of Korea\n  (except jurisdiction over the Consulate General of Japan in Jeju), Singapore and United Arab Emirates, except those\n  who are exempt from short-term visa\". So residents of India CAN get the eVISA, but apply through an accredited agency,\n  not on the eVISA website themselves. (This settles the conflict noted under the general page.)\n  (China, the Philippines and Viet Nam have their own conditions; not relevant to our India pages.)",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: The JAPAN eVISA system (electronic visa), dated \"May 15, 2026\"",
+"x": "- Notes for both groups: \"(1) Japan eVISA is available for those traveling to Japan by air or sea (limited to\n  international scheduled passenger ferries between Japan and Busan or Shanghai). (2) During the application process,\n  the applicant may be requested to appear in person at the Japanese overseas establishment with jurisdiction over the\n  place of the applicant's residence for an interview. (3) Only ordinary passport holder is eligible to apply through\n  JAPAN eVISA website.\"\n- Type: \"Single-entry short-term stay visa for the purpose of Tourism (for a period of up to 90 days).\"\n- At the airport: \"Travelers with eVISA are required to display 'Visa issuance notice' at the airport in the internet\n  environment. PDF data, screenshot and printed copy will not be accepted.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: The JAPAN eVISA system (electronic visa), dated \"May 15, 2026\"",
+"x": "- Other purposes or long stays: apply to the embassy or consulate with jurisdiction; \"(In some countries, applications\n  must be made through travel agencies accredited by Japanese overseas establishment.)\" \"In this case, you will have a\n  visa sticker on your passport.\"\n- Attention: \"Please beware of fraud websites looking alike the JAPAN eVISA website.\" \"If your application is\n  incomplete, we will cancel it without processing. Once cancelled, you are supposed to reapply\". \"Entering incorrect\n  information and/or uploading incomplete/wrong documents could lead to a delay in examination or cancellation of your\n  eVISA application, which may affect your travel plans.\"\n- Inquiries: \"Japan Visa Information Hotline\" by email (English); \"Please mention your nationality or citizenship and\n  place of residence in your email.\" (Address on the page; not repeated on our pages.)",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: FAQ about JAPAN eVISA, dated \"November 11, 2024\"",
+"x": "Source: MOFA, \"FAQ about JAPAN eVISA\", dated November 11, 2024 (older than the May 2026 page; where they differ, the\n- A1: \"JAPAN eVISA is a system that provides a way to apply for a visa online and issue an electronic visa (eVISA)\n  required for entry to Japan.\"\n- A2: \"Currently, you can apply only for a single-entry short-term stay (up to 90 days) visa for the purpose of tourism.\n  You must apply for a visa on paper at the Japanese overseas establishment ... for other purposes such as visiting\n  relatives/friends, business, study, work and transit, etc.\"\n- A3: \"You will not have a visa sticker in your passport. When checking in at the departure port (airport/seaport), you\n  will be asked to display a 'visa issuance notice' on your device (e.g. smart-phone, tablet) to prove that you have a\n  valid eVISA.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: FAQ about JAPAN eVISA, dated \"November 11, 2024\"",
+"x": "- A4: only \"ordinary passport holders who travel to Japan via international flights or international scheduled\n  passenger ferries are eligible\".\n- A5 (written for applicants on the eVISA website): \"The entire process can be completed online ... However, you may be\n  requested to visit the Japanese overseas establishment for an interview or to submit additional documents\". For\n  India the May 2026 page says to apply through an accredited agency, so do not tell Indian readers it is all online.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > JNTO: travel insurance (\"It is strongly recommended that all travelers to Japan get travel insurance\")",
+"x": "- \"It is strongly recommended that all travelers to Japan get travel insurance\".\n- \"Travel insurance is a potential lifesaver when accidents happen\". \"You can also sign up once you arrive.\"\n- \"According to the survey by the Japan Tourism Agency, one in twenty people suffers from sickness or injuries while\n  abroad. Medical service in Japan is advanced, but treatment can be expensive.\"\n- \"Some credit card companies also offer travel insurance coverage. Please ask your card provider\".\n- \"Since 2021, foreigners who have unpaid medical expense in Japan may be restricted or refused entry to Japan.\"\n- After arrival: \"It's possible to purchase insurance after you've arrived in Japan.\" The Japan Tourism Agency runs a\n  safe-travel website for this (named, not linked: JNTO's \"emergency\" guide).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > JNTO: travel insurance (\"It is strongly recommended that all travelers to Japan get travel insurance\")",
+"x": "- What to know: keep the insurer's emergency number on you; whether it pays \"cashless\" (\"That's when your insurance\n  directly pays out to the medical providers on your behalf. Other insurance providers may require you to pay upfront,\n  and some clinics don't accept credit cards\"); a chronic disease \"will affect your travel insurance coverage\"; check\n  your planned activities are covered; third-party damages.\n- \"Travel insurance covers medical expenses and compensation for the damage that occurs during your trip. It's a\n  separate and different product from any health insurance you might have at home.\"\n- Ambulance: 119. Translation help: the AMDA International Medical Information Center.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Step-by-step guide\" (outline only)",
+"x": "screenshot with every step collapsed, read 6 Dec 2026. Only the step titles were visible:\n1 \"Identify visa type\", 2 \"Begin your application\", 3 \"Book an appointment\" (\"Choose a Visa Application Centre and make\nan appointment\"), 4 \"Pay your fees\", 5 \"Visit a Visa Application Centre\", 6 \"Track your application\", 7 \"Collect your\npassport\" (\"Receive your passport from the Visa Application Centre\").\n- Step 3 says \"Book an appointment\", but the Embassy's page says \"Submit your application through VFS. (No prior\n  appointment is needed.)\". VFS's steps look like its standard layout; follow the Embassy until the expanded step 3 says\n  otherwise.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Visa Information\" (jurisdictions)",
+"x": "\"Please select the consular district you live in to learn at which Visa Application Centre you can apply for a visa.\"\nEach district has a \"Click Here\" link (to its centres; not read yet).\n\n| Consular district | States and territories (VFS's wording) |\n|---|---|\n| Consulate General of Japan, Mumbai | Maharashtra, Goa, Gujarat, Madhya Pradesh, Chhattisgarh, Daman, Diu, Dadra and Nagar Haveli |\n| Embassy of Japan, New Delhi | Andaman & Nicobar Islands, Arunachal Pradesh, Assam, Chandigarh, Delhi, Haryana, Himachal Pradesh, Jammu & Kashmir, Lakshadweep, Manipur, Meghalaya, Mizoram, Nagaland, Punjab, Rajasthan, Sikkim, Tripura, Uttaranchal, Uttar Pradesh |\n| Consulate General of Japan, Kolkata | West Bengal, Bihar, Jharkhand and Odisha |\n| Consulate General of Japan, Chennai | Tamil Nadu, Andhra Pradesh, Telangana, Kerala and Puducherry |\n| Consulate General of Japan, Bengaluru | Karnataka |",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Visa Information\" (jurisdictions)",
+"x": "- Not listed by VFS: Ladakh (VFS's list predates it as a separate territory; part of the old \"Jammu & Kashmir\") and\n  Uttarakhand appears under its old name \"Uttaranchal\". On our pages give VFS's list as written and say \"check VFS's\n  Japan site for your district\" for anything not named.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Visa Types\" (menu)",
+"x": "\"Select the visa type that is right for you to see important information on visa fees, documents required, forms,\nphoto specifications and processing times.\" The menu lists: Tourism Visa; Tourism visa for Indian university students\nand graduates; Short Term Business Visa; Visiting Relatives/Friends/Acquaintances; Long Term Stay with Certificate of\nEligibility (COE); Medical Stay Visa; J-Find Visa; Multiple 1 - Applicant With Travel Records To Japan Twice Or More In\nThe Last Three Years; Multiple 2 - Applicant With Travel Record To Japan In The Last Three Years; Multiple 3 - Applicant\nWith Travel Records To Japan And G7 In The Last Three Years; Multiple 4 - Applicant With Sufficient Financial Capacity;\nMultiple 5 - Short Term Business Visa for Business Purpose for Indian Nationals; Multiple 6 - Short Term Business Visa\nfor Intellectual Figure (Indian Nationals); Multiple 7 - Spouse or Children of Individual who has Employment Visa in\nJapan. (The pages behind each choice not read yet.)",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism Visa\" (overview, fees, documents, picture size, processing)",
+"x": "Source: VFS Global's Japan visa site for India, \"Visa Types\" > \"Tourism Visa\", tabs Overview, Visa Fees, Documents\nnames New Delhi and the drop-off offices of the Delhi district, so it may be the Delhi district's page; whether other\ndistricts' fee notes differ is not read.\n- Overview: \"This visa allows people to visit Japan for a holiday or recreation for a stay up to 90 days.\"\n- Fees: \"You must pay the applicable Visa fee and Service charge when submitting your application. The Visa fees are\n  determined based on your Nationality and Type of Entry to Japan.\" \"Visa Fees (Effective 01 July 2026)\":\n  Indian, single entry INR 500, multiple entry INR 500; Other Nationals, single INR 8650, multiple INR 17350.\n- \"Visa Fee is refunded only if the visa is not approved by the Embassy.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism Visa\" (overview, fees, documents, picture size, processing)",
+"x": "- \"There is a service charge of INR 800 (inclusive of all taxes) levied per application over and above the visa fees.\"\n  \"Service charge will be levied on applicants exempted from paying visa fees.\"\n- \"The courier return service charges (Optional) are INR 550 (inclusive of taxes) per application.\"\n- \"All charges (Visa Fee, Service charges and other optional charges) are to be paid in cash and card only in INR in\n  New Delhi.\"\n- Gurugram, Chandigarh and Lucknow drop-off offices (heading also names Guwahati): the visa fee, service charge and\n  courier charge are paid \"by way of separate Demand Drafts in favour of 'VFS Global Services Pvt. Ltd.'\", one\n  set per applicant: DD 1 visa fee, DD 2 service charge INR 800 (\"non-refundable\"), DD 3 optional return courier\n  INR 550 (\"non-refundable\"). Bhutan office: the same three drafts, courier INR 2650.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism Visa\" (overview, fees, documents, picture size, processing)",
+"x": "- Documents Required, VFS PDF \"DOCUMENTS REQUIRED / TEMPORARY VISITOR VISA FOR TOURISM WITHOUT GUARANTOR\":\n  \"Important - All photocopies should be on A4 size only\".\n  1. \"A valid Passport (with more than two blank pages). Please submit your old passports also, if any.\"\n  2. \"Photocopy of the Bio Data Page of the Current Passport (First and Last Page)\"\n  3. \"A completely filled and signed Visa Application Form.\"\n  4. \"One photograph taken within the last 6 months. (The photograph should be passport size with white background and\n     printed on good quality paper)\"\n  5. \"Covering letter stating the purpose of visit\"\n  6. \"Document to show the flight/cruise schedule to/from Japan\"\n  7. \"Itinerary in Japan (including hotel information, contact information while in Japan)\"\n  8. \"Income Tax Return last 3 years (if not available, bank statement of last 6 months & a letter for not providing\n     Income Tax Return)\"\n  9. \"If the applicant is Student / Dependent: a. Consent from the parents / spouse; b. Income Tax Return last 3 years\n     of parents/spouse (if not available, bank statement of last 6 months & a letter for not providing Income Tax\n     Return)\"\n  10. \"Proof of Relationship, in case the applicant is accompanied by any dependent (i.e. Passport copy, Marriage\n      Certificate, Birth Certificate)\"\n  Note: \"The above is a guide to the documents you should provide with your visa application. Japan Embassy may request\n  you for an interview / additional documentation depending on your personal circumstances.\" \"Documents submitted will\n  not be returned (except for the passport).\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism Visa\" (overview, fees, documents, picture size, processing)",
+"x": "- Photo Specifications: \"Please submit one photograph along with your visa application. The photograph must be: Not more\n  than 6 months old; Photo size is passport size (45mm x 35mm); Face visibility should be 70% - 80%; Colored, with plain\n  white background; Taken looking straight forward and face seen clearly; On a good quality paper\".",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism Visa\" (overview, fees, documents, picture size, processing)",
+"x": "- Processing Time: \"Due to a high number of Japan travellers, processing times may increase or decrease at the\n  discretion of the Japan Embassy, New Delhi. Travelers are requested to plan their travel well in advance to avoid last\n  minute rush and requests. Applicants can typically apply within 90 days before their intended date of entry.\"\n  \"Applicant must ensure that that their proposed travel should have a minimum gap of seven to ten working days between\n  the date of applying and proposed date of travel.\" \"VFS Global is involved only in the non-judgmental task of visa\n  application processing and does not play any role in the decision making process, as this is entirely the\n  prerogative of the Japan Embassy, New Delhi.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"E-Visa\" tab",
+"x": "- \"JAPAN eVISA starts in India from 1 April 2024. You can apply for eVISA through Japan Visa Application Centers (VFS\n  Global).\"\n- \"Type of VISA: Single entry short term visa for Tourism (up to 90 days)\". \"Eligibility: Indian and foreign nationals\n  who resides in India.\"\n- \"Please note that applicants have to submit applications to the Visa Application Centers (VFS Global) as before but\n  receive a visa issued in electronic form instead of a visa sticker on their passports.\"\n- \"Those who received eVISA have to show 'visa issuance notice' on a mobile device at the airport (internet access is\n  needed!). In the form of PDF, photo, screenshot or printed copy will not be accepted.\" A \"click here\" link explains\n  how to display the notice (MOFA's PDF, not read yet).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"E-Visa\" tab",
+"x": "- Below the tab, VFS's own boxes: \"Book an appointment\", \"Track your application\", \"Find a centre\", \"Premium services\"\n  (\"Enjoy a faster, more convenient and more luxurious application\"). VFS's optional extras; the Embassy says the only\n  payments for a visa are the visa fee and the service charge.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: How to display \"visa issuance notice\" (image)",
+"x": "Source: \"How to display 'visa issuance notice'\", MOFA's JAPAN eVISA instruction sheet linked from VFS's E-Visa tab and\n- \"When checking-in at the airport, you will be requested to display a 'visa issuance notice' on your device. Travel\n  agency will provide you a 'Visa Issuance Notice' (printed or pdf data) with two dimensional barcode.\"\n- \"Please scan the two dimensional barcode with your device and enter the required information to display the notice.\"\n- \"By tapping 'Display', the electronic 'visa issuance notice' appears and the countdown timer shown at the top right\n  starts immediately. This countdown proves that the notice is valid.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > MOFA: How to display \"visa issuance notice\" (image)",
+"x": "- Steps under the pictures: \"1. Scan the two dimensional barcode printed on the 'Visa Issuance Notice' (pdf). Please note\n  that the two dimensional barcode will be given individually.\" \"2. Please enter required information then tap\n  'Display'.\" \"3. 'visa issuance notice' will be displayed on your device. Make sure the timer counts down at the top\n  right.\"\n- (The specimen shows a \"Visa Issuance Authentication\" page with two fields; what the two fields are is not labelled\n  in the screenshot, so do not say which details are asked.)\n- So: in India VFS (the accredited agency) hands over a printed or PDF notice with a QR code; that paper or PDF is not\n  what you show at check-in, but what you scan to open the live notice, whose running timer is the proof.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Visiting Relatives/Friends/Acquaintances\"",
+"x": "Source: VFS Global's Japan visa site for India, \"Visa Types\" > \"Visiting Relatives/Friends/Acquaintances\" (Overview,\n- Overview: \"This visa allows people to visit Japan for a holiday or recreation, or to visit family and/or friends for a\n  stay up to 90 days.\"\n- Fees and photo rules: the same as the Tourism Visa tabs (INR 500 Indian nationals single or multiple from 01 July 2026;\n  service charge INR 800; optional courier INR 550; New Delhi cash and card; demand drafts at Gurugram, Chandigarh,\n  Lucknow, Guwahati and Bhutan; the six photo rules).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Visiting Relatives/Friends/Acquaintances\"",
+"x": "- Documents, \"Important - All photocopies should be on A4 size only\":\n  - Prepared by the applicant: valid passport with more than two blank pages, and old passports; photocopy of the bio\n    data page (first and last page); completely filled and signed application form; one photo within the last 6 months\n    (passport size, white background, good quality paper); \"Covering letter (if any special explanation is needed)\";\n    flight or cruise schedule to and from Japan; \"Income Tax Return last 3 years (if not available, bank statement of\n    last 6 months & a letter for not providing Income Tax Return)\"; students and dependants: consent from parents or\n    spouse and their ITR (or bank statements); proof of relationship for an accompanying dependant (passport copy,\n    marriage or birth certificate).\n  - Prepared by the inviter: \"Invitation Letter\"; \"Document to prove kinship\": relatives \"Birth Certificate, Marriage\n    certificate, Family Register Certificate (Kosekitohon)\", friends and acquaintances \"photos, mails, chat, etc\";\n    \"Itinerary in Japan (including hotel information, contact information while in Japan)\"; \"List of applicants (when\n    there are multiple applicants)\".\n  - Prepared by the guarantor who pays for the travel expenses: \"Letter of Guarantee\"; more than one of: A) a\n    certificate of income or taxation from the local government, or a certificate of tax payment (Form 2) from the tax\n    office, showing the previous year's gross income (\"Statement of Tax Withholding (Gensenchoshuhyo) is not\n    acceptable\"); B) a copy of the final tax return counterfoil with the tax office's reception seal (e-Tax: the Receipt\n    Notification and Final Tax Return); C) \"A certificate of bank deposit balance\"; and the \"Certificate of Residence\n    'Jyuminhyo'\" showing family relationships. If the inviter or guarantor is a foreign national: passport copy, residence\n    card copy (front and back), and the Jyuminhyo (without the individual number \"My Number\" and resident record code).\n  - Note: a guide only; the Embassy may ask for an interview or more documents; documents are not returned except the\n    passport.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism visa for Indian university students and graduates\"",
+"x": "Source: VFS Global's Japan visa site for India, \"Visa Types\" > \"Tourism visa for Indian university students and\nRequired tab, both dated \"Feb 2017\" (requirements list \"DR-01 [Feb 2017]\" and checklist \"CL-01 [Feb 2017]\"), uploaded\nthe current tabs win; say \"VFS's list dates from 2017; check it is current\".\n- Overview: \"This visa allows Single Entry visa for short stay with the purpose of tourism for Indian Students for stay up\n  to 30 days.\" (30 days, not 90.)\n- Fees and photo rules: the same tabs as the Tourism Visa (INR 500 from 01 July 2026; service charge INR 800; optional\n  courier INR 550; 45mm x 35mm photo). The 2017 PDF's \"2 x 2 inches\" photo is out of date.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism visa for Indian university students and graduates\"",
+"x": "- Documents (\"TEMPORARY VISITOR VISA FOR SIGHTSEEING WITHOUT GUARANTOR\", A4 photocopies): valid passport with more than\n  two blank pages and old passports; photocopy of the bio data page (first and last page); completely filled and signed\n  application form; \"Covering letter stating the purpose of visit and day to day details\"; one photo within the last\n  6 months; \"Confirmed travel booking with day to day details\"; \"Hotel booking\" (the checklist: \"Hotel booking for each\n  day\"); \"Proof of *student status\". No income tax return or bank statement is listed.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > VFS Global: Japan in India, \"Tourism visa for Indian university students and graduates\"",
+"x": "- \"Eligible universities: Institutions of National Importance, Central Universities, State Universities, Deemed\n  Universities and Private Universities which are listed on the websites of Department of the Ministry of Human Resource\n  Development, Government of India and University Grants Commission, India (except for Open Universities)\". (Name the\n  UGC's list in plain text; the ministry is now the Ministry of Education, so do not repeat the old name as current.)\n- The checklist also asks for the \"Travel History of applicant in last 2 years to Australia, Canada, Europe, USA & Japan\"\n  and has the applicant sign that insufficient documents \"may lead to a delay in the processing\".\n- Graduates: the menu says \"students and graduates\", but neither PDF says what a graduate shows (only \"Proof of student\n  status\"). Do not state a graduate rule.",
 "u": []
 },
 {
@@ -14604,7 +14734,7 @@ export default [
 },
 {
 "t": "okinawa > Okinawa in winter and spring: official sources > What else is in the south? Peace Memorial Museum, Okinawa World, Sefa-utaki",
-"x": "- This winter: \"排水路工事のため\" the area beyond 御門口（ウジョウグチ） is closed 2 Nov 2026 (Mon) to 5 Jan 2027 (Tue)\n  \"予定\"; admission is free during this period and \"見学できる範囲は御門口（ウジョウグチ）までとなります\"; a pilgrimage\n  certificate (巡礼記念証) is given out. OCVB (10 Mar 2026): Phase 2, 2 Nov 2026 to 5 Jan 2027 (tentative), the path\n  \"between the three-way intersection and Ujo-guchi\" and \"around the worship area (Ufuguui)\". (Sources:\n  https://sefa.okinawa/news/topics/713/ ; https://sefa.okinawa/admissionfee/ ;\n  https://visitokinawajapan.com/news-media/sefa-utaki-partial-access-restrictions/ , read 5 Dec 2026)",
+"x": "- Sefa-utaki this winter (so in December 2026 the site is open only up to Ujo-guchi): \"排水路工事のため\" the area beyond 御門口（ウジョウグチ） is closed 2 Nov 2026 (Mon) to 5 Jan 2027 (Tue)\n  \"予定\"; admission is free during this period and \"見学できる範囲は御門口（ウジョウグチ）までとなります\"; a pilgrimage\n  certificate (巡礼記念証) is given out. OCVB (10 Mar 2026): Phase 2, 2 Nov 2026 to 5 Jan 2027 (tentative), the path\n  \"between the three-way intersection and Ujo-guchi\" and \"around the worship area (Ufuguui)\". (Sources:\n  https://sefa.okinawa/news/topics/713/ ; https://sefa.okinawa/admissionfee/ ;\n  https://visitokinawajapan.com/news-media/sefa-utaki-partial-access-restrictions/ , read 5 Dec 2026)",
 "u": [
 "https://sefa.okinawa/news/topics/713/",
 "https://sefa.okinawa/admissionfee/",
@@ -14778,36 +14908,6 @@ export default [
 {
 "t": "okinawa > Okinawa in winter and spring: official sources > How much are the monorail, buses, aquarium, Shuri Castle and ferries? Prices (Packy only; the article body carries no prices)",
 "x": "- Okinawa World: adult 2,000, child (4-14) 1,000 yen.\n- Ferries (one way / round trip from Naha, adult): Queen Zamami 3,950 / 7,510; Ferry Zamami 2,900 / 5,510 yen (children\n  half; Zamami-Aka 500 / 400 yen); plus 100 yen 美ら島税. Marine Liner Tokashiki 3,300 / 6,270; Ferry Tokashiki 2,200 /\n  4,180 yen (fares from 1 Oct 2026).\n- Naha Airport baggage storage per item per day: Yamato 600 / 800 / 1,000 yen; Before U Go 400-1,000 yen; Sagawa 800 /\n  1,000 yen. Tembusu Naha lockers 300 / 500 / 600 yen.\n- Fukushu-en (Yui Rail pass page, regular → with pass): daytime adult 200 → 160, evening adult 300 → 240 yen.\n- Sefa-utaki taxi from the airport \"約5,000円前後\" (sefa.okinawa access page).",
-"u": []
-},
-{
-"t": "okinawa > Okinawa in winter and spring: official sources > Not verified / open",
-"x": "- **Yui Rail times after 28 Feb 2027**: the calendar data ends on 28 February 2027; any March 2027 change not read. The\n  \"休日増便ダイヤ\" days \"may be cancelled\".\n- **Yui Rail station lockers** and the monorail's own contactless credit card rules (only Naha City's handbook says touch\n  payment works on Yui Rail).\n- **Suica on buses**: no bus company page says \"Suica not accepted\" in those words; the evidence is OKICA's FAQ (no\n  interoperability), the bus companies' payment lists (cash, OKICA, credit card on some routes) and Naha City's handbook\n  (Suica named for Yui Rail only). Toyo Bus and Okinawa Bus payment pages were not read. Which routes take credit cards was\n  not read.",
-"u": []
-},
-{
-"t": "okinawa > Okinawa in winter and spring: official sources > Not verified / open",
-"x": "- **Route 111 and 117 timetables, journey times and fares**: Okinawa Bus's timetable links did not open as text; Naha Bus\n  (nahabus.jp) did not connect. The 117 round-trip ticket page and the Shuyu Pass prices (an image) were not read.\n- **Airport limousine bus** timetables, fares and journey times: images, not read.\n- **Okinawa Airport Shuttle** arrival times and fares (an image); \"22 a day\" may count both directions.\n- **Yanbaru Express** \"臨時15便\" (weekday extra trip) time; the PDF is \"valid from 1 November 2025\" and is the one linked on\n  5 Dec 2026, but a newer timetable could appear; New Year operation not read.\n- **Bus lanes**: the roads, directions and per-road times on the police map were not transcribed; only the general\n  07:30-09:00 / 17:30-19:00 and the exceptions.\n- **Naha City handbook digits** (fares, minutes, distances) did not extract; nothing numeric is taken from it.",
-"u": []
-},
-{
-"t": "okinawa > Okinawa in winter and spring: official sources > Not verified / open",
-"x": "- **International Driving Permit**: the National Police Agency page tried returned 404; JAF not tried. Use JNTO's wording\n  (in `japan-basics-sources.md`) and OCVB's.\n- **\"Y-number\" (わ/れ) rental plates**: nothing official read; do not mention.\n- **Shuri Castle**: access sub-pages (walking minutes from Shuri Station, bus routes) gave 503; the OCVB \"15-minute walk\" is\n  the only figure. Year-end and New Year hours (e.g. 新春の宴) not read. The Seiden slot capacity is not stated. The\n  restoration page's schedule is an image; plans for other buildings not read. The Cabinet Office / Okinawa General Bureau\n  pages were not read (the 22 Nov ceremony organiser is from the park's notice).\n- **Churaumi**: the Ocean Expo Park's own winter hours (通常期 10月～2月) are on oki-park.jp and were not read; New Year hours\n  are \"予定\" (planned) 8:30-18:30.",
-"u": []
-},
-{
-"t": "okinawa > Okinawa in winter and spring: official sources > Not verified / open",
-"x": "- **Sefa-utaki**: sefa.okinawa names no operator; Nanjo City's okinawa-nanjo.jp gave 503. The 2027 rest days (5-7 Jun, 29-31\n  Oct) are from the English page only; the reopening beyond Ujo-guchi on 6 Jan 2027 is \"予定\". The fee-revision notice of\n  1 Oct 2026 had no readable body.\n- **Okinawa World** closed days and the cave's bus journey time: not stated.\n- **Fukushu-en**: Naha City's page 404; hours and closed days not read.\n- **Makishi market** individual shops' New Year and lunar New Year (旧正月) closures: \"店舗で異なります\".\n- **Naha City Tourist Information Center**: the 3 Dec 2026 temporary-closure notice not read.\n- **Okinawa Tourist Information Center (Naha Bus Terminal 2F)** hours not read.\n- **Okinawa Multilingual Contact Center** phone number (Navi Dial) not on the page read; page dated 30 May 2024.",
-"u": []
-},
-{
-"t": "okinawa > Okinawa in winter and spring: official sources > Not verified / open",
-"x": "- **Flights**: no official domestic flight times to Naha from Tokyo read (only Osaka's, in `japan-basics-sources.md`);\n  international routes not read. JNTO: \"The domestic airport welcomes planes from dozens of locations across Japan\".\n- **Motobu Yaedake Sakura Festival 2027 and Nago Sakura Festival 2027**: dates not announced on any official page read.\n- **Whale watching** tour times, durations and prices; whale watching from Naha or Tokashiki not read.\n- **Kerama ferries March 2027** schedules not yet published; Zamami's page shows only the current month.\n- **Beach seasons**: only the Naminoue page opened; the other beaches' seasons are from OCVB's listing text. Sea temperatures:\n  none official read. Jellyfish-net beaches list (Institute of Public Health) not read.\n- **Food**: Okinawa soba from an OCVB search snippet only; rafute, taco rice and others not on a page opened.",
-"u": []
-},
-{
-"t": "okinawa > Okinawa in winter and spring: official sources > Not verified / open",
-"x": "- **American Village**: only OCVB's 3-day trip mention; no description page read.\n- **Naminoue-gu** New Year 2026/27 hours not posted yet.\n- **Tsuboya Yachimun street** shop hours: not read. The pottery museum is closed until 31 Mar 2027.\n- **Winter north wind**: JMA table only; no official page describing it in words.",
 "u": []
 },
 {
@@ -15875,26 +15975,6 @@ export default [
 "u": []
 },
 {
-"t": "otaru > Otaru day trip from Sapporo: official sources > Not verified / open",
-"x": "- **JR fare Sapporo-Otaru** (and Otaru-Yoichi): not on the JR pages read; JR's fare search was not used. Packy should say\n  \"check the fare\".\n- **Sea view side of the train**: no JR Hokkaido page read says which side faces the sea between Sapporo and Otaru. Leave out.\n- **Last trains for later December and January**: JR's timetable page shows only today and tomorrow (5-6 Dec 2026 read);\n  year-end and New Year timetables not read. Re-check before publishing and on the day.\n- **高速おたる号 winter times** from 11 Dec 2026: the route pages still showed the summer timetable on 5 Dec; only the change\n  list was readable. Re-check after 11 Dec.\n- **Airport bus fares by stop** (Chuo Bus Otaru-airport page): table did not extract cleanly.",
-"u": []
-},
-{
-"t": "otaru > Otaru day trip from Sapporo: official sources > Not verified / open",
-"x": "- **Snow Light Path 2027 hours**: not published (Tourism Association: \"詳細は決まり次第\"); the festival site still shows 2026.\n  Whether Asarigawa Onsen and Mt Tengu are 2027 venues: sapporo.travel names Asarigawa; the Tourism Association's 2027 main\n  venue list does not. Re-check in January 2027.\n- **Nikka booking site** (reserva.be/nikkayoichi, linked from Nikka's own FAQ for \"December onward\"): blocked by a bot check\n  (\"Just a moment...\"). Tour times, fee, age rules, winter tour schedule not read. The distillery's opening time (only \"last\n  admission 15:30\" was stated) not read.\n- **Otaru Aquarium spring 2027 reopening date**: not on the page yet.\n- **Canal cruise 3-5 Feb 2027 and March** timetables: the Feb 1-5 PDF was not opened; March not published.\n- **Public toilets** in the canal and Sakaimachi area: no official list found (the city site has none we could find).",
-"u": []
-},
-{
-"t": "otaru > Otaru day trip from Sapporo: official sources > Not verified / open",
-"x": "- **Kitaichi Glass and LeTAO on their own sites**: only the Tourism Association's pages were used (as the brief allows); no\n  history of Kitaichi was read.\n- **Otaru City walking-on-ice or winter-warning page**: none found; the Tourism Association's clothing and shoe advice is used.\n- **Hokkaido Government / Hokkaido Tourism Organization (visit-hokkaido.jp)**: no Otaru or winter-safety page found on the\n  English site; nothing used.\n- **sapporo.travel** for Otaru access: not needed (JR, Chuo Bus and JNTO cover it); its English Otaru Snow Light Path URL now\n  redirects to a 2025 news item.\n- **Otaru Tourism Association English guide maps** (/guidemap_*/en): images only, no text.\n- **Otaru Tourism Association site search**: refused (403); spot pages were found through its sitemap.",
-"u": []
-},
-{
-"t": "otaru > Otaru day trip from Sapporo: official sources > Not verified / open",
-"x": "- **Tenguyama ski pair-lift senior one-ride price**: the table reads \"500円 300円\" for one ride without a clear column for\n  senior or child; quote only the day ticket figures.",
-"u": []
-},
-{
 "t": "sapporo daytrips > Day trips from Sapporo by train + ski buses from New Chitose Airport: sources and facts",
 "x": "Research for the Sapporo Station Pocket Guide (\"Day trips from Sapporo by train\") and the New Chitose Airport (CTS) guide (ski buses).\nNo prices are carried over on purpose (they go stale; the blocks carry them).\nLocal copies of the pages, PDFs and timetable JSON are in `dl/` next to this file (file names in brackets).",
 "u": []
@@ -16813,11 +16893,6 @@ export default [
 "u": []
 },
 {
-"t": "shibuya > Shibuya Station guide: verified facts and sources > Not verified (do not publish as fact)",
-"x": "- JR-side coin lockers and ATMs (not legible on the JR East map screenshot)\n- Tokyo Metro Shibuya map: Ginza Line platform (3F, above ground), Metro exit details, Metro ATM position (a search snippet shows \"ATM・セブン銀行 5:00~24:00\" on Tokyo Metro's Shibuya shop page; not opened)\n- Keiō Inokashira Line station facilities and first and last trains (the English Keiō page redirects to the home page)\n- Hours of the Seven Bank ATM inside the Tokyu concourse (the locator's list loads by script)\n- Airport Limousine and Tokyu Bus timetables and fares from Shibuya (blocked or not reachable)\n- Coin-locker sizes and prices inside the station",
-"u": []
-},
-{
 "t": "shinjuku > Shinjuku Station guide: verified facts and sources",
 "x": "Collected 22 Nov 2026 for backlog B31 (decision D45). Only facts read on an official page (or on a screenshot of an official page that Ari took on 22 Nov 2026) are listed. Anything else is under \"Not verified\" and must not be published as fact.\n\nJR East's main site (`www.jreast.co.jp`), Tokyo Metro (`www.tokyometro.jp`) and Toei (`www.kotsu.metro.tokyo.jp`) block cloud servers (Akamai or Incapsula \"Access Denied\"), so their pages were read from Ari's screenshots. The other sources were fetched directly from the `packsmart` cloud environment.",
 "u": []
@@ -16890,11 +16965,6 @@ export default [
 {
 "t": "shinjuku > Shinjuku Station guide: verified facts and sources > Seven Bank (search result from `sevenbank.co.jp`, not opened)",
 "x": "- Seven Bank ATMs accept cards issued outside Japan (Visa, Mastercard, UnionPay, American Express, JCB, Discover, Diners)",
-"u": []
-},
-{
-"t": "shinjuku > Shinjuku Station guide: verified facts and sources > Not verified (do not publish as fact)",
-"x": "- Last airport buses from Busta to Narita and Haneda\n- Exact coin-locker counts and prices inside JR Shinjuku (only Busta's are verified)\n- Shinjuku-specific same-day luggage delivery from JR (only the Busta tourist center's \"delivery of parcels\" is verified)\n- Toei station pages (blocked); Toei codes used only as shown on Tokyo Metro's map (E01)\n- Keiō station facilities beyond the official Keiō map PDF",
 "u": []
 },
 {
@@ -17675,18 +17745,6 @@ export default [
 ]
 },
 {
-"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Tokyo Station > Not verified (Tokyo)",
-"x": "- Hours of the Seven Bank ATM at the 1F Marunouchi North Gate (Tokyo Station City lists it; Seven Bank's locator did not show it separately).\n- Whether Japan Post Bank ATMs at the station take foreign cards today (JP Bank site blocked; only JNTO's general statement).\n- Whether VIEW ALTTE or Mizuho/MUFG/Resona/SMBC machines at the station take foreign cards.\n- Currency-exchange hours from JR East itself (blocked); Travelex or other counters at Tokyo Station.\n- Official walk time to Ginza, KITTE, or from the Yaesu exits to Bus Terminal Tokyo Yaesu (the terminal's own site is blocked).\n- Which exit leads to Tokyo Character Street on JR East's own page (blocked).",
-"u": []
-},
-{
-"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Tokyo Station > Not verified (Tokyo)",
-"x": "- \"5 MIN. WALK TO GINZA\" appears on GO TOKYO's 2026 Marunouchi Area Guide map (https://www.gotokyo.org/book/wp-content/uploads/2026/07/AO2_2607_marunouchiAREAGUIDE_low_EN.pdf), but the PDF text does not say from where; do not use it for Tokyo Station.",
-"u": [
-"https://www.gotokyo.org/book/wp-content/uploads/2026/07/AO2_2607_marunouchiAREAGUIDE_low_EN.pdf"
-]
-},
-{
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Kyoto Station > A. Money",
 "x": "**Seven Bank ATM locator, Kyoto Station** (checked 23 November 2026)\n- **JR Kyoto Station (code 0000036177): 1 ATM, weekdays 7:00–23:00, weekends and holidays 7:00–21:00; \"along the north-south free passage\" (南北自由通路沿い)** (the 2F passage outside the gates)\n- **Kyoto Station Building (code 0000027347): 1 ATM, 5:00–25:30 (to 1:30 am); \"next to the station building information\"** (駅ビル インフォメーション横)\n- JR Kyoto Station Shinkansen ticket gates (code 0000037305): 2 ATMs, 5:45–23:40; \"inside the Central gate / inside the Transfer gate\" (Shinkansen side)\n- ASTY KYOTO (code 0000032815): 1 ATM, 5:30–23:45, 1F Omotenashi Koji\n- JR Kyoto Isetan (code 0000032616): 1 ATM, 10:00–20:00, 2F ATM corner; closed 1 Jan and on the store's closing days",
 "u": []
@@ -17763,13 +17821,6 @@ export default [
 ]
 },
 {
-"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Kyoto Station > Not verified (Kyoto)",
-"x": "- **Walk time to Kyoto Tower** (only \"at the Central Exit\"; the tower's own site is blocked and kyoto.travel gives no minutes).\n- Kyoto City's \"Money Exchange Offices around Kyoto Station (PDF)\", linked from https://kyoto.travel/en/tax-rules , is on `global.kyoto.travel`, which is blocked.\n- Travelex hours from Travelex itself (site blocked); the station building's FAQ is the only source.\n- Whether the Japan Post Bank ATM at Kyoto Central Post Office takes foreign cards (JP Bank blocked).\n- Hours of the two JR West \"ATM Corner\" symbols, and which banks they are (map gives none). The Seven Bank entries above are the only ATM hours.",
-"u": [
-"https://kyoto.travel/en/tax-rules"
-]
-},
-{
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Shin-Osaka Station > A. Money",
 "x": "**Seven Bank ATM locator, Shin-Osaka** (checked 23 November 2026)\n- **JR Kyoto Line Shin-Osaka (code 0000024971): 1 ATM, 5:00–23:45; \"3F, Shinkansen South gate, concourse outside the gates\"** (3階 新幹線南口改札外コンコース)\n- JR Shin-Osaka Shinkansen ticket gates (code 0000037309): 2 ATMs, 5:40–23:50; \"inside the Central gate / inside the Transfer gate\"\n- Eki Marché Shin-Osaka (code 0000039774): 1 ATM, 6:30–23:00, ATM corner inside the gates\n- arde Shin-Osaka (code 0000032076): 1 ATM, 5:00–24:00, 2F common area\n- Osaka Metro Midosuji Line Shin-Osaka (code 0000026262): 1 ATM, 5:00–23:00, near North entrance No. 2\n- 7-Eleven shops with Seven Bank ATMs in the station, not 24 hours: Heart-in JR Shin-Osaka 1F (0000001356), Antre Marché Shin-Osaka Central Gate (0000021733, 2 ATMs), Heart-in JR Shin-Osaka East Gate (0000030482, 2 ATMs). Nearby 24-hour: 7-Eleven Heart-in Via Inn Shin-Osaka front (0000026774)",
 "u": []
@@ -17788,11 +17839,6 @@ export default [
 "u": [
 "https://www.westjr.co.jp/global/en/timetable/pdf/station_shin-osaka.pdf"
 ]
-},
-{
-"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Shin-Osaka Station > Not verified (Shin-Osaka)",
-"x": "- Whether the arde 2F currency exchange machine still exists and its 2026 hours (2019 source only).\n- Any staffed exchange counter at Shin-Osaka.\n- Walk times inside Shin-Osaka (none stated on the map).",
-"u": []
 },
 {
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Osaka Station / Umeda > A. Money",
@@ -17835,11 +17881,6 @@ export default [
 "https://osaka-info.jp/en/spot/osaka-station-city/",
 "https://osaka-info.jp/en/spot/kitashinchi/"
 ]
-},
-{
-"t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Osaka Station / Umeda > Not verified (Osaka)",
-"x": "- Floor of the Seven Bank \"JR Osaka Station\" ATM (Seven Bank says 3F Tourist Service Center; other sources put the tourist centre on 1F).\n- Any staffed currency-exchange counter at JR Osaka Station (Travelex site blocked).\n- Walk times to Grand Front Osaka, Hankyu or Hanshin stations, Kitashinchi from JR Osaka (official pages give direction only; Grand Front's own site is blocked; OSAKA-INFO's Grand Front page lists stations but no minutes).\n- Umeda Sky Building's own access page (blocked).\n- Japan Post Bank ATMs in Umeda (JP Bank blocked).",
-"u": []
 },
 {
 "t": "station atm exits > Tokyo, Kyoto and Shin-Osaka/Osaka stations: money, ATMs and exits (sources) > Tokyo Station baggage (Tokyo Station City, read 5 Dec 2026)",

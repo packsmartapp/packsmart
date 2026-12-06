@@ -298,7 +298,7 @@ Already in our notes (pointed to, not repeated):
   "毎年6日間、旧暦5月1日～3日、旧暦10月1日～3日を休息日とし、どなたも御嶽内へ立ち入ることはできません". English page dates:
   2026: 9-11 November; 2027: 5-7 June and 29-31 October. (Sources: https://sefa.okinawa/openinghours/ ;
   https://sefa.okinawa/en/ , read 5 Dec 2026)
-- This winter: "排水路工事のため" the area beyond 御門口（ウジョウグチ） is closed 2 Nov 2026 (Mon) to 5 Jan 2027 (Tue)
+- Sefa-utaki this winter (so in December 2026 the site is open only up to Ujo-guchi): "排水路工事のため" the area beyond 御門口（ウジョウグチ） is closed 2 Nov 2026 (Mon) to 5 Jan 2027 (Tue)
   "予定"; admission is free during this period and "見学できる範囲は御門口（ウジョウグチ）までとなります"; a pilgrimage
   certificate (巡礼記念証) is given out. OCVB (10 Mar 2026): Phase 2, 2 Nov 2026 to 5 Jan 2027 (tentative), the path
   "between the three-way intersection and Ujo-guchi" and "around the worship area (Ufuguui)". (Sources:

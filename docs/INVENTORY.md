@@ -36,6 +36,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_japan_words.js`
 - `api/_offers.js`
 - `api/_packy_png.js`
+- `api/_visa.js`
 - `api/_winter.js`
 - `api/ask.js`
 - `api/checklist-ics.js`
@@ -223,6 +224,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |
+| `visa_eval.mjs` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
 
 ## public/ pages

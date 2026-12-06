@@ -1,0 +1,72 @@
+// Packy's visa check (6 Dec 2026, D66): api/_visa.js against the official note and against traveller questions.
+// 1. The table: 74 visa-exempt countries and regions, each named in the note's MOFA exemption section, the 15 and 30 day
+//    stays as MOFA states them, and the eVISA lists as MOFA's eVISA page names them.
+// 2. Questions: the passport and residence Packy reads, and the verdict it hands the AI (visa or no visa, how to apply).
+// No network, no AI call. Run from the repo root:  node tools/visa_eval.mjs   (-v prints every note)
+// Add a question whenever a reader's visa question gets a weak or wrong answer.
+import fs from 'fs';
+const V = await import(process.cwd() + '/api/_visa.js');
+const note = fs.readFileSync('docs/research/japan-visa-sources.md', 'utf8');
+let fail = 0;
+const bad = m => { fail++; console.log('FAIL ' + m); };
+
+// 1. the table against the note
+const flat = t => t.replace(/\s+/g, ' ');
+const exSec = flat(note).slice(flat(note).indexOf('## MOFA: Exemption of Visa'), flat(note).indexOf('## MOFA: Visa Application Form'));
+if (!exSec.includes('74 countries and regions')) bad('the note no longer says 74 countries and regions');
+if (V.EXEMPT.length !== 74) bad('EXEMPT has ' + V.EXEMPT.length + ' entries, MOFA lists 74');
+for (const [, name, days] of V.EXEMPT) {
+  if (!exSec.includes(name)) bad('not in the note\'s exemption list: ' + name);
+  const want = /^(Indonesia|Thailand)$/.test(name) ? 15 : /^(Brunei|Qatar)$/.test(name) ? 30 : 90;
+  if (days !== want) bad(name + ' has ' + days + ' days, MOFA says ' + want);
+}
+if (!/'15 days' for Indonesia and Thailand, '30 days' for Brunei and Qatar/.test(exSec)) bad('the period-of-stay line changed in the note');
+const evSec = flat(note).slice(flat(note).indexOf('## MOFA: The JAPAN eVISA system'), flat(note).indexOf('## MOFA: FAQ about JAPAN eVISA'));
+if (!/Australia, Brazil, Cambodia, Canada, Saudi Arabia, South Africa, Taiwan, United Kingdom, U\.S\.A\./.test(evSec)) bad('eVISA online list changed in the note');
+if (!/Hong Kong, India, Indonesia, Macau, Mongolia, the Republic of Korea, Singapore and United Arab Emirates/.test(evSec)) bad('eVISA agency list changed in the note');
+if (V.EVISA_ONLINE.length !== 9 || V.EVISA_AGENCY.length !== 8) bad('eVISA lists are not 9 online and 8 agency');
+
+// 2. questions: [question, passport key, residence key, regex the note must match, regex it must not match]
+const CASES = [
+  ['Do Indian passport holders need a visa for Japan?', 'india', '', /not on MOFA's list.*a visa is needed.*VFS Global/s],
+  ['Do Indians need a visa for Japan?', 'india', '', /a visa is needed/],
+  ['I live in Dubai with an Indian passport, do I need a visa for Japan?', 'india', 'uae', /a visa is needed.*Residents of United Arab Emirates can get the JAPAN eVISA, but apply through an accredited agency/s, /VFS Global's Japan visa centres/],
+  ['Indian living in Singapore, how to get Japan visa', 'india', 'singapore', /accredited agency/],
+  ['I am Indian but live in London, do I need a visa for Japan?', 'india', 'uk', /apply for the JAPAN eVISA online/],
+  ['do i need a visa for japan if i have a german passport but live in india', 'germany', 'india', /no visa is needed.*up to 90 days.*6 months/s],
+  ['Do US passport holders need a visa for Japan?', 'usa', '', /no visa is needed.*90 days/s],
+  ['Do Americans need a visa for Japan?', 'usa', '', /no visa is needed/],
+  ['I am British, do I need a visa for Japan?', 'uk', '', /no visa is needed.*6 months/s],
+  ['Do Australians need a visa to visit Japan?', 'australia', '', /no visa is needed/],
+  ['Do Thai people need a visa for Japan?', 'thailand', '', /up to 15 days.*ePassport/s],
+  ['Indonesian passport, visa for Japan?', 'indonesia', '', /up to 15 days.*registered an ICAO-compliant ePassport/s],
+  ['Do Brazilians need a visa for Japan?', 'brazil', '', /no visa is needed.*ePassport/s],
+  ['Does a Qatari need a visa for Japan?', 'qatar', '', /up to 30 days/],
+  ['Uruguayan passport issued in 2025, can I visit Japan without a visa?', 'uruguay', '', /16 April 2025/],
+  ['Do Filipinos need a visa for Japan?', 'philippines', '', /a visa is needed.*packaged tour/s],
+  ['Chinese citizen, do I need a visa for Japan?', 'china', '', /a visa is needed/],
+  ['Do Vietnamese need a visa for Japan?', 'vietnam', '', /a visa is needed/],
+  ['Do Pakistanis need a visa for Japan?', 'pakistan', '', /a visa is needed.*embassy or consulate/s, /eVISA online/],
+  ['Nigerian passport, do I need a Japan visa?', 'nigeria', '', /a visa is needed/],
+  ['Do Colombians need a visa for Japan?', 'colombia', '', /strictly examined/],
+  ['Do Malaysians need a visa for Japan?', 'malaysia', '', /no visa is needed.*ePassport/s],
+  ['Do South Africans need a visa for Japan?', 'southafrica', '', /a visa is needed.*eVISA online/s],
+  ['Brazilian living in Canada, visa for Japan?', 'brazil', 'canada', /no visa is needed/],
+  ['Do I need a visa for Japan?', '', '', /PASSPORT NOT GIVEN/],
+  ['visa for Japan?', '', '', /PASSPORT NOT GIVEN/],
+  ['I am from Bangalore, how do I apply for Japan visa?', '', 'india', /PASSPORT NOT GIVEN.*VFS Global/s],
+  ['How long does a Japan visa take from Mumbai?', '', 'india', /VFS Global/],
+  ['Can I show a screenshot of my eVISA at the airport?', '', '', /PASSPORT NOT GIVEN|VISA CHECK/],
+];
+const NOTVISA = ['Can I pay with Visa in Japan?', 'Is Visa accepted at ATMs in Japan?', 'Do shops take Visa cards?', 'Can I use my Visa debit card at 7-Eleven?'];
+const verbose = process.argv.includes('-v');
+let ok = 0;
+for (const [q, nat, res, rx, notRx] of CASES) {
+  const p = V.parse(q), n = V.visaCheck(q);
+  const good = p.nat === nat && p.res === res && rx.test(n) && !(notRx && notRx.test(n));
+  if (good) ok++; else bad(q + '  read ' + JSON.stringify(p) + ' want ' + JSON.stringify({ nat, res }));
+  if (verbose || !good) console.log('     ' + n.split('\n').slice(1, -1).join(' ').slice(0, 400));
+}
+for (const q of NOTVISA) { if (V.isVisaQ(q)) bad('card question read as a visa question: ' + q); else ok++; }
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+if (fail) process.exit(1);

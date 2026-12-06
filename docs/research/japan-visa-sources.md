@@ -296,7 +296,7 @@ Multiple 5 - Short Term Business Visa for Business Purpose for Indian Nationals;
 for Intellectual Figure (Indian Nationals); Multiple 7 - Spouse or Children of Individual who has Employment Visa in
 Japan. (The pages behind each choice not read yet.)
 
-## VFS Global: Japan in India, "Tourism Visa" (overview, fees, documents, photo, processing)
+## VFS Global: Japan in India, "Tourism Visa" (overview, fees, documents, picture size, processing)
 
 Source: VFS Global's Japan visa site for India, "Visa Types" > "Tourism Visa", tabs Overview, Visa Fees, Documents
 Required (a VFS PDF), Photo Specifications and Processing Time; owner's screenshots, read 6 Dec 2026. The fees tab

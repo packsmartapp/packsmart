@@ -1,0 +1,168 @@
+// Japan visa rules for Packy (6 Dec 2026, D66: Packy on visas is a front desk, not an agent).
+// Every rule here is copied from docs/research/japan-visa-sources.md (MOFA's "Exemption of Visa (Short-Term Stay)",
+// dated 1 Sep 2025, and "The JAPAN eVISA system", dated 15 May 2026; the Embassy of Japan in India; VFS Global),
+// read 6 Dec 2026 from the owner's screenshots. tools/visa_eval.mjs checks the table against the note and the answers
+// for many passports; run it after any change here or to the note.
+// visaCheck(text) reads the traveller's passport and country of residence from the question (and the chat before it)
+// and returns a note Packy puts first, so the AI only phrases a verdict it cannot change. It never guesses: a passport
+// it cannot read means "ask which passport and where you live".
+
+export const CHECKED = '6 December 2026';
+export const SRC_EXEMPT = "Ministry of Foreign Affairs of Japan, \"Exemption of Visa (Short-Term Stay)\", dated 1 September 2025";
+export const SRC_EVISA = "Ministry of Foreign Affairs of Japan, \"The JAPAN eVISA system\", dated 15 May 2026";
+
+// MOFA's conditions, in its words (Notes 1 to 11 of the exemption page)
+const C = {
+  reg: 'visas are not required only for those who have registered an ICAO-compliant ePassport with the diplomatic missions of Japan (registration valid three years or until the passport expires, whichever comes first)',
+  epass: 'visas are not required only for holders of an ePassport in compliance with ICAO standards; those who do not hold such an ePassport are requested to obtain a visa in advance, otherwise they will be refused entry',
+  myepass: 'visas are not required only for holders of an ePassport in compliance with ICAO standards; those who do not hold one are advised to obtain a visa in advance, otherwise they will be strictly examined and may be refused entry',
+  mrp: 'visas are not required only for holders of a Machine-Readable Passport (MRP) in compliance with ICAO standards; those who do not hold one are advised to obtain a visa in advance, otherwise they will be strictly examined and may be refused entry',
+  tw: 'the visa exemption is limited to passport holders with a personal ID number',
+  hk: 'visas are not required only for holders of an HKSAR passport, or a British National Overseas (BNO) passport with the right of residence in Hong Kong',
+  mo: 'visas are not required only for holders of a Macao SAR passport',
+  six: 'the exemption permits stays of up to 6 months; to stay more than 90 days, apply for an extension to the Ministry of Justice (Regional Immigration Bureau) before the permitted period of stay expires',
+  uy: 'the new Uruguayan ordinary passport issued after 16 April 2025 without a place of birth on the data page is not recognised as valid by the Japanese government; the exemption applies only to holders of the old version of the passport',
+};
+
+// [key, name, days, condition]: the 74 countries and regions on MOFA's list
+export const EXEMPT = [
+  ['brunei', 'Brunei', 30, ''], ['indonesia', 'Indonesia', 15, C.reg], ['malaysia', 'Malaysia', 90, C.myepass],
+  ['korea', 'Republic of Korea', 90, ''], ['singapore', 'Singapore', 90, ''], ['thailand', 'Thailand', 15, C.epass],
+  ['hongkong', 'Hong Kong', 90, C.hk], ['macao', 'Macao', 90, C.mo], ['taiwan', 'Taiwan', 90, C.tw],
+  ['canada', 'Canada', 90, ''], ['usa', 'United States', 90, ''],
+  ['argentina', 'Argentina', 90, ''], ['bahamas', 'Bahamas', 90, ''], ['barbados', 'Barbados', 90, C.mrp],
+  ['brazil', 'Brazil', 90, C.epass], ['chile', 'Chile', 90, ''], ['costarica', 'Costa Rica', 90, ''],
+  ['dominicanrep', 'Dominican Republic', 90, ''], ['elsalvador', 'El Salvador', 90, ''], ['guatemala', 'Guatemala', 90, ''],
+  ['honduras', 'Honduras', 90, ''], ['panama', 'Panama', 90, C.epass], ['paraguay', 'Paraguay', 90, C.epass],
+  ['peru', 'Peru', 90, C.epass], ['mexico', 'Mexico', 90, C.six], ['suriname', 'Suriname', 90, ''], ['uruguay', 'Uruguay', 90, C.uy],
+  ['australia', 'Australia', 90, ''], ['newzealand', 'New Zealand', 90, ''],
+  ['israel', 'Israel', 90, ''], ['qatar', 'Qatar', 30, C.reg], ['turkiye', 'Turkiye', 90, C.mrp], ['uae', 'United Arab Emirates', 90, C.epass],
+  ['lesotho', 'Lesotho', 90, C.mrp], ['mauritius', 'Mauritius', 90, ''], ['tunisia', 'Tunisia', 90, ''],
+  ['andorra', 'Andorra', 90, ''], ['austria', 'Austria', 90, C.six], ['belgium', 'Belgium', 90, ''], ['bulgaria', 'Bulgaria', 90, ''],
+  ['croatia', 'Croatia', 90, ''], ['cyprus', 'Cyprus', 90, ''], ['czech', 'Czech Republic', 90, ''], ['denmark', 'Denmark', 90, ''],
+  ['estonia', 'Estonia', 90, ''], ['finland', 'Finland', 90, ''], ['france', 'France', 90, ''], ['germany', 'Germany', 90, C.six],
+  ['greece', 'Greece', 90, ''], ['hungary', 'Hungary', 90, ''], ['iceland', 'Iceland', 90, ''], ['ireland', 'Ireland', 90, C.six],
+  ['italy', 'Italy', 90, ''], ['latvia', 'Latvia', 90, ''], ['liechtenstein', 'Liechtenstein', 90, C.six], ['lithuania', 'Lithuania', 90, ''],
+  ['luxembourg', 'Luxembourg', 90, ''], ['malta', 'Malta', 90, ''], ['monaco', 'Monaco', 90, ''], ['montenegro', 'Montenegro', 90, C.epass],
+  ['netherlands', 'Netherlands', 90, ''], ['northmacedonia', 'North Macedonia', 90, ''], ['norway', 'Norway', 90, ''], ['poland', 'Poland', 90, ''],
+  ['portugal', 'Portugal', 90, ''], ['romania', 'Romania', 90, ''], ['sanmarino', 'San Marino', 90, ''], ['serbia', 'Serbia', 90, C.epass],
+  ['slovakia', 'Slovakia', 90, ''], ['slovenia', 'Slovenia', 90, ''], ['spain', 'Spain', 90, ''], ['sweden', 'Sweden', 90, ''],
+  ['switzerland', 'Switzerland', 90, C.six], ['uk', 'United Kingdom', 90, C.six],
+];
+
+// Not on the list but named by MOFA (Note 10), or common passports we must recognise to say "a visa is needed"
+const OTHER = { colombia: 'Colombia', india: 'India', china: 'China', philippines: 'the Philippines', vietnam: 'Viet Nam',
+  pakistan: 'Pakistan', bangladesh: 'Bangladesh', srilanka: 'Sri Lanka', nepal: 'Nepal', russia: 'Russia', ukraine: 'Ukraine',
+  southafrica: 'South Africa', saudi: 'Saudi Arabia', egypt: 'Egypt', nigeria: 'Nigeria', kenya: 'Kenya', ghana: 'Ghana',
+  cambodia: 'Cambodia', myanmar: 'Myanmar', mongolia: 'Mongolia', kazakhstan: 'Kazakhstan', uzbekistan: 'Uzbekistan',
+  iran: 'Iran', iraq: 'Iraq', jordan: 'Jordan', lebanon: 'Lebanon', morocco: 'Morocco', ethiopia: 'Ethiopia',
+  oman: 'Oman', kuwait: 'Kuwait', bahrain: 'Bahrain', laos: 'Laos', bhutan: 'Bhutan', maldives: 'the Maldives',
+  venezuela: 'Venezuela', ecuador: 'Ecuador', bolivia: 'Bolivia', cuba: 'Cuba', jamaica: 'Jamaica', fiji: 'Fiji', georgia: 'Georgia',
+  armenia: 'Armenia', azerbaijan: 'Azerbaijan', belarus: 'Belarus', albania: 'Albania', bosnia: 'Bosnia and Herzegovina', moldova: 'Moldova' };
+const COLOMBIA = 'Nationals of Colombia are advised to obtain a visa in advance, otherwise they will be strictly examined and may be refused entry (MOFA, Note 10).';
+
+// JAPAN eVISA by country of residence (MOFA's eVISA page, 15 May 2026)
+export const EVISA_ONLINE = ['australia', 'brazil', 'cambodia', 'canada', 'saudi', 'southafrica', 'taiwan', 'uk', 'usa'];
+export const EVISA_AGENCY = ['hongkong', 'india', 'indonesia', 'macao', 'mongolia', 'korea', 'singapore', 'uae'];
+const EVISA_OWN = { china: 'nationals of China who reside in China', philippines: 'nationals of the Philippines who reside in the Philippines and join a packaged tour organized by designated travel agencies', vietnam: 'nationals of Viet Nam who reside in Viet Nam and join a packaged tour organized by designated travel agencies' };
+
+// How travellers write each country: names, short forms and demonyms (lowercase; matched on word boundaries)
+const NAMES = {
+  brunei: 'brunei|bruneian', indonesia: 'indonesia|indonesian', malaysia: 'malaysia|malaysian', korea: 'south korea|korea|korean|republic of korea',
+  singapore: 'singapore|singaporean', thailand: 'thailand|thai', hongkong: 'hong kong|hongkong|hong konger|hkSAR|bno', macao: 'macao|macau|macanese',
+  taiwan: 'taiwan|taiwanese', canada: 'canada|canadian', usa: 'usa|u\\.s\\.a\\.?|u\\.s\\.|united states|america|american', argentina: 'argentina|argentine|argentinian',
+  bahamas: 'bahamas|bahamian', barbados: 'barbados|barbadian|bajan', brazil: 'brazil|brazilian', chile: 'chile|chilean', costarica: 'costa rica|costa rican',
+  dominicanrep: 'dominican republic|dominican', elsalvador: 'el salvador|salvadoran|salvadorean', guatemala: 'guatemala|guatemalan', honduras: 'honduras|honduran',
+  panama: 'panama|panamanian', paraguay: 'paraguay|paraguayan', peru: 'peru|peruvian', mexico: 'mexico|mexican', suriname: 'suriname|surinamese', uruguay: 'uruguay|uruguayan',
+  australia: 'australia|australian|aussie', newzealand: 'new zealand|new zealander|nz', israel: 'israel|israeli', qatar: 'qatar|qatari',
+  turkiye: 'turkiye|türkiye|turkey|turkish', uae: 'uae|u\\.a\\.e\\.?|united arab emirates|emirati|emirates|dubai|abu dhabi|sharjah', lesotho: 'lesotho|basotho|mosotho', mauritius: 'mauritius|mauritian',
+  tunisia: 'tunisia|tunisian', andorra: 'andorra|andorran', austria: 'austria|austrian', belgium: 'belgium|belgian', bulgaria: 'bulgaria|bulgarian', croatia: 'croatia|croatian',
+  cyprus: 'cyprus|cypriot', czech: 'czech republic|czechia|czech', denmark: 'denmark|danish|dane', estonia: 'estonia|estonian', finland: 'finland|finnish|finn',
+  france: 'france|french', germany: 'germany|german', greece: 'greece|greek', hungary: 'hungary|hungarian', iceland: 'iceland|icelandic|icelander',
+  ireland: 'ireland|irish', italy: 'italy|italian', latvia: 'latvia|latvian', liechtenstein: 'liechtenstein', lithuania: 'lithuania|lithuanian',
+  luxembourg: 'luxembourg|luxembourgish', malta: 'malta|maltese', monaco: 'monaco|monegasque', montenegro: 'montenegro|montenegrin', netherlands: 'netherlands|holland|dutch',
+  northmacedonia: 'north macedonia|macedonia|macedonian', norway: 'norway|norwegian', poland: 'poland|polish', portugal: 'portugal|portuguese', romania: 'romania|romanian',
+  sanmarino: 'san marino|sammarinese', serbia: 'serbia|serbian', slovakia: 'slovakia|slovak', slovenia: 'slovenia|slovenian|slovene', spain: 'spain|spanish',
+  sweden: 'sweden|swedish|swede', switzerland: 'switzerland|swiss', uk: 'uk|u\\.k\\.|united kingdom|britain|great britain|british|england|scotland|scottish|wales|welsh|northern ireland',
+  colombia: 'colombia|colombian', india: 'india|indian', china: 'china|chinese|prc', philippines: 'philippines|filipino|filipina|philippine', vietnam: 'vietnam|viet nam|vietnamese',
+  pakistan: 'pakistan|pakistani', bangladesh: 'bangladesh|bangladeshi', srilanka: 'sri lanka|sri lankan|srilankan', nepal: 'nepal|nepali|nepalese', russia: 'russia|russian',
+  ukraine: 'ukraine|ukrainian', southafrica: 'south africa|south african', saudi: 'saudi arabia|saudi', egypt: 'egypt|egyptian', nigeria: 'nigeria|nigerian', kenya: 'kenya|kenyan',
+  ghana: 'ghana|ghanaian', cambodia: 'cambodia|cambodian', myanmar: 'myanmar|burmese|burma', mongolia: 'mongolia|mongolian', kazakhstan: 'kazakhstan|kazakh',
+  uzbekistan: 'uzbekistan|uzbek', iran: 'iran|iranian', iraq: 'iraq|iraqi', jordan: 'jordan|jordanian', lebanon: 'lebanon|lebanese', morocco: 'morocco|moroccan',
+  ethiopia: 'ethiopia|ethiopian', oman: 'oman|omani', kuwait: 'kuwait|kuwaiti', bahrain: 'bahrain|bahraini', laos: 'laos|lao|laotian', bhutan: 'bhutan|bhutanese',
+  maldives: 'maldives|maldivian', venezuela: 'venezuela|venezuelan', ecuador: 'ecuador|ecuadorian', bolivia: 'bolivia|bolivian', cuba: 'cuba|cuban', jamaica: 'jamaica|jamaican',
+  fiji: 'fiji|fijian', georgia: 'georgia|georgian', armenia: 'armenia|armenian', azerbaijan: 'azerbaijan|azerbaijani|azeri', belarus: 'belarus|belarusian',
+  albania: 'albania|albanian', bosnia: 'bosnia and herzegovina|bosnia|bosnian', moldova: 'moldova|moldovan',
+};
+// cities people name for where they live
+const CITY = { india: 'mumbai|delhi|new delhi|bangalore|bengaluru|chennai|kolkata|hyderabad|pune|ahmedabad|kochi|gurugram|gurgaon|noida|lucknow|chandigarh|jaipur|goa|kerala|karnataka|maharashtra|tamil nadu|gujarat|punjab',
+  uk: 'london|manchester|edinburgh|birmingham|glasgow', usa: 'new york|california|texas|chicago|san francisco|los angeles|seattle|boston',
+  canada: 'toronto|vancouver|montreal', australia: 'sydney|melbourne|brisbane|perth', singapore: '', uae: '', hongkong: '', korea: 'seoul|busan',
+  saudi: 'riyadh|jeddah', southafrica: 'johannesburg|cape town', brazil: 'sao paulo|são paulo|rio de janeiro' };
+
+const NAME_OF = Object.fromEntries([...EXEMPT.map(e => [e[0], e[1]]), ...Object.entries(OTHER)]);
+const RX = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [k, new RegExp('(?:^|[^a-z])(?:' + v + ')s?(?![a-z])', 'i')]));
+const CRX = Object.fromEntries(Object.entries(CITY).filter(([, v]) => v).map(([k, v]) => [k, new RegExp('(?:^|[^a-z])(?:' + v + ')(?![a-z])', 'i')]));
+
+// a visa question (not a Visa card)
+export const VISAQ = /\bvisas?\b(?! (?:card|debit|credit|contactless|payment|logo))|e-?visa|visa[- ]free|visa exemption|\bvfs\b|issuance notice|landing permission|entry requirements?|do i need .{0,20}(?:permit|visa)|can i (?:enter|visit|travel to) japan (?:with|on) (?:a|an|my) .{0,25}passport|passport holders?\b/i;
+const NOT_VISA = /(?:use|pay|paying|accept(?:ed|s)?|take|takes|my) (?:a |my )?visa(?! (?:for|to|on|application|fee))|visa (?:or|and) (?:mastercard|master card|amex|jcb)|visa card|visa debit|visa credit/i;
+const MONEYQ = /\b(?:pay|paying|payment|card|cards|atm|atms|cash|withdraw\w*|accept\w*|contactless)\b/i;
+const ENTRYQ = /\b(?:need|apply|applying|application|passport|embassy|consulate|vfs|e-?visa|entry|enter|exempt\w*|holders?)\b/i;
+export function isVisaQ(text) { return VISAQ.test(text) && !NOT_VISA.test(text) && !(MONEYQ.test(text) && !ENTRYQ.test(text)); }
+
+// where a phrase sits: "I live in Dubai" (residence) or "Indian passport" (passport)
+const RES_CUE = /(?:live|living|lives|reside|residing|resident|based|settled)\s+(?:in|at|of)\s+(?:the\s+)?([a-z .'-]{2,40})/gi;
+const cut = x => ' ' + x.split(/\b(?:with|for|on|and|but|as|holding|hold|have|having|do|does|can|need|needs|travel\w*|visit\w*|going)\b|[,.?!]/)[0] + ' ';
+function findIn(s, rx) { const hits = []; for (const k in rx) { const m = s.match(rx[k]); if (m) hits.push([m.index, k]); } return hits.sort((a, b) => a[0] - b[0]).map(h => h[1]); }
+export function parse(text) {
+  const s = ' ' + String(text || '').toLowerCase().replace(/[’']/g, "'") + ' ';
+  let res = '';
+  for (const m of s.matchAll(RES_CUE)) { const k = findIn(cut(m[1]), RX)[0] || findIn(cut(m[1]), CRX)[0]; if (k) { res = k; break; } }
+  // passport: "<x> passport", "<x> national/citizen", "I'm <demonym>", "from <x>"; else the first country named that is not the residence
+  const strip = res ? s.replace(RES_CUE, (all, g) => all.slice(0, all.length - g.length).replace(/\S+/g, ' ') + g.slice(cut(g).trim().length)) : s;
+  let nat = '';
+  const pm = strip.match(/([a-z .'-]{2,40})\s+(?:passport|passports|national|nationals|citizen|citizens|citizenship|nationality)/);
+  if (pm) nat = findIn(' ' + pm[1].split(/\b(?:an?|the|my|with|on|hold|have|holding)\b/).pop() + ' ', RX).pop() || '';
+  if (!nat && /\bus (?:passport|citizen|national)/.test(strip)) nat = 'usa';
+  if (!nat) { const m2 = strip.match(/(?:passport|citizen|national)\s+(?:of|from)\s+(?:the\s+)?([a-z .'-]{2,40})/); if (m2) nat = findIn(' ' + m2[1] + ' ', RX)[0] || ''; }
+  if (!nat) nat = findIn(strip.replace(/\bjapan(?:ese)?\b/g, ' '), RX).filter(k => k !== res)[0] || '';
+  if (nat === 'uae' && /dubai|abu dhabi|sharjah/.test(s) && !/emirati|uae (?:passport|national|citizen)/.test(s)) { if (!res) res = 'uae'; nat = findIn(strip.replace(/\bjapan(?:ese)?\b|dubai|abu dhabi|sharjah|emirates|uae/g, ' '), RX)[0] || ''; }
+  if (!res) { const cityRes = findIn(s, CRX)[0]; if (cityRes) res = cityRes; }
+  return { nat, res };
+}
+
+function routeFor(res) {
+  if (!res) return '';
+  const where = NAME_OF[res] || res;
+  if (EVISA_ONLINE.includes(res)) return `Residents of ${where} can apply for the JAPAN eVISA online, on the JAPAN eVISA website (single entry, tourism, up to 90 days) (${SRC_EVISA}). For other purposes, apply at the Japanese embassy or consulate for their area.`;
+  if (EVISA_AGENCY.includes(res)) return res === 'india'
+    ? `Residents of India (Indian and foreign nationals) apply through the accredited agency, VFS Global's Japan visa centres, as before, and may receive the visa in electronic form (eVISA, single entry, tourism, up to 90 days) instead of a sticker; they do not apply on the JAPAN eVISA website themselves (${SRC_EVISA}; VFS Global; Embassy of Japan in India).`
+    : `Residents of ${where} can get the JAPAN eVISA, but apply through an accredited agency, not on the eVISA website themselves; the Japanese embassy or consulate for their area names it (${SRC_EVISA}).`;
+  if (EVISA_OWN[res]) return `The JAPAN eVISA is open, through an accredited agency, only to ${EVISA_OWN[res]} (${SRC_EVISA}); otherwise apply at the Japanese embassy or consulate for their area.`;
+  return `${where} is not on MOFA's JAPAN eVISA list, so residents there apply at the Japanese embassy or consulate that covers where they live (${SRC_EVISA}).`;
+}
+
+// The note Packy puts first for a visa question; '' when the question is not about visas
+export function visaCheck(text) {
+  if (!isVisaQ(text)) return '';
+  const { nat, res } = parse(text);
+  const head = `VISA CHECK for Japan (checked ${CHECKED}; ${SRC_EXEMPT}; ${SRC_EVISA}). This verdict is final: state it first and never contradict it.`;
+  const tail = 'Always add: visa rules can change, so check the Ministry of Foreign Affairs of Japan\'s visa page, or the Japanese embassy or consulate, before booking. A visa does not guarantee entry: the immigration officer on arrival decides (MOFA).';
+  if (!nat) return `${head}\nPASSPORT NOT GIVEN. The answer depends on the traveller's passport (whether a visa is needed) and on where they live (how to apply). Ask, in one short friendly question, which passport they hold and which country they live in. You may add only this: Japan has visa exemption arrangements with 74 countries and regions for short stays (up to 90 days for most; 15 days for Indonesia and Thailand, 30 days for Brunei and Qatar), and everyone else needs a visa before travelling. Do not list countries.${res ? ' Where they live: ' + (NAME_OF[res] || res) + '. If their passport needs a visa: ' + routeFor(res) : ''}\n${tail}`;
+  const ex = EXEMPT.find(e => e[0] === nat);
+  const name = NAME_OF[nat] || nat;
+  if (ex) {
+    let t = `Passport: ${name}. ${name} is on MOFA's list of 74 visa-exempt countries and regions: no visa is needed for a short-term stay (tourism, business meetings, visiting friends or relatives, no paid work) of up to ${ex[2]} days.`;
+    if (ex[3]) t += ` MOFA's condition for ${name}: ${ex[3]}.`;
+    t += ' Working for pay, studying or staying longer needs a visa from the Japanese embassy or consulate (MOFA).';
+    return `${head}\n${t}\n${tail}`;
+  }
+  let t = `Passport: ${name}. ${name} is not on MOFA's list of 74 visa-exempt countries and regions: a visa is needed before travelling to Japan, even for tourism; it cannot be obtained on arrival.`;
+  if (nat === 'colombia') t += ' ' + COLOMBIA;
+  const r = res || (EVISA_ONLINE.includes(nat) || EVISA_AGENCY.includes(nat) || EVISA_OWN[nat] ? nat : '');
+  if (r) t += (res ? '' : ` If they live in ${name}: `) + ' ' + routeFor(r);
+  if (!res) t += ' Where they live decides how to apply: if it is not clear, ask which country they live in.';
+  if (r === 'india') t += ' For India the notes give the documents, fees, consular districts, processing time and the eVISA notice: use them.';
+  return `${head}\n${t.replace(/\s+/g, ' ').trim()}\n${tail}`;
+}
