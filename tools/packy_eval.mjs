@@ -714,3 +714,8 @@ for (const [q, topic, rx, notRx, earlier] of CASES) {
   if (verbose || !rank || rank > 5) top.slice(0, 5).forEach((p, i) => console.log('        ' + (i + 1) + ' ' + p.t.split(' > ').slice(-2).join(' > ').slice(0, 90)));
 }
 console.log('\n' + hit + '/' + CASES.length + ' questions have a right note in the top 5');
+// the reader's alphabet (6 Dec 2026): Hinglish in Latin letters, and the guard that asks again when another script slips in
+const { latinOnly, otherScript } = await import(process.cwd() + '/api/ask.js');
+const alpha = [latinOnly('kitna kharcha aayega?'), latinOnly('¿Cuánto cuesta?'), !latinOnly('कितना खर्चा?'), otherScript('bशarte sabhi') === 1, otherScript('Asakusa (浅草), café') === 0];
+if (alpha.some(x => !x)) { console.log('FAIL alphabet checks', alpha); process.exit(1); }
+console.log('alphabet checks ok');

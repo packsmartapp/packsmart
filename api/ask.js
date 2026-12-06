@@ -588,6 +588,8 @@ function factOk(raw, notes) {
 // English visa check in api/_visa.js picks the verdict; the answer is then written in the reader's language.
 // a question typed in Latin letters in a language with its own script ("kitna kharcha aayega?", 6 Dec 2026) is answered in
 // Latin letters, not in Devanagari; true for any question with no letters outside the Latin alphabet
+// letters outside Latin, Japanese and Chinese (the notes keep some Japanese names): how many
+export const otherScript = t => (String(t).match(/[^\P{L}\p{Script=Latin}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu) || []).length;
 export const latinOnly = q => /\p{L}/u.test(q) && !/[^\p{Script=Latin}\P{L}]/u.test(String(q));
 async function toEnglish(q, key) {
   const ask = 'Translate this message, sent to a Japan travel helper, into plain English. Keep every country, nationality and city exactly ' +
@@ -698,15 +700,28 @@ export default async function handler(req, res) {
     contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet, tip and caveat (for a visa answer also the "rules can change" and "a visa does not guarantee entry" lines), and the NEXT suggestions. Only for a station, airport or train line the traveller must find on English signs, add its English sign name once in round brackets, for example estación de Tokio (Tokyo Station); never for Japan, Tokyo or other country and city names, and never for ordinary words. ${latinOnly(q) ? 'The traveller typed in Latin letters, so write the answer and the NEXT suggestions in Latin letters too, the way people type their language on a phone (for Hindi, Hinglish: "Tokyo mein subway ka 24 ghante ka pass ..."); never in Devanagari or any other script. ' : ''}No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
   };
-  try {
+  const gen = async b => {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b),
     });
     const data = await r.json();
     const answer = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
       ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim() : '';
+    return { r, data, answer };
+  };
+  try {
+    let { r, data, answer } = await gen(body);
     if (!r.ok || !answer) return fallback(r.status + ' ' + String((data && data.error && (data.error.status || data.error.message)) || ''));
-    console.log(JSON.stringify({ ...log, answered: 'yes', ms: Date.now() - t0 }));
+    // the alphabet guard (owner, 6 Dec 2026): a Hinglish answer once read "bशarte"; a question typed in Latin letters whose
+    // answer has letters of another script (Japanese names aside) is asked once more, and the cleaner answer is kept
+    let retried = false;
+    if (lang && latinOnly(q) && otherScript(answer)) {
+      retried = true;
+      const again = await gen({ ...body, contents: [{ role: 'user', parts: [{ text: body.contents[0].parts[0].text + '\n\nUSE LATIN LETTERS ONLY (a-z): not one letter of Devanagari or any other script.' }] }],
+        generationConfig: { ...body.generationConfig, temperature: 0 } }).catch(() => null);
+      if (again && again.r.ok && again.answer && otherScript(again.answer) < otherScript(answer)) answer = again.answer;
+    }
+    console.log(JSON.stringify({ ...log, answered: 'yes', retried: retried || undefined, ms: Date.now() - t0 }));
     let text = answer.replace(/^\s*(?:(?:hi|hello|konnichiwa)[!,.]?\s*)?(?:i(?:'|\u2019)?m|i am)\s+packy\b[^.\n]*[.!]\s*(?:my answers come from[^.\n]*[.!]\s*)?/i, '').trim(), next = [];
     const m = text.match(/\n?\s*NEXT:\s*(.*)\s*$/i);
     if (m) { text = text.slice(0, m.index).trim(); next = m[1].split('|').map(x => x.trim().replace(/^[-*\d.\s]+/, '')).filter(x => x.length > 4 && x.length < 90).slice(0, 3); }
