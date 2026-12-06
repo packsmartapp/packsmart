@@ -61,6 +61,8 @@ process.env.INBOUND_SECRET = 'test-secret';
 const inbound = await import('../api/inbound.js');
 const sent = [];
 inbound.deps.smtp = () => ({ sendMail: async m => { sent.push(m); return { messageId: 'x' }; } });
+const notified = [];
+inbound.deps.notify = async (c, m) => { notified.push(c ? 'imap' : 'smtp'); sent.push(m); };
 let asked = [];
 inbound.deps.packy = async (q, ctx) => { asked.push({ q, ctx }); return { ok: true, answer: 'France is visa-exempt for up to 90 days.\n\n- Check the **Ministry of Foreign Affairs of Japan** visa page.\n\nSource: [MOFA](https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html)', guide: { title: 'Japan travel guide', url: '/blog/japan-travel-packing-guide' }, offer: null }; };
 function fakeImap(recentCount = 0) {
@@ -82,6 +84,7 @@ ok(/Message-ID:\s+<ps1\./i.test(rawDraft), 'draft carries a token for the next r
 ok(/not a visa agent/.test(rawDraft) && !/mofa\.go\.jp/.test(rawDraft.replace(/=\r?\n/g, '')), 'draft: visa footer, no outbound source link', rawDraft.match(/mofa[^\s]*/g));
 ok(sent.length === 1 && sent[0].to === 'hello@packsmartapp.com' && /^\[Packy draft\]/.test(sent[0].subject), 'owner gets the draft', sent.map(m => m.subject));
 const link = (sent[0].html.match(/href="([^"]*api\/inbound\?a=review[^"]*)"/) || [])[1] || '';
+ok(notified[0] === 'imap', 'owner notice goes into the inbox over IMAP, not SMTP', notified);
 ok(/d=7\.41&amp;s=/.test(link) && signOk('7.41', decodeURIComponent(link.split('s=')[1]), 'test-secret'), 'owner link is signed', link);
 
 sent.length = 0; asked = []; c = fakeImap();

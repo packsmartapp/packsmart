@@ -99,13 +99,19 @@ export function replyMail(m, a, c, about, SITE) {
     messageId: messageId(c ? { ...c } : { k: 'reply' }) };
 }
 // tools/inbound_eval.mjs swaps these for fakes, so the whole flow runs with no real mail or AI
-export const deps = { smtp: realSmtp, packy: realPacky };
+// The owner's notices go straight into hello@'s inbox over IMAP (first live test, 6 Dec 2026: notices sent by SMTP from
+// hello@ to hello@ were accepted but never delivered, most likely filtered). Without a mailbox connection, SMTP as before.
+async function realNotify(c, mail) {
+  if (c) await c.append('INBOX', await raw({ ...mail, date: new Date() }), []);
+  else await SMTP().sendMail(mail);
+}
+export const deps = { smtp: realSmtp, packy: realPacky, notify: realNotify };
 const SMTP = () => deps.smtp();
 const packy = (q, ctx) => deps.packy(q, ctx);
 const raw = mail => new Promise((ok, no) => new MailComposer(mail).compile().build((e, b) => e ? no(e) : ok(b)));
 
-async function toOwner(subject, html, text) {
-  await SMTP().sendMail({ from: '"Packy replies" <' + OWNER + '>', to: OWNER, subject, html, text });
+async function toOwner(c, subject, html, text) {
+  await deps.notify(c, { from: '"Packy replies" <' + OWNER + '>', to: OWNER, subject, html, text });
 }
 function ownerBox(m, extra) {
   return '<p style="font-family:Arial,sans-serif;font-size:14px;color:#0f0f23;">From: <b>' + esc(m.fromName ? m.fromName + ' <' + m.from + '>' : m.from) + '</b><br>Subject: ' + esc(m.subject) +
@@ -121,7 +127,7 @@ export async function handleOne(c, m, SITE) {
   m.about = ctx.about;
   m.text = newText(m.plain);
   const toMe = async (reason, label) => {
-    await toOwner('[Packy] ' + label + ': ' + (m.subject || '(no subject)'), ownerBox(m, '<p style="font-family:Arial,sans-serif;font-size:13px;color:#5a6378;">Packy did not answer this one (' + esc(reason) + '). Reply to the reader from hello@ if it needs an answer.</p>'),
+    await toOwner(c, '[Packy] ' + label + ': ' + (m.subject || '(no subject)'), ownerBox(m, '<p style="font-family:Arial,sans-serif;font-size:13px;color:#5a6378;">Packy did not answer this one (' + esc(reason) + '). Reply to the reader from hello@ if it needs an answer.</p>'),
       'From: ' + m.from + '\nSubject: ' + m.subject + '\nAbout: ' + m.about + '\n\n' + m.text + '\n\nPacky did not answer this one (' + reason + ').');
     log({ step: 'owner', why: reason, k: ctxTok && ctxTok.k }); return F.replies;
   };
@@ -143,7 +149,7 @@ export async function handleOne(c, m, SITE) {
   if (auto) {
     await SMTP().sendMail(mail);
     await c.append(box(c, F.sent), await raw(mail), ['\\Seen']);
-    await toOwner('[Packy] Replied: ' + q.slice(0, 60), ownerBox(m, '<p style="font-family:Arial,sans-serif;font-size:13px;">Packy replied:</p>' + mail.html), 'Packy replied to ' + m.from + '.\n\n' + mail.text);
+    await toOwner(c, '[Packy] Replied: ' + q.slice(0, 60), ownerBox(m, '<p style="font-family:Arial,sans-serif;font-size:13px;">Packy replied:</p>' + mail.html), 'Packy replied to ' + m.from + '.\n\n' + mail.text);
     log({ step: 'sent', k: ctxTok && ctxTok.k, lang: !!a.lang });
     return F.replies;
   }
@@ -152,7 +158,7 @@ export async function handleOne(c, m, SITE) {
   if (!ap || !ap.uid) return toMe('the draft could not be saved', 'Draft failed');
   const id = (ap.uidValidity || 0) + '.' + ap.uid;
   const link = SITE + '/api/inbound?a=review&d=' + id + '&s=' + sign(id, process.env.INBOUND_SECRET);
-  await toOwner('[Packy draft] ' + q.slice(0, 70), ownerBox(m,
+  await toOwner(c, '[Packy draft] ' + q.slice(0, 70), ownerBox(m,
     (flags.length ? '<p style="font-family:Arial,sans-serif;font-size:13px;color:#b23a48;"><b>Check:</b> ' + esc(flags.join('; ')) + '.</p>' : '') +
     '<p style="font-family:Arial,sans-serif;margin:16px 0;"><a href="' + esc(link) + '" style="display:inline-block;background:#E94560;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;">Review and send</a></p>' +
     '<p style="font-family:Arial,sans-serif;font-size:13px;color:#5a6378;">Packy\'s draft, as the reader would get it:</p>' + mail.html),
@@ -189,7 +195,7 @@ async function poll(SITE) {
       } catch (e) {
         log({ step: 'error', err: String(e && e.message).slice(0, 160) });
         dest = F.problems;
-        try { await toOwner('[Packy] Could not read a reply', '<p style="font-family:Arial,sans-serif;font-size:14px;">Packy could not read a reply sent to packy@. It is in the "' + F.problems + '" folder of hello@; please answer it yourself.</p>', 'Packy could not read a reply sent to packy@. It is in the "' + F.problems + '" folder of hello@.'); } catch (e2) { /* logged above */ }
+        try { await toOwner(c, '[Packy] Could not read a reply', '<p style="font-family:Arial,sans-serif;font-size:14px;">Packy could not read a reply sent to packy@. It is in the "' + F.problems + '" folder of hello@; please answer it yourself.</p>', 'Packy could not read a reply sent to packy@. It is in the "' + F.problems + '" folder of hello@.'); } catch (e2) { /* logged above */ }
       }
       done.push([x.uid, dest]);
     }
