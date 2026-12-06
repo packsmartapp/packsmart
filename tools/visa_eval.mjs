@@ -159,6 +159,8 @@ const DEST = [
   ['Do Indians need a visa for Japan?', ''], ['Japan visa for Indians', ''], ['Can I apply for the Japan visa in Dubai?', ''], ['Canadian visa for Japan?', ''],
   ['UK passport visa Japan', ''], ['I live in Singapore, Indian passport, visa for Japan', ''], ['Do Thai people need a visa for Japan?', ''],
   ['Do I need a visa for Japan if I transit through Korea?', ''], ['Do Indians with a US visa need a Japan visa?', ''],
+  ['Japan tourist visa for Pakistani', ''], ['Is Japan visa free for Indians with a UK visa?', ''], ['I have a Canadian PR, do I need a visa for Japan?', ''],
+  ['Do I need a visa for Saudi Arabia?', 'Saudi Arabia'], ['I am flying to Japan via Singapore, do I need a visa?', ''], ['Do I need a transit visa in Japan on my way to the USA?', ''],
 ];
 for (const [q, want] of DEST) { const got = V.otherDest(q); if (got === want) ok++; else bad('other country: ' + q + ' read ' + JSON.stringify(got) + ' want ' + JSON.stringify(want)); }
 globalThis.fetch = async (url, o) => {

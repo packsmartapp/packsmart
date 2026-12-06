@@ -194,7 +194,7 @@ export function isVisaQ(text) { return VISAQ.test(text) && !NOT_VISA.test(text) 
 const DEST_EXTRA = { schengen: [/schengen/i, 'the Schengen area'], europe: [/(?:^|[^a-z])(?:europe|european union|\beu\b)(?![a-z])/i, 'Europe'] };
 const DEST_CUE = /(?:transit(?:ing)?(?: visa)?|visas?|e-?visas?|visa[- ]free|enter|entry|visit|visiting|travel(?:l?ing)? to|go(?:ing)? to|fly(?:ing)? to|trip to)\s+(for|to|into|through|via|in|at)\s+(?:the\s+)?([a-z .'-]{2,40})/gi;
 const dcut = x => ' ' + x.split(/\b(?:after|before|then|from|while|on|with|for|and|or|but|if|as|when|by|during|next|this|in)\b|[,.?!;]/)[0] + ' ';
-const DEMONYM = /(?:ians?|ans|ese|ish|ers|is)$/;   // "visa for Indians" is about the traveller, not where they go
+const DEMONYM = /(?:ians?|ans|ese|ish|ers|is|[a-z]{3}i)$/;   // "Indians", "Pakistani", "Thai"   // "visa for Indians" is about the traveller, not where they go
 function countryIn(head) {
   const k = findIn(head, RX)[0];
   if (!k) return '';
@@ -214,6 +214,7 @@ export function otherDest(text) {
   }
   // "Thailand visa", "a UK visa": a country noun right before "visa"
   for (const m of s.matchAll(/([a-z]+(?: [a-z]+){0,2})\s+(?:tourist |transit |e-?)?visas?(?![a-z])/g)) {
+    if (/(?:with|have|has|holding|hold|got|valid|my|own)\s+(?:an?\s+|the\s+)?[a-z]+$/.test(m[1])) continue;   // "with a UK visa": a visa they hold
     if (/japan|passport|citizen|national|resident|holder|living|live/.test(m[1])) continue;
     const k = countryIn(' ' + m[1].split(/\b(?:a|an|the|need|my|get|for)\b/).pop() + ' ');
     if (k) return theName(NAME_OF[k] || k);
