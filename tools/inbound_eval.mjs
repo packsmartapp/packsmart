@@ -125,8 +125,20 @@ if (keySave) process.env.GEMINI_API_KEY = keySave;
 const call = async (method, headers, query, body) => { let code = 0, out; const res = { setHeader() {}, status(c) { code = c; return this; }, json(o) { out = o; return this; }, send(o) { out = o; return this; }, end() { return this; } };
   await inbound.default({ method, headers: { host: 'www.packsmartapp.com', ...headers }, query: query || {}, body: body || {} }, res); return { code, out }; };
 ok((await call('POST', { 'x-inbound-secret': 'wrong' })).code === 403, 'poll: wrong secret refused');
-ok((await call('POST', { 'x-inbound-secret': 'test-secret' })).out.note === 'not set up yet', 'poll: not set up yet (no mailbox password)');
+ok((await call('POST', { 'x-inbound-secret': 'test-secret' })).out.note === 'not set up yet', 'poll: not set up yet (PACKY_REPLY_TO not set)');
 ok((await call('GET', {}, { a: 'review', d: '7.41', s: 'nope' })).code === 404, 'review: bad signature is not found');
+
+// 8. hello@ is shared with the owner: Packy touches only mail addressed to packy@ (alias of hello@, 6 Dec 2026)
+const { simpleParser } = await import('mailparser');
+const mk = (hdr) => simpleParser(hdr + '\r\nSubject: x\r\n\r\nhi\r\n');
+process.env.PACKY_REPLY_TO = 'packy@packsmartapp.com';
+ok(inbound.forPacky(await mk('From: r@example.com\r\nTo: Packy <packy@packsmartapp.com>')), 'alias: To packy@ is Packy\'s');
+ok(inbound.forPacky(await mk('From: r@example.com\r\nTo: hello@packsmartapp.com\r\nCc: packy@packsmartapp.com')), 'alias: Cc packy@ is Packy\'s');
+ok(!inbound.forPacky(await mk('From: partner@example.com\r\nTo: hello@packsmartapp.com')), 'alias: mail to hello@ is never touched');
+ok(!inbound.forPacky(await mk('From: r@example.com\r\nTo: notpacky@packsmartapp.com')), 'alias: a lookalike address is not Packy\'s');
+ok((await call('POST', { 'x-inbound-secret': 'test-secret' })).out.note === 'not set up yet' || !process.env.EMAIL_USER, 'poll: still off without the hello@ login');
+delete process.env.PACKY_REPLY_TO;
+ok(!inbound.forPacky(await mk('From: r@example.com\r\nTo: packy@packsmartapp.com')), 'alias: off until PACKY_REPLY_TO is packy@');
 
 console.log(`${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

@@ -1,18 +1,21 @@
 // Packy answers email replies (B105, D71, 6 Dec 2026), like a help desk that writes back.
 //
 // A reader replies to any email we sent (chat, words, budget, checklist, winter list, Pocket Guide, visa check). Those
-// emails say Reply-To: packy@packsmartapp.com (PACKY_REPLY_TO), a mailbox on the site's Hostinger mail plan. A scheduled
-// GitHub Action (.github/workflows/packy-inbox.yml) calls this function every 10 minutes with INBOUND_SECRET; it reads new
-// mail in packy@ over IMAP and, for each reply:
+// emails say Reply-To: packy@packsmartapp.com (PACKY_REPLY_TO). packy@ is an alias of the hello@ mailbox (the Hostinger
+// plan has one mailbox; owner, 6 Dec 2026), so replies land in hello@'s inbox. A scheduled GitHub Action
+// (.github/workflows/packy-inbox.yml) calls this function every 10 minutes with INBOUND_SECRET; it logs in to hello@ over
+// IMAP with the same login the site already sends with (EMAIL_USER / EMAIL_PASSWORD), looks ONLY at mail addressed to
+// packy@ (everything else in hello@ is never opened, flagged or moved), and, for each reply:
 //   - skips automatic mail (out of office, bounces, lists), with no answer;
 //   - sends "stop" / "unsubscribe" replies, replies after the third from one address in 24 hours, and anything Packy
 //     cannot read to the owner (hello@) untouched;
 //   - otherwise asks Packy (api/ask.js, the same notes, visa check and languages as the site) with the reply's context
 //     from the Message-ID token (api/_reply.js), and writes the answer as a reply in the reader's thread.
-// Drafts first (owner, 6 Dec 2026): the answer is saved in packy@'s "Packy Drafts" folder and the owner gets it by email
+// Drafts first (owner, 6 Dec 2026): the answer is saved in hello@'s "Packy Drafts" folder and the owner gets it by email
 // with one link to review it; the review page has "Send it" and "I'll reply myself" (POST buttons, so a mail scanner that
 // opens links cannot send anything). PACKY_REPLY_MODE=send later lets Packy send by itself, with a copy to the owner.
-// Nothing is stored outside the packy@ mailbox; no email address is written to the logs.
+// Each handled reply moves out of the inbox into a "Packy ..." folder of hello@ (the owner gets the draft email instead).
+// Nothing is stored outside the mailbox; no email address is written to the logs.
 import { ImapFlow } from 'imapflow';
 import { simpleParser } from 'mailparser';
 import nodemailer from 'nodemailer';
@@ -29,7 +32,15 @@ export const config = { maxDuration: 60 };
 const OWNER = 'hello@packsmartapp.com';
 const LIVE = 'https://www.packsmartapp.com';
 const PER_RUN = 3, PER_SENDER_DAY = 3;
-const F = { drafts: 'Packy Drafts', sent: 'Packy Sent', replies: 'Packy Replies', skipped: 'Packy Skipped' };
+const F = { drafts: 'Packy Drafts', sent: 'Packy Sent', replies: 'Packy Replies', skipped: 'Packy Skipped', problems: 'Packy Problems' };
+const PACKY = () => REPLY_TO().toLowerCase();
+// Only mail sent to packy@ is Packy's: To, Cc or Delivered-To must name it exactly
+export function forPacky(p) {
+  const addrs = [];
+  for (const k of ['to', 'cc']) for (const a of [].concat(p && p[k] ? p[k] : [])) for (const v of (a.value || [])) addrs.push(String(v.address || '').toLowerCase());
+  const dt = p && p.headers && p.headers.get ? [].concat(p.headers.get('delivered-to') || []).map(x => String(x && x.text || x).toLowerCase()) : [];
+  return /^packy@/.test(PACKY()) && (addrs.includes(PACKY()) || dt.some(x => x.includes(PACKY())));
+}
 const NAMES = Object.fromEntries([...PASSPORTS, ...RESIDENCES, ...Object.entries(GUIDES).map(([k, g]) => [k, g.name])]);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hash = s => createHash('sha256').update(String(s)).digest('hex').slice(0, 10);
@@ -38,7 +49,7 @@ const log = o => console.log(JSON.stringify({ ev: 'inbound', ...o }));
 const realSmtp = () => nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
 function imap() {
   return new ImapFlow({ host: 'imap.hostinger.com', port: 993, secure: true, logger: false,
-    auth: { user: process.env.PACKY_IMAP_USER || 'packy@packsmartapp.com', pass: process.env.PACKY_IMAP_PASSWORD } });
+    auth: { user: process.env.PACKY_IMAP_USER || process.env.EMAIL_USER, pass: process.env.PACKY_IMAP_PASSWORD || process.env.EMAIL_PASSWORD } });
 }
 const box = (c, name) => ((c.namespace && c.namespace.prefix) || '') + name;
 async function ensureFolders(c) {
@@ -159,10 +170,10 @@ async function poll(SITE) {
     let lock = await c.getMailboxLock('INBOX');
     const msgs = [];
     try {
-      const uids = ((await c.search({ seen: false }, { uid: true })) || []).slice(0, PER_RUN);
+      // read or unread: the owner may have opened it in webmail first; handled replies leave the inbox, so what is here is new
+      const uids = ((await c.search({ to: PACKY() }, { uid: true })) || []).slice(0, PER_RUN);
       for (const uid of uids) {
         const f = await c.fetchOne(uid, { source: true }, { uid: true });
-        await c.messageFlagsAdd(uid, ['\\Seen'], { uid: true });
         msgs.push({ uid, source: f.source });
       }
     } finally { lock.release(); }
@@ -170,13 +181,15 @@ async function poll(SITE) {
       let dest = F.replies;
       try {
         const p = await simpleParser(x.source);
+        if (!forPacky(p)) { done.push([x.uid, 'INBOX']); continue; }   // not Packy's: left exactly as it was
         const from = p.from && p.from.value && p.from.value[0] ? p.from.value[0] : {};
         const m = { from: String(from.address || '').toLowerCase(), fromName: from.name || '', subject: p.subject || '', plain: p.text || '',
           messageId: p.messageId || '', inReplyTo: p.inReplyTo || '', references: [].concat(p.references || []), headers: p.headers };
         dest = m.from ? await handleOne(c, m, SITE) : F.skipped;
       } catch (e) {
         log({ step: 'error', err: String(e && e.message).slice(0, 160) });
-        dest = 'INBOX';   // left in packy@ (marked read) for the owner to look at
+        dest = F.problems;
+        try { await toOwner('[Packy] Could not read a reply', '<p style="font-family:Arial,sans-serif;font-size:14px;">Packy could not read a reply sent to packy@. It is in the "' + F.problems + '" folder of hello@; please answer it yourself.</p>', 'Packy could not read a reply sent to packy@. It is in the "' + F.problems + '" folder of hello@.'); } catch (e2) { /* logged above */ }
       }
       done.push([x.uid, dest]);
     }
@@ -209,7 +222,7 @@ export default async function handler(req, res) {
   res.setHeader('X-Robots-Tag', 'noindex');
   const SECRET = process.env.INBOUND_SECRET;
   const SITE = /^packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$/.test(String(req.headers.host || '')) ? 'https://' + req.headers.host : LIVE;
-  const configured = SECRET && process.env.PACKY_IMAP_PASSWORD && process.env.EMAIL_USER && process.env.EMAIL_PASSWORD;
+  const configured = SECRET && /^packy@/i.test(process.env.PACKY_REPLY_TO || '') && process.env.EMAIL_USER && process.env.EMAIL_PASSWORD;
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   const qs = req.query || {};
 
@@ -251,7 +264,7 @@ export default async function handler(req, res) {
       }
       await c.messageMove(uid, box(c, F.skipped), { uid: true });
       log({ step: 'owner_self' });
-      return res.status(200).send(page('Set aside', '<h1>Set aside</h1><p class="meta">Reply to ' + esc(to) + ' from hello@packsmartapp.com. The draft is in packy@\'s "' + F.skipped + '" folder.</p>'));
+      return res.status(200).send(page('Set aside', '<h1>Set aside</h1><p class="meta">Reply to ' + esc(to) + ' from hello@packsmartapp.com. The draft is in hello@\'s "' + F.skipped + '" folder.</p>'));
     });
   }
   return res.status(405).send('Method not allowed');
