@@ -583,6 +583,9 @@ function factOk(raw, notes) {
 
 // Visa questions in other languages (6 Dec 2026, B114): the AI only translates the question into English, so the
 // English visa check in api/_visa.js picks the verdict; the answer is then written in the reader's language.
+// a question typed in Latin letters in a language with its own script ("kitna kharcha aayega?", 6 Dec 2026) is answered in
+// Latin letters, not in Devanagari; true for any question with no letters outside the Latin alphabet
+export const latinOnly = q => /\p{L}/u.test(q) && !/[^\p{Script=Latin}\P{L}]/u.test(String(q));
 async function toEnglish(q, key) {
   const ask = 'Translate this message, sent to a Japan travel helper, into plain English. Keep every country, nationality and city exactly ' +
     '(for example "mexicano" becomes "Mexican", "vivo en España" becomes "I live in Spain"). Reply only with JSON: ' +
@@ -689,7 +692,7 @@ export default async function handler(req, res) {
   const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet, tip and caveat (for a visa answer also the "rules can change" and "a visa does not guarantee entry" lines), and the NEXT suggestions. Only for a station, airport or train line the traveller must find on English signs, add its English sign name once in round brackets, for example estación de Tokio (Tokyo Station); never for Japan, Tokyo or other country and city names, and never for ordinary words. No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
+    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet, tip and caveat (for a visa answer also the "rules can change" and "a visa does not guarantee entry" lines), and the NEXT suggestions. Only for a station, airport or train line the traveller must find on English signs, add its English sign name once in round brackets, for example estación de Tokio (Tokyo Station); never for Japan, Tokyo or other country and city names, and never for ordinary words. ${latinOnly(q) ? 'The traveller typed in Latin letters, so write the answer and the NEXT suggestions in Latin letters too, the way people type their language on a phone (for Hindi, Hinglish: "Tokyo mein subway ka 24 ghante ka pass ..."); never in Devanagari or any other script. ' : ''}No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
   };
   try {
