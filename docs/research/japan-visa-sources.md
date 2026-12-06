@@ -51,6 +51,77 @@ Source: Ministry of Foreign Affairs of Japan, "Visa" page (English), dated June 
   Shinjuku-ku, Tokyo; Navi-Dial 0570-011000 ("For some IP phones and calls from overseas, please call
   +81-3-5369-6577").
 
+## Embassy of Japan in India: Visa page
+
+Source: Embassy of Japan in India, "Visa" page (English; no date shown on the screenshot); owner's screenshot, read
+6 Dec 2026. This is the page for applicants in India; where it is more specific than MOFA, it wins for India.
+
+- "Beware of Fraud! All you have to pay for visa is the visa fee and the service charge mentioned on this page. Embassy
+  will never ask for a payment over a telephone call or an e-mail to verify documents, expedite visa process, etc. In
+  case of receiving such contact, do not respond to the request. Reporting to the police is suggested and informing to
+  our Embassy ... is appreciated."
+- Inquiry: "JAPAN VISA INFORMATION HOTLINE" +91-(0)11-71816614, "Open 24 x 7", "English only". VFS Call Centre
+  +91-(0)22-6786-6016; VFS's site for Japan (named, not linked).
+- Processing: "Due to increase volume of applications, processing times of Japanese visa can vary significantly. Visa
+  process cannot be expedited or prioritized according to the schedule of applicants." "The Embassy does not take any
+  enquiry regarding the application status, documentation, reason of refusal, etc."
+- eVISA: "eVISA starts in India from 1 April 2024." (Details behind a "HERE" link, not read.)
+- Submission: "Submit your application through VFS. (No prior appointment is needed.)"
+- "All the applicants are required to plan the trip well in advance. Applications can be accepted from 3 months prior
+  to the travel date."
+- The Embassy itself takes only diplomatic and official visas, "and other cases which require special attention on
+  humanitarian grounds".
+- "VISA fee (from 1 July 2026)": "For Indian Nationals: Single or Multiple visa: 500 INR. Transit visa is abolished.
+  VFS Service Fee will be also charged." "For other nationals: Single visa: 8,650 INR. Multiple or Double visa:
+  17,350 INR. Transit visa is abolished. VFS Service Fee will be also charged."
+- "Visa Relaxation Measures for Indian Nationals": relaxation in visa requirements for Indian students (January 16,
+  2017); "Application Procedures for Multiple Visa for Nationals of India (includes for business purpose, and cultural
+  or intellectual figures)" (January 1, 2019). Neither page read yet.
+- Useful links box: Visit Japan Web, MOFA visa information, JNTO, Japan Rail Pass, "Do not bring any meat products,
+  vegetables or fruits into Japan.", "Prepare overseas travel insurance before going to Japan", traffic rules video,
+  the fraud warning.
+
+## MOFA: Exemption of Visa (Short-Term Stay), dated "September 1, 2025"
+
+Source: MOFA, "Exemption of Visa (Short-Term Stay)", dated September 1, 2025; owner's screenshot, read 6 Dec 2026.
+India is not on the list.
+
+- "Japan has reciprocal visa exemption arrangements with 74 countries and regions listed in the table below."
+- Asia: Brunei (30 days), Indonesia (Note 1), Malaysia (Note 3), Republic of Korea, Singapore, Thailand (Note 2)
+  (15 days), Hong Kong (Note 5), Macao (Note 6), Taiwan (Note 4).
+- North America: Canada, United States.
+- Latin America and the Caribbean: Argentina, Bahamas, Barbados (Note 7), Brazil (Note 2), Chile, Costa Rica, Dominican
+  Republic, El Salvador, Guatemala, Honduras, Panama (Note 2), Paraguay (Note 2), Peru (Note 2), Mexico (Note 8),
+  Suriname, Uruguay (Note 11).
+- Oceania: Australia, New Zealand.
+- Middle East: Israel, Qatar (Note 9), Turkiye (Note 7), United Arab Emirates (Note 2).
+- Africa: Lesotho (Note 7), Mauritius, Tunisia.
+- Europe: Andorra, Austria (Note 8), Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland,
+  France, Germany (Note 8), Greece, Hungary, Iceland, Ireland (Note 8), Italy, Latvia, Liechtenstein (Note 8),
+  Lithuania, Luxembourg, Malta, Monaco, Montenegro (Note 2), Netherlands, North Macedonia, Norway, Poland, Portugal,
+  Romania, San Marino, Serbia (Note 2), Slovakia, Slovenia, Spain, Sweden, Switzerland (Note 8), United Kingdom (Note 8).
+- Period of stay: "'15 days' for Indonesia and Thailand, '30 days' for Brunei and Qatar, and '90 days' for other
+  countries and regions."
+- Notes, in short (MOFA's wording where quoted):
+  - Note 1 Indonesia and Note 9 Qatar: only for holders who have "registered ICAO-compliant ePassport to diplomatic
+    missions of Japan"; registration valid three years or until the passport expires.
+  - Note 2 (Montenegro, Peru, Paraguay, Panama, Brazil, UAE, Thailand, Serbia): "visas are not required only for holders
+    of ePassport in compliance with ICAO standards. Those who do not hold such ePassport are requested to obtain a visa
+    in advance, otherwise will be refused to enter Japan."
+  - Note 3 Malaysia: ePassport holders only; others "advised to obtain a visa in advance, otherwise will be strictly
+    examined and may be refused entry".
+  - Note 4 Taiwan: "limited to passport holders with a personal ID number".
+  - Note 5 Hong Kong: HKSAR passports, or BNO passports with the right of residence in Hong Kong. Note 6 Macao: Macao SAR
+    passports.
+  - Note 7 (Barbados, Turkiye, Lesotho): Machine-Readable Passport holders only.
+  - Note 8 (Austria, Germany, Ireland, Liechtenstein, Mexico, Switzerland, UK): exemption permits stays "of up to 6
+    months"; to stay more than 90 days, apply for an extension "to the Ministry of Justice (Regional Immigration Bureau)
+    before the period of permitted stay is to expire".
+  - Note 10: nationals of Colombia "are advised to obtain a visa in advance, otherwise will be strictly examined and may
+    be refused entry".
+  - Note 11 Uruguay: the new ordinary passport issued after April 16, 2025 without a place of birth "is not recognized
+    as valid"; old-version passports stay eligible.
+
 ## MOFA: The JAPAN eVISA system (electronic visa), dated "May 15, 2026"
 
 Source: Ministry of Foreign Affairs of Japan, "The JAPAN eVISA system (electronic visa)", dated May 15, 2026; owner's
@@ -128,11 +199,14 @@ Source: JNTO (Japan National Tourism Organization), travel insurance page; owner
 
 ## Not verified (do not state)
 
-- How the accredited-agency eVISA works in India step by step (what you hand in at VFS, whether VFS uploads it, how the
-  visa issuance notice reaches you): need the Embassy of Japan in India's eVISA page and VFS's Japan pages.
-- Visa fees in INR (our guide says ₹500 from 1 July 2026), the VFS service fee, walk-in rules, collection, and which
-  VFS centre or consulate covers which state: need the Embassy of Japan in India's and VFS Global's pages.
-- The tourism documents list for Indian applicants (employed, self-employed, students, sponsored trips) and
-  multiple-entry conditions for Indians.
-- Whether any document list asks for travel insurance (MOFA and JNTO only "recommend" it): never present insurance as
-  a visa requirement.
+- How the eVISA works at VFS in India step by step (what you hand in, how the visa issuance notice reaches you): the
+  Embassy's "HERE" eVISA page and VFS's Japan pages.
+- "At least 5 working days" (in our from-India guide): not on the Embassy's page (it says times "can vary
+  significantly") nor MOFA's ("approximately one week ... provided that all necessary requirements are met"). Probably
+  VFS; until read, use the Embassy's and MOFA's words.
+- The VFS service fee amount, VFS centre list and hours, passport collection or courier.
+- The tourism documents list for Indian applicants (employed, self-employed, students, sponsored trips), and the
+  student relaxation (2017) and multiple visa (2019) pages.
+- Whether any document list asks for travel insurance (MOFA, the Embassy and JNTO only recommend it): never present
+  insurance as a visa requirement.
+- The Immigration Services Agency's site only offers machine translation; nothing to cite from it so far.
