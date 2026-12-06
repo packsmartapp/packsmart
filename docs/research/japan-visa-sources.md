@@ -417,6 +417,32 @@ FRIENDS, ACQUAINTANCES" (file created 12 Nov 2026), uploaded by the owner; read 
   - Note: a guide only; the Embassy may ask for an interview or more documents; documents are not returned except the
     passport.
 
+## VFS Global: Japan in India, "Tourism visa for Indian university students and graduates"
+
+Source: VFS Global's Japan visa site for India, "Visa Types" > "Tourism visa for Indian university students and
+graduates" (Overview, Visa Fees, Photo Specifications tabs: owner's screenshots) and two VFS PDFs behind its Documents
+Required tab, both dated "Feb 2017" (requirements list "DR-01 [Feb 2017]" and checklist "CL-01 [Feb 2017]"), uploaded
+by the owner; read 6 Dec 2026. The PDFs are nine years old: where they differ from the current tabs (the photo size),
+the current tabs win; say "VFS's list dates from 2017; check it is current".
+
+- Overview: "This visa allows Single Entry visa for short stay with the purpose of tourism for Indian Students for stay up
+  to 30 days." (30 days, not 90.)
+- Fees and photo rules: the same tabs as the Tourism Visa (INR 500 from 01 July 2026; service charge INR 800; optional
+  courier INR 550; 45mm x 35mm photo). The 2017 PDF's "2 x 2 inches" photo is out of date.
+- Documents ("TEMPORARY VISITOR VISA FOR SIGHTSEEING WITHOUT GUARANTOR", A4 photocopies): valid passport with more than
+  two blank pages and old passports; photocopy of the bio data page (first and last page); completely filled and signed
+  application form; "Covering letter stating the purpose of visit and day to day details"; one photo within the last
+  6 months; "Confirmed travel booking with day to day details"; "Hotel booking" (the checklist: "Hotel booking for each
+  day"); "Proof of *student status". No income tax return or bank statement is listed.
+- "Eligible universities: Institutions of National Importance, Central Universities, State Universities, Deemed
+  Universities and Private Universities which are listed on the websites of Department of the Ministry of Human Resource
+  Development, Government of India and University Grants Commission, India (except for Open Universities)". (Name the
+  UGC's list in plain text; the ministry is now the Ministry of Education, so do not repeat the old name as current.)
+- The checklist also asks for the "Travel History of applicant in last 2 years to Australia, Canada, Europe, USA & Japan"
+  and has the applicant sign that insufficient documents "may lead to a delay in the processing".
+- Graduates: the menu says "students and graduates", but neither PDF says what a graduate shows (only "Proof of student
+  status"). Do not state a graduate rule.
+
 ## Not verified (do not state)
 
 - Which two details the "Visa Issuance Authentication" page asks for (not labelled on MOFA's sheet).
@@ -425,7 +451,7 @@ FRIENDS, ACQUAINTANCES" (file created 12 Nov 2026), uploaded by the owner; read 
   significantly" and MOFA's "approximately one week".
 - Whether the fee notes (cash and card in New Delhi, demand drafts at drop-off offices) are the same in the Mumbai,
   Kolkata, Chennai and Bengaluru districts; the centres' addresses and hours; passport collection.
-- The documents list for the students and graduates tourism visa.
+- What a recent graduate shows for the students and graduates visa, and whether VFS's 2017 list is still current.
 - Whether any document list asks for travel insurance (none of the lists read does; MOFA, the Embassy and JNTO only
   recommend it): never present insurance as a visa requirement.
 - The Immigration Services Agency's site only offers machine translation; nothing to cite from it so far.
