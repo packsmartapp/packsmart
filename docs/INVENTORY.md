@@ -56,6 +56,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `docs/DECISIONS.md`
 - `docs/INVENTORY.md`
 - `docs/PRD.md`
+- `docs/RECHECK.md`
 
 ## tools/
 
@@ -225,10 +226,12 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
+| `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
 | `inbound_eval.mjs` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
+| `recheck_dates.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |
 | `visa_eval.mjs` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |

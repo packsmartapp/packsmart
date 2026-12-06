@@ -1,0 +1,126 @@
+{
+  "_about": "Facts with a fixed end or announcement date, for tools/recheck_calendar.py (6 Dec 2026). One item per fact: due (YYYY-MM-DD), what, where (page or script), how (what to do on the day). Add an item when a page says 'until', 'not announced' or 're-check in'; delete it once done. Recurring items take 'every_days' instead of a fixed due.",
+  "items": [
+    {
+      "every_days": 28,
+      "from": "2026-12-06",
+      "what": "eSIM plan tile prices",
+      "where": "pages with eSIM plan tiles",
+      "how": "Re-read the partner's tile prices (B11)."
+    },
+    {
+      "due": "2026-12-15",
+      "what": "Sapporo Snow Festival 2027 details are posted from mid-December",
+      "where": "/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md",
+      "how": "Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110)."
+    },
+    {
+      "due": "2026-12-31",
+      "what": "Luggage storage label '30% off until 31 Dec' ends",
+      "where": "pages with the luggage storage block (dated labels in the page code)",
+      "how": "Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own)."
+    },
+    {
+      "due": "2026-12-31",
+      "what": "Tours partner's commission boost ends",
+      "where": "any copy or placement chosen for the boost",
+      "how": "Check nothing on the site still relies on it (CLAUDE.md, Facts that expire)."
+    },
+    {
+      "due": "2027-01-01",
+      "what": "Malaysia: visa-free entry for Indian passport holders ends",
+      "where": "Malaysia guides, docs/research/southeast-asia-entry-notes.md",
+      "how": "Check the pages read correctly after the change (B9)."
+    },
+    {
+      "due": "2027-01-04",
+      "what": "January entry-rule re-checks",
+      "where": "travel entry pages, the trip checklist (w135)",
+      "how": "South Korea K-ETA exemption (to 31 Dec 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11)."
+    },
+    {
+      "due": "2027-01-06",
+      "what": "New Year in Japan 2026/27 section and its tours row expire after 5 Jan",
+      "where": "/japan (w73), w124",
+      "how": "Re-run w73 and w124 so the scripts remove them, then the chain after w73."
+    },
+    {
+      "due": "2027-02-01",
+      "what": "Kamikochi 2027 opening dates (the article says 'not announced')",
+      "where": "/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md",
+      "how": "Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74."
+    },
+    {
+      "due": "2027-02-13",
+      "what": "Snow Festival tour rows end after 12 Feb 2027",
+      "where": "Sapporo Station guide and Pocket Guide (w124)",
+      "how": "Re-run w124 so it removes them."
+    },
+    {
+      "due": "2027-02-28",
+      "what": "eSIM promo (20% first order) ends",
+      "where": "pages with the eSIM promo link",
+      "how": "Remove the promo copy (CLAUDE.md, Affiliate rules)."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "Quarterly fare re-check (D64) and JAPAN RAIL PASS prices (D65)",
+      "where": "every page with a dated fare or pass price",
+      "how": "Re-read each operator's fare page; update fare and checked date only after a real re-check (B104)."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "Okinawa: Yui Rail timetable data runs to 28 Feb 2027",
+      "where": "/blog/okinawa-guide (w161), docs/research/okinawa-sources.md",
+      "how": "Read the new timetable; update the note and re-run w161 and w74."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "Sagano Romantic Train: winter break ends, new cars from 1 March 2027",
+      "where": "/blog/fushimi-inari-arashiyama (w157)",
+      "how": "Update the warning box from the operator's own page; re-run w157."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "Cherry blossoms 2027: forecasts and festival dates",
+      "where": "/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md",
+      "how": "Re-check the JMA and each park's or festival's page; replace 'not announced' where dates are out."
+    },
+    {
+      "due": "2027-03-08",
+      "what": "Ginzan Onsen winter rules end 7 Mar 2027",
+      "where": "/blog/ginzan-onsen-winter (w145)",
+      "how": "Update the warning box and transport section for spring from the association's pages."
+    },
+    {
+      "due": "2027-03-15",
+      "what": "Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables",
+      "where": "/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)",
+      "how": "Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap."
+    },
+    {
+      "due": "2027-04-13",
+      "what": "Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027)",
+      "where": "/blog/hakodate-guide (w160)",
+      "how": "Update the warning box from the city's notice."
+    },
+    {
+      "due": "2027-04-20",
+      "what": "Spring cherry blossom tour rows end",
+      "where": "pages with the hanami tours row (w120)",
+      "how": "Re-run w120 so it removes them."
+    },
+    {
+      "due": "2027-07-01",
+      "what": "Himeji Castle building work planned to July 2027",
+      "where": "/blog/himeji-castle-day-trip (w155)",
+      "how": "Check Himeji City's castle pages; update or remove the note."
+    },
+    {
+      "due": "2027-10-29",
+      "what": "Mt Shosha Ropeway closure ends (5 Feb to 28 Oct 2027)",
+      "where": "/blog/himeji-castle-day-trip (w155)",
+      "how": "Check the ropeway's own page; update the note."
+    }
+  ]
+}
