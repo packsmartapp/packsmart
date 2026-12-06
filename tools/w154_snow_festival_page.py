@@ -233,7 +233,27 @@ ld_article = {
     "publisher": {"@type": "Organization", "name": "PackSmart",
                   "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}},
     "mainEntityOfPage": URL,
-    "about": [{"@type": "Event", "name": "Sapporo Snow Festival 2027", "startDate": "2027-02-04", "endDate": "2027-02-11"},
+    # The Event is complete enough for Google's event checks (Search Console, 6 Dec 2026: "Missing field location"):
+    # facts only from docs/research/snow-festival-sources.md (sites 2027 from news 948, entry free from the FAQ,
+    # the Executive Committee runs it). No performer: there is none. No outbound url (D59).
+    "about": [{"@type": "Event", "name": "Sapporo Snow Festival 2027", "startDate": "2027-02-04", "endDate": "2027-02-11",
+               "description": "Snow and ice sculptures at three sites in Sapporo: Odori Park, Susukino and Tsudome. Entry is free at all sites.",
+               "eventStatus": "https://schema.org/EventScheduled",
+               "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+               "image": [SITE + "/og-default.png"],
+               "location": [
+                   {"@type": "Place", "name": "Odori Park (Odori site)",
+                    "address": {"@type": "PostalAddress", "streetAddress": "Odori Nishi 1-chome to 11-chome, Chuo-ku",
+                                "addressLocality": "Sapporo", "addressRegion": "Hokkaido", "addressCountry": "JP"}},
+                   {"@type": "Place", "name": "Susukino (Susukino site)",
+                    "address": {"@type": "PostalAddress", "streetAddress": "Ekimae-dori, Minami 4-jo to Minami 6-jo, Chuo-ku",
+                                "addressLocality": "Sapporo", "addressRegion": "Hokkaido", "addressCountry": "JP"}},
+                   {"@type": "Place", "name": "Tsudome (Tsudome site)",
+                    "address": {"@type": "PostalAddress", "addressLocality": "Sapporo", "addressRegion": "Hokkaido", "addressCountry": "JP"}}],
+               "organizer": {"@type": "Organization", "name": "Sapporo Snow Festival Executive Committee"},
+               "isAccessibleForFree": True,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "availability": "https://schema.org/InStock",
+                          "validFrom": "2026-12-05", "url": URL}},
               {"@type": "Place", "name": "Odori Park"}, {"@type": "Place", "name": "Susukino"}, {"@type": "Place", "name": "Sapporo"}],
 }
 ld_crumbs = {
