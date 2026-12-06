@@ -23,6 +23,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `add-ga4-fix.sh`
 - `add-ga4.sh`
 - `add-schema.sh`
+- `package-lock.json`
 - `package.json`
 - `vercel.json`
 - `.gitignore`
@@ -36,6 +37,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_japan_words.js`
 - `api/_offers.js`
 - `api/_packy_png.js`
+- `api/_reply.js`
 - `api/_visa.js`
 - `api/_winter.js`
 - `api/ask.js`
@@ -43,6 +45,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/email-chat.js`
 - `api/flight-price.js`
 - `api/generate-plan.js`
+- `api/inbound.js`
 - `api/share-plan.js`
 - `api/subscribe.js`
 - `api/weather.js`
@@ -217,11 +220,13 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w160_hakodate_page.py` | w160: new page /blog/hakodate-guide (5 Dec 2026, owner's go-ahead: "yes, start with Hakodate"). Hakodate this winter |
 | `w161_okinawa_page.py` | w161: new page /blog/okinawa-guide (5 Dec 2026, owner's go-ahead: "yes, start with Okinawa"). Okinawa's main island this |
 | `w162_visa_check.py` | w162: the Japan visa check, passport first (6 Dec 2026, B112 step 3, D66). A reader picks their passport and the country |
+| `w163_packy_replies.py` | w163: the privacy policy paragraph for Packy's answers to email replies (B105, D71, 6 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
+| `inbound_eval.mjs` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |

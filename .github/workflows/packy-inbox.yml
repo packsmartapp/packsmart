@@ -1,0 +1,28 @@
+# Packy answers email replies (B105, D71): every 10 minutes, ask the site to read new replies in the
+# packy@ mailbox. The function does the work; this only knocks on its door with a shared secret.
+# Needs the repository secret INBOUND_SECRET (the same value as the Vercel env var). Until the owner
+# sets it, the step is skipped, so the workflow stays green.
+name: Packy inbox
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: packy-inbox
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read new replies
+        env:
+          INBOUND_SECRET: ${{ secrets.INBOUND_SECRET }}
+        run: |
+          if [ -z "$INBOUND_SECRET" ]; then echo "INBOUND_SECRET not set yet; skipping"; exit 0; fi
+          curl -fsS --max-time 90 -X POST -H "x-inbound-secret: $INBOUND_SECRET" https://www.packsmartapp.com/api/inbound

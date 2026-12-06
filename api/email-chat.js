@@ -20,6 +20,7 @@ import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
 import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE } from './_guide_mail.js';
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
+import { replyHeaders, REPLIES_ON } from './_reply.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -68,7 +69,7 @@ const PREVIEW = /^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\
 // link in an answer (an official "Source:") is shown as its plain name. Same partner list as public/packy.js.
 const LINK_PARTNER = /^https:\/\/(([a-z0-9-]+\.)?tpx\.li|([a-z0-9-]+\.)?tpo\.lu|tp\.media|(www\.)?getyourguide\.com|([a-z0-9-]+\.)?safetywing\.com|(www\.)?japan-bullettrain\.com|p\.sakuramobile\.jp|(www\.)?trip\.com|(www\.)?welcomepickups\.com|(www\.)?tourradar\.com|www\.viator\.com)(\/|$)/i;
 const OWN = /^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i;
-function md(t, SITE) {   // the same small Markdown Packy uses: **bold**, [links](url), "- " lists
+export function md(t, SITE) {   // the same small Markdown Packy uses: **bold**, [links](url), "- " lists
   let h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (m, x, u) => {
     if (!(u.startsWith('/') || OWN.test(u) || LINK_PARTNER.test(u))) return x;
     return '<a href="' + (u.startsWith('/') ? SITE + u : u) + '"' + (LINK_PARTNER.test(u) ? ' rel="nofollow noopener sponsored"' : '') + ' style="color:#0a8f78;font-weight:bold;">' + x + '</a>';
@@ -82,7 +83,7 @@ function md(t, SITE) {   // the same small Markdown Packy uses: **bold**, [links
   return out + (list ? '</ul>' : '');
 }
 // Packy ends an answer with "Source: [title](url) | ...": shown small and last, under our guide link and the booking button
-function srcSplit(a) { const m = String(a).match(/\n?[ \t]*\**Sources?:\**[ \t]*(.+)\s*$/i); return m ? [a.slice(0, m.index).trim(), m[1]] : [a, '']; }
+export function srcSplit(a) { const m = String(a).match(/\n?[ \t]*\**Sources?:\**[ \t]*(.+)\s*$/i); return m ? [a.slice(0, m.index).trim(), m[1]] : [a, '']; }
 // "Continue this chat with Packy": the chat travels in the link itself (after the #, so it never reaches a server and is
 // not stored anywhere). packy.js reads #packy=..., restores the conversation and opens Packy. The oldest questions are
 // dropped if the link would be very long, so it works in every mail app.
@@ -108,7 +109,8 @@ function continueLink(items, next, page, country, SITE) {
 // One line in every email we send: a question about the trip goes to Packy (owner, 3 Dec 2026).
 function askLine(SITE, tag) {
   return '<p style="font-size:14px;color:#0f0f23;line-height:1.5;margin:18px 0 10px;">&#128172; Have a question about your travel? ' +
-    '<a href="' + SITE + '/japan?src=' + tag + '#ask" style="color:#0a8f78;font-weight:bold;">Ask Packy</a>, any time.</p>';
+    '<a href="' + SITE + '/japan?src=' + tag + '#ask" style="color:#0a8f78;font-weight:bold;">Ask Packy</a>, any time' +
+    (REPLIES_ON() ? ', or just reply to this email.' : '.') + '</p>';   // B105: replies reach Packy once packy@ is set up
 }
 
 export default async function handler(req, res) {
@@ -223,7 +225,7 @@ export default async function handler(req, res) {
   try {
     const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
     step = 'traveller';
-    await t.sendMail({ from: '"Packy from PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: (again ? 'Your updated Packy chat about ' : 'Your Packy chat about ') + name, html, text,
+    await t.sendMail({ from: '"Packy from PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'chat', c: country, p: page }), to: email, subject: (again ? 'Your updated Packy chat about ' : 'Your Packy chat about ') + name, html, text,
       attachments: [{ filename: 'packy.png', content: Buffer.from(PACKY_PNG, 'base64'), contentType: 'image/png', cid: 'packy', contentDisposition: 'inline' }] });
     step = 'copy';
     await t.sendMail({
@@ -284,7 +286,7 @@ async function sendWords(req, res, b, email, country, origin) {
   try {
     const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
     step = 'traveller';
-    await t.sendMail({ from: '"Packy from PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: 'Your first Japanese words, from Packy', html, text,
+    await t.sendMail({ from: '"Packy from PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'words' }), to: email, subject: 'Your first Japanese words, from Packy', html, text,
       attachments: [{ filename: 'packy.png', content: Buffer.from(PACKY_PNG, 'base64'), contentType: 'image/png', cid: 'packy', contentDisposition: 'inline' }] });
     step = 'copy';
     await t.sendMail({
@@ -423,7 +425,7 @@ async function sendBudget(req, res, b, email, country, origin) {
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: 'Your Japan trip budget: ' + total, html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'budget' }), to: email, subject: 'Your Japan trip budget: ' + total, html, text });
     step = 'copy';   // the reader's email is out: a failed copy to hello@ is logged, never shown to the reader as a failure
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
@@ -512,7 +514,7 @@ async function sendChecklist(req, res, b, email, origin) {
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head + (fly ? ' (flight ' + day(fly) + ')' : ''), html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'checklist', d }), to: email, subject: head + (fly ? ' (flight ' + day(fly) + ')' : ''), html, text });
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
@@ -585,7 +587,7 @@ async function sendWinter(req, res, b, email, origin) {
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head, html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'winter' }), to: email, subject: head, html, text });
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
@@ -648,7 +650,7 @@ async function sendGuide(req, res, b, email, origin) {
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head + ': the key facts', html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'guide', g: key }), to: email, subject: head + ': the key facts', html, text });
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
@@ -800,7 +802,7 @@ async function sendVisa(req, res, b, email, origin) {
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', replyTo: 'hello@packsmartapp.com', to: email, subject: head + ': ' + (v.exempt ? 'no visa needed' : 'visa needed') + ' (' + v.name + ' passport)', html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'visa', n: nat, r: rs }), to: email, subject: head + ': ' + (v.exempt ? 'no visa needed' : 'visa needed') + ' (' + v.name + ' passport)', html, text });
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',

@@ -1,0 +1,132 @@
+// Checks for Packy's email replies (B105, D71): node tools/inbound_eval.mjs
+// Runs the reply rules in api/_reply.js and the whole flow in api/inbound.js with a fake mailbox, fake mail sending and
+// (except in one case) a fake Packy, so nothing is sent and no AI is called.
+import { tokenFor, messageId, contextFrom, askContext, isAutomatic, newText, isStop, isThanks, questionOf, sign, signOk, replyHeaders } from '../api/_reply.js';
+
+let pass = 0, fail = 0;
+const ok = (cond, name, got) => { if (cond) pass++; else { fail++; console.log('FAIL', name, got === undefined ? '' : JSON.stringify(got).slice(0, 300)); } };
+
+// 1. tokens: what the email was travels in its Message-ID and comes back in the reply
+const id = messageId({ k: 'visa', n: 'france', r: 'other' });
+ok(/^<ps1\.[A-Za-z0-9_-]+\.[0-9a-f]{12}@packsmartapp\.com>$/.test(id), 'message-id shape', id);
+ok(JSON.stringify(contextFrom(id, [])) === '{"k":"visa","n":"france","r":"other"}', 'context from In-Reply-To', contextFrom(id, []));
+ok(contextFrom('<CAF=abc@mail.gmail.com>', ['<x@y>', id]).k === 'visa', 'context from References');
+ok(contextFrom('<random@gmail.com>', []) === null, 'no context from someone else\'s id');
+ok(contextFrom('<ps1.!!!.abcdef123456@packsmartapp.com>', []) === null, 'bad token ignored');
+const g2 = messageId({ k: 'guide', g: 'narita' }), v2 = messageId({ k: 'chat', p: '/blog/narita-airport-guide' });
+ok(contextFrom(v2, [g2, v2]).k === 'chat', 'newest PackSmart id wins');
+ok(tokenFor({ k: 'evil', n: '<script>' }) === tokenFor({ k: 'chat', n: 'script' }), 'token cleans its fields');
+ok(replyHeaders({ k: 'words' }).replyTo === 'hello@packsmartapp.com', 'reply-to stays hello@ until PACKY_REPLY_TO is set');
+process.env.PACKY_REPLY_TO = 'packy@packsmartapp.com';
+ok(replyHeaders({ k: 'words' }).replyTo === 'packy@packsmartapp.com', 'reply-to packy@ once set');
+delete process.env.PACKY_REPLY_TO;
+
+// 2. context for Packy
+const names = { france: 'France', india: 'India', narita: 'Narita Airport' };
+ok(/France passport/.test(askContext({ k: 'visa', n: 'france', r: 'other' }, names).prev) && !/live in/.test(askContext({ k: 'visa', n: 'france', r: 'other' }, names).prev), 'visa context, living elsewhere');
+ok(/live in India/.test(askContext({ k: 'visa', n: 'india', r: 'india' }, names).prev), 'visa context with residence');
+ok(askContext({ k: 'guide', g: 'narita' }, names).topic === 'narita', 'guide topic');
+ok(askContext({ k: 'chat', p: '/blog/kyoto-station-guide' }, names).topic === 'kyoto', 'chat page topic');
+ok(askContext(null).about === 'your email from PackSmart', 'no context');
+
+// 3. only the reader's new words
+const T = (name, input, want) => { const got = newText(input); ok(got === want, 'newText: ' + name, got); };
+T('owner test (Gmail, signature)', 'where do I get further information?\n\n-- \nAri Chowdhury\n\nOn Sun, 6 Dec 2026 at 12:17, PackSmart <hello@packsmartapp.com> wrote:\n> Your Japan visa check\n> No visa needed', 'where do I get further information?');
+T('Gmail wrapped header', 'Is the eVISA online for Indians?\n\nOn Sun, 6 Dec 2026 at 12:17 PackSmart <hello@packsmartapp.com>\nwrote:\n\n> text', 'Is the eVISA online for Indians?');
+T('iPhone', 'How long is the Skyliner?\n\nSent from my iPhone\n\n> On 6 Dec 2026, at 12:17, PackSmart wrote:', 'How long is the Skyliner?');
+T('Outlook', 'Can I take the bus at night?\n\n________________________________\nFrom: PackSmart <hello@packsmartapp.com>\nSent: Sunday', 'Can I take the bus at night?');
+T('French', 'Faut-il un visa pour le Japon ?\n\nLe dim. 6 déc. 2026 à 12:17, PackSmart <hello@packsmartapp.com> a écrit :\n> texte', 'Faut-il un visa pour le Japon ?');
+T('Spanish', '¿Cuánto cuesta el tren?\n\nEl dom, 6 dic 2026 a las 12:17, PackSmart (<hello@packsmartapp.com>) escribió:\n> texto', '¿Cuánto cuesta el tren?');
+T('German', 'Brauche ich ein Visum?\n\nAm So., 6. Dez. 2026 um 12:17 Uhr schrieb PackSmart <hello@packsmartapp.com>:\n> Text', 'Brauche ich ein Visum?');
+T('greeting and sign-off', 'Hi Packy,\n\nWhich exit at Shinjuku for the bus terminal?\n\nThanks\nMaya', 'Which exit at Shinjuku for the bus terminal?');
+T('two lines kept', 'We land at Narita at 23:00.\nIs there still a train to Ueno?', 'We land at Narita at 23:00.\nIs there still a train to Ueno?');
+T('a question that starts with "On"', 'On the Narita Express, can I bring a big suitcase?', 'On the Narita Express, can I bring a big suitcase?');
+
+// 4. rules
+ok(isAutomatic({ 'auto-submitted': 'auto-replied' }, 'a@b.com') === 'auto-submitted', 'out of office');
+ok(isAutomatic({}, 'mailer-daemon@googlemail.com') === 'sender', 'bounce');
+ok(isAutomatic({ precedence: 'bulk' }, 'a@b.com') === 'precedence', 'bulk');
+ok(isAutomatic({ 'list-id': '<x>' }, 'a@b.com') === 'list', 'mailing list');
+ok(isAutomatic({}, 'hello@packsmartapp.com') === 'sender', 'our own address');
+ok(isAutomatic(new Map([['auto-submitted', 'no']]), 'a@b.com') === '', 'a person (Map headers)');
+ok(isStop('STOP') && isStop('Please unsubscribe me') && isStop('stop sending these') && !isStop('Where does the bus stop at Narita?'), 'stop requests', [isStop('Where does the bus stop at Narita?')]);
+ok(isThanks('Thanks!') && isThanks('Thank you so much :)') && isThanks('got it, thanks') && !isThanks('Thanks! Is the Skyliner faster?'), 'thank-you only');
+const long = 'I am travelling with my parents in April. '.repeat(6) + 'Which train should we take from Narita to Ueno with three big bags? ' + 'More details here. '.repeat(10);
+ok(questionOf(long).trimmed && questionOf(long).q.length <= 300 && /[.?!]$/.test(questionOf(long).q), 'long reply trimmed at a sentence', questionOf(long));
+ok(!questionOf('Short?').trimmed, 'short reply not trimmed');
+ok(signOk('5.12', sign('5.12', 'k'), 'k') && !signOk('5.13', sign('5.12', 'k'), 'k') && !signOk('5.12', sign('5.12', 'k'), '') && !signOk('5.12', 'x', 'k'), 'signed links');
+
+// 5. the whole flow with a fake mailbox
+process.env.INBOUND_SECRET = 'test-secret';
+const inbound = await import('../api/inbound.js');
+const sent = [];
+inbound.deps.smtp = () => ({ sendMail: async m => { sent.push(m); return { messageId: 'x' }; } });
+let asked = [];
+inbound.deps.packy = async (q, ctx) => { asked.push({ q, ctx }); return { ok: true, answer: 'France is visa-exempt for up to 90 days.\n\n- Check the **Ministry of Foreign Affairs of Japan** visa page.\n\nSource: [MOFA](https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html)', guide: { title: 'Japan travel guide', url: '/blog/japan-travel-packing-guide' }, offer: null }; };
+function fakeImap(recentCount = 0) {
+  const appended = [];
+  return { appended, namespace: { prefix: 'INBOX.' }, mailboxOpen: async () => ({}), search: async () => new Array(recentCount).fill(1),
+    append: async (path, raw) => { appended.push({ path, raw: raw.toString() }); return { uid: 41, uidValidity: 7 }; } };
+}
+const base = { from: 'reader@example.com', fromName: 'Reader', subject: 'Your Japan visa check: no visa needed (France passport)', messageId: '<CAF123@mail.gmail.com>',
+  inReplyTo: messageId({ k: 'visa', n: 'france', r: 'other' }), references: [], headers: new Map() };
+
+let c = fakeImap();
+let dest = await inbound.handleOne(c, { ...base, plain: 'where do I get further information?\n\n-- \nAri\n\nOn Sun, 6 Dec 2026 at 12:17, PackSmart <hello@packsmartapp.com> wrote:\n> old' }, 'https://www.packsmartapp.com');
+ok(dest === 'Packy Replies', 'draft: reader message filed', dest);
+ok(asked.length === 1 && asked[0].q === 'where do I get further information?' && /France passport/.test(asked[0].ctx.prev), 'draft: Packy asked with the visa context', asked);
+ok(c.appended.length === 1 && c.appended[0].path === 'INBOX.Packy Drafts', 'draft saved in Packy Drafts', c.appended.map(x => x.path));
+const rawDraft = c.appended[0].raw;
+ok(/^In-Reply-To: <CAF123@mail\.gmail\.com>/m.test(rawDraft) && /^To: reader@example\.com/m.test(rawDraft) && /^Subject: Re: Your Japan visa check/m.test(rawDraft), 'draft is a reply in the reader\'s thread');
+ok(/Message-ID:\s+<ps1\./i.test(rawDraft), 'draft carries a token for the next reply');
+ok(/not a visa agent/.test(rawDraft) && !/mofa\.go\.jp/.test(rawDraft.replace(/=\r?\n/g, '')), 'draft: visa footer, no outbound source link', rawDraft.match(/mofa[^\s]*/g));
+ok(sent.length === 1 && sent[0].to === 'hello@packsmartapp.com' && /^\[Packy draft\]/.test(sent[0].subject), 'owner gets the draft', sent.map(m => m.subject));
+const link = (sent[0].html.match(/href="([^"]*api\/inbound\?a=review[^"]*)"/) || [])[1] || '';
+ok(/d=7\.41&amp;s=/.test(link) && signOk('7.41', decodeURIComponent(link.split('s=')[1]), 'test-secret'), 'owner link is signed', link);
+
+sent.length = 0; asked = []; c = fakeImap();
+dest = await inbound.handleOne(c, { ...base, plain: 'Unsubscribe please' }, 'https://www.packsmartapp.com');
+ok(asked.length === 0 && c.appended.length === 0 && sent.length === 1 && /Stop request/.test(sent[0].subject), 'stop: to the owner, no Packy', sent.map(m => m.subject));
+
+sent.length = 0; c = fakeImap();
+dest = await inbound.handleOne(c, { ...base, plain: 'I am away until Monday.', headers: new Map([['auto-submitted', 'auto-replied']]) }, 'https://www.packsmartapp.com');
+ok(dest === 'Packy Skipped' && sent.length === 0 && asked.length === 0, 'out of office: skipped quietly');
+
+sent.length = 0; c = fakeImap();
+dest = await inbound.handleOne(c, { ...base, plain: 'Thanks a lot!' }, 'https://www.packsmartapp.com');
+ok(dest === 'Packy Replies' && sent.length === 0 && asked.length === 0, 'thank-you: logged only');
+
+sent.length = 0; c = fakeImap(3);
+dest = await inbound.handleOne(c, { ...base, plain: 'And for my mother?' }, 'https://www.packsmartapp.com');
+ok(asked.length === 0 && sent.length === 1 && /Busy reader/.test(sent[0].subject), 'fourth reply in a day: to the owner');
+
+// auto-send mode (later): Packy sends, the owner gets a copy
+process.env.PACKY_REPLY_MODE = 'send';
+sent.length = 0; asked = []; c = fakeImap();
+await inbound.handleOne(c, { ...base, plain: 'Is the eVISA online?' }, 'https://www.packsmartapp.com');
+ok(sent.length === 2 && sent[0].to === 'reader@example.com' && /Replied/.test(sent[1].subject) && c.appended[0].path === 'INBOX.Packy Sent', 'send mode: reader then owner copy', sent.map(m => m.to));
+delete process.env.PACKY_REPLY_MODE;
+
+// 6. the real Packy (api/ask.js) without the AI: a fallback answer, flagged in the owner's draft
+const realAsk = (await import('../api/ask.js')).default;
+inbound.deps.packy = async (q, ctx) => {
+  let out = null; const res = { setHeader() {}, status() { return this; }, json(o) { out = o; return this; }, end() { return this; } };
+  await realAsk({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': 'eval' }, body: { country: 'japan', topic: ctx.topic, q, prev: ctx.prev } }, res);
+  return out;
+};
+const keySave = process.env.GEMINI_API_KEY; delete process.env.GEMINI_API_KEY;
+sent.length = 0; c = fakeImap();
+await inbound.handleOne(c, { ...base, plain: 'Do I need a visa?' }, 'https://www.packsmartapp.com');
+const dr = (c.appended[0] || {}).raw || '';
+ok(/no visa|visa-exempt|exempt/i.test(dr.replace(/=\r?\n/g, '')) && /France/.test(dr), 'real Packy: France verdict from the visa context', dr.slice(0, 200));
+if (keySave) process.env.GEMINI_API_KEY = keySave;
+
+// 7. the function's front door
+const call = async (method, headers, query, body) => { let code = 0, out; const res = { setHeader() {}, status(c) { code = c; return this; }, json(o) { out = o; return this; }, send(o) { out = o; return this; }, end() { return this; } };
+  await inbound.default({ method, headers: { host: 'www.packsmartapp.com', ...headers }, query: query || {}, body: body || {} }, res); return { code, out }; };
+ok((await call('POST', { 'x-inbound-secret': 'wrong' })).code === 403, 'poll: wrong secret refused');
+ok((await call('POST', { 'x-inbound-secret': 'test-secret' })).out.note === 'not set up yet', 'poll: not set up yet (no mailbox password)');
+ok((await call('GET', {}, { a: 'review', d: '7.41', s: 'nope' })).code === 404, 'review: bad signature is not found');
+
+console.log(`${pass}/${pass + fail} passed`);
+process.exit(fail ? 1 : 0);
