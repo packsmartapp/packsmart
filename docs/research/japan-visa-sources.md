@@ -265,6 +265,24 @@ passport" ("Receive your passport from the Visa Application Centre").
   appointment is needed.)". VFS's steps look like its standard layout; follow the Embassy until the expanded step 3 says
   otherwise.
 
+## VFS Global: Japan in India, "Visa Information" (jurisdictions)
+
+Source: VFS Global's Japan visa site for India, "Visa Information"; owner's screenshot, read 6 Dec 2026.
+"Please select the consular district you live in to learn at which Visa Application Centre you can apply for a visa."
+Each district has a "Click Here" link (to its centres; not read yet).
+
+| Consular district | States and territories (VFS's wording) |
+|---|---|
+| Consulate General of Japan, Mumbai | Maharashtra, Goa, Gujarat, Madhya Pradesh, Chhattisgarh, Daman, Diu, Dadra and Nagar Haveli |
+| Embassy of Japan, New Delhi | Andaman & Nicobar Islands, Arunachal Pradesh, Assam, Chandigarh, Delhi, Haryana, Himachal Pradesh, Jammu & Kashmir, Lakshadweep, Manipur, Meghalaya, Mizoram, Nagaland, Punjab, Rajasthan, Sikkim, Tripura, Uttaranchal, Uttar Pradesh |
+| Consulate General of Japan, Kolkata | West Bengal, Bihar, Jharkhand and Odisha |
+| Consulate General of Japan, Chennai | Tamil Nadu, Andhra Pradesh, Telangana, Kerala and Puducherry |
+| Consulate General of Japan, Bengaluru | Karnataka |
+
+- Not listed by VFS: Ladakh (VFS's list predates it as a separate territory; part of the old "Jammu & Kashmir") and
+  Uttarakhand appears under its old name "Uttaranchal". On our pages give VFS's list as written and say "check VFS's
+  Japan site for your district" for anything not named.
+
 ## Not verified (do not state)
 
 - How the eVISA works at VFS in India step by step (what you hand in, how the visa issuance notice reaches you): the
