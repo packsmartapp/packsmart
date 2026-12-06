@@ -328,6 +328,7 @@
 .jp-ask-try button{flex:none;font:inherit;font-size:.82rem;font-weight:600;background:#fff;color:#0f0f23;border:1.5px solid #BFEDE3;border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer;white-space:nowrap}
 .jp-ask-try button:hover{border-color:#00C9A7}
 .jp-ask-hint{font-size:.82rem;color:#5a6378;margin:8px 0 0}.jp-ask-hint b{color:#0a8f78}
+.jp-ask-lang{font-size:.82rem;color:#5a6378;margin:6px 0 0}.jp-ask-lang b{color:#0a8f78}
 .jp-ask-cont{font:inherit;font-size:.85rem;font-weight:700;color:#0a8f78;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .jp-ask-out{margin-top:10px;background:#F8FBFA;border-radius:12px;padding:10px 12px;line-height:1.55;font-size:.95rem;color:#0f0f23}
 .jp-ask-out p{margin:.25rem 0}.jp-ask-out ul{margin:.25rem 0 .25rem 1.1rem;padding:0}.jp-ask-out li{margin:.15rem 0}
@@ -397,7 +398,7 @@ body[data-season=winter] .jp-petal svg{transform:scale(.7)}
 .jp-live span[hidden]{display:none}
 /* phones: fewer words above the Ask box, so the eye goes to it (owner, 26 Nov). The greeting bubble repeats the Ask
    box right below it, and the season already shows on the Fuji switcher. */
-@media (max-width:600px){.jp-hello,#jpSeason{display:none!important}.jp-ask-sub{display:none}.jp-ask-hint{font-size:.74rem}.jp-ask-note{font-size:.68rem;line-height:1.4}}
+@media (max-width:600px){.jp-hello,#jpSeason{display:none!important}.jp-ask-sub{display:none}.jp-ask-hint{font-size:.74rem}.jp-ask-lang{font-size:.74rem}.jp-ask-note{font-size:.68rem;line-height:1.4}}
 @media (max-width:600px){.jp-live{gap:6px}.jp-live span{font-size:.74rem;font-weight:600;padding:4px 10px;gap:4px}}
 .jp-board{background:rgba(255,255,255,.9);border:1px solid #BFEDE3;border-radius:18px;padding:12px 12px 8px;box-shadow:0 14px 34px rgba(0,168,140,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .jp-board-h{display:flex;align-items:center;justify-content:space-between;color:#0a8f78;font-weight:800;letter-spacing:.14em;font-size:.78rem;padding:2px 4px 8px}
@@ -567,7 +568,9 @@ html,body{overflow-x:clip}
 <button type="button" data-q="How do I top up a Suica card?">💳 Top up a Suica card</button>
 <button type="button" data-q="How do I get from New Chitose Airport to Sapporo?">✈️ New Chitose to Sapporo</button>
 <button type="button" data-q="Is there a ski bus from New Chitose Airport to Niseko?">⛷️ Ski bus to Niseko</button>
+<button type="button" lang="es" data-q="¿Cómo llego del aeropuerto de Narita a Tokio?">🌐 En español: Narita a Tokio</button>
 </div>
+<p class="jp-ask-lang">🌐 <b>Ask in your own language</b>: <span lang="hi">हिन्दी</span>, <span lang="es">Español</span>, <span lang="fr">Français</span>, <span lang="de">Deutsch</span>… Packy answers in it.</p>
 <p class="jp-ask-hint" id="askHint">💬 <b>Opens a chat with Packy</b>: ask follow-ups, and get the whole chat by email if you like.</p>
 <div class="jp-ask-out" id="askOut" aria-live="polite" hidden></div>
 <p class="jp-ask-note">Answers come from official sources (JR, airports, bus companies, JNTO). Times change, so check before you travel. Please don't type personal details. <a href="/privacy-policy">Privacy</a></p>
@@ -848,7 +851,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
    <div class="vz-next">
     <h4>Next for your trip</h4>
     <p class="vz-sep">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>
-    <div class="vz-grid"><div class="vz-tile" data-ps-placement="visa-next-esim"><b>&#128241; Mobile data from the moment you land</b><span>An eSIM is set up on your phone before you fly.</span><a href="https://airalo.tpo.lu/u2N5qgJl" target="_blank" rel="nofollow noopener sponsored">See eSIM plans for Japan</a> <em>(partner link)</em></div><div class="vz-tile" data-ps-placement="visa-next-insurance"><b>&#129658; Travel medical insurance</b><span>JNTO: &ldquo;It is strongly recommended that all travelers to Japan get travel insurance.&rdquo; It is not a visa requirement.</span><a href="https://safetywing.com/nomad-insurance?referenceID=26492686&amp;campaign=ari---website---visa-check---dec-2026&amp;utm_campaign=ari---website---visa-check---dec-2026&amp;utm_source=26492686&amp;utm_medium=Ambassador" target="_blank" rel="nofollow noopener sponsored">Get a travel medical insurance quote</a> <em>(partner link)</em></div><div class="vz-tile" data-ps-placement="visa-next-transfer"><b>&#128663; Airport to your hotel</b><span>A private car that meets you at arrivals.</span><a href="https://tpo.lu/hPV4u7AE" target="_blank" rel="nofollow noopener sponsored">Book a private airport transfer</a> <em>(partner link)</em></div><div class="vz-tile"><b>&#128205; Pocket Guides for Japan&rsquo;s airports and stations</b><span>Exits, trains, ATMs and help, saved on your phone. No app, works offline.</span><a href="/pocket-guides?src=visa_check">See the Pocket Guides</a></div></div>
+    <div class="vz-grid"><div class="vz-tile" data-ps-placement="visa-next-esim"><b>&#128241; Mobile data from the moment you land</b><span>An eSIM is set up on your phone before you fly.</span><a href="https://airalo.tpo.lu/DpGVsi1t" target="_blank" rel="nofollow noopener sponsored">See eSIM plans for Japan</a> <em>(partner link)</em></div><div class="vz-tile" data-ps-placement="visa-next-insurance"><b>&#129658; Travel medical insurance</b><span>JNTO: &ldquo;It is strongly recommended that all travelers to Japan get travel insurance.&rdquo; It is not a visa requirement.</span><a href="https://safetywing.com/nomad-insurance?referenceID=26492686&amp;campaign=ari---website---visa-check---dec-2026&amp;utm_campaign=ari---website---visa-check---dec-2026&amp;utm_source=26492686&amp;utm_medium=Ambassador" target="_blank" rel="nofollow noopener sponsored">Get a travel medical insurance quote</a> <em>(partner link)</em></div><div class="vz-tile" data-ps-placement="visa-next-transfer"><b>&#128663; Airport to your hotel</b><span>A private car that meets you at arrivals.</span><a href="https://tpo.lu/hPV4u7AE" target="_blank" rel="nofollow noopener sponsored">Book a private airport transfer</a> <em>(partner link)</em></div><div class="vz-tile"><b>&#128205; Pocket Guides for Japan&rsquo;s airports and stations</b><span>Exits, trains, ATMs and help, saved on your phone. No app, works offline.</span><a href="/pocket-guides?src=visa_check">See the Pocket Guides</a></div></div>
    </div>
    <p class="vz-foot">PackSmart is not a visa agent and is not linked to any embassy or visa centre. Questions? <a href="/japan#ask" style="color:#0a8f78;">Ask Packy</a>.</p>
   </div>
@@ -1009,6 +1012,7 @@ document.getElementById('menuBtn').addEventListener('click', function() {
   document.addEventListener('pointerdown',function(e){eng(e.target.closest&&e.target.closest('[data-ps-placement]'));},true);
 })();
 </script>
+<script src="/packy.js?v=5f19e04c04" data-country="japan" data-topic="japan" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
@@ -1039,6 +1043,5 @@ var vis={};['.jp-bud','.ps-save'].forEach(function(q){var t=document.querySelect
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
-<script src="/packy.js?v=5f19e04c04" data-country="japan" data-topic="japan" defer></script>
 </body>
 </html>

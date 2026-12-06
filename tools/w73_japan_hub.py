@@ -246,6 +246,7 @@ HUB_CSS = """<style id="jp-hub-css">
 .jp-ask-try button{flex:none;font:inherit;font-size:.82rem;font-weight:600;background:#fff;color:#0f0f23;border:1.5px solid #BFEDE3;border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer;white-space:nowrap}
 .jp-ask-try button:hover{border-color:#00C9A7}
 .jp-ask-hint{font-size:.82rem;color:#5a6378;margin:8px 0 0}.jp-ask-hint b{color:#0a8f78}
+.jp-ask-lang{font-size:.82rem;color:#5a6378;margin:6px 0 0}.jp-ask-lang b{color:#0a8f78}
 .jp-ask-cont{font:inherit;font-size:.85rem;font-weight:700;color:#0a8f78;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .jp-ask-out{margin-top:10px;background:#F8FBFA;border-radius:12px;padding:10px 12px;line-height:1.55;font-size:.95rem;color:#0f0f23}
 .jp-ask-out p{margin:.25rem 0}.jp-ask-out ul{margin:.25rem 0 .25rem 1.1rem;padding:0}.jp-ask-out li{margin:.15rem 0}
@@ -326,7 +327,9 @@ ASK = """<!-- ask-japan-slot -->
 <button type="button" data-q="How do I top up a Suica card?">💳 Top up a Suica card</button>
 <button type="button" data-q="How do I get from New Chitose Airport to Sapporo?">✈️ New Chitose to Sapporo</button>
 <button type="button" data-q="Is there a ski bus from New Chitose Airport to Niseko?">⛷️ Ski bus to Niseko</button>
+<button type="button" lang="es" data-q="¿Cómo llego del aeropuerto de Narita a Tokio?">🌐 En español: Narita a Tokio</button>
 </div>
+<p class="jp-ask-lang">🌐 <b>Ask in your own language</b>: <span lang="hi">हिन्दी</span>, <span lang="es">Español</span>, <span lang="fr">Français</span>, <span lang="de">Deutsch</span>… Packy answers in it.</p>
 <p class="jp-ask-hint" id="askHint">💬 <b>Opens a chat with Packy</b>: ask follow-ups, and get the whole chat by email if you like.</p>
 <div class="jp-ask-out" id="askOut" aria-live="polite" hidden></div>
 <p class="jp-ask-note">Answers come from official sources (JR, airports, bus companies, JNTO). Times change, so check before you travel. Please don't type personal details. <a href="/privacy-policy">Privacy</a></p>
@@ -447,7 +450,7 @@ body[data-season=winter] .jp-petal svg{transform:scale(.7)}
 .jp-live span[hidden]{display:none}
 /* phones: fewer words above the Ask box, so the eye goes to it (owner, 26 Nov). The greeting bubble repeats the Ask
    box right below it, and the season already shows on the Fuji switcher. */
-@media (max-width:600px){.jp-hello,#jpSeason{display:none!important}.jp-ask-sub{display:none}.jp-ask-hint{font-size:.74rem}.jp-ask-note{font-size:.68rem;line-height:1.4}}
+@media (max-width:600px){.jp-hello,#jpSeason{display:none!important}.jp-ask-sub{display:none}.jp-ask-hint{font-size:.74rem}.jp-ask-lang{font-size:.74rem}.jp-ask-note{font-size:.68rem;line-height:1.4}}
 @media (max-width:600px){.jp-live{gap:6px}.jp-live span{font-size:.74rem;font-weight:600;padding:4px 10px;gap:4px}}
 .jp-board{background:rgba(255,255,255,.9);border:1px solid #BFEDE3;border-radius:18px;padding:12px 12px 8px;box-shadow:0 14px 34px rgba(0,168,140,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .jp-board-h{display:flex;align-items:center;justify-content:space-between;color:#0a8f78;font-weight:800;letter-spacing:.14em;font-size:.78rem;padding:2px 4px 8px}
