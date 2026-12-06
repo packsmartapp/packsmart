@@ -153,7 +153,7 @@ globalThis.fetch = realFetch;
 
 // 6. a visa for another country (6 Dec 2026): Packy checks Japan only, never Japan's verdict for another country
 const DEST = [
-  ['Do US citizens need a visa for Vietnam?', 'Viet Nam'], ['Do Indians need a visa for Thailand?', 'Thailand'], ['Do I need a visa for Korea?', 'the Republic of Korea'],
+  ['Do US citizens need a visa for Vietnam?', 'Vietnam'], ['Do Indians need a visa for Thailand?', 'Thailand'], ['Do I need a visa for Korea?', 'the Republic of Korea'],
   ['Thailand visa for Indians', 'Thailand'], ['Do I need a UK visa?', 'the United Kingdom'], ['Schengen visa for Indians', 'the Schengen area'],
   ['Do I need a transit visa in China on the way to Japan?', 'China'], ['Indian passport, do I need a visa for South Korea after Japan?', 'the Republic of Korea'],
   ['Do Indians need a visa for Japan?', ''], ['Japan visa for Indians', ''], ['Can I apply for the Japan visa in Dubai?', ''], ['Canadian visa for Japan?', ''],
@@ -168,7 +168,7 @@ globalThis.fetch = async (url, o) => {
 };
 aiDown = false;
 const d1 = await ask('Do US citizens need a visa for Vietnam?');
-if (d1 && /only check \*\*Japan's\*\*.*Viet Nam/s.test(d1.answer) && !/No visa needed/.test(d1.answer) && !prompt) ok++; else bad('other country, English: ' + (d1 && d1.answer));
+if (d1 && /only check \*\*Japan's\*\*.*Vietnam/s.test(d1.answer) && !/No visa needed/.test(d1.answer) && !prompt) ok++; else bad('other country, English: ' + (d1 && d1.answer));
 const d2 = await ask('Indian passport, do I need a visa for South Korea after Japan?');
 if (d2 && /You need a visa\.[\s\S]*For the Republic of Korea, I can only check Japan/.test(d2.answer)) ok++; else bad('Japan and another country: ' + (d2 && d2.answer));
 const d3 = await ask('¿Necesito visa para Tailandia con pasaporte indio?');

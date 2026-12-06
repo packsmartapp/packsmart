@@ -201,7 +201,7 @@ function countryIn(head) {
   const tok = head.match(RX[k])[0].replace(/[^a-z .'-]/g, '').trim();
   return DEMONYM.test(tok) && !/^(?:maldives|bahamas|philippines|comoros|seychelles)$/.test(tok) ? '' : k;
 }
-const theName = n => /^(?:the |The )/.test(n) || !/^(?:United|Republic|Netherlands|Bahamas|Dominican Republic|Czech)/.test(n) ? n : 'the ' + n;
+const theName = m => { const n = m === 'Viet Nam' ? 'Vietnam' : m; return /^(?:the |The )/.test(n) || !/^(?:United|Republic|Netherlands|Bahamas|Dominican Republic|Czech)/.test(n) ? n : 'the ' + n; };   // the reader's spelling here; MOFA's "Viet Nam" stays in Japan's verdict
 export function otherDest(text) {
   const s = ' ' + String(text || '').toLowerCase().replace(/[’']/g, "'") + ' ';
   for (const [, [rx, name]] of Object.entries(DEST_EXTRA)) if (rx.test(s)) return name;
