@@ -254,6 +254,17 @@ Source: JNTO (Japan National Tourism Organization), travel insurance page; owner
   separate and different product from any health insurance you might have at home."
 - Ambulance: 119. Translation help: the AMDA International Medical Information Center.
 
+## VFS Global: Japan in India, "Step-by-step guide" (outline only)
+
+Source: VFS Global's Japan visa site for India, "Step-by-step guide" tab (an "E-Visa" tab sits beside it); owner's
+screenshot with every step collapsed, read 6 Dec 2026. Only the step titles were visible:
+1 "Identify visa type", 2 "Begin your application", 3 "Book an appointment" ("Choose a Visa Application Centre and make
+an appointment"), 4 "Pay your fees", 5 "Visit a Visa Application Centre", 6 "Track your application", 7 "Collect your
+passport" ("Receive your passport from the Visa Application Centre").
+- Step 3 says "Book an appointment", but the Embassy's page says "Submit your application through VFS. (No prior
+  appointment is needed.)". VFS's steps look like its standard layout; follow the Embassy until the expanded step 3 says
+  otherwise.
+
 ## Not verified (do not state)
 
 - How the eVISA works at VFS in India step by step (what you hand in, how the visa issuance notice reaches you): the
