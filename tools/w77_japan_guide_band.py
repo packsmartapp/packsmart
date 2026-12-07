@@ -85,6 +85,7 @@ GUIDES = {  # slug: (Japanese name, English name, kind)
     "matsumoto-castle": ("松本城", "Matsumoto Castle", "central"),   # 5 Dec 2026 (w150): on the hub after the Hakone card, under Shinjuku
     "japan-onsen-guide": ("温泉", "Onsen in Japan", "trip"),   # 5 Dec 2026 (w147)
     "japan-cherry-blossoms-2027": ("桜", "Cherry blossoms 2027", "trip"),   # 5 Dec 2026 (w156)
+    "do-i-need-a-visa-for-japan": ("ビザ", "Do I need a visa for Japan?", "trip"),   # 7 Dec 2026 (w164), owner: "not following Japan look"
     "okinawa-guide": ("沖縄", "Okinawa", "okinawa"),   # 5 Dec 2026 (w161): on the hub at the end of Beyond the Golden Route
     "hakodate-guide": ("函館", "Hakodate", "hokkaido-day"),   # 5 Dec 2026 (w160): on the hub after the Otaru card
     "otaru-day-trip": ("小樽", "Otaru Day Trip", "hokkaido-day"),   # 5 Dec 2026 (w159): on the hub after the Snow Festival card
