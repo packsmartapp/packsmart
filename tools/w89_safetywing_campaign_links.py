@@ -8,7 +8,8 @@ counted on their own. This script swaps every SafetyWing link on each page in PA
 links to Nomad Insurance Complete get the Complete link, every other SafetyWing link (the home page or the Nomad
 Insurance page) gets the Nomad Insurance link. The price widget keeps its affiliate ID; it carries no URL.
 
-Re-running is safe: a link that already has the page's campaign is left as it is. Run after w64 and w88:
+Links inside the trip checklist, visa check and winter list blocks (their ps-*:start/end markers) keep the
+campaign their own script gives them (7 Dec 2026). Re-running is safe: a link that already has the page's campaign is left as it is. Run after w64 and w88:
 python3 tools/w89_safetywing_campaign_links.py
 Stops without writing if a page in PAGES has no SafetyWing link.
 """
@@ -26,7 +27,7 @@ PAGES = {   # page -> campaign name, as created in the dashboard
 }
 # Every other Japan article and station or airport guide shares one campaign (owner created it 1 Dec 2026), so the
 # dashboard shows what the Japan guides bring in together. A new Japan page is added here.
-JAPAN_GUIDES = ["japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide",
+JAPAN_GUIDES = ["do-i-need-a-visa-for-japan", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide",
                 "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
                 "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide", "sapporo-station-guide",
                 "hiroshima-station-guide", "hiroshima-peace-park", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide", "shibuya-station-guide",
@@ -52,7 +53,10 @@ for slug, camp in PAGES.items():
         url = m.group(1)
         new = (COMPLETE if "nomad-insurance-complete" in url else NOMAD).format(c=camp)
         return 'href="%s"' % new
-    new = LINK.sub(swap, s)
+    # the tools' own boxes keep their own campaigns (7 Dec 2026, owner): the trip checklist (w135, travel-checklist) and
+    # the visa check (w162, visa-check) set theirs; only the links outside those blocks get the page's campaign
+    parts = re.split(r'(<!-- ps-(?:checklist|visa|winter):start -->.*?<!-- ps-(?:checklist|visa|winter):end -->)', s, flags=re.S)
+    new = "".join(x if x.startswith("<!-- ps-") else LINK.sub(swap, x) for x in parts)
     if new != s:
         plans[path] = new
 if problems:
