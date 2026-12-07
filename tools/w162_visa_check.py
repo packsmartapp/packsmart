@@ -38,7 +38,7 @@ def die(msg):
 # the data, from api/_visa.js (one source for Packy, the page and the email)
 js = ("import('" + ROOT + "/api/_visa.js').then(V => console.log(JSON.stringify({"
       "pass: V.PASSPORTS, res: V.RESIDENCES, ex: Object.fromEntries(V.EXEMPT.map(e => [e[0], [e[2], e[3]]])),"
-      "route: Object.fromEntries(V.RESIDENCES.map(r => [r[0], V.routeYou(r[0])])), col: V.verdictFor('colombia', 'other').note,"
+      "route: Object.fromEntries(V.RESIDENCES.map(r => [r[0], V.routeYou(r[0])])), col: V.verdictFor('colombia', 'other').note, idn: V.JAVES_ID,"
       "src: V.verdictFor('usa', '').src })))")
 try:
     D = json.loads(subprocess.check_output(["node", "-e", js], text=True))
@@ -134,7 +134,7 @@ def block(where):
             ' data-ps-placement="visa-next-%s"' % k if p else "", icon, what, why, link,
             ' target="_blank" rel="nofollow noopener sponsored"' if p else "", btn, " <em>(partner link)</em>" if p else "")
         for k, icon, what, why, btn, link, p in NEXT)
-    data = json.dumps({"ex": D["ex"], "names": dict(D["pass"]), "resn": dict(D["res"]), "route": D["route"], "col": D["col"],
+    data = json.dumps({"ex": D["ex"], "names": dict(D["pass"]), "resn": dict(D["res"]), "route": D["route"], "col": D["col"], "idn": D["idn"],
                        "src": D["src"], "india": india}, ensure_ascii=False).replace("</", "<\\/")
     guide = "#visa" if india else "/blog/japan-travel-packing-guide-from-india?src=visa_check#visa"
     return START + "\n" + CSS + """
@@ -201,6 +201,7 @@ function show(fromUser){
     v.className='vz-verdict ok';v.textContent='\\u2705 No visa needed for a short stay';
     body='<p>'+esc(the(name).replace(/^t/,'T'))+' is on Japan\\u2019s list of 74 visa-exempt countries and regions, so with a passport from '+esc(the(name))+' you can visit for <strong>up to '+e[0]+' days</strong> (tourism, business meetings, visiting friends or relatives; no paid work).</p>';
     if(e[1])body+='<p><strong>One condition from the Ministry:</strong> '+esc(e[1])+'.</p>';
+    if(n==='indonesia')body+='<p>'+esc(D.idn)+'</p>';
     body+='<p>To work, study or stay longer, you need a visa from the Japanese embassy or consulate.</p>';
   }else{
     v.className='vz-verdict no';v.textContent='\\u26A0\\uFE0F You need a visa before you travel';

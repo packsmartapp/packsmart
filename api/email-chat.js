@@ -764,7 +764,7 @@ async function sendVisa(req, res, b, email, origin) {
   const sub = 'Passport: ' + v.name + ' · Living in: ' + resName;
   const verdict = v.exempt ? 'No visa needed for a short stay of up to ' + v.days + ' days' : 'You need a visa before you travel';
   const lines = v.exempt
-    ? [v.name + ' is on Japan\'s list of 74 visa-exempt countries and regions: tourism, business meetings, visiting friends or relatives; no paid work.', ...(v.cond ? ['Condition from the Ministry: ' + v.cond + '.'] : []), 'To work, study or stay longer, you need a visa from the Japanese embassy or consulate.']
+    ? [v.name + ' is on Japan\'s list of 74 visa-exempt countries and regions: tourism, business meetings, visiting friends or relatives; no paid work.', ...(v.cond ? ['Condition from the Ministry: ' + v.cond + '.'] : []), ...(v.note ? [v.note] : []), 'To work, study or stay longer, you need a visa from the Japanese embassy or consulate.']
     : [v.name + ' is not on Japan\'s list of 74 visa-exempt countries and regions, so you need a visa even for tourism. It can\'t be obtained on arrival.', ...(v.note ? [v.note] : []), 'How to apply: ' + v.route];
   const care = 'Rules can change, so check the Ministry of Foreign Affairs of Japan\'s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.';
   const guide = SITE + '/blog/japan-travel-packing-guide-from-india?src=visa_email#visa';

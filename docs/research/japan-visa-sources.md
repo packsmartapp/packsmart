@@ -443,6 +443,31 @@ the current tabs win; say "VFS's list dates from 2017; check it is current".
 - Graduates: the menu says "students and graduates", but neither PDF says what a graduate shows (only "Proof of student
   status"). Do not state a graduate rule.
 
+## Consulate-General of Japan in Medan: "Informasi Visa", dated "2026/11/4"
+
+Read 7 December 2026 from the owner's copy of the page (the sandbox gets 403 from the embassy and consulate sites in
+Indonesia). In Indonesian; our translation in brackets.
+
+- "Konsulat Jenderal Jepang di Medan telah menunjuk VFS Global untuk menjalankan Japan Visa Application Centre ...
+  efektif berjalan mulai Senin, 1 April 2024." [The Consulate-General has appointed VFS Global to run the Japan Visa
+  Application Centre, from Monday 1 April 2024.]
+- Processing at the visa centre: "normalnya memakan waktu 5 hari kerja setelah dokumen diterima" [normally 5 working
+  days after the documents are received]; can take longer (extra documents, checks by the Ministry in Tokyo, interview,
+  holidays).
+- Note 1: "Pengajuan visa maupun pengajuan registrasi pra-keberangkatan (visa waiver) di visa center akan dikenakan biaya
+  administrasi visa center di luar biaya visa." [Visa applications and pre-departure (visa waiver) registration at the
+  visa centre carry the visa centre's administrative fee, on top of the visa fee.]
+- Note 3: "Pemegang e-paspor yang sudah melakukan registrasi pra-keberangkatan (visa waiver) secara online di situs JAVES
+  dan mendapatkan Visa Exemption Registration Notice tidak perlu datang lagi ke visa center untuk mendapatkan stiker dan
+  cap registrasi secara offline." [ePassport holders who have done the pre-departure (visa waiver) registration online on
+  the JAVES site and received a Visa Exemption Registration Notice do not need to come to the visa centre for the
+  sticker and stamp of offline registration.]
+- Note 4: short-term tourist visas (not visiting friends or family, not business) are shown on a mobile device as an
+  eVISA, no longer as a sticker; a visa application is not accepted if the arrival date in Japan is less than 7 days
+  after the application date.
+- Not on this page (do not state): how long JAVES takes, whether screenshots or printouts of the notice are accepted,
+  the JAVES web address, eligibility by residence.
+
 ## Not verified (do not state)
 
 - Which two details the "Visa Issuance Authentication" page asks for (not labelled on MOFA's sheet).

@@ -39,7 +39,7 @@ const CASES = [
   ['I am British, do I need a visa for Japan?', 'uk', '', /no visa is needed.*6 months/s],
   ['Do Australians need a visa to visit Japan?', 'australia', '', /no visa is needed/],
   ['Do Thai people need a visa for Japan?', 'thailand', '', /up to 15 days.*ePassport/s],
-  ['Indonesian passport, visa for Japan?', 'indonesia', '', /up to 15 days.*registered an ICAO-compliant ePassport/s],
+  ['Indonesian passport, visa for Japan?', 'indonesia', '', /up to 15 days.*registered an ICAO-compliant ePassport.*JAVES site.*Visa Exemption Registration Notice/s],
   ['Do Brazilians need a visa for Japan?', 'brazil', '', /no visa is needed.*ePassport/s],
   ['Does a Qatari need a visa for Japan?', 'qatar', '', /up to 30 days/],
   ['Uruguayan passport issued in 2025, can I visit Japan without a visa?', 'uruguay', '', /16 April 2025/],

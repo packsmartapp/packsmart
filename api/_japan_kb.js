@@ -9887,6 +9887,21 @@ export default [
 "u": []
 },
 {
+"t": "japan visa > Japan visas and travel insurance: official sources > Consulate-General of Japan in Medan: \"Informasi Visa\", dated \"2026/11/4\"",
+"x": "Indonesia). In Indonesian; our translation in brackets.\n- \"Konsulat Jenderal Jepang di Medan telah menunjuk VFS Global untuk menjalankan Japan Visa Application Centre ...\n  efektif berjalan mulai Senin, 1 April 2024.\" [The Consulate-General has appointed VFS Global to run the Japan Visa\n  Application Centre, from Monday 1 April 2024.]\n- Processing at the visa centre: \"normalnya memakan waktu 5 hari kerja setelah dokumen diterima\" [normally 5 working\n  days after the documents are received]; can take longer (extra documents, checks by the Ministry in Tokyo, interview,\n  holidays).",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Consulate-General of Japan in Medan: \"Informasi Visa\", dated \"2026/11/4\"",
+"x": "- Note 1: \"Pengajuan visa maupun pengajuan registrasi pra-keberangkatan (visa waiver) di visa center akan dikenakan biaya\n  administrasi visa center di luar biaya visa.\" [Visa applications and pre-departure (visa waiver) registration at the\n  visa centre carry the visa centre's administrative fee, on top of the visa fee.]\n- Note 3: \"Pemegang e-paspor yang sudah melakukan registrasi pra-keberangkatan (visa waiver) secara online di situs JAVES\n  dan mendapatkan Visa Exemption Registration Notice tidak perlu datang lagi ke visa center untuk mendapatkan stiker dan\n  cap registrasi secara offline.\" [ePassport holders who have done the pre-departure (visa waiver) registration online on\n  the JAVES site and received a Visa Exemption Registration Notice do not need to come to the visa centre for the\n  sticker and stamp of offline registration.]",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Consulate-General of Japan in Medan: \"Informasi Visa\", dated \"2026/11/4\"",
+"x": "- Note 4: short-term tourist visas (not visiting friends or family, not business) are shown on a mobile device as an\n  eVISA, no longer as a sticker; a visa application is not accepted if the arrival date in Japan is less than 7 days\n  after the application date.\n- Not on this page (do not state): how long JAVES takes, whether screenshots or printouts of the notice are accepted,\n  the JAVES web address, eligibility by residence.",
+"u": []
+},
+{
 "t": "jigokudani > Jigokudani Snow Monkey Park: verified facts and sources",
 "x": "Collected 5 Dec 2026 for the Snow Monkey Park day trip article (`/blog/jigokudani-snow-monkey-park`, generator `tools/w144_jigokudani_page.py`). Only facts read on an official page are listed: Jigokudani Yaen-koen, the park's operator (en.jigokudani-yaenkoen.co.jp, English, and jigokudani-yaenkoen.co.jp); Nagaden Bus (nagadenbus.co.jp, Japanese, and its English timetable PDFs); Nagano Electric Railway (nagaden-net.co.jp, Japanese, with an English block on the ticket page); Zenkoji Temple (zenkoji.jp, English and Japanese); and the Shibu Onsen Ryokan Association (shibuonsen.net, English and Japanese). Anything else is under \"Not verified\" and must not be published as fact.\n\nThe Tokyo to Nagano Shinkansen times (JR East December 2026 timetable) are in `hakuba-sources.md`; the Alpico Nagano to Hakuba bus is there too. The Kanazawa side of the Hokuriku Shinkansen is in `kanazawa-sources.md`.",
 "u": []

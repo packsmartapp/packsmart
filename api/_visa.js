@@ -61,6 +61,9 @@ const OTHER = { colombia: 'Colombia', india: 'India', china: 'China', philippine
   armenia: 'Armenia', azerbaijan: 'Azerbaijan', belarus: 'Belarus', albania: 'Albania', bosnia: 'Bosnia and Herzegovina', moldova: 'Moldova',
   // the rest of the world (6 Dec 2026): not on MOFA's list of 74, so a visa is needed
   afghanistan: 'Afghanistan', algeria: 'Algeria', angola: 'Angola', antigua: 'Antigua and Barbuda', belize: 'Belize', benin: 'Benin', botswana: 'Botswana', burkinafaso: 'Burkina Faso', burundi: 'Burundi', caboverde: 'Cabo Verde', cameroon: 'Cameroon', car: 'the Central African Republic', chad: 'Chad', comoros: 'Comoros', drc: 'the Democratic Republic of the Congo', congo: 'the Republic of the Congo', djibouti: 'Djibouti', dominica: 'Dominica', eqguinea: 'Equatorial Guinea', eritrea: 'Eritrea', eswatini: 'Eswatini', gabon: 'Gabon', gambia: 'the Gambia', grenada: 'Grenada', guinea: 'Guinea', guineabissau: 'Guinea-Bissau', guyana: 'Guyana', haiti: 'Haiti', ivorycoast: 'Côte d\'Ivoire', kiribati: 'Kiribati', kosovo: 'Kosovo', kyrgyzstan: 'Kyrgyzstan', liberia: 'Liberia', libya: 'Libya', madagascar: 'Madagascar', malawi: 'Malawi', mali: 'Mali', marshallislands: 'the Marshall Islands', mauritania: 'Mauritania', micronesia: 'Micronesia', mozambique: 'Mozambique', namibia: 'Namibia', nauru: 'Nauru', nicaragua: 'Nicaragua', niger: 'Niger', northkorea: 'North Korea', palau: 'Palau', palestine: 'Palestine', png: 'Papua New Guinea', rwanda: 'Rwanda', stkitts: 'Saint Kitts and Nevis', stlucia: 'Saint Lucia', stvincent: 'Saint Vincent and the Grenadines', samoa: 'Samoa', saotome: 'Sao Tome and Principe', senegal: 'Senegal', seychelles: 'Seychelles', sierraleone: 'Sierra Leone', solomonislands: 'the Solomon Islands', somalia: 'Somalia', southsudan: 'South Sudan', sudan: 'Sudan', syria: 'Syria', tajikistan: 'Tajikistan', tanzania: 'Tanzania', timorleste: 'Timor-Leste', togo: 'Togo', tonga: 'Tonga', trinidad: 'Trinidad and Tobago', turkmenistan: 'Turkmenistan', tuvalu: 'Tuvalu', uganda: 'Uganda', vanuatu: 'Vanuatu', yemen: 'Yemen', zambia: 'Zambia', zimbabwe: 'Zimbabwe' };
+// Indonesia's online registration (owner, 7 Dec 2026, from the Consulate-General of Japan in Medan's "Informasi Visa" page,
+// dated 4 November 2026; docs/research/japan-visa-sources.md): shown with the Indonesia verdict, after MOFA's condition
+export const JAVES_ID = 'In Indonesia you can register your ePassport online on the JAVES site and receive a Visa Exemption Registration Notice; then you do not need to go to the visa centre for the sticker. Registering at the visa centre instead carries the centre\'s administrative fee (Consulate-General of Japan in Medan, page dated 4 November 2026).';
 const COLOMBIA = 'Nationals of Colombia are advised to obtain a visa in advance, otherwise they will be strictly examined and may be refused entry (MOFA, Note 10).';
 
 // JAPAN eVISA by country of residence (MOFA's eVISA page, 15 May 2026)
@@ -291,6 +294,7 @@ export function visaCheck(text) {
   if (ex) {
     let t = `Passport: ${name}. ${name} is on MOFA's list of 74 visa-exempt countries and regions: no visa is needed for a short-term stay (tourism, business meetings, visiting friends or relatives, no paid work) of up to ${ex[2]} days.`;
     if (ex[3]) t += ` MOFA's condition for ${name}: ${ex[3]}.`;
+    if (nat === 'indonesia') t += ' ' + JAVES_ID;
     t += ' Working for pay, studying or staying longer needs a visa from the Japanese embassy or consulate (MOFA).';
     return `${head}\n${t}\n${tail}`;
   }
@@ -327,6 +331,7 @@ export function visaAnswer(text, force) {
   if (ex) {
     t = `**No visa needed.** ${Name} is on Japan's list of 74 visa-exempt countries and regions, so with a passport from ${name} you can visit for a short stay of **up to ${ex[2]} days** (tourism, business meetings, visiting friends or relatives; no paid work).`;
     if (ex[3]) t += `\n\nOne condition from the Ministry: ${ex[3]}.`;
+    if (nat === 'indonesia') t += '\n\n' + JAVES_ID;
     t += '\n\nTo work, study or stay longer, you need a visa from the Japanese embassy or consulate.';
     return { text: t + '\n\n' + care + '\n' + src, next: ['What should I pack for Japan?', 'Do I need travel insurance for Japan?', 'How do I get from the airport to Tokyo?'] };
   }
@@ -356,7 +361,7 @@ export function verdictFor(nat, res) {
   const ex = EXEMPT.find(e => e[0] === nat);
   if (!ex && !OTHER[nat]) return null;
   const name = (NAME_OF[nat] || nat).replace(/^the /, '');
-  const v = { nat, res, name, exempt: !!ex, days: ex ? ex[2] : 0, cond: ex ? ex[3] : '', note: nat === 'colombia' ? COLOMBIA : '', route: '', checked: CHECKED,
+  const v = { nat, res, name, exempt: !!ex, days: ex ? ex[2] : 0, cond: ex ? ex[3] : '', note: nat === 'colombia' ? COLOMBIA : nat === 'indonesia' ? JAVES_ID : '', route: '', checked: CHECKED,
     src: `Ministry of Foreign Affairs of Japan, "Exemption of Visa (Short-Term Stay)" (dated 1 September 2025) and "The JAPAN eVISA system" (dated 15 May 2026), checked ${CHECKED}` };
   if (!ex) v.route = routeYou(res || 'other');
   return v;
