@@ -144,6 +144,7 @@ Card for `public/blog.html` (`&amp;` and `&mdash;` as entities):
 - Indexed about 56 pages; ranking, not indexing, is the main problem.
 - **Ignore "Blocked by robots.txt"** URLs on `book.packsmartapp.com` (the 12Go booking subdomain; its own robots.txt blocks crawlers, which is what we want). The main site's robots.txt blocks nothing. Do not validate those rows.
 - Ignore old `.html` duplicates (`cleanUrls` 301s them; canonicals are clean), FIFA redirect URLs and `favicon.ico` in "Crawled, not indexed". "Page with redirect" is expected.
+- **Ignore "Redirect error" rows on the bare domain** (`packsmartapp.com/...` without www; e.g. the trip checklist and the eSIM comparison, 7 Dec 2026): checked live, also as Googlebot, they take one 308 to www (two hops from `http://`) and the www page returns 200. Nothing on the site links to the bare domain (canonicals, sitemap and links are all www); Google found it in outside links. Do not validate the row again (it fails again); inspect the www URL instead and request indexing only after a real refresh.
 - For real "Crawled, not indexed" pages: request indexing only after a real refresh (quota about 10 a day), and add internal links from indexed pages. Generic evergreen topics need something distinctive (original checklist, real trip data).
 - After adding URLs to `sitemap.xml`, resubmit it in Search Console. `share.html` (noindex) and `book.html` are left out of the sitemap on purpose.
 
