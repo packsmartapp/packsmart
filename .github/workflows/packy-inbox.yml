@@ -1,12 +1,11 @@
-# Packy answers email replies (B105, D71): every 10 minutes, ask the site to read new replies in the
-# packy@ mailbox. The function does the work; this only knocks on its door with a shared secret.
+# Packy answers email replies (B105, D71): ask the site to read new replies in the packy@ mailbox.
+# Since 7 Dec 2026 (D73) Vercel's cron does this every 10 minutes (vercel.json); this workflow is only a
+# manual fallback (Actions > Packy inbox > Run workflow). Its own schedule never fired and was removed.
 # Needs the repository secret INBOUND_SECRET (the same value as the Vercel env var). Until the owner
 # sets it, the step is skipped, so the workflow stays green.
 name: Packy inbox
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions: {}
