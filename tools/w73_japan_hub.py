@@ -206,7 +206,7 @@ HUB_CSS = """<style id="jp-hub-css">
 .jp-more-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .jp-more-t{min-width:0;display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #E1F2EE;border-radius:14px;padding:11px 12px;text-decoration:none;color:#0f0f23;box-shadow:0 3px 10px rgba(15,15,35,.04);transition:transform .15s,border-color .15s}
 .jp-more-t:hover{transform:translateY(-2px);border-color:#00C9A7}
-.jp-more-i{font-size:1.25rem;line-height:1}.jp-more-t small{font-size:.78rem;color:#5a6378;line-height:1.35}.jp-more-t b{font-size:.86rem;line-height:1.3;color:#0a8f78}
+.jp-more-i{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#E6FAF5;color:#0a8f78;margin-bottom:4px}.jp-more-i svg{display:block}.jp-more-t small{font-size:.78rem;color:#8a93a6;line-height:1.35}.jp-more-t b{font-size:.86rem;line-height:1.35;color:#1f2a3d;font-weight:600}.jp-more-t b i{font-style:normal;color:#0a8f78}
 @media (max-width:900px){.jp-more-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}.jp-more-t{flex:0 0 210px;scroll-snap-align:start}}
 .jp-words-more{display:block;margin:12px 0 0;text-align:center;font-size:.86rem;font-weight:800;color:#0a8f78;background:#E6FAF5;border-radius:12px;padding:10px;text-decoration:none}
 .jp-words-note{margin:8px 0 0;font-size:.7rem;color:#8a93a6;text-align:center}
@@ -879,10 +879,20 @@ MORE = [   # icon, question, link text, url, data-board
 ]
 
 
+_P = '<path d="M12 12C9.6 9.4 9.6 6.2 12 3.6 14.4 6.2 14.4 9.4 12 12Z"/>'
+MORE_ICONS = {   # line icons (owner, 7 Dec 2026: the emoji looked dated), drawn in the tile's green
+    "itin14": '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
+    "living": '<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/>',
+    "etiquette": '<path d="M3 5.5c4 1.4 14 1.4 18 0"/><path d="M5 9.5h14"/><path d="M7 7v13M17 7v13M12 7v2.5"/>',
+    "onsen": '<path d="M3 15h18"/><path d="M4.5 15c.6 3 3.6 5 7.5 5s6.9-2 7.5-5"/><path d="M8 11.5c-1.2-1.6 1.2-2.6 0-4.5M12 11.5c-1.2-1.6 1.2-2.6 0-4.5M16 11.5c-1.2-1.6 1.2-2.6 0-4.5"/>',
+    "sakura": "".join('<g transform="rotate(%d 12 12)">%s</g>' % (a, _P) for a in (0, 72, 144, 216, 288)) + '<circle cx="12" cy="12" r="1.2"/>',
+}
+
+
 def more_html():
     return ('<div class="jp-more"><p class="jp-more-h">More to plan</p><div class="jp-more-row">' + "".join(
-        '<a class="jp-more-t" href="%s" data-board="%s"><span class="jp-more-i" aria-hidden="true">%s</span><small>%s</small><b>%s &rarr;</b></a>'
-        % (u, b, i, q, t) for i, q, t, u, b in MORE) + '</div></div>')
+        '<a class="jp-more-t" href="%s" data-board="%s"><span class="jp-more-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">%s</svg></span><small>%s</small><b>%s&nbsp;<i>&rarr;</i></b></a>'
+        % (u, b, MORE_ICONS[b], q, t) for i, q, t, u, b in MORE) + '</div></div>')
 
 
 def plan_html():
@@ -1396,8 +1406,8 @@ LOWER_CSS += """
 .jp-pk-i img{width:44px;height:44px;border-radius:11px;box-shadow:0 3px 8px rgba(15,15,35,.12)}
 .jp-pk-i span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* New Year as headlines on every screen (7 Dec 2026): tap one to open it */
-.jp-ny.jp-ny-c summary{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-.jp-ny.jp-ny-c summary:after{content:"+";font-weight:800;color:#0a8f78}.jp-ny.jp-ny-c details[open] summary:after{transform:rotate(45deg)}
+.jp-ny.jp-ny-c{align-items:start}.jp-ny.jp-ny-c summary{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.jp-ny.jp-ny-c summary:after{content:"";flex:none;width:7px;height:7px;margin:6px 2px 0 0;border-right:2px solid #0a8f78;border-bottom:2px solid #0a8f78;transform:rotate(45deg);transition:transform .15s}.jp-ny.jp-ny-c details[open] summary:after{transform:rotate(-135deg);margin-top:9px}.jp-ny.jp-ny-c summary b{font-weight:600;font-size:.95rem;line-height:1.35}
 .jp-ny.jp-ny-c b{margin:0}.jp-ny.jp-ny-c details[open] summary{margin-bottom:3px}.jp-ny.jp-ny-c li{padding:11px 14px;align-items:flex-start}
 @media (min-width:1000px){.jp-ny.jp-ny-c{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
 @media (max-width:1099px){.jp-sts{grid-template-columns:repeat(3,minmax(0,1fr))}}
