@@ -34,7 +34,7 @@ Park (mg). Facts only from docs/research/nagoya-sources.md (read 2 Dec 2026). Al
 budget email), api/ask.js and api/_offers.js (Packy's budget button prefills Nagoya and the four cards).
 Writes public/japan-budget.html. Run after w85 and before w72:  python3 tools/w86_japan_budget.py
 """
-import json, os, re
+import json, os, re, sys
 
 PUB = os.path.join(os.getcwd(), "public")
 # Guided multi-day tours (TourRadar): switched on 28 Nov 2026 (owner); TourRadar is on /affiliate-disclosure.
@@ -716,6 +716,21 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .extra.mvx .mvg .lab{margin:0 0 8px}.extra.mvx .mvg+.mvg,.extra.mvx .mvg.mvw{margin-top:12px}
 @media(min-width:900px){.extra.mvx:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr);gap:0 22px;align-items:start}.extra.mvx .mvg+.mvg,.extra.mvx .mvg.mvw{margin-top:0!important}.extra.mvx .mvg{min-width:0}.extra.mvx .mvg:not(:first-child){border-left:1px solid #f1ece0;padding-left:22px}.extra.mvx .kinds{grid-column:1/-1}.extra.mvx .mvg[hidden]{display:none}.extra.mvx .mvg .chips{flex-wrap:wrap!important;overflow:visible!important;margin:0!important;padding:0!important}}
 .note{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
+.ex{margin:30px 0 0;padding:22px 18px;background:#fff;border:2px solid #f3f1ea;border-radius:18px;line-height:1.55}
+.ex h2{font-size:1.35rem;margin:0 0 6px;color:var(--dark)}.ex h3{font-size:1.05rem;margin:22px 0 6px;color:var(--dark)}
+.ex p{margin:0 0 10px;font-size:.95rem}.ex .exl{font-size:1rem;color:var(--dark)}
+.exw{overflow-x:auto;margin:12px 0 8px}.ext{width:100%;border-collapse:collapse;font-size:.9rem}
+.ext th{background:var(--primary);color:#fff;text-align:left;padding:9px 10px;font-family:'Fredoka','Nunito',sans-serif;font-weight:600}
+.ext td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.ext tr:nth-child(even) td{background:#f8fcfb}
+.ext td b{display:block;color:var(--dark)}.ext td small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
+.ext a.exv{color:var(--dark);font-weight:800;text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:3px;white-space:nowrap}
+.exn{font-size:.8rem;color:var(--muted)}.exc{white-space:nowrap}
+.exq details{border-bottom:1px solid var(--line);padding:10px 0}.exq summary{cursor:pointer;font-weight:800;color:var(--dark);font-size:.95rem}
+.exq details p{margin:8px 0 2px;font-size:.92rem}
+@media(max-width:600px){.ext thead{display:none}.ext,.ext tbody,.ext tr,.ext td{display:block;width:auto}.ext tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+ .ext td{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#fff!important}.ext td:last-child{border-bottom:0}
+ .ext td:first-child{display:block;background:#f4faf8!important}.ext td[data-l]:before{content:attr(data-l);font-weight:700;color:var(--muted);font-size:.82rem;flex:none}
+ .ext td[data-l]>span{text-align:right}}
 .peek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px;font-size:.9rem;color:#bfc6d6}.peek b{color:var(--primary);font-size:1.05rem}.peek a{color:#7fe6d3;font-weight:700;text-decoration:none;font-size:.82rem}
 .total{margin:16px -16px 0;padding:16px;background:rgba(0,201,167,.1);border-top:1px solid rgba(0,201,167,.35);border-bottom:1px solid rgba(0,201,167,.35)}
 .total h3{margin:0;font-size:1rem;color:#fff}
@@ -750,7 +765,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Japan Trip Cost Calculator","url":"https://www.packsmartapp.com/japan-budget","applicationCategory":"TravelApplication","operatingSystem":"Any (web browser)","description":"A Japan trip cost calculator built from official prices: airport trains, city transport, rail passes, taxis, sights and the departure tax, each with the date we checked it. Add your own flights, hotel and food, and it adds up the rest.","publisher":{"@type":"Organization","name":"PackSmart","url":"https://www.packsmartapp.com/"}}
 </script>
-</head>
+%%FAQLD%%</head>
 <body>
 <header class="top toy">
   <a class="back" href="/japan?src=budget">‹ Japan</a>
@@ -826,6 +841,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
   </section>
   <details class="srcs" id="srcs"><summary>Where these prices come from</summary><ul id="srclist"></ul></details>
   <p class="note">Prices are from the operators' and JNTO's official pages (listed under "Where these prices come from"), checked %%CHECKED%%, and are rounded: they change, so check the official page before you buy. Amounts are in Japanese yen. Partner links are marked; we may earn a commission at no cost to you.</p>
+%%EXAMPLES%%
 </main>
 <div class="introov" id="introov" role="dialog" aria-modal="true" aria-labelledby="introh" hidden><div class="intro"><button type="button" class="ix" data-intro="x" aria-label="Close">×</button><b class="ih" id="introh">How it works</b><p class="isub">Work out what your Japan trip will cost, one step at a time.</p><ol><li><span>1</span>Tap cards to add them to your trip</li><li><span>2</span>Your estimate updates in the bar at the bottom</li><li><span>3</span>Go step by step with Next or a swipe, then Review and Book</li></ol><ul class="igood"><li><b>🧾</b>Each price says where it comes from and how recent it is</li><li><b>💱</b>Switch to ₹ or $ any time, top right</li><li><b>📤</b>Keep it: email it to yourself or share it</li><li><b>🔒</b>No sign-up</li></ul><button type="button" class="igot" data-intro="ok">Start planning →</button></div></div>
 <div class="bar tray" id="bar"><span class="tbadge" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><rect x="12" y="18" width="40" height="38" rx="7" fill="#7cc4f5" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 18v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 18v38M42 18v38" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="34" r="5" fill="#ffd166" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><i id="tcount">0</i></span><div class="tmid"><div class="tth"><span class="tpp" id="tpp"></span><span class="tper" id="tper"></span><b class="tt" hidden>My Japan Trip</b><span class="tmode" id="tmode" hidden></span></div><div class="tsum" id="tsum"></div><div class="tchips" id="tchips" hidden></div></div><div class="ttot"><small>Est. budget</small><b id="barv"></b><b id="barfull"></b><span class="barr" id="barr"></span></div><button type="button" class="tsh" id="tshare" aria-label="Email this budget to me" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button><button type="button" class="tgo" id="review">Review<span class="long"> Plan</span> <span aria-hidden="true">👉</span></button></div>
@@ -1058,7 +1074,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   // each section shows its own lines and subtotal (from the line amounts); the summary card adds them up
   function grp(t,x){return x?'<div class="grp">'+t+'</div>'+x:'';}
   var all=G.exp+G.fly+G.stay+G.rail+G.move+G.pre,npn=(all.match(/class="np"/g)||[]).length;
-  var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};
+  var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};window.PS_TOT=TOT;
   h='<div class="rhead ihead"><span class="rico" aria-hidden="true">'+(window.__ICON||{}).bag+'</span><div><h2>Your trip, itemised</h2><p>Check each price, then book. Booking links are partner links: we may earn a commission, at no cost to you.</p></div></div>'+grp('Things to do',G.exp)+grp('Flights, hotel and food',G.fly+G.stay)+grp('Getting around',G.rail+G.move)+grp('Before you go',G.pre)+'<div class="rsum total" id="total"><p class="printsum">'+esc(summary())+'</p><div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+ppl+' '+(ppl>1?'people':'person')+' · '+nights+' night'+(nights>1?'s':'')+'</span></div>'+
     '<div><span>🙋 Per person</span><span>'+(thi>tlo?'about '+abt((tlo+thi)/2/Math.max(1,ppl)):y(tlo/Math.max(1,ppl)))+'</span></div>'+(npn?'<div class="soft"><span>Not priced yet</span><span>'+npn+' item'+(npn>1?'s':'')+'</span></div>':'')+
     '<div class="gt"><span>Estimated total</span><span>'+(thi>tlo?'About '+abt((tlo+thi)/2):tv)+'</span></div>'+(thi>tlo?'<p class="tnote">Likely between <b>'+tv+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'')+(flyDone?'':'<p class="tnote nofly">✈️ <b>Flights are not included yet.</b> <a href="#mtabs" data-tabgo="flight">Pick your city</a> to add them.</p>')+(CUR!=='JPY'?'<p class="tnote">Rates: about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</p>':'')+'</div>';
@@ -1072,6 +1088,8 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  saveUrl();
 }
 document.getElementById('res').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;track('link',a.getAttribute('data-go'));});
+// the example trips under the calculator (B120): which one was opened
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ex]');if(!a)return;var h=a.getAttribute('href')||'';track('example',(h.match(/[?&]st=([a-z]+)/)||[])[1]+':'+(h.match(/[?&]ad=(\d+)/)||[])[1]+'a'+(h.match(/[?&]ch=(\d+)/)||[])[1]+'c'+(h.match(/[?&]nt=(\d+)/)||[])[1]+'n');});
 // ---- the trip in the address: Copy link, WhatsApp and the email all open this exact budget
 var TOT=null,SEL={a:'arr',d:'dep',w:'way',jr:'jr',zo:'zoo',sa:'sanrio',hs:'hstyle',fs:'fstyle',fr:'from'},OWN={ho:'hotel',fo:'food',fl:'fly'};
 function qs(){var q=[];Object.keys(S).forEach(function(k){q.push(k+'='+S[k]);});Object.keys(SEL).forEach(function(k){var v=document.getElementById(SEL[k]).value;if(v&&v!=='0')q.push(k+'='+encodeURIComponent(v));});
@@ -1540,6 +1558,71 @@ assert all(re.fullmatch(r"[a-z][a-z0-9]{0,%s}" % _rule.group(2), k) for k in _ke
 assert len(_keys) <= int(_rule.group(3)) + 1, "more planner keys (%d) than the budget email accepts" % len(_keys)
 FROM_HTML = "".join('<optgroup label="' + g + '">' + "".join('<option value="' + c + '">' + n + "</option>" for c, n in cs) + "</optgroup>" for g, cs in FROM)
 LINKS_OUT = {k: v for k, v in LINKS.items() if TOURS_ON or not k.startswith("tours")}
+
+# ---- Example trips and "How we price this" under the calculator (B120, 7 Dec 2026): the totals come from the calculator
+# itself (tools/budget_examples.mjs runs it in a browser and saves tools/budget_examples.json); the hash of DATA and the
+# page template says when they are out of date. Then the section is left out and w86 fails, after writing the page, so
+# the script can run against it: python3 tools/w86_japan_budget.py; node tools/budget_examples.mjs; python3 tools/w86_japan_budget.py
+import hashlib
+DATA_HASH = hashlib.sha256((json.dumps(DATA, sort_keys=True, ensure_ascii=False) + PAGE).encode("utf-8")).hexdigest()[:16]
+_exf = os.path.join(os.getcwd(), "tools", "budget_examples.json")
+EX = json.load(open(_exf, encoding="utf-8")) if os.path.isfile(_exf) else None
+EX_STALE = not EX or EX.get("data_hash") != DATA_HASH
+def _jp(n): return "{:,}".format(int(round(n / 1000.0)) * 1000)
+def _inr(n):
+    v = int(round(n / DATA["inrJpy"] / 1000.0)) * 1000; s3 = str(v)
+    if len(s3) <= 3: return s3
+    head, tail = s3[:-3], s3[-3:]; parts = []
+    while len(head) > 2: parts.insert(0, head[-2:]); head = head[:-2]
+    return ",".join(([head] if head else []) + parts + [tail])
+def _usd(n): return "{:,}".format(int(round(n / DATA["usdJpy"] / 10.0)) * 10)
+def _cell(v):
+    return ('<a class="exv" href="/japan-budget?%s" data-ex="1">&yen;%s&ndash;%s</a>'
+            '<small><span class="exc">&asymp; &#8377;%s&ndash;%s</span> &middot; <span class="exc">US$%s&ndash;%s</span></small>') % (
+        v["q"].replace("&", "&amp;"), _jp(v["lo"]), _jp(v["hi"]), _inr(v["lo"]), _inr(v["hi"]), _usd(v["lo"]), _usd(v["hi"]))
+FAQ = [
+    ("Where do the prices come from?",
+     "Trains, buses, city passes, sights and the departure tax come from the operators' and JNTO's own pages, and each line in your result names its source and the date we checked it. "
+     "Hotels and food have no official price, so they are a rough guide (November 2026), shown as a range. Tours use the tour operator's own &ldquo;from&rdquo; prices, and flights use recent fares found in flight searches when you pick your city."),
+    ("Is this a quote?",
+     "No. It is an estimate from rounded prices. Prices change, so check the final price on the official page or the booking page before you buy."),
+    ("Does the total include flights?",
+     "Only if you add them: pick the city you fly from in the Flight tab, or type your own fare. The example trips on this page leave flights out."),
+    ("Why is the total a range?",
+     "Hotel prices change with the season and the week, and some tickets cost more on weekends. Set when you are going in Travelers to narrow it."),
+    ("Which currencies can I see it in?",
+     "Japanese yen, US dollars and Indian rupees, converted at a round rate stated on the page (about %s yen to the dollar and %s yen to the rupee). You pay in yen in Japan." % (DATA["usdJpy"], DATA["inrJpy"])),
+    ("Can I keep my budget?",
+     "Yes. The address of the page always holds your trip, so Copy link, WhatsApp or &ldquo;Email me&rdquo; opens the same budget later, ready to change."),
+    ("What does &ldquo;not priced yet&rdquo; mean?",
+     "We have not found an official price for that item yet. The line says how to find it, so the total never contains a made-up number."),
+]
+_faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (q, a) for q, a in FAQ)
+def _plain(t): return re.sub(r"&ldquo;|&rdquo;", '"', t).replace("&amp;", "&")
+FAQ_LD = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps({
+    "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in FAQ]}, ensure_ascii=False)
+if EX_STALE:
+    EX_HTML = ""
+else:
+    t2 = [t for t in EX["trips"] if t["key"] == "two7"][0]["by"]["mid"]
+    rows = "".join(
+        '<tr><td><b>%s</b><small>%s &middot; %d nights (%d days) &middot; %d room%s</small></td>%s</tr>' % (
+            t["who"], t["route"], t["nights"], t["nights"] + 1, t["rooms"], "s" if t["rooms"] > 1 else "",
+            "".join('<td data-l="%s"><span>%s</span></td>' % (lab, _cell(t["by"][k])) for k, lab in (("budget", "Budget"), ("mid", "Mid-range"), ("comfort", "Comfort"))))
+        for t in EX["trips"])
+    EX_HTML = ('<section class="ex" id="examples"><h2>Example trips, worked out with this calculator</h2>'
+        '<p class="exl">A week in Japan for two (Tokyo, Kyoto and Osaka, 7 nights, mid-range) comes to about <b>&yen;%s&ndash;%s</b> on the ground '
+        '(about &#8377;%s&ndash;%s, or US$%s&ndash;%s), before flights.</p>'
+        '<p>Each total is for the whole group: hotels (room only), three meals a day, the airport trains in and out (arriving at Narita, flying home from Kansai), '
+        'city transport passes, the Shinkansen between the cities and the departure tax. Flights, sights, shopping, eSIM and insurance are not in these. '
+        'Tap a total to open that trip in the calculator and change it.</p>'
+        '<div class="exw"><table class="ext"><thead><tr><th>Trip</th><th>Budget</th><th>Mid-range</th><th>Comfort</th></tr></thead><tbody>%s</tbody></table></div>'
+        '<p class="exn">Budget: business hotels, convenience stores and casual chains. Mid-range: 3-star hotels, a caf&eacute; lunch and an izakaya dinner. '
+        'Comfort: 4-star hotels and sit-down sushi, wagyu or kaiseki dinners. Worked out on %s with the prices in the calculator; rupees and dollars at the round rates above.</p>'
+        '<h3>How we price this</h3><div class="exq">%s</div></section>') % (
+        _jp(t2["lo"]), _jp(t2["hi"]), _inr(t2["lo"]), _inr(t2["hi"]), _usd(t2["lo"]), _usd(t2["hi"]), rows, EX["computed"], _faq_html)
+PAGE = PAGE.replace("%%EXAMPLES%%", EX_HTML + "<!-- budget-data-hash:%s -->" % DATA_HASH).replace("%%FAQLD%%", FAQ_LD)
 html = (PAGE.replace("%%TOURS%%", "true" if TOURS_ON else "false").replace("%%DATA%%", json.dumps(DATA, ensure_ascii=False))
         .replace("%%LINKS%%", json.dumps(LINKS_OUT, ensure_ascii=False)).replace("%%CHECKED%%", CHECKED).replace("%%FROM%%", FROM_HTML))
 assert "%%" not in html
@@ -1560,4 +1643,7 @@ if "budget-email-privacy" not in pv:
     pv = re.sub(r"<p>Last updated: [A-Za-z]+ \d+, 2026</p>", "<p>Last updated: November 28, 2026</p>", pv, count=1)
     open(PRIV, "w", encoding="utf-8").write(pv)
     print("w86: privacy policy: the budget email")
+if EX_STALE:
+    print("ABORT: the example trips (tools/budget_examples.json) are out of date or missing, so the page was written without them. Run: node tools/budget_examples.mjs; python3 tools/w86_japan_budget.py")
+    sys.exit(1)
 print("w86 done. public/japan-budget.html written.")

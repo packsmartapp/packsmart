@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 06 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 07 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -227,11 +227,15 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
+| `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
+| `budget_examples.json` | data file read by the scripts above |
+| `budget_examples.mjs` | data file read by the scripts above |
 | `inbound_eval.mjs` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
 | `recheck_dates.json` | data file read by the scripts above |
+| `sakura_2027.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |
 | `visa_eval.mjs` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |

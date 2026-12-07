@@ -1,0 +1,107 @@
+{
+ "_note": "Written by tools/budget_examples.mjs from the calculator itself; read by tools/w86_japan_budget.py. Do not edit by hand.",
+ "data_hash": "cbc7ddee3b244048",
+ "computed": "7 December 2026",
+ "trips": [
+  {
+   "key": "solo7",
+   "who": "1 adult",
+   "rooms": 1,
+   "route": "Tokyo 3, Kyoto 2, Osaka 2",
+   "nights": 7,
+   "q": "ad=1&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2",
+   "by": {
+    "budget": {
+     "lo": 117490,
+     "hi": 184490,
+     "q": "ad=1&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=budget&fs=budget&st=budget"
+    },
+    "mid": {
+     "lo": 183490,
+     "hi": 317490,
+     "q": "ad=1&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=mid&fs=mid&st=mid"
+    },
+    "comfort": {
+     "lo": 340490,
+     "hi": 620490,
+     "q": "ad=1&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=upscale&fs=treat&st=comfort"
+    }
+   }
+  },
+  {
+   "key": "two7",
+   "who": "2 adults",
+   "rooms": 1,
+   "route": "Tokyo 3, Kyoto 2, Osaka 2",
+   "nights": 7,
+   "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2",
+   "by": {
+    "budget": {
+     "lo": 170980,
+     "hi": 254980,
+     "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=budget&fs=budget&st=budget"
+    },
+    "mid": {
+     "lo": 252980,
+     "hi": 419980,
+     "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=mid&fs=mid&st=mid"
+    },
+    "comfort": {
+     "lo": 465980,
+     "hi": 810980,
+     "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=upscale&fs=treat&st=comfort"
+    }
+   }
+  },
+  {
+   "key": "fam7",
+   "who": "2 adults, 2 children (6 to 11)",
+   "rooms": 2,
+   "route": "Tokyo 3, Kyoto 2, Osaka 2",
+   "nights": 7,
+   "q": "ad=2&tn=0&ch=2&in=0&rm=2&nt=3&nk=2&no=2",
+   "by": {
+    "budget": {
+     "lo": 291460,
+     "hi": 442060,
+     "q": "ad=2&tn=0&ch=2&in=0&rm=2&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=budget&fs=budget&st=budget"
+    },
+    "mid": {
+     "lo": 439460,
+     "hi": 740060,
+     "q": "ad=2&tn=0&ch=2&in=0&rm=2&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=mid&fs=mid&st=mid"
+    },
+    "comfort": {
+     "lo": 809460,
+     "hi": 1434060,
+     "q": "ad=2&tn=0&ch=2&in=0&rm=2&nt=3&nk=2&no=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=upscale&fs=treat&st=comfort"
+    }
+   }
+  },
+  {
+   "key": "two13",
+   "who": "2 adults",
+   "rooms": 1,
+   "route": "Tokyo 5, Kyoto 4, Osaka 2, Hiroshima 2",
+   "nights": 13,
+   "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=5&nk=4&no=2&nhr=2",
+   "by": {
+    "budget": {
+     "lo": 310380,
+     "hi": 462780,
+     "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=5&nk=4&no=2&nhr=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=budget&fs=budget&st=budget"
+    },
+    "mid": {
+     "lo": 458380,
+     "hi": 759780,
+     "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=5&nk=4&no=2&nhr=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=mid&fs=mid&st=mid"
+    },
+    "comfort": {
+     "lo": 839380,
+     "hi": 1462780,
+     "q": "ad=2&tn=0&ch=0&in=0&rm=1&nt=5&nk=4&no=2&nhr=2&a=narita&d=kansai&es=0&ins=0&se=0&hs=upscale&fs=treat&st=comfort"
+    }
+   }
+  }
+ ]
+}

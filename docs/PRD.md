@@ -47,7 +47,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 | F21 | Email capture (inside Packy only) | Built 25 Nov (D58) |
 | F22 | Japan hub `/japan` | Built 25 Nov |
 | F23 | Packy, the travel helper (Japan) | Built 25 Nov, beta |
-| F24 | Japan trip cost calculator `/japan-budget` | Built 27 Nov |
+| F24 | Japan trip cost calculator `/japan-budget` | Built 27 Nov; example trips and FAQ 7 Dec (B120) |
 | F25 | Trip checklist with dates `/blog/international-travel-checklist#checklist` | Built 3 Dec (Japan, UK, USA) |
 | F26 | Winter packing list you build `/blog/winter-travel-packing-list#winter-list` | Built 4 Dec |
 | F29 | Packy answers replies to our emails | Built 6 Dec, drafts first (off until the owner sets it up) |
