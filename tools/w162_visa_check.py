@@ -72,6 +72,7 @@ CSS = """<style id="vz-css">
 .vz-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vz-row>label{min-width:0;font-size:12px;font-weight:700;color:#aeb8d4}
 .vz select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid #34426e;background:#fff;color:#0f0f23}
+.vz-hint{margin:6px 0 0;font-size:12.5px;color:#aeb8d4}
 .vz-go{margin-top:12px;width:100%;font:inherit;font-weight:700;font-size:16px;padding:13px;border:0;border-radius:999px;background:#E94560;color:#fff;cursor:pointer}
 .vz-go:focus-visible,.vz button:focus-visible{outline:3px solid #00C9A7;outline-offset:2px}
 .vz-out{padding:20px 22px 22px}
@@ -130,6 +131,7 @@ def block(where):
      <label for="vzNat">Your passport<select id="vzNat"><option value="">Choose&hellip;</option>""" + opts(D["pass"], nat0) + """</select></label>
      <label for="vzRes">You live in<select id="vzRes"><option value="">Choose&hellip;</option>""" + opts(D["res"], res0) + """</select></label>
     </div>
+    <p class="vz-hint">Not listed where you live? Choose &ldquo;Another country&rdquo;: the answer is the same for all of them.</p>
     <button type="button" class="vz-go" id="vzGo">Check my visa</button>
    </form>
   </div>
