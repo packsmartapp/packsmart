@@ -1061,6 +1061,93 @@ NEWYEAR = [
 ]
 
 
+# Cherry blossoms 2027 (owner, 7 Dec 2026): a seasonal section in the New Year section's place, from SAKURA_FROM to
+# SAKURA_UNTIL (rebuild the hub on those days). Facts only from docs/research/cherry-blossom-sources.md (JMA, the Cabinet
+# Office, Hirosaki's tourism association, the Ministry of the Environment, the Japan Mint), named not linked (D59). The
+# tracker reads tools/sakura_2027.json, which tools/sakura_reports.py fills from JMA's live pages as 2027 dates come in.
+# PS_SAKURA_FROM=2000-01-01 shows it early (previews only).
+SAKURA_FROM = os.environ.get("PS_SAKURA_FROM", "2027-01-06")
+SAKURA_UNTIL = "2027-05-10"
+HANAMI_UNTIL = "2027-04-20"   # the hanami tours stop selling (w120)
+SAKURA_CARDS = [
+    ("🗓️", "Plan for a week, not a day",
+     "In Tokyo the blossoms usually open around 24 March and reach full bloom around 31 March. From first to full bloom is "
+     "about a week from Fukuoka to Kyoto and Osaka, and 4 to 5 days further north (our sum from JMA&rsquo;s averages). "
+     "2026 came early almost everywhere, so don&rsquo;t plan on last year&rsquo;s dates."),
+    ("🧭", "Late, or missed it? Go north",
+     "Hirosaki&rsquo;s cherry festival runs 16 April to 5 May 2027 (Hirosaki&rsquo;s tourism association), and Hakodate and "
+     "Sapporo usually bloom around the start of May."),
+    ("🎟️", "Some spots need booking",
+     "In 2026 Shinjuku Gyoen took timed bookings on its busiest sakura weekends, and Osaka&rsquo;s Japan Mint cherry walk was "
+     "online booking only. Their 2027 dates are not announced yet; the Mint usually sets its week in mid-March."),
+    ("🚆", "Busy days in 2027",
+     "20 to 22 March 2027 is a three-day weekend in Japan, and Golden Week falls on 29 April and 1 to 5 May (Cabinet Office). "
+     "Expect crowds at the famous spots and fuller trains."),
+]
+
+
+def _dm(mmdd):
+    m, d = (int(x) for x in mmdd.split("-"))
+    return "%d %s" % (d, ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun"][m])
+
+
+def sakura_html():
+    today = datetime.date.today().isoformat()
+    if not (SAKURA_FROM <= today <= SAKURA_UNTIL):
+        return ""
+    from arigato_row import row as _hanami_row
+    d = json.load(open(os.path.join(ROOT, "tools", "sakura_2027.json"), encoding="utf-8"))
+    t0 = datetime.date(2027, 3, 12)
+    span = (datetime.date(2027, 5, 10) - t0).days
+
+    def pos(mmdd):
+        m, dd = (int(x) for x in mmdd.split("-"))
+        return round(100.0 * (datetime.date(2027, m, dd) - t0).days / span, 2)
+    rows = []
+    for c in d["cities"]:
+        a, b = pos(c["normal_first"]), pos(c["normal_full"])
+        mark = ""
+        if c["first_2027"]:
+            mark += '<i class="jp-sk-now" style="left:%s%%" title="2027 first bloom"></i>' % pos(c["first_2027"])
+        if c["full_2027"]:
+            status = "Full bloom " + _dm(c["full_2027"])
+            cls = " full"
+        elif c["first_2027"]:
+            status = "Open " + _dm(c["first_2027"])
+            cls = " open"
+        else:
+            status, cls = "Not yet", ""
+        rows.append('<li><b>%s</b><span class="jp-sk-track" aria-hidden="true"><i class="jp-sk-bar" style="left:%s%%;width:%s%%"></i>'
+                    '<i class="jp-sk-26" style="left:%s%%"></i>%s</span><span class="jp-sk-st%s">%s</span>'
+                    '<span class="jp-sk-sr">Usually opens %s, full bloom %s; in 2026 it opened %s.</span></li>'
+                    % (c["name"], a, max(b - a, 1.2), pos(c["first_2026"]), mark, cls, status,
+                       _dm(c["normal_first"]), _dm(c["normal_full"]), _dm(c["first_2026"])))
+    ticks = "".join('<span style="left:%s%%">%s</span>' % (pos(m), lab) for m, lab in
+                    (("03-15", "15 Mar"), ("04-01", "1 Apr"), ("04-15", "15 Apr"), ("05-01", "1 May")))
+    reported = sum(1 for c in d["cities"] if c["first_2027"])
+    chk = datetime.date.fromisoformat(d["checked"])
+    chk = "%d %s %d" % (chk.day, chk.strftime("%B"), chk.year)
+    now = ("No city has reported its 2027 bloom yet" if not reported else
+           "%d of %d cities have reported their 2027 bloom" % (reported, len(d["cities"])))
+    cards = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details open><summary><b>%s</b></summary><p>%s</p></details></li>' % c for c in SAKURA_CARDS)
+    tours = ""
+    if today < HANAMI_UNTIL:
+        tours = _hanami_row("arigato-hanami-japan", "Cherry blossom tours, spring 2027",
+                            [("Yanaka daytime hanami, Tokyo", "yanaka-hanami"), ("Nakameguro evening hanami, Tokyo", "nakameguro-evening-hanami"),
+                             ("Evening hanami, Kyoto", "kyoto-evening-hanami"), ("Daytime hanami, Osaka", "osaka-cherry-blossom-daytime")])
+    return ('<section class="jp-sec" id="sakura" aria-labelledby="jpSkT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">桜</span> · Cherry blossoms</span>'
+            '<h2 id="jpSkT">Cherry blossoms 2027</h2>'
+            '<p>Japan&rsquo;s weather agency (JMA) no longer forecasts the blossoms, but it records the day each city&rsquo;s sample tree opens and the day it reaches full bloom. Here are the usual dates, last year&rsquo;s, and 2027&rsquo;s as JMA reports them.</p></div>'
+            '<div class="jp-sk"><div class="jp-sk-head"><span>' + now + ' <small>(JMA, checked ' + chk + ')</small></span>'
+            '<span class="jp-sk-key"><i class="jp-sk-bar"></i> usual first to full bloom <i class="jp-sk-26"></i> 2026 first bloom</span></div>'
+            '<div class="jp-sk-ticks" aria-hidden="true">' + ticks + '</div><ul class="jp-sk-list">' + "".join(rows) + '</ul>'
+            '<p class="jp-sk-src">Source: Japan Meteorological Agency (averages for 1991 to 2020, 2026 dates, and 2027 reports). First bloom: five or six flowers open on the sample tree; full bloom: about 80% of the buds open. South to north; Okinawa&rsquo;s blossoms come in January.</p></div>'
+            '<ul class="jp-ny jp-sk-tips">' + cards + '</ul>'
+            '<script>try{if(matchMedia("(max-width:640px)").matches)[].forEach.call(document.querySelectorAll(".jp-sk-tips details"),function(d){d.open=false;});}catch(e){}</script>' + tours +
+            '<p class="jp-esim-line">🌸 <a href="/blog/japan-cherry-blossoms-2027?src=hub_sakura" data-board="sakura_hub">Where to see them in 14 cities, hanami manners and what to book &rarr;</a> '
+            '<button type="button" class="jp-pass-ask" data-q="When is cherry blossom season in Japan in 2027, and where should I go?">💬 Ask Packy about the blossoms</button></p></section>')
+
+
 def newyear_html():
     import datetime
     if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
@@ -1119,6 +1206,23 @@ LOWER_CSS = """
 .jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
 @media (min-width:1500px){.jp-ny{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
 @media (min-width:641px){.jp-ny summary{pointer-events:none}}
+.jp-sk{max-width:980px;margin:0 auto 14px;background:#fff;border:1px solid #F3D3DA;border-radius:18px;padding:16px 18px 14px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
+.jp-sk-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-weight:700;font-size:.92rem;color:#0f0f23;margin-bottom:10px}.jp-sk-head small{font-weight:500;color:#8a93a6}
+.jp-sk-key{font-weight:500;font-size:.78rem;color:#5a6378;display:inline-flex;align-items:center;gap:6px}.jp-sk-key .jp-sk-bar{position:static;display:inline-block;width:22px}.jp-sk-key .jp-sk-26{position:static;display:inline-block;transform:none;margin-left:6px}
+.jp-sk-ticks,.jp-sk-list li{display:grid;grid-template-columns:92px minmax(0,1fr) 118px;gap:10px;align-items:center}
+.jp-sk-ticks{position:relative;display:block;height:16px;margin:0 128px 2px 102px;font-size:.7rem;color:#8a93a6}.jp-sk-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.jp-sk-list{list-style:none;margin:0;padding:0}.jp-sk-list li{padding:5px 0;border-top:1px dashed #F3E3E7}
+.jp-sk-list b{font-size:.9rem;color:#0f0f23}
+.jp-sk-track{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#fbf3f5,#fbf3f5) padding-box}
+.jp-sk-bar{position:absolute;top:2px;height:10px;border-radius:5px;background:linear-gradient(90deg,#F7A8BC,#E94560)}
+.jp-sk-26{position:absolute;top:1px;width:10px;height:10px;border-radius:50%;border:2px solid #0f0f23;background:#fff;transform:translateX(-50%)}
+.jp-sk-now{position:absolute;top:-3px;width:14px;height:20px;transform:translateX(-50%);background:#0a8f78;border-radius:4px}
+.jp-sk-st{font-size:.8rem;font-weight:700;color:#8a93a6;text-align:right}.jp-sk-st.open{color:#E94560}.jp-sk-st.full{color:#0a8f78}
+.jp-sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.jp-sk-src{margin:10px 0 0;font-size:.76rem;color:#8a93a6}
+.jp-sk-tips{margin-bottom:6px}.jp-sk-tips li>div{min-width:0}
+@media (min-width:1500px){.jp-sk{max-width:none}}
+@media (max-width:640px){.jp-sk{padding:12px 12px 10px}.jp-sk-list li{grid-template-columns:70px minmax(0,1fr) 62px;gap:8px}.jp-sk-ticks{margin:0 70px 2px 78px;font-size:.62rem}.jp-sk-st{font-size:.7rem}.jp-sk-list b{font-size:.82rem}}
 .jp-ny details{min-width:0;flex:1}.jp-ny summary{list-style:none;cursor:default;display:block}.jp-ny summary::-webkit-details-marker{display:none}
 .jp-ny li{display:flex;gap:12px;background:#fff;border:1px solid #E1F2EE;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
 .jp-ny-i{font-size:1.5rem;line-height:1}.jp-ny b{display:block;color:#0f0f23;margin-bottom:3px}.jp-ny p{margin:0;font-size:.92rem;line-height:1.5;color:#3d4659}
@@ -1174,6 +1278,7 @@ body = """<div class="page-wrapper">
     """ + HERO_JS + """
     """ + plan_html() + """
     """ + newyear_html() + """
+    """ + sakura_html() + """
     """ + passes_html() + """
     """ + stations_html() + """
     """ + beyond_html() + """

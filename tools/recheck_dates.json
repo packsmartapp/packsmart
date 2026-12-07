@@ -45,6 +45,12 @@
       "how": "Re-run w73 and w124 so the scripts remove them, then the chain after w73."
     },
     {
+      "due": "2027-01-06",
+      "what": "Hub: New Year section off, cherry blossom section on",
+      "where": "/japan (w73: NEWYEAR_UNTIL 2027-01-05, SAKURA_FROM 2027-01-06)",
+      "how": "Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117)."
+    },
+    {
       "due": "2027-02-01",
       "what": "Kamikochi 2027 opening dates (the article says 'not announced')",
       "where": "/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md",
@@ -91,6 +97,12 @@
       "what": "Ginzan Onsen winter rules end 7 Mar 2027",
       "where": "/blog/ginzan-onsen-winter (w145)",
       "how": "Update the warning box and transport section for spring from the association's pages."
+    },
+    {
+      "due": "2027-03-10",
+      "what": "Cherry blossom 2027 reports start",
+      "where": "/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027",
+      "how": "From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117)."
     },
     {
       "due": "2027-03-15",

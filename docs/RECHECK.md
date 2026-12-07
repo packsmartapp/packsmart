@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 6 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 7 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -10,7 +10,7 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (6)
+## Next 30 days (8)
 
 - **15 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
 - **31 Dec 2026**, Luggage storage label '30% off until 31 Dec' ends (pages with the luggage storage block (dated labels in the page code)). Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own).
@@ -18,10 +18,11 @@ Nothing.
 - **1 Jan 2027**, Malaysia: visa-free entry for Indian passport holders ends (Malaysia guides, docs/research/southeast-asia-entry-notes.md). Check the pages read correctly after the change (B9).
 - **3 Jan 2027**, eSIM plan tile prices (pages with eSIM plan tiles). Re-read the partner's tile prices (B11).
 - **4 Jan 2027**, January entry-rule re-checks (travel entry pages, the trip checklist (w135)). South Korea K-ETA exemption (to 31 Dec 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11).
+- **6 Jan 2027**, Hub: New Year section off, cherry blossom section on (/japan (w73: NEWYEAR_UNTIL 2027-01-05, SAKURA_FROM 2027-01-06)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
+- **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
 ## Later (173)
 
-- **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **13 Feb 2027**, Snow Festival tour rows end after 12 Feb 2027 (Sapporo Station guide and Pocket Guide (w124)). Re-run w124 so it removes them.
 - **14 Feb 2027**, Dated facts on /blog/thailand-7-day-itinerary-mid-range (/blog/thailand-7-day-itinerary-mid-range). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
@@ -52,7 +53,7 @@ Nothing.
 - **23 Feb 2027**, Dated facts on /blog/new-chitose-airport-guide (/blog/new-chitose-airport-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/sapporo-station-guide (/blog/sapporo-station-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/winter-travel-packing-list (/blog/winter-travel-packing-list). Oldest 'checked' date 24 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
-- **23 Feb 2027**, Dated facts on /japan (/japan). Oldest 'checked' date 24 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
+- **23 Feb 2027**, Dated facts on /japan (/japan). Oldest 'checked' date 24 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /japan-budget (/japan-budget). Oldest 'checked' date 24 Nov 2026 (6 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /new-chitose-pocket (/new-chitose-pocket). Oldest 'checked' date 24 Nov 2026 (8 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /sapporo-pocket (/sapporo-pocket). Oldest 'checked' date 24 Nov 2026 (12 dated facts). Fix in the generator that owns the page.
@@ -189,6 +190,7 @@ Nothing.
 - **7 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide-from-india (/blog/singapore-travel-packing-guide-from-india). Oldest 'checked' date 6 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/visa-free-countries-indian-passport (/blog/visa-free-countries-indian-passport). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **8 Mar 2027**, Ginzan Onsen winter rules end 7 Mar 2027 (/blog/ginzan-onsen-winter (w145)). Update the warning box and transport section for spring from the association's pages.
+- **10 Mar 2027**, Cherry blossom 2027 reports start (/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027). From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117).
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.
 - **20 Apr 2027**, Spring cherry blossom tour rows end (pages with the hanami tours row (w120)). Re-run w120 so it removes them.

@@ -1,0 +1,18 @@
+{
+  "_about": "The hub's cherry blossom tracker (w73). Normals (1991-2020) and 2026 dates from JMA, read 5 Dec 2026 (docs/research/cherry-blossom-sources.md). first_2027 and full_2027 are filled from JMA's live pages (sakura_kaika.html, sakura_mankai.html) by tools/sakura_reports.py; checked is the date those pages were last read. Dates are MM-DD.",
+  "checked": "2026-12-07",
+  "cities": [
+    {"key": "fukuoka", "name": "Fukuoka", "jma": "福岡", "normal_first": "03-22", "normal_full": "03-31", "first_2026": "03-24", "full_2026": "04-03", "first_2027": null, "full_2027": null},
+    {"key": "tokyo", "name": "Tokyo", "jma": "東京", "normal_first": "03-24", "normal_full": "03-31", "first_2026": "03-19", "full_2026": "03-28", "first_2027": null, "full_2027": null},
+    {"key": "nagoya", "name": "Nagoya", "jma": "名古屋", "normal_first": "03-24", "normal_full": "04-02", "first_2026": "03-17", "full_2026": "03-30", "first_2027": null, "full_2027": null},
+    {"key": "hiroshima", "name": "Hiroshima", "jma": "広島", "normal_first": "03-25", "normal_full": "04-03", "first_2026": "03-19", "full_2026": "03-30", "first_2027": null, "full_2027": null},
+    {"key": "kyoto", "name": "Kyoto", "jma": "京都", "normal_first": "03-26", "normal_full": "04-04", "first_2026": "03-23", "full_2026": "03-30", "first_2027": null, "full_2027": null},
+    {"key": "osaka", "name": "Osaka", "jma": "大阪", "normal_first": "03-27", "normal_full": "04-04", "first_2026": "03-26", "full_2026": "04-03", "first_2027": null, "full_2027": null},
+    {"key": "kanazawa", "name": "Kanazawa", "jma": "金沢", "normal_first": "04-03", "normal_full": "04-08", "first_2026": "03-29", "full_2026": "04-03", "first_2027": null, "full_2027": null},
+    {"key": "sendai", "name": "Sendai", "jma": "仙台", "normal_first": "04-08", "normal_full": "04-13", "first_2026": "03-31", "full_2026": "04-04", "first_2027": null, "full_2027": null},
+    {"key": "nagano", "name": "Nagano", "jma": "長野", "normal_first": "04-11", "normal_full": "04-16", "first_2026": "03-31", "full_2026": "04-06", "first_2027": null, "full_2027": null},
+    {"key": "aomori", "name": "Aomori", "jma": "青森", "normal_first": "04-22", "normal_full": "04-26", "first_2026": "04-13", "full_2026": "04-16", "first_2027": null, "full_2027": null},
+    {"key": "hakodate", "name": "Hakodate", "jma": "函館", "normal_first": "04-28", "normal_full": "05-02", "first_2026": "04-18", "full_2026": "04-20", "first_2027": null, "full_2027": null},
+    {"key": "sapporo", "name": "Sapporo", "jma": "札幌", "normal_first": "05-01", "normal_full": "05-06", "first_2026": "04-18", "full_2026": "04-24", "first_2027": null, "full_2027": null}
+  ]
+}
