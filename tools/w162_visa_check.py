@@ -258,6 +258,9 @@ put(INDIA, "india", 'A short-term tourist visa covers a stay of up to 90 days, a
 put(HUB, "hub", '<section class="jp-sec" id="plan"', True)
 # the visa page (w164, 7 Dec 2026): its generator writes empty markers under "Check your passport"; no preset, article width
 put(os.path.join(PUB, "blog", "do-i-need-a-visa-for-japan.html"), "article", '<h2 id="check">Check your passport</h2>', False)
+# the cherry blossom page (w156, 7 Dec 2026, owner): empty markers under "Do you need a visa?"; article width, no preset,
+# with the line to the visa page ("sakura" is not "article", which is the visa page itself)
+put(os.path.join(PUB, "blog", "japan-cherry-blossoms-2027.html"), "sakura", '<!-- ps-visa:start --><!-- ps-visa:end -->', True)
 
 p = open(PRIV, encoding="utf-8").read()
 MARK = '<span id="visa-email-privacy"></span>'

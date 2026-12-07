@@ -103,6 +103,7 @@ SRC = {
     "hirosaki": "Hirosaki Tourism and Convention Association: the Hirosaki Sakura Matsuri",
     "hokkaido": "Hakodate City and Matsumae Town: Goryokaku, Hakodate Park and the Matsumae Sakura Matsuri",
     "fuji": "Fujiyoshida's official tourism guide: Arakurayama Sengen Park in cherry blossom season",
+    "mofa": "Ministry of Foreign Affairs of Japan: Visa, Exemption of Visa (Short-Term Stay) and the JAPAN eVISA system (read 6 December 2026)",   # 7 Dec 2026: the visa check (w162)
 }
 def sources(keys, extra=""):
     """A section's sources, gathered into the one Sources list before the FAQ (names only, no links: D59)."""
@@ -262,6 +263,7 @@ def ld(obj):
 
 TOC = [
     ("quick", "Quick answer: cherry blossoms in 2027"),
+    ("visa", "Do you need a visa?"),
     ("when", "When they bloom: 14 cities"),
     ("forecast", "The 2027 forecast"),
     ("tokyo", "Tokyo"),
@@ -282,7 +284,7 @@ TOC = [
     ("about-this-guide", "About this guide"),
 ]
 TOC_SHORT = {
-    "quick": "Quick answer", "when": "When", "forecast": "Forecast", "tokyo": "Tokyo", "kyoto": "Kyoto",
+    "quick": "Quick answer", "visa": "Visa", "when": "When", "forecast": "Forecast", "tokyo": "Tokyo", "kyoto": "Kyoto",
     "osaka": "Osaka", "nara": "Nara, Yoshino", "north": "The north", "fuji": "Mt Fuji", "more": "More places",
     "manners": "Rules", "weather": "Weather", "crowds": "Crowds", "help": "Help", "plan": "Plan",
     "save-offline": "Pocket Guides", "sources": "Sources", "faq": "FAQ", "about-this-guide": "About",
@@ -462,6 +464,13 @@ _ROWS = (("Fukuoka", "22 Mar", "31 Mar", "24 Mar", "3 Apr"), ("Kochi", "22 Mar",
          ("Kanazawa", "3 Apr", "8 Apr", "29 Mar", "3 Apr"), ("Sendai", "8 Apr", "13 Apr", "31 Mar", "4 Apr"),
          ("Nagano", "11 Apr", "16 Apr", "31 Mar", "6 Apr"), ("Aomori", "22 Apr", "26 Apr", "13 Apr", "16 Apr"),
          ("Hakodate", "28 Apr", "2 May", "18 Apr", "20 Apr"), ("Sapporo", "1 May", "6 May", "18 Apr", "24 Apr"))
+# 7 Dec 2026 (owner: "the visa check box in the hub page can come here also"; readers from countries that need a visa
+# must apply before the blossoms): empty ps-visa markers that w162 fills (article width, link to the visa page)
+VISA = """<h2 id="visa">Do you need a visa?</h2>
+<p>It depends on your passport. Japan&rsquo;s Ministry of Foreign Affairs lists 74 countries and regions whose citizens can visit for a short stay without a visa; everyone else needs one before travelling, and it cannot be obtained on arrival. Check yours here: it takes 10 seconds.</p>
+<!-- ps-visa:start --><!-- ps-visa:end -->
+""" + sources(["mofa"])
+
 WHEN = ("""<h2 id="when">When they bloom: 14 cities</h2>
 <p>The table gives the Japan Meteorological Agency&rsquo;s averages for 1991 to 2020, and the dates it recorded in 2026. Use the averages to plan and watch the forecast in the new year; 2026 was early almost everywhere.</p>
 <div class="ps-scroll"><table class="checklist-table">
@@ -599,8 +608,9 @@ CROWDS = """<h2 id="crowds">Holidays and crowds in 2027</h2>
 <li><strong>Golden Week 2027:</strong> Thursday 29 April, then Saturday 1 to Wednesday 5 May; 30 April is a working day. JNTO calls it a peak travel time.</li>
 <li><strong>Crowd measures</strong> seen last spring: one-way walking at Ueno, Chidorigafuchi, the Meguro River and the Mint; timed booking at Shinjuku Gyoen and the Mint; traffic limits at Yoshino, Hakodate, Matsumae and Fujiyoshida.</li>
 <li><strong>Quieter:</strong> weekday daytime at the Mint, and mornings by the Meguro River, the organisers say.</li>
+<li><strong>Need a visa?</strong> Apply well before you fly: the Ministry of Foreign Affairs says processing takes about one week once all the documents are in, and longer if the embassy or consulate has to consult Tokyo. <a href="#visa">Check your passport</a>.</li>
 </ul>
-""" + sources(["cao", "jnto"])
+""" + sources(["cao", "jnto", "mofa"])
 
 HELP = """<h2 id="help">Help on the spot</h2>
 <ul>
@@ -746,6 +756,7 @@ BODY = "\n\n".join([
     'where to see them in Tokyo, Kyoto, Osaka and beyond, and each place&rsquo;s own rules on booking, sheets and alcohol.</p>',
     toc_html,
     QUICK,
+    VISA,
     WHEN,
     FORECAST,
     TOKYO,
@@ -1054,6 +1065,10 @@ _n = make_card_img(write=True)
 if _n:
     changed.append(_n)
 old = open(OUT, encoding="utf-8").read() if os.path.isfile(OUT) else None
+# the visa check is kept: w162 fills the markers, so an existing block is carried over (as w164)
+if old and "<!-- ps-visa:start -->" in old:
+    _i, _j = old.index("<!-- ps-visa:start -->"), old.index("<!-- ps-visa:end -->") + len("<!-- ps-visa:end -->")
+    page = page.replace("<!-- ps-visa:start --><!-- ps-visa:end -->", old[_i:_j], 1)
 if old != page:
     open(OUT, "w", encoding="utf-8").write(page)
     changed.append("%s.html (%s bytes)" % (SLUG, len(page.encode("utf-8"))))
