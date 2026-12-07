@@ -63,7 +63,9 @@ Hakodate (w160, 5 Dec 2026): the night view from Mt Hakodate in winter, the city
 land between two dark bays, the mainland's lights on the far shore, stars, the snowy slope and bare trees in front, no
 people, kind "hakodate-night"). Okinawa (w161, 5 Dec 2026: a shisa on the ridge of a red-tiled roof with white mortar lines
 above a turquoise sea in the late afternoon, reef shallows, low islands on the horizon, a low sun, white sand, a stone
-wall with hibiscus in front, no people, kind "okinawa-shisa").
+wall with hibiscus in front, no people, kind "okinawa-shisa"). Do I need a visa for Japan? (w164, 7 Dec 2026: an airport
+terminal at dusk with a lit glass front and a control tower, a plane climbing away, runway lights, and an open passport
+in front with a round red stamp, no lettering, no people, kind "passport-arrival").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -1958,10 +1960,53 @@ def _okinawa_shisa():
             + '<g transform="translate(0 -16)">' + roof + shisa + wall + leaves + flowers + '</g>')
 
 
+def _passport_arrival():
+    # Do I need a visa for Japan? (w164, 7 Dec 2026): arriving at dusk. An airport terminal with a long lit glass front and
+    # a control tower, a plane climbing away on the right with its lights, runway lights in a row, and in front an open
+    # passport with a round red entry stamp and ruled lines (no lettering, no flag, no real document). Drawn; no people.
+    defs = ('<defs><linearGradient id="psPaSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">'
+            '<stop offset="0" stop-color="#1f2252" stop-opacity="0"/><stop offset=".55" stop-color="#2c2f66"/>'
+            '<stop offset=".82" stop-color="#7a5689"/><stop offset="1" stop-color="#f0a77f"/></linearGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="300" fill="url(#psPaSky)"/>'
+    stars = "".join('<circle cx="%d" cy="%d" r="1.3" fill="#fff" opacity=".5"/>' % (x, y) for x, y in ((60, 20), (210, 44), (380, 14), (520, 30), (700, 10), (930, 26)))
+    sun = '<circle cx="250" cy="128" r="26" fill="#E94560" opacity=".9"/><circle cx="250" cy="128" r="42" fill="#E94560" opacity=".12"/>'
+    hills = '<path d="M-600 140 Q-200 110 120 126 T520 118 T900 124 T1800 120 V150 H-600Z" fill="#3a3f74"/>'
+    # the terminal: a long low building with a curved roof and a lit glass front
+    term = ('<path d="M330 142 V104 Q520 84 720 104 V142Z" fill="#1b1f45"/>'
+            '<path d="M330 104 Q520 84 720 104" fill="none" stroke="#5e6ab0" stroke-width="3"/>')
+    term += "".join('<rect x="%d" y="112" width="16" height="22" fill="#ffd98a" opacity="%s"/>' % (x, ".75" if (x // 20) % 3 else ".45") for x in range(344, 704, 20))
+    # control tower
+    tower = ('<rect x="760" y="70" width="12" height="72" fill="#1b1f45"/><path d="M748 62 H784 L778 76 H754Z" fill="#1b1f45"/>'
+             '<rect x="752" y="64" width="28" height="7" fill="#8fd3ff" opacity=".8"/><rect x="765" y="50" width="2" height="12" fill="#1b1f45"/>'
+             '<circle cx="766" cy="49" r="2.2" fill="#E94560"/>')
+    # a plane climbing to the upper right, with a faint trail
+    plane = ('<path d="M560 70 Q700 40 860 14" fill="none" stroke="#fff" stroke-width="1.5" opacity=".25" stroke-dasharray="3 6"/>'
+             '<g transform="translate(880 10) rotate(-14)"><path d="M-34 0 Q-30 -4 -20 -4 H22 Q32 -4 36 0 Q32 4 22 4 H-20 Q-30 4 -34 0Z" fill="#f4f5fb"/>'
+             '<path d="M-4 -3 L-16 -20 H-9 L8 -3Z M-4 3 L-16 20 H-9 L8 3Z" fill="#d7dbef"/><path d="M-30 -2 L-36 -12 H-31 L-24 -2Z" fill="#E94560"/>'
+             '<circle cx="-36" cy="-12" r="1.8" fill="#ff5a5a"/><circle cx="-14" cy="20" r="1.8" fill="#7dffb0"/></g>')
+    # apron and runway lights
+    ground = '<rect x="-600" y="142" width="2400" height="70" fill="#1a1d42"/>'
+    lights = "".join('<circle cx="%d" cy="152" r="2" fill="#ffd98a" opacity=".85"/>' % x for x in range(-560, 1800, 34))
+    # the open passport in front, with ruled lines and a round red stamp
+    pp = ('<g transform="translate(88 118) rotate(-6)">'
+          '<path d="M0 0 H150 V78 H0Z" fill="#14163a" transform="translate(-4 4)"/>'
+          '<path d="M0 0 Q36 -6 74 2 V80 Q36 72 0 78Z" fill="#f4f1e8"/>'
+          '<path d="M74 2 Q112 -6 148 0 V78 Q112 72 74 80Z" fill="#fbf8f0"/>'
+          '<path d="M74 2 V80" stroke="#c9c2ae" stroke-width="1.5"/>'
+          '<rect x="10" y="12" width="22" height="28" rx="2" fill="#c9d3ea"/>'
+          + "".join('<path d="M38 %d H66" stroke="#b9b29e" stroke-width="2" stroke-linecap="round"/>' % y for y in (16, 26, 36))
+          + "".join('<path d="M10 %d H66" stroke="#b9b29e" stroke-width="2" stroke-linecap="round"/>' % y for y in (52, 62))
+          + '<circle cx="112" cy="38" r="20" fill="none" stroke="#E94560" stroke-width="3" opacity=".85"/>'
+          '<circle cx="112" cy="38" r="13" fill="none" stroke="#E94560" stroke-width="1.5" opacity=".85"/>'
+          '<path d="M100 38 H124 M112 28 V48" stroke="#E94560" stroke-width="2" opacity=".6"/>'
+          '<path d="M86 66 H138" stroke="#b9b29e" stroke-width="2" stroke-linecap="round"/></g>')
+    return defs + sky + stars + sun + hills + term + tower + plane + ground + lights + pp
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

@@ -9,7 +9,9 @@ its JAPAN eVISA rules, in the same words Packy uses (api/_visa.js: PASSPORTS, RE
 No partner link inside the visa answer itself. PackSmart says it is not a visa agent.
 
   Pages:  public/blog/japan-travel-packing-guide-from-india.html, after the visa section's first paragraph (India and
-          India preset); public/japan.html, before the Plan section (no preset; ?nat=&res= from the email fills it in).
+          India preset); public/japan.html, before the Plan section (no preset; ?nat=&res= from the email fills it in);
+          since 7 Dec 2026 public/blog/do-i-need-a-visa-for-japan.html (w164's markers, no preset, article width); the
+          other two pages get a line linking the visa page.
           Between <!-- ps-visa:start --> and <!-- ps-visa:end -->, rebuilt on every run (idempotent).
   Privacy: a sentence in the privacy policy (span id="visa-email-privacy").
   GA4:    visa_check with step check (nat, res, verdict), email or sent; partner taps through the placement script.
@@ -138,7 +140,7 @@ def block(where):
                        "src": D["src"], "india": india}, ensure_ascii=False).replace("</", "<\\/")
     guide = "#visa" if india else "/blog/japan-travel-packing-guide-from-india?src=visa_check#visa"
     return START + "\n" + CSS + """
-<div class="vz""" + ("" if india else " vz-wide") + """" id="visa-check">
+<div class="vz""" + (" vz-wide" if where == "hub" else "") + """" id="visa-check">
  <div class="vz-card">
   <div class="vz-top">
    <span class="vz-kick">Visa check &middot; official list</span>
@@ -167,7 +169,7 @@ def block(where):
     </ul>
     <p><a href=\"""" + guide + """\" style="color:#0a8f78;font-weight:700;text-decoration:underline;">The documents list, family visits and students &rarr;</a></p>
    </div>
-   <p class="vz-care">Rules can change, so check the Ministry of Foreign Affairs of Japan&rsquo;s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.</p>
+   <p class="vz-care">Rules can change, so check the Ministry of Foreign Affairs of Japan&rsquo;s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.""" + ("" if where == "article" else ' All the rules, with the 74 visa-free countries and the eVISA: <a href="/blog/do-i-need-a-visa-for-japan?src=visa_check" style="color:#0a8f78;font-weight:700;text-decoration:underline;">Do I need a visa for Japan?</a>') + """</p>
    <p class="vz-src" id="vzSrc"></p>
    <div class="vz-acts"><button type="button" class="vz-btn" id="vzMailBtn">&#9993;&#65039; Email me my visa check</button></div>
    <div id="vzMail" hidden>
@@ -254,6 +256,8 @@ def put(path, where, anchor, before):
 
 put(INDIA, "india", 'A short-term tourist visa covers a stay of up to 90 days, and there is no visa on arrival. Here\'s how it works:</p>', False)
 put(HUB, "hub", '<section class="jp-sec" id="plan"', True)
+# the visa page (w164, 7 Dec 2026): its generator writes empty markers under "Check your passport"; no preset, article width
+put(os.path.join(PUB, "blog", "do-i-need-a-visa-for-japan.html"), "article", '<h2 id="check">Check your passport</h2>', False)
 
 p = open(PRIV, encoding="utf-8").read()
 MARK = '<span id="visa-email-privacy"></span>'
@@ -263,4 +267,4 @@ if MARK not in p:
         die("privacy policy: the Pocket Guide email sentence changed")
     p = p.replace(a, a + ' or our ' + MARK + 'Japan visa check to email you your visa check (your passport and the country you live in, as you chose them),')
     open(PRIV, "w", encoding="utf-8").write(p)
-print("w162: visa check (%d passports, %d residences) on the Japan from India guide and /japan" % (len(D["pass"]), len(D["res"])))
+print("w162: visa check (%d passports, %d residences) on the Japan from India guide, /japan and the visa page" % (len(D["pass"]), len(D["res"])))

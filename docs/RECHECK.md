@@ -22,7 +22,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (173)
+## Later (174)
 
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **13 Feb 2027**, Snow Festival tour rows end after 12 Feb 2027 (Sapporo Station guide and Pocket Guide (w124)). Re-run w124 so it removes them.
@@ -186,6 +186,7 @@ Nothing.
 - **7 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Re-read the official sources in docs/research/tokyo-budget-food-sources.md (docs/research/tokyo-budget-food-sources.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Dated facts on /blog/diwali-2026-international-trips-from-india (/blog/diwali-2026-international-trips-from-india). Oldest 'checked' date 6 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **7 Mar 2027**, Dated facts on /blog/do-i-need-a-visa-for-japan (/blog/do-i-need-a-visa-for-japan). Oldest 'checked' date 6 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/malaysia-travel-packing-guide-from-india (/blog/malaysia-travel-packing-guide-from-india). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide-from-india (/blog/singapore-travel-packing-guide-from-india). Oldest 'checked' date 6 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/visa-free-countries-indian-passport (/blog/visa-free-countries-indian-passport). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
