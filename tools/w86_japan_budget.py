@@ -558,7 +558,7 @@ button,input,select{font-family:inherit}
 .rmore{max-width:760px;margin:0 auto;padding:0 12px 20px;box-sizing:border-box}.rmore .card{margin-top:12px}
 @media print{.rsheet{position:static}.rscroll{overflow:visible}.rhead .rx,.rfoot .rgo,.rlist{display:none!important}}
 .hrow2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.flag{font-size:1.5rem;line-height:1}.brand{margin:0}
-.top.toy h1{font-size:1.45rem}.top.toy .brand p{font-size:.84rem}
+.top.toy h1{font-size:1.45rem}.top.toy .brand p{font-size:.84rem}.top.toy .brand p.sr-lead{font-size:.78rem;max-width:64ch;line-height:1.4;margin-top:3px;opacity:.9}
 .hright{display:flex;gap:8px;align-items:center}.cur{display:flex;gap:2px;border:1.5px solid #efece4;border-radius:999px;padding:3px;background:#fff}
 .cur button{font:inherit;font-weight:800;font-size:.8rem;border:0;background:none;border-radius:999px;padding:6px 10px;cursor:pointer;color:#374151}.cur button[aria-checked=true]{background:#facc15;color:#1e2433}
 .top.toy .reset{border-radius:999px;border:1.5px solid #efece4;background:#fff;color:#9a3412;font-size:.84rem;padding:8px 14px}
@@ -747,11 +747,14 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .printsum{display:none;font-size:.9rem;margin:0 0 8px}
 .it .art.ph{padding:0!important;overflow:hidden;background:#f3efe6}.it .art.ph img{width:100%;height:100%;object-fit:cover;display:block}.it .phc{display:block;font-size:.68rem;color:#8a93a6;margin:-2px 0 6px;font-style:italic;text-align:center}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Japan Trip Cost Calculator","url":"https://www.packsmartapp.com/japan-budget","applicationCategory":"TravelApplication","operatingSystem":"Any (web browser)","description":"A Japan trip cost calculator built from official prices: airport trains, city transport, rail passes, taxis, sights and the departure tax, each with the date we checked it. Add your own flights, hotel and food, and it adds up the rest.","publisher":{"@type":"Organization","name":"PackSmart","url":"https://www.packsmartapp.com/"}}
+</script>
 </head>
 <body>
 <header class="top toy">
   <a class="back" href="/japan?src=budget">‹ Japan</a>
-  <div class="hrow2"><div class="brand"><span class="flag" aria-hidden="true">🇯🇵</span><div><h1>Japan Trip Budget Planner</h1><p>Tap cards to build your trip and see a live cost estimate</p></div></div><div class="hright"><button type="button" class="help" id="help" aria-label="How it works">?</button><div class="cur" id="cur" role="radiogroup" aria-label="Currency"></div><button type="button" class="reset" id="reset" aria-label="Reset defaults"><span class="rl">Reset defaults</span><span class="ri" aria-hidden="true">↺</span></button></div></div>
+  <div class="hrow2"><div class="brand"><span class="flag" aria-hidden="true">🇯🇵</span><div><h1>Japan Trip Cost Calculator</h1><p>Tap cards to build your trip and see a live cost estimate</p><p class="sr-lead">A Japan trip cost calculator built from official prices: airport trains, city transport, rail passes, taxis, sights and the departure tax, each with the date we checked it. Add your own flights, hotel and food, and it adds up the rest.</p></div></div><div class="hright"><button type="button" class="help" id="help" aria-label="How it works">?</button><div class="cur" id="cur" role="radiogroup" aria-label="Currency"></div><button type="button" class="reset" id="reset" aria-label="Reset defaults"><span class="rl">Reset defaults</span><span class="ri" aria-hidden="true">↺</span></button></div></div>
   <div class="ctrls">
     <button type="button" class="pill" id="whob" hidden aria-expanded="false" aria-controls="whosheet"><span aria-hidden="true">👨‍👩‍👧‍👦</span> <b id="whol"></b> ▾</button>
     <button type="button" class="pill" id="fromb" hidden aria-expanded="false" aria-controls="fromsheet"><span aria-hidden="true">🛫</span> <b id="froml">Flying from</b> ▾</button>

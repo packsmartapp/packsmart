@@ -18,6 +18,7 @@ import os, re, sys, json, html
 from urllib.parse import quote
 
 ROOT = os.getcwd()
+PG_COUNT = len(json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"])
 BLOG = os.path.join(ROOT, "public", "blog")
 SITEMAP = os.path.join(ROOT, "public", "sitemap.xml")
 TEMPLATE = os.path.join(BLOG, "japan-travel-packing-guide.html")
@@ -960,7 +961,9 @@ BODY = "\n\n".join([
     PRINT_CSS,
     '<p>Narita is the main airport for many visitors to Tokyo, but it is big, spread over three terminals, and far from the city. '
     'This guide is written in plain English so that a first-time visitor, a family or an older traveller can follow it step by step. '
-    'You can print the one-page card below and carry it with you.</p>',
+    'You can print the one-page card below and carry it with you. '
+    'PackSmart also has a <a href="/narita-pocket?src=hero" style="color:#00C9A7;text-decoration:underline;">Narita Pocket Guide</a>, '
+    'one of %d for Japan&rsquo;s airports and stations: add it to your Home Screen before you fly and it works offline.</p>' % PG_COUNT,
     toc_html,
     CARD,
     TERMINALS,

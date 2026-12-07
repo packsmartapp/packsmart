@@ -99,15 +99,21 @@ CSS = """<style id="pg-all-css">
 """
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
-head = head.replace("</head>", CSS + "</head>", 1)
+# The guides as an ItemList, so search and AI tools see all of them and the count (7 Dec 2026).
+_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "PackSmart Pocket Guides for Japan's stations and airports",
+       "numberOfItems": N, "itemListElement": [
+           {"@type": "ListItem", "position": i + 1, "name": g["name"] + " Pocket Guide",
+            "url": "https://www.packsmartapp.com/%s-pocket" % g["key"]} for i, g in enumerate(guides)]}
+LD = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(_ld, ensure_ascii=False).replace("</", "<\\/")
+head = head.replace("</head>", CSS + LD + "</head>", 1)
 
 countries = reg.get("country_order") or sorted({g["country"] for g in guides})
 stops = reg.get("stop_order", {})
 body = ['<main class="pga">',
         '<section class="pga-hero"><span class="pga-pill">No app, works offline</span>',
         '<h1>Pocket Guides</h1>',
-        '<p>Station and airport guides for your phone: exits, platforms, lockers, cash, first and last trains, and where to '
-        'get help. Facts come from the stations&rsquo; and airports&rsquo; own pages, each with the date we checked it.</p>',
+        '<p>%d station and airport guides for Japan, on your phone: exits, platforms, lockers, cash, first and last trains, and where to '
+        'get help. Facts come from the stations&rsquo; and airports&rsquo; own pages, each with the date we checked it.</p>' % N,
         '<p>Open one before you travel and add it to your Home Screen, and it keeps working with no signal.</p></section>']
 for c in countries:
     mine = [g for g in guides if g["country"] == c]
