@@ -6,6 +6,7 @@
 // a daily cap per instance. Questions are logged without personal data, so the owner can see what travellers ask.
 import JAPAN_KB from './_japan_kb.js';
 import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
+import { isAboutQ, ABOUT_TEXT, ABOUT_NEXT } from './_about.js';   // 7 Dec 2026: Packy about itself, fixed words
 import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, looksEnglish, isForeignVisaQ, otherDest, otherDestAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
@@ -653,6 +654,12 @@ export default async function handler(req, res) {
   if (API_KEY && !looksEnglish(q)) {
     const tr = await toEnglish(q, API_KEY);
     if (tr && !/^english$/i.test(tr.language)) { qv = tr.english; lang = tr.language; entry = tr.entry; }   // a Visa-card question goes on in English words too, answered in the reader's language
+  }
+  // "who are you?", "which languages?" (7 Dec 2026): fixed words, no AI call; in another language the AI answers
+  if (!lang && isAboutQ(qv)) {
+    const g = guideFor(qv, topic);
+    console.log(JSON.stringify({ ev: 'ask_' + country, topic, q: redact(q), answered: 'about' }));
+    return res.status(200).json({ ok: true, answer: ABOUT_TEXT, next: ABOUT_NEXT, offer: null, fact: null, guide: { title: g[0], url: g[1] } });
   }
   const vsuffix = lang && entry && !isVisaQ(qv) ? ' . do I need a visa for Japan' : '';
   // follow-ups: the words of the previous question and of the chat's earlier questions (2 Dec 2026: "what about ticket
