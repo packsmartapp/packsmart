@@ -1174,7 +1174,7 @@ def sakura_html():
     chk = "%d %s %d" % (chk.day, chk.strftime("%B"), chk.year)
     now = ("No city has reported its 2027 bloom yet" if not reported else
            "%d of %d cities have reported their 2027 bloom" % (reported, len(d["cities"])))
-    cards = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details open><summary><b>%s</b></summary><p>%s</p></details></li>' % c for c in SAKURA_CARDS)
+    cards = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details open><summary><b>%s</b></summary><p>%s</p></details></li>' % ((line_icon(c[0]),) + tuple(c[1:])) for c in SAKURA_CARDS)
     tours = ""
     if today < HANAMI_UNTIL:
         tours = _hanami_row("arigato-hanami-japan", "Cherry blossom tours, spring 2027",
@@ -1193,12 +1193,37 @@ def sakura_html():
             '<button type="button" class="jp-pass-ask" data-q="When is cherry blossom season in Japan in 2027, and where should I go?">💬 Ask Packy about the blossoms</button></p></section>')
 
 
+# Line icons for the New Year and cherry blossom cards (owner, 7 Dec 2026: the emoji looked dated), keyed by the emoji in
+# the data, drawn like the "More to plan" icons
+LINE_ICONS = {
+    "🏦": '<path d="M3 9.5 12 4l9 5.5"/><path d="M4 9.5h16M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17"/>',
+    "💴": '<rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M9.5 9.5 12 12.5l2.5-3M12 12.5V15M10 12.8h4"/>',
+    "🚄": '<path d="M3 15.5h13.5c2.5 0 4.5-1.6 4.5-3.5S18.5 8.5 16 8.5H6.5A3.5 3.5 0 0 0 3 12z"/><path d="M14 8.5c.4 1.4 1.8 2.4 4 2.6M3 19h18M6 12h5"/>',
+    "🌙": '<path d="M19.5 14.5A7.5 7.5 0 1 1 10 4.5a6 6 0 0 0 9.5 10z"/><path d="M17.5 4v3M16 5.5h3"/>',
+    "⛩️": '<path d="M3 5.5c4 1.4 14 1.4 18 0"/><path d="M5 9.5h14"/><path d="M7 7v13M17 7v13M12 7v2.5"/>',
+    "🏛️": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3M9.5 13l5 4.5M14.5 13l-5 4.5"/>',
+    "🛍️": '<path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+    "🎆": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="1.5"/>',
+    "🗓️": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3M8 13h2M11 13h2M14 13h2M8 16.5h2"/>',
+    "🧭": '<circle cx="12" cy="12" r="8.5"/><path d="m15 9-1.8 4.2L9 15l1.8-4.2z"/>',
+    "🎟️": '<path d="M4 7.5h16v3a1.8 1.8 0 0 0 0 3.6v3H4v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 8v1.5M14.5 11.2v1.6M14.5 14.5V16"/>',
+    "🚆": '<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9.5 13.8h.01M14.5 13.8h.01M8.5 16.5 6.5 20M15.5 16.5l2 3.5"/>',
+}
+
+
+def line_icon(e):
+    if e not in LINE_ICONS:
+        die("no line icon for " + e)
+    return ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round">%s</svg>' % LINE_ICONS[e])
+
+
 def newyear_html():
     import datetime
     if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
         return ""
     items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details><summary><b>%s</b></summary><p>%s%s <small>Source: %s.</small></p></details></li>'
-                    % (n[0], html.escape(n[1]), html.escape(n[2]), (" " + n[4]) if len(n) > 4 else "", html.escape(n[3])) for n in NEWYEAR)
+                    % (line_icon(n[0]), html.escape(n[1]), html.escape(n[2]), (" " + n[4]) if len(n) > 4 else "", html.escape(n[3])) for n in NEWYEAR)
     return ('<section class="jp-sec" id="newyear" aria-labelledby="jpNyT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">正月</span> · New Year</span>'
             '<h2 id="jpNyT">New Year in Japan 2026/27</h2>'
             '<p>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits. Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p></div>'
@@ -1336,9 +1361,9 @@ LOWER_CSS = """
 @media (max-width:640px){.jp-sk{padding:12px 12px 10px}.jp-sk-list li{grid-template-columns:70px minmax(0,1fr) 62px;gap:8px}.jp-sk-ticks{margin:0 70px 2px 78px;font-size:.62rem}.jp-sk-st{font-size:.7rem}.jp-sk-list b{font-size:.82rem}.jp-sk.picked .jp-sk-list li.hit b:before{content:none}.jp-sk-pick{padding:10px 10px}.jp-sk-dates label{flex:1 1 120px}.jp-sk-dates input{width:100%;box-sizing:border-box;padding:7px 6px}}
 .jp-ny details{min-width:0;flex:1}.jp-ny summary{list-style:none;cursor:default;display:block}.jp-ny summary::-webkit-details-marker{display:none}
 .jp-ny li{display:flex;gap:12px;background:#fff;border:1px solid #E1F2EE;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
-.jp-ny-i{font-size:1.5rem;line-height:1}.jp-ny b{display:block;color:#0f0f23;margin-bottom:3px}.jp-ny p{margin:0;font-size:.92rem;line-height:1.5;color:#3d4659}
+.jp-ny-i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#E6FAF5;color:#0a8f78}.jp-ny-i svg{display:block}.jp-sk-tips .jp-ny-i{background:#FFE4EA;color:#c62f4b}.jp-ny b{display:block;color:#0f0f23;margin-bottom:3px}.jp-ny p{margin:0;font-size:.92rem;line-height:1.5;color:#3d4659}
 .jp-ny-go{color:#0a8f78;font-weight:700;text-decoration:underline}.jp-ny small{color:#8a93a6;font-size:.76rem}
-@media (max-width:640px){.jp-ny{grid-template-columns:1fr;gap:8px}.jp-ny li{padding:11px 14px}.jp-ny b{margin:0}.jp-ny summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}.jp-ny summary:after{content:"+";font-weight:800;color:#0a8f78}.jp-ny details[open] summary:after{transform:rotate(45deg)}.jp-ny details[open] summary{margin-bottom:3px}}
+@media (max-width:640px){.jp-ny{grid-template-columns:1fr;gap:8px}.jp-ny li{padding:11px 14px}.jp-ny b{margin:0}.jp-ny summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}.jp-ny summary:after{content:"";flex:none;width:7px;height:7px;margin:6px 2px 0 0;border-right:2px solid #0a8f78;border-bottom:2px solid #0a8f78;transform:rotate(45deg)}.jp-ny details[open] summary:after{transform:rotate(-135deg);margin-top:9px}.jp-sk-tips summary:after{border-color:#c62f4b}.jp-ny details[open] summary{margin-bottom:3px}}
 .jp-sec{margin:0 0 2.4rem}.jp-sec-h{text-align:center;margin:0 0 1.1rem}
 .jp-sec-h h2{font-family:var(--font-display);font-size:2.2rem;margin:0;line-height:1.1}.jp-sec-h p{color:#5a6378;margin:.35rem auto 0;max-width:620px}
 .jp-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
