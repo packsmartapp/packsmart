@@ -594,6 +594,7 @@ BEFORE = """<h2 id="before-you-go">Before you go: luggage, peak days, flights</h
 <li><strong>Big suitcase on the Shinkansen:</strong> JR West says baggage of <strong>160 to 250 cm</strong> in total (length, width and height added together) needs a seat with a baggage area reserved on the Tokaido, Sanyo and Kyushu Shinkansen; over 250 cm is not allowed. Book the space when you book the seat.</li>
 <li><strong>New Year:</strong> JR Central makes every seat on the Nozomi reserved in its peak periods, including <strong>25 December 2026 to 5 January 2027</strong>, 9 to 11 January and 20 to 22 March 2027. Book early for those days.</li>
 <li><strong>Flights:</strong> on the 10-day and the mountain routes, flying into Tokyo and home from Kansai Airport saves the ride back at the end. That is our suggestion; compare both ways when you book.</li>
+<li class="ps-visapage-link"><strong>Visa:</strong> check your passport in our <a href="/blog/do-i-need-a-visa-for-japan?src=art_itin14" style="color:#00C9A7;text-decoration:underline;">Do I need a visa for Japan?</a>: 74 countries and regions need no visa for a short stay, everyone else applies before travelling.</li>
 <li><strong>Two big stations:</strong> Tokyo and Shinjuku are the stations most people get lost in. Our Pocket Guides for them work offline (below).</li>
 </ul>
 """ + sources(["jrw", "jrc"])

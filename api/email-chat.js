@@ -72,6 +72,7 @@ const OWN = /^https:\/\/((www|book)\.)?packsmartapp\.com(\/|$)/i;
 export function md(t, SITE) {   // the same small Markdown Packy uses: **bold**, [links](url), "- " lists
   let h = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, (m, x, u) => {
     if (!(u.startsWith('/') || OWN.test(u) || LINK_PARTNER.test(u))) return x;
+    if (u.startsWith('/')) u = u.replace(/([?&]src=)packy(?=$|[&#])/, '$1packy_email');   // our links in an emailed answer count as email
     return '<a href="' + (u.startsWith('/') ? SITE + u : u) + '"' + (LINK_PARTNER.test(u) ? ' rel="nofollow noopener sponsored"' : '') + ' style="color:#0a8f78;font-weight:bold;">' + x + '</a>';
   });
   let out = '', list = false;

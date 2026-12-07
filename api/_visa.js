@@ -317,13 +317,14 @@ export function visaAnswer(text, force) {
   const { nat, res } = parse(text);
   const src = `Source: Ministry of Foreign Affairs of Japan, "Exemption of Visa (Short-Term Stay)" (dated 1 September 2025) and "The JAPAN eVISA system" (dated 15 May 2026), checked ${CHECKED}.`;
   const care = 'Rules can change, so check the Ministry of Foreign Affairs of Japan\'s visa page or the Japanese embassy or consulate before you book. A visa does not guarantee entry: the immigration officer on arrival decides.';
+  const more = '\n\nAll the rules, with the 74 visa-free countries and the eVISA, on one page: [Do I need a visa for Japan?](/blog/do-i-need-a-visa-for-japan?src=packy)';   // 7 Dec 2026, B122
   const the = n => /^(United|Netherlands|Bahamas|Dominican|Czech|Republic)/.test(n) ? 'the ' + n : n;
   const you = r => routeYou(r);
   if (!nat) {
     let t = 'It depends on your passport. Japan lets citizens of **74 countries and regions** visit for a short stay without a visa (up to 90 days for most; 15 days for Indonesia and Thailand, 30 days for Brunei and Qatar). Everyone else needs a visa before travelling.';
     if (res) t += ` If your passport needs a visa, here is how it works where you live: ${you(res)}`;
     t += '\n\n**Which passport do you hold, and which country do you live in?** Tell me and I\'ll check it against the official list.';
-    return { text: t + '\n\n' + care + '\n' + src, next: ['I have an Indian passport', 'I have a US passport', 'I have a UK passport'] };
+    return { text: t + more + '\n\n' + care + '\n' + src, next: ['I have an Indian passport', 'I have a US passport', 'I have a UK passport'] };
   }
   const name = the(NAME_OF[nat] || nat), Name = name[0].toUpperCase() + name.slice(1);
   const ex = EXEMPT.find(e => e[0] === nat);
@@ -333,7 +334,7 @@ export function visaAnswer(text, force) {
     if (ex[3]) t += `\n\nOne condition from the Ministry: ${ex[3]}.`;
     if (nat === 'indonesia') t += '\n\n' + JAVES_ID;
     t += '\n\nTo work, study or stay longer, you need a visa from the Japanese embassy or consulate.';
-    return { text: t + '\n\n' + care + '\n' + src, next: ['What should I pack for Japan?', 'Do I need travel insurance for Japan?', 'How do I get from the airport to Tokyo?'] };
+    return { text: t + more + '\n\n' + care + '\n' + src, next: ['What should I pack for Japan?', 'Do I need travel insurance for Japan?', 'How do I get from the airport to Tokyo?'] };
   }
   t = `**You need a visa.** ${Name} is not on Japan's list of 74 visa-exempt countries and regions, so with a passport from ${name} you need a visa before you travel, even for tourism. It can't be obtained on arrival.`;
   if (nat === 'colombia') t += ' ' + COLOMBIA;
@@ -341,7 +342,7 @@ export function visaAnswer(text, force) {
   if (r) t += `\n\n**How to apply${res ? '' : ' if you live in ' + name}:** ${you(r)}`;
   if (!res) t += r ? '\n\nLive somewhere else? Tell me the country and I\'ll point you to the right place.' : '\n\nHow you apply depends on the country you live in: tell me which, and I\'ll point you to the right place.';
   const next = r === 'india' ? ['What documents do I need from India?', 'How long does the Japan visa take at VFS?', 'Which VFS centre covers my state?'] : ['What documents do I need for a Japan visa?', 'Do I need travel insurance for Japan?'];
-  return { text: t + '\n\n' + care + '\n' + src, next };
+  return { text: t + more + '\n\n' + care + '\n' + src, next };
 }
 
 // The visa check on the page and its email (6 Dec 2026, B112 step 3). One verdict for a passport and a country of
