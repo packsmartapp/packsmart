@@ -100,7 +100,25 @@ CSS = """<style id="vz-css">
 .vz-tile a{font-weight:700;color:#0a8f78;font-size:.92rem;text-decoration:underline}
 .vz-tile em{font-style:normal;font-size:.76rem;color:#6b7489}
 .vz-foot{font-size:.78rem;color:#6b7489;margin-top:12px}
-@media (max-width:560px){.vz-row,.vz-grid{grid-template-columns:1fr}.vz-top,.vz-out{padding-left:16px;padding-right:16px}}
+.vz-nx{padding:0 22px 22px}.vz-nx .vz-next{margin-top:0}
+.vz-wait{display:none}
+@media (max-width:560px){.vz-row,.vz-grid{grid-template-columns:1fr}.vz-top,.vz-out,.vz-nx{padding-left:16px;padding-right:16px}}
+/* the hub (7 Dec 2026, owner): as wide as the page; from 1000px the form on the left and the answer on the right, and
+   "Next for your trip" as one row of four under both, so the check does not push the hub down */
+.vz.vz-wide{max-width:none}
+@media (min-width:1000px){
+ .vz-wide .vz-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+ .vz-wide .vz-top{grid-column:1;grid-row:1;padding:26px 26px 24px}
+ .vz-wide .vz-wait,.vz-wide .vz-out{grid-column:2;grid-row:1;min-width:0}
+ .vz-wide .vz-wait{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 32px;color:#4a5268;font-size:.95rem}
+ .vz-wide .vz-wait[hidden]{display:none}
+ .vz-wait b{font-size:1.15rem;color:#0f0f23}.vz-wait ul{margin:0;padding-left:18px}.vz-wait li{margin:0 0 4px}
+ .vz-wide .vz-out{padding:24px 28px 22px}
+ .vz-wide .vz-nx{grid-column:1/-1;border-top:1px solid #e6efec;padding:18px 26px 20px}
+ .vz-wide .vz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .vz-wide .vz-tile{display:flex;flex-direction:column}.vz-wide .vz-tile span{flex:1}
+}
+@media (min-width:1000px) and (max-width:1499px){.vz-wide .vz-row{grid-template-columns:1fr}}
 </style>"""
 
 
@@ -120,7 +138,7 @@ def block(where):
                        "src": D["src"], "india": india}, ensure_ascii=False).replace("</", "<\\/")
     guide = "#visa" if india else "/blog/japan-travel-packing-guide-from-india?src=visa_check#visa"
     return START + "\n" + CSS + """
-<div class="vz" id="visa-check">
+<div class="vz""" + ("" if india else " vz-wide") + """" id="visa-check">
  <div class="vz-card">
   <div class="vz-top">
    <span class="vz-kick">Visa check &middot; official list</span>
@@ -135,6 +153,7 @@ def block(where):
     <button type="button" class="vz-go" id="vzGo">Check my visa</button>
    </form>
   </div>
+  <div class="vz-wait" id="vzWait"><b>Your answer appears here</b><ul><li>Whether you need a visa for a short stay, and for how many days</li><li>If you do, how to apply from the country you live in</li><li>The official source and the date we checked it</li></ul></div>
   <div class="vz-out" id="vzOut" hidden>
    <p class="vz-verdict" id="vzVerdict"></p>
    <div id="vzBody"></div>
@@ -157,6 +176,8 @@ def block(where):
    </div>
    <p class="vz-msg" id="vzMsg" aria-live="polite"></p>
    <div id="vzTips" hidden><p class="vz-small" style="color:#1b1f33;font-size:.9rem;">Want occasional Japan trip tips by email too? <button type="button" class="vz-btn" id="vzTipsYes" style="padding:6px 14px;font-size:14px;">Yes please</button></p></div>
+  </div>
+  <div class="vz-nx" id="vzNx" hidden>
    <div class="vz-next">
     <h4>Next for your trip</h4>
     <p class="vz-sep">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>
@@ -188,7 +209,7 @@ function show(fromUser){
     body+='<div class="vz-how"><strong>How to apply, living in '+esc(the(D.resn[r]))+':</strong> '+esc(D.route[r])+'</div>';
   }
   $('vzBody').innerHTML=body;$('vzIndia').hidden=!(!e&&r==='india');$('vzSrc').textContent='Source: '+D.src+'.';
-  out.hidden=false;$('vzMsg').textContent='';
+  out.hidden=false;$('vzNx').hidden=false;$('vzWait').hidden=true;$('vzMsg').textContent='';
   if(fromUser){ga('check',{nat:n,res:r,verdict:e?'exempt':'visa'});try{out.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}}
 }
 $('vzGo').addEventListener('click',function(){show(true);});

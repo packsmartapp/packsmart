@@ -202,6 +202,12 @@ HUB_CSS = """<style id="jp-hub-css">
 .jp-budget-cta{background:linear-gradient(135deg,#0f0f23,#1d2b5a);box-shadow:0 6px 18px rgba(15,15,35,.2)}.jp-plan-2{margin-top:10px}.jp-plan-cta b em{font-style:normal;opacity:.8;font-weight:700}
 .jp-plan-cta>span{font-size:1.5rem;grid-row:span 2}.jp-plan-cta b{font-size:1.02rem}.jp-plan-cta small{grid-column:2;font-size:.82rem;opacity:.92}.jp-plan-cta i{font-style:normal;font-size:1.3rem;grid-row:1/3;grid-column:3}
 .jp-esim-line{margin:14px 0 2.4rem;text-align:center;font-size:.9rem;color:#5a6378}.jp-esim-line a{color:#0a8f78;font-weight:700}
+.jp-more{margin:16px 0 0}.jp-more-h{margin:0 0 8px;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0a8f78}
+.jp-more-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.jp-more-t{min-width:0;display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #E1F2EE;border-radius:14px;padding:11px 12px;text-decoration:none;color:#0f0f23;box-shadow:0 3px 10px rgba(15,15,35,.04);transition:transform .15s,border-color .15s}
+.jp-more-t:hover{transform:translateY(-2px);border-color:#00C9A7}
+.jp-more-i{font-size:1.25rem;line-height:1}.jp-more-t small{font-size:.78rem;color:#5a6378;line-height:1.35}.jp-more-t b{font-size:.86rem;line-height:1.3;color:#0a8f78}
+@media (max-width:900px){.jp-more-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}.jp-more-t{flex:0 0 210px;scroll-snap-align:start}}
 .jp-words-more{display:block;margin:12px 0 0;text-align:center;font-size:.86rem;font-weight:800;color:#0a8f78;background:#E6FAF5;border-radius:12px;padding:10px;text-decoration:none}
 .jp-words-note{margin:8px 0 0;font-size:.7rem;color:#8a93a6;text-align:center}
 .jp-words-mail{position:sticky;bottom:-16px;z-index:2;margin:12px 0 0;background:linear-gradient(135deg,#E6FAF5,#E8F4FC);border:1.5px solid #BFEDE3;border-radius:14px;padding:12px;font-size:.88rem;color:#0f0f23;box-shadow:0 -10px 18px rgba(255,255,255,.95)}
@@ -875,6 +881,21 @@ def checked_on(key):  # the date the Pocket Guide's facts were last checked, rea
 # stand out; the old Step 2 to Plan My Trip is dropped from the hub). The sample figure is labelled as an example.
 BUDGET_CTA = _bud_html("hub_budget", ' data-board="budget_calc"')
 
+MORE = [   # icon, question, link text, url, data-board
+    ("🗓️", "Ten days or two weeks?", "Japan itinerary for 10 and 14 days, and the JR Pass sum", "/blog/japan-itinerary-10-14-days?src=hub_plan", "itin14"),
+    ("🏠", "Moving to Japan or staying a few months?", "Cost of living in Japan, from official figures", "/blog/cost-of-living-japan?src=hub_plan", "living"),
+    ("🙇", "First time in Japan?", "Japanese etiquette, and the rules that carry fines", "/blog/japan-etiquette?src=hub_plan", "etiquette"),
+    ("♨️", "First time in an onsen?", "How to bathe, tattoos, and the onsen towns we cover", "/blog/japan-onsen-guide?src=hub_plan", "onsen"),
+    ("🌸", "Coming for the cherry blossoms?", "When they bloom in 14 cities, and where to go in 2027", "/blog/japan-cherry-blossoms-2027?src=hub_plan", "sakura"),
+]
+
+
+def more_html():
+    return ('<div class="jp-more"><p class="jp-more-h">More to plan</p><div class="jp-more-row">' + "".join(
+        '<a class="jp-more-t" href="%s" data-board="%s"><span class="jp-more-i" aria-hidden="true">%s</span><small>%s</small><b>%s &rarr;</b></a>'
+        % (u, b, i, q, t) for i, q, t, u, b in MORE) + '</div></div>')
+
+
 def plan_html():
     out = []
     for slug in PLAN:
@@ -884,17 +905,9 @@ def plan_html():
                    '<span class="jp-plan-b"><b>%s</b><small>%s</small><i>%s &rarr;</i></span></a>' % (d["url"], d["img"], d["alt"], t, sub, d["read"]))
     return ('<section class="jp-sec" id="plan" aria-labelledby="jpPlanT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">旅の計画</span> · Plan</span><h2 id="jpPlanT">Plan your trip</h2>'
             '<p>Visas, seasons, budget, packing and a 7-day route.</p></div>' + BUDGET_CTA + '<div class="jp-plans">' + "".join(out) + '</div>'
-            # a longer trip (4 Dec 2026: the 10 and 14 day itinerary, w141), the same quiet line style; a fifth card would sit
-            # alone on its own row of the four-column grid
-            '<p class="jp-esim-line" style="margin-bottom:0">🗓️ Ten days or two weeks? <a href="/blog/japan-itinerary-10-14-days?src=hub_plan" data-board="itin14">Japan itinerary for 10 and 14 days, and the JR Pass sum &rarr;</a></p>'
-            # moving or staying long, not visiting (owner, 1 Dec 2026: the cost of living article, w108), one quiet line
-            '<p class="jp-esim-line" style="margin:8px 0 0">🏠 Moving to Japan or staying a few months? <a href="/blog/cost-of-living-japan?src=hub_plan" data-board="living">Cost of living in Japan, from official figures &rarr;</a></p>'
-            # first trip, manners (owner, 2 Dec 2026: the etiquette article, w115), the same quiet line style
-            '<p class="jp-esim-line" style="margin:8px 0 0">🙇 First time in Japan? <a href="/blog/japan-etiquette?src=hub_plan" data-board="etiquette">Japanese etiquette, and the rules that carry fines &rarr;</a></p>'
-            # onsen (5 Dec 2026, w147: the onsen hub), the same quiet line style
-            '<p class="jp-esim-line" style="margin:8px 0 0">♨️ First time in an onsen? <a href="/blog/japan-onsen-guide?src=hub_plan" data-board="onsen">How to bathe, tattoos, and the onsen towns we cover &rarr;</a></p>'
-            # cherry blossoms 2027 (w156, 5 Dec 2026): a quiet line after the onsen one
-            '<p class="jp-esim-line" style="margin-top:8px">🌸 Coming for the cherry blossoms? <a href="/blog/japan-cherry-blossoms-2027?src=hub_plan" data-board="sakura">When they bloom in 14 cities, and where to go in 2027 &rarr;</a></p>'
+            # "More to plan" (owner, 7 Dec 2026): the five quiet lines that grew under the Plan cards (w141, w108, w115, w147,
+            # w156) as one strip of small tiles, same links, src and data-board; a new one is a new MORE entry
+            + more_html() +
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}
@@ -1052,12 +1065,14 @@ def newyear_html():
     import datetime
     if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
         return ""
-    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><div><b>%s</b><p>%s%s <small>Source: %s.</small></p></div></li>'
+    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details open><summary><b>%s</b></summary><p>%s%s <small>Source: %s.</small></p></details></li>'
                     % (n[0], html.escape(n[1]), html.escape(n[2]), (" " + n[4]) if len(n) > 4 else "", html.escape(n[3])) for n in NEWYEAR)
     return ('<section class="jp-sec" id="newyear" aria-labelledby="jpNyT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">正月</span> · New Year</span>'
             '<h2 id="jpNyT">New Year in Japan 2026/27</h2>'
             '<p>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits. Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p></div>'
             '<ul class="jp-ny">' + items + '</ul>'
+            # on a phone the eight cards start as headlines; without script (or on a wider screen) they stay open
+            '<script>try{if(matchMedia("(max-width:640px)").matches)[].forEach.call(document.querySelectorAll(".jp-ny details"),function(d){d.open=false;});}catch(e){}</script>'
             '<p class="jp-esim-line">📞 Booking dinners or a ryokan by phone over New Year? <a href="/japan-budget?src=hub_newyear" data-board="budget_newyear">The trip cost calculator has a tip on eSIMs with a Japanese phone number &rarr;</a></p></section>')
 
 
@@ -1102,10 +1117,13 @@ def beyond_html():
 
 LOWER_CSS = """
 .jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
+@media (min-width:1500px){.jp-ny{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
+@media (min-width:641px){.jp-ny summary{pointer-events:none}}
+.jp-ny details{min-width:0;flex:1}.jp-ny summary{list-style:none;cursor:default;display:block}.jp-ny summary::-webkit-details-marker{display:none}
 .jp-ny li{display:flex;gap:12px;background:#fff;border:1px solid #E1F2EE;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
 .jp-ny-i{font-size:1.5rem;line-height:1}.jp-ny b{display:block;color:#0f0f23;margin-bottom:3px}.jp-ny p{margin:0;font-size:.92rem;line-height:1.5;color:#3d4659}
-.jp-ny-go{color:#0a8f78;font-weight:700;text-decoration:underline}.jp-ny small{display:block;color:#8a93a6;font-size:.78rem;margin-top:4px}
-@media (max-width:640px){.jp-ny{grid-template-columns:1fr}}
+.jp-ny-go{color:#0a8f78;font-weight:700;text-decoration:underline}.jp-ny small{color:#8a93a6;font-size:.76rem}
+@media (max-width:640px){.jp-ny{grid-template-columns:1fr;gap:8px}.jp-ny li{padding:11px 14px}.jp-ny b{margin:0}.jp-ny summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}.jp-ny summary:after{content:"+";font-weight:800;color:#0a8f78}.jp-ny details[open] summary:after{transform:rotate(45deg)}.jp-ny details[open] summary{margin-bottom:3px}}
 .jp-sec{margin:0 0 2.4rem}.jp-sec-h{text-align:center;margin:0 0 1.1rem}
 .jp-sec-h h2{font-family:var(--font-display);font-size:2.2rem;margin:0;line-height:1.1}.jp-sec-h p{color:#5a6378;margin:.35rem auto 0;max-width:620px}
 .jp-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
