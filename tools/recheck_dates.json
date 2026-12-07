@@ -46,8 +46,8 @@
     },
     {
       "due": "2027-01-06",
-      "what": "Hub: New Year section off, cherry blossom section on",
-      "where": "/japan (w73: NEWYEAR_UNTIL 2027-01-05, SAKURA_FROM 2027-01-06)",
+      "what": "Hub: New Year section off (the cherry blossom section moves up)",
+      "where": "/japan (w73: NEWYEAR_UNTIL 2027-01-05)",
       "how": "Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117)."
     },
     {

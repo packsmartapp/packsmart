@@ -1061,12 +1061,12 @@ NEWYEAR = [
 ]
 
 
-# Cherry blossoms 2027 (owner, 7 Dec 2026): a seasonal section in the New Year section's place, from SAKURA_FROM to
+# Cherry blossoms 2027 (owner, 7 Dec 2026): a seasonal section after New Year (owner: show it now), from SAKURA_FROM to
 # SAKURA_UNTIL (rebuild the hub on those days). Facts only from docs/research/cherry-blossom-sources.md (JMA, the Cabinet
 # Office, Hirosaki's tourism association, the Ministry of the Environment, the Japan Mint), named not linked (D59). The
 # tracker reads tools/sakura_2027.json, which tools/sakura_reports.py fills from JMA's live pages as 2027 dates come in.
 # PS_SAKURA_FROM=2000-01-01 shows it early (previews only).
-SAKURA_FROM = os.environ.get("PS_SAKURA_FROM", "2027-01-06")
+SAKURA_FROM = os.environ.get("PS_SAKURA_FROM", "2026-12-07")
 SAKURA_UNTIL = "2027-05-10"
 HANAMI_UNTIL = "2027-04-20"   # the hanami tours stop selling (w120)
 SAKURA_CARDS = [
