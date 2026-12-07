@@ -10,8 +10,9 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (8)
+## Next 30 days (9)
 
+- **15 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week.
 - **15 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
 - **31 Dec 2026**, Luggage storage label '30% off until 31 Dec' ends (pages with the luggage storage block (dated labels in the page code)). Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own).
 - **31 Dec 2026**, Tours partner's commission boost ends (any copy or placement chosen for the boost). Check nothing on the site still relies on it (CLAUDE.md, Facts that expire).
@@ -40,7 +41,7 @@ Nothing.
 - **18 Feb 2027**, Dated facts on /blog/tokyo-station-guide (/blog/tokyo-station-guide). Oldest 'checked' date 19 Nov 2026 (16 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /kyoto-pocket (/kyoto-pocket). Oldest 'checked' date 19 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /tokyo-pocket (/tokyo-pocket). Oldest 'checked' date 19 Nov 2026 (7 dated facts). Fix in the generator that owns the page.
-- **21 Feb 2027**, Dated facts on /blog/shinjuku-station-guide (/blog/shinjuku-station-guide). Oldest 'checked' date 22 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
+- **21 Feb 2027**, Dated facts on /blog/shinjuku-station-guide (/blog/shinjuku-station-guide). Oldest 'checked' date 22 Nov 2026 (3 dated facts). Fix in the generator that owns the page.
 - **21 Feb 2027**, Dated facts on /shinjuku-pocket (/shinjuku-pocket). Oldest 'checked' date 22 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
 - **22 Feb 2027**, Dated facts on /blog/ueno-station-guide (/blog/ueno-station-guide). Oldest 'checked' date 23 Nov 2026 (3 dated facts). Fix in the generator that owns the page.
 - **22 Feb 2027**, Dated facts on /ueno-pocket (/ueno-pocket). Oldest 'checked' date 23 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
@@ -182,7 +183,6 @@ Nothing.
 - **6 Mar 2027**, Dated facts on /blog/okinawa-guide (/blog/okinawa-guide). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/otaru-day-trip (/blog/otaru-day-trip). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/sapporo-snow-festival (/blog/sapporo-snow-festival). Oldest 'checked' date 5 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
-- **7 Mar 2027**, Re-read the official sources in docs/research/japan-visa-sources.md (docs/research/japan-visa-sources.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Re-read the official sources in docs/research/tokyo-budget-food-sources.md (docs/research/tokyo-budget-food-sources.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Dated facts on /blog/diwali-2026-international-trips-from-india (/blog/diwali-2026-international-trips-from-india). Oldest 'checked' date 6 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
@@ -190,6 +190,7 @@ Nothing.
 - **7 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide-from-india (/blog/singapore-travel-packing-guide-from-india). Oldest 'checked' date 6 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/visa-free-countries-indian-passport (/blog/visa-free-countries-indian-passport). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **8 Mar 2027**, Ginzan Onsen winter rules end 7 Mar 2027 (/blog/ginzan-onsen-winter (w145)). Update the warning box and transport section for spring from the association's pages.
+- **8 Mar 2027**, Re-read the official sources in docs/research/japan-visa-sources.md (docs/research/japan-visa-sources.md). Last read 7 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Cherry blossom 2027 reports start (/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027). From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117).
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.

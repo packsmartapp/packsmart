@@ -29,10 +29,9 @@ SLUG = "haneda-airport-guide"
 URL = "%s/blog/%s" % (SITE, SLUG)
 TODAY = "2026-11-18"
 
-TITLE = "Haneda Airport Guide 2026: Terminals, Arrival, SIM & Transport | PackSmart"
+TITLE = "Haneda Airport Guide 2026: Arrival, Transport & Offline Pocket Guide | PackSmart"
 H1 = "Haneda Airport Guide 2026: Terminals, Arrival Steps, SIM and Getting to Tokyo"
-DESC = ("Plain-English Haneda Airport (HND) guide: which terminal, steps after landing, SIM and eSIM, "
-        "trains, monorail and buses to Tokyo, plus prayer rooms, nursing rooms and help for older travellers.")
+DESC = ("Haneda Airport (HND) in plain English, plus an offline Pocket Guide for your phone: which terminal, arrival steps, SIM, trains, monorail and buses to Tokyo.")
 KEYWORDS = ("Haneda airport guide, Haneda airport terminals, Haneda airport arrival, Haneda to Tokyo, "
             "Haneda airport SIM card, Haneda airport eSIM, Haneda airport prayer room, Haneda airport facilities")
 

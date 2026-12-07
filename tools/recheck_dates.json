@@ -15,6 +15,12 @@
       "how": "Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110)."
     },
     {
+      "due": "2026-12-15",
+      "what": "First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association)",
+      "where": "/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md",
+      "how": "D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week."
+    },
+    {
       "due": "2026-12-31",
       "what": "Luggage storage label '30% off until 31 Dec' ends",
       "where": "pages with the luggage storage block (dated labels in the page code)",

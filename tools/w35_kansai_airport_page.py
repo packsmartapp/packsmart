@@ -29,10 +29,9 @@ SLUG = "kansai-airport-guide"
 URL = "%s/blog/%s" % (SITE, SLUG)
 TODAY = "2026-11-18"
 
-TITLE = "Kansai Airport (KIX) Guide 2026: Arrival, SIM & Trains to Osaka and Kyoto | PackSmart"
+TITLE = "Kansai Airport (KIX) Guide 2026: Trains to Osaka, Kyoto & Offline Pocket Guide | PackSmart"
 H1 = "Kansai Airport (KIX) Guide 2026: Arrival Steps, SIM and Getting to Osaka and Kyoto"
-DESC = ("Plain-English Kansai Airport (KIX) guide: which terminal, steps after landing, SIM and eSIM, "
-        "Haruka, Nankai and bus to Osaka and Kyoto, luggage delivery, plus prayer rooms, showers and help for older travellers.")
+DESC = ("Kansai Airport (KIX) in plain English, plus an offline Pocket Guide for your phone: arrival steps, SIM, Haruka, Nankai and buses to Osaka and Kyoto, luggage.")
 KEYWORDS = ("Kansai airport guide, KIX airport guide, Kansai airport arrival, Kansai airport to Osaka, Kansai airport to Kyoto, "
             "Haruka express, Kansai airport SIM card, Kansai airport eSIM, Kansai airport prayer room, Kansai airport luggage delivery")
 def die(msg):

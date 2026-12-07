@@ -47,10 +47,9 @@ URL = "%s/blog/%s" % (SITE, SLUG)
 TODAY = "2026-11-24"
 READ_MIN = 10   # placeholder only: w69 sets the real read time from the words on the page
 
-TITLE = "New Chitose Airport (CTS) Guide 2026: Terminals, Trains & Buses to Sapporo | PackSmart Blog"
+TITLE = "New Chitose Airport (CTS) Guide 2026: Trains to Sapporo & Offline Pocket Guide | PackSmart Blog"
 H1 = "New Chitose Airport (CTS) Guide 2026: Terminals, Trains and Buses to Sapporo, and Winter Tips"
-DESC = ("Plain-English New Chitose Airport guide: which terminal, the 2F walkway, "
-        "the train and buses to Sapporo, ski buses, money, lockers and winter tips.")
+DESC = ("New Chitose Airport in plain English, plus an offline Pocket Guide for your phone: which terminal, the train and buses to Sapporo, ski buses, winter tips.")
 KEYWORDS = ("New Chitose Airport guide, New Chitose Airport to Sapporo, CTS airport, Rapid Airport train, New Chitose airport bus, "
             "New Chitose international terminal, New Chitose domestic terminal, New Chitose Airport lockers, Niseko ski bus, Sapporo airport")
 

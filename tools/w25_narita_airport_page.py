@@ -28,10 +28,9 @@ SLUG = "narita-airport-guide"
 URL = "%s/blog/%s" % (SITE, SLUG)
 TODAY = "2026-11-16"
 
-TITLE = "Narita Airport Guide 2026: Terminals, Arrival, SIM & Transport | PackSmart"
+TITLE = "Narita Airport Guide 2026: Arrival, Transport & Offline Pocket Guide | PackSmart"
 H1 = "Narita Airport Guide 2026: Terminals, Arrival Steps, SIM and Getting to Tokyo"
-DESC = ("Plain-English Narita Airport (NRT) guide: which terminal, steps after landing, SIM and eSIM, "
-        "trains and buses to Tokyo, plus prayer rooms, baby rooms and quiet rooms.")
+DESC = ("Narita Airport (NRT) in plain English, plus an offline Pocket Guide for your phone: which terminal, arrival steps, SIM, trains and buses to Tokyo, prayer rooms.")
 KEYWORDS = ("Narita airport guide, Narita airport terminals, Narita airport arrival, Narita to Tokyo, "
             "Narita airport SIM card, Narita airport eSIM, Narita airport prayer room, Narita airport facilities")
 
