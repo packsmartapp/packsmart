@@ -3,7 +3,7 @@
 // A reader replies to any email we sent (chat, words, budget, checklist, winter list, Pocket Guide, visa check). Those
 // emails say Reply-To: packy@packsmartapp.com (PACKY_REPLY_TO). packy@ is an alias of the hello@ mailbox (the Hostinger
 // plan has one mailbox; owner, 6 Dec 2026), so replies land in hello@'s inbox. A scheduled GitHub Action
-// (.github/workflows/packy-inbox.yml) calls this function every 15 minutes with INBOUND_SECRET; it logs in to hello@ over
+// Vercel's cron (vercel.json, every 10 minutes, CRON_SECRET) or .github/workflows/packy-inbox.yml (INBOUND_SECRET) calls this function; it logs in to hello@ over
 // IMAP with the same login the site already sends with (EMAIL_USER / EMAIL_PASSWORD), looks ONLY at mail addressed to
 // packy@ (everything else in hello@ is never opened, flagged or moved), and, for each reply:
 //   - skips automatic mail (out of office, bounces, lists), with no answer;
@@ -312,9 +312,12 @@ export default async function handler(req, res) {
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   const qs = req.query || {};
 
-  // 1. the scheduled check (GitHub Action)
-  if (req.method === 'POST' && req.headers['x-inbound-secret'] !== undefined) {
-    if (!SECRET || req.headers['x-inbound-secret'] !== SECRET) return res.status(403).json({ ok: false });
+  // 1. the scheduled check: Vercel's cron every 10 minutes (Pro, since 7 Dec 2026; a GET with "Authorization: Bearer
+  //    CRON_SECRET") or the GitHub Action (POST with x-inbound-secret)
+  const CRON = process.env.CRON_SECRET;
+  const cron = req.method === 'GET' && req.headers.authorization !== undefined && !qs.d;
+  if (cron || (req.method === 'POST' && req.headers['x-inbound-secret'] !== undefined)) {
+    if (cron ? !CRON || req.headers.authorization !== 'Bearer ' + CRON : !SECRET || req.headers['x-inbound-secret'] !== SECRET) return res.status(403).json({ ok: false });
     if (!configured) return res.status(200).json({ ok: true, handled: 0, note: 'not set up yet' });
     try { const n = await poll(SITE); return res.status(200).json({ ok: true, handled: n }); }
     catch (e) { log({ step: 'poll_error', err: String(e && e.message).slice(0, 160) }); return res.status(500).json({ ok: false }); }
