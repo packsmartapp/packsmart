@@ -1413,7 +1413,8 @@ function state(c){var k=c[1],g=ppl0();
  if(k.indexOf('a:')===0){var ak=k.slice(2),have=kindsOf(arr.value),on2=KIND===ak;if(!have[ak])return {n:0,radio:1,off:1,label:'Not at this airport',pr:null};
   var pr2=ak==='private'?pickCost():airCost(ak);return {n:on2?1:0,radio:1,label:ak==='private'?(pr2?'Both ways, about':'Both ways'):'Both ways, group',pr:pr2,note:ak==='private'&&!pr2?'not priced for this airport yet':''};}
  return {n:0};}
-function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0],g=ppl0();if(cur[0]!==TAB)TAB=cur[0];if((TAB==='stays'||TAB==='food')&&!INSUI){INSUI=1;try{styleUI();}finally{INSUI=0;}}
+function items(){var cur=TABS.filter(function(t){return t[0]===TAB;})[0]||TABS[0],g=ppl0();if(cur[0]!==TAB)TAB=cur[0];var exs=document.getElementById('examples');if(exs)exs.hidden=TAB!==TABS[0][0];   /* example trips only on the first step (B120) */
+if((TAB==='stays'||TAB==='food')&&!INSUI){INSUI=1;try{styleUI();}finally{INSUI=0;}}
  $('mtabs').innerHTML=TABS.map(function(t){var v=tabSum(t[0]);return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===TAB)+'">'+ico(TICO[t[0]],'ti')+t[2]+(v?' <i class="tp">'+v+'</i>':'')+'</button>';}).join('');
  stepUI();trayH();
  $('memo').innerHTML=ico(TICO[cur[0]],'hi');$('mtitle').textContent=cur[4]||cur[2];$('msub').textContent=cur[3]+' Prices are for your group.';
