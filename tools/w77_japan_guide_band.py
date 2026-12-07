@@ -104,7 +104,7 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "city": ("観光", "City guide", "Plan your trip", "/japan#plan"),
         "trip": ("旅の準備", "Travel guide", "Plan your trip", "/japan#plan"),
         "itinerary": ("旅程", "Itinerary", "Plan your trip", "/japan#plan"),
-        "beyond": ("西へ", "Route guide", "Beyond the Golden Route", "/japan#beyond"),
+        "beyond": ("西へ", "Route guide", "Beyond the Golden Route", "/japan?g=west#places"),
         "living": ("暮らし", "Living in Japan", "Plan your trip", "/japan#plan"),
         "central": ("中部", "Destination guide", "Central Japan", "/japan#stations"),
         "tohoku": ("東北", "Destination guide", "Tohoku", "/japan#stations"),
@@ -112,7 +112,7 @@ KIND = {"station": ("駅", "Station guide", "Stations", "/japan#stations"),
         "hokkaido": ("北海道", "Event guide", "Hokkaido", "/japan#stations"),
         "hokkaido-day": ("北海道", "Destination guide", "Hokkaido", "/japan#stations"),   # 5 Dec 2026 (w159): Otaru
         "kansai": ("関西", "Destination guide", "Kansai", "/japan#stations"),
-        "okinawa": ("沖縄", "Destination guide", "Beyond the Golden Route", "/japan#beyond")}   # 5 Dec 2026 (w161): Okinawa   # 5 Dec 2026 (w145): Ginzan Onsen, its card on the hub after the Snow Monkey Park
+        "okinawa": ("沖縄", "Destination guide", "Beyond the Golden Route", "/japan?g=west#places")}   # 5 Dec 2026 (w161): Okinawa   # 5 Dec 2026 (w145): Ginzan Onsen, its card on the hub after the Snow Monkey Park
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 OLD_TINT = "linear-gradient(rgba(15,15,35,0.62), rgba(26,26,62,0.72))"
 OLD_TINTS = (OLD_TINT, "linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7))",
@@ -398,8 +398,19 @@ HUBP = ('<!-- jg-hubp --><a class="jg-hubp" href="/japan?src=jp_top" '
         '<span class="jg-hubp-a" aria-hidden="true">→</span></a><!-- /jg-hubp -->')
 
 
-def band(ja, en, kind, checked):
+# The hub's "Day trips and places" browser (w73, 7 Dec 2026): an article shown there gets its area in the breadcrumb,
+# linking to /japan?g=<area>#places, so the reader comes back to the same area (owner: "the user should be able to come
+# back to the HUB page easily"). Read from the built hub (data-g and data-slug on each tile), so w73 is the one source.
+PLACE_AREA = {sl: g.split()[0] for g, sl in re.findall(r'<article class="jp-pl[^"]*" data-g="([a-z ]+)" data-slug="([a-z0-9-]+)"', _hub)}
+PLACE_LABEL = {g: l for g, l in re.findall(r'<button type="button" class="jp-pl-chip" data-g="([a-z]+)" aria-pressed="false">([^<]+?) <small>', _hub)}
+if len(PLACE_AREA) < 25 or not all(g in PLACE_LABEL for g in PLACE_AREA.values()):
+    sys.exit("w77: the hub's Day trips and places tiles were not found; run w73 first")
+
+
+def band(ja, en, kind, checked, slug=""):
     k, label, sec, href = KIND[kind]
+    if slug in PLACE_AREA:
+        sec, href = PLACE_LABEL[PLACE_AREA[slug]], "/japan?g=%s#places" % PLACE_AREA[slug]
     stamp = ('<span class="jp-namesign-st" title="Checked against official sources">確認<br>%s</span>'
              % checked.strftime("%-d %b %Y").upper().replace(" 20", "<br>20", 1)) if checked else ""
     return ('<!-- jp-band -->\n<div class="jp-band"><div class="jp-band-in">'
@@ -437,7 +448,7 @@ for slug, (ja, en, kind) in GUIDES.items():
     if (not checked and slug not in OPTIONAL_STAMP) or not hero:
         problems.append(slug + (" (no checked date)" if not checked else " (no hero)"))
         continue
-    new = new[:hero.end()] + band(ja, en, kind, checked) + new[hero.end():]
+    new = new[:hero.end()] + band(ja, en, kind, checked, slug) + new[hero.end():]
     hero_old = new[hero.start():hero.end()]
     old_tint = next((t for t in OLD_TINTS if t in hero_old), None)
     if old_tint:

@@ -269,12 +269,6 @@ head = head + HUB_CSS
 
 # ---- nav (as on Travel Essentials) and the Pocket Guide block
 nav = te[te.index("</head>"):te.index('<div class="page-wrapper">')]
-pm = re.search(r'<section class="pocket-hub" id="pocket-hub".*?</section>', te, re.S)
-if not pm:
-    die("Pocket Guide block not found on Travel Essentials")
-pocket = pm.group(0).replace("?src=hub\"", "?src=hub_japan\"")
-if "?src=hub_japan" not in pocket:
-    die("Pocket Guide links not retagged")
 foot = te[te.index('<footer class="footer">'):]
 
 plan_cards = "\n".join(card(blog, s, "blog.html") for s in PLAN)
@@ -292,18 +286,13 @@ def links(title, lead, items):
         title, lead, "".join('<li><a href="%s"><span aria-hidden="true">%s</span><span>%s<small>%s</small></span></a></li>' % i for i in items)))
 
 
-HOKKAIDO = links("Hokkaido this winter", "Snow, ski buses and day trips from Sapporo.", [
-    ("/blog/sapporo-snow-festival", "&#10052;&#65039;", "Sapporo Snow Festival 2027", "4 to 11 February 2027: the sites, the hours and what to wear"),
-    ("/blog/new-chitose-airport-guide#ski", "&#9975;&#65039;", "Ski buses from the airport", "Niseko ski bus times and how to book"),
-    ("/blog/sapporo-station-guide#day-trips", "&#127956;&#65039;", "Day trips from Sapporo by train", "Otaru, Noboribetsu, Asahikawa, Biei and Furano"),
-    ("/blog/sapporo-station-guide#hotels", "&#127976;", "Staying by Sapporo Station", "Hotels at or near the station"),
-])
-SEASONS = links("By season", "When you go changes what you pack and what you book.", [
-    ("/blog/japan-travel-packing-guide#best-time", "&#128197;", "Best time to visit Japan", "Season by season"),
-    ("/blog/ueno-station-guide#park", "&#127800;", "Cherry blossoms at Ueno Park", "One of Tokyo's best-known spots, next to the station"),
-    ("/blog/japan-travel-packing-guide#packing-by-season", "&#129523;", "What to pack by season", "Winter layers to summer heat"),
-    ("/blog/japan-travel-packing-guide#jr-pass", "&#128645;", "Is a JR Pass worth it?", "How to decide"),
-])
+# "Hokkaido this winter" moved into the Hokkaido area of "Day trips and places", "By season" into one line under Plan
+# (owner, 7 Dec 2026)
+SEASONS = [("/blog/japan-travel-packing-guide#best-time", "Best time to visit Japan"),
+           ("/blog/japan-travel-packing-guide#packing-by-season", "What to pack by season"),
+           ("/blog/japan-travel-packing-guide#jr-pass", "Is a JR Pass worth it?"),
+           ("/blog/ueno-station-guide#park", "Cherry blossoms at Ueno Park")]
+SEASONS_HTML = '<p class="jp-seas"><b>By season:</b> ' + " · ".join('<a href="%s">%s</a>' % i for i in SEASONS) + '</p>'
 
 # ---- "Going somewhere else?" row: every other country on /blog, plus the regions without a country bar
 _ctys = re.findall(r'<button type="button" class="cty-btn" data-country="([a-z-]+)" data-reg="([A-Za-z ]+)">([^<]+)</button>', blog)
@@ -771,7 +760,7 @@ function packy(q){if(window.Packy){if(q)window.Packy.ask(q);else window.Packy.op
 var hl=document.getElementById('jpHello');if(hl)hl.addEventListener('click',function(){track('hero_packy');var i=document.getElementById('askQ');if(i){i.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});i.focus({preventScroll:true});}else packy('');});
 // one listener for the whole page, so the station tickets further down (built after this script) work too
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.jp-pass-ask,[data-pass]');if(!t)return;if(t.classList.contains('jp-pass-ask')){var q=t.getAttribute('data-q');track(t.closest('.jp-tk')?'ticket_packy':'pass_packy',q);packy(q);}else track(t.closest('.jp-tk')?'ticket_tap':'pass_tap',t.getAttribute('data-pass'));});
-[].forEach.call(document.querySelectorAll('[data-board]'),function(a){a.addEventListener('click',function(){track('board_tap',a.getAttribute('data-board'));});});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-board]');if(a)track('board_tap',a.getAttribute('data-board'));});
 })();
 </script>"""
 HERO_JS = HERO_JS.replace("%%WORDS%%", _words()).replace("%%LESSONS%%", _lessons())
@@ -907,34 +896,31 @@ def plan_html():
             '<p>Visas, seasons, budget, packing and a 7-day route.</p></div>' + BUDGET_CTA + '<div class="jp-plans">' + "".join(out) + '</div>'
             # "More to plan" (owner, 7 Dec 2026): the five quiet lines that grew under the Plan cards (w141, w108, w115, w147,
             # w156) as one strip of small tiles, same links, src and data-board; a new one is a new MORE entry
-            + more_html() +
+            + more_html() + SEASONS_HTML +
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}
 def stations_html():
+    """The 12 station Pocket Guides as compact tiles (owner, 7 Dec 2026: the hub had grown long; the day trips that
+    sat under each station card moved to the "Day trips and places" browser). Hiroshima and Hakata are here too.
+    Same links, ?src=hub_japan and data-pass as the old tickets, so GA4 ticket_tap and ticket_packy are unchanged."""
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
     out = []
     for slug in STATIONS:
         key = slug.replace("-station-guide", "")
-        if key in BEYOND_ST:   # shown under Beyond the Golden Route instead
-            continue
         g = pk[key]
         short = g["name"].replace(" Station", "").replace(" and Umeda", "")
-        out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">乗車券</span> · Station ticket</span></div>'
-                   '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">In %s</div>'
-                   '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="What should I know about %s?">💬 Ask Packy about %s</button>'
-                   '<a class="jp-pass-read" href="/blog/%s">Full %s guide&nbsp;&rarr;</a></div>'
-                   '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
-                   '<div class="jp-pass-stub"><small><span lang="ja">改札</span> · GATE</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
-                   % (KANJI[key], g["name"], g["stop"], g["blurb"], g["name"], short, slug, short, stamp_of(key), key, key, g["name"]))
-        for ex in STATION_EXTRAS.get(slug, []):
-            if not os.path.isfile(os.path.join(ROOT, "public", "blog", ex[3] + ".html")):
-                die("Stations: article missing: " + ex[3])
-            out.append(article_card(*ex, src="hub_stations"))
+        out.append('<article class="jp-st jp-tk"><span class="jp-st-k" lang="ja">%s</span>'
+                   '<a class="jp-st-n" href="/blog/%s">%s</a><div class="jp-st-mid"><small class="jp-st-in">In %s</small>'
+                   '<span class="jp-st-chk" title="Facts checked against official sources"><span lang="ja">確認</span> %s</span></div><p class="jp-st-l">%s</p>'
+                   '<div class="jp-st-a"><a class="jp-st-save" href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save<span class="jp-st-sv"> to my phone</span></a>'
+                   '<button type="button" class="jp-pass-ask" data-q="What should I know about %s?" aria-label="Ask Packy about %s">💬 Ask</button></div></article>'
+                   % (KANJI[key], slug, g["name"], g["stop"], stamp_of(key).replace("<br>", " "), g["blurb"], key, key, g["name"], g["name"], short))
     return ('<section class="jp-sec" id="stations" aria-labelledby="jpStT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">駅</span> · Stations</span>'
             '<h2 id="jpStT">Find your way in the big stations</h2>'
             + STEPS_ST + '</div>'
-            '<div class="jp-passes jp-tks">' + "".join(out) + '</div></section>')
+            '<div class="jp-sts">' + "".join(out) + '</div>'
+            '<p class="jp-st-note">Each one is a Pocket Guide: exits, lockers, ATMs, platforms and first and last trains. Works offline, no app. Tap a name for the full guide.</p></section>')
 
 # Beyond the Golden Route (owner, 30 Nov 2026): places past Tokyo, Kyoto and Osaka, going west. Miyajima first (the first
 # guide built from the Keyword Planner research); later the same day (owner) Hiroshima and Hakata moved here from the
@@ -1201,55 +1187,111 @@ def newyear_html():
     import datetime
     if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
         return ""
-    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details open><summary><b>%s</b></summary><p>%s%s <small>Source: %s.</small></p></details></li>'
+    items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details><summary><b>%s</b></summary><p>%s%s <small>Source: %s.</small></p></details></li>'
                     % (n[0], html.escape(n[1]), html.escape(n[2]), (" " + n[4]) if len(n) > 4 else "", html.escape(n[3])) for n in NEWYEAR)
     return ('<section class="jp-sec" id="newyear" aria-labelledby="jpNyT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">正月</span> · New Year</span>'
             '<h2 id="jpNyT">New Year in Japan 2026/27</h2>'
             '<p>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits. Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p></div>'
-            '<ul class="jp-ny">' + items + '</ul>'
-            # on a phone the eight cards start as headlines; without script (or on a wider screen) they stay open
-            '<script>try{if(matchMedia("(max-width:640px)").matches)[].forEach.call(document.querySelectorAll(".jp-ny details"),function(d){d.open=false;});}catch(e){}</script>'
+            # the eight cards as headlines on every screen (owner, 7 Dec 2026: the hub had grown long); tap one to open it
+            '<ul class="jp-ny jp-ny-c">' + items + '</ul>'
             '<p class="jp-esim-line">📞 Booking dinners or a ryokan by phone over New Year? <a href="/japan-budget?src=hub_newyear" data-board="budget_newyear">The trip cost calculator has a tip on eSIMs with a Japanese phone number &rarr;</a></p></section>')
 
 
-def article_card(key, kanji, near, slug, guide, q, src="hub_beyond"):
-    """A ticket card for an article without a Pocket Guide (the stub links to the article)."""
-    g = ARTICLE_CARDS[key]
-    return ('<article class="jp-pass jp-tk%s"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">%s</span></div>'
-                       '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
-                       '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button></div>'
-                       '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
-                       '<div class="jp-pass-stub"><small><span lang="ja">%s</small><a href="/blog/%s?src=%s" data-pass="%s" aria-label="Read the %s guide">📖 Read the guide</a><span class="jp-stub-note">%s</span></div></article>'
-                       % (" jp-long" if len(kanji) > 4 else "", g["top"], kanji, g["name"], near, g["blurb"], q, g["ask"], g["checked"], g["stub"], slug, src, key, guide, g["note"]))
+# "Day trips and places" (owner, 7 Dec 2026): the article cards that sat under the station tickets and the "Beyond the
+# Golden Route" cards, as small tiles in one browser with an area chip row. The chosen area is kept in the address
+# (?g=kansai#places), so the browser's Back button from an article returns to the same area, and w77 points each
+# article's breadcrumb to its own area. Every link keeps its old ?src= (hub_stations or hub_beyond) and data-pass.
+PLACE_GROUPS = [("tokyo", "Around Tokyo"), ("kansai", "Kyoto, Osaka &amp; Kansai"), ("central", "Alps &amp; snow country"),
+                ("hokkaido", "Hokkaido"), ("west", "Hiroshima, Kyushu &amp; Okinawa"), ("onsen", "♨️ Onsen towns")]
+PLACES = [("asakusa", "tokyo"), ("goldengai", "tokyo"), ("kamakura", "tokyo"), ("nikko", "tokyo"), ("fuji", "tokyo"),
+          ("hakone", "tokyo"), ("kusatsu", "tokyo onsen"),
+          ("nara", "kansai"), ("inari", "kansai"), ("himeji", "kansai"), ("kinosaki", "kansai onsen"), ("arima", "kansai onsen"),
+          ("shirakawago", "central"), ("matsumoto", "central"), ("kamikochi", "central"), ("alpine", "central"), ("hakuba", "central"),
+          ("monkey", "central"), ("ginzan", "central onsen"), ("dinosaur", "central"),
+          ("snowfes", "hokkaido"), ("otaru", "hokkaido"), ("hakodate", "hokkaido"),
+          ("peace", "west"), ("miyajima", "west"), ("yatai", "west"), ("dazaifu", "west"), ("kumamoto", "west"),
+          ("nagasaki", "west"), ("beppu", "west onsen"), ("okinawa", "west")]
+PLACE_DEFAULT = "tokyo"
+PLACE_MORE = {   # one line of links under an area (no tile of their own)
+    "hokkaido": '🏔️ Also: <a href="/blog/new-chitose-airport-guide#ski">Ski buses from the airport</a> · <a href="/blog/sapporo-station-guide#day-trips">Day trips from Sapporo by train</a> · <a href="/blog/sapporo-station-guide#hotels">Staying by Sapporo Station</a>',
+    "west": '🧾 Heading southwest? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a>',
+    "onsen": '♨️ New to onsen? <a href="/blog/japan-onsen-guide?src=hub_places" data-board="onsen_places">How to bathe, tattoos, and every onsen town we cover &rarr;</a>',
+}
+PLACES_JS = r"""<script>(function(){var sec=document.getElementById('places');if(!sec)return;
+var chips=sec.querySelectorAll('.jp-pl-chip'),items=sec.querySelectorAll('.jp-pl-it');
+function show(g,user){var ok=false;[].forEach.call(chips,function(c){var on=c.getAttribute('data-g')===g;c.setAttribute('aria-pressed',on?'true':'false');if(on)ok=true;});
+ if(!ok)return false;
+ [].forEach.call(items,function(t){t.hidden=g!=='all'&&(' '+t.getAttribute('data-g')+' ').indexOf(' '+g+' ')<0;});
+ if(user){try{var u=new URL(location.href);u.searchParams.set('g',g);u.hash='places';history.replaceState(history.state,'',u.toString());}catch(e){}
+  try{if(window.gtag)gtag('event','hub_japan',{event_category:'engagement',status:'places_area',item:g,page_path:location.pathname});}catch(e){}}
+ return true;}
+[].forEach.call(chips,function(c){c.addEventListener('click',function(){show(c.getAttribute('data-g'),true);});});
+var g=null;try{g=new URLSearchParams(location.search).get('g');}catch(e){}
+if(location.hash==='#beyond')g='west';
+if(!g||!show(g,false))show('%%DEF%%',false);
+})();</script>"""
 
 
-def beyond_html():
+def places_html():
     pk = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
+    src = {}
+    for lst in STATION_EXTRAS.values():
+        for ex in lst:
+            src[ex[0]] = ("hub_stations",) + ex
+    for b in BEYOND:
+        if b[0] != "station":
+            src[b[1]] = ("hub_beyond",) + b[1:]
+    if set(src) != {k for k, _ in PLACES} or len(PLACES) != len(src):
+        die("Places: PLACES and the cards differ: %s" % sorted(set(src) ^ {k for k, _ in PLACES}))
+    gkeys = {k for k, _ in PLACE_GROUPS}
     out = []
-    for kind, key, kanji, near, slug, guide, q in BEYOND:
+    for key, groups in PLACES:
+        if not set(groups.split()) <= gkeys:
+            die("Places: unknown area for " + key)
+        sc, _, kanji, near, slug, guide, q = src[key]
         if not os.path.isfile(os.path.join(ROOT, "public", "blog", slug + ".html")):
-            die("Beyond: article missing: " + slug)
-        if kind in ("onsen", "article"):
-            out.append(article_card(key, kanji, near, slug, guide, q))
-            continue
-        g = pk[key]
-        if kind == "station":
-            top, stub, serves, short = "乗車券</span> · Station ticket", "改札</span> · GATE", "In " + g["stop"], g["name"].replace(" Station", "")
-            label = short
+            die("Places: article missing: " + slug)
+        if key == "miyajima":   # the ferry guide: the article, and its own Pocket Guide
+            g = pk[key]
+            name, blurb, chk = g["name"], g["blurb"], stamp_of(key).replace("<br>", " ")
+            link = '<a class="jp-pl-n" href="/blog/%s">%s</a>' % (slug, name)
+            save = ('<a class="jp-pl-save" href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save</a>'
+                    % (key, key, name))
+            ask = "Miyajima"
         else:
-            top, stub, serves, label = "乗船券</span> · Ferry ticket", "桟橋</span> · PIER", near, g["name"]
-        out.append('<article class="jp-pass jp-tk"><div class="jp-pass-main"><div class="jp-pass-top"><span><span lang="ja">%s</span></div>'
-                   '<div class="jp-pass-code" lang="ja">%s</div><div class="jp-pass-name">%s</div><div class="jp-pass-serves">%s</div>'
-                   '<p class="jp-pass-line">%s</p><button type="button" class="jp-pass-ask" data-q="%s">💬 Ask Packy about %s</button>'
-                   '<a class="jp-pass-read" href="/blog/%s">Full %s guide&nbsp;&rarr;</a></div>'
-                   '<span class="jp-stamp" title="Facts checked against official sources">確認<br>%s</span>'
-                   '<div class="jp-pass-stub"><small><span lang="ja">%s</small><a href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">📲 Save to my phone</a><span class="jp-stub-note">Works offline<br>No app</span></div></article>'
-                   % (top, kanji, g["name"], serves, g["blurb"], q, label, slug, guide, stamp_of(key), stub, key, key, g["name"]))
-    return ('<section class="jp-sec" id="beyond" aria-labelledby="jpByT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">西へ</span> · Further west</span>'
-            '<h2 id="jpByT">Beyond the Golden Route</h2>'
-            '<p>Past Tokyo, Kyoto and Osaka, going west: Hiroshima and its Peace Park, Miyajima, Fukuoka and its yatai, Dazaifu, Kumamoto, Nagasaki and Beppu, with the same offline Pocket Guides; and Okinawa, a flight away in the far south.</p></div>'
-            '<div class="jp-passes jp-tks">' + "".join(out) + '</div>'
-            '<p class="jp-esim-line">🧾 Heading southwest? <a href="/japan-budget?src=hub_beyond" data-board="budget_beyond">Add Fukuoka nights or a Miyajima, Nagasaki or Beppu day trip to your trip cost &rarr;</a></p></section>')
+            a = ARTICLE_CARDS[key]
+            name, blurb, chk, ask = a["name"], a["blurb"], a["checked"].replace("<br>", " "), a["ask"]
+            link = '<a class="jp-pl-n" href="/blog/%s?src=%s" data-pass="%s">%s</a>' % (slug, sc, key, name)
+            save = ""
+        out.append('<article class="jp-pl jp-tk jp-pl-it" data-g="%s" data-slug="%s"><span class="jp-pl-k" lang="ja">%s</span>%s'
+                   '<small class="jp-pl-near">%s</small><p class="jp-pl-b">%s</p>'
+                   '<div class="jp-pl-a"><span class="jp-pl-chk" title="Facts checked against official sources"><span lang="ja">確認</span> %s</span>%s'
+                   '<button type="button" class="jp-pass-ask" data-q="%s" aria-label="Ask Packy about %s">💬 Ask</button></div></article>'
+                   % (groups, slug, kanji, link, near, blurb, chk, save, q, ask))
+    more = "".join('<p class="jp-pl-more jp-pl-it" data-g="%s">%s</p>' % (g, PLACE_MORE[g]) for g, _ in PLACE_GROUPS if g in PLACE_MORE)
+    count = {g: sum(1 for _, gs in PLACES if g in gs.split()) for g, _ in PLACE_GROUPS}
+    chips = "".join('<button type="button" class="jp-pl-chip" data-g="%s" aria-pressed="false">%s <small>%d</small></button>' % (g, l, count[g])
+                    for g, l in PLACE_GROUPS)
+    chips += '<button type="button" class="jp-pl-chip" data-g="all" aria-pressed="false">All <small>%d</small></button>' % len(PLACES)
+    return ('<section class="jp-sec" id="places" aria-labelledby="jpPlT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">行き先</span> · Places</span>'
+            '<h2 id="jpPlT">Day trips and places</h2>'
+            '<p>Day trips, onsen towns, festivals, and Japan beyond Tokyo, Kyoto and Osaka. Pick an area.</p></div>'
+            '<span id="beyond" class="jp-pl-anchor"></span>'
+            '<div class="jp-pl-chips" role="group" aria-label="Areas">' + chips + '</div>'
+            '<div class="jp-pls">' + "".join(out) + '</div>' + more +
+            '<p class="jp-pl-foot"><a class="jp-pl-top" href="#jpHeroT">&uarr; Back to the top of the Japan hub</a></p></section>'
+            + PLACES_JS.replace("%%DEF%%", PLACE_DEFAULT))
+
+
+def pocket_band():
+    """The Pocket Guides as one slim band (owner, 7 Dec 2026), in place of the large block copied from Travel
+    Essentials. Keeps id="pocket-hub" (emails and other pages link to /japan#pocket-hub) and the ?src=hub_japan links."""
+    gs = json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]
+    icons = "".join('<a class="jp-pk-i" href="/%s-pocket?src=hub_japan"><img src="/images/%s" alt="" width="44" height="44" loading="lazy"><span>%s</span></a>'
+                    % (g["key"], g["icon"], {"new-chitose": "Chitose", "osaka": "Osaka"}.get(g["key"], g["name"].replace(" Airport", "").replace(" Station", ""))) for g in gs)
+    return ('<section class="jp-pk" id="pocket-hub" aria-labelledby="jpPkT"><div class="jp-pk-t"><span class="jp-kick"><span lang="ja">ポケット</span> · Pocket Guides</span>'
+            '<h2 id="jpPkT">%d Pocket Guides for Japan</h2><p>One airport, station or ferry each, in big print. Add one to your Home Screen and it works offline, with no app and no sign-up.</p>'
+            '<a class="jp-pk-all" href="/pocket-guides">How to save one, and all %d &rarr;</a></div><div class="jp-pk-row">%s</div></section>' % (len(gs), len(gs), icons))
 
 LOWER_CSS = """
 .jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
@@ -1312,7 +1354,60 @@ LOWER_CSS += """
 @media (min-width:1500px){.jp-tks{grid-template-columns:repeat(3,1fr)}}
 .jp-tk.jp-long .jp-pass-code{font-size:1.8rem;letter-spacing:.04em;padding-right:64px}
 @media (max-width:600px){.jp-tk.jp-long .jp-pass-code{font-size:1.25rem;letter-spacing:0;padding-right:60px}}
-@media (min-width:761px) and (max-width:1499px){#beyond .jp-passes>article:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
+/* stations as compact tiles (7 Dec 2026) */
+.jp-sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.jp-st{display:flex;flex-direction:column;min-width:0;border:1px solid #CDEFE6;border-radius:16px;padding:12px 14px;background:#F2FBF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8a8 8 0 0 1 16 0' fill='none' stroke='%2300C9A7' stroke-opacity='.12'/%3E%3C/svg%3E")}
+.jp-st-mid{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.jp-st-k{font-size:1.55rem;font-weight:800;letter-spacing:.08em;color:#0f0f23;line-height:1.1;white-space:nowrap}
+.jp-st-chk,.jp-pl-chk{flex:none;font-size:.6rem;font-weight:800;letter-spacing:.04em;color:#c62f4b;border:1.5px solid #E94560;border-radius:5px;padding:1px 5px;transform:rotate(-3deg);background:#fff;white-space:nowrap}
+.jp-st-n{margin-top:.2rem;font-weight:800;font-size:1rem;color:#0f0f23;text-decoration:underline;text-decoration-color:#9fe3d4;text-underline-offset:3px;line-height:1.25}.jp-st-n:hover{color:#0a8f78}
+.jp-st-in{font-size:.78rem;color:#5a6378;font-weight:600}
+.jp-st-l{margin:.4rem 0 .6rem;font-size:.84rem;line-height:1.42;color:#3d4659;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jp-st-a{margin-top:auto;display:flex;gap:6px;align-items:center}
+.jp-st-save{flex:1;min-width:0;text-align:center;font-size:.84rem;font-weight:800;color:#0f0f23;background:#00C9A7;border-radius:999px;padding:7px 10px;text-decoration:none;white-space:nowrap}.jp-st-save:hover{background:#00b394}
+.jp-st .jp-pass-ask,.jp-pl .jp-pass-ask{flex:none;font-size:.8rem;padding:7px 11px}
+@media (max-width:1499px){.jp-st-sv{display:none}}
+.jp-st-note{text-align:center;font-size:.88rem;color:#5a6378;margin:12px auto 0;max-width:640px}
+/* day trips and places (7 Dec 2026) */
+.jp-pl-anchor{display:block;position:relative;top:-200px}
+.jp-pl-it[hidden]{display:none!important}
+.jp-pl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-width:0;margin:0 0 14px}
+.jp-pl-foot{text-align:center;margin:12px 0 0}
+.jp-pl-chip{font:inherit;font-size:.88rem;font-weight:700;border:1.5px solid #BFEDE3;background:#fff;color:#0f0f23;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.jp-pl-chip small{font-size:.72rem;color:#8a93a6;font-weight:700;margin-left:2px}
+.jp-pl-chip:hover{border-color:#00C9A7}.jp-pl-chip[aria-pressed=true]{background:#0f0f23;border-color:#0f0f23;color:#fff}.jp-pl-chip[aria-pressed=true] small{color:#9fe3d4}
+.jp-pl-top{font-size:.88rem;font-weight:700;color:#0a8f78}
+.jp-pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jp-pl{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #E1F2EE;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
+.jp-pl-k{font-size:.82rem;font-weight:700;letter-spacing:.1em;color:#E94560}
+.jp-pl-n{font-weight:800;font-size:1rem;color:#0f0f23;line-height:1.25;text-decoration:underline;text-decoration-color:#9fe3d4;text-underline-offset:3px}.jp-pl-n:hover{color:#0a8f78}
+.jp-pl-near{font-size:.78rem;color:#5a6378;font-weight:600;margin-top:2px}
+.jp-pl-b{margin:.35rem 0 .6rem;font-size:.84rem;line-height:1.42;color:#3d4659;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jp-pl-a{margin-top:auto;display:flex;gap:6px;align-items:center;justify-content:flex-end}.jp-pl-a .jp-pl-chk{margin-right:auto}
+.jp-pl-save{font-size:.8rem;font-weight:800;color:#0f0f23;background:#00C9A7;border-radius:999px;padding:7px 11px;text-decoration:none;white-space:nowrap}
+.jp-pl-more{text-align:center;font-size:.9rem;color:#5a6378;margin:14px 0 0}.jp-pl-more a{color:#0a8f78;font-weight:700}
+.jp-seas{text-align:center;font-size:.88rem;color:#5a6378;margin:14px auto 0;line-height:1.9}.jp-seas b{color:#0f0f23}.jp-seas a{color:#0a8f78;font-weight:700;white-space:nowrap}
+/* Pocket Guides band (7 Dec 2026) */
+.jp-pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:center;background:#E7FAF5;border:1px solid #bfeee2;border-radius:18px;padding:16px 18px;margin:0 0 2.4rem}
+.jp-pk h2{font-family:var(--font-display);font-size:1.6rem;margin:0;line-height:1.15;color:#0f0f23}.jp-pk p{margin:.3rem 0 .5rem;font-size:.9rem;color:#3d4659;line-height:1.45}
+.jp-pk-all{font-size:.9rem;font-weight:800;color:#0a8f78}
+.jp-pk-row{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity;min-width:0}
+.jp-pk-i{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#0f0f23;font-size:.7rem;font-weight:700;text-align:center;line-height:1.15;scroll-snap-align:start}
+.jp-pk-i img{width:44px;height:44px;border-radius:11px;box-shadow:0 3px 8px rgba(15,15,35,.12)}
+.jp-pk-i span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* New Year as headlines on every screen (7 Dec 2026): tap one to open it */
+.jp-ny.jp-ny-c summary{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.jp-ny.jp-ny-c summary:after{content:"+";font-weight:800;color:#0a8f78}.jp-ny.jp-ny-c details[open] summary:after{transform:rotate(45deg)}
+.jp-ny.jp-ny-c b{margin:0}.jp-ny.jp-ny-c details[open] summary{margin-bottom:3px}.jp-ny.jp-ny-c li{padding:11px 14px;align-items:flex-start}
+@media (min-width:1000px){.jp-ny.jp-ny-c{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
+@media (max-width:1099px){.jp-sts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:999px){.jp-pls{grid-template-columns:repeat(2,minmax(0,1fr))}.jp-pk{grid-template-columns:1fr}}
+@media (min-width:1500px){.jp-pls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.jp-sts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jp-st{padding:10px 11px}.jp-st-l{display:none}.jp-st-n{font-size:.92rem}.jp-st-k{font-size:1.25rem;letter-spacing:.02em}.jp-st-a{margin-top:.55rem}
+.jp-st-save{font-size:.82rem;padding:7px 6px}.jp-st-sv,.jp-st-chk,.jp-pl-chk,.jp-pl-b{display:none}.jp-st .jp-pass-ask{padding:7px 9px;font-size:.76rem}
+.jp-pl-chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px;margin:0 -2px 10px}
+.jp-pls{grid-template-columns:1fr;gap:8px}.jp-pl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:10px 12px}.jp-pl>*{grid-column:1}.jp-pl-a{grid-column:2;grid-row:1/span 3;align-self:center;flex-direction:column;margin:0}
+.jp-pk{padding:14px}.jp-pk h2{font-size:1.35rem}}
 """
 HERO_CSS += LOWER_CSS
 
@@ -1331,7 +1426,7 @@ HERO_CSS += (".jp-mini{position:fixed;left:0;right:0;top:72px;z-index:90;backgro
  "@media (max-width:760px){.jp-mini-in{grid-template-columns:minmax(0,1fr) 96px;gap:4px 10px;padding:6px 24px 8px}"
  ".jp-mini-t{font-size:1.25rem}.jp-mini-t span{font-size:.66rem;margin-bottom:2px}.jp-mini-f{grid-column:1/-1;grid-row:2}.jp-mini-scene{height:52px;grid-row:1;grid-column:2}}"
  "@media (prefers-reduced-motion:reduce){.jp-mini{transition:none}}"
- "#plan,#arriving,#stations,#pocket-hub{scroll-margin-top:200px}")
+ "#plan,#arriving,#stations,#places,#pocket-hub{scroll-margin-top:200px}")
 body = """<div class="page-wrapper">
     """ + hero_html() + """
     """ + HERO_JS + """
@@ -1340,12 +1435,8 @@ body = """<div class="page-wrapper">
     """ + sakura_html() + """
     """ + passes_html() + """
     """ + stations_html() + """
-    """ + beyond_html() + """
-""" + "    " + pocket + """
-    <div class="jp-two">
-        """ + HOKKAIDO + """
-        """ + SEASONS + """
-    </div>
+    """ + places_html() + """
+    """ + pocket_band() + """
     <p class="te-back">Visa rules depend on your passport: many nationalities can visit for up to 90 days without a visa, but check <a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html" target="_blank" rel="noopener">Japan's official visa-exemption list</a> before you book. We also have guides for travellers from particular countries, such as <a href="/blog/japan-travel-packing-guide-from-india">India</a>. Need help that is not about Japan? See <a href="/travel-essentials">Travel Essentials</a>.</p>
 </div>
 
