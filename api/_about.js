@@ -23,7 +23,7 @@ export const ABOUT_TEXT = [
   "I'm **Packy**, PackSmart's Japan travel buddy. I answer from PackSmart's notes, which come from official sources such as JR, the airports, JNTO and Japan's Ministry of Foreign Affairs, each with the date it was checked.",
   "**What I can help with:**",
   "- Trains, airports and stations: getting from the airport to your hotel, passes, IC cards, lockers",
-  "- Planning your trip with PackSmart's own tools: [build a day-by-day Japan plan](/?dest=Japan&src=packy#plan), the [Japan trip cost calculator](/japan-budget?src=packy) (official prices, your own hotel and food figures), the [Japan visa check](/blog/do-i-need-a-visa-for-japan?src=packy) and the [trip checklist with dates](/blog/international-travel-checklist?src=packy)",
+  "- Planning your trip with PackSmart's own tools: [our 7-day Japan route](/blog/japan-7-day-itinerary-budget?src=packy) and [10 and 14-day route](/blog/japan-itinerary-10-14-days?src=packy), the [Japan trip cost calculator](/japan-budget?src=packy) (official prices, your own hotel and food figures), the [Japan visa check](/blog/do-i-need-a-visa-for-japan?src=packy) and the [trip checklist with dates](/blog/international-travel-checklist?src=packy)",
   "- What to pack for the season, cherry blossom times and where to see them",
   "- Offline [Pocket Guides](/pocket-guides?src=packy) for Japan's airports and stations: exits, lockers, ATMs, first and last trains",
   "- Japan's visa rules for your passport, against the official list",

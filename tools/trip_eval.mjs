@@ -1,0 +1,33 @@
+// Packy as a front desk for a whole trip (8 Dec 2026, owner): a broad trip question gets one question back with tappable
+// answers (INTAKE), short replies in a trip chat carry it on, and once the chat has where and when Packy gets the site
+// map of our own pages and the route button. No AI call: a fake model returns a fixed answer.
+// Run from the repo root:  node tools/trip_eval.mjs
+process.env.GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'test';
+let prompt = '';
+globalThis.fetch = async (u, o) => { prompt = JSON.parse(o.body).contents[0].parts[0].text; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'Welcome!\nSource: JNTO\nNEXT: aaaaa | bbbbb | ccccc' }] } }] }) }; };
+const { default: handler } = await import(process.cwd() + '/api/ask.js');
+let n = 0, bad = 0; const log0 = console.log;
+const ask = async (q, prev = '', ctx = []) => { let out; console.log = () => {}; const r = { setHeader() {}, status() { return this; }, json(j) { out = j; return this; }, end() {} };
+  await handler({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': '10.2.0.' + (++n) }, body: { q, prev, ctx, country: 'japan' } }, r); console.log = log0; return out; };
+const fam = 'how can i visit Japan with a family of 4';
+const CASES = [
+  // [question, prev, earlier, intake regex or null, next regex or null, offer url regex or null, site map expected]
+  [fam, '', [], /has not said where in Japan, when/, /Tokyo, Kyoto and Osaka/, null, true],
+  ['Tokyo, Kyoto and Osaka', fam, [], /said where but not when/, /About a week/, null, true],
+  ['About a week', 'Tokyo, Kyoto and Osaka', [{ q: fam }], null, null, /japan-7-day-itinerary-budget/, true],
+  ['We want 12 days in Japan in April', '', [], /has not said where in Japan\)/, /The cherry blossoms/, /japan-itinerary-10-14-days/, true],
+  ['How do I get from Narita to Shinjuku?', 'Tokyo, Kyoto and Osaka', [{ q: fam }], null, null, null, true],
+  ['How do I get from Narita to Shinjuku?', '', [], null, null, null, false],
+  ['Do I need a visa for Japan?', fam, [], null, null, null, false],
+];
+for (const [q, prev, ctx, intake, next, offer, map] of CASES) {
+  const o = await ask(q, prev, ctx);
+  const errs = [];
+  if (intake ? !intake.test(prompt) : /INTAKE \(/.test(prompt) && !/visa/i.test(q)) errs.push('intake');
+  if (next && !next.test(JSON.stringify(o.next))) errs.push('next ' + JSON.stringify(o.next));
+  if (offer && !(o.offer && offer.test(o.offer.url))) errs.push('offer ' + JSON.stringify(o.offer));
+  if (!/visa/i.test(q) && map !== /SITE MAP/.test(prompt)) errs.push('site map');
+  if (errs.length) { bad++; log0('FAIL ' + q + ': ' + errs.join(', ')); }
+}
+log0(bad ? bad + ' wrong' : CASES.length + '/' + CASES.length + ' trip questions right');
+process.exit(bad ? 1 : 0);
