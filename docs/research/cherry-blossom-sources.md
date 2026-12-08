@@ -37,12 +37,25 @@ Fares and prices: entry fees stay out of the body (Packy only, see "Prices (Pack
 - JNTO: "Sakura season begins on the island of Kyushu, southwestern Japan, in March, when daily updates begin to track the sakura front as it progresses northward." (Cherry Blossom Forecast page, read 5 Dec 2026). JNTO weather page: "Starting in the south and gradually moving north, the blossoms bloom between March and May depending on your location." (`japan-basics-sources.md` section 7, read 24 Nov 2026).
 - JMA's live page for 2027 already exists: "2027年のさくらの開花状況（本ページは12月から6月までの間、1日3回（08時30分、11時30分、17時30分頃）更新しています。" It lists each station with its normal date and last year's date; no 2027 observations yet (data.jma.go.jp/sakura/data/sakura_kaika.html, read 5 Dec 2026). A matching 満開 page is sakura_mankai.html.
 
+## Which cities are best for cherry blossoms? (by place and timing)
+Read 8 Dec 2026; a summary of this note's sections, with the JMA averages (1991-2020) for each city's full bloom.
+- Tokyo (full bloom 31 March on average): Ueno Park, Shinjuku Gyoen, Chidorigafuchi, the Meguro River, Sumida Park; many light-ups at night.
+- Kyoto (full bloom 4 April): Maruyama Park's weeping cherry, the Philosopher's Path, Daigoji, Arashiyama, Nijo Castle, Gion Shirakawa; temple and garden light-ups.
+- Osaka (full bloom 4 April): Osaka Castle Park and its Nishinomaru Garden night viewing, the Japan Mint's Sakura no Torinuke (late double cherries, booked online), the Expo '70 park.
+- Nara (full bloom 4 April) and Yoshino: Nara Park; Yoshino's hillsides bloom from the foot to the top over about two to three weeks (2026 updates ran to 14 April).
+- Himeji Castle: over 1,000 cherry trees, late March to early April.
+- Hiroshima (full bloom 3 April), Fukuoka (31 March), Kanazawa (8 April, Kenrokuen's free cherry days).
+- Later in the north: Hirosaki Park (festival 16 April to 5 May 2027), Hakodate's Goryokaku and Matsumae (late April to early May), Sapporo (full bloom 6 May).
+- Earlier: Kawazu-zakura in Izu (festival 6 February to 7 March 2027); Okinawa's hikanzakura in January.
+- A first trip in late March or early April usually combines Tokyo, Kyoto and Osaka (or Nara), because their averages are within a few days of each other.
+
 ## How do I plan a cherry blossom trip to Japan? (step by step)
 Read 8 Dec 2026; every fact from the sections of this note named in brackets, or from `japan-visa-sources.md`.
 1. Pick your dates from the averages (JMA normals 1991-2020, table above): Tokyo first bloom 24 March, full bloom 31 March; Kyoto 26 March and 4 April; Osaka 27 March and 4 April. So the last days of March and the first days of April usually catch Tokyo, Kyoto and Osaka. In 2026 the bloom was earlier (Tokyo full bloom 28 March). Best viewing lasts roughly one to two weeks from full bloom (GO TOKYO). The bloom moves north: Sendai mid-April, Hirosaki late April (festival 16 April to 5 May 2027), Hakodate and Sapporo early May. Earlier than that: Kawazu-zakura in February (festival 6 February to 7 March 2027).
 2. Watch the forecasts: JMA does not forecast; private forecasters start their 2027 forecasts from about mid-December 2026 and update them through spring. Keep some flexibility: a warm or cold March moves the bloom by a week or more.
 3. Avoid the busiest days if you can (Crowds and holidays): Saturday 20 to Monday 22 March 2027 is a three-day weekend in Japan, and Golden Week runs 29 April and 1 to 5 May 2027. Weekday mornings are calmest in the parks (GO TOKYO).
 4. If you need a visa, apply early: MOFA says processing takes about one week once all documents are in, longer if the embassy has to consult Tokyo; the visa check on our page says whether your passport needs one.
+5. Hotels: no official source gives a time to book hotels. JNTO calls Golden Week a peak travel period and says to "Consider planning your trip to avoid peak travel times" (spring guide). Say exactly that, never a lead time such as "several months".
 5. Book what can be booked (bookings section): Shinjuku Gyoen used timed booking on the 2026 peak weekends; the Japan Mint's Torinuke in Osaka is booked online, first come first served (2026 bookings opened 18 March); Chidorigafuchi's boats sold timed tickets from 10 March in 2026; Nijo Castle's night event had date-specific tickets on some days. 2027 booking dates are not announced.
 6. Plan a day and a night: most big spots are free and open in the daytime; the light-ups run roughly 18:00 to 21:00 or 22:00 (night section, 2026 times).
 7. Pack layers (weather section): Tokyo in March averages a daily high of 14.2°C and a low of 5.0°C; evenings at hanami are cold. Bring a sheet to sit on and a bag for your rubbish (hanami section).

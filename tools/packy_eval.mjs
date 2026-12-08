@@ -629,6 +629,11 @@ const CASES = [
   ['can we see cherry blossom in tokyo?', 'japan', /In short \(8 Dec 2026/],
   ['how do I plan for this?', 'japan', /How do I plan a cherry blossom trip/, /Can I drink beer or alcohol/, ['can we see cherry blossom in tokyo?']],
   ['how do I plan for this?', 'japan', /How do I plan a cherry blossom trip/, /Can I drink beer or alcohol/, ['sakura-page']],
+  // 8 Dec 2026, owner's hub test (a reader from Manila): best cities, hotels (no invented lead time), crowds
+  ['Which cities are best for cherry blossoms?', 'japan', /Which cities are best for cherry blossoms/],
+  ['When should I book my hotels?', 'japan', /no official source gives a time to book hotels/i, null, ['I am planning for cherry blossom in Japan, I am from Manila.']],
+  ['How do I beat the crowds?', 'japan', /Crowds and holidays in spring/, null, ['Which cities are best for cherry blossoms?']],
+  ['I am planning for cherry blossom in Japan, I am from Manila.', 'japan', /How do I plan a cherry blossom trip/],
   ['When do the cherry blossoms bloom in Tokyo?', '', /3月24日|24 Mar/i],
   ['When is cherry blossom season in Kyoto?', '', /26 Mar|4 Apr/i],
   ['When will the 2027 cherry blossom forecast come out?', '', /2010|Japan Weather Association/i],
