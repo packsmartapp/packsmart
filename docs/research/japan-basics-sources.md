@@ -183,6 +183,18 @@ Shinkansen lines (JNTO): Tokaido: Tokyo, Shin-Yokohama, Nagoya, Kyoto, Shin-Osak
 - Sakura first-bloom normals (JMA "平年値"): Naha 16 Jan (hikanzakura); Fukuoka 22 Mar; Kochi 22 Mar; Tokyo 24 Mar; Nagoya 24 Mar; Hiroshima 25 Mar; Kyoto 26 Mar; Kagoshima 26 Mar; Osaka 27 Mar; Nara 28 Mar; Kanazawa 3 Apr; Sendai 8 Apr; Niigata 8 Apr; Nagano 11 Apr; Aomori 22 Apr; Sapporo 1 May; Kushiro 16 May. Source: https://www.data.jma.go.jp/sakura/data/sakura003_07.html, checked 24 Nov 2026. These match the averages in JNTO's table above.
 - **Gap:** JMA snowfall by region not added (no single short normals page found).
 
+## What should I pack for Japan? (any season)
+A short packing list built only from facts elsewhere in our notes (8 Dec 2026). Packy says which season the traveller means, or asks, and never adds brands or shops.
+- Clothes by season (Tokyo averages, JNTO FAQ, section 7): spring (March to May) about 10-20°C; summer (June to August) about 25-35°C "with high humidity"; autumn (September to November) about 15-25°C; winter (December to February) about 0-10°C; Hokkaido has "heavy snowfall in winter". The rainy season runs from about early June to mid-July in Tokyo and Kansai (JMA normals, section 7).
+- Spring and cherry blossom trips: the spring packing list in `cherry-blossom-sources.md` (layers for cool evenings, something warm for hanami, rain cover, a sheet and a rubbish bag, hay fever).
+- Winter trips: our winter packing list you build for your trip (/blog/winter-travel-packing-list), from official sources only, and the Sapporo what-to-wear piece in `japan-everyday-sources.md`.
+- Plug and power: "Japan's standard voltage is 100V ... 50Hz or 60Hz"; outlets "use Type A plugs"; dual-voltage devices work, others need a step-down transformer (JNTO, section 6).
+- Cash as well as cards: "there are still many places where cash is required"; ATMs at Japan Post Bank and Seven Bank take foreign cards (JNTO, section 6).
+- A small bag for rubbish: "Public trash cans can be limited, so you may need to carry your trash" (JNTO FAQ, section 8).
+- Shoes you can slip on and off: some lodgings, temples and onsen ask you to take your shoes off (etiquette note).
+- Medicines: Japan limits how much you can bring without paperwork, and some common medicines (strong painkillers, some ADHD and sleep medicines, Sudafed-type decongestants) are controlled: see `japan-customs-medicines-sources.md`; check before you pack.
+- Our own longer lists: the Japan travel and packing guide (/blog/japan-travel-packing-guide) and the trip checklist (/blog/international-travel-checklist).
+
 ## 8. Etiquette
 
 - Trains: speaking on the phone "is generally frowned upon while riding trains and buses"; "line up to the side of the train to let passengers disembark before boarding"; give priority seats to "the elderly, pregnant or disabled". Source: https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/, checked 24 Nov 2026.

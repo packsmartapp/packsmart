@@ -258,6 +258,18 @@ Read 8 Dec 2026.
 - (JMA 平年値 by month, nml_sfc_ym.php for Tokyo 47662, Kyoto 47759, Osaka 47772, read 5 Dec 2026.) Evenings at hanami are cool: lows 4-6°C in March.
 - JNTO spring guide: "you can travel comfortably in light outerwear and sweaters"; "Temperatures may suddenly drop. Bring a few extra layers"; "The blooming flowers produce plenty of pollen and many cases of hay fever" (prepare in advance if allergic).
 
+## What should I pack for a cherry blossom trip? (spring packing list)
+A packing list built only from the official facts in this note and the notes it points to (8 Dec 2026). Packy says where each line comes from and never adds brands or shops.
+- Layers for cool evenings: Tokyo in March averages a daily high of 14.2°C and a low of 5.0°C, in April 19.4°C and 9.8°C; Kyoto and Osaka are much the same (JMA normals 1991-2020, see the weather section). JNTO: "you can travel comfortably in light outerwear and sweaters"; "Temperatures may suddenly drop. Bring a few extra layers".
+- Something warm for hanami and night viewing: JNTO's hanami manners say to bring "proper clothing to keep warm while staying outside for extended periods"; March lows are 4-6°C.
+- Rain cover: it rains on some spring days. Tokyo averages 116 mm of rain in March and 134 mm in April (JMA normals), so a compact umbrella or rain jacket is useful.
+- For a picnic: a sheet to sit on (JNTO: "Bring a picnic blanket (or blue tarp, as is typical among local Japanese)") and a bag to take your rubbish home (JNTO: "There are not many public trash bins in Japan"; "take whatever trash you have home"). Some parks ban sheets or parties (Meguro River, Shinjuku Gyoen's rules): see the hanami section.
+- Hay fever: JNTO says "The blooming flowers produce plenty of pollen and many cases of hay fever", so prepare in advance if you are allergic. Medicines you bring are covered by Japan's rules on quantities and the Yakkan Shoumei (see `japan-customs-medicines-sources.md`).
+- Shoes you can slip on and off: some lodgings, temples and onsen ask you to take your shoes off (etiquette note); cherry blossom walks are long.
+- Plug and power: "Japan's standard voltage is 100V"; outlets "use Type A plugs" (JNTO, see `japan-basics-sources.md`).
+- Cash as well as cards: JNTO says "there are still many places where cash is required" (see `japan-basics-sources.md`); festival stalls are not covered by any official page we read.
+- Our own longer lists: the Japan travel and packing guide (/blog/japan-travel-packing-guide) and the trip checklist (/blog/international-travel-checklist).
+
 ## Crowds and holidays in spring 2027
 - National holidays 2027 (Cabinet Office, list and CSV, read 5 Dec 2026): 春分の日 21 March 2027 (Sunday) with a substitute holiday 22 March (Monday) ("休日"), so Saturday 20 to Monday 22 March 2027 is a three-day weekend; 昭和の日 29 April (Thursday); 憲法記念日 3 May (Monday), みどりの日 4 May (Tuesday), こどもの日 5 May (Wednesday). So Golden Week 2027 runs Thursday 29 April, then Saturday 1 to Wednesday 5 May (30 April is a working day). The 2028 holidays are posted in February 2027.
 - JNTO: Golden Week is "The end of April" and a peak travel period; "Consider planning your trip to avoid peak travel times" (spring guide).

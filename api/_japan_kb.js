@@ -1099,6 +1099,21 @@ export default [
 "u": []
 },
 {
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > What should I pack for a cherry blossom trip? (spring packing list)",
+"x": "A packing list built only from the official facts in this note and the notes it points to (8 Dec 2026). Packy says where each line comes from and never adds brands or shops.\n- Layers for cool evenings: Tokyo in March averages a daily high of 14.2°C and a low of 5.0°C, in April 19.4°C and 9.8°C; Kyoto and Osaka are much the same (JMA normals 1991-2020, see the weather section). JNTO: \"you can travel comfortably in light outerwear and sweaters\"; \"Temperatures may suddenly drop. Bring a few extra layers\".\n- Something warm for hanami and night viewing: JNTO's hanami manners say to bring \"proper clothing to keep warm while staying outside for extended periods\"; March lows are 4-6°C.\n- Rain cover: it rains on some spring days. Tokyo averages 116 mm of rain in March and 134 mm in April (JMA normals), so a compact umbrella or rain jacket is useful.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > What should I pack for a cherry blossom trip? (spring packing list)",
+"x": "- For a picnic: a sheet to sit on (JNTO: \"Bring a picnic blanket (or blue tarp, as is typical among local Japanese)\") and a bag to take your rubbish home (JNTO: \"There are not many public trash bins in Japan\"; \"take whatever trash you have home\"). Some parks ban sheets or parties (Meguro River, Shinjuku Gyoen's rules): see the hanami section.\n- Hay fever: JNTO says \"The blooming flowers produce plenty of pollen and many cases of hay fever\", so prepare in advance if you are allergic. Medicines you bring are covered by Japan's rules on quantities and the Yakkan Shoumei (see `japan-customs-medicines-sources.md`).\n- Shoes you can slip on and off: some lodgings, temples and onsen ask you to take your shoes off (etiquette note); cherry blossom walks are long.\n- Plug and power: \"Japan's standard voltage is 100V\"; outlets \"use Type A plugs\" (JNTO, see `japan-basics-sources.md`).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > What should I pack for a cherry blossom trip? (spring packing list)",
+"x": "- Cash as well as cards: JNTO says \"there are still many places where cash is required\" (see `japan-basics-sources.md`); festival stalls are not covered by any official page we read.\n- Our own longer lists: the Japan travel and packing guide (/blog/japan-travel-packing-guide) and the trip checklist (/blog/international-travel-checklist).",
+"u": []
+},
+{
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Crowds and holidays in spring 2027",
 "x": "- National holidays 2027 (Cabinet Office, list and CSV, read 5 Dec 2026): 春分の日 21 March 2027 (Sunday) with a substitute holiday 22 March (Monday) (\"休日\"), so Saturday 20 to Monday 22 March 2027 is a three-day weekend; 昭和の日 29 April (Thursday); 憲法記念日 3 May (Monday), みどりの日 4 May (Tuesday), こどもの日 5 May (Wednesday). So Golden Week 2027 runs Thursday 29 April, then Saturday 1 to Wednesday 5 May (30 April is a working day). The 2028 holidays are posted in February 2027.\n- JNTO: Golden Week is \"The end of April\" and a peak travel period; \"Consider planning your trip to avoid peak travel times\" (spring guide).",
 "u": []
@@ -7383,6 +7398,21 @@ export default [
 {
 "t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant > 7. Seasons and weather",
 "x": "- **Gap:** JMA snowfall by region not added (no single short normals page found).",
+"u": []
+},
+{
+"t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant > What should I pack for Japan? (any season)",
+"x": "A short packing list built only from facts elsewhere in our notes (8 Dec 2026). Packy says which season the traveller means, or asks, and never adds brands or shops.\n- Clothes by season (Tokyo averages, JNTO FAQ, section 7): spring (March to May) about 10-20°C; summer (June to August) about 25-35°C \"with high humidity\"; autumn (September to November) about 15-25°C; winter (December to February) about 0-10°C; Hokkaido has \"heavy snowfall in winter\". The rainy season runs from about early June to mid-July in Tokyo and Kansai (JMA normals, section 7).\n- Spring and cherry blossom trips: the spring packing list in `cherry-blossom-sources.md` (layers for cool evenings, something warm for hanami, rain cover, a sheet and a rubbish bag, hay fever).",
+"u": []
+},
+{
+"t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant > What should I pack for Japan? (any season)",
+"x": "- Winter trips: our winter packing list you build for your trip (/blog/winter-travel-packing-list), from official sources only, and the Sapporo what-to-wear piece in `japan-everyday-sources.md`.\n- Plug and power: \"Japan's standard voltage is 100V ... 50Hz or 60Hz\"; outlets \"use Type A plugs\"; dual-voltage devices work, others need a step-down transformer (JNTO, section 6).\n- Cash as well as cards: \"there are still many places where cash is required\"; ATMs at Japan Post Bank and Seven Bank take foreign cards (JNTO, section 6).\n- A small bag for rubbish: \"Public trash cans can be limited, so you may need to carry your trash\" (JNTO FAQ, section 8).\n- Shoes you can slip on and off: some lodgings, temples and onsen ask you to take your shoes off (etiquette note).",
+"u": []
+},
+{
+"t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant > What should I pack for Japan? (any season)",
+"x": "- Medicines: Japan limits how much you can bring without paperwork, and some common medicines (strong painkillers, some ADHD and sleep medicines, Sudafed-type decongestants) are controlled: see `japan-customs-medicines-sources.md`; check before you pack.\n- Our own longer lists: the Japan travel and packing guide (/blog/japan-travel-packing-guide) and the trip checklist (/blog/international-travel-checklist).",
 "u": []
 },
 {

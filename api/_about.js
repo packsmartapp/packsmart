@@ -7,20 +7,29 @@ const ABOUT_Q = /\b(who|what) (are|r) (you|u)\b|\bare (you|u) (a |an )?(bot|robo
 // a question about a trip as well goes to the AI
 const TRIP = /japan(?!ese)|tokyo|kyoto|osaka|narita|haneda|kansai|sapporo|hiroshima|lost|luggage|bag|phone|sim|money|visa|train|airport|station|hotel|pack|budget|weather|eat|food|yen|cash|ticket|pass\b|onsen|day trip|itinerar/i;
 
+// 8 Dec 2026 (owner): "how can you help me with a trip?" got a generic AI line with no planner or budget calculator.
+// A "how can you help" question counts as a question about Packy even when it names a trip to Japan.
+const HELP_Q = /\b(how|what) (can|could|will|do) (you|u) help\b|\bwhat can (you|u) help (me |us )?with\b|\bhow (do|can|should) (i|we) use (you|u|packy|this)\b|\bwhat (are|r) (you|u) (good )?for\b|\bhow (are|can) (you|u) (be )?useful\b|\b(can|could) (you|u) help (me|us)\??$/i;
+const TRIP_WORDS = /\b(a |my |our |the )?(japan |japanese )?(trip|holiday|vacation|visit|travel|journey)( to japan| in japan)?\b|\b(in|for|to|about|with) japan\b|\bplan(ning)?\b/ig;
+
 export function isAboutQ(q) {
   const s = String(q || '').trim();
-  return s.length <= 90 && ABOUT_Q.test(s) && !TRIP.test(s.replace(/\bjapanese\b/ig, ''));
+  if (s.length > 90) return false;
+  if (HELP_Q.test(s)) return !TRIP.test(s.replace(TRIP_WORDS, ' ').replace(/\bjapanese\b|\bpacky\b/ig, ''));
+  return ABOUT_Q.test(s) && !TRIP.test(s.replace(/\bjapanese\b/ig, ''));
 }
 
 export const ABOUT_TEXT = [
   "I'm **Packy**, PackSmart's Japan travel buddy. I answer from PackSmart's notes, which come from official sources such as JR, the airports, JNTO and Japan's Ministry of Foreign Affairs, each with the date it was checked.",
   "**What I can help with:**",
   "- Trains, airports and stations: getting from the airport to your hotel, passes, IC cards, lockers",
-  "- Planning: a day-by-day plan, a budget, what to pack for the season",
+  "- Planning your trip with PackSmart's own tools: [build a day-by-day Japan plan](/?dest=Japan&src=packy#plan), the [Japan trip cost calculator](/japan-budget?src=packy) (official prices, your own hotel and food figures), the [Japan visa check](/blog/do-i-need-a-visa-for-japan?src=packy) and the [trip checklist with dates](/blog/international-travel-checklist?src=packy)",
+  "- What to pack for the season, cherry blossom times and where to see them",
+  "- Offline [Pocket Guides](/pocket-guides?src=packy) for Japan's airports and stations: exits, lockers, ATMs, first and last trains",
   "- Japan's visa rules for your passport, against the official list",
   "- Money, phones and data, etiquette, onsen, and what to do if something goes wrong",
   "**Languages:** ask in your own language and I'll answer in it. For a station you need to find, I add its English sign name.",
   "**What I can't do:** I'm not a visa agent, I can't book anything for you, and I can't see live delays or your bookings. When I show a booking button, it's a partner link. Tap \"Email me this chat\" to keep my answers."
 ].join('\n');
 
-export const ABOUT_NEXT = ['How do I get from the airport to Tokyo?', 'Do I need a visa for Japan?', 'What should I pack for Japan?'];
+export const ABOUT_NEXT = ['Can you help me plan a 7-day trip?', 'How much will my trip cost?', 'Do I need a visa for Japan?'];

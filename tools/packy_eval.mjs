@@ -747,6 +747,14 @@ const CASES = [
   // 1 Dec 2026: Central Japan whole-trip budgets (the planner's Kanazawa, Takayama and Hakuba cities); the budget button prefills them
   ['What would 6 nights in Kanazawa and Takayama cost for 2 adults?', '', /ONE DAY PASS|Two-Day Open Ticket|4,400|Hokuriku Arch Pass|HOKURIKU One-way/],
   ['Budget for a family of 4, 5 nights in Hakuba with 4 days of skiing', '', /11,100|3,500 yen|Line-V/],
+  // 8 Dec 2026 (tester): packing questions got train passes or "no checked packing list"
+  ['day pass is fine...i was asking about packing list', 'japan', /spring packing list/i, null, ['I am planning a cherry blossom trip to Japan']],
+  ['What should I pack for a cherry blossom trip?', 'japan', /spring packing list/i],
+  ['packing list for japan in april', 'japan', /spring packing list/i],
+  ['what should i pack?', 'japan', /spring packing list/i, null, ['sakura-page']],
+  ['What should I pack for Japan?', 'japan', /What should I pack for Japan\? \(any season\)/],
+  ['What should I pack for Japan in winter?', 'japan', /Winter in Sapporo: what to wear|any season/],
+  ['what to bring to japan in summer', 'japan', /any season/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;
