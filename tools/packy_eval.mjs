@@ -602,6 +602,11 @@ const CASES = [
   ['Can I have a picnic under the cherry trees?', 'japan', /hanami/i],
   ['Is Ueno Park crowded during hanami?', 'japan', /Ueno|Crowds/],
   ['When do cherry blossoms bloom in Sapporo?', 'japan', /When is cherry blossom season|Goryokaku|Hokkaido/],
+  // 8 Dec 2026 (owner's screenshot): asked cold on the cherry blossom page (packy.js sends page "sakura"); got Shibuya and Umeda
+  ['Where are the best spots in Tokyo?', 'japan', /Where can I see cherry blossoms in Tokyo/, /Osaka Station|^haneda/i, ['sakura-page']],
+  ['When is the best time to go to Kyoto?', 'japan', /When is cherry blossom season|cherry blossoms in Kyoto/, null, ['sakura-page']],
+  ['Which parks are good in Osaka?', 'japan', /cherry blossoms in Osaka/, null, ['sakura-page']],
+  ['Where can I get a SIM card?', 'japan', /sim|esim/i, /cherry/i, ['sakura-page']],
   ['When do the cherry blossoms bloom in Tokyo?', '', /3月24日|24 Mar/i],
   ['When is cherry blossom season in Kyoto?', '', /26 Mar|4 Apr/i],
   ['When will the 2027 cherry blossom forecast come out?', '', /2010|Japan Weather Association/i],
