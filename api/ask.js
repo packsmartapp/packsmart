@@ -641,6 +641,16 @@ async function toEnglish(q, key) {
   } catch (e) { return null; } finally { clearTimeout(tm); }
 }
 
+// where the traveller says they are from, by country or city (8 Dec 2026): for the visa sentence and later visa questions
+function originOf(text) {
+  const t = String(text || '');
+  const vp = visaParse(t);
+  if (vp.nat || vp.res) return vp.nat || vp.res;
+  const cm = t.toLowerCase().match(/\b(?:from|live in|living in|based in|in)\s+(manila|quezon city|makati|cebu|davao|jakarta|surabaya|bandung|bali|denpasar|medan|kuala lumpur|bangkok|hanoi|ho chi minh city|saigon|mumbai|delhi|new delhi|bangalore|bengaluru|chennai|kolkata|hyderabad|pune|dhaka|karachi|lahore|lagos|cairo)\b/);
+  const CITY = { manila: 'the Philippines', 'quezon city': 'the Philippines', makati: 'the Philippines', cebu: 'the Philippines', davao: 'the Philippines', jakarta: 'Indonesia', surabaya: 'Indonesia', bandung: 'Indonesia', bali: 'Indonesia', denpasar: 'Indonesia', medan: 'Indonesia', 'kuala lumpur': 'Malaysia', bangkok: 'Thailand', hanoi: 'Viet Nam', 'ho chi minh city': 'Viet Nam', saigon: 'Viet Nam', mumbai: 'India', delhi: 'India', 'new delhi': 'India', bangalore: 'India', bengaluru: 'India', chennai: 'India', kolkata: 'India', hyderabad: 'India', pune: 'India', dhaka: 'Bangladesh', karachi: 'Pakistan', lahore: 'Pakistan', lagos: 'Nigeria', cairo: 'Egypt' };
+  return cm ? (CITY[cm[1]] || '') : '';
+}
+
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ORIGIN_OK.test(origin)) {
@@ -694,9 +704,13 @@ export default async function handler(req, res) {
   // price?" after a suggested question about snacks had lost "LEGOLAND", asked two questions before)
   const notes = search(qv, 9, TOPIC_WORDS[topic] || [], [prev].concat(ctx.map(x => x.q)).join(' ') + (sakPage ? ' sakura-page' : ''));
   // the visa check (D66): a visa question, or the answer to Packy's "which passport?" ("Indian, living in Dubai")
+  // 8 Dec 2026 (owner's test): a reader who said earlier in the chat where they are from ("I am from Manila") and then
+  // asks "what documents do I need?" got India's document list; their country now goes into every visa check
+  const chatOrigin = [qv, prev].concat(ctx.map(x => x.q).reverse()).map(originOf).find(Boolean) || '';
+  const fromChat = chatOrigin && !visaParse(qv + ' . ' + earlierVisa).nat ? ` . I hold a passport from ${chatOrigin} and I live in ${chatOrigin}` : '';
   const vp = visaParse(qv);
   const lonePass = !isVisaQ(qv) && !earlierVisa && vp.nat && /\bpassports?\b/i.test(qv) && qv.length < 160 && !isForeignVisaQ(qv);
-  let visa = isVisaQ(qv) || (lang && vsuffix && !earlierVisa) ? visaCheck(qv + vsuffix + ' . ' + earlierVisa)
+  let visa = isVisaQ(qv) || (lang && vsuffix && !earlierVisa) ? visaCheck(qv + vsuffix + ' . ' + earlierVisa + fromChat)
     : (earlierVisa && (vp.nat || vp.res) && qv.length < 160 ? visaCheck(qv + ' . ' + earlierVisa + vsuffix)
     // "I have a French passport" with no visa word anywhere (live email reply, 6 Dec 2026): a passport named on its own is
     // the answer to "which passport?", so it gets the visa check too
@@ -711,7 +725,7 @@ export default async function handler(req, res) {
   if (!notes.length) console.log(JSON.stringify({ ...log, answered: 'no_notes' }));   // Packy still replies (clarifies, states no facts)
 
   // 6 Dec 2026 (D66): a plain "do I need a visa?" gets the verdict in fixed words from api/_visa.js, no AI in between
-  const vtext = visa ? qv + ' . ' + (lonePass ? 'do I need a visa for Japan' : earlierVisa) + vsuffix : '';
+  const vtext = visa ? qv + ' . ' + (lonePass ? 'do I need a visa for Japan' : earlierVisa) + vsuffix + fromChat : '';
   let direct = visa && !lang && !destOnly ? visaAnswer(vtext) : null;
   if (destOnly && !lang) direct = { text: otherDestAnswer(dest), next: ['Do I need a visa for Japan?', 'What should I pack for Japan?'] };
   else if (direct && dest) direct.text = direct.text.replace(/\n\nRules can change/, `\n\nFor ${dest}, I can only check Japan: please check its own official visa website.\n\nRules can change`);   // in another language the AI writes the verdict in the reader's words
@@ -737,9 +751,7 @@ export default async function handler(req, res) {
   if (!visa && !earlierVisa && !lang) {
     const vp0 = visaParse(qv);
     let origin = vp0.nat || vp0.res || '';
-    if (!origin) { const cm = qv.toLowerCase().match(/\b(?:from|live in|living in|based in|in)\s+(manila|quezon city|makati|cebu|davao|jakarta|surabaya|bandung|bali|denpasar|medan|kuala lumpur|bangkok|hanoi|ho chi minh city|saigon|mumbai|delhi|new delhi|bangalore|bengaluru|chennai|kolkata|hyderabad|pune|dhaka|karachi|lahore|lagos|cairo)\b/);
-      const CITY = { manila: 'the Philippines', 'quezon city': 'the Philippines', makati: 'the Philippines', cebu: 'the Philippines', davao: 'the Philippines', jakarta: 'Indonesia', surabaya: 'Indonesia', bandung: 'Indonesia', bali: 'Indonesia', denpasar: 'Indonesia', medan: 'Indonesia', 'kuala lumpur': 'Malaysia', bangkok: 'Thailand', hanoi: 'Viet Nam', 'ho chi minh city': 'Viet Nam', saigon: 'Viet Nam', mumbai: 'India', delhi: 'India', 'new delhi': 'India', bangalore: 'India', bengaluru: 'India', chennai: 'India', kolkata: 'India', hyderabad: 'India', pune: 'India', dhaka: 'Bangladesh', karachi: 'Pakistan', lahore: 'Pakistan', lagos: 'Nigeria', cairo: 'Egypt' };
-      if (cm) origin = CITY[cm[1]] || ''; }
+    if (!origin) origin = originOf(qv);
     if (origin) {
       // 8 Dec 2026: the visa sentence is fixed words added after the answer (the AI once turned Indonesia's exemption into "a visa is required")
       const key = visaParse(`I hold a passport from ${origin}`).nat || '';
@@ -747,7 +759,14 @@ export default async function handler(req, res) {
       if (visaTail) visaHint = 'VISA LINE: the traveller said where they are from. A checked visa sentence is added after your answer automatically: do not mention visas, visa processing or visa centres at all.';
     }
   }
-  const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + ((visaTail ? notes.filter(p => !/^(japan visa|travel entry) >/i.test(p.t)) : notes).length ? (visaTail ? notes.filter(p => !/^(japan visa|travel entry) >/i.test(p.t)) : notes).map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
+  // 8 Dec 2026: the visa notes' document lists, fees and visa-centre pages are India's (and Indonesia's JAVES); a reader
+  // who lives elsewhere never gets them
+  const vpar = visa ? visaParse(qv + ' . ' + earlierVisa + vsuffix + fromChat) : {};
+  const vres = vpar.res || vpar.nat || '';
+  const notesAI = notes.filter(p => !(visaTail && /^(japan visa|travel entry) >/i.test(p.t))
+    && !(vres && vres !== 'india' && /^japan visa >.*(\bin india\b|\bof india\b|indian|\bvfs\b)/i.test(p.t))
+    && !(vres && vres !== 'indonesia' && /^japan visa >.*medan/i.test(p.t)));
+  const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + (notesAI.length ? notesAI.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
     contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chatP}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet, tip and caveat (for a visa answer also the "rules can change" and "a visa does not guarantee entry" lines), and the NEXT suggestions. Only for a station, airport or train line the traveller must find on English signs, add its English sign name once in round brackets, for example estación de Tokio (Tokyo Station), and only when it differs from the name you wrote; never for Japan, Tokyo or other country and city names, and never for ordinary words. ${latinOnly(q) ? 'The traveller typed in Latin letters, so write the answer and the NEXT suggestions in Latin letters too, the way people type their language on a phone (for Hindi, Hinglish: "Tokyo mein subway ka 24 ghante ka pass ..."); never in Devanagari or any other script. ' : ''}No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],

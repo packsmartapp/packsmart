@@ -292,17 +292,19 @@ export function visaCheck(text) {
   const ex = EXEMPT.find(e => e[0] === nat);
   const name = NAME_OF[nat] || nat;
   if (ex) {
-    let t = `Passport: ${name}. ${name} is on MOFA's list of 74 visa-exempt countries and regions: no visa is needed for a short-term stay (tourism, business meetings, visiting friends or relatives, no paid work) of up to ${ex[2]} days.`;
+    let t = `Passport: ${name}. ${name.charAt(0).toUpperCase() + name.slice(1)} is on MOFA's list of 74 visa-exempt countries and regions: no visa is needed for a short-term stay (tourism, business meetings, visiting friends or relatives, no paid work) of up to ${ex[2]} days.`;
     if (ex[3]) t += ` MOFA's condition for ${name}: ${ex[3]}.`;
     if (nat === 'indonesia') t += ' ' + JAVES_ID;
     t += ' Working for pay, studying or staying longer needs a visa from the Japanese embassy or consulate (MOFA).';
     return `${head}\n${t}\n${tail}`;
   }
-  let t = `Passport: ${name}. ${name} is not on MOFA's list of 74 visa-exempt countries and regions: a visa is needed before travelling to Japan, even for tourism; it cannot be obtained on arrival.`;
+  let t = `Passport: ${name}. ${name.charAt(0).toUpperCase() + name.slice(1)} is not on MOFA's list of 74 visa-exempt countries and regions: a visa is needed before travelling to Japan, even for tourism; it cannot be obtained on arrival.`;
   if (nat === 'colombia') t += ' ' + COLOMBIA;
   const r = res || (EVISA_ONLINE.includes(nat) || EVISA_AGENCY.includes(nat) || EVISA_OWN[nat] ? nat : '');
   if (r) t += (res ? '' : ` If they live in ${name}: `) + ' ' + routeFor(r);
   if (!res) t += ' Where they live decides how to apply: if it is not clear, ask which country they live in.';
+  const live = res || r || nat;
+  if (live !== 'india') t += ` DOCUMENTS, FEES AND VISA CENTRES: PackSmart has document lists, fees and visa-centre details only for applicants who live in India. For someone living in ${NAME_OF[live] || live}, never give India's lists, VFS Global India or Indian fees: say the Embassy or Consulate-General of Japan that covers ${NAME_OF[live] || live} publishes the documents and fees for applicants there (MOFA: "Requirements for visa application may vary depending on the local situation"), then give MOFA's general steps (prepare the documents; apply at that mission, an accredited agency or a visa application centre, as the mission says; about one week to process once everything is in) and MOFA's downloadable forms (application form, letter of guarantee, invitation letter, itinerary in Japan).`;
   if (r === 'india') t += ' For India the notes give the documents, fees, consular districts, processing time and the eVISA notice: use them.';
   return `${head}\n${t.replace(/\s+/g, ' ').trim()}\n${tail}`;
 }

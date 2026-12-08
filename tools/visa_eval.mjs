@@ -168,6 +168,16 @@ if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa need
   if (hiCalls === 2 && calls === 1 && hi && hi === en && /ANSWER LANGUAGE: Hindi/.test(hiPrompt) && !/VISA CHECK/.test(hiPrompt) && !/ANSWER LANGUAGE/.test(prompt)) ok += 2;
   else bad('Hindi vs English: ' + hiCalls + '/' + calls + ' calls, same notes ' + (hi === en));
   globalThis.fetch = f0; }
+// where the traveller is from, said earlier in the chat (8 Dec 2026, owner's test: "I am from Manila", then "What
+// documents do I need?" got India's VFS list): the verdict is the Philippines' and India's lists stay out
+for (const [q, prev, rx] of [['What documents do I need for the visa?', 'I am planning for cherry blossom in Japan, I am from Manila.', /Passport: the Philippines/],
+  ['What are the visa fees?', 'I am planning for cherry blossom in Japan, I am from Manila.', /Passport: the Philippines/],
+  ['What documents do I need for a Japan visa?', 'We live in Hanoi and want to see the cherry blossoms', /Passport: Viet Nam/]]) {
+  const o = await ask(q, prev);
+  if (o && o.ok && rx.test(prompt) && /never give India's lists/.test(prompt) && !/Japan in India|Embassy of Japan in India/.test(prompt)) ok++; else bad('chat origin: ' + q + '\n     ' + prompt.slice(0, 400));
+}
+{ const o = await ask('What documents do I need for the visa?', 'I live in Mumbai and hold an Indian passport');
+  if (o && o.ok && /Passport: India/.test(prompt) && !/never give India's lists/.test(prompt)) ok++; else bad('India keeps its lists: ' + prompt.slice(0, 300)); }
 // a trip question that says where the traveller is from (8 Dec 2026, owner's test): the visa sentence is fixed words after
 // the answer, never the AI's (it once said Indonesia needs a visa); the AI gets no visa notes for it
 for (const [q, rx] of [['what will be the cost for 4 people, from Indonesia?', /don't need a visa for a stay of up to 15 days once you register your ePassport/],
@@ -204,5 +214,5 @@ const d3 = await ask('¿Necesito visa para Tailandia con pasaporte indio?');
 if (d3 && /OTHER COUNTRY: .*Thailand/.test(prompt) && !/NOTE 1|Passport: India/.test(prompt) && /ANSWER LANGUAGE: Spanish/.test(prompt)) ok++; else bad('other country, Spanish: ' + prompt.slice(0, 300));
 globalThis.fetch = realFetch;
 
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2 + 5 + 3) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2 + 5 + 3 + 4) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);
