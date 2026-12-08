@@ -22,10 +22,11 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (176)
+## Later (177)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
+- **1 Feb 2027**, Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78) (docs/research/cherry-blossom-sources.md). Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs.
 - **13 Feb 2027**, Snow Festival tour rows end after 12 Feb 2027 (Sapporo Station guide and Pocket Guide (w124)). Re-run w124 so it removes them.
 - **14 Feb 2027**, Dated facts on /blog/thailand-7-day-itinerary-mid-range (/blog/thailand-7-day-itinerary-mid-range). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
 - **14 Feb 2027**, Dated facts on /blog/thailand-travel-packing-guide-from-india (/blog/thailand-travel-packing-guide-from-india). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.

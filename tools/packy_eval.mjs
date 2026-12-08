@@ -755,6 +755,10 @@ const CASES = [
   ['What should I pack for Japan?', 'japan', /What should I pack for Japan\? \(any season\)/],
   ['What should I pack for Japan in winter?', 'japan', /Winter in Sapporo: what to wear|any season/],
   ['what to bring to japan in summer', 'japan', /any season/],
+  // 8 Dec 2026 (audit, D78): who forecasts the blossoms, and when the 2027 forecasts come out
+  ['When will the cherry blossoms bloom in Tokyo in 2027? Is there a forecast?', 'japan', /When will the 2027 forecast come out/],
+  ['who forecasts the cherry blossoms?', 'japan', /When will the 2027 forecast come out/],
+  ['when does the 2027 sakura forecast come out?', 'japan', /When will the 2027 forecast come out/],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;

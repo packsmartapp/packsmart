@@ -29,6 +29,13 @@ for (const [q, prev, ctx, intake, next, offer, map] of CASES) {
   if (!/visa/i.test(q) && map !== /SITE MAP/.test(prompt)) errs.push('site map');
   if (errs.length) { bad++; log0('FAIL ' + q + ': ' + errs.join(', ')); }
 }
+// a cost question (8 Dec 2026, owner): never opens with "I can't", and its chips keep costing the trip
+{ const realF = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { prompt = JSON.parse(o.body).contents[0].parts[0].text; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: "I can't price your flights from Jakarta or your hotels yet, but I can share some checked transport costs: the Keisei Access Express is about 1,290 yen.\nSource: Keisei\nNEXT: What is the cheapest train from the airport? | How much are regional rail passes?" }] } }] }) }; };
+  const o = await ask('what will be my cost for 4 people from Jakarta?');
+  globalThis.fetch = realF;
+  if (!/^Here are the checked transport costs/.test(o.answer) || !/children pay/.test(JSON.stringify(o.next)) || /cheapest train/.test(JSON.stringify(o.next))) { bad++; log0('FAIL cost answer: ' + o.answer.slice(0, 80) + ' ' + JSON.stringify(o.next)); }
+  CASES.push(3); }
 // the whole chat (8 Dec 2026, owner): something said five questions ago still counts
 { const qs = ['I am from Manila, planning a family trip of 4', 'When do the cherry blossoms bloom in Tokyo?'];
   const ctx = [{ q: 'Where can I see them at night?' }, { q: 'What should I pack?' }, { q: 'How do I get from Narita to Ueno?' }];
