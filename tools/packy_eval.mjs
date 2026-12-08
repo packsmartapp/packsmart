@@ -607,6 +607,9 @@ const CASES = [
   ['When is the best time to go to Kyoto?', 'japan', /When is cherry blossom season|cherry blossoms in Kyoto/, null, ['sakura-page']],
   ['Which parks are good in Osaka?', 'japan', /cherry blossoms in Osaka/, null, ['sakura-page']],
   ['Where can I get a SIM card?', 'japan', /sim|esim/i, /cherry/i, ['sakura-page']],
+  // 8 Dec 2026: ad readers from the Philippines: a visa question that names the season wants MOFA's processing time, not blossom notes
+  ["I'm from the Philippines, how early should I apply for a Japan visa for cherry blossom season?", 'japan', /approximately one week/i, /^cherry blossom/i],
+  ['How long does a Japan visa take from Manila?', 'japan', /approximately one week|processing/i],
   ['When do the cherry blossoms bloom in Tokyo?', '', /3月24日|24 Mar/i],
   ['When is cherry blossom season in Kyoto?', '', /26 Mar|4 Apr/i],
   ['When will the 2027 cherry blossom forecast come out?', '', /2010|Japan Weather Association/i],

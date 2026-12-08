@@ -170,8 +170,8 @@ function search(q, n, topicWords, chat) {
   if (chatLow) topicWords = (topicWords || []).concat(words(chatLow));   // a follow-up: the earlier questions' words, a light nudge
   // cherry blossoms (8 Dec 2026, the first ad readers): a follow-up that names a city ("Where are the best spots in Tokyo?"
   // after "when is the best time for cherry blossom") keeps the blossoms, though naming a place otherwise starts a new topic
-  const sakQ = SAKQ.test(qLow) || (SAKQ.test(String(chat || '').toLowerCase().replace(/\bsakura-page\b/g, '')) && SAKFOLLOW.test(qLow) && qLow.length < 90)
-    || (/\bsakura-page\b/.test(String(chat || '')) && SAKPAGE.test(qLow) && qLow.length < 90);   // on the cherry blossom page, "best spots in Tokyo?" means blossom spots
+  const sakQ = !/\bvisas?\b|evisa/.test(qLow) && (SAKQ.test(qLow) || (SAKQ.test(String(chat || '').toLowerCase().replace(/\bsakura-page\b/g, '')) && SAKFOLLOW.test(qLow) && qLow.length < 90)
+    || (/\bsakura-page\b/.test(String(chat || '')) && SAKPAGE.test(qLow) && qLow.length < 90));   // on the cherry blossom page, "best spots in Tokyo?" means blossom spots
   const nosheet = NOSHEET.test(qLow) || (NOSHEET.test(chatLow) && !/\b(tokyo|kyoto|osaka|japan rail|jr pass|shinkansen|hiroshima|sapporo|fukuoka|narita|haneda|kansai)\b/.test(qLow));
   const tw = (topicWords || []).map(stem).filter(w => !base.includes(w));
   // health cost questions: readers say "expensive" or "cost"; JNTO says "medical expenses" and "estimate"
@@ -189,13 +189,14 @@ function search(q, n, topicWords, chat) {
   if (/how long\b.{0,40}\b(train|shinkansen|bus|ride|trip)|journey time/.test(qLow)) qs.push(stem('journey'));
   // how long a visa takes (email reply, 6 Dec 2026: "visa ke liye kitna time lagta hai?" got "no checked processing time"
   // although VFS, the Embassy and MOFA each say something): bring in the processing pieces
-  if (/\bvisa|evisa/.test(qLow) && /how long|how much time|how many days|processing|time (does|will) it take|take(s)? (time|long)|\bwait/.test(qLow)) qs.push(stem('processing'), stem('working'), stem('week'));
+  if (/\bvisa|evisa/.test(qLow) && /how long|how much time|how many days|processing|how early|how far ahead|how soon|in advance|when (should|do|can|must) (i|we) apply|time (does|will) it take|take(s)? (time|long)|\bwait/.test(qLow)) qs.push(stem('processing'), stem('working'), stem('week'));
   if (/\bvisas?\b|visa-free/.test(qLow) && isVisaQ(qLow)) {   // not a Visa card question (6 Dec 2026, B114)
    // 6 Dec 2026 (D66): readers say "Americans" or "without a visa"; MOFA says "Exemption of Visa"; family visits are VFS's "Visiting Relatives"
     if (/need|without|free|countries|nationals?|citizens?|passports?|\b[a-z]+(?:ans|ese|ish|is|ers)\b/.test(qLow) && !/document|fee|cost|how long|photo|form|multiple/.test(qLow)) qs.push(stem('exemption'), stem('exempted'));
     if (/sister|brother|famil|relative|friend|parent|mother|father|\bson\b|daughter|wife|husband|cousin|uncle|aunt|invit/.test(qLow)) qs.push(stem('relatives'), stem('inviter'), stem('guarantor'));
   }
   if (/visit japan web|\bvjw\b/.test(qLow)) qs.push(stem('customs'), stem('declaration'), stem('declaring'));   // 2 Dec 2026: the entry form, not sightseeing
+  const visaWord = /\bvisas?\b|evisa/.test(qLow) && isVisaQ(qLow);
   const namedPlaces = (qLow.match(new RegExp(PLACE_Q.source, 'g')) || []).map(w => w.replace(/\\b/g, ''));
   const sightsQ = /what (can|to|should|is there to) (we |i |you )?(see|visit)\b|what (is there )?to do (in|around|near)\b|things to (see|do)|\bsights?\b|sightseeing|worth (seeing|visiting)|places to (see|visit)/.test(qLow);   // 2 Dec 2026: "what can we visit in Kanazawa?" = that place's sights overview (scored below)
   if (/(talk|call|speak|chat)\w*.{0,20}phone|phone calls?/.test(qLow) && /train|bus|subway|shinkansen|metro/.test(qLow)) qs.push(stem('silent'), stem('manners'), stem('frowned'));   // 2 Dec 2026 (w115): phone manners on trains, not SIM cards
@@ -229,6 +230,7 @@ function search(q, n, topicWords, chat) {
     if (s > 0 && KB[i].t.startsWith('asakusa >') && !/asakusa|senso-?ji|sensoji|kaminarimon|nakamise|hozomon|sanja|hagoita|kappabashi|hanayashiki|sumida|mizumachi|skytree|tawaramachi|rokku|taito|omikuji|nitenmon|tokyo cruise|mizube|water ?bus|setsubun/.test(qLow)) s *= 0.5;   // 5 Dec 2026 (w158): the Asakusa pieces name Tokyo, Ueno, the airports and the weather
     if (s > 0 && KB[i].t.startsWith('fushimi arashiyama >') && !/fushimi|inari|arashiyama|sagano|bamboo|tenryu|togetsu|randen|hozu|monkey park|iwatayama|nonomiya|jojakko|adashino|otagi|gio-?ji|torokko|romantic train|kimono forest|kameoka/.test(qLow)) s *= 0.5;   // 5 Dec 2026 (w157): the pieces name Kyoto Station, Osaka and the JR lines
     if (sakQ && s > 0 && /cherry blossom|hanami|sakura/i.test(KB[i].t)) { s += 3; if (SAKWHEN.test(qLow) && /When is cherry blossom season/.test(KB[i].t)) s += 3; if (/\bwhere\b|spots?|places?|parks?|\bsee\b|night|illuminat|lit up/.test(qLow) && /Where can I see cherry blossoms|Chureito|Hirosaki|Nara and Yoshino|Goryokaku/.test(KB[i].t)) s += 3; }   // 8 Dec 2026: a blossom question gets the blossom notes before the general seasons piece, and a "when" question their dates
+    if (s > 0 && visaWord && !/^(japan visa|travel entry) >/.test(KB[i].t)) s *= 0.4;   // 8 Dec 2026: a visa question that also names the season or a city ('a visa for cherry blossom season') wants the visa notes
     if (s > 0 && !sakQ && KB[i].t.startsWith('cherry blossom >') && !/cherry|sakura|hanami|blossom|bloom|shinjuku gyoen|chidorigafuchi|meguro river|torinuke|\bmint\b|hirosaki|yoshino|maruyama|daigoji|matsumae|goryokaku|chureito|golden week|hay fever|pollen/.test(qLow)) s *= 0.5;   // 5 Dec 2026 (w156): the cherry blossom pieces name every city
     if (/\b(wear|clothes|clothing|jacket|coat|pack|packing|weather|cold|warm|temperature|rain)\b/.test(qLow) && /\bapril\b|late march|end of march|\bspring\b|cherry|sakura|hanami/.test(qLow) && /Weather in late March and early April/.test(KB[i].t)) s += 6;   // 8 Dec 2026: "What should I wear in April?" gets the blossom note's JMA weather piece
     if (s > 0 && KB[i].t.startsWith('himeji >') && !/himeji|koko-?en|shosha|engyoji|maniden|shirasagi|otemae|sanyo himeji/.test(qLow)) s *= 0.5;   // 5 Dec 2026 (w155): the Himeji pieces name Osaka, Kyoto, Kobe and the JR passes
