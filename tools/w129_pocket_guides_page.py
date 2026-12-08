@@ -135,6 +135,10 @@ body.append('<section class="pga-how"><h2>How to keep one on your phone</h2><ol>
             '<li>Open the guide while you have signal.</li>'
             '<li>Add it to your Home Screen (on iPhone: Share, then Add to Home Screen; on Android: the menu, then Add to Home screen).</li>'
             '<li>Open it once from the new icon while still online, and wait for &ldquo;Ready offline &#10003;&rdquo;.</li></ol></section>')
+# 8 Dec 2026 (B126): a channel code on this page (agent-, yt-, wa-) goes on to the guide the reader opens, so a card
+# handed out by a travel agency still counts as that agency's inside the guide; every other visit keeps src=all.
+body.append('<script>(function(){var m=/[?&]src=((?:agent|yt|wa)-[a-z0-9_-]{1,36})(?:&|#|$)/.exec(location.search+"&");'
+            'if(!m)return;document.querySelectorAll("a.pga-card").forEach(function(a){a.href=a.getAttribute("href").replace("src=all","src="+m[1]);});})();</script>')
 body.append("</main>\n\n")
 
 page = head + "\n".join(body) + tail
