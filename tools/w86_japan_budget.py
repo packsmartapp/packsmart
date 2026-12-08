@@ -860,8 +860,9 @@ var INTRO=null;function introOn(){if(INTRO!==null)return INTRO;var seen=false;tr
 function introDone(){INTRO=false;try{localStorage.setItem('budgetIntro','1');}catch(e){}}
 /* where this visitor came from (owner, 29 Nov 2026: the Google Search ad test). The landing ?src= (sanitised to [a-z0-9_-],
    40 chars) and whether it was a paid click (gclid/gbraid/wbraid, or utm_medium cpc) are kept for 30 days in localStorage
-   'psAttr', so a reader who comes back later still counts. A paid visit is not overwritten by our own internal ?src= links. */
-var ATTR=(function(){var q,src='',paid=false,a=null;try{q=new URLSearchParams(location.search);src=(q.get('src')||q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);paid=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||/^(cpc|ppc|paid)$/i.test(q.get('utm_medium')||'');}catch(e){}
+   'psAttr', so a reader who comes back later still counts. A paid visit is not overwritten by our own internal ?src= links.
+   Our own ad codes (src=ads_..., e.g. ads_ph-art_sakura from w166 when an ad reader comes on from the cherry blossom page) count as paid too (8 Dec 2026). */
+var ATTR=(function(){var q,src='',paid=false,a=null;try{q=new URLSearchParams(location.search);src=(q.get('src')||q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);paid=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||/^(cpc|ppc|paid)$/i.test(q.get('utm_medium')||'')||/^ads_/.test(src);}catch(e){}
  try{a=JSON.parse(localStorage.getItem('psAttr')||'null');}catch(e){}
  if(a&&!(Date.now()-a.t<30*864e5))a=null;
  if(paid||(src&&!(a&&a.paid))){a={src:src||(a&&a.src)||'',paid:paid?1:0,t:Date.now()};try{localStorage.setItem('psAttr',JSON.stringify(a));}catch(e){}}
