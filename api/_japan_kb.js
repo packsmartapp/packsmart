@@ -970,7 +970,7 @@ export default [
 },
 {
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Cherry blossom day trips from Tokyo > Kawazu-zakura in Kawazu (Izu): cherry blossoms in February, Kawazu Sakura Matsuri 2027",
-"x": "- 2027 dates announced: \"第37回 河津桜まつり ... 2027年2月6日（土）〜3月7日（日）／30日間\" (the 37th Kawazu Sakura Festival, 6 February to 7 March 2027); \"開催期間と桜の見頃は必ずしも一致しません\" (festival dates and best viewing do not always match) (kawazuzakura.jp, the festival site the Kawazu Town Tourism Association links as official; read 8 Dec 2026).\n- Night light-up 2027: \"2027年2月6日（土）〜3月7日（日）の18:00〜21:00、館橋・踊り子温泉会館周辺\" (18:00-21:00 around Tachi Bridge and the Odoriko Onsen Kaikan). One older line on the same page still says the times are to be announced: re-check in January 2027.",
+"x": "- 2027 dates announced: \"第37回 河津桜まつり ... 2027年2月6日（土）〜3月7日（日）／30日間\" (the 37th Kawazu Sakura Festival, 6 February to 7 March 2027); \"開催期間と桜の見頃は必ずしも一致しません\" (festival dates and best viewing do not always match) (kawazuzakura.jp, the festival site the Kawazu Town Tourism Association links as official; read 8 Dec 2026).\n- Night light-up 2027: \"2027年2月6日（土）〜3月7日（日）の18:00〜21:00、館橋・踊り子温泉会館周辺\" (18:00-21:00 around Tatebashi Bridge and the Odoriko Onsen Kaikan). One older line on the same page still says the times are to be announced: re-check in January 2027.",
 "u": []
 },
 {
@@ -1126,6 +1126,106 @@ export default [
 {
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Crowds and holidays in spring 2027",
 "x": "- Official crowd measures seen: one-way walking (Ueno's Sakura-dori, Chidorigafuchi weekends, Meguro River, the Mint), timed booking (Shinjuku Gyoen, the Mint), traffic restrictions (Yoshino, Hakodate, Matsumae, Fujiyoshida), no festival at Chureito in 2026. Quieter times: weekday daytime at the Mint; mornings at the Meguro River.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Tokyo first, or Kyoto and Osaka first? (which order follows the blossoms)",
+"x": "Read 8 Dec 2026; built from the JMA table at the top of this note and `japan-itinerary-sources.md`.\n- On average Tokyo blooms a few days before Kyoto and Osaka: JMA normals (1991-2020) Tokyo full bloom 31 March, Kyoto 4 April, Osaka 4 April (first bloom Tokyo 24 March, Kyoto 26 March, Osaka 27 March).\n- 2026 went the same way: full bloom Tokyo 28 March, Kyoto 30 March, Osaka 3 April (JMA).\n- So Tokyo first, then Kyoto and Osaka, usually follows the blossoms west. The gap is only a few days and changes every year, so keep a day or two flexible and check the live updates from about a week before.\n- Our 10-day route flies into Tokyo and out of Kansai Airport, which fits this order (`japan-itinerary-sources.md`).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Cherry blossom season with young children (families)",
+"x": "Read 8 Dec 2026; built from this note and `japan-family-dietary-sources.md`, `ueno-sources.md`.\n- Shinjuku Gyoen: junior-high-school age and under enter free (adults 500 yen; admission page, read 5 Dec 2026); alcohol is banned, so it is calmer than party parks; 2026 needed booking on the peak weekends (see \"Do I need to book Shinjuku Gyoen?\").\n- Ueno Park: blossoms plus Ueno Zoo, the Tokyo National Museum and the National Science Museum in the same park (Keisei's list of sights at Keisei Ueno), handy when small children need a change or it rains.\n- Crowds: GO TOKYO says weekday early mornings are the calmest and popular parks fill quickly on sunny weekends; narrow riverside paths (the Meguro River, the Philosopher's Path) get very crowded at peak, which is hard with a stroller.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Cherry blossom season with young children (families)",
+"x": "- Trains: children 6 to 11 pay the child fare on JR (half the adult fare); under-6s travel free with a paying passenger (JR West rules; up to two). Strollers can go on the Shinkansen without a reservation; the space behind the last row is for \"seat with an oversized baggage area\" bookings (JR Central, JR West).\n- Airports: Narita lends strollers free at its information counters; Narita and Haneda have nursing rooms in every terminal (airports' own pages).\n- Toilets: no official page gives queues; some festivals add temporary toilets; use station and department store toilets before you settle in.\n- Warmth: evenings are cold (Tokyo April average low 9.8 °C, JMA); bring a layer and a blanket for children.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Rain, or the blossoms are over: backup plans",
+"x": "Read 8 Dec 2026; built from this note and `ueno-sources.md`, `tokyo-sights-sources.md`, `osaka-sights-sources.md`.\n- Blossoms already falling: follow them later. Late double cherries (yaezakura) bloom after Somei-yoshino: the Japan Mint's Torinuke in Osaka (2026: 9 to 15 April) and Shinjuku Gyoen's Kanzan (mid to late April). Yoshino's upper slopes bloom last (2026 updates ran to 14 April). Further north the season runs later: Aomori full bloom 26 April, Hakodate 2 May, Sapporo 6 May on average; Hirosaki's festival is 16 April to 5 May 2027.\n- Not open yet: Fukuoka and Kochi average first bloom 22 March, two days before Tokyo (JMA normals), so the south opens first; otherwise wait, since first bloom to full bloom takes about a week (Tokyo 7 days, Kyoto 9 on average).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Rain, or the blossoms are over: backup plans",
+"x": "- Rainy day indoors, Tokyo: Ueno's museums (Tokyo National Museum, National Science Museum) and the zoo next to the park; Miraikan (science museum) in Odaiba. Osaka: Osaka Aquarium Kaiyukan (\"Time required: 120 minutes\"; tickets for busy days can sell out, so book ahead). Department store food halls are dry and sell hanami bento.\n- JMA's live page updates three times a day (08:30, 11:30, 17:30), so check it the evening before you go.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Tokyo to Kyoto by Shinkansen in cherry blossom season (times, booking, luggage)",
+"x": "Read 8 Dec 2026 (JR Central, smartEX; plus `japan-basics-sources.md` and `etiquette-sources.md`).\n- Times, Tokyo to Kyoto, from JR Central's westbound timetable valid from 14 March 2026 (a basic timetable, not every train): Nozomi 1, 6:00 to 8:09 (2 h 9 min); Nozomi 7, 6:48 to 9:02 (2 h 14 min); Hikari 631, 6:21 to 9:08 (2 h 47 min); Hikari 701, 7:03 to 9:43 (2 h 40 min); Kodama 803, 6:57 to 10:36 (3 h 39 min; Kodama stops at every station). So: Nozomi about 2 hours 10, Hikari about 2 hours 40 to 50, Kodama about 3 hours 40. Kyoto's tourism association says \"approximately 130 minutes\" by Nozomi and 170 by Hikari.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Tokyo to Kyoto by Shinkansen in cherry blossom season (times, booking, luggage)",
+"x": "- When seats go on sale (JR Central): \"Reserved seats go on sale from 10:00 AM one month before the departure date of your train (the same day of the previous month)\", the same for the JAPAN RAIL PASS. smartEX also takes some bookings from 5:30 am one year ahead, but train and seat are only confirmed about a month before (smartEX's and JR Central's pages give different times for that confirmation).\n- \"During the peak periods, Nozomi trains do not have non-reserved seat setting available\" (JR Central). Book on the day the seats open if your dates are fixed on a busy weekend in late March or early April.\n- Big suitcases: baggage over 160 cm in total needs a reserved \"seat with an oversized baggage area\"; without one, JR Central charges a 1,000 yen fee (see `etiquette-sources.md`). Strollers do not need it.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Tokyo to Kyoto by Shinkansen in cherry blossom season (times, booking, luggage)",
+"x": "- Fares: see \"Is the Japan Rail Pass worth it\" in `japan-itinerary-sources.md` (Smart EX fare tables, 4 Dec 2026).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Hotels and inns in cherry blossom season (booking and accommodation tax)",
+"x": "Read 8 Dec 2026.\n- When to book: no official source gives a time to book hotels for cherry blossom season (none found at JNTO, GO TOKYO or Kyoto's tourism association, 8 Dec 2026). What is official: full bloom in Tokyo, Kyoto and Osaka falls within a few days of each other on average (31 March to 4 April), so the same nights are busy in all three; Golden Week (29 April, 1 to 5 May 2027) is Japan's busiest holiday (\"Consider planning your trip to avoid peak travel times\", JNTO spring guide).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Hotels and inns in cherry blossom season (booking and accommodation tax)",
+"x": "- Accommodation tax, paid to the hotel per person per night (city and prefecture pages, read 8 Dec 2026):\n  - Kyoto City, from 1 March 2026, by room rate per person (room only): under 6,000 yen, 200 yen; 6,000 to under 20,000, 400 yen; 20,000 to under 50,000, 1,000 yen; 50,000 to under 100,000, 4,000 yen; 100,000 and over, 10,000 yen.\n  - Tokyo: 100 yen (10,000 to under 15,000 yen a night) or 200 yen (15,000 and over); under 10,000 not taxed. From 1 April 2027: 3% of the room rate, stays under 13,000 yen not taxed, and it also covers simple lodgings and private rentals (Tokyo Metropolitan Government Bureau of Taxation). You may be asked to pay it at the front desk.\n  - Osaka Prefecture: under 5,000 yen not taxed; 5,000 to under 15,000, 200 yen; 15,000 to under 20,000, 400 yen; 20,000 and over, 500 yen (page updated 23 Oct 2026).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Hotels and inns in cherry blossom season (booking and accommodation tax)",
+"x": "- Ryokan: see the onsen notes for inn bath and tattoo rules; meals and room rates are the inn's own.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Cherry blossom boats and river cruises (Kyoto, Tokyo, Osaka)",
+"x": "Read 8 Dec 2026; 2026 details unless marked; 2027 not announced.\n- Kyoto, Okazaki Sakura Canal boat (岡崎桜回廊十石舟めぐり, Kyoto City Tourism Association event page): 2026 ran 20 March to 15 April, 9:30 to 16:30, every 15 minutes, from the Nanzenji boat landing (in front of the Lake Biwa Canal Museum) to Ebisugawa Dam and back, about 3 km, about 25 minutes. Online advance tickets (110 yen fee). Fares 2026: adults (junior high and up) 2,000 yen, elementary 1,000 yen, 3 and over 500 yen; under 3 free on a parent's lap. 2027 dates not announced.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Cherry blossom boats and river cruises (Kyoto, Tokyo, Osaka)",
+"x": "- Kyoto, Hozugawa River boat ride (保津川下り, Kameoka to Arashiyama; hozugawakudari.jp): about 100 minutes (60 to 110 depending on water); from 10 March 2027, 9:00 to 15:00, hourly on weekdays, on weekends boats leave when full. No one under 80 cm tall may board, not even on a lap (life-jacket rule). Online booking for 9 or fewer up to the day before; same-day tickets at the window. Runs in rain with a canopy; cancelled at high water. Spring cherry blossoms are one of its seasons.\n- Tokyo, Chidorigafuchi rowing boats (Chiyoda City): 2026 cherry season 26 March to 6 April, pre-bought timed tickets, open at night during the light-up; rowing boats only, up to 3 people a boat (babies count); under-15s need someone of high-school age or older.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Cherry blossom boats and river cruises (Kyoto, Tokyo, Osaka)",
+"x": "- Tokyo, Sumida River: Tokyo Cruise ran spring cherry cruises in 2026 (web booking, closes 17:00 the day before), but its page for them was not readable on 8 Dec 2026; the Tokyo Mizube Line resumed 17 October 2026 (Asakusa-Odaiba, mainly Wednesday to Sunday). Check the operators for spring 2027.\n- Osaka: Kema Sakuranomiya Park, \"approximately 4,500 cherry trees\" along the Okawa river (Osaka Convention & Tourism Bureau). Osaka Suijo Bus's Aqua-Liner (about 55 minutes) runs a different spring timetable 25 March to 10 April; its hanami cruise details were not readable.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Somei-yoshino, weeping cherries and double cherries (varieties and when they bloom)",
+"x": "Read 8 Dec 2026 (JMA, Ministry of the Environment's Shinjuku Gyoen page, JNTO).\n- Somei-yoshino: the pale tree JMA mainly observes for its bloom dates (\"観測の対象は主にそめいよしの\"); a cross of Edo-higan and Oshima-zakura. First bloom = 5 or 6 flowers open on the sample tree; full bloom = about 80% of buds open (JMA). Where it does not grow, JMA observes hikanzakura (Okinawa) or ezoyamazakura (parts of Hokkaido).\n- Shinjuku Gyoen (about 70 varieties, about 900 trees): kanzakura February to early March; Somei-yoshino (about 300 trees) late March to early April; Ichiyo early to mid April, \"starting as the Somei-yoshino finish\"; Kanzan, the typical double cherry, mid to late April. \"Yaezakura\" is not a variety name but a word for double-flowered cherries, best in mid-April.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Somei-yoshino, weeping cherries and double cherries (varieties and when they bloom)",
+"x": "- Weeping cherries (shidarezakura): JNTO: \"The flowering period of the shidarezakura starts in late March and extends to April.\" Maruyama Park's famous tree is a weeping cherry. No official page we read says they open before Somei-yoshino.\n- So if the Somei-yoshino are over, double cherries in mid to late April (Shinjuku Gyoen's Kanzan, the Mint's Torinuke) and the north are the next chance.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Drones, cameras and the trees: hanami park rules",
+"x": "Read 8 Dec 2026.\n- Drones: banned in Tokyo metropolitan parks, Ueno Park included (\"公園におけるドローンの飛行は禁止\", radio-controlled toys too; Tokyo Bureau of Construction); bringing one into Shinjuku Gyoen is banned. Japan's rules (MLIT): drones of 100 g or more must be registered; flying over densely inhabited districts (most of central Tokyo, Kyoto and Osaka), near airports, above 150 m, at night or close to people needs permission in advance. In practice a visitor cannot fly at a city hanami spot.\n- Trees: Shinjuku Gyoen bans picking or damaging plants, climbing trees and entering planted or roped-off areas; it also bans tents, parasols and stoves, and filming people with equipment during the cherry period. No official page we read names shaking branches, but damaging plants is banned, so do not pull or shake branches or pick blossoms.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Drones, cameras and the trees: hanami park rules",
+"x": "- Saving a spot: Tokyo metropolitan parks allow it only in each park's set places and hours, never unattended and never by someone hired to do it (\"無人での場所とりは禁止\"). Kitanomaru Park bans it; Kyoto Gyoen bans sheets that block viewing (2023 notice), long parties, tents, fire and tripods used to hold a spot.\n- Photos: Kyoto Gyoen also asks for no lights at night; Gion's private lanes have no-photo notices (see `kyoto-sights-sources.md`). Early morning is quietest (GO TOKYO).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Sakura souvenirs and tax-free shopping",
+"x": "Read 8 Dec 2026.\n- Souvenirs: no official page we read lists cherry blossom souvenirs. What is official: department stores and delicatessens sell special hanami bento in spring (JNTO), and the shopping streets in our notes are Nakamise in Asakusa and Ameyoko in Ueno.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Sakura souvenirs and tax-free shopping",
+"x": "- Tax-free since 1 November 2026 (Japan Tourism Agency): you pay the tax-inclusive price in the shop; the tax is refunded after customs confirms at departure that the goods leave Japan. Spend 5,000 yen or more (before tax) a day at one shop; within 90 days of buying, show your passport at a tax-free terminal (kiosk) at the airport or port before checking your bags, with the goods with you; Green on the screen means done, Red means an inspection. At Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Naha you can use Visit Japan Web instead. How and when the refund is paid depends on the shop (ask when you buy). Consumables used up in Japan are not refunded.",
 "u": []
 },
 {
@@ -8920,7 +9020,7 @@ export default [
 },
 {
 "t": "japan itinerary > Japan itinerary for 10 and 14 days, and is the Japan Rail Pass worth it: verified facts and sources > The sum for each route in the article (worked from the fares above, adult, 4 Dec 2026) > Is the Japan Rail Pass worth it for 10 days (Tokyo, Kyoto, Osaka)?",
-"x": "- 10 days, fly into Tokyo and out of Kansai Airport: Tokyo - Kyoto 13,970 + Kansai Airport by HARUKA One-way Ticket\n  1,900 = 15,870 yen for the fares we could confirm, against 50,000 yen for the 7-day pass. The JR fares for Kyoto -\n  Nara and back and Kyoto - Osaka were not on a page we could read. The pass does not pay off.\n- 10 days, fly into and out of Tokyo: Tokyo - Kyoto 13,970 + Shin-Osaka - Tokyo 14,520 = 28,490 yen against 50,000.\n  The pass does not pay off.",
+"x": "- 10 days, fly into Tokyo and out of Kansai Airport: Tokyo - Kyoto 13,970 + Kansai Airport by HARUKA One-way Ticket\n  1,900 = 15,870 yen for the fares we could confirm, against 50,000 yen for the 7-day pass. The JR fares for Kyoto -\n  Nara and back and Kyoto - Osaka were not on a page we could read. The pass does not pay off.\n- The 50,000 yen is the 7-day pass bought online on the JAPAN RAIL PASS official site; bought at an overseas JR-designated\n  agency it is 53,000 yen (14-day 84,000, 21-day 105,000). Children 6 to 11 pay half (7-day 25,000 online). For a family,\n  compare the pass with the same single fares per person: a child's Shinkansen fare is also about half.\n- 10 days, fly into and out of Tokyo: Tokyo - Kyoto 13,970 + Shin-Osaka - Tokyo 14,520 = 28,490 yen against 50,000.\n  The pass does not pay off.",
 "u": []
 },
 {

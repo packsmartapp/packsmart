@@ -64,6 +64,9 @@ way, Nozomi or Mizuho reserved seat, normal season:
 - 10 days, fly into Tokyo and out of Kansai Airport: Tokyo - Kyoto 13,970 + Kansai Airport by HARUKA One-way Ticket
   1,900 = 15,870 yen for the fares we could confirm, against 50,000 yen for the 7-day pass. The JR fares for Kyoto -
   Nara and back and Kyoto - Osaka were not on a page we could read. The pass does not pay off.
+- The 50,000 yen is the 7-day pass bought online on the JAPAN RAIL PASS official site; bought at an overseas JR-designated
+  agency it is 53,000 yen (14-day 84,000, 21-day 105,000). Children 6 to 11 pay half (7-day 25,000 online). For a family,
+  compare the pass with the same single fares per person: a child's Shinkansen fare is also about half.
 - 10 days, fly into and out of Tokyo: Tokyo - Kyoto 13,970 + Shin-Osaka - Tokyo 14,520 = 28,490 yen against 50,000.
   The pass does not pay off.
 

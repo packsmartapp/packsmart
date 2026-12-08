@@ -157,6 +157,18 @@
       "what": "Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78)",
       "where": "docs/research/cherry-blossom-sources.md",
       "how": "Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs."
+    },
+    {
+      "due": "2027-02-15",
+      "what": "Spring 2027 cherry blossom boats and the Japan Mint's Torinuke: 2027 dates and booking (Okazaki canal boat, Chidorigafuchi boats, Tokyo Cruise, Osaka's Okawa cruises, the Mint)",
+      "where": "docs/research/cherry-blossom-sources.md (\"Cherry blossom boats and river cruises\", \"Where can I see cherry blossoms in Osaka?\")",
+      "how": "Read each operator's own page; replace the 2026 lines with 2027 ones; re-run w74 and node tools/packy_eval.mjs."
+    },
+    {
+      "due": "2027-03-15",
+      "what": "Tokyo's accommodation tax changes to 3% on 1 April 2027",
+      "where": "docs/research/cherry-blossom-sources.md (\"Hotels and inns in cherry blossom season\")",
+      "how": "Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74."
     }
   ]
 }
