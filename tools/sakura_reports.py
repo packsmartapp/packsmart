@@ -8,7 +8,8 @@ times a day from December to June) and writes each city's 2027 date into tools/s
 Safety: for every city it also reads JMA's normal ("平年日") and checks it against ours; a mismatch or a missing city
 aborts without writing (a changed page fails loudly). A date already recorded is never removed.
 
-Then rebuild the hub (w73 and the chain after it) and push after the owner's OK.
+Then rebuild the hub (w73 and the chain after it; w167 puts the same tracker on the cherry blossom article) and push
+after the owner's OK.
 Run:  python3 -I tools/sakura_reports.py            (add --dry to print without writing)
 """
 import datetime
