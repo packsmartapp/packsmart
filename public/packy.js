@@ -20,6 +20,7 @@
     japan: {
       name: 'Japan', flag: '🇯🇵',
       hello: 'Konnichiwa! 👋 I’m Packy, your Japan travel buddy. Ask me about getting around: trains, airports, money, luggage and more. My answers come from official sources like JR, the airports and JNTO. You can ask in your own language too: हिन्दी, Español, Français…',
+      hellos: { sakura: 'Konnichiwa! 👋 I’m Packy, your Japan travel buddy. Ask me about the cherry blossoms: when they bloom, the best spots in Tokyo, Kyoto and Osaka, night light-ups, day trips and hanami manners. My answers come from official sources like the Japan Meteorological Agency, JNTO and the parks themselves. You can ask in your own language too: Filipino, Bahasa Indonesia, Español…' },
       starters: {
         '': ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Can I use the JR Pass on the Nozomi?'],
         sapporo: ['How do I get from Sapporo Station to New Chitose Airport?', 'Where are the ATMs at Sapporo Station?', 'How do I get to Otaru from Sapporo?'],
@@ -289,7 +290,7 @@
   }
   function start() {
     if (started) return; started = true;
-    botRow(fmt(C.hello));
+    botRow(fmt((startKey && C.hellos && C.hellos[startKey]) || C.hello));
     history.forEach(function (h) { meRow(h.q); botRow(answerHtml(h.a, h.guide, h.offer)); });
     var last = history[history.length - 1];
     chips(last && last.next && last.next.length ? last.next : STARTERS, last ? 'Ask next' : 'Try one of these');

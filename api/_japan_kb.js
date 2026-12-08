@@ -784,6 +784,11 @@ export default [
 "u": []
 },
 {
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > How do I plan a cherry blossom trip to Japan? (step by step)",
+"x": "Read 8 Dec 2026; every fact from the sections of this note named in brackets, or from `japan-visa-sources.md`.\n1. Pick your dates from the averages (JMA normals 1991-2020, table above): Tokyo first bloom 24 March, full bloom 31 March; Kyoto 26 March and 4 April; Osaka 27 March and 4 April. So the last days of March and the first days of April usually catch Tokyo, Kyoto and Osaka. In 2026 the bloom was earlier (Tokyo full bloom 28 March). Best viewing lasts roughly one to two weeks from full bloom (GO TOKYO). The bloom moves north: Sendai mid-April, Hirosaki late April (festival 16 April to 5 May 2027), Hakodate and Sapporo early May. Earlier than that: Kawazu-zakura in February (festival 6 February to 7 March 2027).\n2. Watch the forecasts: JMA does not forecast; private forecasters start their 2027 forecasts from about mid-December 2026 and update them through spring. Keep some flexibility: a warm or cold March moves the bloom by a week or more.\n3. Avoid the busiest days if you can (Crowds and holidays): Saturday 20 to Monday 22 March 2027 is a three-day weekend in Japan, and Golden Week runs 29 April and 1 to 5 May 2027. Weekday mornings are calmest in the parks (GO TOKYO).\n4. If you need a visa, apply early: MOFA says processing takes about one week once all documents are in, longer if the embassy has to consult Tokyo; the visa check on our page says whether your passport needs one.\n5. Book what can be booked (bookings section): Shinjuku Gyoen used timed booking on the 2026 peak weekends; the Japan Mint's Torinuke in Osaka is booked online, first come first served (2026 bookings opened 18 March); Chidorigafuchi's boats sold timed tickets from 10 March in 2026; Nijo Castle's night event had date-specific tickets on some days. 2027 booking dates are not announced.\n6. Plan a day and a night: most big spots are free and open in the daytime; the light-ups run roughly 18:00 to 21:00 or 22:00 (night section, 2026 times).\n7. Pack layers (weather section): Tokyo in March averages a daily high of 14.2°C and a low of 5.0°C; evenings at hanami are cold. Bring a sheet to sit on and a bag for your rubbish (hanami section).",
+"u": []
+},
+{
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > When will the 2027 forecast come out? Does JMA forecast?",
 "x": "- JMA does not forecast any more. Press release of 25 December 2009 (平成21年12月25日): \"気象庁では、昭和30年から毎年3月～4月にかけて、全国（沖縄・奄美地方除く）の気象台等が観測しているさくらを対象として、さくらの開花予想の発表を行ってきましたが、最近では、全国を対象とした当庁と同等の情報提供が民間気象事業者から行われています。このため、当庁でこれまで行ってきた応用気象情報としてのさくらの開花予想の発表につきましては、来春から行わないこととします。なお、生物に及ぼす気候の影響を知ることを目的としたさくらの開花の観測は引き続き行うこととします。\" So: JMA forecast from 1955 to spring 2009; none from 2010; it still observes and publishes the actual dates (jma.go.jp/jma/press/0912/25a/091225sakura.html, read 5 Dec 2026).",
 "u": []
@@ -796,6 +801,16 @@ export default [
 {
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > When will the 2027 forecast come out? Does JMA forecast?",
 "x": "- Tokyo's parks: the Bureau of Construction and the Tokyo Metropolitan Park Association post bloom status for Tokyo metropolitan parks each spring; in 2026 from 13 March \"～令和８年４月上旬\", weekdays only (\"情報更新は、情報提供期間中の土・日・祝日を除き行います\"), in eight stages \"未開花・開花・３分咲・５分咲・７分咲・満開・散り始め・葉桜\" (press release 5 Mar 2026). 2027 dates not announced.\n- Yoshino: \"3月6日から、本ホームページにて開花予想日のご案内を開始しました（毎週金曜日更新）\" (Yoshino Visitors Bureau cherry page, 2026 season).\n- The Japan Mint sets its Torinuke week from a forecast by its own consultant: \"桜の開花予測については、過去の開花状況と気温との関係を参考に、当局の桜のコンサルタントに予測をお願いしております\"; dates are \"例年3月の中旬頃に決定し、記者発表しています\" (Mint Q&A).",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Where can I see cherry blossoms in Tokyo?",
+"x": "In short (8 Dec 2026, from the pieces below): yes, Tokyo is one of the easiest places to see them. When: the Japan Meteorological Agency's (JMA) Tokyo average (1991-2020) is first bloom 24 March and full bloom 31 March; in 2026 Tokyo opened 19 March and was in full bloom 28 March (JMA). Best viewing lasts roughly one to two weeks from full bloom (GO TOKYO). The 2027 dates depend on the weather; JMA does not forecast (private forecasters do, from about mid-December). Main spots, each free unless said:\n- Ueno Park: about 1,200 cherry trees, the Sakura-dori walk with lanterns after dark; open 5:00-23:00; JR Ueno 2 min.\n- Shinjuku Gyoen: about 900 trees of about 70 kinds, so blossoms from late March into late April; admission fee; alcohol banned; in 2026 booking was needed on the peak weekends.",
+"u": []
+},
+{
+"t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources > Where can I see cherry blossoms in Tokyo?",
+"x": "- Chidorigafuchi: the moat by the Imperial Palace, about 700 m of cherry trees, rowing boats and a night light-up (2026: 26 March to 6 April); Kudanshita or Hanzomon Station.\n- Meguro River (Naka-Meguro): about 800 trees along 3.8 km, lanterns 17:00-20:00 for 15 days after blooming; walk one way; sheets and parties are banned (Meguro City).\n- Sumida Park (Asakusa): about 510 trees by the river with Tokyo Skytree behind.\nFestival dates on these pages are 2026's (for example Ueno 14 March to 5 April 2026, Sumida Park 15 March to 5 April 2026); 2027 dates are not announced yet.",
 "u": []
 },
 {

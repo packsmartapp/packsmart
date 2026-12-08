@@ -625,6 +625,10 @@ const CASES = [
   ['What do I need for a hanami picnic?', 'japan', /What is hanami, and what do I bring/i],
   ['What is hanami?', 'japan', /flower-viewing/i],
   ['Where can I buy food for hanami?', 'japan', /hanami bento|boxed lunches/i],
+  // 8 Dec 2026, owner's screenshots: a plain Tokyo question gets the overview; a planning follow-up gets the planning steps, not the drinking note
+  ['can we see cherry blossom in tokyo?', 'japan', /In short \(8 Dec 2026/],
+  ['how do I plan for this?', 'japan', /How do I plan a cherry blossom trip/, /Can I drink beer or alcohol/, ['can we see cherry blossom in tokyo?']],
+  ['how do I plan for this?', 'japan', /How do I plan a cherry blossom trip/, /Can I drink beer or alcohol/, ['sakura-page']],
   ['When do the cherry blossoms bloom in Tokyo?', '', /3月24日|24 Mar/i],
   ['When is cherry blossom season in Kyoto?', '', /26 Mar|4 Apr/i],
   ['When will the 2027 cherry blossom forecast come out?', '', /2010|Japan Weather Association/i],
