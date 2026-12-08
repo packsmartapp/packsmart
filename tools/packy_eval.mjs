@@ -608,7 +608,7 @@ const CASES = [
   ['Which parks are good in Osaka?', 'japan', /cherry blossoms in Osaka/, null, ['sakura-page']],
   ['Where can I get a SIM card?', 'japan', /sim|esim/i, /cherry/i, ['sakura-page']],
   // 8 Dec 2026: ad readers from the Philippines: a visa question that names the season wants MOFA's processing time, not blossom notes
-  ["I'm from the Philippines, how early should I apply for a Japan visa for cherry blossom season?", 'japan', /approximately one week|five (5) working days/i, /^cherry blossom/i],
+  ["I'm from the Philippines, how early should I apply for a Japan visa for cherry blossom season?", 'japan', /approximately one week|five \(5\) working days/i, /^cherry blossom/i],
   ['How long does a Japan visa take from Manila?', 'japan', /approximately one week|processing/i],
   // 8 Dec 2026: the cherry gaps Packy had (day trips, night light-ups, hanami picnic, February)
   ['cherry blossom day trips from Tokyo', 'japan', /Kawazu|Odawara|Chureito|day trips from Tokyo/i],
