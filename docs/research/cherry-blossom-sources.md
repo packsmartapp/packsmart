@@ -128,6 +128,75 @@ Fares and prices: entry fees stay out of the body (Packy only, see "Prices (Pack
 - Dazaifu Tenmangu: about 500 cherry trees, late March to mid-April (`dazaifu-sources.md`).
 - Kamakura: cherries late March to early April (`kamakura-sources.md`).
 
+## Cherry blossom day trips from Tokyo
+Read 8 Dec 2026. No JNTO or GO TOKYO page lists cherry day trips from Tokyo, so this is our list of places in our notes, each with its own official source. Train times, not fares (none read for Kawazu).
+
+### Kawazu-zakura in Kawazu (Izu): cherry blossoms in February, Kawazu Sakura Matsuri 2027
+- 2027 dates announced: "第37回 河津桜まつり ... 2027年2月6日（土）〜3月7日（日）／30日間" (the 37th Kawazu Sakura Festival, 6 February to 7 March 2027); "開催期間と桜の見頃は必ずしも一致しません" (festival dates and best viewing do not always match) (kawazuzakura.jp, the festival site the Kawazu Town Tourism Association links as official; read 8 Dec 2026).
+- Night light-up 2027: "2027年2月6日（土）〜3月7日（日）の18:00〜21:00、館橋・踊り子温泉会館周辺" (18:00-21:00 around Tachi Bridge and the Odoriko Onsen Kaikan). One older line on the same page still says the times are to be announced: re-check in January 2027.
+- Trees and bloom (Kawazu Town Tourism Association, kawazu-onsen.com/sakura/): "河津川沿いには約850本もの桜が咲き、全体で約8,000本" (about 850 along the Kawazu River, about 8,000 in the town); "例年は2月初旬～3月初旬が開花時期。満開の期間は約1週間から10日" (usually blooms early February to early March; full bloom lasts about a week to 10 days); an early-blooming cherry found in Kawazu in 1955; "五～六分咲き以上で十分満足感" (even at 50-60% bloom it is well worth it). So it suits a February or early-March trip, before the Tokyo cherries.
+- Getting there: "特急「踊り子」で東京駅から約2時間40分" (Limited Express Odoriko from Tokyo Station about 2 h 40 min, no change), or change at Atami for an Izukyu train to Izukyu-Shimoda; "伊豆急行「河津駅」から桜並木へ徒歩約3分" (3 min walk from Izukyu Kawazu Station to the cherry avenue) (kawazuzakura.jp access page).
+- Crowds: "約62万人が訪れる早春の桜まつり" (about 620,000 visitors); "見頃の時期は平日も混雑します" (busy even on weekdays at the peak); drivers are offered park-and-train from Izu-Kogen Station; winter roads can ice. The original tree stands in a private garden: view it from the road, do not enter.
+
+### Cherry blossoms at Odawara Castle (Kanagawa)
+- Odawara Castle's flower calendar (odawaracastle.com, run for the city): Somei-yoshino "3月下旬〜4月中旬" (late March to mid-April), weeping cherry late March to early April, Kawazu-zakura early February to early March.
+- 2026 (city press release 19 Mar 2026): Somei-yoshino opened 19 March 2026 (26 March in 2025), best "about 10 days" after opening; light-up "小田原城幻想夜桜" 20 March to 5 April 2026, 18:00-21:00; the keep open to 19:00 (last entry 18:30) in that period. Park rules: no loud parties, "火気厳禁" (no fire, no gas stoves or barbecues), take rubbish home. Odawara Sakura Matsuri: "3月下旬〜4月上旬" (late March to early April); the castle park is one of the "日本さくらの名所100選". 2027 not announced.
+- "小田原駅から徒歩10分" (10 min walk from Odawara Station); no general car park. Odawara is on the Tokaido Shinkansen and the Odakyu line toward Hakone (see `hakone-sources.md`).
+
+### Cherry blossoms in Kamakura
+- Cherries late March to early April (tourism association FAQ, `kamakura-sources.md`); about an hour from Tokyo on the JR Yokosuka Line (times there).
+- Kamakura City Tourism Association cherry list (trip-kamakura.com, read 8 Dec 2026): about 37 places, including Wakamiya-oji's Dankazura ("about 500 m" between the second and third torii, cherries planted in the Taisho era, rebuilt in 2016, "今日では桜の名所"), Tsurugaoka Hachimangu, Kenchoji, Kotoku-in (the Great Buddha), Hasedera, Genjiyama Park, Kamakuragu and the Ofuna Flower Center. No spring light-up listed. Engakuji is not on the list.
+
+### Cherry blossoms with Mt Fuji: Chureito Pagoda (Fujiyoshida)
+- See the Chureito section above (2026 measures: timed entry to the deck with waits of 1-3 hours, no festival, traffic controls 1-19 April 2026; nothing posted for 2027 as of 8 Dec 2026) and `fuji-sources.md` for the highway bus from Busta Shinjuku and the Fujikyu line to Shimoyoshida.
+
+### Cherry blossoms at Matsumoto Castle (Nagano), night cherries
+- Matsumoto Castle's spring events page (the castle office, read 8 Dec 2026): "夜桜会 ... 松本城桜の開花宣言の3日後より8日間開催" (the night cherry event runs 8 days, from 3 days after the castle declares the cherries open); 17:30-21:00, last entry 20:50; "本丸庭園を夜間無料開放します。（ただし、天守には登れません）" (the Honmaru garden is free at night, but the keep cannot be climbed); "本丸庭園内へのアルコールの持込みは厳禁" (no alcohol); do not touch branches or flowers. The outer moat's cherry avenue "光の回廊" is lit 18:00-22:00 in the same period. Its dates depend on the bloom (Matsumoto's JMA-style dates are not in our notes); JNTO's forecast page lists Matsumoto.
+- From Shinjuku by Limited Express Azusa about 2 h 30 min (`matsumoto-sources.md`): a long day trip or an overnight stop.
+
+### Other cherry blossom trips from Tokyo
+- Ueno, Shinjuku Gyoen, Chidorigafuchi and the Meguro River are in Tokyo itself (above). Nikko and Hakone: no cherry facts read. Further away: Hirosaki (late April) and Hakodate (early May) by Shinkansen; Yoshino, Nara, Himeji and Kyoto from the Kansai side.
+
+## Where can I see cherry blossoms at night? (yozakura, light-ups)
+Read 8 Dec 2026. Every time below is spring 2026's; no 2027 date was on any page (say "2026's times; 2027 not announced"). GO TOKYO (gotokyo.org, the Tokyo Convention & Visitors Bureau's official site): "During cherry blossom season, many parks and gardens—and even some neighborhoods—light up their cherry trees from sundown. The illuminated flowers ... are called yozakura—cherry blossoms at night" (story "Tokyo's yozakura in 2026", updated 11 Mar 2026). JNTO ("Japan in April"): "Takada Castle Site Park in Niigata and Hirosaki Park in Aomori are great spots for nighttime blossom viewing." Nights are cold: lows 4-6°C in March (JMA, see the weather section); JNTO: "The temperatures can drop even lower at night, so make sure to bundle up if you will be out in the evening to view the yozakura!"
+
+### Night cherry blossoms in Tokyo (GO TOKYO, 2026 times)
+- Chidorigafuchi: light-up 26 March to 6 April 2026 from 18:00 (GO TOKYO event page, updated 23 Apr 2026); to about 21:00 (Chiyoda City, see above). "the illuminated blossoms and the buildings in the Marunouchi business district, complement each other beautifully."
+- Rikugien Gardens (Komagome Station 7 min walk): "Special Nighttime Viewing in Spring" for "roughly one week in mid- to late March 2026", 18:30-21:00, last entry 20:00; "Special night-viewing tickets are required for entry"; a weeping cherry "around 70 years old" (GO TOKYO, updated 25 Mar 2026). It blooms early: by the main Somei-yoshino peak it may be over.
+- Tokyo Midtown, Roppongi: MIDTOWN BLOSSOM 2026, 13 March to 12 April, illuminations 17:00-23:00, "approx.100 cherry trees"; Roppongi Station, directly connected to Exit 8 (GO TOKYO, updated 13 Apr 2026). The latest-running light-up of these.
+- Meguro River (Naka-Meguro): "Some 800 trees lining a 3.8-kilometer-long stretch"; "For 15 days after blossoming, the cherry blossoms will be illuminated with lanterns from 17:00-20:00" (GO TOKYO yozakura story). Meguro City's rules (see above): walk one way without stopping, no stopping on bridges, no hanami after the lanterns go off.
+- Sumida Park, Taito City side (Asakusa): festival 15 March to 5 April 2026, "the trees are illuminated" (hours not given). Bokutei, Sumida City side across the river: early April 2026, "Night cherry blossom light-up: 18:30-21:00", "At night, the cherry blossoms are lit up, as is the towering TOKYO SKYTREE"; temporary toilets about 13:00-18:00; Honjo-azumabashi or Tokyo Skytree Station, 10 min walk (GO TOKYO, updated 6 Apr 2026).
+- Ueno Park: "the path will be illuminated by 800 hanging lanterns" during the festival (GO TOKYO hanami guide 2026); the park is open 5:00-23:00.
+- Inokashira Park (Kichijoji): "around 500 sakura trees"; "At night, the illuminated sakura are beautifully reflected in the pond's surface" (GO TOKYO; no hours).
+- Nihonbashi: SAKURA FES NIHONBASHI "from mid-March to early April"; "historical buildings like the Mitsui Main Building will be illuminated in soft pink light" (GO TOKYO).
+
+### Night cherry blossoms in Kyoto (Kyoto City Tourism Association, 2026 times)
+Source: 京都観光Navi / 京都夜観光, "春の夜間特別拝観＆ライトアップ情報 2026年" ("information as of 31 March 2026; dates and times may change"), and its event pages; Nijo Castle's own page (Kyoto City, 25 Feb 2026). Fees left out (Packy may say "a fee" where the list shows one; Maruyama Park, Gion Shirakawa and Togetsukyo were free).
+- Maruyama Park: weeping cherry light-up 24 March to 8 April 2026, 18:00-22:00, free (see above).
+- Gion Shirakawa: the 33rd evening light-up, 27 March to 5 April 2026, 18:00-22:00, free.
+- Nijo Castle: Sakura Festival 19 March to 19 April 2026; light-up 18:00-22:00, last entry 21:00; "about 300 trees of some 50 varieties, early to late"; projection mapping on the Ninomaru Palace porch and cherries lit in the Sakura-no-sono and Seiryu-en gardens; the night route differs from the day route; date-specific tickets on 4, 5 and 11 April 2026; Nijojo-mae Station (Tozai Line) right outside.
+- Toji: 14 March to 12 April 2026, 18:00-21:30, last entry 21:00, open every day of the run; the double red weeping cherry "Fuji-zakura" lit with "Japan's tallest five-storey pagoda"; 15 min walk from Kyoto Station, 10 min from Kintetsu Toji Station. The closest light-up to Kyoto Station.
+- Hirano Shrine: 28 March to 12 April 2026, sunset to about 21:00; "about 400 trees of some 60 kinds, early to late bloomers"; City Bus 50 or 205 to Kinugasakomae, 3 min walk.
+- Kiyomizu-dera spring night opening: 27 March to 5 April 2026, 18:00-21:00. Chion-in: 25 March to 5 April 2026, 17:45-21:30. Kodaiji: 13 March to 6 May 2026, 17:00-21:30. Daigoji night event: 27 March to 12 April 2026, 18:30-21:30. Heian Jingu evening event: 1-5 April 2026, 18:15-21:00 (ticketed). Kyoto Botanical Gardens: 1-5 April 2026, 17:30-21:00, same-day tickets on site only. Togetsukyo bridge, Arashiyama: 13-29 March 2026, 18:00-21:30, free.
+- Kyoto Station Building: KYOTO SAKURA ART STATION 2026, 3 April to 6 May, 17:00-23:00, free.
+
+### Night cherry blossoms in Osaka, Himeji, Yoshino and the north (2026 times)
+- Osaka: Osaka Castle's Nishinomaru Garden night viewing 20 March to 12 April 2026, to 21:00, last entry 20:30, a special fee (see Osaka); the Expo '70 park's Higashi-oji cherry avenue light-up 1-8 April 2026, 18:00-21:00 (search excerpt only); the Japan Mint's Torinuke runs to 19:15 (2026), nights busy even on weekdays.
+- Himeji: Koko-en night cherries 27-29 March and 3-5 April 2026 (`himeji-sources.md`).
+- Yoshino light-up 20 March to 19 April 2026, 18:00-22:00 at Shimo-senbon and Kami-senbon.
+- Hirosaki: sunset to 22:00 (2026; 2027 festival 16 April to 5 May). Hakodate: lights 19:00-21:00 at Goryokaku and Hakodate Park (21 April to 6 May 2026). JNTO also names Takada Castle Site Park (Niigata) for night viewing.
+
+## What is hanami, and what do I bring? (picnic, food, warmth)
+Read 8 Dec 2026.
+- What it is (JNTO, "Hanami Manners and What to Bring", 19 Feb 2020): "'Hana' means 'flower' and 'mi' means 'to view' ... 'flower-viewing'"; "people enjoy Hanami under the fully-bloomed cherry blossoms while enjoying a meal with friends or co-workers". GO TOKYO ("Cherry Blossoms in Japan ... Hanami Guide", updated 11 Nov 2026): "the centuries-old custom of gathering under blooming cherry trees ... from quiet strolls to lively picnics". JNTO ("Japan in April"): "you can enjoy the hanami experience in any park or public space where the cherry trees are in bloom."
+- What to bring: JNTO: "a sheet or blanket big enough for all the people participating and the appropriate amount of food and drinks"; "Bringing a blanket and some pocket warmers might be a good idea". GO TOKYO: "A plastic tarp or woven mat ('leisure sheet') to sit on is standard for a hanami picnic, and is easy to find at 100-yen shops"; "bring your own garbage bag and carry your trash out with you". JNTO "Japan in April": "A tarp and some refreshments are all you need".
+- Where to get food: JNTO: "Department stores and delicatessens sell sushi and special Hanami bentos (lunch boxes)"; food stalls "tend to draw long lines around lunch time". GO TOKYO spring guide (updated 4 Feb 2026): "many eateries, including department stores that sell food, offer boxed lunches featuring fresh spring ingredients"; GO TOKYO: "Sakura-mochi and hanami bento are part of the experience"; stores stock "sakura bento lunch boxes and even serve pink sakura drinks". Convenience stores sell bento and onigiri all year (JNTO Japan Magazine, "a great budget-friendly alternative"), but no official page links them to hanami: do not claim it.
+- When to go: GO TOKYO: "Early mornings on weekdays are the calmest — popular parks fill up quickly on sunny weekends, and prime picnic spots are often claimed soon after opening"; "From first flowering it takes about a week to 10 days to reach full bloom, and peak viewing lasts roughly one to two weeks." GO TOKYO says "many people go very early and reserve a space with their sheet", but Maruyama Park, Chidorigafuchi and the Meguro River ban saving spots with a sheet: check the park's own rules.
+- Getting there (JNTO): "it [is] hard to find open parking spaces or to even grab a taxi"; "take the train or public buses to the stop nearest to the spot ... and walk from there."
+- Toilets: not covered by JNTO or GO TOKYO in general; some festivals add temporary toilets (Bokutei, 2026). Meguro City: use the designated toilets.
+- Alcohol, fire, rubbish and trees: see the next section. Shinjuku Gyoen bans alcohol (GO TOKYO also says so).
+- Guided hanami tours exist (partner offers on our page), but their dates, prices and contents are the tour seller's: Packy never states them.
+
 ## Can I drink alcohol at hanami? Hanami etiquette from official bodies
 - Depends on the place. Banned: Shinjuku Gyoen ("酒類" may not be brought in). Eating and drinking asked not to: the Mint's Torinuke. Asked to avoid drinking on the street: Meguro River. Ueno Park: parties allowed only in parts of the park in recent seasons. Hakodate: grills allowed in set areas. No official page read bans alcohol at Ueno, Chidorigafuchi or Maruyama Park; say "check each park's rules".
 - No saving spots: Maruyama Park (blue sheets banned), Chidorigafuchi ("シートだけでの場所取り禁止"), Meguro River (sheets and parties banned), Shinjuku Gyoen (no long occupation of lawn or benches).
@@ -172,6 +241,8 @@ Fares and prices: entry fees stay out of the body (Packy only, see "Prices (Pack
 - Yoshino 2027 coach parking: 19,800 yen a day on peak days, 13,200 yen on other days (for tours only).
 
 ## Not verified / open
+- Day trips (8 Dec 2026): Kawazu train fares; Odawara's tree count and exact 2026 festival dates (the Odawara City Tourism Association's site refused the sandbox); Kamakura's cherry light-ups (none listed); Matsumoto Castle's tree count and its 2026 night event dates; Chureito's 2027 measures (not posted).
+- Night (8 Dec 2026): every 2027 light-up date except Kawazu's; Sumida Park's (Taito side) light-up hours; Rikugien's exact days; hanami toilets in general; how early people arrive (no hour on an official page).
 - Every 2027 date except Hirosaki (16 April-5 May 2027) and Yoshino's coach parking period (20 March-10 May 2027): Ueno and Sumida festivals, Chidorigafuchi light-up, Maruyama light-up, Nishinomaru night viewing, the Mint's Torinuke, Expo park, Yoshino light-up, Hakodate fire areas, Matsumae festival, Chureito measures, Shinjuku Gyoen booking days.
 - JNTO's 2027 forecast release date (the page shows no date).
 - Ueno Park's exact 2027 party areas, lantern hours and any alcohol rule.

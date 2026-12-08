@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 7 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 8 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -22,8 +22,9 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (174)
+## Later (176)
 
+- **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **13 Feb 2027**, Snow Festival tour rows end after 12 Feb 2027 (Sapporo Station guide and Pocket Guide (w124)). Re-run w124 so it removes them.
 - **14 Feb 2027**, Dated facts on /blog/thailand-7-day-itinerary-mid-range (/blog/thailand-7-day-itinerary-mid-range). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
@@ -63,6 +64,7 @@ Nothing.
 - **25 Feb 2027**, Re-read the official sources in docs/research/japan-health-sources.md (docs/research/japan-health-sources.md). Last read 26 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **25 Feb 2027**, Dated facts on /blog/japan-travel-medical-insurance (/blog/japan-travel-medical-insurance). Oldest 'checked' date 26 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
 - **28 Feb 2027**, eSIM promo (20% first order) ends (pages with the eSIM promo link). Remove the promo copy (CLAUDE.md, Affiliate rules).
+- **1 Mar 2027**, 2027 night cherry light-ups in Tokyo and Kyoto (the note has 2026 times) (docs/research/cherry-blossom-sources.md (night section), Packy). Read GO TOKYO's yozakura story and Kyoto Navi's spring night list for 2027; replace the 2026 times; re-run w74 and node tools/packy_eval.mjs.
 - **1 Mar 2027**, Cherry blossoms 2027: forecasts and festival dates (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). Re-check the JMA and each park's or festival's page; replace 'not announced' where dates are out.
 - **1 Mar 2027**, Okinawa: Yui Rail timetable data runs to 28 Feb 2027 (/blog/okinawa-guide (w161), docs/research/okinawa-sources.md). Read the new timetable; update the note and re-run w161 and w74.
 - **1 Mar 2027**, Quarterly fare re-check (D64) and JAPAN RAIL PASS prices (D65) (every page with a dated fare or pass price). Re-read each operator's fare page; update fare and checked date only after a real re-check (B104).
@@ -140,7 +142,6 @@ Nothing.
 - **5 Mar 2027**, Dated facts on /shibuya-pocket (/shibuya-pocket). Oldest 'checked' date 4 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Re-read the official sources in docs/research/arima-sources.md (docs/research/arima-sources.md). Last read 5 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **6 Mar 2027**, Re-read the official sources in docs/research/asakusa-sources.md (docs/research/asakusa-sources.md). Last read 5 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
-- **6 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 5 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **6 Mar 2027**, Re-read the official sources in docs/research/fukuoka-sources.md (docs/research/fukuoka-sources.md). Last read 5 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **6 Mar 2027**, Re-read the official sources in docs/research/fushimi-arashiyama-sources.md (docs/research/fushimi-arashiyama-sources.md). Last read 5 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **6 Mar 2027**, Re-read the official sources in docs/research/ginzan-sources.md (docs/research/ginzan-sources.md). Last read 5 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -171,7 +172,7 @@ Nothing.
 - **6 Mar 2027**, Dated facts on /blog/ginzan-onsen-winter (/blog/ginzan-onsen-winter). Oldest 'checked' date 5 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/hakodate-guide (/blog/hakodate-guide). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/himeji-castle-day-trip (/blog/himeji-castle-day-trip). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
-- **6 Mar 2027**, Dated facts on /blog/japan-cherry-blossoms-2027 (/blog/japan-cherry-blossoms-2027). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **6 Mar 2027**, Dated facts on /blog/japan-cherry-blossoms-2027 (/blog/japan-cherry-blossoms-2027). Oldest 'checked' date 5 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/japan-onsen-guide (/blog/japan-onsen-guide). Oldest 'checked' date 5 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/jigokudani-snow-monkey-park (/blog/jigokudani-snow-monkey-park). Oldest 'checked' date 5 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/kamakura-day-trip (/blog/kamakura-day-trip). Oldest 'checked' date 5 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
@@ -192,6 +193,7 @@ Nothing.
 - **7 Mar 2027**, Dated facts on /blog/visa-free-countries-indian-passport (/blog/visa-free-countries-indian-passport). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **8 Mar 2027**, Ginzan Onsen winter rules end 7 Mar 2027 (/blog/ginzan-onsen-winter (w145)). Update the warning box and transport section for spring from the association's pages.
 - **8 Mar 2027**, Re-read the official sources in docs/research/japan-visa-sources.md (docs/research/japan-visa-sources.md). Last read 7 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **9 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 8 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Cherry blossom 2027 reports start (/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027). From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117).
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.
