@@ -94,6 +94,23 @@ TOKYO_ST_CARDS = [("tsukiji-breakfast-tour", "/images/tokyo-tsukiji-kaisendon-80
                    "Hidden gem food tour, Shinbashi", "Evening, with a local guide: Shinbashi's izakaya, one stop from Tokyo Station")]
 
 
+# Spring 2027 cherry blossom tours (owner, 8 Dec 2026): one photo per tour from the partner's kit folder
+# "Hanami-Cherry Blossom Tours" (Hanami Tokyo daytime and evening, Hanami Kyoto, Hanami Osaka), each looked at: no faces,
+# no legible names. Used by w120 on the cherry blossom article (a 2 x 2 box instead of the text row there).
+HANAMI_CARDS = [("yanaka-hanami", "/images/tokyo-yanaka-hanami-800.webp",
+                 "A stone lantern under a cherry tree in full bloom, Tokyo",
+                 "Yanaka daytime hanami, Tokyo", "Daytime, with a local guide: old Yanaka and a hanami bento lunch"),
+                ("nakameguro-evening-hanami", "/images/tokyo-nakameguro-hanami-800.webp",
+                 "Cherry blossoms over the Meguro River at night, lit pink",
+                 "Nakameguro evening hanami, Tokyo", "Evening, with a local guide: the cherry trees along the Meguro River"),
+                ("kyoto-evening-hanami", "/images/kyoto-hanami-dusk-800.webp",
+                 "Weeping cherry trees in bloom at dusk in Kyoto",
+                 "Evening hanami, Kyoto", "Evening, with a local guide: the blossoms around Demachiyanagi"),
+                ("osaka-cherry-blossom-daytime", "/images/osaka-hanami-picnic-800.webp",
+                 "A hanami picnic on a pink sheet: mochi, dango, strawberries and tea",
+                 "Daytime hanami, Osaka", "Daytime, with a local guide: cherry blossoms and food in Osaka")]
+
+
 def box(pid, heading="Food and sake tours in Hiroshima", cards=None, credit="Photos: Arigato Travel."):
     n3 = len(cards or CARDS) == 3   # three cards: three across on wide screens (2 Dec 2026, the etiquette article)
     # credit: the line under the cards; a box with one partner photo and one of our own drawings names each (2 Dec 2026)

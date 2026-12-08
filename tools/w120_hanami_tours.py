@@ -14,6 +14,11 @@ around Demachiyanagi; Osaka daytime).
                                           the food tours box, before "Getting online: eSIM")
   kyoto-travel-guide, kyoto-station-guide after the food tours box (w105)                        Kyoto
   osaka-travel-guide                      after the food tours box (w105)                        Osaka
+  japan-cherry-blossoms-2027              above the Tokyo tours widget (its "Popular searches"   all four, as a photo box
+                                          row stays under the widget)                            (8 Dec 2026)
+
+The cherry blossom article gets a 2 x 2 photo box (arigato_row.box with HANAMI_CARDS: one photo per tour from the
+partner's kit, no faces, "Photos: Arigato Travel.") instead of the text row; it is removed on the same date.
 
 Seasonal: from 20 April 2027 (after the blossoms, the tours stop selling) the script REMOVES every row it added, so the
 pages tidy themselves on the next chain run. Placement ids "arigato-hanami-<page>".
@@ -28,7 +33,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from arigato_row import row  # noqa: E402
+from arigato_row import HANAMI_CARDS, box, row  # noqa: E402
 
 BLOG = os.path.join(os.getcwd(), "public", "blog")
 UNTIL = datetime.date(2027, 4, 20)
@@ -50,7 +55,8 @@ PAGES = [
     ("kyoto-travel-guide", r'<h2\b[^>]*>\s*Getting to and around Kyoto\s*</h2>', True, [KYOTO]),
     ("kyoto-station-guide", r'<h2\b[^>]*>\s*Leaving Kyoto by train or bus\s*</h2>', True, [KYOTO]),
     ("osaka-travel-guide", r'<h2\b[^>]*>\s*Getting to and around Osaka\s*</h2>', True, [OSAKA]),
-    ("japan-cherry-blossoms-2027", r'<h2\b[^>]*id="kyoto"', True, ALL),   # 5 Dec 2026 (w156)
+    # 5 Dec 2026 (w156); since 8 Dec 2026 a photo box (HANAMI_CARDS), above the Tokyo tours widget
+    ("japan-cherry-blossoms-2027", r'<div class="ps-gyg" data-ps-placement="gyg-japan-cherry-blossoms-2027">', True, "box"),
 ]
 
 
@@ -68,9 +74,10 @@ for page, anchor, before, tours in PAGES:
     s = open(path, encoding="utf-8").read()
     orig = s
     pid = "arigato-hanami-" + page
-    block = row(pid, TITLE, tours)
+    block = box(pid, TITLE, HANAMI_CARDS) if tours == "box" else row(pid, TITLE, tours)
     if expired or block not in s:
         s = re.sub(r'<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s"[^>]*>.*?</p>\n*' % re.escape(pid), "", s, flags=re.S)
+        s = re.sub(r'<div class="ar-box" data-ps-placement="%s">.*?<p class="ar-cr">.*?</p>\n</div>\n*' % re.escape(pid), "", s, flags=re.S)
         if not expired:
             hs = list(re.finditer(anchor, s))
             if len(hs) != 1:
