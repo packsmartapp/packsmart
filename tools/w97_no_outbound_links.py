@@ -14,7 +14,7 @@ KEEP (never touched):
   - share buttons: wa.me, api.whatsapp.com, twitter.com/x.com intent, facebook.com/sharer, linkedin.com/sharing,
     pinterest.com/pin/create;
   - our own Ko-fi page, ko-fi.com/packsmartapp (exactly that path, with or without ?src=; D61, 2 Dec 2026, w119);
-  - our own social profiles (Instagram, Facebook, X, YouTube, Pinterest, LinkedIn), exactly the six URLs in w128 (D62, 2 Dec 2026);
+  - our own social profiles (Instagram, Facebook, X, YouTube, Pinterest), exactly the five URLs in w128 (D62, 2 Dec 2026);
   - photo licence credits the licence requires: commons.wikimedia.org file pages and creativecommons.org licence
     pages (CC BY / CC BY-SA attribution);
   - the legal pages, left as they are: privacy-policy, terms, affiliate-disclosure, about, contact;
@@ -65,8 +65,7 @@ LICENCE = {"commons.wikimedia.org", "creativecommons.org"}
 OWN_PAGES = {"ko-fi.com", "www.ko-fi.com"}   # only ko-fi.com/packsmartapp, our own Ko-fi page (D61, 2 Dec 2026)
 # our own social profiles, exactly these (D62, 2 Dec 2026, w128): host -> path
 OWN_PROFILES = {"www.instagram.com": "/packsmart_app/", "www.facebook.com": "/packsmartapp", "x.com": "/packsmartapp",
-                "www.youtube.com": "/@packsmartapp", "www.pinterest.com": "/packsmartapp/",
-                "www.linkedin.com": "/company/144212620/"}   # LinkedIn added 8 Dec 2026
+                "www.youtube.com": "/@packsmartapp", "www.pinterest.com": "/packsmartapp/"}
 SHARE = [("wa.me", ""), ("api.whatsapp.com", ""), ("twitter.com", "/intent/"), ("x.com", "/intent/"),
          ("www.facebook.com", "/sharer"), ("facebook.com", "/sharer"), ("www.linkedin.com", "/sharing/"),
          ("linkedin.com", "/sharing/"), ("pinterest.com", "/pin/create"), ("www.pinterest.com", "/pin/create")]
