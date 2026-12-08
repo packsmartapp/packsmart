@@ -7,8 +7,8 @@ let prompt = '';
 globalThis.fetch = async (u, o) => { prompt = JSON.parse(o.body).contents[0].parts[0].text; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'Welcome!\nSource: JNTO\nNEXT: aaaaa | bbbbb | ccccc' }] } }] }) }; };
 const { default: handler } = await import(process.cwd() + '/api/ask.js');
 let n = 0, bad = 0; const log0 = console.log;
-const ask = async (q, prev = '', ctx = []) => { let out; console.log = () => {}; const r = { setHeader() {}, status() { return this; }, json(j) { out = j; return this; }, end() {} };
-  await handler({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': '10.2.0.' + (++n) }, body: { q, prev, ctx, country: 'japan' } }, r); console.log = log0; return out; };
+const ask = async (q, prev = '', ctx = [], qs = []) => { let out; console.log = () => {}; const r = { setHeader() {}, status() { return this; }, json(j) { out = j; return this; }, end() {} };
+  await handler({ method: 'POST', headers: { origin: 'https://www.packsmartapp.com', 'x-forwarded-for': '10.2.0.' + (++n) }, body: { q, prev, ctx, qs, country: 'japan' } }, r); console.log = log0; return out; };
 const fam = 'how can i visit Japan with a family of 4';
 const CASES = [
   // [question, prev, earlier, intake regex or null, next regex or null, offer url regex or null, site map expected]
@@ -29,5 +29,13 @@ for (const [q, prev, ctx, intake, next, offer, map] of CASES) {
   if (!/visa/i.test(q) && map !== /SITE MAP/.test(prompt)) errs.push('site map');
   if (errs.length) { bad++; log0('FAIL ' + q + ': ' + errs.join(', ')); }
 }
+// the whole chat (8 Dec 2026, owner): something said five questions ago still counts
+{ const qs = ['I am from Manila, planning a family trip of 4', 'When do the cherry blossoms bloom in Tokyo?'];
+  const ctx = [{ q: 'Where can I see them at night?' }, { q: 'What should I pack?' }, { q: 'How do I get from Narita to Ueno?' }];
+  await ask('What documents do I need for the visa?', 'How do I get from Narita to Ueno?', ctx, qs);
+  if (!/Passport: the Philippines/.test(prompt) || !/EARLIER QUESTIONS IN THIS CHAT/.test(prompt)) { bad++; log0('FAIL older questions: visa'); }
+  await ask('Which area is good to stay in Kyoto?', 'How do I get from Narita to Ueno?', ctx, qs);
+  if (!/TRAVELLER SO FAR: from the Philippines, family trip of 4|TRAVELLER SO FAR: from the Philippines/.test(prompt)) { bad++; log0('FAIL older questions: traveller so far ' + (/TRAVELLER SO FAR[^\n]*/.exec(prompt) || [''])[0]); }
+  CASES.push(1, 2); }
 log0(bad ? bad + ' wrong' : CASES.length + '/' + CASES.length + ' trip questions right');
 process.exit(bad ? 1 : 0);

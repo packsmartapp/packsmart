@@ -676,6 +676,9 @@ export default async function handler(req, res) {
   const ctx = (Array.isArray(req.body && req.body.ctx) ? req.body.ctx : []).slice(-3)
     .map(x => ({ q: redact(String((x && x.q) || '')).slice(0, MAX_Q), a: redact(String((x && x.a) || '')).replace(/\n?\s*Source:[\s\S]*$/i, '').slice(0, 500) }))
     .filter(x => x.q);
+  // 8 Dec 2026 (owner: Packy should remember the whole chat until the reader starts a new one): the questions before the
+  // last three, for who the traveller is (where from, group, places, when); never a source of facts
+  const olderQs = (Array.isArray(req.body && req.body.qs) ? req.body.qs : []).slice(-7).map(x => redact(String(x || '')).slice(0, 200)).filter(Boolean);
   const chat = ctx.length ? 'EARLIER IN THIS CHAT (context only, not a source of facts):\n' + ctx.map(x => 'Traveller: ' + x.q + (x.a ? '\nPacky: ' + x.a : '')).join('\n') + '\n\n' : (prev ? 'PREVIOUS QUESTION: ' + prev + '\n\n' : '');
   const chatP = (sakPage ? 'PAGE: the traveller is on our cherry blossom page (Cherry blossoms in Japan 2027).\n\n' : '') + chat;
   if (q.length < 5) return res.status(400).json({ ok: false, error: 'Please type a question.' });
@@ -708,7 +711,7 @@ export default async function handler(req, res) {
   // the visa check (D66): a visa question, or the answer to Packy's "which passport?" ("Indian, living in Dubai")
   // 8 Dec 2026 (owner's test): a reader who said earlier in the chat where they are from ("I am from Manila") and then
   // asks "what documents do I need?" got India's document list; their country now goes into every visa check
-  const chatOrigin = [qv, prev].concat(ctx.map(x => x.q).reverse()).map(originOf).find(Boolean) || '';
+  const chatOrigin = [qv, prev].concat(ctx.map(x => x.q).reverse(), olderQs.slice().reverse()).map(originOf).find(Boolean) || '';
   const fromChat = chatOrigin && !visaParse(qv + ' . ' + earlierVisa).nat ? ` . I hold a passport from ${chatOrigin} and I live in ${chatOrigin}` : '';
   const vp = visaParse(qv);
   const lonePass = !isVisaQ(qv) && !earlierVisa && vp.nat && /\bpassports?\b/i.test(qv) && qv.length < 160 && !isForeignVisaQ(qv);
@@ -772,10 +775,10 @@ export default async function handler(req, res) {
   // 8 Dec 2026 (owner: "it should behave like a front office, not a chat bot"): a whole-trip question that has not said
   // where, when or for how long gets one question back and tappable answers; once the chat has places, a season or a
   // length, Packy links the fitting PackSmart pages from the site map (never pages that are not ours)
-  const chatAll = [qv, prev].concat(ctx.map(x => x.q)).join(' . ').toLowerCase();
+  const chatAll = [qv, prev].concat(ctx.map(x => x.q), olderQs).join(' . ').toLowerCase();
   const TRIPQ = /\b(visit|go to|going to|travel to|travelling to|traveling to|trip to|holiday in|vacation in|tour)\b.{0,25}\bjapan\b|\bjapan\b.{0,30}\b(family|kids|children|couple|honeymoon|friends|first time)\b|family of \d|\bwith (my |our )?(kids|children|family|parents)\b|where (do|should) (i|we) start/;
   const tripQ = !visa && !destOnly && (TRIPQ.test(qv.toLowerCase()) || (ITINQ.test(qv.toLowerCase()) && !/\bpass\b|ticket|visa/.test(qv.toLowerCase())));
-  const earlierTrip = [prev].concat(ctx.map(x => x.q)).some(x => TRIPQ.test(String(x || '').toLowerCase()) || (ITINQ.test(String(x || '').toLowerCase()) && !/\bpass\b|ticket|visa/.test(String(x || '').toLowerCase())));
+  const earlierTrip = [prev].concat(ctx.map(x => x.q), olderQs).some(x => TRIPQ.test(String(x || '').toLowerCase()) || (ITINQ.test(String(x || '').toLowerCase()) && !/\bpass\b|ticket|visa/.test(String(x || '').toLowerCase())));
   const tripChat = tripQ || earlierTrip;
   const tripStep = tripQ || (earlierTrip && !visa && qv.length < 70 && !/^(how|what|where|which|when|can|could|is|are|do|does|should|why|will|would)\b/i.test(qv.trim()));   // a short reply in a trip chat ("Tokyo, Kyoto and Osaka", "About a week") goes on with the intake
   const hasPlace = /tokyo|kyoto|osaka|nara|hiroshima|miyajima|hokkaido|sapporo|otaru|hakodate|okinawa|fukuoka|hakata|kyushu|kanazawa|takayama|nagoya|hakone|fuji|nikko|kamakura|hakuba|alps|kansai|golden route|onsen|disney|cherry blossoms|sakura|suggest a route|not sure/.test(chatAll);
@@ -787,6 +790,11 @@ export default async function handler(req, res) {
   } else if (tripStep && hasPlace && !hasWhen) {
     tripNote = 'INTAKE (the traveller has said where but not when or for how long). Answer briefly from the notes for those places, link the fitting pages from the SITE MAP below, then ask ONE short question: when they travel, or for how many days.';
     intakeNext = ['About a week', '10 to 14 days', 'In cherry blossom season'];
+  }
+  if (olderQs.length) {
+    const who = [chatOrigin ? 'from ' + chatOrigin : '', (chatAll.match(/family (?:trip )?of \d+|\d+ (?:adults?|kids|children|people)|with (?:my |our )?(?:kids|children|family|parents|wife|husband|partner)|honeymoon|solo/) || [''])[0],
+      (chatAll.match(/\b\d{1,2}[ -]?(?:days?|nights?|weeks?)\b|about a week|10 to 14 days/) || [''])[0], (chatAll.match(/january|february|march|april|\bmay\b|june|july|august|september|october|november|december|spring|summer|autumn|winter|cherry blossom season|new year|golden week/) || [''])[0]].filter(Boolean);
+    tripNote = 'EARLIER QUESTIONS IN THIS CHAT (older ones; context only, not a source of facts): ' + olderQs.join(' | ') + (who.length ? '\nTRAVELLER SO FAR: ' + who.join(', ') + '. Use this instead of asking again.' : '') + (tripNote ? '\n\n' + tripNote : '');
   }
   if (tripChat) tripNote += (tripNote ? '\n\n' : '') + 'SITE MAP (PackSmart\'s own Japan pages). When the traveller has named places, a season or a trip length, link the 1 to 3 pages from this list that fit best, as markdown links with the exact path plus ?src=packy (for example [Kyoto Station guide](/blog/kyoto-station-guide?src=packy)). For a whole trip, the route pages come first: ' + ROUTE_PAGES + '. Never link a page that is not on this list.\n' + GUIDES.map(g => '- ' + g[0] + ': ' + g[1]).join('\n');
   const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + (tripNote ? tripNote + '\n\n---\n\n' : '') + (notesAI.length ? notesAI.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
