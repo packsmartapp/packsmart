@@ -170,7 +170,7 @@ if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa need
   globalThis.fetch = f0; }
 // where the traveller is from, said earlier in the chat (8 Dec 2026, owner's test: "I am from Manila", then "What
 // documents do I need?" got India's VFS list): the verdict is the Philippines' and India's lists stay out
-for (const [q, prev, rx] of [['What documents do I need for the visa?', 'I am planning for cherry blossom in Japan, I am from Manila.', /Passport: the Philippines/],
+for (const [q, prev, rx] of [['What documents do I need for the visa?', 'I am planning for cherry blossom in Japan, I am from Manila.', /Passport: the Philippines[\s\S]*JVAC[\s\S]*gratis/],
   ['What are the visa fees?', 'I am planning for cherry blossom in Japan, I am from Manila.', /Passport: the Philippines/],
   ['What documents do I need for a Japan visa?', 'We live in Hanoi and want to see the cherry blossoms', /Passport: Viet Nam/]]) {
   const o = await ask(q, prev);

@@ -468,6 +468,23 @@ Indonesia). In Indonesian; our translation in brackets.
 - Not on this page (do not state): how long JAVES takes, whether screenshots or printouts of the notice are accepted,
   the JAVES web address, eligibility by residence.
 
+## Embassy of Japan in the Philippines: visa application, processing time and fee
+
+Source: Embassy of Japan in the Philippines, visa page (sections 1 to 5: "Visa application through JVAC", "Necessary time for visa application and examination", "Visa fee", "Holidays", "Other"); owner's screenshots, read 8 Dec 2026 (the site refuses the sandbox; no page date was visible). The page's document list was not in the screenshot: Packy gives no Philippine document list.
+
+- Where to apply: applications go through the JVAC (Japan Visa Application Centre). Only listed cases may apply directly at the Embassy or the Consular Offices in Cebu or Davao (diplomatic or official visas, invitees of the Japanese government or its agencies, Japanese Government Scholarship awardees, certain company employees, humanitarian cases, custody of a Japanese national's child); a tourist does not apply directly.
+- JVAC: "Applications are accepted during weekdays from 8:40 AM. Upon acceptance, a receipt with an 8-digit application number will be issued". "Since JVAC is a private enterprises, a handling fee is necessary for processing the application. Please inquire directly at the JVAC for the rate/handling fee".
+- Time: "For visa application filed through JVAC, at least (1) week (five (5) working days) from the date of acceptance by the Embassy is necessary to be processed and released of passports to the JVAC." Without the 8-digit acceptance number "the status of the application cannot be verified".
+- If issued, the passport comes back with the visa; "If visa is denied, only passport will be returned to applicant."
+- "Depending on examination, additional documents may be necessary; or personal appearance of applicants may be requested ... examination may not be completed by the scheduled date of departure to Japan, thus please apply early and allot enough time"; "we cannot accommodate requests for early release of passports for scheduled date of departure."
+- Fee: "Temporary visitor visa for Philippine Nationals is gratis"; for applications through JVAC, "aside from the visa fee collected by the Embassy, a handling fee must be paid to JVAC."
+- Holidays and closures: the Embassy lists its holidays on its own site, and "may be temporarily closed due to natural disasters or other circumstances"; closures are posted on its official Facebook page or the ambassador's X account.
+- Purpose: "Temporary visitor's visa is visa for those who plan to stay for not more than 90 days for the purpose of activities such as sightseeing, commercial purpose, conference, and visit to relatives or acquaintances only"; paid work, entertainment or training with an allowance is not allowed on it. Longer stays (spouse, study) or paid activities need a Certificate of Eligibility (COE) first.
+- "As a rule, please apply together if two or more applicants will travel at the same schedule and for the same purpose."
+- "Submission of requirements does not guarantee issuance of visa." Fake or tampered documents: no visa. "Documents submitted for application will not be returned."
+- "Applicants are given three (3) months to submit additional requirements. Otherwise application will be terminated."
+- "Reason for the denial of visa will not be disclosed even if an inquiry is made"; after a denial, "applicant may only re-apply for the same purpose after (6) months."
+
 ## Not verified (do not state)
 
 - Which two details the "Visa Issuance Authentication" page asks for (not labelled on MOFA's sheet).

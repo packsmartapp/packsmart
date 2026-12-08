@@ -10067,6 +10067,26 @@ export default [
 "u": []
 },
 {
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in the Philippines: visa application, processing time and fee",
+"x": "- Where to apply: applications go through the JVAC (Japan Visa Application Centre). Only listed cases may apply directly at the Embassy or the Consular Offices in Cebu or Davao (diplomatic or official visas, invitees of the Japanese government or its agencies, Japanese Government Scholarship awardees, certain company employees, humanitarian cases, custody of a Japanese national's child); a tourist does not apply directly.\n- JVAC: \"Applications are accepted during weekdays from 8:40 AM. Upon acceptance, a receipt with an 8-digit application number will be issued\". \"Since JVAC is a private enterprises, a handling fee is necessary for processing the application. Please inquire directly at the JVAC for the rate/handling fee\".",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in the Philippines: visa application, processing time and fee",
+"x": "- Time: \"For visa application filed through JVAC, at least (1) week (five (5) working days) from the date of acceptance by the Embassy is necessary to be processed and released of passports to the JVAC.\" Without the 8-digit acceptance number \"the status of the application cannot be verified\".\n- If issued, the passport comes back with the visa; \"If visa is denied, only passport will be returned to applicant.\"\n- \"Depending on examination, additional documents may be necessary; or personal appearance of applicants may be requested ... examination may not be completed by the scheduled date of departure to Japan, thus please apply early and allot enough time\"; \"we cannot accommodate requests for early release of passports for scheduled date of departure.\"",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in the Philippines: visa application, processing time and fee",
+"x": "- Fee: \"Temporary visitor visa for Philippine Nationals is gratis\"; for applications through JVAC, \"aside from the visa fee collected by the Embassy, a handling fee must be paid to JVAC.\"\n- Holidays and closures: the Embassy lists its holidays on its own site, and \"may be temporarily closed due to natural disasters or other circumstances\"; closures are posted on its official Facebook page or the ambassador's X account.\n- Purpose: \"Temporary visitor's visa is visa for those who plan to stay for not more than 90 days for the purpose of activities such as sightseeing, commercial purpose, conference, and visit to relatives or acquaintances only\"; paid work, entertainment or training with an allowance is not allowed on it. Longer stays (spouse, study) or paid activities need a Certificate of Eligibility (COE) first.",
+"u": []
+},
+{
+"t": "japan visa > Japan visas and travel insurance: official sources > Embassy of Japan in the Philippines: visa application, processing time and fee",
+"x": "- \"As a rule, please apply together if two or more applicants will travel at the same schedule and for the same purpose.\"\n- \"Submission of requirements does not guarantee issuance of visa.\" Fake or tampered documents: no visa. \"Documents submitted for application will not be returned.\"\n- \"Applicants are given three (3) months to submit additional requirements. Otherwise application will be terminated.\"\n- \"Reason for the denial of visa will not be disclosed even if an inquiry is made\"; after a denial, \"applicant may only re-apply for the same purpose after (6) months.\"",
+"u": []
+},
+{
 "t": "jigokudani > Jigokudani Snow Monkey Park: verified facts and sources",
 "x": "Collected 5 Dec 2026 for the Snow Monkey Park day trip article (`/blog/jigokudani-snow-monkey-park`, generator `tools/w144_jigokudani_page.py`). Only facts read on an official page are listed: Jigokudani Yaen-koen, the park's operator (en.jigokudani-yaenkoen.co.jp, English, and jigokudani-yaenkoen.co.jp); Nagaden Bus (nagadenbus.co.jp, Japanese, and its English timetable PDFs); Nagano Electric Railway (nagaden-net.co.jp, Japanese, with an English block on the ticket page); Zenkoji Temple (zenkoji.jp, English and Japanese); and the Shibu Onsen Ryokan Association (shibuonsen.net, English and Japanese). Anything else is under \"Not verified\" and must not be published as fact.\n\nThe Tokyo to Nagano Shinkansen times (JR East December 2026 timetable) are in `hakuba-sources.md`; the Alpico Nagano to Hakuba bus is there too. The Kanazawa side of the Hokuriku Shinkansen is in `kanazawa-sources.md`.",
 "u": []

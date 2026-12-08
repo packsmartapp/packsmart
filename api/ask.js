@@ -765,7 +765,8 @@ export default async function handler(req, res) {
   const vres = vpar.res || vpar.nat || '';
   const notesAI = notes.filter(p => !(visaTail && /^(japan visa|travel entry) >/i.test(p.t))
     && !(vres && vres !== 'india' && /^japan visa >.*(\bin india\b|\bof india\b|indian|\bvfs\b)/i.test(p.t))
-    && !(vres && vres !== 'indonesia' && /^japan visa >.*medan/i.test(p.t)));
+    && !(vres && vres !== 'indonesia' && /^japan visa >.*medan/i.test(p.t))
+    && !(vres !== 'philippines' && /^japan visa >.*in the philippines/i.test(p.t)));
   const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + (notesAI.length ? notesAI.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
