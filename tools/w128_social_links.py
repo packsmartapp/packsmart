@@ -4,11 +4,11 @@ w128: PackSmart's own social profiles across the site (owner, 2 Dec 2026: "Here 
 throughout the site"; D62). Our own profiles, like our own Ko-fi page (D61), are not partner links and are kept by w97.
 
   where                                   what
-  every page with <footer class="footer">  a "Follow PackSmart" row of five icon links under the brand text
+  every page with <footer class="footer">  a "Follow PackSmart" row of six icon links (LinkedIn since 8 Dec 2026) under the brand text
   the Pocket Guides (tools/pocket_guides)  the same row in the Help tab, under the Ko-fi line (w119); online only,
                                            like the Ko-fi line (the profiles need a connection)
   /japan-budget                            none: a step-by-step tool, the row sat above "Next" on every step
-  index.html                               "sameAs" with the five profiles in the Organization JSON-LD
+  index.html                               "sameAs" with the six profiles in the Organization JSON-LD
 
 Links: target=_blank, rel="me noopener" (our own profiles: no nofollow or sponsored, no ?src=). GA4: a click sends
 social_click {network, page} on the site (not registered as custom dimensions); in a Pocket Guide the
@@ -38,6 +38,9 @@ PROFILES = [
      '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>'),
     ("pinterest", "Pinterest", "https://www.pinterest.com/packsmartapp/",
      '<circle cx="12" cy="12" r="9.5"/><path d="M10.5 20l2-8.5M10 12.2c-.7-2.6 1-5 3.4-5 2.2 0 3.6 1.6 3.4 3.8-.2 2.5-1.8 4.2-3.6 4.2-1 0-1.6-.6-1.6-.6"/>'),
+    # 8 Dec 2026 (owner): the company page, by its public numeric URL (LinkedIn refuses automated checks of a vanity URL)
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/company/144212620/",
+     '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.7 1-2.5 2.2-2.5s1.8.8 1.8 2.5v3"/>'),
 ]
 SVG = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" '
        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>')
