@@ -168,6 +168,14 @@ if (down && /^Sorry, I can only answer in English right now\.[\s\S]*No visa need
   if (hiCalls === 2 && calls === 1 && hi && hi === en && /ANSWER LANGUAGE: Hindi/.test(hiPrompt) && !/VISA CHECK/.test(hiPrompt) && !/ANSWER LANGUAGE/.test(prompt)) ok += 2;
   else bad('Hindi vs English: ' + hiCalls + '/' + calls + ' calls, same notes ' + (hi === en));
   globalThis.fetch = f0; }
+// a trip question that says where the traveller is from (8 Dec 2026, owner's test): the visa sentence is fixed words after
+// the answer, never the AI's (it once said Indonesia needs a visa); the AI gets no visa notes for it
+for (const [q, rx] of [['what will be the cost for 4 people, from Indonesia?', /don't need a visa for a stay of up to 15 days once you register your ePassport/],
+  ['I am planning for cherry blossom in Japan, I am from Manila.', /Philippine passport, you need a visa/],
+  ['We are a family from Jakarta, what should we pack for April?', /Indonesian passport, you don't need a visa/]]) {
+  const o = await ask(q);
+  if (o && o.ok && rx.test(o.answer) && /do not mention visas/.test(prompt) && !/\(japan visa >|\(Japan visa/i.test(prompt)) ok++; else bad('visa line: ' + q + '\n     ' + (o && o.answer) + '\n     ' + prompt.slice(0, 200));
+}
 globalThis.fetch = realFetch;
 
 // 6. a visa for another country (6 Dec 2026): Packy checks Japan only, never Japan's verdict for another country
@@ -196,5 +204,5 @@ const d3 = await ask('¿Necesito visa para Tailandia con pasaporte indio?');
 if (d3 && /OTHER COUNTRY: .*Thailand/.test(prompt) && !/NOTE 1|Passport: India/.test(prompt) && /ANSWER LANGUAGE: Spanish/.test(prompt)) ok++; else bad('other country, Spanish: ' + prompt.slice(0, 300));
 globalThis.fetch = realFetch;
 
-console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2 + 5) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
+console.log('\n' + ok + '/' + (CASES.length + NOTVISA.length + DIRECT.length + LANG.length + FLOW.length + 1 + DEST.length + 3 + 2 + 5 + 3) + ' visa questions right' + (fail ? ', ' + fail + ' failure(s)' : ''));
 if (fail) process.exit(1);

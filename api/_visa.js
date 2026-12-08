@@ -367,3 +367,18 @@ export function verdictFor(nat, res) {
   if (!ex) v.route = routeYou(res || 'other');
   return v;
 }
+
+// 8 Dec 2026 (owner's test: "what will be the cost for 4 people, from Indonesia?" got "a visa is required", wrong:
+// Indonesia is visa-exempt for 15 days with a registered ePassport). When a trip question says where the traveller is
+// from, the one visa sentence is these fixed words, added after the AI's answer; the AI no longer writes it.
+export function visaLine(nat) {
+  const v = verdictFor(nat, nat);
+  if (!v) return '';
+  const who = nat === 'indonesia' ? 'an Indonesian passport' : nat === 'philippines' ? 'a Philippine passport' : nat === 'india' ? 'an Indian passport' : nat === 'usa' ? 'a US passport' : nat === 'uk' ? 'a UK passport' : 'a passport from ' + (NAME_OF[nat] || v.name);
+  let t;
+  if (nat === 'indonesia') t = `If you hold ${who}, you don't need a visa for a stay of up to 15 days once you register your ePassport (you can do it online on the JAVES site).`;
+  else if (v.exempt && !v.cond) t = `If you hold ${who}, you don't need a visa for a short tourist stay of up to ${v.days} days.`;
+  else if (v.exempt) t = `If you hold ${who}, you may not need a visa for a stay of up to ${v.days} days, but there is a condition for your passport.`;
+  else t = `If you hold ${who}, you need a visa before you travel to Japan, even for tourism.`;
+  return t + ' [Check your passport with our visa check](/blog/do-i-need-a-visa-for-japan?src=packy).';
+}

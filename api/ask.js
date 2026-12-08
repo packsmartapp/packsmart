@@ -7,7 +7,7 @@
 import JAPAN_KB from './_japan_kb.js';
 import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
 import { isAboutQ, ABOUT_TEXT, ABOUT_NEXT } from './_about.js';   // 7 Dec 2026: Packy about itself, fixed words
-import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, looksEnglish, isForeignVisaQ, otherDest, otherDestAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
+import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, visaLine, looksEnglish, isForeignVisaQ, otherDest, otherDestAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
 // knowledge pack exists (built like tools/w74_japan_ask_kb.py) and its pages load /packy.js with data-country.
@@ -733,7 +733,7 @@ export default async function handler(req, res) {
   if (!API_KEY) return fallback('no key');
   // 8 Dec 2026 (owner's test, "I am planning for cherry blossom in Japan, I am from Manila"): a trip question that says
   // where the traveller is from gets one visa sentence from the checked verdict, without turning into a visa answer
-  let visaHint = '';
+  let visaHint = '', visaTail = '';
   if (!visa && !earlierVisa && !lang) {
     const vp0 = visaParse(qv);
     let origin = vp0.nat || vp0.res || '';
@@ -741,12 +741,13 @@ export default async function handler(req, res) {
       const CITY = { manila: 'the Philippines', 'quezon city': 'the Philippines', makati: 'the Philippines', cebu: 'the Philippines', davao: 'the Philippines', jakarta: 'Indonesia', surabaya: 'Indonesia', bandung: 'Indonesia', bali: 'Indonesia', denpasar: 'Indonesia', medan: 'Indonesia', 'kuala lumpur': 'Malaysia', bangkok: 'Thailand', hanoi: 'Viet Nam', 'ho chi minh city': 'Viet Nam', saigon: 'Viet Nam', mumbai: 'India', delhi: 'India', 'new delhi': 'India', bangalore: 'India', bengaluru: 'India', chennai: 'India', kolkata: 'India', hyderabad: 'India', pune: 'India', dhaka: 'Bangladesh', karachi: 'Pakistan', lahore: 'Pakistan', lagos: 'Nigeria', cairo: 'Egypt' };
       if (cm) origin = CITY[cm[1]] || ''; }
     if (origin) {
-      const nm = origin.length < 20 && !/ /.test(origin) && !/^the /.test(origin) ? origin.charAt(0).toUpperCase() + origin.slice(1) : origin;
-      const v = visaCheck(`do I need a visa for Japan? I hold a passport from ${nm} and I live in ${nm}`);
-      if (v && !/PASSPORT NOT GIVEN/.test(v)) visaHint = `VISA HINT (the traveller did not ask about visas, but said they are from ${nm}; it is not certain that is their passport). Add ONE short sentence near the end, after answering the question: "If you hold a passport from ${nm}, ..." with the verdict below in a few words (visa needed or not), then "check yours with the visa check on our page". Never make the visa the main answer.\n${v.replace(/This verdict is final:[^\n]*?\./, '')}`;
+      // 8 Dec 2026: the visa sentence is fixed words added after the answer (the AI once turned Indonesia's exemption into "a visa is required")
+      const key = visaParse(`I hold a passport from ${origin}`).nat || '';
+      visaTail = key ? visaLine(key) : '';
+      if (visaTail) visaHint = 'VISA LINE: the traveller said where they are from. A checked visa sentence is added after your answer automatically: do not mention visas, visa processing or visa centres at all.';
     }
   }
-  const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + (notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
+  const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + ((visaTail ? notes.filter(p => !/^(japan visa|travel entry) >/i.test(p.t)) : notes).length ? (visaTail ? notes.filter(p => !/^(japan visa|travel entry) >/i.test(p.t)) : notes).map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
     contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chatP}QUESTION: ${q}` + (lang ? `\nTHE QUESTION IN ENGLISH: ${qv}\nANSWER LANGUAGE: ${lang}\n\nWRITE THE WHOLE ANSWER IN ${lang.toUpperCase()}: every sentence, bullet, tip and caveat (for a visa answer also the "rules can change" and "a visa does not guarantee entry" lines), and the NEXT suggestions. Only for a station, airport or train line the traveller must find on English signs, add its English sign name once in round brackets, for example estación de Tokio (Tokyo Station), and only when it differs from the name you wrote; never for Japan, Tokyo or other country and city names, and never for ordinary words. ${latinOnly(q) ? 'The traveller typed in Latin letters, so write the answer and the NEXT suggestions in Latin letters too, the way people type their language on a phone (for Hindi, Hinglish: "Tokyo mein subway ka 24 ghante ka pass ..."); never in Devanagari or any other script. ' : ''}No greeting. Keep in English only official names (Ministry of Foreign Affairs of Japan, JAPAN eVISA, VFS Global, JNTO) and the Source line.` : '') }] }],
@@ -785,6 +786,7 @@ export default async function handler(req, res) {
     const fm = text.match(/\n?[ \t]*FACT:[ \t]*(.*)[ \t]*$/im);
     if (fm) { text = (text.slice(0, fm.index) + text.slice(fm.index + fm[0].length)).trim(); fact = lang ? null : factOk(fm[1], notes); }   // a fact in another language cannot be checked against the notes
     text = tidy(text);
+    if (visaTail) { const sm = text.match(/\n[^\n]*Source:[^\n]*$/); text = sm ? text.slice(0, sm.index) + '\n' + visaTail + sm[0] : text + '\n' + visaTail; }
     const offer = visa && !CAREQ.test(qv.toLowerCase()) ? null : offerFor(qv, prev, topic);   // D66: no partner button on a visa answer
     return res.status(200).json({ ok: true, answer: text, next, offer, fact, guide: { title: guide[0], url: guide[1] }, lang: lang || undefined });   // lang: for the email reply's own lines (api/inbound.js)
   } catch (e) {
