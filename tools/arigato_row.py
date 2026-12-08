@@ -96,19 +96,21 @@ TOKYO_ST_CARDS = [("tsukiji-breakfast-tour", "/images/tokyo-tsukiji-kaisendon-80
 
 # Spring 2027 cherry blossom tours (owner, 8 Dec 2026): one photo per tour from the partner's kit folder
 # "Hanami-Cherry Blossom Tours" (Hanami Tokyo daytime and evening, Hanami Kyoto, Hanami Osaka), each looked at: no faces,
-# no legible names. Used by w120 on the cherry blossom article (a 2 x 2 box instead of the text row there).
+# no legible names. Card lines from the partner's "2026 Sakura Season: At A Glance" sheet (version 2025-12-12, given to
+# the owner; the 2027 dates are not in it, so no dates here) and the tour pages read on 2 Dec 2026. The Kyoto tour is
+# "evening" in its web address and "Daytime" in the sheet, so its card names neither. Used by w120 on the cherry blossom article (a 2 x 2 box instead of the text row there).
 HANAMI_CARDS = [("yanaka-hanami", "/images/tokyo-yanaka-hanami-800.webp",
                  "A stone lantern under a cherry tree in full bloom, Tokyo",
-                 "Yanaka daytime hanami, Tokyo", "Daytime, with a local guide: old Yanaka and a hanami bento lunch"),
+                 "Yanaka daytime hanami, Tokyo", "Daytime, with a local guide: old Yanaka, a sake tasting and a hanami bento lunch"),
                 ("nakameguro-evening-hanami", "/images/tokyo-nakameguro-hanami-800.webp",
                  "Cherry blossoms over the Meguro River at night, lit pink",
-                 "Nakameguro evening hanami, Tokyo", "Evening, with a local guide: the cherry trees along the Meguro River"),
+                 "Nakameguro evening hanami, Tokyo", "Evening, with a local guide: the lantern-lit cherry trees along the Meguro River, then an izakaya dinner"),
                 ("kyoto-evening-hanami", "/images/kyoto-hanami-dusk-800.webp",
                  "Weeping cherry trees in bloom at dusk in Kyoto",
-                 "Evening hanami, Kyoto", "Evening, with a local guide: the blossoms around Demachiyanagi"),
+                 "Hanami in Demachiyanagi, Kyoto", "With a local guide: a market tasting, sake under the blossoms, then dinner"),
                 ("osaka-cherry-blossom-daytime", "/images/osaka-hanami-picnic-800.webp",
                  "A hanami picnic on a pink sheet: mochi, dango, strawberries and tea",
-                 "Daytime hanami, Osaka", "Daytime, with a local guide: cherry blossoms and food in Osaka")]
+                 "Daytime hanami, Osaka", "Daytime, with a local guide: Karahori's old backstreets and a picnic under the blossoms")]
 
 
 def box(pid, heading="Food and sake tours in Hiroshima", cards=None, credit="Photos: Arigato Travel."):

@@ -1097,7 +1097,7 @@ def sakura_html():
     if today < HANAMI_UNTIL:
         tours = _hanami_row("arigato-hanami-japan", "Cherry blossom tours, spring 2027",
                             [("Yanaka daytime hanami, Tokyo", "yanaka-hanami"), ("Nakameguro evening hanami, Tokyo", "nakameguro-evening-hanami"),
-                             ("Evening hanami, Kyoto", "kyoto-evening-hanami"), ("Daytime hanami, Osaka", "osaka-cherry-blossom-daytime")])
+                             ("Hanami in Demachiyanagi, Kyoto", "kyoto-evening-hanami"), ("Daytime hanami, Osaka", "osaka-cherry-blossom-daytime")])
     return ('<section class="jp-sec" id="sakura" aria-labelledby="jpSkT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">桜</span> · Cherry blossoms</span>'
             '<h2 id="jpSkT">Cherry blossoms 2027</h2>'
             '<p>Japan&rsquo;s weather agency (JMA) no longer forecasts the blossoms, but it records the day each city&rsquo;s sample tree opens and the day it reaches full bloom. Here are the usual dates, last year&rsquo;s, and 2027&rsquo;s as JMA reports them.</p></div>' +

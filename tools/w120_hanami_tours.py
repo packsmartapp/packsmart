@@ -41,7 +41,7 @@ CSS = '<style>/* ps-w120-css */.ps-gyg-s{text-align:center;font-size:.85rem;colo
 
 YANAKA = ("Yanaka daytime hanami, Tokyo", "yanaka-hanami")
 NAKAMEGURO = ("Nakameguro evening hanami, Tokyo", "nakameguro-evening-hanami")
-KYOTO = ("Evening hanami, Kyoto", "kyoto-evening-hanami")
+KYOTO = ("Hanami in Demachiyanagi, Kyoto", "kyoto-evening-hanami")   # "evening" in the address, "Daytime" in the partner's sheet (8 Dec 2026)
 OSAKA = ("Daytime hanami, Osaka", "osaka-cherry-blossom-daytime")
 ALL = [YANAKA, NAKAMEGURO, KYOTO, OSAKA]
 TITLE = "Cherry blossom tours, spring 2027"
