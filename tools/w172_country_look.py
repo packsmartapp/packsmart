@@ -91,6 +91,7 @@ COUNTRIES = {
         ],
         # the h2 whose h3 sections become city cards
         "cities": "city-guides",
+        "packing": "seasonal-packing",
     },
     "spain-travel-packing-guide": {
         "code": "es", "name": "Spain", "region": "Europe",
@@ -108,6 +109,7 @@ COUNTRIES = {
              "Madrid-Barcelona takes 2.5 hours"),
         ],
         "cities": "cities",
+        "packing": "seasonal",
     },
     # the Spain 10-day itinerary in Spain's look (owner, 9 Dec 2026: "of course give it the Spain look"); no city cards
     "spain-10-day-itinerary-mid-range": {
@@ -145,6 +147,7 @@ COUNTRIES = {
              "cultural-etiquette", "Lunch is 1-3 PM (main meal). Dinner is 8-10 PM"),
         ],
         "cities": "city-guides",
+        "packing": "seasonal-packing",
     },
     "france-travel-packing-guide": {
         "code": "fr", "name": "France", "region": "Europe",
@@ -163,6 +166,7 @@ COUNTRIES = {
              "Paris-Nice: 5.5 hours; Paris-Lyon: 2 hours"),
         ],
         "cities": "city-guides",
+        "packing": "seasonal-packing",
     },
 }
 
@@ -227,6 +231,30 @@ def css(c):
             + '.ps-city>h3::before{content:"";width:12px;height:12px;border-radius:50%%;background:#%s;box-shadow:0 0 0 3px #%s}' % (c["c3"], c["tint"])
             + '.ps-city:nth-of-type(2n){border-top-color:#%s}.ps-city:nth-of-type(3n){border-top-color:#%s}' % (c["c3"], c["c2"])
             + '@media (max-width:600px){.ps-city{padding:4px 14px 6px}}'
+            # the city and seasonal-packing cards are <details>: open everywhere, the heading as their summary; on
+            # phones all but the first start closed (ACC_JS) and the heading row gets a + / - to tap
+            + '.ps-acc>details>summary{list-style:none;display:block}.ps-acc>details>summary::-webkit-details-marker{display:none}'
+            '.ps-acc>details>summary>h3{margin:.9rem 0 .6rem}'
+            '.ps-pack{background:#fff;border:1px solid #e6ebf3;border-top:5px solid #5aa469;border-radius:14px;padding:6px 20px 8px;margin:0;box-shadow:0 2px 10px rgba(15,15,35,.05)}'
+            '.ps-pack>summary>h3{color:#3f8a50!important}'
+            '.ps-pack:nth-of-type(2){border-top-color:#%s}.ps-pack:nth-of-type(2)>summary>h3{color:#9a7400!important}' % c["c2"]
+            + '.ps-pack:nth-of-type(3){border-top-color:#%s}.ps-pack:nth-of-type(3)>summary>h3{color:#a9442f!important}' % c["c3"]
+            + '.ps-pack:nth-of-type(4){border-top-color:#%s}.ps-pack:nth-of-type(4)>summary>h3{color:#%s!important}' % (c["c1"], c["c1"])
+            + '.ps-acc-pack{display:grid;gap:14px;margin:18px 0}'
+            '@media (min-width:761px){.ps-acc-pack{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}'
+            '@media (min-width:601px){.ps-acc>details>summary{pointer-events:none}}'
+            '.ps-swipe{display:none}'
+            '@media (max-width:600px){'
+            '.ps-acc>details>summary{position:relative;padding-right:40px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+            '.ps-acc>details>summary::after{content:"+";position:absolute;right:0;top:50%%;width:30px;height:30px;margin-top:-15px;border-radius:50%%;background:#%s;color:#%s;font:700 20px/30px DM Sans,sans-serif;text-align:center}' % (c["tint"], c["c1"])
+            + '.ps-acc>details[open]>summary::after{content:"\\2212"}'
+            '.ps-acc>details:not([open]){padding-bottom:2px}'
+            '.ps-acc-city>.ps-city{margin:12px 0}.ps-pack{padding:4px 14px 6px}'
+            # the season cards: a sideways row with the next card peeking, instead of four full-height cards
+            + k + ' .weather-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin:.5rem -1rem 1.5rem!important;padding:4px 1rem 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
+            + k + ' .weather-grid::-webkit-scrollbar{display:none}'
+            + k + ' .weather-card{flex:0 0 84%%;scroll-snap-align:center;min-width:0}'
+            '.ps-swipe{display:block;margin:12px 0 0;font-size:.82rem;font-weight:700;color:#%s;text-align:right}}' % c["c1"]
             # wide screens: the pattern behind a white paper panel
             + '@media (min-width:1024px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),' % c["tint"] + tile + ';background-size:auto,72px 72px;background-attachment:fixed}'
             + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 2rem!important}'
@@ -252,15 +280,31 @@ def band(slug, c, page):
             '</div></div><!-- /ps-country:band -->\n' % (c["region"], c["name"], c["name"], c["places"], c["name"], chips))
 
 
-def cities(s, c):
-    # wrap each h3 section under the city h2 (up to the next h2 or the first non-text block) in a card
-    s = re.sub(r'<!-- ps-country:city -->(<div class="ps-city">)?|(</div>)?<!-- /ps-country:city -->', "", s)
-    m = re.search(r'<h2 id="%s">.*?</h2>' % c["cities"], s)
+ACC_JS = ('<script>(function(){var g=document.currentScript.previousElementSibling;'
+          'if(!window.matchMedia||!matchMedia("(max-width:600px)").matches)return;'
+          'var d=g.querySelectorAll("details");for(var i=1;i<d.length;i++)d[i].open=false})()</script>')
+
+
+def unwrap(s):
+    """Remove the cards, groups and swipe hints an earlier run added."""
+    s = re.sub(r'<!-- ps-country:acc -->.*?<!-- /ps-country:acc-open -->\n?', "", s, flags=re.S)
+    s = re.sub(r'<!-- ps-country:acc-close -->.*?<!-- /ps-country:acc -->\n?', "", s, flags=re.S)
+    s = re.sub(r'<!-- ps-country:swipe -->.*?<!-- /ps-country:swipe -->', "", s, flags=re.S)
+    s = re.sub(r'<!-- ps-country:(?:city|pack) -->(?:<div class="ps-city">|<details class="ps-(?:city|pack)" open><summary>)?', "", s)
+    s = s.replace('</summary><!-- ps-country:sum -->', "")
+    return re.sub(r'(?:</div>|</details>)?<!-- /ps-country:(?:city|pack) -->', "", s)
+
+
+def cards(s, sec_id, kind):
+    """Wrap each h3 section under the h2 #sec_id (up to the next h2 or the first partner block) in a card: a <details>
+    that is open everywhere; on phones a script right after the group closes all but the first (so the page is not
+    40 screens long), and without the script every card stays open."""
+    m = re.search(r'<h2 id="%s">.*?</h2>' % sec_id, s)
     if not m:
-        sys.exit("w172: no #%s heading; nothing written" % c["cities"])
+        sys.exit("w172: no #%s heading; nothing written" % sec_id)
     start = m.end()
-    # walk the section: city h3s are the ones at the top level (an h3 inside a partner box stays in its card); the
-    # cards end at the first top-level partner block (<div class="ps-...">) or the next h2
+    # walk the section: the cards are the top-level h3s (an h3 inside a partner box stays in its box); they end at
+    # the first top-level partner block (<div class="ps-...">) or the next h2
     depth, cuts, end = 0, [], None
     for t in re.finditer(r'<div\b[^>]*>|</div>|<h3>|<h2[ >]', s[start:]):
         g = t.group(0)
@@ -278,14 +322,29 @@ def cities(s, c):
             end = start + t.start()
             break
     if end is None:
-        sys.exit("w172: no end to #%s; nothing written" % c["cities"])
+        sys.exit("w172: no end to #%s; nothing written" % sec_id)
     part = s[start:end]
     head = part[:cuts[0]] if cuts else part
-    secs = [part[a:b] for a, b in zip(cuts, cuts[1:] + [len(part)])]
+    secs = [part[a:b].rstrip() for a, b in zip(cuts, cuts[1:] + [len(part)])]
     if len(secs) < 2:
-        sys.exit("w172: fewer than two city sections under #%s; nothing written" % c["cities"])
-    out = head + "".join('<!-- ps-country:city --><div class="ps-city">%s</div><!-- /ps-country:city -->\n' % x.rstrip() for x in secs)
-    return s[:start] + out + s[end:], len(secs)
+        sys.exit("w172: fewer than two sections under #%s; nothing written" % sec_id)
+    out = []
+    for x in secs:
+        h = x.index("</h3>") + len("</h3>")
+        out.append('<!-- ps-country:%s --><details class="ps-%s" open><summary>%s</summary><!-- ps-country:sum -->%s'
+                   '</details><!-- /ps-country:%s -->\n' % (kind, kind, x[:h], x[h:], kind))
+    grp = ('<!-- ps-country:acc --><div class="ps-acc ps-acc-%s"><!-- /ps-country:acc-open -->\n' % kind
+           + "".join(out)
+           + '<!-- ps-country:acc-close --></div>' + ACC_JS + '<!-- /ps-country:acc -->\n')
+    return s[:start] + head + grp + "\n" + s[end:], len(secs)
+
+
+def swipe_hint(s):
+    """A 'swipe' line over the season cards, shown on phones only (they become a sideways row there)."""
+    i = s.find('<div class="weather-grid">')
+    if i < 0:
+        return s
+    return s[:i] + '<!-- ps-country:swipe --><p class="ps-swipe" aria-hidden="true">Swipe for all four seasons &rarr;</p><!-- /ps-country:swipe -->' + s[i:]
 
 
 def close_of(s, i):
@@ -332,7 +391,11 @@ for slug, c in COUNTRIES.items():
     if bd:
         body = re.search(r'<body[^>]*>', s)
         s = s[:body.end()] + '\n<!-- ps-country:bg -->' + bd[1] + '<!-- /ps-country:bg -->' + s[body.end():]
-    s, n = cities(s, c) if c["cities"] else (s, 0)
+    s = unwrap(s)
+    s, n = cards(s, c["cities"], "city") if c["cities"] else (s, 0)
+    if c.get("packing"):
+        s, _ = cards(s, c["packing"], "pack")
+    s = swipe_hint(s)
     s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
     s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + "</style>") + "</head>")
