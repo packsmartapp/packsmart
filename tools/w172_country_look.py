@@ -399,6 +399,47 @@ COUNTRIES = {
         "cities": None,
         "hero_pad": 200,
     },
+    # the Vietnam and Bali guides for travellers from India (9 Dec 2026, owner: "please check"), in their itineraries' looks
+    "vietnam-travel-packing-guide-from-india": {
+        "code": "vn", "name": "Vietnam", "region": "Asia",
+        "places": "Hanoi · Ha Long Bay · Hoi An · Ho Chi Minh City · Sapa",
+        "scene": "hoian-halong", "tile": VIET_TILE,
+        "c1": "c62a24", "c1dark": "861a16", "c2": "e0a21b", "c3": "2f7a5a", "tint": "fdf3e2",
+        "hero": ("1c1a3e", "2e2a5a", "6a3f6e"),
+        "quick": [
+            ("&#128706;", "Indian passports", "A visa is needed: the e-visa, applied for online", "visa",
+             "Indian citizens need a visa to enter Vietnam. The easiest option is the e-visa"),
+            ("&#9203;", "E-visa", "Processing takes 3-7 business days; print it and carry it", "visa",
+             "Processing takes 3&ndash;7 business days"),
+            ("&#127777;&#65039;", "Weather", "1,650 km north to south: layers for the north, light clothes for the south", "weather",
+             "Vietnam stretches 1,650 km north to south"),
+            ("&#129525;", "Hoi An", "Get a suit made in 24 hours", "experiences",
+             "get a suit made in 24 hours"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+    },
+    "bali-travel-packing-guide-from-india": {
+        "code": "ba", "name": "Bali", "region": "Asia",
+        "places": "Ubud · Seminyak · Uluwatu · Nusa Penida",
+        "scene": "bali-terraces", "tile": BALI_TILE,
+        "c1": "a8482a", "c1dark": "6e2e1a", "c2": "d9a52a", "c3": "3f8a3a", "tint": "f8efe2",
+        "hero": ("1e1a3e", "33285a", "7a4a76"),
+        "quick": [
+            ("&#128706;", "Indian passports", "Visa on arrival at Denpasar airport", "visa",
+             "Indians can get a Visa on Arrival (VOA) at Ngurah Rai International Airport"),
+            ("&#128197;", "How long", "30 days, extendable once for another 30", "visa",
+             "The VOA is valid for 30 days and is extendable once for another 30 days"),
+            ("&#9748;", "Seasons", "Dry April to October, wet November to March", "weather",
+             "dry (April&ndash;October) and wet (November&ndash;March)"),
+            ("&#129367;", "Food", "Vegetarian food is easy, above all in Ubud", "indian-tips",
+             "Bali is probably the most vegetarian-friendly place in Southeast Asia"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+    },
 }
 
 
