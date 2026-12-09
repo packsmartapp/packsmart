@@ -81,6 +81,13 @@ UK_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M0 0 H44 V44 H0Z' fill='none' stroke='%23C1C}' stroke-width='1.4'/>"
            "</svg>")
 
+GREECE_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+               "<rect width='44' height='44' fill='%23f8f6f0'/>"
+               "<path d='M0 34 H8 V10 H30 V28 H16 V18 H22 M44 34 H36' fill='none' stroke='%23C1C}' stroke-width='3' stroke-linecap='square'/>"
+               "<path d='M0 40 H44' stroke='%23C1C}' stroke-width='2'/>"
+               "<circle cx='38' cy='8' r='3' fill='%23C2C}'/>"
+               "</svg>")
+
 COUNTRIES = {
     "portugal-travel-packing-guide": {
         "code": "pt",
@@ -240,6 +247,25 @@ COUNTRIES = {
         ],
         "cities": "city-guides",
         "packing": "seasonal-packing",
+    },
+    # Greece (9 Dec 2026, owner: "do Greece"): a Cycladic village at sunset, the Greek key as its tile
+    "greece-travel-packing-guide": {
+        "code": "gr", "name": "Greece", "region": "Europe",
+        "places": "Athens · Santorini · Mykonos · Crete · Rhodes · Corfu",
+        "scene": "santorini-sunset", "tile": GREECE_TILE,
+        "c1": "1d5fa8", "c1dark": "123f73", "c2": "c2185b", "c3": "6f8f4a", "tint": "eaf2fb",
+        "hero": ("141b3a", "3a3570", "8a5a86"),
+        "quick": [
+            ("&#128706;", "Visa-free stay", "Up to 90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa-entry", "up to 90 days within a 180-day period"),
+            ("&#9972;", "Ferries", "Be at the port 30-45 minutes before departure", "ferry-logistics",
+             "Arrive at port 30-45 minutes before departure"),
+            ("&#9962;", "Churches", "Cover shoulders and knees", "cultural", "cover shoulders and knees"),
+            ("&#128336;", "Afternoons", "Many small shops close from 2 to 5 pm", "cultural",
+             "Siesta time (2-5pm): Many small shops close"),
+        ],
+        "cities": "island-guides",
+        "packing": "what-to-pack",
     },
 }
 

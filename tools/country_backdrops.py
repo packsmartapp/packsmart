@@ -840,3 +840,111 @@ def _uk_phone():
 
 BACKDROPS.update({"uk": _uk})
 PHONES.update({"uk": _uk_phone})
+
+
+# ---------- Greece: bougainvillea across the top, olive branches, a Greek key band, whitewash ----------
+def _gr_bract(x, y, rot, c):
+    return ("<path d='M0 0 C-5 -3 -6 -9 0 -11 C6 -9 5 -3 0 0Z' fill='%s' transform='translate(%.1f %.1f) rotate(%d)'/>" % (c, x, y, rot))
+
+
+def _gr_cluster(x, y, i, sway=True, s=1.0, n=9):
+    import random
+    rnd = random.Random(i * 7 + 3)
+    g = "<path d='M0 0 Q2 10 0 16' stroke='#6b5a3a' stroke-width='1.2' fill='none'/>"
+    for _ in range(3):
+        g += "<ellipse cx='%.1f' cy='%.1f' rx='6' ry='3.2' fill='#4f8a4a' transform='rotate(%d %.1f %.1f)'/>" % (
+            rnd.uniform(-10, 10), rnd.uniform(4, 14), rnd.randint(0, 180), 0, 8)
+    for k in range(n):
+        g += _gr_bract(rnd.uniform(-11, 11), rnd.uniform(10, 30), rnd.randint(0, 359), rnd.choice(("#c2185b", "#d81b60", "#e04f8a", "#ad1457")))
+    g += "<circle cx='0' cy='20' r='1.6' fill='#fff3c4'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.2, body)
+
+
+def _gr_vine(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#6b5a3a").replace("stroke-width='1.6'", "stroke-width='3'")]
+    for k in range(int(w / 14)):
+        x, y = at((k + .5) / int(w / 14))
+        out.append(_gr_bract(x, y + 2, (k * 67) % 360, ("#c2185b", "#d81b60", "#e04f8a")[k % 3]))
+        if k % 2:
+            out.append("<ellipse cx='%.1f' cy='%.1f' rx='5' ry='2.6' fill='#4f8a4a' transform='rotate(%d %.1f %.1f)'/>" % (x + 3, y - 3, (k * 41) % 180, x + 3, y - 3))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_gr_cluster(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _gr_olive():
+    """An olive branch reaching in from the edge and trailing down, silvery leaves and dark olives (viewBox 260 x 560)."""
+    import random, math
+    rnd = random.Random(23)
+    stem = [(0, 26), (70, 40), (120, 100), (130, 190), (118, 290), (132, 380), (120, 470), (106, 552)]
+    d = "M" + " L".join("%d %d" % p for p in stem)
+    out = ["<path d='%s' fill='none' stroke='#6b5a3a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>" % d,
+           "<path d='M126 160 C170 170 196 200 206 240 M124 340 C164 350 186 376 192 410' fill='none' stroke='#6b5a3a' stroke-width='2.4' stroke-linecap='round'/>"]
+    segs = list(zip(stem, stem[1:])) + [((126, 160), (206, 240)), ((124, 340), (192, 410))]
+    for (x0, y0), (x1, y1) in segs:
+        for k in range(5):
+            t = (k + .5) / 5
+            x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+            for side in (-1, 1):
+                a = rnd.randint(20, 70) * side
+                out.append("<ellipse cx='%.1f' cy='%.1f' rx='13' ry='3.6' fill='%s' transform='rotate(%d %.1f %.1f) translate(10 0)'/>"
+                           % (x, y, rnd.choice(("#7d9a6a", "#93ab7f", "#6a8a5a")), 90 + a, x, y))
+    for x, y in ((96, 70), (140, 230), (186, 214), (112, 320), (170, 390), (124, 450)):
+        out.append("<ellipse cx='%d' cy='%d' rx='5' ry='6.6' fill='#3d3a4a'/><circle cx='%d' cy='%d' r='1.4' fill='#8a86a0'/>" % (x, y, x - 1.5, y - 2))
+    return "".join(out)
+
+
+def _gr_key():
+    """A Greek key (meander) band, one 48 x 40 repeat, Aegean blue on white."""
+    return (W + " width='48' height='40' viewBox='0 0 48 40'>"
+            "<rect width='48' height='40' fill='#fbf9f4'/>"
+            "<path d='M0 4 H48 M0 36 H48' stroke='#1d5fa8' stroke-width='3'/>"
+            "<path d='M0 30 H10 V10 H34 V26 H18 V18 H26 M34 30 H48' fill='none' stroke='#1d5fa8' stroke-width='3.4' stroke-linecap='square'/></svg>")
+
+
+def _gr_wall():
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='3' seed='9'/>"
+            "<feColorMatrix values='0 0 0 0 .62  0 0 0 0 .60  0 0 0 0 .56  0 0 0 .9 -.36'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.36'/></svg>")
+
+
+def _gr_petal(rot):
+    c = ("#c2185b", "#d81b60", "#e04f8a")[abs(rot) % 3]
+    return "<g transform='rotate(%d)'><path d='M0 7 C-7 3 -8 -6 0 -9 C8 -6 7 3 0 7Z' fill='%s' opacity='.9'/><path d='M0 6 V-6' stroke='#fff' stroke-width='.6' opacity='.5'/></g>" % (rot, c)
+
+
+def _greece():
+    css = (_frame_css("gr", "#f6f3ec", _uri(_gr_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:290px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-key{position:absolute;bottom:0;height:40px;width:calc(var(--m) - 28px);background:" + _uri(_gr_key()) + ";background-size:48px 40px}"
+           ".ps-cbg-key.l{left:0}.ps-cbg-key.r{right:0}"
+           ".ps-sw{animation:psSwayG 5s ease-in-out infinite}"
+           "@keyframes psSwayG{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 560" width="260" height="560" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _gr_vine(320, 60, (0.14, 0.38, 0.62, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _gr_olive()) + v % ("r", _gr_olive())
+            + '<div class="ps-cbg-key l"></div><div class="ps-cbg-key r"></div>' + _falling(_gr_petal, 61, 13) + '</div>')
+    return css, html
+
+
+def _gr_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 90' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _gr_vine(560, 36, (0.08, 0.25, 0.42, 0.58, 0.75, 0.92), s=.9))
+    div = _uri(W + " viewBox='0 0 220 64'>" + _gr_vine(220, 20, (0.22, 0.5, 0.78), sway=False, s=.8) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayGp 5s ease-in-out infinite}"
+            "@keyframes psSwayGp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("gr", 100, div, 160, 46, sway), band
+
+
+BACKDROPS.update({"gr": _greece})
+PHONES.update({"gr": _gr_phone})
