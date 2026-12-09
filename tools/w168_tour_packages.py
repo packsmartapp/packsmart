@@ -11,14 +11,15 @@ the cherry blossom page and the two general Japan guides. One line in the green 
   japan (hub)                            <p class="jp-seas"> in the Plan section   ps-hub-tours
   japan-7-day-itinerary-budget           <h2 id="full-budget">                     ps-itin7-tours
   japan-itinerary-10-14-days             <h2 id="sources">                         ps-itin14-tours
-  japan-cherry-blossoms-2027             <h2 id="sources">                         ps-sakura-tours
+  japan-cherry-blossoms-2027             <h2 id="forecast">                        ps-sakura-tours
+                                         (end of the bloom dates, where readers decide; moved up from Sources, owner, 9 Dec)
   japan-travel-packing-guide             <h2 id="faq">                             ps-guide-tours
   japan-travel-packing-guide-from-india  <h2 id="pre-departure">                   ps-india-tours
 
 The link is the partner's Japan tour search with our ambassador tag (the same tag as the budget planner's tours line,
 w86). No claim about what a tour includes: "a set route you book once; check what each tour includes".
 
-Idempotent (marker ps-tours-line); asserting: aborts without writing if an anchor is missing or not unique.
+Idempotent (marker ps-tours-line; a line found away from its anchor is moved there); asserting: aborts without writing if an anchor is missing or not unique.
 Run after w120 and before w121, w97 and w72:  python3 tools/w168_tour_packages.py
 """
 import os
@@ -36,7 +37,7 @@ PAGES = [
     ("japan.html", '<p class="jp-seas">', "ps-hub-tours", "tours-hub", "default"),
     ("blog/japan-7-day-itinerary-budget.html", '<h2 id="full-budget">', "ps-itin7-tours", "tours-itin7", "default"),
     ("blog/japan-itinerary-10-14-days.html", '<h2 id="sources">', "ps-itin14-tours", "tours-itin14", "default"),
-    ("blog/japan-cherry-blossoms-2027.html", '<h2 id="sources">', "ps-sakura-tours", "tours-sakura", "sakura"),
+    ("blog/japan-cherry-blossoms-2027.html", '<h2 id="forecast">', "ps-sakura-tours", "tours-sakura", "sakura"),
     ("blog/japan-travel-packing-guide.html", '<h2 id="faq">', "ps-guide-tours", "tours-guide", "default"),
     ("blog/japan-travel-packing-guide-from-india.html", '<h2 id="pre-departure">', "ps-india-tours", "tours-india", "default"),
 ]
@@ -54,9 +55,14 @@ out, done = {}, []
 for rel, anchor, camp, place, lead in PAGES:
     path = os.path.join(PUB, rel)
     s = open(path, encoding="utf-8").read()
-    if 'data-ps-placement="%s"' % place in s:
-        done.append(rel)
-        continue
+    mark = '<p class="ps-tours-line" data-ps-placement="%s"' % place
+    if mark in s:
+        a = s.index(mark)
+        b = s.index("</p>\n", a) + 5
+        if s[b:].lstrip(" ").startswith(anchor):
+            done.append(rel)
+            continue
+        s = s[:a] + s[b:]
     n = s.count(anchor)
     if n != 1:
         sys.exit("w168: %s: anchor %r found %d times, nothing written" % (rel, anchor, n))
