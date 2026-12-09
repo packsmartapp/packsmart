@@ -2083,10 +2083,201 @@ def _lisbon_tram():
     return defs + sky + sun + far + river + glint + br + castle + church + city + street + tram
 
 
+def _sky(pid, top, mid, warm, pale, sunx, suny):
+    # shared sky for the country scenes: transparent at the top (the hero's own gradient shows), the hero's bottom colour,
+    # then the warm band at the horizon and a soft sun
+    return ('<defs><linearGradient id="%sSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="110">'
+            '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset=".5" stop-color="%s"/>'
+            '<stop offset=".84" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
+            '<radialGradient id="%sSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6"/>'
+            '<stop offset=".3" stop-color="#ffd98f" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient></defs>'
+            '<rect x="-600" y="-150" width="2400" height="270" fill="url(#%sSky)"/>'
+            '<circle cx="%d" cy="%d" r="60" fill="url(#%sSun)"/><circle cx="%d" cy="%d" r="11" fill="#fff6e0"/>'
+            % (pid, top, mid, warm, pale, pid, pid, sunx, suny, pid, sunx, suny))
+
+
+def _seville_sunset():
+    # Spain guide (w172, 9 Dec 2026, B141): an Andalusian city at sunset. A tall Moorish bell tower and a cathedral roof
+    # with pinnacles rise over whitewashed houses with terracotta roofs and palms; in front, a plaza with orange trees in
+    # tiled planters and a wrought-iron lamp. Drawn, not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1492)
+    out = _sky("psEs", "#8e2b3a", "#b8443f", "#f08a4b", "#ffd27a", 300, 84)
+    out += '<path d="M-600 96 Q-300 84 0 92 T600 88 T1200 92 T1800 90 V120 H-600Z" fill="#c98b62" opacity=".75"/>'
+    # cathedral roof with pinnacles, then the bell tower in front of its left end
+    cat = '<path d="M640 150 V104 H860 V150Z" fill="#d9a878"/><path d="M640 104 L700 84 H820 L860 104Z" fill="#c4915f"/>'
+    cat += "".join('<path d="M%d 104 v-14 l3 -8 l3 8 v14Z" fill="#c4915f"/>' % x for x in range(648, 860, 22))
+    cat += "".join('<rect x="%d" y="112" width="8" height="16" rx="4" fill="#8a5a3c" opacity=".6"/>' % x for x in range(656, 850, 26))
+    tow = ('<rect x="578" y="30" width="44" height="122" fill="#e2b285"/>'
+           '<g fill="#c98f5f" opacity=".7">' + "".join('<rect x="584" y="%d" width="12" height="16"/><rect x="604" y="%d" width="12" height="16"/>' % (y, y) for y in (60, 84, 108)) + '</g>'
+           '<rect x="574" y="22" width="52" height="10" fill="#d7a370"/>'
+           '<rect x="584" y="-6" width="32" height="28" fill="#ecc497"/>'
+           '<g fill="#7a4a2e">' + "".join('<rect x="%d" y="0" width="6" height="16" rx="3"/>' % x for x in (588, 597, 606)) + '</g>'
+           '<rect x="590" y="-20" width="20" height="14" fill="#e2b285"/><path d="M590 -20 Q600 -40 610 -20Z" fill="#d7a370"/>'
+           '<path d="M600 -40 v-10" stroke="#b07a3a" stroke-width="2"/><circle cx="600" cy="-52" r="3" fill="#e9b949"/>')
+    # whitewashed houses in three rows
+    walls = ["#fbf6ee", "#f6efe2", "#fffaf2", "#f3dcc0", "#f7e6c4", "#fbf6ee", "#efe4d6"]
+    city = ""
+    for base, (hmin, hmax), (wmin, wmax), win in ((136, (10, 15), (18, 28), 0), (158, (14, 20), (26, 38), 1), (178, (18, 24), (34, 48), 2)):
+        x = -640 + rnd.randint(0, 20)
+        while x < 1840:
+            w = rnd.randint(wmin, wmax)
+            top = base - rnd.randint(hmin, hmax)
+            city += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, top, w, 210 - top, rnd.choice(walls))
+            city += '<rect x="%d" y="%d" width="%d" height="4" fill="#c8553d"/>' % (x - 1, top - 3, w + 2)
+            if win:
+                ww = 3 + win
+                for wx in range(x + 4, x + w - ww - 2, ww + 7):
+                    city += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (wx, top + 5, ww, ww + 3, rnd.choice(["#2f5d8a", "#2e6b4f", "#7a3b2e"]))
+                    if win == 2:
+                        city += '<path d="M%d %d h%d" stroke="#2b2b2b" stroke-width="1.2"/>' % (wx - 2, top + ww + 9, ww + 4)
+            x += w + rnd.randint(0, 3)
+        if base == 136:
+            city += cat + tow
+    palms = "".join('<path d="M%d 160 Q%d 120 %d 100" stroke="#7a5a3a" stroke-width="3" fill="none"/>'
+                    '<g fill="#3f6b3a">%s</g>' % (x, x + 4, x + 2, "".join('<path d="M%d 100 q%d %d %d %d q%d %d %d %dz"/>' % (x + 2, dx, -8, dx * 2, 6, -dx, -4, -dx * 2, -6) for dx in (-9, 9, -6, 6))) for x in (120, 460, 900))
+    plaza = ('<path d="M-600 186 H1800 V214 H-600Z" fill="#d8b98f"/><path d="M-600 186 H1800" stroke="#c49e6e" stroke-width="2"/>'
+             + "".join('<path d="M%d 214 L%d 186" stroke="#c49e6e" stroke-width=".8" opacity=".6"/>' % (x, x + 20) for x in range(-600, 1800, 40)))
+    def orange(x):
+        return ('<rect x="%d" y="174" width="34" height="14" fill="#1f4e9c"/><rect x="%d" y="174" width="34" height="3" fill="#f2b705"/>'
+                '<path d="M%d 178 h12 M%d 182 h12" stroke="#fbf6ee" stroke-width="1"/>'
+                '<rect x="%d" y="152" width="4" height="22" fill="#6b4a2e"/><circle cx="%d" cy="146" r="18" fill="#3e6e35"/>'
+                '<circle cx="%d" cy="140" r="12" fill="#4f8541"/>%s' % (x - 17, x - 17, x - 12, x + 1, x - 2, x, x + 4,
+                "".join('<circle cx="%d" cy="%d" r="2.4" fill="#f39c12"/>' % (x + dx, 146 + dy) for dx, dy in ((-10, -4), (6, -10), (11, 2), (-4, 8), (2, -1), (-12, 6)))))
+    lamp = ('<g transform="translate(700 186)"><rect x="-1.5" y="-56" width="3" height="56" fill="#2b2b2b"/>'
+            '<path d="M-8 -56 h16 l-3 -10 h-10z" fill="#2b2b2b"/><rect x="-5" y="-64" width="10" height="7" fill="#ffd98f"/>'
+            '<path d="M-10 -40 q10 -6 20 0" stroke="#2b2b2b" stroke-width="1.5" fill="none"/></g>')
+    return out + city + palms + plaza + orange(240) + orange(380) + orange(560) + orange(840) + lamp
+
+
+def _florence_dusk():
+    # Italy guide (w172, 9 Dec 2026, B141): a Tuscan city at dusk across its river. A red-brick dome with white ribs and
+    # a striped bell tower, a crenellated palace tower on the right, ochre houses along the water, a three-arched bridge
+    # with little shops on it, cypresses on the hills behind and a red scooter on the embankment road in front. Drawn,
+    # not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1436)
+    out = _sky("psIt", "#4b3a6b", "#9b5f7f", "#f0a27a", "#fcd8a0", 760, 80)
+    out += ('<path d="M-600 92 Q-400 70 -200 86 T200 78 T600 84 T1000 74 T1400 86 T1800 80 V130 H-600Z" fill="#8a7a9e" opacity=".8"/>'
+            '<path d="M-600 104 Q-300 90 0 100 T600 96 T1200 102 T1800 98 V130 H-600Z" fill="#7d8a6a"/>')
+    out += "".join('<path d="M%d %d q3 -16 6 0z" fill="#3d5a3a"/>' % (x, 100 + (x * 7) % 6) for x in range(-560, 1780, 37) if (x // 37) % 3)
+    # houses along the river
+    walls = ["#e7b56a", "#d9a05b", "#f0cf8f", "#e8c49a", "#d98d5a", "#f3dfb6", "#c9905a"]
+    city = ""
+    x = -640
+    while x < 1840:
+        w = rnd.randint(22, 36)
+        top = 142 - rnd.randint(14, 26)
+        city += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/><path d="M%d %d L%d %d H%d L%d %dZ" fill="#b4533a"/>' % (
+            x, top, w, 150 - top, rnd.choice(walls), x - 2, top, x + 4, top - 4, x + w - 4, x + w + 2, top)
+        for wx in range(x + 4, x + w - 6, 9):
+            for wy in range(top + 5, 144, 10):
+                city += '<rect x="%d" y="%d" width="4" height="6" fill="#5a3f2e" opacity=".55"/>' % (wx, wy)
+        x += w
+    # the dome, the bell tower, the palace tower
+    dome = ('<rect x="336" y="92" width="88" height="34" fill="#f1e6d0"/><rect x="336" y="92" width="88" height="5" fill="#7c9a6f"/>'
+            '<path d="M326 126 H434 V140 H326Z" fill="#efe2c8"/>'
+            '<path d="M344 92 Q346 34 380 26 Q414 34 416 92Z" fill="#c0573a"/>'
+            '<path d="M380 26 V92 M362 32 Q356 60 356 92 M398 32 Q404 60 404 92" stroke="#f6eee0" stroke-width="2.2" fill="none"/>'
+            '<rect x="374" y="12" width="12" height="15" fill="#f6eee0"/><path d="M374 12 L380 0 L386 12Z" fill="#f6eee0"/><circle cx="380" cy="-3" r="2.2" fill="#e9b949"/>'
+            '<rect x="440" y="36" width="20" height="104" fill="#f3ead8"/>'
+            + "".join('<rect x="440" y="%d" width="20" height="3" fill="%s"/>' % (y, c) for y, c in ((52, "#7c9a6f"), (70, "#d98d8d"), (88, "#7c9a6f"), (106, "#d98d8d"), (124, "#7c9a6f")))
+            + "".join('<rect x="%d" y="%d" width="3" height="8" rx="1.5" fill="#6b5a4a" opacity=".6"/>' % (wx, wy) for wx in (444, 453) for wy in (42, 58, 76, 94))
+            + '<rect x="437" y="32" width="26" height="5" fill="#e6dac2"/>'
+            '<rect x="668" y="60" width="44" height="66" fill="#c9a170"/><rect x="664" y="54" width="52" height="8" fill="#b88f5e"/>'
+            + "".join('<rect x="%d" y="48" width="6" height="7" fill="#b88f5e"/>' % x for x in range(664, 716, 10))
+            + '<rect x="682" y="18" width="16" height="36" fill="#cfa877"/><rect x="678" y="14" width="24" height="6" fill="#b88f5e"/>'
+            + "".join('<rect x="%d" y="9" width="4" height="6" fill="#b88f5e"/>' % x for x in (679, 686, 693, 699))
+            + '<rect x="684" y="0" width="12" height="10" fill="#cfa877"/><path d="M684 0 L690 -10 L696 0Z" fill="#9a6a3e"/>'
+            '<circle cx="690" cy="30" r="4" fill="#3d3a52"/>'
+            '<rect x="660" y="126" width="60" height="14" fill="#c9a170"/>')
+    river = ('<rect x="-600" y="148" width="2400" height="30" fill="#7c86a8"/>'
+             + "".join('<rect x="%d" y="%d" width="%d" height="1.4" fill="%s" opacity=".7"/>' % (x, y, l, c) for x, y, l, c in (
+                 (742, 152, 40, "#fde3b0"), (730, 158, 64, "#f3c38f"), (748, 164, 30, "#fde3b0"), (350, 156, 40, "#c0573a"), (680, 160, 20, "#c9a170"))))
+    bridge = ('<path d="M60 150 H420 V164 Q390 148 360 164 Q330 148 300 164 V164 Q240 140 180 164 Q150 148 120 164 Q90 148 60 164Z" fill="#c99a62"/>'
+              + "".join('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/><path d="M%d %d h%d" stroke="#9a5a3a" stroke-width="2"/>' % (x, 150 - h, w, h, c, x - 1, 150 - h, w + 2)
+                        for x, w, h, c in ((64, 26, 16, "#e8b56a"), (90, 20, 12, "#d98d5a"), (110, 30, 18, "#f0cf8f"), (140, 22, 14, "#e8c49a"), (162, 34, 20, "#d9a05b"),
+                                          (196, 24, 12, "#f3dfb6"), (220, 30, 17, "#e7b56a"), (250, 22, 13, "#c9905a"), (272, 28, 16, "#f0cf8f"), (300, 26, 12, "#d98d5a"),
+                                          (326, 30, 18, "#e8c49a"), (356, 24, 14, "#e7b56a"), (380, 38, 16, "#d9a05b")))
+              + "".join('<rect x="%d" y="140" width="4" height="5" fill="#5a3f2e" opacity=".55"/>' % x for x in range(70, 410, 11)))
+    road = ('<path d="M-600 178 H1800 V184 H-600Z" fill="#b8a283"/><path d="M-600 184 H1800 V214 H-600Z" fill="#8f877c"/>'
+            + "".join('<rect x="%d" y="176" width="3" height="8" fill="#a8916f"/>' % x for x in range(-600, 1800, 24))
+            + '<path d="M-600 184 H1800" stroke="#c9b48f" stroke-width="2"/>')
+    cyp = "".join('<path d="M%d 184 q-7 -30 0 -60 q7 30 0 60z" fill="#2f4a2c"/>' % x for x in (-40, 870, 1040))
+    vespa = ('<g transform="translate(560 196)"><circle cx="-20" cy="0" r="7" fill="#2b2b2b"/><circle cx="22" cy="0" r="7" fill="#2b2b2b"/>'
+             '<circle cx="-20" cy="0" r="3" fill="#9a9a9a"/><circle cx="22" cy="0" r="3" fill="#9a9a9a"/>'
+             '<path d="M-30 -2 Q-30 -22 -8 -22 H6 L10 -8 H22 Q30 -8 30 -2Z" fill="#c0392b"/>'
+             '<path d="M14 -8 L22 -36" stroke="#2b2b2b" stroke-width="2.4"/><path d="M16 -38 h12" stroke="#2b2b2b" stroke-width="2.4"/>'
+             '<path d="M-20 -24 h22 q4 0 4 -4 h-26z" fill="#5a3f2e"/><circle cx="26" cy="-28" r="2.6" fill="#fff4c8"/></g>')
+    return out + city + dome + river + bridge + road + cyp + vespa
+
+
+def _paris_evening():
+    # France guide (w172, 9 Dec 2026, B141): Paris in the blue hour. Cream stone buildings with grey-blue mansard roofs,
+    # dormers and chimney pots, the iron tower lit gold on the right, a stone bridge over the river, and on the quay in
+    # front a cafe with a red awning, two little tables and a lamp. Drawn, not a copy of any photo; no people, no
+    # lettering.
+    import random
+    rnd = random.Random(1889)
+    out = _sky("psFr", "#283a6e", "#6f6fa8", "#e8a0a0", "#f6d0a8", 430, 92)
+    out += '<path d="M-600 98 Q-300 90 0 96 T600 92 T1200 96 T1800 94 V130 H-600Z" fill="#8e86b0" opacity=".7"/>'
+    # the tower
+    tw = ('<g transform="translate(680 0)" fill="none" stroke="#5b4636">'
+          '<path d="M-46 140 Q-26 80 -10 30 L-3 -22 M46 140 Q26 80 10 30 L3 -22" stroke-width="3"/>'
+          '<path d="M-30 140 Q-12 112 0 112 Q12 112 30 140" stroke-width="2.4"/>'
+          '<path d="M-36 100 H36 M-20 62 H20 M-11 30 H11" stroke-width="3"/>'
+          '<path d="M-40 120 L-20 100 L0 120 L20 100 L40 120 M-26 82 L-14 62 L0 82 L14 62 L26 82 M-15 46 L-8 30 L0 46 L8 30 L15 46 M-8 10 L0 -10 L8 10" stroke-width="1" opacity=".8"/>'
+          '<path d="M0 -22 V-40" stroke-width="2"/></g>'
+          '<g fill="#ffd98f">' + "".join('<circle cx="%.1f" cy="%d" r="1.4"/>' % (680 + dx, y) for y, half in ((100, 34), (62, 18), (30, 9)) for dx in range(-half, half + 1, 6)) + '</g>'
+          '<circle cx="680" cy="-40" r="2.6" fill="#ffe9a8"/>')
+    # buildings on the far bank
+    city = ""
+    x = -640
+    while x < 1840:
+        w = rnd.randint(40, 64)
+        if 620 < x < 750:
+            x += w
+            continue
+        top = 128 - rnd.randint(18, 26)
+        city += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, top, w, 150 - top, rnd.choice(["#efe3cc", "#e8dabe", "#f3e9d6", "#e2d2b4"]))
+        city += '<path d="M%d %d L%d %d H%d L%d %dZ" fill="#5f6f8e"/>' % (x - 2, top, x + 6, top - 12, x + w - 6, x + w + 2, top)
+        for dx in range(x + 8, x + w - 10, 14):
+            city += '<rect x="%d" y="%d" width="6" height="7" fill="#e8dabe"/><path d="M%d %d l3 -3 l3 3z" fill="#e8dabe"/>' % (dx, top - 9, dx, top - 9)
+        city += '<rect x="%d" y="%d" width="6" height="8" fill="#b98a6a"/>' % (x + w - 14, top - 18)
+        for wy in range(top + 5, 146, 10):
+            for wx in range(x + 5, x + w - 6, 9):
+                lit = rnd.random() < .3
+                city += '<rect x="%d" y="%d" width="4" height="6" fill="%s"/>' % (wx, wy, "#ffd98f" if lit else "#56607e")
+            city += '<path d="M%d %d H%d" stroke="#3a3f52" stroke-width=".8"/>' % (x + 3, wy + 7, x + w - 3)
+        x += w + 2
+    river = ('<rect x="-600" y="148" width="2400" height="26" fill="#4f5d8e"/>'
+             + "".join('<rect x="%d" y="%d" width="%d" height="1.3" fill="#ffd98f" opacity=".75"/>' % (x, y, l) for x, y, l in ((670, 152, 20), (662, 158, 34), (674, 164, 14), (200, 156, 30), (430, 160, 24))))
+    bridge = ('<path d="M-600 146 H1800 V150 H-600Z" fill="#b8ab92"/>'
+              '<path d="M80 150 H620 V158 Q590 146 560 160 Q530 146 500 160 V160 Q440 136 380 160 Q350 146 320 160 Q260 136 200 160 Q170 146 140 160 Q110 146 80 160Z" fill="#cbbd9f"/>'
+              '<path d="M80 150 H620" stroke="#a89a7e" stroke-width="2"/>'
+              + "".join('<path d="M%d 150 v-12" stroke="#2b2b2b" stroke-width="1.4"/><circle cx="%d" cy="137" r="2.4" fill="#ffd98f"/>' % (x, x) for x in range(100, 620, 60)))
+    quay = ('<path d="M-600 172 H1800 V214 H-600Z" fill="#a89e8c"/><path d="M-600 172 H1800" stroke="#c9bfab" stroke-width="2.4"/>'
+            + "".join('<path d="M%d 186 H%d" stroke="#958a78" stroke-width=".8"/>' % (-600, 1800) for _ in (0,)))
+    trees = "".join('<rect x="%d" y="150" width="4" height="24" fill="#4a3a2e"/><circle cx="%d" cy="144" r="16" fill="#4d6b45"/><circle cx="%d" cy="136" r="11" fill="#5d7f50"/>' % (x - 2, x, x + 5) for x in (-60, 60, 960, 1080))
+    cafe = ('<g transform="translate(330 186)">'
+            '<rect x="-60" y="-50" width="120" height="50" fill="#efe3cc"/><rect x="-52" y="-40" width="36" height="34" fill="#ffd98f" opacity=".85"/>'
+            '<rect x="-6" y="-40" width="18" height="40" fill="#6b3a2e"/><rect x="20" y="-40" width="32" height="34" fill="#ffd98f" opacity=".85"/>'
+            '<path d="M-66 -52 H66 L72 -36 H-72Z" fill="#c0392b"/>'
+            + "".join('<path d="M%d -52 L%d -36" stroke="#f6eee0" stroke-width="3"/>' % (x, x + 3) for x in range(-60, 66, 14))
+            + '<path d="M-72 -36 H72" stroke="#a8322a" stroke-width="2"/>'
+            + "".join('<g transform="translate(%d 0)"><rect x="-8" y="-14" width="16" height="2.4" fill="#2b2b2b"/><rect x="-1" y="-12" width="2" height="12" fill="#2b2b2b"/>'
+                      '<path d="M-16 0 v-10 h5 M16 0 v-10 h-5" stroke="#2b2b2b" stroke-width="1.6" fill="none"/></g>' % tx for tx in (-100, 100))
+            + '</g>')
+    lamp = ('<g transform="translate(560 186)"><rect x="-1.6" y="-60" width="3.2" height="60" fill="#2b2b2b"/>'
+            '<path d="M-7 -60 h14 l-3 -10 h-8z" fill="#2b2b2b"/><rect x="-4.5" y="-68" width="9" height="7" fill="#ffd98f"/>'
+            '<circle cx="0" cy="-64" r="14" fill="#ffd98f" opacity=".18"/></g>')
+    return out + tw + city + river + bridge + quay + trees + cafe + lamp
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

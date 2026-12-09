@@ -42,6 +42,28 @@ AZULEJO = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M0 8 Q8 8 8 0 M44 8 Q36 8 36 0 M0 36 Q8 36 8 44 M44 36 Q36 36 36 44' fill='none' stroke='%23C1C}' stroke-width='2.2'/>"
            "</svg>")
 
+# Spain: a red-and-saffron eight-pointed star tile; Italy: a terracotta lozenge with olive sprigs; France: a navy
+# wrought-iron lattice. All drawn here, not copies of real tiles. C1C} / C2C} are the country's colours.
+SPAIN_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+              "<rect width='44' height='44' fill='%23fbf4e6'/>"
+              "<path d='M22 4 L27 14 L38 10 L32 20 L40 22 L32 24 L38 34 L27 30 L22 40 L17 30 L6 34 L12 24 L4 22 L12 20 L6 10 L17 14Z' fill='%23C1C}'/>"
+              "<circle cx='22' cy='22' r='6' fill='%23C2C}'/><circle cx='22' cy='22' r='2.2' fill='%23fbf4e6'/>"
+              "<path d='M0 0 L6 0 L0 6Z M44 0 L38 0 L44 6Z M0 44 L6 44 L0 38Z M44 44 L38 44 L44 38Z' fill='%23C2C}'/>"
+              "</svg>")
+ITALY_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+              "<rect width='44' height='44' fill='%23faf3e6'/>"
+              "<path d='M22 5 L39 22 L22 39 L5 22Z' fill='none' stroke='%23C1C}' stroke-width='2.4'/>"
+              "<path d='M22 12 L32 22 L22 32 L12 22Z' fill='%23C1C}'/>"
+              "<path d='M3 3 q5 1 6 6 M41 3 q-5 1 -6 6 M3 41 q5 -1 6 -6 M41 41 q-5 -1 -6 -6' fill='none' stroke='%23C2C}' stroke-width='2.2' stroke-linecap='round'/>"
+              "<circle cx='22' cy='22' r='2.4' fill='%23faf3e6'/>"
+              "</svg>")
+FRANCE_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+               "<rect width='44' height='44' fill='%23f7f5f0'/>"
+               "<path d='M0 0 L44 44 M44 0 L0 44' stroke='%23C1C}' stroke-width='1.6'/>"
+               "<path d='M22 10 Q27 16 22 22 Q17 16 22 10Z M22 34 Q27 28 22 22 Q17 28 22 34Z M10 22 Q16 17 22 22 Q16 27 10 22Z M34 22 Q28 17 22 22 Q28 27 34 22Z' fill='none' stroke='%23C1C}' stroke-width='1.6'/>"
+               "<circle cx='22' cy='22' r='2.6' fill='%23C2C}'/><circle cx='0' cy='0' r='3' fill='%23C2C}'/><circle cx='44' cy='0' r='3' fill='%23C2C}'/><circle cx='0' cy='44' r='3' fill='%23C2C}'/><circle cx='44' cy='44' r='3' fill='%23C2C}'/>"
+               "</svg>")
+
 COUNTRIES = {
     "portugal-travel-packing-guide": {
         "code": "pt",
@@ -67,15 +89,68 @@ COUNTRIES = {
         # the h2 whose h3 sections become city cards
         "cities": "city-guides",
     },
+    "spain-travel-packing-guide": {
+        "code": "es", "name": "Spain", "region": "Europe",
+        "places": "Barcelona · Madrid · Seville · San Sebastián · Mallorca",
+        "scene": "seville-sunset", "tile": SPAIN_TILE,
+        "c1": "b3262e", "c1dark": "7a1a22", "c2": "f2a900", "c3": "1f6f8b", "tint": "fbf0e6",
+        "hero": ("3b1530", "8e2b3a", "8e2b3a"),
+        "quick": [
+            ("&#128706;", "Visa-free stay", "90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa", "allowed 90 days within any 180-day period"),
+            ("&#128176;", "Money", "Euro. Tipping is not expected; 5-10% for exceptional service is appreciated",
+             "culture", "Leaving 5-10% for exceptional service is appreciated but not expected"),
+            ("&#128172;", "Say", "Hola, Gracias, Por favor", "culture", "Gracias"),
+            ("&#128646;", "Madrid to Barcelona", "About 2.5 hours by high-speed AVE train", "transport",
+             "Madrid-Barcelona takes 2.5 hours"),
+        ],
+        "cities": "cities",
+    },
+    "italy-travel-packing-guide": {
+        "code": "it", "name": "Italy", "region": "Europe",
+        "places": "Rome · Venice · Florence · Milan · the Amalfi Coast",
+        "scene": "florence-dusk", "tile": ITALY_TILE,
+        "c1": "b4533a", "c1dark": "7d3624", "c2": "5f7f3f", "c3": "d9a05b", "tint": "faf0e6",
+        "hero": ("1d2340", "4b3a6b", "9b5f7f"),
+        "quick": [
+            ("&#128706;", "Visa-free stay", "Up to 90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa-requirements", "up to 90 days within a 180-day period"),
+            ("&#128176;", "Money", "Euro. Tipping is not mandatory; rounding up is appreciated",
+             "cultural-etiquette", "Tipping: Not mandatory. Rounding up or 5-10% for excellent service is appreciated, not expected"),
+            ("&#128172;", "Say", "Buongiorno, Grazie", "cultural-etiquette", "Grazie"),
+            ("&#127837;", "Meal times", "Lunch 1-3 PM, dinner 8-10 PM; few full meals between 3 and 7",
+             "cultural-etiquette", "Lunch is 1-3 PM (main meal). Dinner is 8-10 PM"),
+        ],
+        "cities": "city-guides",
+    },
+    "france-travel-packing-guide": {
+        "code": "fr", "name": "France", "region": "Europe",
+        "places": "Paris · Nice · Provence · Lyon · Marseille · Alsace · the Loire",
+        "scene": "paris-evening", "tile": FRANCE_TILE,
+        "c1": "23395d", "c1dark": "16243e", "c2": "c0392b", "c3": "b98a3e", "tint": "eef1f7",
+        "hero": ("141b3a", "283a6e", "6f6fa8"),
+        "quick": [
+            ("&#128706;", "Visa-free stay", "Up to 90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa-requirements", "up to 90 days within a 180-day period"),
+            ("&#128176;", "Money", "Euro. Service is included in the bill; rounding up is appreciated",
+             "food-drink", "Service charge included in bill"),
+            ("&#128172;", "Say", "Bonjour first, then S'il vous plaît, Merci", "cultural-etiquette",
+             "Greeting people with \"Bonjour\" before any interaction is important"),
+            ("&#128646;", "Paris by train", "Lyon about 2 hours, Nice about 5.5 hours", "transportation",
+             "Paris-Nice: 5.5 hours; Paris-Lyon: 2 hours"),
+        ],
+        "cities": "city-guides",
+    },
 }
 
 
 def css(c):
-    tile = "url(\"data:image/svg+xml;utf8,%s\")" % AZULEJO.replace("C1C}", c["c1"])
+    tile = "url(\"data:image/svg+xml;utf8,%s\")" % c.get("tile", AZULEJO).replace("C1C}", c["c1"]).replace("C2C}", c["c2"])
+    hero = c.get("hero", (c["c1dark"], c["c1"], "3f6fb8"))
     k = ".ps-c-" + c["code"]
     return ('<style id="ps-country-css">'
             # hero in the country's colours, the drawn scene a little larger on phones
-            + k + ' .hero-blog.has-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#%s 0%%,#%s 55%%,#3f6fb8 100%%)!important}' % (c["c1dark"], c["c1"])
+            + k + ' .hero-blog.has-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#%s 0%%,#%s 55%%,#%s 100%%)!important}' % hero
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
             # the band
             + '.ps-cband{background:#fff;border-bottom:1px solid #e6ebf3}'
@@ -118,8 +193,9 @@ def css(c):
 
 
 def band(slug, c, page):
+    plain = " ".join(re.sub(r"<[^>]+>", "", page).split()).lower()
     for icon, label, text, anchor, fact in c["quick"]:
-        if fact.lower() not in page.lower():
+        if fact.lower() not in plain:
             sys.exit("w172: %s no longer says %r (quick fact %s); nothing written" % (slug, fact, label))
         if 'id="%s"' % anchor not in page:
             sys.exit("w172: %s has no #%s; nothing written" % (slug, anchor))
@@ -140,11 +216,29 @@ def cities(s, c):
     if not m:
         sys.exit("w172: no #%s heading; nothing written" % c["cities"])
     start = m.end()
-    stop = re.search(r'<div class="ps-gyg"|<h2[ >]', s[start:])
-    end = start + (stop.start() if stop else 0)
+    # walk the section: city h3s are the ones at the top level (an h3 inside a partner box stays in its card); the
+    # cards end at the first top-level partner block (<div class="ps-...">) or the next h2
+    depth, cuts, end = 0, [], None
+    for t in re.finditer(r'<div\b[^>]*>|</div>|<h3>|<h2[ >]', s[start:]):
+        g = t.group(0)
+        if g.startswith("<div"):
+            if depth == 0 and 'class="ps-' in g:
+                end = start + t.start()
+                break
+            depth += 1
+        elif g == "</div>":
+            depth -= 1
+        elif g == "<h3>":
+            if depth == 0:
+                cuts.append(t.start())
+        else:
+            end = start + t.start()
+            break
+    if end is None:
+        sys.exit("w172: no end to #%s; nothing written" % c["cities"])
     part = s[start:end]
-    pieces = re.split(r'(?=<h3>)', part)
-    head, secs = pieces[0], pieces[1:]
+    head = part[:cuts[0]] if cuts else part
+    secs = [part[a:b] for a, b in zip(cuts, cuts[1:] + [len(part)])]
     if len(secs) < 2:
         sys.exit("w172: fewer than two city sections under #%s; nothing written" % c["cities"])
     out = head + "".join('<!-- ps-country:city --><div class="ps-city">%s</div><!-- /ps-country:city -->\n' % x.rstrip() for x in secs)
