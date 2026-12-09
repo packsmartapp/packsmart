@@ -11,7 +11,8 @@ the country's own world, the way the Japan guides show washi paper and sakura br
     tiled skirting (zocalo) at the foot of each margin like an Andalusian courtyard, and blossoms drifting down.
 
 backdrop(code) returns (css, html) for a country, or None if it has none yet (it then keeps w172's plain
-pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones never see it.
+pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones do not see the backdrop; phone(code)
+gives them the same drawings inside the page instead (see the end of this file).
 The side pieces show from 1024px and scale to the margin beside the panel (852px, 1272px from 1500px),
 so a 1512px laptop sees them too (owner, 9 Dec 2026: only the flat wall showed there). Motion stops for readers who ask for reduced motion.
 """
@@ -269,4 +270,93 @@ BACKDROPS = {"pt": _portugal, "es": _spain}
 
 def backdrop(code):
     f = BACKDROPS.get(code)
+    return f() if f else None
+
+# ---------- phones and narrow screens (owner, 9 Dec 2026: "the fish and orange elements look really nice... not
+# sure how you are adjusting on phone"). Below 1024px there are no margins, so the same drawings move into the page:
+# a garland or branch in the band under the title, and a small one between the sections. No falling flowers there.
+
+def _pt_string(w, h, sag, ts, flags=True):
+    """A string of paper sardines across a w x h box, sagging to y=sag in the middle; fish at the fractions ts."""
+    p0, p1, p2 = (0, 8), (w / 2, sag), (w, 8)
+
+    def at(t):
+        return tuple((1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c for a, b, c in zip(p0, p1, p2))
+
+    cols = [("#e6493a", "#ffd54a"), ("#1f4e9c", "#9fc4ff"), ("#f2b705", "#e6493a"), ("#2f9e7a", "#ffe9a8"), ("#e46fa4", "#1f4e9c")]
+    fl = ["#ffd54a", "#e6493a", "#9fc4ff", "#2f9e7a"]
+    out = ["<path d='M%.1f %.1f Q%.1f %.1f %.1f %.1f' fill='none' stroke='#6b6255' stroke-width='1.6'/>" % (p0 + p1 + p2)]
+    if flags:
+        for j in range(len(ts) - 1):
+            x, y = at((ts[j] + ts[j + 1]) / 2)
+            out.append("<path d='M%.1f %.1f l-7 0 l7 14 l7 -14z' fill='%s' stroke='#1f2937' stroke-width='1.1' stroke-linejoin='round'/>"
+                       % (x, y, fl[j % 4]))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        col, stripe = cols[i % 5]
+        out.append(_sardine(x, y, col, stripe, (-8, 6, -4, 8, -6, 5, -7)[i % 7], i))
+    return out
+
+
+def _pt_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 96' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % "".join(_pt_string(560, 96, 46, (0.07, 0.22, 0.37, 0.52, 0.67, 0.82, 0.95))))
+    div = _uri(W + " viewBox='0 0 240 70'>" + "".join(_pt_string(240, 70, 30, (0.2, 0.5, 0.8), flags=False)) + "</svg>")
+    css = (".ps-cph-g{display:none}"
+           "@media (max-width:1023px){"
+           ".ps-cph-g{display:block;width:100%;height:auto;max-height:110px;margin:-2px 0 -26px}"
+           ".ps-c-pt .content>h2{margin-top:84px!important}"
+           ".ps-c-pt .content>h2::after{content:'';position:absolute;left:50%;top:-74px;width:170px;height:50px;margin-left:-85px;"
+           "background:" + div + " center/contain no-repeat;pointer-events:none}"
+           ".ps-c-pt .content>h2:first-of-type{margin-top:2rem!important}.ps-c-pt .content>h2:first-of-type::after{display:none}}"
+           "@media (max-width:1023px) and (prefers-reduced-motion:reduce){.ps-cph-g .ps-sw{animation:none!important}}"
+           "@media (max-width:1023px){.ps-cph-g .ps-sw{animation:psSwayP 4.5s ease-in-out infinite}"
+           "@keyframes psSwayP{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}}")
+    return css, band
+
+
+def _es_sprig(w=220):
+    """A short Seville orange twig reaching in from the right edge: leaves, three oranges, two blossoms (220 x 130)."""
+    import random
+    rnd = random.Random(3)
+    out = ["<path d='M220 18 C170 24 120 44 70 70 C50 80 34 96 26 112' fill='none' stroke='#6b5232' stroke-width='6' stroke-linecap='round'/>",
+           "<path d='M150 32 C140 54 138 74 142 96' fill='none' stroke='#6b5232' stroke-width='3.5' stroke-linecap='round'/>"]
+    for x, y in ((206, 20), (184, 24), (160, 30), (134, 42), (108, 54), (84, 64), (60, 80), (40, 96), (146, 60), (142, 84)):
+        for side in (-1, 1):
+            out.append(_es_leaf(x, y, rnd.randint(30, 80) * side + 90, rnd.randint(26, 36)))
+    for x, y, r in ((116, 84, 14), (156, 112, 13), (54, 112, 12)):
+        out.append(_es_orange(x, y, r))
+    for x, y in ((182, 50), (88, 40)):
+        out.append(_es_blossom(x, y, 8, rnd.randint(0, 70)))
+    return "".join(out)
+
+
+def _es_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 220 130' preserveAspectRatio='xMaxYMin meet'><g class='ps-cph-sw'>%s</g></svg>"
+            % _es_sprig())
+    div = _uri(W + " viewBox='0 0 220 130'>" + _es_sprig() + "</svg>")
+    tile = _uri(_es_tile())
+    css = (".ps-cph-g{display:none}"
+           "@media (max-width:1023px){"
+           ".ps-c-es .ps-cband{position:relative;overflow:hidden}"
+           ".ps-cph-g{display:block;position:absolute;top:14px;right:-6px;width:150px;height:auto;pointer-events:none}"
+           ".ps-cph-sw{transform-origin:220px 18px;animation:psSwayE 6s ease-in-out infinite}"
+           "@keyframes psSwayE{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}"
+           ".ps-c-es .ps-cband-bc,.ps-c-es .ps-cband-name{padding-right:118px}"
+           # the band strip as the Seville tile skirting
+           ".ps-c-es .ps-cband-strip{height:26px;background-image:" + tile + ";background-size:26px 26px;border-bottom:3px solid #b3262e}"
+           ".ps-c-es .content>h2{margin-top:80px!important}"
+           ".ps-c-es .content>h2::after{content:'';position:absolute;left:50%;top:-70px;width:120px;height:62px;margin-left:-60px;"
+           "background:" + div + " center/contain no-repeat;transform:scaleX(-1);pointer-events:none}"
+           ".ps-c-es .content>h2:first-of-type{margin-top:2rem!important}.ps-c-es .content>h2:first-of-type::after{display:none}}"
+           "@media (prefers-reduced-motion:reduce){.ps-cph-sw{animation:none!important}}")
+    return css, band
+
+
+PHONES = {"pt": _pt_phone, "es": _es_phone}
+
+
+def phone(code):
+    """(css, band_html) for the band and section dividers below 1024px, or None."""
+    f = PHONES.get(code)
     return f() if f else None

@@ -377,7 +377,13 @@ for slug, c in COUNTRIES.items():
     sc = '<!-- ps-country:scene -->' + hero_scene.scene(c["scene"]) + '<!-- /ps-country:scene -->'
     s = s[:h_end] + sc + s[h_end:]
     hero_close = h_end + len(sc) + len("</div>")
-    s = s[:hero_close] + "\n" + band(slug, c, s) + s[hero_close:].lstrip("\n")
+    bnd = band(slug, c, s)
+    ph = country_backdrops.phone(c["code"])
+    if ph:
+        # below 1024px the backdrop's drawings move into the page: a garland or branch in the band, dividers in CSS
+        strip = '<div class="ps-cband-strip" aria-hidden="true"></div>'
+        bnd = bnd.replace(strip, strip + ph[1].replace("<svg ", '<svg aria-hidden="true" ', 1), 1)
+    s = s[:hero_close] + "\n" + bnd + s[hero_close:].lstrip("\n")
     # body class
     body = re.search(r'<body([^>]*)>', s)
     cls = "ps-country ps-c-" + c["code"]
@@ -398,7 +404,7 @@ for slug, c in COUNTRIES.items():
     s = swipe_hint(s)
     s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
-    s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + "</style>") + "</head>")
+    s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + (ph[0] if ph else "") + "</style>") + "</head>")
     if s != orig:
         changed[path] = (s, n)
 
