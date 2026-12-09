@@ -11,7 +11,11 @@ the country's own world, the way the Japan guides show washi paper and sakura br
     tiled skirting (zocalo) at the foot of each margin like an Andalusian courtyard, and blossoms drifting down.
 
 backdrop(code) returns (css, html) for a country, or None if it has none yet (it then keeps w172's plain
-pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones do not see the backdrop; phone(code)
+pattern; since 9 Dec 2026 every country has one:
+  * Italy: terracotta plaster, washing pegged on a line across the top of each side (swaying), a Tuscan grapevine
+    trailing down each side, vine leaves drifting down.
+  * France: pale Paris limestone in courses, a string of cafe festoon lights across the top, a Paris street lamp
+    standing on a wrought-iron balcony rail at the foot of each side, golden plane-tree leaves drifting down). Everything is drawn here as SVG: no photos, nothing to download. Phones do not see the backdrop; phone(code)
 gives them the same drawings inside the page instead (see the end of this file).
 The side pieces show from 1024px and scale to the margin beside the panel (852px, 1272px from 1500px),
 so a 1512px laptop sees them too (owner, 9 Dec 2026: only the flat wall showed there). Motion stops for readers who ask for reduced motion.
@@ -360,3 +364,253 @@ def phone(code):
     """(css, band_html) for the band and section dividers below 1024px, or None."""
     f = PHONES.get(code)
     return f() if f else None
+
+
+# ---------- shared helpers for Italy and France ----------
+def _curve(w, sag, y0=8):
+    p0, p1, p2 = (0, y0), (w / 2, sag), (w, y0)
+
+    def at(t):
+        return tuple((1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c for a, b, c in zip(p0, p1, p2))
+    return "<path d='M%.1f %.1f Q%.1f %.1f %.1f %.1f' fill='none' stroke='#6b6255' stroke-width='1.6'/>" % (p0 + p1 + p2), at
+
+
+def _wall(seed, rgb, a=.45):
+    r, g, b = rgb
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='%d'/>"
+            "<feColorMatrix values='0 0 0 0 %.2f  0 0 0 0 %.2f  0 0 0 0 %.2f  0 0 0 .9 -.3'/></filter>"
+            "<filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='%d'/>"
+            "<feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .14 0'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='%.2f'/><rect width='420' height='420' filter='url(#b)'/></svg>"
+            % (seed, r, g, b, seed + 2, a))
+
+
+def _frame_css(code, wall_bg, wall_uri):
+    return ("@media (min-width:1024px){.ps-c-%s{background-color:%s!important;background-image:%s!important;"
+            "background-size:420px 420px!important;background-attachment:fixed}}" % (code, wall_bg, wall_uri)
+            + ".ps-cbg{display:none}"
+            "@media (min-width:1024px){"
+            ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
+            "--pw:852px;--m:calc((100vw - var(--pw)) / 2)}"
+            ".ps-cbg-g{position:absolute;top:150px;width:min(320px,calc(var(--m) - 12px));height:auto}"
+            ".ps-cbg-g.l{left:8px}.ps-cbg-g.r{right:8px}"
+            ".ps-fb{position:absolute;top:-30px;width:22px;height:22px;animation:psFall linear infinite}"
+            ".ps-fb svg{width:100%;height:100%;display:block}"
+            ".ps-fb.l{left:calc(var(--m) * var(--x) / 100)}.ps-fb.r{right:calc(var(--m) * var(--x) / 100)}"
+            "@keyframes psFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(26px,52vh) rotate(160deg)}"
+            "100%{transform:translate(-10px,104vh) rotate(330deg)}}"
+            "}"
+            "@media (min-width:1500px){.ps-cbg{--pw:1272px}}")
+
+
+def _falling(draw, seed, n=10):
+    import random
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        out.append('<i class="ps-fb %s" style="--x:%d;animation-duration:%ds;animation-delay:-%ds">'
+                   '<svg viewBox="-12 -12 24 24">%s</svg></i>'
+                   % ("l" if i % 2 == 0 else "r", rnd.randint(8, 88), rnd.randint(18, 30), rnd.randint(0, 30), draw(rnd.randint(-70, 70))))
+    return "".join(out)
+
+
+def _phone_css(code, band_h, div_uri, div_w, div_h, sway):
+    return (".ps-cph-g{display:none}"
+            "@media (max-width:1023px){"
+            ".ps-cph-g{display:block;width:100%;height:auto;max-height:" + str(band_h) + "px;margin:-2px 0 -22px}"
+            ".ps-c-" + code + " .content>h2{margin-top:84px!important}"
+            ".ps-c-" + code + " .content>h2::after{content:'';position:absolute;left:50%;top:-" + str(div_h + 22) + "px;width:" + str(div_w)
+            + "px;height:" + str(div_h) + "px;margin-left:-" + str(div_w // 2) + "px;background:" + div_uri + " center/contain no-repeat;pointer-events:none}"
+            ".ps-c-" + code + " .content>h2:first-of-type{margin-top:2rem!important}.ps-c-" + code + " .content>h2:first-of-type::after{display:none}"
+            + sway + "}"
+            "@media (prefers-reduced-motion:reduce){.ps-cph-g *{animation:none!important}}")
+
+
+# ---------- Italy: washing strung across an alley, a Tuscan vine, terracotta plaster ----------
+def _it_garment(x, y, i, sway=True):
+    """A piece of washing pegged to the line at (x, y)."""
+    k = i % 6
+    ink = "stroke='#3a2f28' stroke-width='1.4' stroke-linejoin='round'"
+    if k == 0:    # white shirt
+        g = ("<path d='M-15 0 L-6 0 Q0 5 6 0 L15 0 L22 8 L16 13 L13 10 L13 32 L-13 32 L-13 10 L-16 13 L-22 8Z' fill='#fffdf8' %s/>"
+             "<path d='M0 4 V30' stroke='#d9d2c4' stroke-width='1'/>" % ink)
+    elif k == 1:  # striped towel
+        g = ("<rect x='-12' y='0' width='24' height='34' fill='#fffaf0' %s/>"
+             "<path d='M-12 8 H12 M-12 12 H12 M-12 22 H12 M-12 26 H12' stroke='#b4533a' stroke-width='2.2'/>" % ink)
+    elif k == 2:  # yellow sock
+        g = "<path d='M-4 0 H5 V18 Q5 25 -2 25 H-10 Q-14 25 -14 21 Q-14 17 -10 17 H-4Z' fill='#e8b730' %s/>" % ink
+    elif k == 3:  # blue shirt
+        g = ("<path d='M-14 0 L-6 0 Q0 5 6 0 L14 0 L20 9 L15 12 L12 9 L12 30 L-12 30 L-12 9 L-15 12 L-20 9Z' fill='#4a78b8' %s/>"
+             "<path d='M-6 0 L0 8 L6 0' fill='none' stroke='#2b4f85' stroke-width='1.2'/>" % ink)
+    elif k == 4:  # olive dress
+        g = "<path d='M-7 0 H7 L9 10 L17 34 H-17 L-9 10Z' fill='#6f8f4a' %s/><path d='M-9 10 H9' stroke='#4e6a32' stroke-width='1.4'/>" % ink
+    else:         # terracotta trousers
+        g = "<path d='M-11 0 H11 L13 34 H4 L0 12 L-4 34 H-13Z' fill='#c96a4a' %s/>" % ink
+    pegs = "<rect x='-8' y='-3' width='3' height='7' rx='1' fill='#a7805a'/><rect x='5' y='-3' width='3' height='7' rx='1' fill='#a7805a'/>"
+    body = "<g transform='translate(%.1f %.1f)'>%s%s</g>" % (x, y, g, pegs)
+    if not sway:
+        return body
+    return ("<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body))
+
+
+def _it_line(w, sag, ts, sway=True, y0=8):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_it_garment(x, y, i, sway))
+    return "".join(out)
+
+
+def _it_vine_leaf(x, y, rot, s=1.0):
+    return ("<path d='M0 0 C-6 -4 -14 -2 -16 -10 C-10 -10 -8 -16 -10 -22 C-4 -18 0 -22 0 -28 C0 -22 4 -18 10 -22 "
+            "C8 -16 10 -10 16 -10 C14 -2 6 -4 0 0Z' fill='#5f7f3f' stroke='#45612c' stroke-width='1' "
+            "transform='translate(%.1f %.1f) rotate(%d) scale(%.2f)'/>"
+            "<path d='M0 0 V-22 M0 -8 L-10 -14 M0 -8 L10 -14' stroke='#86a65f' stroke-width='1' fill='none' "
+            "transform='translate(%.1f %.1f) rotate(%d) scale(%.2f)'/>" % (x, y, rot, s, x, y, rot, s))
+
+
+def _it_grapes(x, y):
+    out = ["<path d='M%.1f %.1f q2 -8 8 -10' fill='none' stroke='#6b5232' stroke-width='1.6'/>" % (x, y)]
+    for row, n in enumerate((4, 3, 3, 2, 1)):
+        for j in range(n):
+            cx = x + (j - (n - 1) / 2) * 7.2
+            cy = y + 4 + row * 6.4
+            out.append("<circle cx='%.1f' cy='%.1f' r='4.1' fill='#6b3a6e' stroke='#4b2550' stroke-width='.9'/>"
+                       "<circle cx='%.1f' cy='%.1f' r='1.2' fill='#c9a3cf'/>" % (cx, cy, cx - 1.3, cy - 1.4))
+    return "".join(out)
+
+
+def _it_vine():
+    """A grapevine reaching in from the edge and trailing down (viewBox 300 x 720)."""
+    import random
+    rnd = random.Random(17)
+    out = ["<path d='M0 30 C80 40 140 110 150 220 C160 330 128 420 150 520 C164 590 140 650 118 712' fill='none' stroke='#6b5232' stroke-width='7' stroke-linecap='round'/>",
+           "<path d='M150 220 C200 230 236 270 250 330' fill='none' stroke='#6b5232' stroke-width='4' stroke-linecap='round'/>",
+           "<path d='M146 470 C196 480 226 520 234 570' fill='none' stroke='#6b5232' stroke-width='3.5' stroke-linecap='round'/>",
+           # tendrils
+           "<path d='M100 70 q12 -14 2 -24 q-8 -6 -2 -14 M200 236 q14 -6 8 -20 q-4 -8 4 -12 M140 400 q-16 4 -14 -10 q2 -8 -6 -12' "
+           "fill='none' stroke='#86a65f' stroke-width='1.4'/>"]
+    for x, y in ((40, 34), (92, 52), (130, 112), (150, 180), (154, 260), (146, 330), (136, 400), (146, 470), (154, 540),
+                 (142, 610), (126, 680), (196, 236), (232, 280), (246, 326), (192, 480), (222, 520)):
+        out.append(_it_vine_leaf(x, y, rnd.choice((-1, 1)) * rnd.randint(40, 120), rnd.uniform(1.0, 1.35)))
+    for x, y in ((176, 260), (124, 360), (226, 350), (180, 500), (130, 590), (214, 584)):
+        out.append(_it_grapes(x, y))
+    return "".join(out)
+
+
+def _italy():
+    css = (_frame_css("it", "#f1dccb", _uri(_wall(12, (.80, .48, .34))))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(280px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 320px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-sw{animation:psSwayI 5s ease-in-out infinite}"
+           "@keyframes psSwayI{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 300 720" width="300" height="720" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _it_line(320, 60, (0.12, 0.3, 0.48, 0.66, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _it_vine()) + v % ("r", _it_vine())
+            + _falling(lambda r: _it_vine_leaf(0, 9, r, .62), 13) + '</div>')
+    return css, html
+
+
+def _it_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _it_line(560, 44, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93)))
+    div = _uri(W + " viewBox='0 0 240 70'>" + _it_line(240, 26, (0.22, 0.5, 0.78), sway=False) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayIp 5s ease-in-out infinite}"
+            "@keyframes psSwayIp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("it", 110, div, 170, 50, sway), band
+
+
+# ---------- France: festoon lights, a Paris street lamp over a wrought-iron balcony rail, limestone ----------
+def _fr_bulb(x, y, i):
+    return ("<g transform='translate(%.1f %.1f)'><path d='M0 0 V5' stroke='#2b2b2b' stroke-width='1.4'/>"
+            "<circle class='ps-tw' cy='14' r='13' fill='#ffd27a' opacity='.32' style='animation-delay:-%.1fs'/>"
+            "<rect x='-3' y='4' width='6' height='5' rx='1' fill='#3a3a3a'/>"
+            "<path d='M0 9 C-6 10 -7 18 -4 21 Q0 24 4 21 C7 18 6 10 0 9Z' fill='#ffe7a6' stroke='#c99a2e' stroke-width='1.1'/>"
+            "<path d='M-1.5 13 q1.5 3 3 0' fill='none' stroke='#e0a73a' stroke-width='.9'/></g>" % (x, y, i * .7))
+
+
+def _fr_lights(w, sag, n, y0=8):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#2f2a26")]
+    for i in range(n):
+        x, y = at((i + .5) / n)
+        out.append(_fr_bulb(x, y, i))
+    return "".join(out)
+
+
+def _fr_stone():
+    """Pale Paris limestone in courses: a soft wash and faint block joints (420 x 420)."""
+    joints = "".join("<path d='M0 %d H420' stroke='#d9cdb5' stroke-width='1.2'/>" % y for y in range(0, 420, 60))
+    joints += "".join("<path d='M%d %d V%d' stroke='#d9cdb5' stroke-width='1.2'/>" % ((x + (105 if (y // 60) % 2 else 0)) % 420, y, y + 60)
+                      for y in range(0, 420, 60) for x in (0, 210))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='5'/>"
+            "<feColorMatrix values='0 0 0 0 .62  0 0 0 0 .56  0 0 0 0 .44  0 0 0 .9 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.4'/>" + joints + "</svg>")
+
+
+def _fr_rail():
+    """A wrought-iron balcony rail, one 60 x 110 repeat: top and bottom rails, bars and a scroll."""
+    return (W + " width='60' height='110' viewBox='0 0 60 110'>"
+            "<g fill='none' stroke='#1f2a3d' stroke-width='3' stroke-linecap='round'>"
+            "<path d='M0 6 H60 M0 104 H60 M0 14 H60' stroke-width='4'/>"
+            "<path d='M8 14 V104 M52 14 V104'/>"
+            "<path d='M30 14 V40 M30 80 V104'/>"
+            "<path d='M30 40 C18 42 16 58 26 60 C34 62 34 52 28 52 M30 80 C42 78 44 62 34 60 C26 58 26 68 32 68'/>"
+            "<path d='M8 60 C18 60 20 70 14 74 M52 60 C42 60 40 50 46 46'/></g></svg>")
+
+
+def _fr_lamp():
+    """A Paris street lamp: fluted post, a lantern with a warm glow (viewBox 90 x 420)."""
+    return ("<circle class='ps-tw' cx='45' cy='56' r='40' fill='#ffd27a' opacity='.28'/>"
+            "<path d='M45 96 V408' stroke='#1f2a3d' stroke-width='7'/>"
+            "<path d='M36 408 H54 L58 420 H32Z M38 300 H52 L50 320 H40Z M40 140 H50 L48 150 H42Z' fill='#1f2a3d'/>"
+            "<path d='M45 96 C30 96 26 112 34 118 M45 96 C60 96 64 112 56 118' fill='none' stroke='#1f2a3d' stroke-width='3'/>"
+            "<path d='M30 34 H60 L66 44 H24Z' fill='#1f2a3d'/><path d='M45 20 V34' stroke='#1f2a3d' stroke-width='3'/><circle cx='45' cy='18' r='4' fill='#1f2a3d'/>"
+            "<path d='M28 44 H62 L56 86 H34Z' fill='#ffe7a6' stroke='#1f2a3d' stroke-width='3'/>"
+            "<path d='M45 44 V86 M31 64 H59' stroke='#1f2a3d' stroke-width='1.6'/>"
+            "<path d='M32 86 H58 L54 96 H36Z' fill='#1f2a3d'/>")
+
+
+def _fr_leaf(rot):
+    """A golden plane-tree leaf (viewBox -12 -12 24 24)."""
+    return ("<g transform='rotate(%d)'><path d='M0 10 V4 M0 4 L-9 -1 L-6 -3 L-10 -8 L-4 -6 L0 -11 L4 -6 L10 -8 L6 -3 L9 -1Z' "
+            "fill='#d8a23a' stroke='#a8741f' stroke-width='.9' stroke-linejoin='round'/>"
+            "<path d='M0 4 V-8 M0 0 L-6 -3 M0 0 L6 -3' stroke='#a8741f' stroke-width='.8' fill='none'/></g>" % rot)
+
+
+def _france():
+    css = (_frame_css("fr", "#efe8da", _uri(_fr_stone()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-rail{position:absolute;bottom:0;height:110px;width:calc(var(--m) - 28px);background:" + _uri(_fr_rail())
+           + ";background-size:60px 110px;opacity:.9}"
+           ".ps-cbg-rail.l{left:0}.ps-cbg-rail.r{right:0}"
+           ".ps-cbg-lamp{position:absolute;bottom:104px;width:min(90px,calc(var(--m) / 3));height:auto;max-height:calc(100vh - 360px)}"
+           ".ps-cbg-lamp.l{left:calc(var(--m) / 2 - min(45px,calc(var(--m) / 6)))}.ps-cbg-lamp.r{right:calc(var(--m) / 2 - min(45px,calc(var(--m) / 6)))}"
+           ".ps-tw{animation:psTw 3.2s ease-in-out infinite}"
+           "@keyframes psTw{0%,100%{opacity:.22}50%{opacity:.42}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-tw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    lamp = '<svg class="ps-cbg-lamp %s" viewBox="0 0 90 420" width="90" height="420" preserveAspectRatio="xMidYMax meet">%s</svg>'
+    lights = _fr_lights(320, 70, 7)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", lights) + g % ("r", lights)
+            + lamp % ("l", _fr_lamp()) + lamp % ("r", _fr_lamp())
+            + '<div class="ps-cbg-rail l"></div><div class="ps-cbg-rail r"></div>' + _falling(_fr_leaf, 29) + '</div>')
+    return css, html
+
+
+def _fr_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 70' preserveAspectRatio='xMidYMin meet'>%s</svg>" % _fr_lights(560, 34, 11))
+    div = _uri(W + " viewBox='0 0 200 50'>" + _fr_lights(200, 22, 4).replace("class='ps-tw' ", "") + "</svg>")
+    sway = (".ps-cph-g .ps-tw{animation:psTwP 3.2s ease-in-out infinite}"
+            "@keyframes psTwP{0%,100%{opacity:.22}50%{opacity:.45}}")
+    return _phone_css("fr", 80, div, 150, 40, sway), band
+
+
+BACKDROPS.update({"it": _italy, "fr": _france})
+PHONES.update({"it": _it_phone, "fr": _fr_phone})
