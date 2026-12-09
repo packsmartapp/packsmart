@@ -244,6 +244,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `tile_icons.py` | Drawn icons for the "What do you need first?" tiles (9 Dec 2026, owner: "these icons look dated"), in the same hand as |
 | `tours_card.py` | The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (Japan) and w170 (beyond Japan). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
+| `wide_boxes.py` | Wide-screen layouts for the partner boxes (airport transfer, eSIM, car hire, travel insurance, travel SIM, day tours). |
 | `about_eval.mjs` | data file read by the scripts above |
 | `budget_examples.json` | data file read by the scripts above |
 | `budget_examples.mjs` | data file read by the scripts above |

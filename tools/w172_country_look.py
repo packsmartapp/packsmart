@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hero_scene
 import tile_icons
 import country_backdrops
+import wide_boxes
 
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
@@ -157,8 +158,10 @@ def css(c):
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
             # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)
-            + '@media (min-width:1200px){' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}}'
-            + '@media (min-width:1500px){' + k + ' .content{max-width:1272px!important}.ps-cband .ps-cband-in{max-width:1272px}'
+            # the partner boxes span the panel, photo beside text (wide_boxes, shared with the Japan pages; owner, 9 Dec 2026)
+            + '@media (min-width:1200px){:root{--gw:852px}' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}'
+            + k + ' .content [data-ps-placement],' + k + ' .content .ps-kd{max-width:none!important}}'
+            + '@media (min-width:1500px){:root{--gw:1272px}' + k + ' .content{max-width:1272px!important}.ps-cband .ps-cband-in{max-width:1272px}'
             # long lines are hard to read: text stays at a reading width, boxes and cards use the panel
             + k + ' .content>p,' + k + ' .content>ul,' + k + ' .content>ol,' + k + ' .content>h3,' + k + ' .content>h4,.ps-city>p,.ps-city>ul{max-width:860px}}'
             # the band
@@ -198,7 +201,8 @@ def css(c):
             + '@media (min-width:1200px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),' % c["tint"] + tile + ';background-size:auto,72px 72px;background-attachment:fixed}'
             + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 2rem!important}'
             + k + ' .ps-cband{background:#fff}}'
-            '</style>\n')
+            + wide_boxes.CSS.replace('\n', '')
+            + '</style>\n')
 
 
 def band(slug, c, page):
