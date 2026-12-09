@@ -29,6 +29,7 @@ import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hero_scene
+import tile_icons
 
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
@@ -152,10 +153,12 @@ def css(c):
             # hero in the country's colours, the drawn scene a little larger on phones
             + k + ' .hero-blog.has-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#%s 0%%,#%s 55%%,#%s 100%%)!important}' % hero
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
+            # the text column as wide as the Japan guides (900px, 2rem sides)
+            + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
             # the band
             + '.ps-cband{background:#fff;border-bottom:1px solid #e6ebf3}'
             '.ps-cband-strip{height:22px;background-image:' + tile + ';background-size:22px 22px}'
-            '.ps-cband-in{max-width:800px;margin:0 auto;padding:18px 2rem 20px}'
+            '.ps-cband-in{max-width:900px;margin:0 auto;padding:18px 2rem 20px}'
             '.ps-cband-bc{font-size:.8rem;color:#6b7280;margin:0 0 6px}.ps-cband-bc a{color:#6b7280;text-decoration:none}'
             '.ps-cband-bc a:hover{text-decoration:underline}.ps-cband-bc span{margin:0 6px;color:#b0b6c3}'
             '.ps-cband-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}'
@@ -187,7 +190,7 @@ def css(c):
             + '@media (max-width:600px){.ps-city{padding:4px 14px 6px}}'
             # wide screens: the pattern behind a white paper panel
             + '@media (min-width:1200px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),' % c["tint"] + tile + ';background-size:auto,44px 44px;background-attachment:fixed}'
-            + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 3rem!important}'
+            + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 2rem!important}'
             + k + ' .ps-cband{background:#fff}}'
             '</style>\n')
 
@@ -285,6 +288,7 @@ for slug, c in COUNTRIES.items():
             new = '<body class="%s"%s>' % (cls, body.group(1))
         s = s[:body.start()] + new + s[body.end():]
     s, n = cities(s, c)
+    s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
     s = s.replace("</head>", css(c) + "</head>")
     if s != orig:
