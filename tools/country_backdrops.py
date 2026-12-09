@@ -129,9 +129,10 @@ def _portugal():
         "@media (min-width:1200px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
         "--pw:852px;--m:calc((100vw - var(--pw)) / 2);--cw:clamp(48px,calc(var(--m) - 44px),132px)}"
-        ".ps-cbg-col{position:absolute;top:360px;opacity:.78;bottom:-40px;width:var(--cw);"
-        "background:%s;background-size:var(--cw) var(--cw);background-position:center top;"
-        "box-shadow:0 0 0 3px #fbf8f0,0 0 0 6px %s,0 6px 24px rgba(31,78,156,.14);"
+        # softer since 9 Dec 2026 (owner: "the Portugal background is too strong"): half the strength, tiles half the size
+        ".ps-cbg-col{position:absolute;top:360px;opacity:.4;bottom:-40px;width:var(--cw);"
+        "background:%s;background-size:calc(var(--cw) / 2) calc(var(--cw) / 2);background-position:center top;"
+        "box-shadow:0 0 0 3px #fbf8f0,0 0 0 4px %s;"
         "-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px);mask-image:linear-gradient(180deg,transparent 0,#000 120px)}"
         ".ps-cbg-col.l{left:calc(var(--m) / 2 - var(--cw) / 2)}.ps-cbg-col.r{right:calc(var(--m) / 2 - var(--cw) / 2)}"
         ".ps-cbg-g{position:absolute;top:196px;width:min(320px,calc(var(--m) - 12px));height:auto}"
