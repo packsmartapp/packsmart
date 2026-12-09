@@ -24,7 +24,12 @@ Source: U.S. Customs and Border Protection, ESTA page (last modified 1 Dec 2026)
 - The CBP pages read do not give a "72 hours before" figure; do not use it.
 
 ## EU: ETIAS and the Entry/Exit System
-The EU's official pages (travel-europe.europa.eu) could not be read on 3 Dec 2026 (the pages did not render for us). The article therefore gives no ETIAS start date, fee or validity: it says to check the EU's official ETIAS page before booking. Re-check and fill this section when the page can be read.
+The EU's official pages (travel-europe.europa.eu) could not be read on 3 Dec 2026 (the pages did not render for us). The international travel checklist therefore gives no ETIAS start date, fee or validity: it says to check the EU's official ETIAS page before booking.
+
+Read 9 December 2026, for `/blog/europe-travel-packing-list` (its Documents list):
+- ETIAS, official site travel-europe.europa.eu/etias_en: "ETIAS is the new travel authorisation for visa-exempt travellers to enter 30 European countries." "ETIAS is currently not in operation and no applications for travel authorisations are collected at this point." "The European Union will inform about the specific date for the start of ETIAS several months prior to its launch." Its steps list a "EUR 20 application fee" (the fee is not written in the article's body; it names the official site instead).
+- EES, European Commission (Migration and Home Affairs), "Entry/Exit System (EES)" page dated 10 April 2026: the EES registers "the person's name, travel document data, biometric data (fingerprints and captured facial images) and the date and place of entry and exit"; "As of 10 April 2026, the EES replaces the stamping of passports". The EES page on travel-europe.europa.eu did not render.
+- Passport, the EU's Your Europe site, "Travel documents for non-EU nationals": "Your passport should be valid for at least 3 months after the date you intend to leave the EU and it must have been issued within the last 10 years." Short stays are "up to 90 days in any 180-day period" in 29 countries; "EU visa rules do not apply in Cyprus and Ireland."
 
 ## Medicines: Japan example
 From `japan-customs-medicines-sources.md` (Ministry of Health, Labour and Welfare, checked 2 Dec 2026): stimulants such as Adderall are banned, and some cold medicines with pseudoephedrine or codeine are restricted or banned.

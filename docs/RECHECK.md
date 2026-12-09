@@ -22,7 +22,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (182)
+## Later (184)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -131,7 +131,7 @@ Nothing.
 - **4 Mar 2027**, Re-read the official sources in docs/research/japan-everyday-sources.md (docs/research/japan-everyday-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **4 Mar 2027**, Re-read the official sources in docs/research/sapporo-sources.md (docs/research/sapporo-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **4 Mar 2027**, Re-read the official sources in docs/research/toyama-sources.md (docs/research/toyama-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
-- **4 Mar 2027**, Re-read the official sources in docs/research/travel-entry-sources.md (docs/research/travel-entry-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **4 Mar 2027**, Dated facts on /blog/europe-travel-packing-list (/blog/europe-travel-packing-list). Oldest 'checked' date 3 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **4 Mar 2027**, Dated facts on /blog/japan-7-day-itinerary-budget (/blog/japan-7-day-itinerary-budget). Oldest 'checked' date 3 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **5 Mar 2027**, Re-read the official sources in docs/research/hakone-sources.md (docs/research/hakone-sources.md). Last read 4 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **5 Mar 2027**, Re-read the official sources in docs/research/japan-itinerary-sources.md (docs/research/japan-itinerary-sources.md). Last read 4 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -197,6 +197,8 @@ Nothing.
 - **9 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 8 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **9 Mar 2027**, Re-read the official sources in docs/research/japan-visa-sources.md (docs/research/japan-visa-sources.md). Last read 8 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Cherry blossom 2027 reports start (/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027). From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117).
+- **10 Mar 2027**, ETIAS start date (not announced) (/blog/europe-travel-packing-list Documents list, docs/research/travel-entry-sources.md; also the Germany, France and other Schengen guides). Read travel-europe.europa.eu/etias_en; once a start date is announced, update every page that says ETIAS is not in operation yet.
+- **10 Mar 2027**, Re-read the official sources in docs/research/travel-entry-sources.md (docs/research/travel-entry-sources.md). Last read 9 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Dated facts on /blog/bali-10-day-itinerary-mid-range (/blog/bali-10-day-itinerary-mid-range). Oldest 'checked' date 9 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/bali-travel-packing-guide-from-india (/blog/bali-travel-packing-guide-from-india). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/mexico-travel-packing-guide (/blog/mexico-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.

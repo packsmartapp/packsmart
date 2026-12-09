@@ -169,6 +169,13 @@
       "what": "Tokyo's accommodation tax changes to 3% on 1 April 2027",
       "where": "docs/research/cherry-blossom-sources.md (\"Hotels and inns in cherry blossom season\")",
       "how": "Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74."
+    },
+    {
+      "every_days": 91,
+      "from": "2026-12-09",
+      "what": "ETIAS start date (not announced)",
+      "where": "/blog/europe-travel-packing-list Documents list, docs/research/travel-entry-sources.md; also the Germany, France and other Schengen guides",
+      "how": "Read travel-europe.europa.eu/etias_en; once a start date is announced, update every page that says ETIAS is not in operation yet."
     }
   ]
 }
