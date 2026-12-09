@@ -1,7 +1,7 @@
 """Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and
 personality of its own, just like Japan").
 
-Used by tools/w172_country_look.py. On screens 1200px and wider, the space beside the white text panel shows
+Used by tools/w172_country_look.py. On screens 1024px and wider (iPads in landscape; owner, 9 Dec 2026), the space beside the white text panel shows
 the country's own world, the way the Japan guides show washi paper and sakura branches:
 
   * Portugal: a whitewashed lime wall, a column of hand-painted blue azulejo tiles down each side, and a
@@ -12,7 +12,7 @@ the country's own world, the way the Japan guides show washi paper and sakura br
 
 backdrop(code) returns (css, html) for a country, or None if it has none yet (it then keeps w172's plain
 pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones never see it.
-The side pieces show from 1200px and scale to the margin beside the panel (852px, 1272px from 1500px),
+The side pieces show from 1024px and scale to the margin beside the panel (852px, 1272px from 1500px),
 so a 1512px laptop sees them too (owner, 9 Dec 2026: only the flat wall showed there). Motion stops for readers who ask for reduced motion.
 """
 import math
@@ -122,11 +122,11 @@ def _portugal():
     tile = _uri(_pt_tile())
     css = (
         # wall
-        "@media (min-width:1200px){.ps-c-pt{background-color:#f6f1e6!important;background-image:%s!important;"
+        "@media (min-width:1024px){.ps-c-pt{background-color:#f6f1e6!important;background-image:%s!important;"
         "background-size:400px 400px!important;background-attachment:fixed}}" % _uri(_pt_wall())
         # the backdrop layer and its pieces
         + ".ps-cbg{display:none}"
-        "@media (min-width:1200px){"
+        "@media (min-width:1024px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
         "--pw:852px;--m:calc((100vw - var(--pw)) / 2);--cw:clamp(48px,calc(var(--m) - 44px),132px)}"
         # softer since 9 Dec 2026 (owner: "the Portugal background is too strong"): half the strength, tiles half the size
@@ -237,10 +237,10 @@ def _es_falling(n=12):
 
 def _spain():
     css = (
-        "@media (min-width:1200px){.ps-c-es{background-color:#f3e2c1!important;background-image:%s!important;"
+        "@media (min-width:1024px){.ps-c-es{background-color:#f3e2c1!important;background-image:%s!important;"
         "background-size:420px 420px!important;background-attachment:fixed}}" % _uri(_es_wall())
         + ".ps-cbg{display:none}"
-        "@media (min-width:1200px){"
+        "@media (min-width:1024px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
         "--pw:852px;--m:calc((100vw - var(--pw)) / 2)}"
         ".ps-cbg-br{position:absolute;top:150px;width:min(300px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 260px)}"

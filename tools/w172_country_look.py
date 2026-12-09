@@ -14,7 +14,7 @@ changing a word of the guide's facts, this adds, per country in COUNTRIES:
     says it (FACT), so a chip never states something the page does not;
   * section headings with a small tile mark instead of the plain bar, coloured bullets, the four season cards in season
     colours, and the city tips as one card per city (the cards wrap the guide's own h3 sections, nothing is rewritten);
-  * on wide screens (1200px and up), the country's pattern behind a white "paper" panel for the text, like the Japan
+  * on wide screens (1024px and up, so iPads in landscape get it too), the country's pattern behind a white "paper" panel for the text, like the Japan
     guides (w77). Phones stay plain white.
 
 Partner blocks, the FAQ and everything after the article are left as they are.
@@ -181,7 +181,7 @@ def css(c):
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
             # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)
             # the partner boxes span the panel, photo beside text (wide_boxes, shared with the Japan pages; owner, 9 Dec 2026)
-            + '@media (min-width:1200px){:root{--gw:852px}' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}'
+            + '@media (min-width:1024px){:root{--gw:852px}' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}'
             + k + ' .content [data-ps-placement],' + k + ' .content .ps-kd{max-width:none!important}'
             # a car box or related guides after the panel (the itineraries) as wide as the panel
             + k + '>#rent-a-car,' + k + '>.related-posts{max-width:852px!important;box-sizing:border-box}'
@@ -228,7 +228,7 @@ def css(c):
             + '.ps-city:nth-of-type(2n){border-top-color:#%s}.ps-city:nth-of-type(3n){border-top-color:#%s}' % (c["c3"], c["c2"])
             + '@media (max-width:600px){.ps-city{padding:4px 14px 6px}}'
             # wide screens: the pattern behind a white paper panel
-            + '@media (min-width:1200px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),' % c["tint"] + tile + ';background-size:auto,72px 72px;background-attachment:fixed}'
+            + '@media (min-width:1024px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),' % c["tint"] + tile + ';background-size:auto,72px 72px;background-attachment:fixed}'
             + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 2rem!important}'
             + k + ' .ps-cband{background:#fff}}'
             + wide_boxes.CSS.replace('\n', '')
