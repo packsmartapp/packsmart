@@ -88,6 +88,14 @@ GREECE_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' v
                "<circle cx='38' cy='8' r='3' fill='%23C2C}'/>"
                "</svg>")
 
+SWISS_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+              "<rect width='44' height='44' fill='%23fbf6f2'/>"
+              "<g fill='%23ffffff' stroke='%23C1C}' stroke-width='1.4'>"
+              "<path d='M22 8 Q25 16 22 20 Q19 16 22 8Z M22 36 Q25 28 22 24 Q19 28 22 36Z M8 22 Q16 19 20 22 Q16 25 8 22Z M36 22 Q28 19 24 22 Q28 25 36 22Z'/>"
+              "<path d='M12 12 Q19 16 20 20 Q16 19 12 12Z M32 12 Q25 16 24 20 Q28 19 32 12Z M12 32 Q19 28 20 24 Q16 25 12 32Z M32 32 Q25 28 24 24 Q28 25 32 32Z'/></g>"
+              "<circle cx='22' cy='22' r='3.4' fill='%23C2C}'/>"
+              "</svg>")
+
 COUNTRIES = {
     "portugal-travel-packing-guide": {
         "code": "pt",
@@ -266,6 +274,26 @@ COUNTRIES = {
         ],
         "cities": "island-guides",
         "packing": "what-to-pack",
+    },
+    # Switzerland (9 Dec 2026, owner: "do Switzerland"): an Alpine village at dusk, an edelweiss tile
+    "switzerland-travel-packing-guide": {
+        "code": "ch", "name": "Switzerland", "region": "Europe",
+        "places": "Zurich · Lucerne · Interlaken · Zermatt · Geneva · Bern",
+        "scene": "alpine-village", "tile": SWISS_TILE,
+        "c1": "b5172e", "c1dark": "7a0f1f", "c2": "c99a2e", "c3": "2f5d3a", "tint": "fbefef",
+        "hero": ("141b3a", "24305e", "5d6a9e"),
+        "quick": [
+            ("&#128706;", "Visa-free stay", "Up to 90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa-requirements", "up to 90 days within a 180-day period"),
+            ("&#128176;", "Tipping", "Service is included in prices; a tip is not expected", "cultural-etiquette",
+             "Service included in prices. 5-10% for exceptional service appreciated but not expected"),
+            ("&#128268;", "Plugs", "Type J, three round pins: an EU plug may not fit", "checklist",
+             "Type J Swiss outlet - 3 round pins in triangle, NOT EU"),
+            ("&#128167;", "Water", "Tap water is drinkable everywhere: bring a bottle", "food-drink",
+             "Tap water is drinkable everywhere and excellent"),
+        ],
+        "cities": "city-guides",
+        "packing": "seasonal-packing",
     },
 }
 

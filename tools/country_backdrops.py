@@ -948,3 +948,110 @@ def _gr_phone():
 
 BACKDROPS.update({"gr": _greece})
 PHONES.update({"gr": _gr_phone})
+
+
+# ---------- Switzerland: cowbells on an embroidered strap, geranium window boxes, a line of snowy peaks, pine planks ----------
+def _ch_bell(x, y, i, sway=True, s=1.0):
+    big = i % 2 == 0
+    k = 1.0 if big else .8
+    g = ("<path d='M0 0 V6' stroke='#5a3a26' stroke-width='2'/>"
+         "<path d='M-5 6 H5 V9 H-5Z' fill='#7a5a3a'/>"
+         "<path d='M-9 9 H9 Q12 22 15 32 H-15 Q-12 22 -9 9Z' fill='#c99a2e' stroke='#8a6a22' stroke-width='1.2' transform='scale(%.2f)'/>"
+         "<path d='M-6 13 Q-8 22 -10 28' stroke='#f2d68a' stroke-width='1.6' fill='none' transform='scale(%.2f)'/>"
+         "<circle cx='0' cy='%.1f' r='3' fill='#5a4a2a'/>" % (k, k, 34 * k))
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _ch_strap(w, sag, ts, sway=True, y0=8, s=1.0):
+    """A red leather strap with white edelweiss stitched on it, cowbells hanging at ts."""
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#a8172b").replace("stroke-width='1.6'", "stroke-width='7'"),
+           path.replace("#6b6255", "#fbe9d8").replace("stroke-width='1.6'", "stroke-width='1' stroke-dasharray='3 3'")]
+    n = int(w / 26)
+    for k in range(n):
+        x, y = at((k + .5) / n)
+        out.append("<circle cx='%.1f' cy='%.1f' r='2.2' fill='#fff'/>" % (x, y))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_ch_bell(x, y + 2, i, sway, s))
+    return "".join(out)
+
+
+def _ch_planks():
+    """Pale pine planks with faint grain (420 x 420)."""
+    lines = "".join("<path d='M0 %d H420' stroke='#d6bf98' stroke-width='1.6'/>" % y for y in range(0, 420, 35))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='2' seed='3'/>"
+            "<feColorMatrix values='0 0 0 0 .66  0 0 0 0 .50  0 0 0 0 .30  0 0 0 .8 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.38'/>" + lines + "</svg>")
+
+
+def _ch_box():
+    """A geranium window box on two carved brackets (viewBox 240 x 200)."""
+    import random
+    rnd = random.Random(5)
+    out = ["<path d='M30 120 V96 Q30 86 42 86 M210 120 V96 Q210 86 198 86' fill='none' stroke='#6b4428' stroke-width='6'/>"]
+    leaves = "".join("<circle cx='%.1f' cy='%.1f' r='%.1f' fill='%s'/>" % (rnd.uniform(26, 214), rnd.uniform(44, 84), rnd.uniform(6, 10), rnd.choice(("#3f7a48", "#2f6a3a", "#4f8a4a")))
+                     for _ in range(26))
+    flowers = ""
+    for _ in range(22):
+        fx, fy = rnd.uniform(30, 210), rnd.uniform(28, 70)
+        flowers += "".join("<circle cx='%.1f' cy='%.1f' r='3.2' fill='%s'/>" % (fx + dx, fy + dy, rnd.choice(("#d0202e", "#e8303c", "#b5172e")))
+                           for dx, dy in ((0, 0), (4, 2), (-4, 2), (2, -3), (-2, -3)))
+    trail = ""
+    for tx in (36, 70, 120, 170, 204):
+        ln = rnd.randint(36, 70)
+        trail += "<path d='M%d 100 q%d %d %d %d' fill='none' stroke='#3f7a48' stroke-width='2'/>" % (tx, rnd.randint(-8, 8), ln // 2, rnd.randint(-4, 4), ln)
+        trail += "".join("<circle cx='%d' cy='%d' r='4' fill='#3f7a48'/>" % (tx + rnd.randint(-3, 3), 100 + k) for k in range(12, ln, 12))
+    box = ("<rect x='18' y='76' width='204' height='34' rx='3' fill='#8a5a36' stroke='#5a3a26' stroke-width='2'/>"
+           "<path d='M18 86 H222' stroke='#6b4428' stroke-width='1.4'/>"
+           + "".join("<path d='M%d 94 l6 6 l6 -6 l-6 -6z' fill='#f1e6d4' opacity='.7'/>" % x for x in range(34, 214, 30)))
+    return out[0] + leaves + flowers + box + trail
+
+
+def _ch_peaks():
+    """A line of snowy peaks, one 200 x 70 repeat."""
+    return (W + " width='200' height='70' viewBox='0 0 200 70'>"
+            "<path d='M0 70 L0 52 L30 20 L52 40 L84 6 L120 44 L150 24 L200 58 V70Z' fill='#8f98c0'/>"
+            "<path d='M30 20 L40 30 L34 32 L26 26Z M84 6 L98 22 L90 24 L84 18 L76 22 L74 18Z M150 24 L162 32 L154 34 L146 30Z' fill='#fff'/>"
+            "<path d='M0 70 L0 60 Q50 46 100 56 T200 52 V70Z' fill='#5f7f5a'/></svg>")
+
+
+def _ch_edel(rot):
+    pet = "".join("<path d='M0 -1 Q2.4 -6 0 -10 Q-2.4 -6 0 -1Z' transform='rotate(%d)'/>" % a for a in range(0, 360, 45))
+    return ("<g transform='rotate(%d)'><g fill='#ffffff' stroke='#b9c0b0' stroke-width='.7'>%s</g>"
+            "<circle r='2.4' fill='#e8d77a'/></g>" % (rot, pet))
+
+
+def _switzerland():
+    css = (_frame_css("ch", "#f3e8d4", _uri(_ch_planks()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(240px,calc(var(--m) - 14px));height:auto}"
+           ".ps-cbg-v.l{left:4px}.ps-cbg-v.r{right:4px}"
+           ".ps-cbg-peaks{position:absolute;bottom:0;height:70px;width:calc(var(--m) - 24px);background:" + _uri(_ch_peaks()) + ";background-size:200px 70px}"
+           ".ps-cbg-peaks.l{left:0}.ps-cbg-peaks.r{right:0}"
+           ".ps-sw{animation:psSwayC 3.6s ease-in-out infinite}"
+           "@keyframes psSwayC{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 240 200" width="240" height="200">%s</svg>'
+    line = _ch_strap(320, 56, (0.14, 0.32, 0.5, 0.68, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _ch_box()) + v % ("r", _ch_box())
+            + '<div class="ps-cbg-peaks l"></div><div class="ps-cbg-peaks r"></div>' + _falling(_ch_edel, 71, 12) + '</div>')
+    return css, html
+
+
+def _ch_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 90' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _ch_strap(560, 32, (0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92), s=.85))
+    div = _uri(W + " viewBox='0 0 200 64'>" + _ch_strap(200, 18, (0.25, 0.5, 0.75), sway=False, s=.75) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayCp 3.6s ease-in-out infinite}"
+            "@keyframes psSwayCp{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}")
+    return _phone_css("ch", 100, div, 150, 46, sway), band
+
+
+BACKDROPS.update({"ch": _switzerland})
+PHONES.update({"ch": _ch_phone})

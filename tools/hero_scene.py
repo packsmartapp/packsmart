@@ -70,7 +70,9 @@ dusk, half-timbered houses, a twin-spired church, wooden huts and a decorated fi
 the river, a Gothic clock tower, the parliament front, an observation wheel, a bridge with a red double-decker bus, a red
 telephone box and a lamp on the embankment, no people and no lettering, kind "london-dusk"). The Greece guide (w172, 9 Dec 2026: a Cycladic village of whitewashed
 houses and blue domes on a cliff above the sea at sunset, a windmill, a bell tower, a sailing boat, bougainvillea on a
-wall in front, no people, kind "santorini-sunset").
+wall in front, no people, kind "santorini-sunset"). The Switzerland guide (w172, 9 Dec 2026: an Alpine valley village
+at dusk under a lone pyramid peak, chalets with geranium balconies, a white church, a red train on a stone viaduct, no
+people, kind "alpine-village").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2467,10 +2469,59 @@ def _santorini_sunset():
     return out + sea + boat + cliff + houses + domes + bell + mill + wall
 
 
+def _alpine_village():
+    # Switzerland guide (w172, 9 Dec 2026, B141): an Alpine valley village at dusk under a lone pyramid peak. Snowy
+    # ranges, the peak catching the last light, dark firs on the slopes, wooden chalets with deep eaves, white
+    # balconies and lit windows, a small white church with a pointed spire, and a red mountain train crossing a stone
+    # viaduct in front. Drawn, not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1848)
+    out = _sky("psCh", "#24305e", "#5d6a9e", "#e7a98a", "#ffe0b0", 260, 70)
+    rng = ('<path d="M-600 96 L-480 44 L-400 70 L-300 30 L-200 64 L-80 36 L40 72 L120 50 L230 84 L380 60 L560 86 L700 40 L800 66 L900 34 L1020 70 L1140 42 L1260 76 L1400 46 L1560 72 L1800 50 V140 H-600Z" fill="#8f98c0"/>'
+           '<path d="M-480 44 L-450 58 L-430 52 L-400 70 L-430 66Z M-300 30 L-270 48 L-250 44 L-230 54 L-270 50Z M700 40 L730 56 L750 50 L780 60 L740 58Z M900 34 L930 52 L950 46 L980 58 L940 56Z M1140 42 L1170 58 L1200 54 L1220 64 L1180 62Z" fill="#f4f6fb"/>')
+    peak = ('<g transform="translate(0 30)"><path d="M420 132 L498 -38 L512 -30 L560 54 L600 132Z" fill="#6f6a8e"/>'
+            '<path d="M498 -38 L512 -30 L560 54 L540 50 L522 20 L506 -6Z" fill="#f6c9a0"/>'
+            '<path d="M498 -38 L486 0 L470 30 L490 18 L500 34 L512 6 L506 -6Z" fill="#f4f6fb"/>'
+            '<path d="M512 -30 L540 50 L560 54 L546 30 L530 6Z" fill="#ffe3c4" opacity=".7"/></g>')
+    hills = ('<path d="M-600 118 Q-300 96 0 112 T600 104 T1200 110 T1800 104 V214 H-600Z" fill="#4e6a54"/>'
+             '<path d="M-600 140 Q-300 124 0 136 T600 130 T1200 136 T1800 130 V214 H-600Z" fill="#5f7f5a"/>')
+    firs = "".join('<path d="M%d %d l-7 18 h4 l-6 14 h18 l-6 -14 h4z" fill="%s"/>' % (x, y, rnd.choice(("#2f4a34", "#36543a", "#28402d")))
+                   for x, y in [(rnd.randint(-580, 1780), rnd.randint(98, 124)) for _ in range(90)])
+    chal = ""
+    for cx, cy, w in ((40, 160, 64), (150, 152, 52), (640, 158, 60), (760, 150, 54), (870, 162, 66), (-90, 156, 56), (1000, 156, 58)):
+        h = int(w * .5)
+        chal += ('<rect x="%d" y="%d" width="%d" height="%d" fill="#9a6a3e"/>' % (cx - w // 2, cy - h, w, h + 10)
+                 + '<rect x="%d" y="%d" width="%d" height="%d" fill="#f1e6d4"/>' % (cx - w // 2, cy - 4, w, 14)
+                 + '<path d="M%d %d L%d %d L%d %dZ" fill="#5a3a26"/>' % (cx - w // 2 - 10, cy - h + 2, cx, cy - h - int(w * .36), cx + w // 2 + 10, cy - h + 2)
+                 + '<path d="M%d %d L%d %d L%d %d" fill="none" stroke="#f4f6fb" stroke-width="3" stroke-linecap="round"/>' % (cx - w // 2 - 9, cy - h + 1, cx, cy - h - int(w * .36) + 1, cx + w // 2 + 9, cy - h + 1)
+                 + '<rect x="%d" y="%d" width="%d" height="3" fill="#f4f1ea"/>' % (cx - w // 2 - 4, cy - h // 2, w + 8)
+                 + "".join('<rect x="%d" y="%d" width="2" height="7" fill="#f4f1ea"/>' % (bx, cy - h // 2 + 3) for bx in range(cx - w // 2 - 2, cx + w // 2 + 4, 6))
+                 + "".join('<rect x="%d" y="%d" width="8" height="9" fill="%s"/>' % (wx, wy, "#ffd98f" if rnd.random() < .75 else "#6b4a30")
+                           for wx in range(cx - w // 2 + 6, cx + w // 2 - 8, 14) for wy in (cy - h + 6, cy - h // 2 + 12))
+                 + "".join('<circle cx="%d" cy="%d" r="2" fill="#c8102e"/>' % (bx, cy - h // 2 - 1) for bx in range(cx - w // 2, cx + w // 2 + 2, 5)))
+    church = ('<g transform="translate(300 156)"><rect x="-20" y="-26" width="40" height="34" fill="#f6f2ea"/>'
+              '<path d="M-24 -24 L0 -40 L24 -24Z" fill="#5a3a26"/><rect x="14" y="-62" width="14" height="70" fill="#f6f2ea"/>'
+              '<path d="M12 -62 L21 -96 L30 -62Z" fill="#5a3a26"/><circle cx="21" cy="-52" r="3.6" fill="#c99a2e"/>'
+              '<rect x="-8" y="-16" width="7" height="12" rx="3.5" fill="#ffd98f"/></g>')
+    via = ('<path d="M-600 178 H1800 V184 H-600Z" fill="#9a958c"/>'
+           + "".join('<path d="M%d 184 V214 H%d V184 Q%d 196 %d 184" fill="#8a857c"/>' % (x, x + 54, x + 54 - 22, x + 10) for x in range(-600, 1800, 64))
+           + '<path d="M-600 176 H1800" stroke="#6e6a62" stroke-width="2"/>')
+    train = '<g transform="translate(400 176)">'
+    for k in range(3):
+        tx = k * 58
+        train += ('<rect x="%d" y="-24" width="54" height="22" rx="4" fill="#c8102e"/>' % tx
+                  + '<rect x="%d" y="-6" width="54" height="3" fill="#8a0a1e"/>' % tx
+                  + "".join('<rect x="%d" y="-20" width="8" height="8" rx="1.5" fill="#ffe3a6"/>' % (tx + 5 + j * 12) for j in range(4))
+                  + '<circle cx="%d" cy="-1" r="3" fill="#2b2b2b"/><circle cx="%d" cy="-1" r="3" fill="#2b2b2b"/>' % (tx + 10, tx + 44))
+    train += '<path d="M60 -28 L80 -36 M80 -36 L100 -28" stroke="#2b2b2b" stroke-width="1.2"/></g>'
+    ground = '<path d="M-600 206 H1800 V214 H-600Z" fill="#e8edf6"/>'
+    return out + rng + peak + hills + firs + chal + church + via + train + ground
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
