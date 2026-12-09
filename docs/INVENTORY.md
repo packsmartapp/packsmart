@@ -229,6 +229,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w167_sakura_tracker_article.py` | w167: the bloom tracker on the cherry blossom article (owner, 8 Dec 2026). The Japan hub's "Cherry blossoms 2027" |
 | `w168_tour_packages.py` | w168: one guided multi-day tour line on the Japan pages where people plan a whole trip (owner, 9 Dec 2026, D80). |
 | `w169_gyg_compact.py` | w169: the tours widget boxes, compact on wide screens and with one links row (owner, 9 Dec 2026: "this part looks loose, |
+| `w170_tour_packages_world.py` | w170: one guided multi-day tour line on the country guides and itineraries outside Japan (owner, 9 Dec 2026, D80, B138). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
