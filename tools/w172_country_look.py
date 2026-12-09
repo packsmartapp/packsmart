@@ -118,6 +118,13 @@ MEX_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' view
             "<path d='M22 6 C26 12 26 16 22 18 C18 16 18 12 22 6Z M22 38 C26 32 26 28 22 26 C18 28 18 32 22 38Z "
             "M6 22 C12 18 16 18 18 22 C16 26 12 26 6 22Z M38 22 C32 18 28 18 26 22 C28 26 32 26 38 22Z'/></g></svg>")
 
+EU_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f4efe4'/>"
+           "<g fill='none' stroke='%23C1C}' stroke-width='1.6'>"
+           "<path d='M0 44 A22 22 0 0 1 44 44 M8 44 A14 14 0 0 1 36 44 M16 44 A6 6 0 0 1 28 44'/>"
+           "<path d='M-22 22 A22 22 0 0 1 22 22 M22 22 A22 22 0 0 1 66 22' opacity='.55'/></g>"
+           "<g fill='%23C2C}'><circle cx='22' cy='37' r='1.8'/><circle cx='0' cy='15' r='1.8'/><circle cx='44' cy='15' r='1.8'/></g></svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -487,6 +494,26 @@ COUNTRIES = {
         "cities": "city-guides",
         "packing": "seasonal-packing",
     },
+    "europe-travel-packing-list": {
+        "code": "eu", "name": "Europe", "region": "Packing lists",
+        "places": "Paris · Rome · Barcelona · London · Amsterdam",
+        "scene": "europe-rail", "tile": EU_TILE,
+        "c1": "2a5a8a", "c1dark": "1c3e62", "c2": "b8483a", "c3": "e9b13a", "tint": "f6f1e6",
+        "hero": ("1a2244", "24305e", "5a4a7a"),
+        "quick": [
+            ("&#128095;", "Shoes", "Broken-in walking shoes: 8&ndash;15 km a day", "footwear-the-1-priority",
+             "You'll cover 8–15km per day"),
+            ("&#128268;", "Plugs", "Type C, F (Germany, Austria), G (UK)", "electronics-adapters",
+             "Type C (standard EU), Type F (Germany/Austria), Type G (UK)"),
+            ("&#129523;", "Carry-on", "55 x 40 x 20 cm on most airlines; check yours", "carry-on-only-packing",
+             "55x40x20cm (22x16x8in) for most European airlines"),
+            ("&#9962;", "Churches", "Cover shoulders and knees; pack a scarf", "city-specific-packing-tips",
+             "Shoulders and knees must be covered"),
+        ],
+        "cities": "city-specific-packing-tips",
+        "old_hero": True,
+        "h2_plain": True,
+    },
 }
 
 
@@ -503,6 +530,10 @@ def css(c):
             # a page whose headings open with an emoji and carry an underline ("h2_plain"): the tile mark stands in for the
             # emoji (kept in the markup, hidden) and the heading drops its old underline
             + ('body%s .content>h2{border-bottom:0!important;display:block!important;padding-bottom:0!important}.ps-h2e{display:none}' % k if c.get("h2_plain") else '')
+            # an older page template ("old_hero"): a later rule turns the top menu's links dark over the dark hero, and its
+            # tag pill stretches across a phone; white links until the menu turns light on scroll, the pill its own width
+            + ('@media (min-width:769px){body%s .nav:not(.scrolled) .nav-links a:not(.nav-cta-btn){color:rgba(255,255,255,.85)}}'
+               'body%s .blog-meta .blog-tag{align-self:center}' % (k, k) if c.get("old_hero") else '')
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
             # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)

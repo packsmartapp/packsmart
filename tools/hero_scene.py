@@ -80,7 +80,9 @@ with a junk under ochre sails at dusk, no people, kind "hoian-halong"). The Bali
 split temple gate in grey stone, coconut palms and green rice terraces stepping down in front, no people, kind
 "bali-terraces"). The Mexico 7-day itinerary (w172, 9 Dec 2026: a stepped pyramid at dusk, painted houses
 under strings of papel picado with a church dome, agave, and a cliff-top temple over a turquoise sea with palms, no
-people, kind "mexico-pyramid").
+people, kind "mexico-pyramid"). The Europe packing list (w172, 9 Dec 2026: a hilltop old town at dusk, a stone
+viaduct with a train crossing, snowy mountains behind, and a platform with a clock, a lamp, a suitcase and a backpack,
+no people, kind "europe-rail").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2731,10 +2733,62 @@ def _mexico_pyramid():
     return out + pyr + dome + houses + pap + sea + cliff + temple + palms + ground + agave
 
 
+def _europe_rail():
+    # Europe packing list (w172, 9 Dec 2026, B141): travelling Europe by train at dusk. Snowy mountains far back; on the
+    # left a hilltop old town with towers and red roofs; across the middle a stone arched viaduct with a train crossing;
+    # on the right a station platform with an iron lamp, a round platform clock and a suitcase and backpack waiting.
+    # Drawn, not a copy of any photo; no people, no lettering.
+    out = _sky("psEu", "#24305e", "#5a4a7a", "#e8865a", "#ffd890", 470, 76)
+    # far mountains with snow caps
+    out += '<path d="M-600 112 L-420 70 L-300 96 L-160 52 L-40 98 L120 60 L260 100 L380 66 L520 104 L700 58 L860 100 L1000 64 L1140 98 L1300 62 L1500 104 L1800 80 V140 H-600Z" fill="#7a7aa0" opacity=".8"/>'
+    out += "".join('<path d="M%d %d L%.1f %.1f L%.1f %.1f L%d %.1f L%.1f %.1f L%.1f %.1f Z" fill="#f2eef6" opacity=".85"/>'
+                   % (x, y, x - a, y + a * .3, x - a * .45, y + a * .22, x, y + a * .3, x + a * .4, y + a * .2, x + a, y + a * .3)
+                   for x, y, a in ((-160, 52, 22), (120, 60, 18), (380, 66, 18), (700, 58, 22), (1000, 64, 18), (1300, 62, 18), (-420, 70, 16)))
+    out += '<path d="M-600 124 Q-200 112 200 120 T1000 118 T1800 120 V150 H-600Z" fill="#5a6a6a"/>'
+    # hilltop town on the left
+    town = '<path d="M-240 150 Q-140 86 0 82 Q140 86 220 150Z" fill="#6a7a5a"/>'
+    for x, w, h, roof in ((-150, 30, 26, "#b8483a"), (-118, 26, 34, "#c8603a"), (-88, 34, 24, "#a8402e"), (-50, 28, 30, "#c8603a"),
+                          (-18, 32, 40, "#b8483a"), (18, 28, 28, "#a8402e"), (50, 34, 22, "#c8603a"), (88, 26, 30, "#b8483a"), (118, 30, 20, "#a8402e")):
+        b = 104 - (abs(x + 10) * .1)
+        town += '<rect x="%d" y="%d" width="%d" height="%d" fill="#e8d6b8"/>' % (x, b - h, w, h + 20)
+        town += '<path d="M%d %d L%d %d L%d %d Z" fill="%s"/>' % (x - 3, b - h, x + w / 2, b - h - 12, x + w + 3, b - h, roof)
+        town += "".join('<rect x="%d" y="%d" width="4" height="6" fill="#ffd27a" opacity=".85"/>' % (xx, b - h + 8) for xx in range(x + 6, x + w - 6, 10))
+    town += ('<rect x="-8" y="20" width="16" height="70" fill="#dcc8a6"/><path d="M-11 20 L0 -6 L11 20Z" fill="#8a3a2e"/>'
+             '<rect x="-4" y="34" width="8" height="12" rx="4" fill="#5a4a5a"/>'
+             '<rect x="-112" y="46" width="14" height="50" fill="#dcc8a6"/><path d="M-115 46 h20 v-6 h-4 v4 h-4 v-4 h-4 v4 h-4 v-4 h-4Z" fill="#dcc8a6"/>')
+    # viaduct with arches and a train on top
+    via = '<rect x="180" y="100" width="560" height="10" fill="#b8a488"/><rect x="180" y="96" width="560" height="5" fill="#cbb89a"/>'
+    for i in range(7):
+        x = 190 + i * 78
+        via += '<path d="M%d 110 H%d V170 H%d V140 Q%d 116 %d 140 V170 H%d Z" fill="#a8947a"/>' % (x - 10, x + 68, x + 58, x + 29, x, x - 10)
+    train = '<rect x="300" y="72" width="360" height="24" rx="4" fill="#2a5a8a"/>'
+    train += '<path d="M660 72 H690 Q712 74 716 96 H660Z" fill="#2a5a8a"/><path d="M672 76 H690 Q704 78 708 88 H672Z" fill="#cfe4f2"/>'
+    train += '<rect x="300" y="88" width="416" height="4" fill="#e9b13a"/>'
+    train += "".join('<rect x="%d" y="77" width="14" height="8" rx="1.5" fill="#ffe2a0"/>' % x for x in range(310, 650, 22))
+    train += "".join('<rect x="%d" y="72" width="2" height="24" fill="#1e4670"/>' % x for x in (420, 540))
+    # station platform on the right
+    plat = '<rect x="760" y="156" width="1040" height="12" fill="#8a8478"/><rect x="760" y="152" width="1040" height="5" fill="#e9c84a"/>'
+    plat += '<path d="M760 168 H1800 V220 H760Z" fill="#4a4a52"/>'
+    plat += ('<rect x="838" y="66" width="4" height="88" fill="#2e3440"/><circle cx="840" cy="62" r="18" fill="#2e3440"/>'
+             '<circle cx="840" cy="62" r="15" fill="#fbf6ea"/>' + "".join('<rect x="839.2" y="49" width="1.6" height="3.5" fill="#2e3440" transform="rotate(%d 840 62)"/>' % a for a in range(0, 360, 30))
+             + '<path d="M840 62 V52 M840 62 L847 66" stroke="#2e3440" stroke-width="1.8" stroke-linecap="round"/>')
+    plat += ('<rect x="936" y="64" width="3" height="90" fill="#2e3440"/><path d="M928 64 H947 L943 52 H932Z" fill="#2e3440"/>'
+             '<circle cx="937.5" cy="62" r="5" fill="#ffe2a0"/><circle cx="937.5" cy="62" r="16" fill="#ffd27a" opacity=".2"/>')
+    bags = ('<rect x="866" y="116" width="40" height="38" rx="4" fill="#b8483a"/><rect x="866" y="128" width="40" height="3" fill="#7a2e26"/>'
+            '<rect x="866" y="142" width="40" height="3" fill="#7a2e26"/><path d="M878 116 V108 H894 V116" stroke="#2e3440" stroke-width="2.6" fill="none"/>'
+            '<circle cx="872" cy="155" r="2.6" fill="#2e3440"/><circle cx="900" cy="155" r="2.6" fill="#2e3440"/>'
+            '<rect x="896" y="118" width="7" height="10" fill="#f2d26a"/>'
+            '<path d="M910 154 V128 Q910 112 926 112 Q942 112 942 128 V154Z" fill="#3a7a6a"/><rect x="914" y="132" width="24" height="16" rx="3" fill="#2e6456"/>'
+            '<path d="M926 112 Q930 106 934 112" stroke="#2e3440" stroke-width="2" fill="none"/>')
+    ground = '<path d="M-600 170 Q0 164 760 168 V220 H-600Z" fill="#4e5a48"/>'
+    trees = "".join('<path d="M%d %d l-9 22 h18Z M%d %d l-11 26 h22Z" fill="#3a4a3a"/>' % (x, y, x, y + 10, ) for x, y in ((210, 150), (250, 154), (720, 150), (-300, 150), (-260, 156), (-560, 152)))
+    return out + town + via + train + ground + trees + plat + bags
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

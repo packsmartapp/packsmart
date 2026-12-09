@@ -1459,3 +1459,104 @@ def _mx_phone():
 
 BACKDROPS.update({"mx": _mexico})
 PHONES.update({"mx": _mx_phone})
+
+
+# ---------- Europe: luggage tags on a string, a stack of old suitcases, cobblestones, drifting tickets ----------
+EU_COLS = ("#b8483a", "#2a5a8a", "#e9b13a", "#3a7a6a", "#c8703a", "#6a4a8a")
+
+
+def _eu_tag(x, y, i, sway=True, s=1.0):
+    """A paper luggage tag hanging by its string: a card with clipped top corners, a ringed eyelet and blank lines."""
+    c = EU_COLS[i % 6]
+    g = ("<path d='M0 0 V8' stroke='#6b6255' stroke-width='1.2'/>"
+         "<path d='M-8 8 H8 L12 13 V40 H-12 V13Z' fill='%s'/>"
+         "<circle cx='0' cy='14' r='2.8' fill='#fbf6ea'/><circle cx='0' cy='14' r='1.4' fill='%s'/>"
+         "<g fill='#fbf6ea' opacity='.75'><rect x='-8' y='22' width='16' height='1.6'/><rect x='-8' y='27' width='12' height='1.6'/>"
+         "<rect x='-8' y='32' width='14' height='1.6'/></g>" % (c, c))
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .8, body)
+
+
+def _eu_string(w, sag, n, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        x, y = at((i + .5) / n)
+        out.append(_eu_tag(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _eu_case(x, y, w, h, col, dark, handle=True):
+    r = ("<rect x='%d' y='%d' width='%d' height='%d' rx='5' fill='%s'/>" % (x, y, w, h, col)
+         + "<rect x='%d' y='%d' width='%d' height='%d' rx='4' fill='none' stroke='%s' stroke-width='1.6'/>" % (x + 4, y + 4, w - 8, h - 8, dark)
+         + "".join("<rect x='%d' y='%d' width='7' height='%d' fill='%s'/>" % (xx, y, h, dark) for xx in (x + w // 4, x + 3 * w // 4 - 7))
+         + "".join("<rect x='%d' y='%d' width='7' height='5' fill='#e9c84a'/>" % (xx, y + 6) for xx in (x + w // 4, x + 3 * w // 4 - 7))
+         + "<path d='M%d %d h%d M%d %d h%d M%d %d h%d M%d %d h%d' stroke='#e9c84a' stroke-width='3'/>"
+         % (x, y + 2, 6, x + w - 6, y + 2, 6, x, y + h - 2, 6, x + w - 6, y + h - 2, 6))
+    if handle:
+        r += "<path d='M%d %d v-9 h%d v9' stroke='%s' stroke-width='4' fill='none'/>" % (x + w // 2 - 14, y, 28, dark)
+    return r
+
+
+def _eu_stack():
+    """Old leather suitcases stacked on a cobbled floor, a hatbox on top and a tag hanging off the middle one
+    (viewBox 200 x 520)."""
+    return (_eu_case(10, 430, 180, 84, "#8a4a2e", "#5a2e1c", False) + _eu_case(24, 352, 150, 76, "#2a5a8a", "#1c3e62")
+            + _eu_case(34, 286, 128, 64, "#b8483a", "#7a2e26") + _eu_case(48, 232, 98, 52, "#3a7a6a", "#285a4e")
+            + "<ellipse cx='98' cy='214' rx='38' ry='8' fill='#c8a06a'/><rect x='60' y='190' width='76' height='24' fill='#e2c48a'/>"
+            "<ellipse cx='98' cy='190' rx='38' ry='8' fill='#ecd4a0'/><rect x='60' y='200' width='76' height='3' fill='#b8483a'/>"
+            + _eu_tag(150, 362, 2, False, 1.1))
+
+
+def _eu_cobbles():
+    """A row of cobblestone fans, one 88 x 50 repeat."""
+    out = [W + " width='88' height='50' viewBox='0 0 88 50'><rect width='88' height='50' fill='#9a9488'/>"]
+    for cx in (0, 44, 88):
+        for r in (14, 26, 38, 50):
+            n = r // 4
+            for k in range(n):
+                import math
+                a = math.pi * (k + .5) / n
+                x, y = cx - r * math.cos(a) * .92, 50 - r * math.sin(a) * .92
+                out.append("<rect x='%.1f' y='%.1f' width='7' height='6' rx='1.6' fill='%s' transform='rotate(%d %.1f %.1f)'/>"
+                           % (x - 3.5, y - 3, ("#b8b0a2", "#aca496", "#c2baac")[k % 3], 90 - math.degrees(a), x, y))
+    return "".join(out) + "</svg>"
+
+
+def _eu_ticket(rot):
+    return ("<g transform='rotate(%d)'><rect x='-9' y='-5' width='18' height='10' rx='1.5' fill='#f2e2b8'/>"
+            "<path d='M3 -5 V5' stroke='#b8483a' stroke-width='1' stroke-dasharray='1.4 1.4'/>"
+            "<rect x='-7' y='-2' width='7' height='1.2' fill='#2a5a8a'/><rect x='-7' y='1' width='5' height='1.2' fill='#2a5a8a'/></g>" % rot)
+
+
+def _europe():
+    css = (_frame_css("eu", "#ece6da", _uri(_wall(61, (.66, .6, .52), .4)))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;bottom:44px;width:min(170px,calc(var(--m) - 30px));height:auto;max-height:calc(100vh - 340px)}"
+           ".ps-cbg-v.l{left:6px}.ps-cbg-v.r{right:6px;transform:scaleX(-1)}"
+           ".ps-cbg-cob{position:absolute;bottom:0;height:50px;width:calc(var(--m) - 24px);background:" + _uri(_eu_cobbles()) + ";background-size:88px 50px}"
+           ".ps-cbg-cob.l{left:0}.ps-cbg-cob.r{right:0}"
+           ".ps-sw{animation:psSwayE 3.8s ease-in-out infinite}"
+           "@keyframes psSwayE{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 200 520" width="200" height="520" preserveAspectRatio="xMinYMax meet">%s</svg>'
+    line = _eu_string(320, 40, 8)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _eu_stack()) + v % ("r", _eu_stack())
+            + '<div class="ps-cbg-cob l"></div><div class="ps-cbg-cob r"></div>' + _falling(_eu_ticket, 67, 10) + '</div>')
+    return css, html
+
+
+def _eu_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 70' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _eu_string(560, 18, 13, s=.9))
+    div = _uri(W + " viewBox='0 0 200 54'>" + _eu_string(200, 10, 4, sway=False, s=.8) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayEp 3.8s ease-in-out infinite}"
+            "@keyframes psSwayEp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("eu", 80, div, 140, 40, sway), band
+
+
+BACKDROPS.update({"eu": _europe})
+PHONES.update({"eu": _eu_phone})
