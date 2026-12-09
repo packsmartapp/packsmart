@@ -1359,3 +1359,103 @@ def _ba_phone():
 
 BACKDROPS.update({"ba": _bali})
 PHONES.update({"ba": _ba_phone})
+
+
+# Mexico (9 Dec 2026): a pink plaster wall, papel picado swaying on a string across the top, a Talavera-tiled pillar
+# with a potted agave down each side, marigolds (cempasuchil) at the foot, marigold petals drifting.
+MX_COLS = ("#e4337a", "#f2a516", "#2fa0b0", "#7ab83a", "#7a4ab0", "#e85a3a")
+
+
+def _mx_flag(x, y, i, sway=True, s=1.0):
+    """A cut-paper banner: a coloured sheet with a scalloped foot and cut-out flowers and diamonds."""
+    c = MX_COLS[i % 6]
+    g = ("<path d='M-14 0 H14 V26 l-3.5 4 l-3.5 -4 l-3.5 4 l-3.5 -4 l-3.5 4 l-3.5 -4 l-3.5 4 l-3.5 -4Z' fill='%s'/>"
+         "<g fill='#fff6ea' opacity='.85'><circle cx='0' cy='11' r='4'/><circle cx='0' cy='11' r='1.6' fill='%s'/>"
+         "<path d='M-9 5 l2 3 l-2 3 l-2 -3z M9 5 l2 3 l-2 3 l-2 -3z M-9 19 l2 3 l-2 3 l-2 -3z M9 19 l2 3 l-2 3 l-2 -3z'/>"
+         "<path d='M-5 21 h10 v2 h-10z'/></g>" % (c, c))
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .9, body)
+
+
+def _mx_string(w, sag, n, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#5a3a3a")]
+    for i in range(n):
+        x, y = at((i + .5) / n)
+        out.append(_mx_flag(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _mx_pillar():
+    """A Talavera-tiled pillar with a clay pot of agave on top and marigolds at its foot (viewBox 200 x 520)."""
+    t = ""
+    for row in range(10):
+        for col in range(3):
+            x, y = 20 + col * 40, 200 + row * 32
+            t += ("<rect x='%d' y='%d' width='40' height='32' fill='#fbf6ec' stroke='#d8cbb0' stroke-width='.8'/>"
+                  "<circle cx='%d' cy='%d' r='5' fill='#1f5fa0'/><circle cx='%d' cy='%d' r='2' fill='#f2a516'/>"
+                  "<path d='M%d %d q5 -6 10 0 M%d %d q5 6 10 0' stroke='#1f5fa0' stroke-width='1.6' fill='none'/>"
+                  % (x, y, x + 20, y + 16, x + 20, y + 16, x + 2, y + 6, x + 28, y + 26))
+    out = [t, "<rect x='14' y='188' width='132' height='14' fill='#c86a3a'/>",
+           "<path d='M40 188 L48 140 H112 L120 188Z' fill='#b85a2e'/><rect x='44' y='136' width='72' height='8' rx='3' fill='#c86a3a'/>"]
+    for a in (-46, -30, -14, 0, 14, 30, 46):
+        out.append("<path d='M80 138 C%d %d %d %d %d %d C%d %d %d %d 80 138Z' fill='%s'/>"
+                   % (80 + a * .3 - 5, 110, 80 + a * .9, 70, 80 + a * 1.3, 40 + abs(a) * .6, 80 + a * 1.1, 76, 80 + a * .3 + 5, 110,
+                      ("#5a8a6a", "#6a9a7a")[abs(a) // 14 % 2]))
+    return "".join(out)
+
+
+def _mx_marigold(x, y, s=1.0):
+    return ("<g transform='translate(%.1f %.1f) scale(%.2f)'><circle r='8' fill='#f29a16'/><circle r='5.4' fill='#f5b42a'/>"
+            "<circle r='2.6' fill='#d97a0e'/></g>" % (x, y, s))
+
+
+def _mx_foot():
+    """A row of marigolds with leaves, one 96 x 50 repeat."""
+    return (W + " width='96' height='50' viewBox='0 0 96 50'>"
+            "<path d='M0 40 Q24 30 48 40 T96 40 V50 H0Z' fill='#4f7a3a'/>"
+            + _mx_marigold(16, 30) + _mx_marigold(40, 36, .8) + _mx_marigold(64, 28, 1.1) + _mx_marigold(86, 36, .8) + "</svg>")
+
+
+def _mx_wall():
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='31'/>"
+            "<feColorMatrix values='0 0 0 0 .82  0 0 0 0 .46  0 0 0 0 .52  0 0 0 .9 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.34'/></svg>")
+
+
+def _mx_petal(rot):
+    return ("<g transform='rotate(%d)'><path d='M0 -6 C4 -4 4 4 0 6 C-4 4 -4 -4 0 -6Z' fill='#f5a51e'/></g>" % rot)
+
+
+def _mexico():
+    css = (_frame_css("mx", "#f6d3cf", _uri(_mx_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;bottom:40px;width:min(170px,calc(var(--m) - 30px));height:auto;max-height:calc(100vh - 340px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-mari{position:absolute;bottom:0;height:50px;width:calc(var(--m) - 24px);background:" + _uri(_mx_foot()) + ";background-size:96px 50px}"
+           ".ps-cbg-mari.l{left:0}.ps-cbg-mari.r{right:0}"
+           ".ps-sw{animation:psSwayM 3.6s ease-in-out infinite}"
+           "@keyframes psSwayM{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 200 520" width="200" height="520" preserveAspectRatio="xMinYMax meet">%s</svg>'
+    line = _mx_string(320, 40, 9)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _mx_pillar()) + v % ("r", _mx_pillar())
+            + '<div class="ps-cbg-mari l"></div><div class="ps-cbg-mari r"></div>' + _falling(_mx_petal, 103, 12) + '</div>')
+    return css, html
+
+
+def _mx_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 70' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _mx_string(560, 18, 15, s=.9))
+    div = _uri(W + " viewBox='0 0 200 54'>" + _mx_string(200, 10, 5, sway=False, s=.75) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayMp 3.6s ease-in-out infinite}"
+            "@keyframes psSwayMp{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}")
+    return _phone_css("mx", 80, div, 150, 40, sway), band
+
+
+BACKDROPS.update({"mx": _mexico})
+PHONES.update({"mx": _mx_phone})

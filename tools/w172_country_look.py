@@ -111,6 +111,13 @@ BALI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' vie
              "<path d='M19 6 V40 M25 6 V40' stroke='%23C2C}' stroke-width='1.2'/>"
              "<rect x='4' y='40' width='36' height='2' fill='%23C2C}'/></svg>")
 
+MEX_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+            "<rect width='44' height='44' fill='%23fbf6ec'/>"
+            "<path d='M0 0 Q11 7 0 14 M44 0 Q33 7 44 14 M0 30 Q11 37 0 44 M44 30 Q33 37 44 44' fill='none' stroke='%23C2C}' stroke-width='2'/>"
+            "<g fill='%23C1C}'><circle cx='22' cy='22' r='4'/>"
+            "<path d='M22 6 C26 12 26 16 22 18 C18 16 18 12 22 6Z M22 38 C26 32 26 28 22 26 C18 28 18 32 22 38Z "
+            "M6 22 C12 18 16 18 18 22 C16 26 12 26 6 22Z M38 22 C32 18 28 18 26 22 C28 26 32 26 38 22Z'/></g></svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -439,6 +446,26 @@ COUNTRIES = {
         "cities": None,
         "packing": "packing-list",
         "h2_plain": True,
+    },
+    # the Mexico 7-day itinerary (9 Dec 2026, owner: "do Mexico"): papel picado, a pyramid and Talavera blue
+    "mexico-7-day-itinerary-mid-range": {
+        "code": "mx", "name": "Mexico in a week", "region": "North America",
+        "places": "Mexico City · Oaxaca · Tulum",
+        "scene": "mexico-pyramid", "tile": MEX_TILE,
+        "c1": "1f5fa0", "c1dark": "143f6e", "c2": "e4337a", "c3": "f2a516", "tint": "fbf3e6",
+        "hero": ("1e1838", "3a2350", "8a3a5a"),
+        "quick": [
+            ("&#128506;", "The route", "Mexico City 3 days, Oaxaca 2, Tulum 2", "the-route-mexico-city",
+             "The Route: Mexico City &rarr; Oaxaca &rarr; Tulum"),
+            ("&#127963;&#65039;", "Teotihuac&aacute;n", "Leave by 7 am, before the heat and the crowds", "day-1-mexico-city",
+             "Leave early (7 AM) for Teotihuac&aacute;n"),
+            ("&#127754;", "Tulum", "The only Maya ruins above the Caribbean; be there at 8 am", "day-6-tulum-ruins",
+             "the only Maya ruins overlooking the Caribbean Sea"),
+            ("&#9728;&#65039;", "Best months", "February to April: great weather, thinner crowds", "best-time-to-visit",
+             "February&ndash;April is the sweet spot"),
+        ],
+        "cities": None,
+        "hero_pad": 200,
     },
 }
 
