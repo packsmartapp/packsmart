@@ -67,6 +67,13 @@ FRANCE_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' v
                "<circle cx='22' cy='22' r='2.6' fill='%23C2C}'/><circle cx='0' cy='0' r='3' fill='%23C2C}'/><circle cx='44' cy='0' r='3' fill='%23C2C}'/><circle cx='0' cy='44' r='3' fill='%23C2C}'/><circle cx='44' cy='44' r='3' fill='%23C2C}'/>"
                "</svg>")
 
+GERMANY_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+                "<rect width='44' height='44' fill='%23f6eedd'/>"
+                "<path d='M2 2 H42 V42 H2Z M22 2 V42 M2 22 H42' fill='none' stroke='%23C1C}' stroke-width='2.6'/>"
+                "<path d='M2 22 L22 2 M42 22 L22 2 M2 22 L22 42 M42 22 L22 42' fill='none' stroke='%23C1C}' stroke-width='1.6'/>"
+                "<circle cx='22' cy='22' r='3.2' fill='%23C2C}'/>"
+                "</svg>")
+
 COUNTRIES = {
     "portugal-travel-packing-guide": {
         "code": "pt",
@@ -183,6 +190,26 @@ COUNTRIES = {
              "Greeting people with \"Bonjour\" before any interaction is important"),
             ("&#128646;", "Paris by train", "Lyon about 2 hours, Nice about 5.5 hours", "transportation",
              "Paris-Nice: 5.5 hours; Paris-Lyon: 2 hours"),
+        ],
+        "cities": "city-guides",
+        "packing": "seasonal-packing",
+    },
+    # Germany (9 Dec 2026, owner: "do Germany"): a Christmas market at dusk, the half-timbered frame as its pattern
+    "germany-travel-packing-guide": {
+        "code": "de", "name": "Germany", "region": "Europe",
+        "places": "Berlin · Munich · Hamburg · Cologne · Bavaria · the Black Forest",
+        "scene": "xmas-market", "tile": GERMANY_TILE,
+        "c1": "2f5d3a", "c1dark": "1f3f27", "c2": "a8322a", "c3": "c99a2e", "tint": "eef4ee",
+        "hero": ("141b3a", "1d2550", "3b3f78"),
+        "quick": [
+            ("&#128706;", "Visa-free stay", "Up to 90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa-requirements", "up to 90 days within a 180-day period"),
+            ("&#128176;", "Money", "Euro. Carry cash: many small places and markets take nothing else",
+             "cultural-etiquette", "many small establishments and markets cash-only"),
+            ("&#128722;", "Sundays", "Most shops close on Sundays and public holidays", "cultural-etiquette",
+             "most shops closed sundays and public holidays"),
+            ("&#128646;", "Berlin to Munich", "About 4 hours by ICE train", "transportation",
+             "Berlin-Munich: 4 hours ICE"),
         ],
         "cities": "city-guides",
         "packing": "seasonal-packing",

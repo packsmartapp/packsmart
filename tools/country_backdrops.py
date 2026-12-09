@@ -614,3 +614,122 @@ def _fr_phone():
 
 BACKDROPS.update({"it": _italy, "fr": _france})
 PHONES.update({"it": _it_phone, "fr": _fr_phone})
+
+
+# ---------- Germany: gingerbread hearts on a garland, fir boughs with baubles and straw stars, a half-timbered wall ----------
+def _de_heart(x, y, i, sway=True, s=1.0):
+    """A gingerbread heart with white icing and a little sugar flower, hung from the garland at (x, y)."""
+    icing = ("#e94560", "#3f8f5a", "#e8b730")[i % 3]
+    g = ("<path d='M0 0 V8' stroke='#a8322a' stroke-width='1.6'/>"
+         "<path d='M0 14 C-4 6 -20 6 -20 18 C-20 28 -8 34 0 42 C8 34 20 28 20 18 C20 6 4 6 0 14Z' fill='#9a5a2e' stroke='#6e3c1c' stroke-width='1.2'/>"
+         "<path d='M0 18 C-3 12 -15 12 -15 19 C-15 26 -6 31 0 37 C6 31 15 26 15 19 C15 12 3 12 0 18Z' fill='none' stroke='#fffaf0' stroke-width='1.6' stroke-dasharray='2.2 2.4' stroke-linecap='round'/>"
+         "<circle cx='0' cy='24' r='3.4' fill='%s'/><circle cx='0' cy='24' r='1.3' fill='#fffaf0'/>"
+         "<path d='M-8 23 q2 -3 4 0 M4 23 q2 -3 4 0' fill='none' stroke='#fffaf0' stroke-width='1.2'/>" % icing)
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.3, body)
+
+
+def _de_garland(w, sag, ts, sway=True, y0=8, s=1.0):
+    """A fir garland on a curve with red bows, gingerbread hearts hanging at ts."""
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#2f5d3a").replace("stroke-width='1.6'", "stroke-width='5'")]
+    for k in range(int(w / 9)):
+        x, y = at((k + .5) / int(w / 9))
+        out.append("<path d='M%.1f %.1f l-5 -4 M%.1f %.1f l5 -4 M%.1f %.1f l-5 4 M%.1f %.1f l5 4' stroke='%s' stroke-width='1.6'/>"
+                   % (x, y, x, y, x, y, x, y, ("#2b5e36", "#3f7a48")[k % 2]))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_de_heart(x, y + 2, i, sway, s))
+    for t in [(a + b) / 2 for a, b in zip(ts, ts[1:])]:
+        x, y = at(t)
+        out.append("<circle cx='%.1f' cy='%.1f' r='4.2' fill='#c0392b' stroke='#8a2a20' stroke-width='.9'/>"
+                   "<circle cx='%.1f' cy='%.1f' r='1.3' fill='#ffd0c8'/>" % (x, y + 4, x - 1.3, y + 2.6))
+    return "".join(out)
+
+
+def _de_star(x, y, r, rot=0):
+    pts = []
+    import math
+    for k in range(10):
+        a = math.pi / 2 + k * math.pi / 5 + math.radians(rot)
+        rr = r if k % 2 == 0 else r * .42
+        pts.append("%.1f %.1f" % (x + rr * math.cos(a), y - rr * math.sin(a)))
+    return ("<path d='M%.1f %.1f V%.1f' stroke='#c9a35a' stroke-width='.9'/>"
+            "<path d='M%s Z' fill='#ecd08a' stroke='#b8913f' stroke-width='1'/>" % (x, y - r - 10, y - r, " L".join(pts)))
+
+
+def _de_bough():
+    """A fir bough reaching in from the edge and hanging down, with baubles and straw stars (viewBox 300 x 600)."""
+    import random
+    rnd = random.Random(31)
+    stem = "M0 24 C70 30 130 90 140 190 C150 290 124 380 142 470 C150 520 140 560 126 596"
+    out = ["<path d='%s' fill='none' stroke='#5a3a26' stroke-width='5' stroke-linecap='round'/>" % stem,
+           "<path d='M138 180 C186 190 220 226 236 280 M140 380 C180 390 204 420 212 456' fill='none' stroke='#5a3a26' stroke-width='3' stroke-linecap='round'/>"]
+    # needles along the stems: short strokes either side
+    import math
+    for (x0, y0, x1, y1, n) in ((0, 24, 140, 190, 26), (140, 190, 142, 470, 42), (142, 470, 126, 596, 20),
+                                (138, 180, 236, 280, 20), (140, 380, 212, 456, 15)):
+        for k in range(n):
+            t = (k + .5) / n
+            x, y = x0 + (x1 - x0) * t + rnd.uniform(-3, 3), y0 + (y1 - y0) * t
+            for side in (-1, 1):
+                a = math.radians(rnd.randint(25, 60)) * side
+                l = rnd.randint(15, 24)
+                out.append("<path d='M%.1f %.1f l%.1f %.1f' stroke='%s' stroke-width='2.8' stroke-linecap='round'/>"
+                           % (x, y, l * math.sin(a), l * math.cos(a) * .7, rnd.choice(("#24502f", "#2b5e36", "#3f7a48"))))
+    for x, y, c in ((96, 92, "#c0392b"), (176, 250, "#c99a2e"), (124, 330, "#c0392b"), (206, 446, "#2f5d8a"), (138, 540, "#c99a2e")):
+        out.append("<path d='M%d %d V%d' stroke='#8a7a5a' stroke-width='.9'/><rect x='%d' y='%d' width='6' height='5' fill='#b8913f'/>"
+                   "<circle cx='%d' cy='%d' r='11' fill='%s'/><circle cx='%d' cy='%d' r='3.2' fill='#fff' opacity='.55'/>"
+                   % (x, y - 22, y - 11, x - 3, y - 14, x, y, c, x - 4, y - 4))
+    for x, y, r in ((60, 70, 13), (220, 314, 15), (100, 430, 13), (180, 520, 12)):
+        out.append(_de_star(x, y, r, rnd.randint(-15, 15)))
+    return "".join(out)
+
+
+def _de_wall():
+    """Cream plaster with a faint half-timbered frame: posts, rails and braces (420 x 420)."""
+    beams = "<g stroke='#6e4a32' stroke-width='9' fill='none' opacity='.13'>"
+    beams += "<path d='M0 0 H420 M0 210 H420 M0 4 V420 M140 0 V420 M280 0 V420'/>"
+    beams += "<path d='M0 210 L70 0 M140 210 L70 0 M280 420 L350 210 M420 420 L350 210 M140 420 L210 210 L280 420'/></g>"
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='8'/>"
+            "<feColorMatrix values='0 0 0 0 .70  0 0 0 0 .60  0 0 0 0 .44  0 0 0 .9 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.4'/>" + beams + "</svg>")
+
+
+def _de_flake(rot):
+    """A snowflake (viewBox -12 -12 24 24), white with a soft blue edge so it shows on the cream wall."""
+    arms = "".join("<g transform='rotate(%d)'><path d='M0 0 V-10 M0 -6 l-3 -3 M0 -6 l3 -3'/></g>" % a for a in range(0, 360, 60))
+    return ("<g transform='rotate(%d)' fill='none' stroke-linecap='round'>"
+            "<g stroke='#9fb4d6' stroke-width='3.2'>%s</g><g stroke='#ffffff' stroke-width='1.6'>%s</g></g>" % (rot, arms, arms))
+
+
+def _germany():
+    css = (_frame_css("de", "#f2e8d6", _uri(_de_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:290px;width:min(260px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 310px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-sw{animation:psSwayD 4.6s ease-in-out infinite}"
+           "@keyframes psSwayD{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 300 600" width="300" height="600" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _de_garland(320, 62, (0.15, 0.38, 0.62, 0.85))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _de_bough()) + v % ("r", _de_bough())
+            + _falling(_de_flake, 41, 14) + '</div>')
+    return css, html
+
+
+def _de_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _de_garland(560, 40, (0.08, 0.25, 0.42, 0.58, 0.75, 0.92), s=.9))
+    div = _uri(W + " viewBox='0 0 220 70'>" + _de_garland(220, 22, (0.22, 0.5, 0.78), sway=False, s=.78) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayDp 4.6s ease-in-out infinite}"
+            "@keyframes psSwayDp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}")
+    return _phone_css("de", 110, div, 160, 50, sway), band
+
+
+BACKDROPS.update({"de": _germany})
+PHONES.update({"de": _de_phone})
