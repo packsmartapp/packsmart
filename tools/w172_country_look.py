@@ -160,7 +160,11 @@ def css(c):
             # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)
             # the partner boxes span the panel, photo beside text (wide_boxes, shared with the Japan pages; owner, 9 Dec 2026)
             + '@media (min-width:1200px){:root{--gw:852px}' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}'
-            + k + ' .content [data-ps-placement],' + k + ' .content .ps-kd{max-width:none!important}}'
+            + k + ' .content [data-ps-placement],' + k + ' .content .ps-kd{max-width:none!important}'
+            # the tours widget stays compact (760px, centred) as on the Japan pages (w169; owner, 9 Dec 2026: "more compact")
+            + k + ' .content .ps-gyg[data-ps-placement],' + k + ' .content .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}'
+            # the footer on its own solid paper, so the backdrop's skirting and flowers do not show through it (owner, 9 Dec 2026)
+            + k + ' footer.footer{position:relative;background:#faf8f4!important}}'
             + '@media (min-width:1500px){:root{--gw:1272px}' + k + ' .content{max-width:1272px!important}.ps-cband .ps-cband-in{max-width:1272px}'
             # long lines are hard to read: text stays at a reading width, boxes and cards use the panel
             + k + ' .content>p,' + k + ' .content>ul,' + k + ' .content>ol,' + k + ' .content>h3,' + k + ' .content>h4,.ps-city>p,.ps-city>ul{max-width:860px}}'
