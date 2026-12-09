@@ -11,8 +11,8 @@ the country's own world, the way the Japan guides show washi paper and sakura br
 
 backdrop(code) returns (css, html) for a country, or None if it has none yet (it then keeps w172's plain
 pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones never see it.
-The side pieces only show where the margin is wide enough (1200-1499px and from 1640px; between, the
-1320px panel leaves too little room). Motion stops for readers who ask for reduced motion.
+The side pieces show from 1200px and scale to the margin beside the panel (900px, 1320px from 1500px),
+so a 1512px laptop sees them too (owner, 9 Dec 2026: only the flat wall showed there). Motion stops for readers who ask for reduced motion.
 """
 import math
 
@@ -104,20 +104,20 @@ def _portugal():
         "background-size:400px 400px!important;background-attachment:fixed}}" % _uri(_pt_wall())
         # the backdrop layer and its pieces
         + ".ps-cbg{display:none}"
-        "@media (min-width:1200px) and (max-width:1499px),(min-width:1640px){"
+        "@media (min-width:1200px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
-        "--pw:900px;--m:calc((100vw - var(--pw)) / 2);--cw:clamp(0px,calc(var(--m) - 70px),132px)}"
+        "--pw:900px;--m:calc((100vw - var(--pw)) / 2);--cw:clamp(48px,calc(var(--m) - 44px),132px)}"
         ".ps-cbg-col{position:absolute;top:360px;opacity:.78;bottom:-40px;width:var(--cw);"
         "background:%s;background-size:var(--cw) var(--cw);background-position:center top;"
         "box-shadow:0 0 0 3px #fbf8f0,0 0 0 6px %s,0 6px 24px rgba(31,78,156,.14);"
         "-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px);mask-image:linear-gradient(180deg,transparent 0,#000 120px)}"
         ".ps-cbg-col.l{left:calc(var(--m) / 2 - var(--cw) / 2)}.ps-cbg-col.r{right:calc(var(--m) / 2 - var(--cw) / 2)}"
-        ".ps-cbg-g{position:absolute;top:196px;width:min(320px,calc(var(--m) - 24px));height:auto}"
+        ".ps-cbg-g{position:absolute;top:196px;width:min(320px,calc(var(--m) - 12px));height:auto}"
         ".ps-cbg-g.l{left:8px}.ps-cbg-g.r{right:8px}"
         ".ps-sw{animation:psSway 7s ease-in-out infinite}"
         "@keyframes psSway{0%%,100%%{transform:rotate(-4deg)}50%%{transform:rotate(4deg)}}"
         "}"
-        "@media (min-width:1640px){.ps-cbg{--pw:1320px}}"
+        "@media (min-width:1500px){.ps-cbg{--pw:1320px}}"
         "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}}"
         % (tile, PT_BLUE))
     svg = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
@@ -212,7 +212,7 @@ def _spain():
         "@media (min-width:1200px){.ps-c-es{background-color:#f3e2c1!important;background-image:%s!important;"
         "background-size:420px 420px!important;background-attachment:fixed}}" % _uri(_es_wall())
         + ".ps-cbg{display:none}"
-        "@media (min-width:1200px) and (max-width:1499px),(min-width:1640px){"
+        "@media (min-width:1200px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
         "--pw:900px;--m:calc((100vw - var(--pw)) / 2)}"
         ".ps-cbg-br{position:absolute;top:150px;width:min(300px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 260px)}"
@@ -226,7 +226,7 @@ def _spain():
         "@keyframes psFall{0%%{transform:translate(0,0) rotate(0)}50%%{transform:translate(26px,52vh) rotate(160deg)}"
         "100%%{transform:translate(-10px,104vh) rotate(330deg)}}"
         "}"
-        "@media (min-width:1640px){.ps-cbg{--pw:1320px}}"
+        "@media (min-width:1500px){.ps-cbg{--pw:1320px}}"
         "@media (prefers-reduced-motion:reduce){.ps-fb{display:none!important}}"
         % _uri(_es_tile()))
     svg = '<svg class="ps-cbg-br %s" viewBox="0 0 300 720" width="300" height="720" preserveAspectRatio="xMinYMin meet">%s</svg>'
