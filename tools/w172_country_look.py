@@ -109,6 +109,26 @@ COUNTRIES = {
         ],
         "cities": "cities",
     },
+    # the Spain 10-day itinerary in Spain's look (owner, 9 Dec 2026: "of course give it the Spain look"); no city cards
+    "spain-10-day-itinerary-mid-range": {
+        "code": "es", "name": "Spain in 10 days", "region": "Europe",
+        "places": "Barcelona · Madrid · Seville · Granada",
+        "scene": "seville-sunset", "tile": SPAIN_TILE,
+        "c1": "b3262e", "c1dark": "7a1a22", "c2": "f2a900", "c3": "1f6f8b", "tint": "fbf0e6",
+        "hero": ("3b1530", "8e2b3a", "8e2b3a"),
+        "quick": [
+            ("&#128506;", "The route", "Barcelona 3 days, Madrid 3, Seville 2, Granada 2",
+             "the-route-barcelona-madrid", "Barcelona (3 days) &rarr; Madrid (3 days) &rarr; Seville (2 days) &rarr; Granada (2 days)"),
+            ("&#128646;", "Barcelona to Madrid", "About 2.5 hours by high-speed AVE train",
+             "the-route-barcelona-madrid", "Barcelona &rarr; Madrid: 2.5 hours"),
+            ("&#127984;", "The Alhambra", "It sells out weeks ahead: book your ticket first",
+             "day-9-granada-the", "the Alhambra sells out weeks ahead"),
+            ("&#128179;", "Paying by card", "Choose \"charge in euros\" at the card machine",
+             "quick-budget-overview-10", "Always select &ldquo;charge in euros&rdquo;"),
+        ],
+        "cities": None,
+        "hero_pad": 200,
+    },
     "italy-travel-packing-guide": {
         "code": "it", "name": "Italy", "region": "Europe",
         "places": "Rome · Venice · Florence · Milan · the Amalfi Coast",
@@ -155,17 +175,23 @@ def css(c):
             # hero in the country's colours, the drawn scene a little larger on phones
             + k + ' .hero-blog.has-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#%s 0%%,#%s 55%%,#%s 100%%)!important}' % hero
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
+            # a long title (four lines on a phone) needs more room above the drawing ("hero_pad", phones only)
+            + ('@media (max-width:600px){body%s .hero-blog.has-scene{padding-bottom:%dpx!important}}' % (k, c["hero_pad"]) if c.get("hero_pad") else '')
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
             # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)
             # the partner boxes span the panel, photo beside text (wide_boxes, shared with the Japan pages; owner, 9 Dec 2026)
             + '@media (min-width:1200px){:root{--gw:852px}' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}'
             + k + ' .content [data-ps-placement],' + k + ' .content .ps-kd{max-width:none!important}'
+            # a car box or related guides after the panel (the itineraries) as wide as the panel
+            + k + '>#rent-a-car,' + k + '>.related-posts{max-width:852px!important;box-sizing:border-box}'
+            # the Travel Essentials strip after the panel (an inline-styled div) centred at the panel width, not edge to edge
+            + k + '>div[style*="#E8FFF9"]{max-width:var(--gw);box-sizing:border-box;margin-left:auto!important;margin-right:auto!important}'
             # the tours widget stays compact (760px, centred) as on the Japan pages (w169; owner, 9 Dec 2026: "more compact")
             + k + ' .content .ps-gyg[data-ps-placement],' + k + ' .content .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}'
             # the footer on its own solid paper, so the backdrop's skirting and flowers do not show through it (owner, 9 Dec 2026)
             + k + ' footer.footer{position:relative;background:#faf8f4!important}}'
-            + '@media (min-width:1500px){:root{--gw:1272px}' + k + ' .content{max-width:1272px!important}.ps-cband .ps-cband-in{max-width:1272px}'
+            + '@media (min-width:1500px){:root{--gw:1272px}' + k + '>#rent-a-car,' + k + '>.related-posts{max-width:1272px!important}' + k + ' .content{max-width:1272px!important}.ps-cband .ps-cband-in{max-width:1272px}'
             # long lines are hard to read: text stays at a reading width, boxes and cards use the panel
             + k + ' .content>p,' + k + ' .content>ul,' + k + ' .content>ol,' + k + ' .content>h3,' + k + ' .content>h4,.ps-city>p,.ps-city>ul{max-width:860px}}'
             # the band
@@ -306,7 +332,7 @@ for slug, c in COUNTRIES.items():
     if bd:
         body = re.search(r'<body[^>]*>', s)
         s = s[:body.end()] + '\n<!-- ps-country:bg -->' + bd[1] + '<!-- /ps-country:bg -->' + s[body.end():]
-    s, n = cities(s, c)
+    s, n = cities(s, c) if c["cities"] else (s, 0)
     s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
     s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + "</style>") + "</head>")
