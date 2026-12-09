@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 08 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 09 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -227,6 +227,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w165_visa_page_links.py` | w165: links into /blog/do-i-need-a-visa-for-japan from the pages that mention the visa (7 Dec 2026, B122 follow-up, |
 | `w166_ad_campaign_tags.py` | w166: SafetyWing campaign tags for visitors from our ads (7 Dec 2026, B125). |
 | `w167_sakura_tracker_article.py` | w167: the bloom tracker on the cherry blossom article (owner, 8 Dec 2026). The Japan hub's "Cherry blossoms 2027" |
+| `w168_tour_packages.py` | w168: one guided multi-day tour line on the Japan pages where people plan a whole trip (owner, 9 Dec 2026, D80). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
@@ -244,6 +245,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `recheck_dates.json` | data file read by the scripts above |
 | `sakura_2027.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |
+| `trip_eval.mjs` | data file read by the scripts above |
 | `visa_eval.mjs` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
 
