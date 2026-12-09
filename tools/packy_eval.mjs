@@ -803,3 +803,16 @@ const { latinOnly, otherScript } = await import(process.cwd() + '/api/ask.js');
 const alpha = [latinOnly('kitna kharcha aayega?'), latinOnly('¿Cuánto cuesta?'), !latinOnly('कितना खर्चा?'), otherScript('bशarte sabhi') === 1, otherScript('Asakusa (浅草), café') === 0];
 if (alpha.some(x => !x)) { console.log('FAIL alphabet checks', alpha); process.exit(1); }
 console.log('alphabet checks ok');
+// booking buttons (9 Dec 2026, cherry blossom audit): the previous question's button carries over to a short follow-up only
+const { offerFor } = await import(process.cwd() + '/api/ask.js');
+const OFF = [
+  ['How far ahead should I book hotels for cherry blossom season, and are prices higher?', 'How long is Tokyo to Kyoto by Shinkansen?', 'japan', null],
+  ['how much is it?', 'How long is Tokyo to Kyoto by Shinkansen?', 'japan', 'shinkansen'],
+  ['When is cherry blossom season in Japan?', '', 'japan', null],
+  ['What are the best night cherry blossom spots in Kyoto and Osaka for families?', 'Should I rent a car for the trip?', 'japan', null],
+  ['is it cheaper?', 'How do I get from Narita to Ueno on the Skyliner?', 'narita', 'skyliner'],
+  ['Where can I store my luggage at Kyoto Station?', '', 'japan', 'bags'],
+];
+const offBad = OFF.filter(([q, p, t, want]) => ((offerFor(q, p, t) || {}).id || null) !== want);
+if (offBad.length) { console.log('FAIL booking buttons', offBad.map(x => x[0])); process.exit(1); }
+console.log('booking button checks ok (' + OFF.length + ')');

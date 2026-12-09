@@ -148,6 +148,7 @@
     '.pk-more{font-size:14px;border-top:1px dashed #D5DCE0;margin-top:10px!important;padding-top:8px}' +
     '.pk-src{font-size:11.5px;color:#8a93a6;margin-top:8px!important;line-height:1.4}.pk-msg .pk-src a{color:#6b7a8f;font-weight:500}' +
     '.pk-err{background:#FFF1F4}' +
+    '.pk-cdl{margin:6px 0 0}.pk-cdl button{font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:#0f0f23;border:1.5px solid #00C9A7;border-radius:999px;padding:6px 12px;cursor:pointer}' +
     '.pk-dots{display:inline-flex;gap:4px;padding:4px 2px}.pk-dots i{width:8px;height:8px;border-radius:50%;background:#00C9A7;animation:pkDot 1s infinite ease-in-out}.pk-dots i:nth-child(2){animation-delay:.15s;background:#7FE3D0}.pk-dots i:nth-child(3){animation-delay:.3s;background:#E94560}' +
     '.pk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:36px}' +
     '.pk-chips .pk-lbl{width:100%;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5a6378;margin:2px 0 0}' +
@@ -345,6 +346,38 @@
     var slug = guide && guide.url ? guide.url.split('/').pop().split('#')[0] : '';
     var p = POCKET[slug] || POCKET[TOPIC_POCKET[topic]]; return p ? p[0] : '';
   }
+  // 9 Dec 2026 (owner, cherry blossom audit: the Tokyo Station Pocket Guide under "when is cherry blossom season?"): a
+  // Pocket Guide only when it fits, that is the answer is about a station or airport guide's place, or the question is
+  // about getting around (trains, stations, luggage, cash, exits)
+  var GETTING = /station|airport|terminal|train|shinkansen|subway|metro|\bbus|taxi|locker|luggage|\bbags?\b|suitcase|\bexits?\b|platform|arriv|landing|transfer|connect|get (to|from|there|back|around)|getting (to|from|around)|how far|\batm\b|cash|ic card|suica|pasmo|icoca|offline|wi-?fi|toilet|lost (my|a|an|our)/i;
+  function pocketFits(q, guide) {
+    var slug = guide && guide.url ? guide.url.split('/').pop().split('#')[0] : '';
+    return /-(station|airport)-guide$|^hiroshima-to-miyajima$/.test(slug) || GETTING.test(q);
+  }
+  // 9 Dec 2026 (owner): past the question limit, a friendly pause with a countdown; the question goes back in the box
+  // and an "Ask it again" button appears when the time is up
+  function pause(q, d) {
+    input.value = q;
+    var secs = Math.max(1, +d.retry || 60), daily = d.limit === 'daily';
+    var r = botRow('<p>' + esc(d.error) + '</p><p class="pk-cdl"></p>', 'pk-err'), line = r.querySelector('.pk-cdl');
+    var mmss = function (n) { return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); };
+    if (daily) {
+      line.innerHTML = 'Back in about ' + Math.max(1, Math.round(secs / 3600)) + ' hour' + (secs >= 5400 ? 's' : '') + '.' +
+        (country === 'japan' ? ' <a href="/japan?src=packy_limit">Browse our Japan guides&nbsp;→</a>' : '');
+      track('limit_daily'); return;
+    }
+    var tick = function () {
+      if (secs <= 0) {
+        clearInterval(iv); line.innerHTML = '<b>Ready when you are.</b> ';
+        var b = el('button', 'pk-chip', 'Ask it again'); b.type = 'button';
+        b.onclick = function () { b.disabled = true; ask(input.value || q); };
+        line.appendChild(b); return;
+      }
+      line.innerHTML = 'You can ask again in <b>' + mmss(secs) + '</b>'; secs--;
+    };
+    var iv = setInterval(tick, 1000); tick();
+    track('limit_visitor');
+  }
   function pocketCard(guide) {
     var slug = guide && guide.url ? guide.url.split('/').pop().split('#')[0] : '';
     var p = POCKET[slug] || POCKET[TOPIC_POCKET[topic]];
@@ -415,6 +448,7 @@
       .then(function (r) { return r.json().then(function (d) { return [r.ok, d]; }); })
       .then(function (x) {
         var ok = x[0], d = x[1]; wait.remove();
+        if (d && d.limit) { pause(q, d); return; }
         if (!ok || !d.ok) { botRow(esc((d && d.error) || 'Sorry, something went wrong. Please try again.'), 'pk-err'); chips(STARTERS, 'Or try one of these'); track('error'); return; }
         botRow(answerHtml(d.answer, d.guide, d.offer));
         // never offer again a question already asked or already suggested in this chat (6 Dec 2026: "Osaka se Kyoto kaise
@@ -429,7 +463,7 @@
         // that has a guide (Narita, Tokyo Station...); otherwise the general link once, from the second answer on.
         // Never next to a partner offer: then it waits for the next answer, so each answer carries at most one extra.
         var pk = pocketFor(d.guide);
-        if (!(d.offer && d.offer.partner) && (pk || n >= 2) && once('pocket_' + (pk || 'hub'))) pocketCard(d.guide);
+        if (!(d.offer && d.offer.partner) && (pk || n >= 2) && pocketFits(q, d.guide) && once('pocket_' + (pk || 'hub'))) pocketCard(d.guide);
         if (n === 3 && !savedEmail() && once('email')) emailCard();
         // facts are a treat: from the second answer, then at most every third answer, never next to a partner offer
         var fact = (d.fact && n >= 2 && n - lastFact >= 3 && !(d.offer && d.offer.partner)) ? d.fact : null;

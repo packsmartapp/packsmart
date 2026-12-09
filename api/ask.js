@@ -121,7 +121,7 @@ const GUIDES = [
 ];
 const STOP = new Set('confused confusing specially especially please tell help know explain the a an and or of to in on at for from with is are was be can i my me we our you your how what where when which who do does did it this that there any get go going near by into about need want will would should could best way japan'.split(' '));
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const PER_IP = 12, WINDOW_MS = 10 * 60 * 1000, DAILY_CAP = 300, MAX_Q = 300;
+const PER_IP = 20, WINDOW_MS = 10 * 60 * 1000, DAILY_CAP = 300, MAX_Q = 300;
 const hits = new Map();
 let day = '', dayCount = 0;
 
@@ -445,8 +445,12 @@ function regionOf(text) { for (const r in REGION_WORDS) if (REGION_WORDS[r].test
 function regionFor(q, prev, topic) { const now = q.toLowerCase(); return regionOf(now) || (PLACE_Q.test(now) ? '' : regionOf(prev.toLowerCase()) || TOPIC_REGION[topic]) || ''; }
 
 // Each offer (list in _offers.js): rx = what the question is about; regions = where it applies ('' = anywhere); by = a different button per region.
-function offerFor(q, prev, topic) {
-  const now = q.toLowerCase(), t = (q + ' ' + prev).toLowerCase(), region = regionFor(q, prev, topic);
+// 9 Dec 2026 (owner, cherry blossom audit: a Shinkansen button under a hotel question): the previous question's topic
+// carries over only to a follow-up, a short question or one that points back ("how much is it?", "and from there?").
+// A full question of its own gets a button only for what it asks itself.
+const FOLLOW_UP = q => q.split(/\s+/).filter(Boolean).length <= 6 || /\b(it|its|that|this|there|they|them|those|these|same)\b/.test(q);
+export function offerFor(q, prev, topic) {
+  const now = q.toLowerCase(), fu = FOLLOW_UP(now), t = (q + ' ' + (fu ? prev : '')).toLowerCase(), region = regionFor(q, fu ? prev : '', topic);
   for (const o of OFFERS) {
     if (o.off) continue;
     const attr = o.id === 'attraction' ? (ATTRACTIONS.find(x => x[0].test(now)) || (PLACE_Q.test(now) ? null : ATTRACTIONS.find(x => x[0].test(t)))) : null;   // named in this question, or in the one before when this one names no place ("how much is it?")
@@ -525,14 +529,15 @@ function budgetParams(text) {
 }
 const redact = q => q.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').replace(/\+?\d[\d\s-]{7,}\d/g, '[number]').slice(0, MAX_Q);
 
+// returns null, or { kind, wait } with the seconds until this visitor can ask again (9 Dec 2026: the chat shows a countdown)
 function limited(ip) {
   const now = Date.now(), today = new Date().toISOString().slice(0, 10);
   if (today !== day) { day = today; dayCount = 0; }
-  if (dayCount >= DAILY_CAP) return 'daily';
+  if (dayCount >= DAILY_CAP) return { kind: 'daily', wait: Math.ceil((Date.parse(today + 'T00:00:00Z') + 864e5 - now) / 1000) };
   const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
-  if (list.length >= PER_IP) { hits.set(ip, list); return 'visitor'; }
+  if (list.length >= PER_IP) { hits.set(ip, list); return { kind: 'visitor', wait: Math.max(5, Math.ceil((list[0] + WINDOW_MS - now) / 1000)) }; }
   list.push(now); hits.set(ip, list); dayCount++;
-  return '';
+  return null;
 }
 
 const SYSTEM = `You are Packy, PackSmart's Japan travel buddy. The chat window has already greeted the traveller, so never greet them and never introduce yourself; start directly with the answer. Only if the question itself asks who or what you are, say in one sentence that you are Packy, PackSmart's Japan travel buddy, and that your answers come from official sources such as JR, the airports and JNTO.
@@ -702,7 +707,10 @@ export default async function handler(req, res) {
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   const lim = limited(ip);
-  if (lim) return res.status(429).json({ ok: false, error: lim === 'daily' ? 'The assistant is busy today. Please try again tomorrow.' : 'That is a lot of questions in a short time. Please try again in a few minutes.' });
+  // 9 Dec 2026 (owner, from the cherry blossom audit): a friendly pause with a countdown, and the question stays in the box
+  if (lim) return res.status(429).json({ ok: false, limit: lim.kind, retry: lim.wait,
+    error: lim.kind === 'daily' ? 'Packy has answered a lot of travellers today and needs a rest until tomorrow. Our guides have the checked answers in the meantime.'
+      : 'You have asked a lot of great questions! Packy needs a short breather before the next one. Your question is saved in the box.' });
 
   const t0 = Date.now();
   const API_KEY = process.env.GEMINI_API_KEY;
