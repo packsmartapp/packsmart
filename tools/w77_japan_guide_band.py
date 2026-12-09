@@ -253,7 +253,8 @@ CSS_RAW = """<style id="jp-guide-css">
 /* (the photo spans the chips' row and the next, so the search form starts right under the chips, not under the photo)
    the driving-permit tip runs the full width under both columns (owner, 25 Nov)
    wide screens: the car-hire box as photo, note and text on the left | pick-up choices and the partner's search form on
-   the right (owner's layout, 25 Nov); the form is responsive (it already works at phone width) */
+   the right (owner's layout, 25 Nov); the form is responsive (it already works at phone width);
+   the quote button sits right under the text, the Complete card under it (owner, 9 Dec 2026: compact) */
 @media (min-width:1200px){[data-ps-placement^="discovercars-"]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto 1fr;column-gap:28px;align-items:start;padding-bottom:20px!important}
  [data-ps-placement^="discovercars-"]>:where(*){grid-column:1/-1}
  [data-ps-placement^="discovercars-"]>style,[data-ps-placement^="discovercars-"]>script{display:none}
@@ -268,11 +269,11 @@ CSS_RAW = """<style id="jp-guide-css">
 /* wide screens: the travel-insurance box in two columns (owner, 25 Nov): heading, text, button and the Complete card on the
    left, the price calculator on the right, so the box is much shorter, and as wide as the text panel above it (it ran
    edge to edge); browsers without :has() keep the stacked box */
-@media (min-width:1200px){div:has(>div>.safetywing-price-widget){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:36px;align-items:start;text-align:left!important;padding:28px 32px!important;max-width:var(--gw);box-sizing:border-box;margin:30px auto!important}
+@media (min-width:1200px){div:has(>div>.safetywing-price-widget){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:36px;align-items:start;text-align:left!important;padding:28px 32px!important;max-width:var(--gw);box-sizing:border-box;margin:30px auto!important}
  div:has(>div>.safetywing-price-widget)>*{grid-column:1}
- div:has(>div>.safetywing-price-widget)>a{justify-self:start}
- div:has(>div>.safetywing-price-widget)>div:has(>.safetywing-price-widget){grid-column:2;grid-row:1/6;margin-top:0!important}
- div:has(>div>.safetywing-price-widget)>[data-ps-placement="safetywing-complete"]{grid-row:5;margin:20px 0 0!important;max-width:none!important}}
+ div:has(>div>.safetywing-price-widget)>a{justify-self:start;grid-row:5}
+ div:has(>div>.safetywing-price-widget)>div:has(>.safetywing-price-widget){grid-column:2;grid-row:1/8;margin-top:0!important}
+ div:has(>div>.safetywing-price-widget)>[data-ps-placement="safetywing-complete"]{grid-row:6;margin:20px 0 0!important;max-width:none!important}}
 /* the transfer box without its own heading (the three general Japan articles): everything moves up a row, the fares line
    on 1500px+ the partner's form (its loader script is replaced by a div#powered_by_<promo>_<n>) joins the right column as
    on the guides and the fares line runs full width under the photo and form (owner preferred the guides' look);
