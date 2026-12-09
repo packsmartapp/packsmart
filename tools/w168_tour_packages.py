@@ -4,7 +4,7 @@ w168: one guided multi-day tour line on the Japan pages where people plan a whol
 
 Some readers would rather book one package than every train, hotel and ticket piece by piece. The tour partner pays on
 first click with a 90-day cookie, so the line sits where planning starts: the hub's Plan section, the two itineraries,
-the cherry blossom page and the two general Japan guides. One line in the green callout style, not a box, no photos
+the cherry blossom page and the two general Japan guides. Since 9 Dec 2026 (B139) a card from tools/tours_card.py (drawn bus icon, kicker, question, red button), not a line, no photos
 (the partner's widget photos show faces), no partner name in our words (D47), "(partner link)".
 
   page                                   goes before                               utm_campaign
@@ -26,6 +26,9 @@ Run after w120 and before w121, w97 and w72:  python3 tools/w168_tour_packages.p
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tours_card  # noqa: E402
+
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
 URL = ("https://www.tourradar.com/srp/d-japan?utm_source=partner-traveller-1471305"
@@ -34,6 +37,7 @@ LEAD = {
     "default": "Rather not book every train and hotel yourself?",
     "sakura": "Rather not plan a spring trip piece by piece?",
 }
+KICKER = {"tours-itin7": "Tokyo &rarr; Kyoto &rarr; Osaka", "tours-sakura": "Cherry blossom season"}
 PAGES = [
     ("japan.html", '<p class="jp-seas">', "ps-hub-tours", "tours-hub", "default"),
     ("blog/japan-7-day-itinerary-budget.html", '<h2 id="full-budget">', "ps-itin7-tours", "tours-itin7", "default"),
@@ -45,32 +49,29 @@ PAGES = [
 
 
 def line(camp, place, lead):
-    return ('<p class="ps-tours-line" data-ps-placement="%s" style="background:#f0faf7;border-left:3px solid #00C9A7;'
-            'padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;line-height:1.55;margin:20px 0;text-align:left;">'
-            '%s <a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#00C9A7;text-decoration:underline;">'
-            'Compare guided multi-day Japan tours</a> (partner link): a set route you book once; check what each tour '
-            'includes.</p>\n' % (place, LEAD[lead], URL.format(c=camp)))
+    return tours_card.card(place, URL.format(c=camp), KICKER.get(place, "Japan"), LEAD[lead],
+                           "Compare guided multi-day Japan tours: a set route you book once. Check what each tour includes.",
+                           "Compare Japan tours")
 
 
 out, done = {}, []
 for rel, anchor, camp, place, lead in PAGES:
     path = os.path.join(PUB, rel)
     s = open(path, encoding="utf-8").read()
-    mark = '<p class="ps-tours-line" data-ps-placement="%s"' % place
-    if mark in s:
-        a = s.index(mark)
-        b = s.index("</p>\n", a) + 5
-        if s[b:].lstrip(" ").startswith(anchor):
+    new = line(camp, place, lead)
+    sp = tours_card.span(s, place)   # the card, or the one-line version it replaces (B139)
+    if sp:
+        if s[sp[0]:sp[1]].strip() == new.strip() and anchor in s[sp[1]:].split("\n", 1)[0]:
             done.append(rel)
             continue
-        s = s[:a] + s[b:]
+        s = s[:sp[0]] + s[sp[1]:]
     n = s.count(anchor)
     if n != 1:
         sys.exit("w168: %s: anchor %r found %d times, nothing written" % (rel, anchor, n))
     i = s.index(anchor)
     j = s.rindex("\n", 0, i) + 1
     indent = s[j:i] if s[j:i].strip() == "" else ""
-    out[path] = s[:i] + line(camp, place, lead) + indent + s[i:]
+    out[path] = s[:j] + indent + new + s[j:]
 
 for path, s in out.items():
     open(path, "w", encoding="utf-8").write(s)

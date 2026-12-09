@@ -2,8 +2,9 @@
 """
 w170: one guided multi-day tour line on the country guides and itineraries outside Japan (owner, 9 Dec 2026, D80, B138).
 
-The same line as w168 (Japan), in the same green callout style: "Rather not book every train and hotel yourself?
-Compare guided multi-day <Country> tours (partner link)". Some readers would rather book one package than plan piece by
+The same tours card as w168 (Japan), from tools/tours_card.py (a card since 9 Dec 2026, B139: the one-line version got
+lost in the copy): drawn bus icon, the route (itineraries) or country as a kicker, "Rather not book every train and hotel
+yourself?", a red "Compare <Country> tours" button and "(partner link)". Some readers would rather book one package than plan piece by
 piece; the tour partner pays on bookings with a 90-day cookie. One line per page, no photos (the partner's widget photos
 show faces), no partner name in our words (D47), each page with its own utm_campaign so the partner's report shows which
 pages earn. Read the campaigns after three to four weeks and drop the lines on pages that earn nothing.
@@ -26,52 +27,64 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tours_card  # noqa: E402
+
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
 TR = "https://www.tourradar.com/%s?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador&amp;utm_campaign=%s"
 
-# slug, tag, partner path, link text, anchor kind (route | budget | after:<h2 text start>)
+# slug, tag, partner path, country (as the card names it), anchor kind (route | budget | after:<h2 text start>)
 PAGES = [
-    ("italy-7-day-itinerary-mid-range", "italy7", "d/italy", "Compare guided multi-day Italy tours", "route"),
-    ("spain-10-day-itinerary-mid-range", "spain10", "d/spain", "Compare guided multi-day Spain tours", "route"),
-    ("vietnam-10-day-itinerary-mid-range", "vietnam10", "d/vietnam", "Compare guided multi-day Vietnam tours", "route"),
-    ("thailand-7-day-itinerary-mid-range", "thailand7", "d/thailand", "Compare guided multi-day Thailand tours", "route"),
-    ("mexico-7-day-itinerary-mid-range", "mexico7", "d/mexico", "Compare guided multi-day Mexico tours", "route"),
-    ("bali-10-day-itinerary-mid-range", "bali10", "v/islands-bali", "Compare guided multi-day Bali tours", "route"),
-    ("italy-travel-packing-guide", "italy", "d/italy", "Compare guided multi-day Italy tours", "budget"),
-    ("spain-travel-packing-guide", "spain", "d/spain", "Compare guided multi-day Spain tours", "budget"),
-    ("greece-travel-packing-guide", "greece", "d/greece", "Compare guided multi-day Greece tours", "budget"),
-    ("portugal-travel-packing-guide", "portugal", "d/portugal", "Compare guided multi-day Portugal tours", "budget"),
-    ("france-travel-packing-guide", "france", "d/france", "Compare guided multi-day France tours", "budget"),
-    ("switzerland-travel-packing-guide", "switzerland", "d/switzerland", "Compare guided multi-day Switzerland tours", "budget"),
-    ("germany-travel-packing-guide", "germany", "d/germany", "Compare guided multi-day Germany tours", "budget"),
-    ("uk-travel-packing-guide", "uk", "d/england", "Compare guided multi-day England tours", "budget"),
-    ("mexico-travel-packing-guide", "mexico", "d/mexico", "Compare guided multi-day Mexico tours", "budget"),
-    ("usa-travel-packing-guide", "usa", "d/usa", "Compare guided multi-day USA tours", "budget"),
-    ("canada-travel-packing-guide", "canada", "d/canada", "Compare guided multi-day Canada tours", "budget"),
-    ("australia-travel-packing-guide", "australia", "d/australia", "Compare guided multi-day Australia tours", "budget"),
-    ("new-zealand-travel-packing-guide", "nz", "d/new-zealand", "Compare guided multi-day New Zealand tours", "budget"),
-    ("china-travel-packing-guide", "china", "d/china", "Compare guided multi-day China tours", "budget"),
-    ("south-korea-travel-packing-guide", "korea", "d/south-korea", "Compare guided multi-day South Korea tours", "budget"),
-    ("nepal-travel-packing-guide-from-india", "nepal-india", "d/nepal", "Compare guided multi-day Nepal tours", "budget"),
-    ("sri-lanka-travel-packing-guide-from-india", "srilanka-india", "d/sri-lanka", "Compare guided multi-day Sri Lanka tours", "budget"),
-    ("thailand-travel-packing-guide-from-india", "thailand-india", "d/thailand", "Compare guided multi-day Thailand tours", "budget"),
-    ("vietnam-travel-packing-guide-from-india", "vietnam-india", "d/vietnam", "Compare guided multi-day Vietnam tours", "budget"),
-    ("bali-travel-packing-guide-from-india", "bali-india", "v/islands-bali", "Compare guided multi-day Bali tours", "budget"),
-    ("female-solo-travel-guide", "solo", "s/solo", "Compare small-group tours for solo travellers", "after:Best Destinations"),
+    ("italy-7-day-itinerary-mid-range", "italy7", "d/italy", "Italy", "route"),
+    ("spain-10-day-itinerary-mid-range", "spain10", "d/spain", "Spain", "route"),
+    ("vietnam-10-day-itinerary-mid-range", "vietnam10", "d/vietnam", "Vietnam", "route"),
+    ("thailand-7-day-itinerary-mid-range", "thailand7", "d/thailand", "Thailand", "route"),
+    ("mexico-7-day-itinerary-mid-range", "mexico7", "d/mexico", "Mexico", "route"),
+    ("bali-10-day-itinerary-mid-range", "bali10", "v/islands-bali", "Bali", "route"),
+    ("italy-travel-packing-guide", "italy", "d/italy", "Italy", "budget"),
+    ("spain-travel-packing-guide", "spain", "d/spain", "Spain", "budget"),
+    ("greece-travel-packing-guide", "greece", "d/greece", "Greece", "budget"),
+    ("portugal-travel-packing-guide", "portugal", "d/portugal", "Portugal", "budget"),
+    ("france-travel-packing-guide", "france", "d/france", "France", "budget"),
+    ("switzerland-travel-packing-guide", "switzerland", "d/switzerland", "Switzerland", "budget"),
+    ("germany-travel-packing-guide", "germany", "d/germany", "Germany", "budget"),
+    ("uk-travel-packing-guide", "uk", "d/england", "England", "budget"),
+    ("mexico-travel-packing-guide", "mexico", "d/mexico", "Mexico", "budget"),
+    ("usa-travel-packing-guide", "usa", "d/usa", "USA", "budget"),
+    ("canada-travel-packing-guide", "canada", "d/canada", "Canada", "budget"),
+    ("australia-travel-packing-guide", "australia", "d/australia", "Australia", "budget"),
+    ("new-zealand-travel-packing-guide", "nz", "d/new-zealand", "New Zealand", "budget"),
+    ("china-travel-packing-guide", "china", "d/china", "China", "budget"),
+    ("south-korea-travel-packing-guide", "korea", "d/south-korea", "South Korea", "budget"),
+    ("nepal-travel-packing-guide-from-india", "nepal-india", "d/nepal", "Nepal", "budget"),
+    ("sri-lanka-travel-packing-guide-from-india", "srilanka-india", "d/sri-lanka", "Sri Lanka", "budget"),
+    ("thailand-travel-packing-guide-from-india", "thailand-india", "d/thailand", "Thailand", "budget"),
+    ("vietnam-travel-packing-guide-from-india", "vietnam-india", "d/vietnam", "Vietnam", "budget"),
+    ("bali-travel-packing-guide-from-india", "bali-india", "v/islands-bali", "Bali", "budget"),
+    ("female-solo-travel-guide", "solo", "s/solo", "solo", "after:Best Destinations"),
 ]
-LEAD = "Rather not book every train and hotel yourself?"
-LEAD_SOLO = "Rather travel with a small group?"
-TAIL = ": a set route you book once; check what each tour includes."
-
 H2 = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S)
 
 
-def line(tag, path, text, lead):
-    return ('<p class="ps-tours-line" data-ps-placement="tours-%s" style="background:#f0faf7;border-left:3px solid #00C9A7;'
-            'padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;line-height:1.55;margin:20px 0;text-align:left;">'
-            '%s <a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#00C9A7;text-decoration:underline;">'
-            '%s</a> (partner link)%s</p>\n' % (tag, lead, TR % (path, "ps-%s-tours" % tag), text, TAIL))
+def make(tag, path, country, route):
+    url = TR % (path, "ps-%s-tours" % tag)
+    if country == "solo":
+        return tours_card.card("tours-solo", url, "Solo travellers", "Rather travel with a small group?",
+                               "Small-group tours for solo travellers: a set route you book once. Check what each tour includes.",
+                               "Compare tours for solo travellers", icon="solo")
+    return tours_card.card("tours-%s" % tag, url, route or country, "Rather not book every train and hotel yourself?",
+                           "Compare guided multi-day %s tours: a set route you book once. Check what each tour includes." % country,
+                           "Compare %s tours" % country)
+
+
+def route_of(s):
+    """'Rome &rarr; Florence &rarr; Venice' from an itinerary's "The Route: ..." heading, else None."""
+    for m in H2.finditer(s):
+        t = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if t.startswith("The Route:"):
+            return t.split(":", 1)[1].strip()
+    return None
 
 
 def anchor_pos(s, kind, rel):
@@ -92,19 +105,15 @@ def anchor_pos(s, kind, rel):
 
 
 out, done = {}, []
-for slug, tag, path, text, kind in PAGES:
+for slug, tag, path, country, kind in PAGES:
     rel = slug + ".html"
     fp = os.path.join(BLOG, rel)
     s = open(fp, encoding="utf-8").read()
-    mark = '<p class="ps-tours-line" data-ps-placement="tours-%s"' % tag
-    new = line(tag, path, text, LEAD_SOLO if tag == "solo" else LEAD)
+    new = make(tag, path, country, route_of(s) if kind == "route" else None)
     orig = s
-    if mark in s:
-        a = s.index(mark)
-        b = s.index("</p>\n", a) + 5
-        j = s.rindex("\n", 0, a) + 1
-        a = j if s[j:a].strip() == "" else a   # take the line's own indent with it
-        s = s[:a] + s[b:]
+    sp = tours_card.span(s, "tours-%s" % tag)   # the card, or the one-line version it replaces
+    if sp:
+        s = s[:sp[0]] + s[sp[1]:]
     i = anchor_pos(s, kind, rel)
     j = s.rindex("\n", 0, i) + 1
     while j > 1:   # a comment line that labels the next section stays with it ("<!-- eSIM callout -->")
