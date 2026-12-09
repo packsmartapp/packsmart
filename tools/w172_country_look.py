@@ -429,8 +429,8 @@ COUNTRIES = {
         "quick": [
             ("&#128706;", "Indian passports", "Visa on arrival at Denpasar airport", "visa",
              "Indians can get a Visa on Arrival (VOA) at Ngurah Rai International Airport"),
-            ("&#128197;", "How long", "30 days, extendable once for another 30", "visa",
-             "The VOA is valid for 30 days and is extendable once for another 30 days"),
+            ("&#128197;", "How long", "30 days, extendable for another 30", "visa",
+             "The VOA is valid for 30 days and can be extended for another 30 days"),
             ("&#9748;", "Seasons", "Dry April to October, wet November to March", "weather",
              "dry (April&ndash;October) and wet (November&ndash;March)"),
             ("&#129367;", "Food", "Vegetarian food is easy, above all in Ubud", "indian-tips",
