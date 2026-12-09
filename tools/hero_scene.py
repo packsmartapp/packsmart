@@ -2003,10 +2003,90 @@ def _passport_arrival():
     return defs + sky + stars + sun + hills + term + tower + plane + ground + lights + pp
 
 
+def _lisbon_tram():
+    # Portugal guide (w172, 9 Dec 2026, B141): Lisbon from a viewpoint in the golden hour. The Tagus with the red
+    # suspension bridge across it, the castle walls on a green hill on the left, pastel houses with terracotta roofs
+    # stepping down toward the viewer, and a yellow tram on the street in front. Drawn, not a copy of any photo; no
+    # people, no lettering. River, bridge, roofs and street repeat past both edges. (The blue-and-white tiles are in
+    # w172's band under the hero, not here.)
+    import random
+    rnd = random.Random(1755)
+    defs = ('<defs><linearGradient id="psLxSky" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="100">'
+            '<stop offset="0" stop-color="#1f4e9c" stop-opacity="0"/><stop offset=".5" stop-color="#3f6fb8"/>'
+            '<stop offset=".84" stop-color="#e9a77a"/><stop offset="1" stop-color="#fbd79a"/></linearGradient>'
+            '<linearGradient id="psLxRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c08f"/>'
+            '<stop offset=".45" stop-color="#7d9cc8"/><stop offset="1" stop-color="#4a73b0"/></linearGradient>'
+            '<radialGradient id="psLxSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6"/>'
+            '<stop offset=".3" stop-color="#ffd98f" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient></defs>')
+    sky = '<rect x="-600" y="-150" width="2400" height="250" fill="url(#psLxSky)"/>'
+    sun = '<circle cx="790" cy="78" r="58" fill="url(#psLxSun)"/><circle cx="790" cy="78" r="12" fill="#fff6e0"/>'
+    far = '<path d="M-600 90 Q-300 80 0 87 T600 83 T1200 87 T1800 85 V96 H-600Z" fill="#9a86a8" opacity=".8"/>'
+    river = '<rect x="-600" y="94" width="2400" height="34" fill="url(#psLxRiver)"/>'
+    glint = "".join('<rect x="%d" y="%d" width="%d" height="1.5" rx=".7" fill="#fff3d2" opacity=".8"/>' % g for g in (
+        (772, 98, 36), (760, 103, 60), (778, 108, 24), (752, 113, 76), (770, 119, 40)))
+    # the suspension bridge low across the river: two red towers, the deck and the main cables, running off both sides
+    def cable(x0, x1, top, sag):
+        return '<path d="M%d %d Q%d %d %d %d" />' % (x0, top, (x0 + x1) / 2, top + sag, x1, top)
+    br = ('<g stroke="#c0392b" fill="none" stroke-width="1.8">' + cable(-700, -120, 58, 52) + cable(-120, 520, 58, 52)
+          + cable(520, 1160, 58, 52) + cable(1160, 1800, 58, 52) + '</g>'
+          '<g fill="#c0392b">' + "".join('<rect x="%d" y="54" width="6" height="58"/><rect x="%d" y="62" width="14" height="2.5"/><rect x="%d" y="78" width="14" height="2.5"/>' % (x - 3, x - 7, x - 7) for x in (-120, 520, 1160)) + '</g>'
+          '<rect x="-600" y="86" width="2400" height="3.5" fill="#a8322a"/>'
+          + '<g stroke="#c0392b" stroke-width=".8" opacity=".6">' + "".join(
+              '<path d="M%d %.1f V86"/>' % (x, 58 + 52 * (1 - (((x - c) / 320.0) ** 2)) * 0.5 + 52 * 0.5 * 0) if False else
+              '<path d="M%d %.1f V86"/>' % (x, 58 + 26 * (1 - ((x - c) / 320.0) ** 2) * 2 - 0)
+              for c in (200, 840) for x in range(c - 300, c + 301, 25)) + '</g>')
+    # the castle on a green hill on the left
+    castle = ('<path d="M-260 132 Q-120 84 40 80 Q170 82 300 132Z" fill="#7d8f55"/>'
+              '<path d="M-60 86 H130 V70 H-60Z" fill="#dccaa2"/>'
+              + "".join('<rect x="%d" y="65" width="7" height="6" fill="#dccaa2"/>' % x for x in range(-60, 130, 13))
+              + '<rect x="0" y="56" width="22" height="30" fill="#cfbb90"/><rect x="80" y="60" width="18" height="26" fill="#cfbb90"/>'
+              + "".join('<rect x="%.1f" y="51" width="5" height="5" fill="#cfbb90"/>' % x for x in (0, 8.5, 17))
+              + '<rect x="88" y="48" width="1.4" height="12" fill="#5b4a3a"/><path d="M89.4 48 h8 l-2 3 l2 3 h-8z" fill="#c0392b"/>'
+              + '<g fill="#5f7a3e">' + "".join('<circle cx="%d" cy="%d" r="%d"/>' % t for t in ((-140, 104, 9), (-120, 100, 7), (170, 98, 8), (190, 104, 9), (-40, 92, 6), (150, 92, 6))) + '</g>')
+    # the city: three rows of pastel houses with terracotta roofs, each nearer row bigger and lower, past both edges
+    walls = ["#f4efe6", "#f2c94c", "#eeb3a3", "#9fc0e0", "#f7e1b5", "#e9d3c0", "#b7d3c2", "#f4efe6", "#fbf6ee"]
+    city = ""
+    for base, (hmin, hmax), (wmin, wmax), win in ((128, (8, 12), (16, 24), 0), (150, (12, 17), (22, 32), 1), (174, (16, 22), (30, 42), 2)):
+        x = -640 + rnd.randint(0, 20)
+        while x < 1840:
+            w = rnd.randint(wmin, wmax)
+            top = base - rnd.randint(hmin, hmax)
+            col = rnd.choice(walls)
+            city += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, top, w, 210 - top, col)
+            rh = 3 + win * 2
+            city += '<path d="M%d %d L%d %d H%d L%d %dZ" fill="#c8553d"/>' % (x - 2, top, x + rh, top - rh, x + w - rh, x + w + 2, top)
+            if win:
+                ww = 3 + win
+                for wx in range(x + 4, x + w - ww - 2, ww + 5):
+                    city += '<rect x="%d" y="%d" width="%d" height="%d" fill="#4a5f86" opacity=".7"/>' % (wx, top + 4, ww, ww + 2)
+            x += w + rnd.randint(0, 2)
+    # a white church with a dome among the middle row, right of centre
+    church = ('<rect x="640" y="118" width="40" height="32" fill="#fbf6ee"/><path d="M640 118 Q660 96 680 118Z" fill="#e9e1d0"/>'
+              '<rect x="657" y="92" width="6" height="8" fill="#e9e1d0"/><path d="M660 86 v6" stroke="#8c7a5a" stroke-width="1.2"/>'
+              '<rect x="616" y="110" width="14" height="40" fill="#f4efe6"/><path d="M614 110 L623 100 L632 110Z" fill="#c8553d"/>'
+              '<rect x="620" y="116" width="6" height="8" rx="3" fill="#4a5f86" opacity=".7"/>'
+              '<rect x="654" y="130" width="12" height="20" rx="6" fill="#8c6a4a"/>')
+    # the street in front and the yellow tram on it, centred
+    street = ('<path d="M-600 186 H1800 V214 H-600Z" fill="#9a9184"/>'
+              '<path d="M-600 186 H1800" stroke="#c9c0b0" stroke-width="2"/>'
+              '<path d="M-600 194 H1800 M-600 198 H1800" stroke="#6f685e" stroke-width="1.2"/>'
+              '<path d="M-600 122 H1800" stroke="#3a3a3a" stroke-width=".8" opacity=".35"/>')
+    tram = ('<g transform="translate(500 192)">'
+            '<path d="M-4 -40 L24 -70" stroke="#2b2b2b" stroke-width="1.6"/>'
+            '<rect x="-62" y="-44" width="124" height="7" rx="3.5" fill="#f4efe6"/>'
+            '<path d="M-64 -38 H64 Q70 -38 70 -32 V-7 Q70 -2 64 -2 H-64 Q-70 -2 -70 -7 V-32 Q-70 -38 -64 -38Z" fill="#f2b705"/>'
+            '<rect x="-70" y="-17" width="140" height="4" fill="#f4efe6"/>'
+            '<g fill="#2b3a55">' + "".join('<rect x="%d" y="-34" width="14" height="12" rx="1.5"/>' % x for x in range(-62, 60, 19)) + '</g>'
+            '<rect x="-8" y="-35" width="14" height="31" rx="1.5" fill="#d99c00"/>'
+            '<circle cx="67" cy="-10" r="2.2" fill="#fff4c8"/>'
+            '<g fill="#2b2b2b"><circle cx="-40" cy="0" r="5"/><circle cx="40" cy="0" r="5"/></g></g>')
+    return defs + sky + sun + far + river + glint + br + castle + church + city + street + tram
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""
+w172: a fresher look for the country guides, piloted on Portugal (9 Dec 2026, owner: "with Japan mostly done ... amp up
+the look, currently it looks a little old", B141, D82).
+
+The country guides open on a dark stock-photo hero and run as one long column of headings and bullet lists. Without
+changing a word of the guide's facts, this adds, per country in COUNTRIES:
+
+  * a drawn hero scene from tools/hero_scene.py instead of the stock photo (Portugal: Lisbon with the tram, kind
+    "lisbon-tram"), in the country's own colours (Portugal: azulejo blue);
+  * a country band right under the hero: a strip of the country's pattern (Portugal: blue-and-white tiles), a breadcrumb
+    back to the blog, the country's name and the places the guide covers, and four quick-fact chips that jump to their
+    section. Each chip's words are taken from the guide's own text (QUICK), and the script stops if the guide no longer
+    says it (FACT), so a chip never states something the page does not;
+  * section headings with a small tile mark instead of the plain bar, coloured bullets, the four season cards in season
+    colours, and the city tips as one card per city (the cards wrap the guide's own h3 sections, nothing is rewritten);
+  * on wide screens (1200px and up), the country's pattern behind a white "paper" panel for the text, like the Japan
+    guides (w77). Phones stay plain white.
+
+Partner blocks, the FAQ and everything after the article are left as they are.
+
+Idempotent: the scene, band and city cards sit between <!-- ps-country:... --> markers, the CSS is one
+<style id="ps-country-css"> block, and a re-run replaces them. Stops without writing if a page, its hero, an anchor or
+a quick fact is missing.
+
+Run after the page generators and w171, before w97/w72/w137:  python3 tools/w172_country_look.py
+"""
+import os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hero_scene
+
+ROOT = os.getcwd()
+BLOG = os.path.join(ROOT, "public", "blog")
+
+# A blue-and-white tile, drawn here (not a copy of any real tile): a cobalt quatrefoil with corner quarter-flowers.
+AZULEJO = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f8f6ef'/>"
+           "<rect x='.5' y='.5' width='43' height='43' fill='none' stroke='%23d5deef'/>"
+           "<path d='M22 6 Q28 16 38 22 Q28 28 22 38 Q16 28 6 22 Q16 16 22 6Z' fill='%23C1C}'/>"
+           "<circle cx='22' cy='22' r='5' fill='%23f8f6ef'/><circle cx='22' cy='22' r='2.4' fill='%23C1C}'/>"
+           "<path d='M0 8 Q8 8 8 0 M44 8 Q36 8 36 0 M0 36 Q8 36 8 44 M44 36 Q36 36 36 44' fill='none' stroke='%23C1C}' stroke-width='2.2'/>"
+           "</svg>")
+
+COUNTRIES = {
+    "portugal-travel-packing-guide": {
+        "code": "pt",
+        "name": "Portugal",
+        "region": "Europe",
+        "places": "Lisbon · Porto · Sintra · the Algarve · Madeira",
+        "scene": "lisbon-tram",
+        "c1": "1f4e9c",     # azulejo cobalt
+        "c1dark": "16326b",
+        "c2": "f2b705",     # tram yellow
+        "c3": "c8553d",     # terracotta
+        "tint": "eef3fb",
+        # (icon, label, text, anchor, FACT that must be in the page, case-insensitive)
+        "quick": [
+            ("&#128706;", "Visa-free stay", "Up to 90 days in any 180 for US, UK, Canadian and Australian passports",
+             "visa-requirements", "Up to 90 days within a 180-day period"),
+            ("&#128176;", "Money", "Euro. Tipping is not expected; rounding up is appreciated",
+             "budget", "Rounding up to nearest euro or 5-10% for good service is appreciated, not expected"),
+            ("&#128172;", "Say", "Olá, Obrigado, Desculpe", "cultural-etiquette", "Olá, Obrigado, Desculpe"),
+            ("&#128646;", "Lisbon to Porto", "About 2.5 hours by express train", "transportation",
+             "Lisbon to Porto takes 2.5 hours express"),
+        ],
+        # the h2 whose h3 sections become city cards
+        "cities": "city-guides",
+    },
+}
+
+
+def css(c):
+    tile = "url(\"data:image/svg+xml;utf8,%s\")" % AZULEJO.replace("C1C}", c["c1"])
+    k = ".ps-c-" + c["code"]
+    return ('<style id="ps-country-css">'
+            # hero in the country's colours, the drawn scene a little larger on phones
+            + k + ' .hero-blog.has-scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#%s 0%%,#%s 55%%,#3f6fb8 100%%)!important}' % (c["c1dark"], c["c1"])
+            + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
+            # the band
+            + '.ps-cband{background:#fff;border-bottom:1px solid #e6ebf3}'
+            '.ps-cband-strip{height:22px;background-image:' + tile + ';background-size:22px 22px}'
+            '.ps-cband-in{max-width:800px;margin:0 auto;padding:18px 2rem 20px}'
+            '.ps-cband-bc{font-size:.8rem;color:#6b7280;margin:0 0 6px}.ps-cband-bc a{color:#6b7280;text-decoration:none}'
+            '.ps-cband-bc a:hover{text-decoration:underline}.ps-cband-bc span{margin:0 6px;color:#b0b6c3}'
+            '.ps-cband-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}'
+            '.ps-cband-name b{font-size:1.9rem;line-height:1.1;letter-spacing:-.02em;color:#%s}' % c["c1"]
+            + '.ps-cband-name em{font-style:normal;font-size:.95rem;color:#4b5563}'
+            '.ps-cfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}'
+            '.ps-cfact{display:block;min-width:0;background:#%s;border-radius:12px;padding:10px 12px 11px;text-decoration:none;color:#1f2937;border:1px solid transparent;transition:border-color .15s}' % c["tint"]
+            + '.ps-cfact:hover,.ps-cfact:focus-visible{border-color:#%s}' % c["c1"]
+            + '.ps-cfact i{font-style:normal;font-size:1.05rem;display:block;margin-bottom:2px}'
+            '.ps-cfact small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#%s}' % c["c1"]
+            + '.ps-cfact span{display:block;font-size:.86rem;line-height:1.35;margin-top:2px}'
+            '@media (max-width:760px){.ps-cfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-cband-in{padding:16px 1rem 18px}.ps-cband-name b{font-size:1.6rem}}'
+            # headings, bullets
+            + k + ' .content>h2{border-left:0!important;padding-left:44px!important;position:relative;color:#0f0f23}'
+            + k + ' .content>h2::before{content:"";position:absolute;left:0;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:6px;background-image:' + tile + ';background-size:32px 32px;box-shadow:0 0 0 1px #d5deef}'
+            + k + ' .content>ul>li::marker,' + k + ' .ps-city ul>li::marker{color:#%s}' % c["c1"]
+            + k + ' .content>h3{color:#%s}' % c["c1dark"]
+            # season cards
+            + k + ' .weather-card{background:#fff!important;border:1px solid #e6ebf3!important;border-top:5px solid #5aa469!important;border-radius:14px!important;box-shadow:0 2px 10px rgba(15,15,35,.05)}'
+            + k + ' .weather-card h4{color:#3f8a50!important}'
+            + k + ' .weather-card:nth-child(2){border-top-color:#%s!important}' % c["c2"] + k + ' .weather-card:nth-child(2) h4{color:#9a7400!important}'
+            + k + ' .weather-card:nth-child(3){border-top-color:#%s!important}' % c["c3"] + k + ' .weather-card:nth-child(3) h4{color:#a9442f!important}'
+            + k + ' .weather-card:nth-child(4){border-top-color:#%s!important}' % c["c1"] + k + ' .weather-card:nth-child(4) h4{color:#%s!important}' % c["c1"]
+            # city cards
+            + '.ps-city{background:#fff;border:1px solid #e6ebf3;border-top:5px solid #%s;border-radius:14px;padding:6px 20px 8px;margin:18px 0;box-shadow:0 2px 10px rgba(15,15,35,.05)}' % c["c1"]
+            + '.ps-city>h3{display:flex;align-items:center;gap:8px;color:#%s!important}' % c["c1dark"]
+            + '.ps-city>h3::before{content:"";width:12px;height:12px;border-radius:50%%;background:#%s;box-shadow:0 0 0 3px #%s}' % (c["c3"], c["tint"])
+            + '.ps-city:nth-of-type(2n){border-top-color:#%s}.ps-city:nth-of-type(3n){border-top-color:#%s}' % (c["c3"], c["c2"])
+            + '@media (max-width:600px){.ps-city{padding:4px 14px 6px}}'
+            # wide screens: the pattern behind a white paper panel
+            + '@media (min-width:1200px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),' % c["tint"] + tile + ';background-size:auto,44px 44px;background-attachment:fixed}'
+            + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 3rem!important}'
+            + k + ' .ps-cband{background:#fff}}'
+            '</style>\n')
+
+
+def band(slug, c, page):
+    for icon, label, text, anchor, fact in c["quick"]:
+        if fact.lower() not in page.lower():
+            sys.exit("w172: %s no longer says %r (quick fact %s); nothing written" % (slug, fact, label))
+        if 'id="%s"' % anchor not in page:
+            sys.exit("w172: %s has no #%s; nothing written" % (slug, anchor))
+    chips = "".join('<a class="ps-cfact" href="#%s"><i aria-hidden="true">%s</i><small>%s</small><span>%s</span></a>'
+                    % (anchor, icon, label, text) for icon, label, text, anchor, fact in c["quick"])
+    return ('<!-- ps-country:band -->'
+            '<div class="ps-cband"><div class="ps-cband-strip" aria-hidden="true"></div><div class="ps-cband-in">'
+            '<p class="ps-cband-bc"><a href="/blog">Blog</a><span>&rsaquo;</span>%s<span>&rsaquo;</span>%s</p>'
+            '<p class="ps-cband-name"><b>%s</b><em>%s</em></p>'
+            '<nav class="ps-cfacts" aria-label="%s at a glance">%s</nav>'
+            '</div></div><!-- /ps-country:band -->\n' % (c["region"], c["name"], c["name"], c["places"], c["name"], chips))
+
+
+def cities(s, c):
+    # wrap each h3 section under the city h2 (up to the next h2 or the first non-text block) in a card
+    s = re.sub(r'<!-- ps-country:city -->(<div class="ps-city">)?|(</div>)?<!-- /ps-country:city -->', "", s)
+    m = re.search(r'<h2 id="%s">.*?</h2>' % c["cities"], s)
+    if not m:
+        sys.exit("w172: no #%s heading; nothing written" % c["cities"])
+    start = m.end()
+    stop = re.search(r'<div class="ps-gyg"|<h2[ >]', s[start:])
+    end = start + (stop.start() if stop else 0)
+    part = s[start:end]
+    pieces = re.split(r'(?=<h3>)', part)
+    head, secs = pieces[0], pieces[1:]
+    if len(secs) < 2:
+        sys.exit("w172: fewer than two city sections under #%s; nothing written" % c["cities"])
+    out = head + "".join('<!-- ps-country:city --><div class="ps-city">%s</div><!-- /ps-country:city -->\n' % x.rstrip() for x in secs)
+    return s[:start] + out + s[end:], len(secs)
+
+
+def close_of(s, i):
+    """Index of the </div> that closes the <div> opening at i."""
+    depth, j = 0, i
+    for m in re.finditer(r'<div\b|</div>', s[i:]):
+        depth += 1 if m.group(0) == "<div" else -1
+        if depth == 0:
+            return i + m.start()
+    sys.exit("w172: unbalanced hero; nothing written")
+
+
+changed = {}
+for slug, c in COUNTRIES.items():
+    path = os.path.join(BLOG, slug + ".html")
+    if not os.path.exists(path):
+        sys.exit("w172: %s missing; nothing written" % path)
+    s = orig = open(path, encoding="utf-8").read()
+    # remove what an earlier run added
+    s = re.sub(r'<!-- ps-country:scene -->.*?<!-- /ps-country:scene -->', "", s, flags=re.S)
+    s = re.sub(r'<!-- ps-country:band -->.*?<!-- /ps-country:band -->\n?', "", s, flags=re.S)
+    s = re.sub(r'<style id="ps-country-css">.*?</style>\n?', "", s, flags=re.S)
+    # hero: drop the stock photo, add the drawn scene
+    m = re.search(r'<div class="hero-blog[^"]*"[^>]*>', s)
+    if not m:
+        sys.exit("w172: no hero in %s; nothing written" % slug)
+    s = s[:m.start()] + '<div class="hero-blog has-scene">' + s[m.end():]
+    h_end = close_of(s, s.index('<div class="hero-blog has-scene">'))
+    sc = '<!-- ps-country:scene -->' + hero_scene.scene(c["scene"]) + '<!-- /ps-country:scene -->'
+    s = s[:h_end] + sc + s[h_end:]
+    hero_close = h_end + len(sc) + len("</div>")
+    s = s[:hero_close] + "\n" + band(slug, c, s) + s[hero_close:].lstrip("\n")
+    # body class
+    body = re.search(r'<body([^>]*)>', s)
+    cls = "ps-country ps-c-" + c["code"]
+    if cls not in body.group(0):
+        if 'class="' in body.group(1):
+            new = body.group(0).replace('class="', 'class="%s ' % cls, 1)
+        else:
+            new = '<body class="%s"%s>' % (cls, body.group(1))
+        s = s[:body.start()] + new + s[body.end():]
+    s, n = cities(s, c)
+    assert s.count("</head>") == 1
+    s = s.replace("</head>", css(c) + "</head>")
+    if s != orig:
+        changed[path] = (s, n)
+
+for path, (s, n) in changed.items():
+    open(path, "w", encoding="utf-8").write(s)
+print("w172: %d page(s) changed%s" % (len(changed), "".join(" (%s: %d city cards)" % (os.path.basename(p), v[1]) for p, v in changed.items())))
