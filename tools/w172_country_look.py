@@ -156,7 +156,9 @@ def css(c):
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
-            + '@media (min-width:1500px){' + k + ' .content{max-width:1320px!important}.ps-cband .ps-cband-in{max-width:1320px}'
+            # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)
+            + '@media (min-width:1200px){' + k + ' .content{max-width:852px!important}.ps-cband .ps-cband-in{max-width:852px}}'
+            + '@media (min-width:1500px){' + k + ' .content{max-width:1272px!important}.ps-cband .ps-cband-in{max-width:1272px}'
             # long lines are hard to read: text stays at a reading width, boxes and cards use the panel
             + k + ' .content>p,' + k + ' .content>ul,' + k + ' .content>ol,' + k + ' .content>h3,' + k + ' .content>h4,.ps-city>p,.ps-city>ul{max-width:860px}}'
             # the band

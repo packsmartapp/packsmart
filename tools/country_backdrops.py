@@ -12,7 +12,7 @@ the country's own world, the way the Japan guides show washi paper and sakura br
 
 backdrop(code) returns (css, html) for a country, or None if it has none yet (it then keeps w172's plain
 pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones never see it.
-The side pieces show from 1200px and scale to the margin beside the panel (900px, 1320px from 1500px),
+The side pieces show from 1200px and scale to the margin beside the panel (852px, 1272px from 1500px),
 so a 1512px laptop sees them too (owner, 9 Dec 2026: only the flat wall showed there). Motion stops for readers who ask for reduced motion.
 """
 import math
@@ -128,7 +128,7 @@ def _portugal():
         + ".ps-cbg{display:none}"
         "@media (min-width:1200px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
-        "--pw:900px;--m:calc((100vw - var(--pw)) / 2);--cw:clamp(48px,calc(var(--m) - 44px),132px)}"
+        "--pw:852px;--m:calc((100vw - var(--pw)) / 2);--cw:clamp(48px,calc(var(--m) - 44px),132px)}"
         ".ps-cbg-col{position:absolute;top:360px;opacity:.78;bottom:-40px;width:var(--cw);"
         "background:%s;background-size:var(--cw) var(--cw);background-position:center top;"
         "box-shadow:0 0 0 3px #fbf8f0,0 0 0 6px %s,0 6px 24px rgba(31,78,156,.14);"
@@ -144,7 +144,7 @@ def _portugal():
         "@keyframes psFall{0%%{transform:translate(0,0) rotate(0)}50%%{transform:translate(26px,52vh) rotate(160deg)}"
         "100%%{transform:translate(-10px,104vh) rotate(330deg)}}"
         "}"
-        "@media (min-width:1500px){.ps-cbg{--pw:1320px}}"
+        "@media (min-width:1500px){.ps-cbg{--pw:1272px}}"
         "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}"
         % (tile, PT_BLUE))
     svg = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
@@ -241,7 +241,7 @@ def _spain():
         + ".ps-cbg{display:none}"
         "@media (min-width:1200px){"
         ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
-        "--pw:900px;--m:calc((100vw - var(--pw)) / 2)}"
+        "--pw:852px;--m:calc((100vw - var(--pw)) / 2)}"
         ".ps-cbg-br{position:absolute;top:150px;width:min(300px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 260px)}"
         ".ps-cbg-br.l{left:0}.ps-cbg-br.r{right:0;transform:scaleX(-1)}"
         ".ps-cbg-z{position:absolute;bottom:0;height:96px;width:calc(var(--m) - 28px);background:%s;background-size:48px 48px;"
@@ -253,7 +253,7 @@ def _spain():
         "@keyframes psFall{0%%{transform:translate(0,0) rotate(0)}50%%{transform:translate(26px,52vh) rotate(160deg)}"
         "100%%{transform:translate(-10px,104vh) rotate(330deg)}}"
         "}"
-        "@media (min-width:1500px){.ps-cbg{--pw:1320px}}"
+        "@media (min-width:1500px){.ps-cbg{--pw:1272px}}"
         "@media (prefers-reduced-motion:reduce){.ps-fb{display:none!important}}"
         % _uri(_es_tile()))
     svg = '<svg class="ps-cbg-br %s" viewBox="0 0 300 720" width="300" height="720" preserveAspectRatio="xMinYMin meet">%s</svg>'
