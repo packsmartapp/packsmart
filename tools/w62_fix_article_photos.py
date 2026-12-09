@@ -18,6 +18,8 @@ Run from the repo root:  python3 tools/w62_fix_article_photos.py
 Idempotent: a figure or callout already removed or moved is skipped. Aborts without writing if a
 listed item is found in an unexpected state (for example a move target heading is missing).
 Replacement photos are a separate, later step (each one checked visually before it goes in).
+Since 9 Dec 2026 a move target may be a w172 city card (<h3> inside <summary>): the figure goes after the
+card's summary, never inside it, and a figure already there counts as moved.
 """
 import html, json, os, re, sys
 
@@ -89,7 +91,7 @@ for page, items in sorted(pages.items()):
                 s = s[:m.start()] + s[m.end():]
                 report.append("removed  %s: %s" % (page, it["alt"]))
         elif it["action"] == "move":
-            target = re.search(r"<h3[^>]*>\s*%s\s*</h3>\n?" % re.escape(it["to_h3"]), s)
+            target = re.search(r"<h3[^>]*>\s*%s\s*</h3>(?:</summary><!-- ps-country:sum -->)?\n?" % re.escape(it["to_h3"]), s)
             if not target:
                 die("%s: target heading %r not found" % (page, it["to_h3"]))
             if not hits:
@@ -98,7 +100,7 @@ for page, items in sorted(pages.items()):
             if s[target.end():target.end() + len(fig) + 4].lstrip().startswith(fig.strip()[:60]):
                 continue  # already right after the target
             s = s[:hits[0].start()] + s[hits[0].end():]
-            target = re.search(r"<h3[^>]*>\s*%s\s*</h3>\n?" % re.escape(it["to_h3"]), s)
+            target = re.search(r"<h3[^>]*>\s*%s\s*</h3>(?:</summary><!-- ps-country:sum -->)?\n?" % re.escape(it["to_h3"]), s)
             s = s[:target.end()] + "\n" + fig.strip() + "\n" + s[target.end():]
             report.append("moved    %s: %s -> %s" % (page, it["alt"], it["to_h3"]))
     starts = CALLOUTS.get(page, [])

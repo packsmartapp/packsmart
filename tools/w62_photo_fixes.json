@@ -737,5 +737,13 @@
   "shows": "scuba diver among fish",
   "verdict": "WRONG PLACE",
   "action": "remove"
+ },
+ {
+  "page": "mexico-travel-packing-guide.html",
+  "alt": "Colorful umbrellas and lanterns decorating a Mexican street",
+  "cap": "Mexico City's colourful architecture and pleasant spring weather",
+  "shows": "Chinese paper umbrellas and red lanterns strung over a street, Chinese characters on a shop sign; no architecture or weather to see, place not confirmable (checked 9 Dec 2026)",
+  "verdict": "WRONG THING, wrong heading (Best Time to Visit)",
+  "action": "remove"
  }
 ]
