@@ -670,6 +670,8 @@ GYG_CSS = """<style>
 .ps-gyg-s{text-align:center;font-size:.85rem;color:#3f7f70;margin:0 0 14px}
 .ps-gyg-w{min-height:495px;margin-bottom:-30px}
 @media(max-width:600px){.ps-gyg-w{min-height:772px;margin-bottom:0}}
+/* compact on wide screens (owner, 9 Dec 2026: "looks loose"): smaller cards, centred */
+@media(min-width:1200px){.content .ps-gyg[data-ps-placement],.content .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}.content .ps-gyg-w{min-height:420px}}
 </style>"""
 GYG_HEAD = ('<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>\n'
             '<style>[data-gyg-widget]{overflow:hidden!important} [data-gyg-widget]>span{display:none!important} '
@@ -679,7 +681,6 @@ GYGQ_TPL = """<div class="ps-gyg" data-ps-placement="__PID__">
 <strong class="ps-gyg-h">__HEAD__</strong>
 <p class="ps-gyg-s">__BLURB__</p>
 <div class="ps-gyg-w"><div class="ps-gyg-slot" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-number-of-items="3" data-gyg-partner-id="__PARTNER__"></div></div>
-<p class="ps-gyg-s" style="margin:8px 0 0;"><a href="__SEARCH__" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">__MORE__</a> (partner link)</p>
 <script>
 (function(){
 var root=document.currentScript.parentNode;
@@ -705,22 +706,22 @@ GYG_Q = "cherry blossom japan"   # widget results checked 5 Dec 2026: Tokyo cher
 GYG_CMP = "ps-" + SLUG
 GYG_SEARCH = "https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=%s" % (quote(GYG_Q), GYG_PARTNER, GYG_CMP)
 GYG_BOX = (GYGQ_TPL.replace("__PID__", "gyg-" + SLUG).replace("__HEAD__", "Cherry blossom tours")
-           .replace("__BLURB__", "Cherry blossom walks and day trips, as listed by our partner. Check the dates they run, what is included, the meeting point and the cancellation terms before you book, since the bloom moves.")
-           .replace("__MORE__", "See more cherry blossom tours")
+           .replace("__BLURB__", "Walks and day trips from our partner. The bloom moves, so check the dates, what is included and the cancellation terms before you book.")
            .replace("__PARTNER__", GYG_PARTNER).replace("__SEARCH__", html.escape(GYG_SEARCH))
            .replace("__Q__", GYG_Q).replace("__CMP__", GYG_CMP))
 
 # ---- targeted tour searches under the tours box (as w140's row): our own words, no partner name; outside the box, so
 #      the row stays if the widget does not load.
 GYG_PICKS_PID = "gyg-%s-picks" % SLUG
-GYG_PICKS = [("Tokyo cherry blossom tours", "tokyo cherry blossom"),   # checked 5 Dec 2026: Tokyo cherry blossom walks with a boat ride
-             ("Kyoto cherry blossom tours", "kyoto cherry blossom")]   # checked 5 Dec 2026: Kyoto cherry blossom tours
-GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:4px 0 24px;font-family:\'DM Sans\',sans-serif;">'
-                 '<strong style="color:#0f0f23;">Popular searches</strong> (partner link): %s</p>') % (
+GYG_PICKS = [("All cherry blossom tours", GYG_Q),   # the box's own search, moved here 9 Dec 2026 (one links row, not two)
+             ("Tokyo", "tokyo cherry blossom"),   # checked 5 Dec 2026: Tokyo cherry blossom walks with a boat ride
+             ("Kyoto", "kyoto cherry blossom")]   # checked 5 Dec 2026: Kyoto cherry blossom tours
+GYG_PICKS_ROW = ('<p class="ps-gyg-s ps-gyg-picks" data-ps-placement="%s" style="margin:-6px 0 24px;font-family:\'DM Sans\',sans-serif;">'
+                 '<strong style="color:#0f0f23;">More tours</strong> (partner links): %s</p>') % (
     GYG_PICKS_PID, " &middot; ".join(
         '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="color:#0a8f78;font-weight:700;">%s</a>' % (
-            html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-%s-%d" % (quote(q), GYG_PARTNER, SLUG, n)), lab)
-        for n, (lab, q) in enumerate(GYG_PICKS, 1)))
+            html.escape("https://www.getyourguide.com/s/?q=%s&partner_id=%s&cmp=ps-%s%s" % (quote(q), GYG_PARTNER, SLUG, '-%d' % n if n else '')), lab)
+        for n, (lab, q) in enumerate(GYG_PICKS)))
 
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
                'This article contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. '
