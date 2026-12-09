@@ -149,6 +149,25 @@ COUNTRIES = {
         "cities": "city-guides",
         "packing": "seasonal-packing",
     },
+    # the Italy 7-day itinerary in Italy's look (owner, 9 Dec 2026: "check for this also"), like the Spain one
+    "italy-7-day-itinerary-mid-range": {
+        "code": "it", "name": "Italy in 7 days", "region": "Europe",
+        "places": "Rome · Florence · Venice",
+        "scene": "florence-dusk", "tile": ITALY_TILE,
+        "c1": "b4533a", "c1dark": "7d3624", "c2": "5f7f3f", "c3": "d9a05b", "tint": "faf0e6",
+        "hero": ("1d2340", "4b3a6b", "9b5f7f"),
+        "quick": [
+            ("&#128506;", "The route", "Rome, Florence, Venice by high-speed train; no car needed",
+             "the-route-rome-florence", "connects Rome, Florence, and Venice by high-speed train &mdash; no car rental needed"),
+            ("&#128646;", "By fast train", "Rome to Florence 1.5 hours, Florence to Venice 2 hours",
+             "the-route-rome-florence", "Rome &rarr; Florence is 1.5 hours"),
+            ("&#127963;", "The Pantheon", "Free, but you need a reservation",
+             "day-1-rome-ancient", "The Pantheon (free, but reservation required)"),
+            ("&#127800;", "Best months", "Late April to mid-May, mid-September to October",
+             "best-time-to-visit", "Late April to mid-May and mid-September to October"),
+        ],
+        "cities": None,
+    },
     "france-travel-packing-guide": {
         "code": "fr", "name": "France", "region": "Europe",
         "places": "Paris · Nice · Provence · Lyon · Marseille · Alsace · the Loire",
