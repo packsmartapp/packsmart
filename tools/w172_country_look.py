@@ -30,6 +30,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hero_scene
 import tile_icons
+import country_backdrops
 
 ROOT = os.getcwd()
 BLOG = os.path.join(ROOT, "public", "blog")
@@ -155,7 +156,7 @@ def css(c):
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
-            + '@media (min-width:1500px){' + k + ' .content{max-width:1320px!important}.ps-cband-in{max-width:1320px}}'
+            + '@media (min-width:1500px){' + k + ' .content{max-width:1320px!important}.ps-cband .ps-cband-in{max-width:1320px}}'
             # the band
             + '.ps-cband{background:#fff;border-bottom:1px solid #e6ebf3}'
             '.ps-cband-strip{height:22px;background-image:' + tile + ';background-size:22px 22px}'
@@ -269,6 +270,7 @@ for slug, c in COUNTRIES.items():
     s = re.sub(r'<!-- ps-country:scene -->.*?<!-- /ps-country:scene -->', "", s, flags=re.S)
     s = re.sub(r'<!-- ps-country:band -->.*?<!-- /ps-country:band -->\n?', "", s, flags=re.S)
     s = re.sub(r'<style id="ps-country-css">.*?</style>\n?', "", s, flags=re.S)
+    s = re.sub(r'<!-- ps-country:bg -->.*?<!-- /ps-country:bg -->\n?', "", s, flags=re.S)
     # hero: drop the stock photo, add the drawn scene
     m = re.search(r'<div class="hero-blog[^"]*"[^>]*>', s)
     if not m:
@@ -288,10 +290,14 @@ for slug, c in COUNTRIES.items():
         else:
             new = '<body class="%s"%s>' % (cls, body.group(1))
         s = s[:body.start()] + new + s[body.end():]
+    bd = country_backdrops.backdrop(c["code"])
+    if bd:
+        body = re.search(r'<body[^>]*>', s)
+        s = s[:body.end()] + '\n<!-- ps-country:bg -->' + bd[1] + '<!-- /ps-country:bg -->' + s[body.end():]
     s, n = cities(s, c)
     s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
-    s = s.replace("</head>", css(c) + "</head>")
+    s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + "</style>") + "</head>")
     if s != orig:
         changed[path] = (s, n)
 
