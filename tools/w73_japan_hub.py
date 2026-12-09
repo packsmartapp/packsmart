@@ -317,11 +317,12 @@ ASK = """<!-- ask-japan-slot -->
 <button type="submit" id="askBtn">Ask &#10148;</button>
 </form>
 <div class="jp-ask-try" role="group" aria-label="Example questions">
+<button type="button" data-q="Help me plan a trip to Japan">🗺️ Help me plan my trip</button>
+<button type="button" data-q="Would a guided tour of Japan be easier?">🧑‍🤝‍🧑 Guided tour or on my own?</button>
 <button type="button" data-q="How do I get from Ueno to Narita Airport?">✈️ Ueno to Narita Airport</button>
 <button type="button" data-q="How long is the Shinkansen from Tokyo to Osaka?">🚄 Tokyo to Osaka by Shinkansen</button>
 <button type="button" data-q="How do I top up a Suica card?">💳 Top up a Suica card</button>
 <button type="button" data-q="How do I get from New Chitose Airport to Sapporo?">✈️ New Chitose to Sapporo</button>
-<button type="button" data-q="Is there a ski bus from New Chitose Airport to Niseko?">⛷️ Ski bus to Niseko</button>
 <button type="button" lang="es" data-q="¿Cómo llego del aeropuerto de Narita a Tokio?">🌐 En español: Narita a Tokio</button>
 </div>
 <p class="jp-ask-lang">🌐 <b>Ask in your own language</b>: <span lang="hi">हिन्दी</span>, <span lang="es">Español</span>, <span lang="fr">Français</span>, <span lang="de">Deutsch</span>… Packy answers in it.</p>

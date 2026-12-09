@@ -22,7 +22,7 @@
       hello: 'Konnichiwa! 👋 I’m Packy, your Japan travel buddy. Ask me about getting around: trains, airports, money, luggage and more. My answers come from official sources like JR, the airports and JNTO. You can ask in your own language too: हिन्दी, Español, Français…',
       hellos: { sakura: 'Konnichiwa! 👋 I’m Packy, your Japan travel buddy. Ask me about the cherry blossoms: when they bloom, the best spots in Tokyo, Kyoto and Osaka, night light-ups, day trips and hanami manners. My answers come from official sources like the Japan Meteorological Agency, JNTO and the parks themselves. You can ask in your own language too: Filipino, Bahasa Indonesia, Español…' },
       starters: {
-        '': ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Can I use the JR Pass on the Nozomi?'],
+        '': ['Help me plan a trip to Japan', 'How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?'],
         sapporo: ['How do I get from Sapporo Station to New Chitose Airport?', 'Where are the ATMs at Sapporo Station?', 'How do I get to Otaru from Sapporo?'],
         'new-chitose': ['How do I get from New Chitose Airport to Sapporo?', 'Is there a ski bus from the airport to Niseko?', 'What time is the last train to Sapporo?'],
         ueno: ['How do I get from Ueno to Narita Airport?', 'Where are the ATMs at Ueno Station?', 'How do I get to Ueno Park from the station?'],
@@ -33,9 +33,10 @@
         narita: ['How do I get from Narita Airport to Tokyo Station?', 'Skyliner or Narita Express: which is faster?', 'Is the Skyliner covered by the JR Pass?'],
         haneda: ['How do I get from Haneda to Shinjuku?', 'Monorail or Keikyu from Haneda: which should I take?', 'How do I get from Haneda to Tokyo Station?'],
         kansai: ['How do I get from Kansai Airport to Kyoto?', 'Haruka or Nankai to Osaka: which should I take?', 'Do I need cash in Japan?'],
-        japan: ['How long is the Shinkansen from Tokyo to Osaka?', 'How do I top up a Suica card?', 'Do I need cash in Japan?'],
-        itinerary: ['Plan 7 days in Tokyo and Kyoto for me', 'How long is the Shinkansen from Tokyo to Kyoto?', 'Is the Japan Rail Pass worth it?'],
-        guide: ['What should I pack for Japan in winter?', 'Do I need a visa for Japan?', 'What plug do I need in Japan?'],
+        // 9 Dec 2026 (owner): the general pages open a conversation (the trip intake, and guided tours, D80), then one utility question
+        japan: ['Help me plan a trip to Japan', 'Would a guided tour of Japan be easier?', 'Do I need cash in Japan?'],
+        itinerary: ['Plan 7 days in Tokyo and Kyoto for me', 'Would a guided tour be easier than planning it myself?', 'Is the Japan Rail Pass worth it?'],
+        guide: ['Help me plan a trip to Japan', 'What should I pack for Japan in winter?', 'Do I need a visa for Japan?'],
         india: ['Do Indian passport holders need a visa for Japan?', 'Can I use my card in Japan?', 'नरीता एयरपोर्ट से टोक्यो कैसे जाएँ?'],   // a Hindi starter shows readers they can ask in Hindi (6 Dec 2026)
         'kyoto-city': ['How do I get to Fushimi Inari?', 'How do I get around Kyoto by bus?', 'How do I get from Kyoto to Osaka?'],
         miyajima: ['How do I get from Hiroshima to Miyajima?', 'Is the Miyajima ferry covered by the JR Pass?', 'When can I walk to the floating torii?'],
@@ -195,6 +196,8 @@
   }
   function icon(q) {
     var s = q.toLowerCase();
+    if (/guided tour|package tour/.test(s)) return '🧑‍🤝‍🧑';
+    if (/plan|itinerar|route/.test(s)) return '🗺️';
     if (/ski|snow|niseko/.test(s)) return '⛷️';
     if (/atm|cash|money|yen|card|pay/.test(s) && !/suica|pasmo|ic card/.test(s)) return '💴';
     if (/suica|pasmo|icoca|ic card|top up/.test(s)) return '💳';
