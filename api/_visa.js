@@ -281,7 +281,7 @@ function routeFor(res) {
     ? `Residents of India (Indian and foreign nationals) apply through the accredited agency, VFS Global's Japan visa centres, as before, and may receive the visa in electronic form (eVISA, single entry, tourism, up to 90 days) instead of a sticker; they do not apply on the JAPAN eVISA website themselves (${SRC_EVISA}; VFS Global; Embassy of Japan in India).`
     : `Residents of ${where} can get the JAPAN eVISA, but apply through an accredited agency, not on the eVISA website themselves; the Japanese embassy or consulate for their area names it (${SRC_EVISA}).`;
   if (EVISA_OWN[res]) return `The JAPAN eVISA is open, through an accredited agency, only to ${EVISA_OWN[res]} (${SRC_EVISA}); otherwise apply at the Japanese embassy or consulate for their area.`;
-  return `${where} is not on MOFA's JAPAN eVISA list, so residents there apply at the Japanese embassy or consulate that covers where they live (${SRC_EVISA}).`;
+  return `${where.charAt(0).toUpperCase() + where.slice(1)} is not on MOFA's JAPAN eVISA list, so residents there apply at the Japanese embassy or consulate that covers where they live (${SRC_EVISA}).`;
 }
 
 // The note Packy puts first for a visa question; '' when the question is not about visas
@@ -354,8 +354,12 @@ export function visaAnswer(text, force) {
 // residence, in the same words as visaAnswer; the page gets this data from tools/w162_visa_check.py, the email calls it.
 export const PASSPORTS = [...EXEMPT.map(e => [e[0], e[1]]), ...Object.entries(OTHER).map(([k, v]) => [k, v.replace(/^the /, '')])]
   .sort((a, b) => a[1].localeCompare(b[1]));
-export const RESIDENCES = [['india', 'India'], ...[...EVISA_ONLINE, ...EVISA_AGENCY.filter(k => k !== 'india'), ...Object.keys(EVISA_OWN)]
-  .map(k => [k, (NAME_OF[k] || k).replace(/^the /, '')]).sort((a, b) => a[1].localeCompare(b[1])), ['other', 'Another country']];
+// 9 Dec 2026 (owner: "if I live in Bangladesh, I have nothing to select"): every country, like the passport list; the
+// eVISA countries get their own route, the rest the embassy route; 'other' stays last for old links and emails
+const EVISA_RES = new Set(['india', ...EVISA_ONLINE, ...EVISA_AGENCY, ...Object.keys(EVISA_OWN)]);
+export const RESIDENCES = [...[...new Set([...PASSPORTS.map(p => p[0]), ...EVISA_RES])]
+  .map(k => [k, (PASSPORTS.find(p => p[0] === k) || [k, (NAME_OF[k] || k)])[1].replace(/^the /, '')]).sort((a, b) => a[1].localeCompare(b[1])), ['other', 'Another country']];
+export const hasOwnRoute = k => EVISA_RES.has(k);
 export function routeYou(res) {
   if (res === 'other') return 'Apply at the Japanese embassy or consulate that covers the country you live in.';
   return routeFor(res).replace(/\bthey do not\b/g, 'you do not').replace(/\bthemselves\b/g, 'yourself').replace(/\btheir\b/g, 'your')

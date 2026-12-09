@@ -101,7 +101,7 @@ for (const [k] of V.PASSPORTS) for (const [r] of V.RESIDENCES) {
   const v = V.verdictFor(k, r);
   if (!v || (!v.exempt && !/[a-z]\.$/.test(v.route)) || /\(Ministry|\.\.|\bthey\b|\btheir\b/.test(v.route)) { bad('verdictFor ' + k + ' / ' + r + ': ' + JSON.stringify(v && v.route)); break; }
 }
-if (V.PASSPORTS.length < 195 || V.RESIDENCES.length !== 21) bad('PASSPORTS or RESIDENCES changed size');
+if (V.PASSPORTS.length < 195 || V.RESIDENCES.length < V.PASSPORTS.length) bad('PASSPORTS or RESIDENCES changed size');
 for (const q of NOTVISA) { if (V.isVisaQ(q)) bad('card question read as a visa question: ' + q); else ok++; }
 // 5. other languages (6 Dec 2026, B114): which messages Packy translates first, then Packy's flow with the AI stubbed
 //    (the stub returns the translation a person would give; the verdict must come from api/_visa.js, the language passed on)

@@ -40,7 +40,7 @@ def die(msg):
 # the data, from api/_visa.js (one source for Packy, the page and the email)
 js = ("import('" + ROOT + "/api/_visa.js').then(V => console.log(JSON.stringify({"
       "pass: V.PASSPORTS, res: V.RESIDENCES, ex: Object.fromEntries(V.EXEMPT.map(e => [e[0], [e[2], e[3]]])),"
-      "route: Object.fromEntries(V.RESIDENCES.map(r => [r[0], V.routeYou(r[0])])), col: V.verdictFor('colombia', 'other').note, idn: V.JAVES_ID,"
+      "route: Object.fromEntries(V.RESIDENCES.filter(r => r[0] === 'other' || V.hasOwnRoute(r[0])).map(r => [r[0], V.routeYou(r[0])])), rgen: V.routeYou('__x__'), col: V.verdictFor('colombia', 'other').note, idn: V.JAVES_ID,"
       "src: V.verdictFor('usa', '').src })))")
 try:
     D = json.loads(subprocess.check_output(["node", "-e", js], text=True))
@@ -136,7 +136,7 @@ def block(where):
             ' data-ps-placement="visa-next-%s"' % k if p else "", icon, what, why, link,
             ' target="_blank" rel="nofollow noopener sponsored"' if p else "", btn, " <em>(partner link)</em>" if p else "")
         for k, icon, what, why, btn, link, p in NEXT)
-    data = json.dumps({"ex": D["ex"], "names": dict(D["pass"]), "resn": dict(D["res"]), "route": D["route"], "col": D["col"], "idn": D["idn"],
+    data = json.dumps({"ex": D["ex"], "names": dict(D["pass"]), "resn": dict(D["res"]), "route": D["route"], "rgen": D["rgen"], "col": D["col"], "idn": D["idn"],
                        "src": D["src"], "india": india}, ensure_ascii=False).replace("</", "<\\/")
     guide = "#visa" if india else "/blog/japan-travel-packing-guide-from-india?src=visa_check#visa"
     return START + "\n" + CSS + """
@@ -151,7 +151,6 @@ def block(where):
      <label for="vzNat">Your passport<select id="vzNat"><option value="">Choose&hellip;</option>""" + opts(D["pass"], nat0) + """</select></label>
      <label for="vzRes">You live in<select id="vzRes"><option value="">Choose&hellip;</option>""" + opts(D["res"], res0) + """</select></label>
     </div>
-    <p class="vz-hint">Not listed where you live? Choose &ldquo;Another country&rdquo;: the answer is the same for all of them.</p>
     <button type="button" class="vz-go" id="vzGo">Check my visa</button>
    </form>
   </div>
@@ -209,7 +208,7 @@ function show(fromUser){
     v.className='vz-verdict no';v.textContent='\\u26A0\\uFE0F You need a visa before you travel';
     body='<p>'+esc(the(name).replace(/^t/,'T'))+' is not on Japan\\u2019s list of 74 visa-exempt countries and regions, so with a passport from '+esc(the(name))+' you need a visa even for tourism. It can\\u2019t be obtained on arrival.</p>';
     if(n==='colombia')body+='<p>'+esc(D.col)+'</p>';
-    body+='<div class="vz-how"><strong>How to apply, living in '+esc(the(D.resn[r]))+':</strong> '+esc(D.route[r])+'</div>';
+    body+='<div class="vz-how"><strong>How to apply'+(r==='other'?'':', living in '+esc(the(D.resn[r])))+':</strong> '+esc(D.route[r]||D.rgen.replace('__x__',the(D.resn[r])).replace(/^t/,'T'))+'</div>';
   }
   $('vzBody').innerHTML=body;$('vzIndia').hidden=!(!e&&r==='india');$('vzSrc').textContent='Source: '+D.src+'.';
   out.hidden=false;$('vzNx').hidden=false;$('vzWait').hidden=true;$('vzMsg').textContent='';
