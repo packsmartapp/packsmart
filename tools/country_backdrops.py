@@ -1055,3 +1055,109 @@ def _ch_phone():
 
 BACKDROPS.update({"ch": _switzerland})
 PHONES.update({"ch": _ch_phone})
+
+
+# ---------- Thailand: jasmine-and-marigold garlands, frangipani branches, a lotus band, a warm teak-gold wall ----------
+def _th_malai(x, y, i, sway=True, s=1.0):
+    """A hanging flower garland (malai): a strand of jasmine buds, a marigold ball, a red rose and a tassel."""
+    g = "<path d='M0 0 V30' stroke='#d8cdb5' stroke-width='1'/>"
+    g += "".join("<ellipse cx='%.1f' cy='%d' rx='2.6' ry='3.2' fill='#fffdf4' stroke='#d8cdb5' stroke-width='.6'/>" % ((k % 2) * 1.6 - .8, 4 + k * 5) for k in range(6))
+    g += "<circle cx='0' cy='38' r='7' fill='#f39c12'/><circle cx='0' cy='38' r='4.4' fill='#f5b041'/>"
+    g += "".join("<circle cx='%.1f' cy='%.1f' r='1.3' fill='#d68910'/>" % (dx, 38 + dy) for dx, dy in ((-4, -3), (3, -4), (4, 2), (-3, 4), (0, 0)))
+    g += ("<circle cx='0' cy='49' r='4.2' fill='%s'/><path d='M-3 53 L-4 64 M0 53 V66 M3 53 L4 64' stroke='#d4a017' stroke-width='1.2'/>"
+          % ("#c0392b", "#8e44ad", "#c0392b")[i % 3])
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.2, body)
+
+
+def _th_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#b8913f").replace("stroke-width='1.6'", "stroke-width='2.2'")]
+    n = int(w / 12)
+    for k in range(n):
+        x, y = at((k + .5) / n)
+        out.append("<circle cx='%.1f' cy='%.1f' r='2.6' fill='%s'/>" % (x, y, ("#f39c12", "#fffdf4", "#f5b041")[k % 3]))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_th_malai(x, y + 2, i, sway, s))
+    return "".join(out)
+
+
+def _th_flower(x, y, s=1.0, rot=0):
+    """A frangipani flower: five white petals with a yellow heart."""
+    pet = "".join("<path d='M0 0 C-3 -5 -1 -12 4 -13 C8 -10 6 -4 0 0Z' transform='rotate(%d)'/>" % a for a in range(0, 360, 72))
+    return ("<g transform='translate(%.1f %.1f) rotate(%d) scale(%.2f)'><g fill='#fffaf0' stroke='#e8dcc0' stroke-width='.7'>%s</g>"
+            "<circle r='3.6' fill='#f5c542'/></g>" % (x, y, rot, s, pet))
+
+
+def _th_branch():
+    """A frangipani branch reaching in and down: thick grey stems, long leaves, flower clusters (viewBox 260 x 520)."""
+    import random
+    rnd = random.Random(29)
+    out = ["<path d='M0 30 C60 34 110 70 120 140 C128 200 110 260 126 330 C136 380 128 440 116 510' fill='none' stroke='#8a7a6a' stroke-width='8' stroke-linecap='round'/>",
+           "<path d='M120 140 C160 150 190 180 200 220 M124 300 C164 310 190 340 196 380' fill='none' stroke='#8a7a6a' stroke-width='5' stroke-linecap='round'/>"]
+    for x, y, a in ((70, 46, 30), (60, 40, -40), (130, 120, 10), (114, 160, 150), (196, 212, 40), (210, 230, 110), (122, 260, 160),
+                    (136, 320, 20), (190, 370, 50), (200, 386, 120), (120, 420, 170), (128, 470, 20), (112, 500, 150)):
+        out.append("<path d='M0 0 C10 -6 40 -6 56 0 C40 6 10 6 0 0Z' fill='%s' transform='translate(%d %d) rotate(%d)'/>"
+                   "<path d='M0 0 H54' stroke='#4f7a3a' stroke-width='.8' transform='translate(%d %d) rotate(%d)'/>"
+                   % (rnd.choice(("#3f7a48", "#4f8a4a", "#2f6a3a")), x, y, a, x, y, a))
+    for cx, cy in ((96, 60), (190, 200), (140, 300), (196, 360), (120, 452)):
+        for k in range(5):
+            out.append(_th_flower(cx + rnd.randint(-16, 16), cy + rnd.randint(-12, 12), rnd.uniform(.8, 1.05), rnd.randint(0, 72)))
+    return "".join(out)
+
+
+def _th_lotus():
+    """A row of lotus flowers on water, one 96 x 60 repeat."""
+    return (W + " width='96' height='60' viewBox='0 0 96 60'>"
+            "<rect y='44' width='96' height='16' fill='#2f7f8a' opacity='.55'/>"
+            "<ellipse cx='20' cy='46' rx='16' ry='4' fill='#3f7a48'/><ellipse cx='74' cy='48' rx='14' ry='3.6' fill='#4f8a4a'/>"
+            "<g transform='translate(48 44)'><path d='M0 0 C-4 -10 -2 -24 0 -30 C2 -24 4 -10 0 0Z' fill='#f3a6c8'/>"
+            "<path d='M0 0 C-10 -6 -14 -18 -12 -24 C-6 -18 -2 -10 0 0Z M0 0 C10 -6 14 -18 12 -24 C6 -18 2 -10 0 0Z' fill='#e88ab4'/>"
+            "<path d='M0 0 C-14 -2 -20 -10 -22 -14 C-14 -12 -6 -8 0 0Z M0 0 C14 -2 20 -10 22 -14 C14 -12 6 -8 0 0Z' fill='#f7bfd8'/></g></svg>")
+
+
+def _th_wall():
+    dots = "".join("<path d='M%d %d l10 -10 l10 10 l-10 10z' fill='none' stroke='#d9b86a' stroke-width='1' opacity='.35'/>" % (x, y)
+                   for x in range(0, 420, 60) for y in range(30, 420, 60))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='11'/>"
+            "<feColorMatrix values='0 0 0 0 .78  0 0 0 0 .58  0 0 0 0 .34  0 0 0 .9 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.36'/>" + dots + "</svg>")
+
+
+def _th_petal(rot):
+    return _th_flower(0, 0, .72, rot)
+
+
+def _thailand():
+    css = (_frame_css("th", "#f7ead6", _uri(_th_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-lotus{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_th_lotus()) + ";background-size:96px 60px}"
+           ".ps-cbg-lotus.l{left:0}.ps-cbg-lotus.r{right:0}"
+           ".ps-sw{animation:psSwayT 4.8s ease-in-out infinite}"
+           "@keyframes psSwayT{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _th_string(320, 56, (0.12, 0.31, 0.5, 0.69, 0.88))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _th_branch()) + v % ("r", _th_branch())
+            + '<div class="ps-cbg-lotus l"></div><div class="ps-cbg-lotus r"></div>' + _falling(_th_petal, 83, 12) + '</div>')
+    return css, html
+
+
+def _th_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _th_string(560, 28, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93), s=.85))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _th_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.72) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayTp 4.8s ease-in-out infinite}"
+            "@keyframes psSwayTp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("th", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"th": _thailand})
+PHONES.update({"th": _th_phone})

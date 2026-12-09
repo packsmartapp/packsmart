@@ -96,6 +96,14 @@ SWISS_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' vi
               "<circle cx='22' cy='22' r='3.4' fill='%23C2C}'/>"
               "</svg>")
 
+THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+             "<rect width='44' height='44' fill='%23fbf3e6'/>"
+             "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
+             "<path d='M22 26 C14 24 9 18 8 12 C14 14 19 18 22 26Z M22 26 C30 24 35 18 36 12 C30 14 25 18 22 26Z' fill='%23C1C}' opacity='.75'/>"
+             "<path d='M8 32 H36 M12 36 H32' stroke='%23C2C}' stroke-width='2.2' stroke-linecap='round'/>"
+             "<circle cx='4' cy='4' r='2' fill='%23C2C}'/><circle cx='40' cy='4' r='2' fill='%23C2C}'/><circle cx='4' cy='40' r='2' fill='%23C2C}'/><circle cx='40' cy='40' r='2' fill='%23C2C}'/>"
+             "</svg>")
+
 COUNTRIES = {
     "portugal-travel-packing-guide": {
         "code": "pt",
@@ -294,6 +302,26 @@ COUNTRIES = {
         ],
         "cities": "city-guides",
         "packing": "seasonal-packing",
+    },
+    # the Thailand 7-day itinerary (9 Dec 2026, owner: "do the Thailand itinerary"): a temple, a river and karst islands
+    "thailand-7-day-itinerary-mid-range": {
+        "code": "th", "name": "Thailand in 7 days", "region": "Asia",
+        "places": "Bangkok · Chiang Mai · Krabi and the islands",
+        "scene": "thai-temple", "tile": THAI_TILE,
+        "c1": "a3242c", "c1dark": "6e1820", "c2": "d4a017", "c3": "1f7a6a", "tint": "fbf0ec",
+        "hero": ("1d1838", "3a2a5e", "8a4a7a"),
+        "quick": [
+            ("&#128506;", "The route", "Bangkok 2 days, Chiang Mai 2, the islands 3", "itinerary",
+             "the chaotic, food-obsessed capital (2 days), the cultural heartland of the north (2 days), and the tropical island coast (3 days)"),
+            ("&#9992;&#65039;", "Between cities", "Book domestic flights 3-4 weeks ahead", "itinerary",
+             "3&ndash;4 weeks ahead for the best prices"),
+            ("&#127983;", "The Grand Palace", "Start at 8:30 am, before the heat and the crowds", "day-1",
+             "Start early (8:30 AM) at the Grand Palace"),
+            ("&#9728;&#65039;", "Best months", "November to February: the cool, dry season", "best-time",
+             "Cool Season (Nov&ndash;Feb)"),
+        ],
+        "cities": None,
+        "hero_pad": 200,
     },
 }
 

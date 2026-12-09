@@ -72,7 +72,9 @@ telephone box and a lamp on the embankment, no people and no lettering, kind "lo
 houses and blue domes on a cliff above the sea at sunset, a windmill, a bell tower, a sailing boat, bougainvillea on a
 wall in front, no people, kind "santorini-sunset"). The Switzerland guide (w172, 9 Dec 2026: an Alpine valley village
 at dusk under a lone pyramid peak, chalets with geranium balconies, a white church, a red train on a stone viaduct, no
-people, kind "alpine-village").
+people, kind "alpine-village"). The Thailand 7-day itinerary (w172, 9 Dec 2026: a Thai temple hall with stacked red
+and gold roofs, a white spire, palms, a longtail boat on the river and limestone karst islands in the sea at dusk, no
+people, kind "thai-temple").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2518,10 +2520,59 @@ def _alpine_village():
     return out + rng + peak + hills + firs + chal + church + via + train + ground
 
 
+def _thai_temple():
+    # Thailand 7-day itinerary (w172, 9 Dec 2026, B141): the trip's route in one dusk view. A Thai temple hall with
+    # stacked red-and-gold roofs and curling finials, a tall white-and-gold spire behind, palms, a river with a longtail
+    # boat, and limestone karst islands rising from the sea on the right. Drawn, not a copy of any photo or temple; no
+    # people, no lettering.
+    import random
+    rnd = random.Random(1782)
+    out = _sky("psTh", "#3a2a5e", "#8a4a7a", "#f09060", "#ffd27a", 700, 92)
+    sea = ('<rect x="-600" y="132" width="2400" height="90" fill="#2f6f8a"/>'
+           + "".join('<rect x="%d" y="%d" width="%d" height="1.5" fill="#ffd27a" opacity=".7"/>' % (700 - l // 2, y, l) for y, l in ((136, 60), (144, 40), (152, 26), (160, 14))))
+    karst = ""
+    for kx, kh, kw in ((780, 70, 44), (840, 96, 52), (900, 60, 34), (960, 84, 46), (1060, 64, 40), (-300, 60, 40), (-220, 80, 46)):
+        karst += ('<path d="M%d 136 C%d %d %d %d %d %d C%d %d %d %d %d 136Z" fill="#3f5a5a"/>'
+                  % (kx - kw, kx - kw, 136 - kh * .7, kx - kw * .4, 136 - kh, kx, 136 - kh, kx + kw * .5, 136 - kh, kx + kw, 136 - kh * .6, kx + kw))
+        karst += '<path d="M%d %d q8 10 4 24 M%d %d q-6 12 -2 22" stroke="#2f4646" stroke-width="2" fill="none"/>' % (kx - kw * .3, 136 - kh * .8, kx + kw * .3, 136 - kh * .7)
+        karst += "".join('<circle cx="%d" cy="%d" r="4" fill="#4f7a5a"/>' % (kx + rnd.randint(-kw // 2, kw // 2), 136 - kh + rnd.randint(2, 12)) for _ in range(5))
+    # the spire (prang) behind
+    pr = ('<g transform="translate(420 132) scale(.74)">'
+          '<path d="M-40 0 L-30 -30 L-22 -30 L-16 -70 L-10 -70 L-6 -112 L0 -150 L6 -112 L10 -70 L16 -70 L22 -30 L30 -30 L40 0Z" fill="#efe6d6"/>'
+          '<g fill="#d4a017">' + "".join('<rect x="%d" y="%d" width="%d" height="3"/>' % (-w, y, 2 * w) for w, y in ((36, -10), (28, -32), (18, -54), (14, -74), (9, -96), (6, -116))) + '</g>'
+          '<path d="M0 -150 V-166" stroke="#d4a017" stroke-width="2"/><circle cx="0" cy="-168" r="2.2" fill="#ffe08a"/>'
+          '<g fill="#c9bba4">' + "".join('<path d="M%d %d l4 -8 l4 8z"/>' % (x, y) for x, y in ((-28, -30), (20, -30), (-14, -70), (6, -70))) + '</g></g>')
+    # the hall: stacked roofs
+    def roof(cx, y, w, h, col):
+        return ('<path d="M%d %d L%d %d L%d %d L%d %dZ" fill="%s"/>' % (cx - w, y, cx - w * .55, y - h, cx + w * .55, y - h, cx + w, y, col)
+                + '<path d="M%d %d L%d %d L%d %d L%d %d" fill="none" stroke="#d4a017" stroke-width="2.4"/>' % (cx - w, y, cx - w * .55, y - h, cx + w * .55, y - h, cx + w, y)
+                + '<path d="M%d %d q-8 -6 -4 -14 M%d %d q8 -6 4 -14" stroke="#d4a017" stroke-width="2.4" fill="none" stroke-linecap="round"/>' % (cx - w, y, cx + w, y))
+    hall = ('<rect x="170" y="112" width="160" height="40" fill="#f3ead8"/>'
+            + "".join('<rect x="%d" y="112" width="6" height="40" fill="#d4a017"/>' % x for x in range(176, 326, 24))
+            + "".join('<rect x="%d" y="120" width="12" height="22" rx="6" fill="#ffd27a" opacity=".85"/>' % x for x in range(186, 316, 24))
+            + roof(250, 114, 104, 22, "#a3242c") + roof(250, 94, 80, 20, "#2f6a5a") + roof(250, 76, 56, 18, "#a3242c")
+            + '<path d="M250 58 L250 30" stroke="#d4a017" stroke-width="2.4"/><path d="M244 58 L250 44 L256 58Z" fill="#d4a017"/>'
+            + '<rect x="160" y="150" width="180" height="6" fill="#e6dac2"/>')
+    palms = "".join('<path d="M%d 160 Q%d 120 %d %d" stroke="#5a4232" stroke-width="3.4" fill="none"/>'
+                    '<g fill="#2f6a3a">%s</g>' % (x, x + 6, x + 4, 160 - h, "".join('<path d="M%d %d q%d %d %d %d q%d %d %d %dz"/>' % (x + 4, 160 - h, dx, -8, dx * 2, 8, -dx, -3, -dx * 2, -6) for dx in (-11, 11, -7, 7, -3)))
+                    for x, h in ((60, 60), (110, 48), (370, 58), (560, 52), (1130, 56), (-140, 54)))
+    river = ('<path d="M-600 160 H1800 V214 H-600Z" fill="#3f7f96"/>'
+             + "".join('<rect x="%d" y="%d" width="%d" height="1.4" fill="#ffe2b0" opacity=".6"/>' % (x, y, l) for x, y, l in ((240, 168, 40), (250, 176, 24), (420, 172, 20), (660, 180, 50), (690, 190, 30))))
+    bank = '<path d="M-600 156 H560 Q600 158 620 162 H-600Z" fill="#6a7a4a"/>'
+    boat = ('<g transform="translate(610 192)"><path d="M-46 -6 Q-10 4 34 -2 Q46 -6 52 -18 L44 -10 Q30 -6 -40 -10Z" fill="#7a4a2a"/>'
+            '<path d="M52 -18 l4 -6" stroke="#7a4a2a" stroke-width="2"/>'
+            '<g stroke="#e94560" stroke-width="1.6"><path d="M50 -20 l6 -2 M50 -18 l6 1"/></g>'
+            '<path d="M-20 -10 H20 V-20 Q0 -26 -20 -20Z" fill="#2f6a5a"/>'
+            '<path d="M-44 -8 l-10 6" stroke="#5a5a5a" stroke-width="2"/></g>')
+    lanterns = "".join('<g transform="translate(%d 0)"><path d="M0 0 V10" stroke="#5a4232" stroke-width="1"/><ellipse cx="0" cy="16" rx="6" ry="7" fill="#e94560"/>'
+                       '<rect x="-3" y="22" width="6" height="2" fill="#d4a017"/></g>' % x for x in ())
+    return out + sea + karst + pr + hall + palms + bank + river + boat + lanterns
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
