@@ -10,10 +10,11 @@ the cherry blossom page and the two general Japan guides. One line in the green 
   page                                   goes before                               utm_campaign
   japan (hub)                            <p class="jp-seas"> in the Plan section   ps-hub-tours
   japan-7-day-itinerary-budget           <h2 id="full-budget">                     ps-itin7-tours
-  japan-itinerary-10-14-days             <h2 id="sources">                         ps-itin14-tours
+  japan-itinerary-10-14-days             <h2 id="jr-pass"> (after the routes)      ps-itin14-tours
   japan-cherry-blossoms-2027             <h2 id="forecast">                        ps-sakura-tours
-                                         (end of the bloom dates, where readers decide; moved up from Sources, owner, 9 Dec)
-  japan-travel-packing-guide             <h2 id="faq">                             ps-guide-tours
+                                         (end of the bloom dates, where readers decide; moved up from Sources, owner, 9 Dec;
+                                         the 10/14-day and travel guide lines moved up the same day)
+  japan-travel-packing-guide             <h2 id="cultural-etiquette"> (after cities) ps-guide-tours
   japan-travel-packing-guide-from-india  <h2 id="pre-departure">                   ps-india-tours
 
 The link is the partner's Japan tour search with our ambassador tag (the same tag as the budget planner's tours line,
@@ -36,9 +37,9 @@ LEAD = {
 PAGES = [
     ("japan.html", '<p class="jp-seas">', "ps-hub-tours", "tours-hub", "default"),
     ("blog/japan-7-day-itinerary-budget.html", '<h2 id="full-budget">', "ps-itin7-tours", "tours-itin7", "default"),
-    ("blog/japan-itinerary-10-14-days.html", '<h2 id="sources">', "ps-itin14-tours", "tours-itin14", "default"),
+    ("blog/japan-itinerary-10-14-days.html", '<h2 id="jr-pass">', "ps-itin14-tours", "tours-itin14", "default"),
     ("blog/japan-cherry-blossoms-2027.html", '<h2 id="forecast">', "ps-sakura-tours", "tours-sakura", "sakura"),
-    ("blog/japan-travel-packing-guide.html", '<h2 id="faq">', "ps-guide-tours", "tours-guide", "default"),
+    ("blog/japan-travel-packing-guide.html", '<h2 id="cultural-etiquette">', "ps-guide-tours", "tours-guide", "default"),
     ("blog/japan-travel-packing-guide-from-india.html", '<h2 id="pre-departure">', "ps-india-tours", "tours-india", "default"),
 ]
 
