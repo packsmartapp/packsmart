@@ -218,6 +218,10 @@ def css(c):
             + k + ' .content>h2{border-left:0!important;padding-left:44px!important;position:relative;color:#0f0f23}'
             + k + ' .content>h2::before{content:"";position:absolute;left:0;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:6px;background-image:' + tile + ';background-size:32px 32px;box-shadow:0 0 0 1px #d5deef}'
             + k + ' .content>ul>li::marker,' + k + ' .ps-city ul>li::marker{color:#%s}' % c["c1"]
+            # phones (owner, 9 Dec 2026: two-line headings "looking odd"): tighter lines, balanced breaks (no lone last
+            # word), the tile mark beside the first line instead of between the two
+            + '@media (max-width:600px){' + k + ' .content>h2{font-size:1.4rem!important;line-height:1.22!important;letter-spacing:-.01em;text-wrap:balance;padding-left:40px!important}'
+            + k + ' .content>h2::before{top:.05em;margin-top:0;width:28px;height:28px;background-size:28px 28px}}'
             + k + ' .content>h3{color:#%s}' % c["c1dark"]
             # season cards
             + k + ' .weather-card{background:#fff!important;border:1px solid #e6ebf3!important;border-top:5px solid #5aa469!important;border-radius:14px!important;box-shadow:0 2px 10px rgba(15,15,35,.05)}'
