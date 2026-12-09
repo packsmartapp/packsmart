@@ -138,7 +138,8 @@ FACE = "".join(re.findall(r"'([^']*)'", re.search(r"var FACE = ((?:'[^']*'\s*\+?
 
 
 def starters(topic):
-    m = re.search(r"\n\s*'?%s'?: \[(.*?)\],?\n" % re.escape(topic), PACKY)
+    # a line may end with a // comment (the India starters do, 6 Dec 2026); without this the India guide lost its box
+    m = re.search(r"\n\s*'?%s'?: \[(.*?)\],?[ \t]*(?://[^\n]*)?\n" % re.escape(topic), PACKY)
     return re.findall(r"'((?:[^'\\]|\\.)*)'", m.group(1)) if m else []
 
 
@@ -478,7 +479,11 @@ for slug, (ja, en, kind) in GUIDES.items():
         if bar < 0:
             problems.append(slug + " (no section bar)")
             continue
-        new = new[:bar + 1] + ask_box(en, tm.group(2) or tm.group(1)) + new[bar + 1:]
+        box = ask_box(en, tm.group(2) or tm.group(1))
+        if not box:   # 9 Dec 2026: an empty box used to pass silently (the from-India guide lost its Ask Packy box)
+            problems.append(slug + " (no Packy starters found for '%s' in packy.js)" % (tm.group(2) or tm.group(1)))
+            continue
+        new = new[:bar + 1] + box + new[bar + 1:]
     if 'id="jp-guide-css"' in new:
         new = re.sub(r'<style id="jp-guide-css">.*?</style>\n', lambda m: CSS, new, count=1, flags=re.S)
     else:
