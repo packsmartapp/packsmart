@@ -1588,6 +1588,6 @@ b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_fl
 if(!c)return;var tag='ads-'+c.replace(/_/g,'-');
 function fix(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="safetywing.com"],a[href*="arigatojapan.co.jp"],a[href*="/japan-budget"]');if(!a||a.dataset.psAd)return;try{var u=new URL(a.href,location.href);if(u.hostname===location.hostname&&u.pathname==='/japan-budget'){var s0=u.searchParams.get('src')||'';u.searchParams.set('src',('ads_'+c+(s0?'-'+s0:'')).slice(0,40));}else if(/safetywing\.com$/.test(u.hostname)){['campaign','utm_campaign'].forEach(function(p){var v=u.searchParams.get(p);u.searchParams.set(p,v?v+'---'+tag:'ari---'+tag);});}else{var v=u.searchParams.get('subid');u.searchParams.set('subid',v?v+'-'+tag:tag);}a.href=u.toString();a.dataset.psAd='1';}catch(x){}}
 document.addEventListener('click',fix,true);document.addEventListener('auxclick',fix,true);document.addEventListener('contextmenu',fix,true);})();</script>
-<script src="/packy.js?v=9033472a97" data-country="japan" data-topic="japan" data-starters="sakura" defer></script>
+<script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="japan" data-starters="sakura" defer></script>
 </body>
 </html>
