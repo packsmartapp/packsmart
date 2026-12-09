@@ -467,6 +467,26 @@ COUNTRIES = {
         "cities": None,
         "hero_pad": 200,
     },
+    # the Mexico guide (9 Dec 2026, owner: "do the Mexico guide"), in the itinerary's Mexico look
+    "mexico-travel-packing-guide": {
+        "code": "mx", "name": "Mexico", "region": "North America",
+        "places": "Mexico City · Oaxaca · Canc&uacute;n and the Riviera Maya · Puerto Vallarta · San Miguel de Allende",
+        "scene": "mexico-pyramid", "tile": MEX_TILE,
+        "c1": "1f5fa0", "c1dark": "143f6e", "c2": "e4337a", "c3": "f2a516", "tint": "fbf3e6",
+        "hero": ("1e1838", "3a2350", "8a3a5a"),
+        "quick": [
+            ("&#128167;", "Water", "Stick to bottled water (agua purificada)", "food-drink",
+             "Stick to bottled water (agua purificada)"),
+            ("&#127869;&#65039;", "Meal times", "Lunch (comida), 1-3 pm, is the main meal", "cultural-etiquette",
+             "Lunch (comida) is 1-3 PM, the main meal"),
+            ("&#128717;&#65039;", "Bargaining", "Expected in markets (tianguis), not in shops or restaurants", "cultural-etiquette",
+             "Expected in markets (tianguis) but not in shops or restaurants"),
+            ("&#128652;", "Between cities", "First-class buses; book 1-2 days ahead at peak times", "transportation",
+             "first-class bus companies are the backbone of Mexican transport"),
+        ],
+        "cities": "city-guides",
+        "packing": "seasonal-packing",
+    },
 }
 
 
