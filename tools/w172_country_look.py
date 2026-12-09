@@ -74,6 +74,13 @@ GERMANY_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' 
                 "<circle cx='22' cy='22' r='3.2' fill='%23C2C}'/>"
                 "</svg>")
 
+UK_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f5f1e8'/>"
+           "<path d='M22 4 C30 4 30 14 22 14 C14 14 14 4 22 4Z M22 30 C30 30 30 40 22 40 C14 40 14 30 22 30Z M4 22 C4 14 14 14 14 22 C14 30 4 30 4 22Z M30 22 C30 14 40 14 40 22 C40 30 30 30 30 22Z' fill='%23C1C}'/>"
+           "<rect x='17' y='17' width='10' height='10' transform='rotate(45 22 22)' fill='%23C2C}'/>"
+           "<path d='M0 0 H44 V44 H0Z' fill='none' stroke='%23C1C}' stroke-width='1.4'/>"
+           "</svg>")
+
 COUNTRIES = {
     "portugal-travel-packing-guide": {
         "code": "pt",
@@ -210,6 +217,26 @@ COUNTRIES = {
              "most shops closed sundays and public holidays"),
             ("&#128646;", "Berlin to Munich", "About 4 hours by ICE train", "transportation",
              "Berlin-Munich: 4 hours ICE"),
+        ],
+        "cities": "city-guides",
+        "packing": "seasonal-packing",
+    },
+    # the United Kingdom (9 Dec 2026, owner: "do UK"): London at dusk, a Victorian quatrefoil tile
+    "uk-travel-packing-guide": {
+        "code": "uk", "name": "United Kingdom", "region": "Europe",
+        "places": "London · Edinburgh · Manchester · Liverpool · Oxford · Cambridge · the Cotswolds",
+        "scene": "london-dusk", "tile": UK_TILE,
+        "c1": "1f3a6e", "c1dark": "142650", "c2": "c8102e", "c3": "c99a2e", "tint": "eef1f8",
+        "hero": ("141b3a", "22305e", "53588f"),
+        "quick": [
+            ("&#128706;", "Before you fly", "Visa-free visitors (US, Canada, Australia, EU and more) need an ETA first",
+             "visa-requirements", "they must hold an Electronic Travel Authorisation (ETA) before they travel"),
+            ("&#128176;", "Money", "Pound sterling. Tipping is optional; 10-15% for good service",
+             "cultural-etiquette", "Tipping is optional (not mandatory like in the US). 10-15% tip for good service is appreciated"),
+            ("&#128652;", "London buses", "Oyster card or contactless only; no cash", "transportation",
+             "Oyster card or contactless only (cash not accepted anymore)"),
+            ("&#128268;", "Plugs", "Type G, three rectangular pins, 230V: bring an adapter", "checklist",
+             "UK uses Type G: 3 rectangular pins, 230V/50Hz"),
         ],
         "cities": "city-guides",
         "packing": "seasonal-packing",

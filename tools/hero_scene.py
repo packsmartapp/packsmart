@@ -66,7 +66,9 @@ above a turquoise sea in the late afternoon, reef shallows, low islands on the h
 wall with hibiscus in front, no people, kind "okinawa-shisa"). Do I need a visa for Japan? (w164, 7 Dec 2026: an airport
 terminal at dusk with a lit glass front and a control tower, a plane climbing away, runway lights, and an open passport
 in front with a round red stamp, no lettering, no people, kind "passport-arrival"). The Germany guide (w172, 9 Dec 2026: a Christmas market on an old town square at
-dusk, half-timbered houses, a twin-spired church, wooden huts and a decorated fir, snow, no people, kind "xmas-market").
+dusk, half-timbered houses, a twin-spired church, wooden huts and a decorated fir, snow, no people, kind "xmas-market"). The UK guide (w172, 9 Dec 2026: London at dusk across
+the river, a Gothic clock tower, the parliament front, an observation wheel, a bridge with a red double-decker bus, a red
+telephone box and a lamp on the embankment, no people and no lettering, kind "london-dusk").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2353,10 +2355,70 @@ def _xmas_market():
     return out + ch + city + huts + tree + ground + flakes
 
 
+def _london_dusk():
+    # UK guide (w172, 9 Dec 2026, B141): London at dusk across the river. A Gothic clock tower with a lit clock face and a
+    # long Gothic parliament front with pinnacles, a big observation wheel on the right, a stone bridge with a red
+    # double-decker bus, and on the embankment in front a red telephone box and a street lamp. Drawn, not a copy of any
+    # photo; no people, no lettering.
+    import random
+    rnd = random.Random(1859)
+    out = _sky("psUk", "#22305e", "#53588f", "#d98c7a", "#f6c99a", 620, 96)
+    out += '<path d="M-600 98 Q-300 90 0 96 T600 92 T1200 96 T1800 94 V130 H-600Z" fill="#6c6a96" opacity=".7"/>'
+    # a faint far skyline
+    far = ""
+    x = -600
+    while x < 1800:
+        w = rnd.randint(18, 40)
+        far += '<rect x="%d" y="%d" width="%d" height="40" fill="#5d5c88" opacity=".8"/>' % (x, 104 - rnd.randint(4, 26), w)
+        x += w + rnd.randint(0, 6)
+    # the wheel
+    import math
+    wheel = '<g transform="translate(790 66)" fill="none" stroke="#e7e2f0" stroke-width="1.2" opacity=".9"><circle r="58" stroke-width="2.6"/><circle r="6"/>'
+    wheel += "".join('<path d="M0 0 L%.1f %.1f"/>' % (58 * math.cos(a), 58 * math.sin(a)) for a in [k * math.pi / 12 for k in range(24)])
+    wheel += '</g><path d="M760 140 L790 66 L820 140" fill="none" stroke="#e7e2f0" stroke-width="2.4"/>'
+    wheel += "".join('<rect x="%.1f" y="%.1f" width="7" height="5" rx="2" fill="#ffe3a6"/>' % (790 + 61 * math.cos(a) - 3.5, 66 + 61 * math.sin(a) - 2.5) for a in [k * math.pi / 8 for k in range(16)])
+    # the parliament front and the clock tower
+    parl = '<rect x="120" y="100" width="420" height="50" fill="#c9a774"/>'
+    parl += "".join('<path d="M%d 100 v-14 l3 -7 l3 7 v14Z" fill="#b8955f"/>' % x for x in range(124, 540, 18))
+    parl += "".join('<rect x="%d" y="108" width="5" height="12" rx="2.5" fill="#ffd98f" opacity=".8"/><rect x="%d" y="126" width="5" height="12" rx="2.5" fill="#ffd98f" opacity=".55"/>' % (x, x) for x in range(130, 536, 11))
+    parl += '<rect x="440" y="40" width="34" height="110" fill="#c19c66"/><path d="M436 40 L457 4 L478 40Z" fill="#8a6a42"/>'
+    parl += ''.join('<rect x="%d" y="%d" width="5" height="12" rx="2.5" fill="#ffd98f" opacity=".7"/>' % (x, y) for x in (447, 462) for y in (56, 80, 104))
+    tower = ('<rect x="290" y="0" width="34" height="150" fill="#cfa96f"/>'
+             '<g stroke="#a8844f" stroke-width="1">' + "".join('<path d="M%d 10 V150"/>' % x for x in (298, 307, 316)) + '</g>'
+             '<rect x="284" y="-28" width="46" height="34" fill="#d8b47a"/>'
+             '<circle cx="307" cy="-11" r="13" fill="#fff4d0"/><circle cx="307" cy="-11" r="13" fill="none" stroke="#6b5030" stroke-width="2"/>'
+             '<path d="M307 -11 V-20 M307 -11 L313 -8" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/>'
+             '<circle cx="307" cy="-11" r="22" fill="#fff4d0" opacity=".15"/>'
+             '<rect x="288" y="-40" width="38" height="12" fill="#c19c66"/>'
+             '<path d="M288 -40 L307 -86 L326 -40Z" fill="#4f6a5a"/><path d="M307 -86 v-10" stroke="#c9a35a" stroke-width="2"/>'
+             + "".join('<path d="M%d -40 v-8 l2 -5 l2 5 v8Z" fill="#c19c66"/>' % x for x in (286, 322)))
+    river = ('<rect x="-600" y="150" width="2400" height="26" fill="#4d5a8a"/>'
+             + "".join('<rect x="%d" y="%d" width="%d" height="1.3" fill="%s" opacity=".75"/>' % (x, y, l, c) for x, y, l, c in (
+                 (296, 156, 24, "#ffd98f"), (300, 163, 14, "#ffd98f"), (780, 158, 30, "#ffe3a6"), (520, 160, 40, "#f6c99a"), (120, 157, 30, "#ffd98f"))))
+    bridge = ('<path d="M560 150 H1100 V156 Q1070 146 1040 158 Q990 140 940 158 Q890 140 840 158 Q790 140 740 158 Q690 140 640 158 Q600 146 560 158Z" fill="#7f9a86"/>'
+              '<path d="M560 146 H1100 V152 H560Z" fill="#5f7a68"/>'
+              + "".join('<path d="M%d 146 v-10" stroke="#2b2b2b" stroke-width="1.4"/><circle cx="%d" cy="135" r="2.2" fill="#ffd98f"/>' % (x, x) for x in range(580, 1100, 48)))
+    bus = ('<g transform="translate(690 146)"><rect x="-34" y="-34" width="68" height="32" rx="4" fill="#c8102e"/>'
+           '<path d="M-34 -18 H34" stroke="#9a0c24" stroke-width="1.4"/>'
+           + "".join('<rect x="%d" y="-31" width="9" height="9" rx="1.5" fill="#ffe3a6"/><rect x="%d" y="-15" width="9" height="8" rx="1.5" fill="#ffe3a6"/>' % (x, x) for x in range(-30, 30, 12))
+           + '<circle cx="-20" cy="0" r="4.5" fill="#2b2b2b"/><circle cx="20" cy="0" r="4.5" fill="#2b2b2b"/></g>')
+    emb = ('<path d="M-600 176 H1800 V214 H-600Z" fill="#8f8a80"/><path d="M-600 176 H1800" stroke="#b5ae9f" stroke-width="2.4"/>'
+           + "".join('<rect x="%d" y="170" width="16" height="7" fill="#7a756c"/>' % x for x in range(-600, 1800, 30)))
+    box = ('<g transform="translate(588 198)"><rect x="-13" y="-52" width="26" height="52" fill="#c8102e"/>'
+           '<path d="M-15 -52 Q0 -62 15 -52Z" fill="#c8102e"/><rect x="-11" y="-49" width="22" height="5" fill="#2b2b2b"/>'
+           '<g fill="#ffe3a6" opacity=".85">' + "".join('<rect x="%d" y="%d" width="4" height="5"/>' % (x, y) for x in (-8, -3, 2) for y in (-40, -34, -28, -22, -16)) + '</g>'
+           '<rect x="-14" y="-2" width="28" height="3" fill="#9a0c24"/></g>')
+    lamp = ('<g transform="translate(420 198)"><rect x="-1.6" y="-62" width="3.2" height="62" fill="#2b2b2b"/>'
+            '<path d="M-7 -62 h14 l-3 -10 h-8z" fill="#2b2b2b"/><rect x="-4.5" y="-70" width="9" height="7" fill="#ffd98f"/>'
+            '<circle cx="0" cy="-66" r="14" fill="#ffd98f" opacity=".18"/></g>')
+    trees = "".join('<rect x="%d" y="152" width="4" height="24" fill="#4a3a2e"/><circle cx="%d" cy="146" r="15" fill="#4d6b45"/><circle cx="%d" cy="138" r="10" fill="#5d7f50"/>' % (x - 2, x, x + 5) for x in (-80, 30, 940, 1060))
+    return out + far + wheel + parl + tower + river + bridge + bus + emb + trees + box + lamp
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

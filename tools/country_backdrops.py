@@ -733,3 +733,110 @@ def _de_phone():
 
 BACKDROPS.update({"de": _germany})
 PHONES.update({"de": _de_phone})
+
+
+# ---------- the UK: bunting across the top, pub hanging baskets on iron brackets, a red telephone box, London brick ----------
+def _uk_flag(x, y, i, sway=True, s=1.0):
+    fill, edge = (("#c8102e", "#9a0c24"), ("#fbf8f0", "#b9b2a3"), ("#1f3a6e", "#142650"))[i % 3]
+    g = "<path d='M-11 0 H11 L0 24Z' fill='%s' stroke='%s' stroke-width='1.1' stroke-linejoin='round'/>" % (fill, edge)
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .9, body)
+
+
+def _uk_bunting(w, sag, n, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#4a4540")]
+    for i in range(n):
+        x, y = at((i + .5) / n)
+        out.append(_uk_flag(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _uk_brick():
+    """London stock brick, a soft wash with faint courses (420 x 420)."""
+    courses = "".join("<path d='M0 %d H420' stroke='#cdbfa6' stroke-width='1.4'/>" % y for y in range(0, 420, 21))
+    courses += "".join("<path d='M%d %d V%d' stroke='#cdbfa6' stroke-width='1.2'/>" % ((x + (30 if (y // 21) % 2 else 0)) % 420, y, y + 21)
+                       for y in range(0, 420, 21) for x in range(0, 420, 60))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='4'/>"
+            "<feColorMatrix values='0 0 0 0 .74  0 0 0 0 .62  0 0 0 0 .44  0 0 0 .9 -.3'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.42'/>" + courses + "</svg>")
+
+
+def _uk_basket():
+    """A pub hanging basket on a wrought-iron wall bracket, trailing flowers (viewBox 260 x 300). The basket sways."""
+    import random
+    rnd = random.Random(7)
+    br = ("<g fill='none' stroke='#1f2a3d' stroke-width='5' stroke-linecap='round'>"
+          "<path d='M4 20 H190 M4 20 V70 M4 70 C60 60 120 36 170 22'/>"
+          "<path d='M40 50 c10 -16 30 -16 34 0 c2 10 -10 14 -14 6' stroke-width='3'/>"
+          "<path d='M96 34 c8 -12 24 -12 26 0' stroke-width='3'/></g>"
+          "<circle cx='190' cy='20' r='5' fill='#1f2a3d'/>")
+    flowers = ""
+    for _ in range(46):
+        fx, fy = rnd.uniform(140, 240), rnd.uniform(86, 134)
+        c = rnd.choice(("#e94560", "#c8102e", "#f3a6c8", "#8e5cc8", "#fbf8f0", "#f2c14e"))
+        flowers += "<circle cx='%.1f' cy='%.1f' r='%.1f' fill='%s'/>" % (fx, fy, rnd.uniform(3.4, 5.6), c)
+    trail = ""
+    for tx in (148, 168, 190, 212, 232):
+        ln = rnd.randint(40, 90)
+        trail += "<path d='M%d 128 q%d %d %d %d' fill='none' stroke='#3f7a48' stroke-width='2'/>" % (tx, rnd.randint(-10, 10), ln / 2, rnd.randint(-6, 6), ln)
+        trail += "".join("<circle cx='%d' cy='%d' r='3.4' fill='%s'/>" % (tx + rnd.randint(-5, 5), 128 + k, rnd.choice(("#e94560", "#8e5cc8", "#fbf8f0"))) for k in range(18, ln, 16))
+    leaves = "".join("<ellipse cx='%.1f' cy='%.1f' rx='7' ry='4' fill='%s' transform='rotate(%d %.1f %.1f)'/>"
+                     % (lx, ly, rnd.choice(("#3f7a48", "#2b5e36", "#5d8f4f")), rnd.randint(0, 180), lx, ly)
+                     for lx, ly in [(rnd.uniform(136, 244), rnd.uniform(90, 136)) for _ in range(30)])
+    basket = ("<path d='M190 20 L150 100 M190 20 L230 100 M190 20 L190 100' stroke='#3a3a3a' stroke-width='1.4'/>"
+              "<path d='M142 104 H238 Q236 140 190 144 Q144 140 142 104Z' fill='#5a4632' stroke='#3a2c1e' stroke-width='1.5'/>"
+              "<path d='M146 114 H234 M150 126 H230' stroke='#3a2c1e' stroke-width='1'/>")
+    return br + "<g class='ps-sw' style='transform-origin:190px 20px'>" + basket + leaves + flowers + trail + "</g>"
+
+
+def _uk_box():
+    """A red telephone box (viewBox 90 x 220): domed roof, panes, no lettering."""
+    panes = "".join("<rect x='%d' y='%d' width='12' height='12' fill='#fff2c8' opacity='.85'/>" % (x, y)
+                    for x in (22, 39, 56) for y in range(62, 176, 16))
+    return ("<path d='M8 30 Q45 2 82 30Z' fill='#c8102e' stroke='#8a0a1e' stroke-width='2'/>"
+            "<rect x='6' y='28' width='78' height='14' fill='#c8102e' stroke='#8a0a1e' stroke-width='2'/>"
+            "<rect x='14' y='31' width='62' height='8' fill='#2b2b2b'/>"
+            "<rect x='10' y='42' width='70' height='168' fill='#c8102e' stroke='#8a0a1e' stroke-width='2'/>"
+            "<rect x='18' y='56' width='54' height='136' fill='#a50d26'/>" + panes
+            + "<rect x='4' y='208' width='82' height='12' fill='#8a0a1e'/>"
+            "<circle cx='45' cy='16' r='5' fill='#c99a2e'/>")
+
+
+def _uk_petal(rot):
+    c = ("#e94560", "#f3a6c8", "#8e5cc8")[abs(rot) % 3]
+    return "<g transform='rotate(%d)'><path d='M0 -8 C6 -6 7 4 0 8 C-7 4 -6 -6 0 -8Z' fill='%s' opacity='.9'/></g>" % (rot, c)
+
+
+def _uk():
+    css = (_frame_css("uk", "#ece2d2", _uri(_uk_brick()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:290px;width:min(250px,calc(var(--m) - 10px));height:auto}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-box{position:absolute;bottom:0;width:min(90px,calc(var(--m) / 3));height:auto;max-height:calc(100vh - 620px)}"
+           ".ps-cbg-box.l{left:calc(var(--m) / 2 - min(45px,calc(var(--m) / 6)))}.ps-cbg-box.r{right:calc(var(--m) / 2 - min(45px,calc(var(--m) / 6)))}"
+           ".ps-sw{animation:psSwayU 5s ease-in-out infinite}"
+           "@keyframes psSwayU{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 300" width="260" height="300">%s</svg>'
+    b = '<svg class="ps-cbg-box %s" viewBox="0 0 90 220" width="90" height="220" preserveAspectRatio="xMidYMax meet">%s</svg>'
+    line = _uk_bunting(320, 66, 9)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _uk_basket()) + v % ("r", _uk_basket())
+            + b % ("l", _uk_box()) + b % ("r", _uk_box()) + _falling(_uk_petal, 53, 12) + '</div>')
+    return css, html
+
+
+def _uk_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 70' preserveAspectRatio='xMidYMin meet'>%s</svg>" % _uk_bunting(560, 30, 15, s=.9))
+    div = _uri(W + " viewBox='0 0 200 50'>" + _uk_bunting(200, 18, 5, sway=False, s=.8) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayUp 5s ease-in-out infinite}"
+            "@keyframes psSwayUp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("uk", 80, div, 150, 40, sway), band
+
+
+BACKDROPS.update({"uk": _uk})
+PHONES.update({"uk": _uk_phone})
