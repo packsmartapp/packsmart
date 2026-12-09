@@ -1,7 +1,7 @@
 {
  "_note": "Written by tools/budget_examples.mjs from the calculator itself; read by tools/w86_japan_budget.py. Do not edit by hand.",
- "data_hash": "d5fe8af9e0c1898d",
- "computed": "7 December 2026",
+ "data_hash": "5a7aa5a7cfb2187e",
+ "computed": "9 December 2026",
  "trips": [
   {
    "key": "solo7",

@@ -703,6 +703,8 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .seachips .whot b{font-family:'Fredoka','Nunito',sans-serif;font-weight:700;font-size:.98rem;text-align:center}.seachips .whot small{font-size:.7rem;color:#6b7280;font-weight:700;line-height:1.25;text-align:center}
 .seachips .whot[aria-pressed=true]{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}.seachips .whot[aria-pressed=true] b{color:#b45309}.seachips .whot[aria-pressed=true] .ico.wi{background:#fff3c4}
 .seanote{margin:8px 2px 0;font-size:.74rem;color:#6b7280;text-align:left}
+/* a package searcher (Google Ads "japan tour packages") sees the tours option on the first step, not only at Review (owner, 9 Dec 2026) */
+.pkg{display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px dashed #cbd5e1;color:var(--dark);text-decoration:none;text-align:left}.pkg:hover{border-color:#00C9A7}.pkgi{flex:none;width:40px;height:40px;padding:6px;box-sizing:border-box;border-radius:12px;background:#FFF4DE}.pkgi svg{width:100%;height:100%}.pkgt{font-size:.86rem;line-height:1.35;min-width:0}.pkgt b{display:block;font-size:.92rem}.pkgt small{color:#6b7280;font-weight:400;white-space:nowrap}
 @media(max-width:560px){.extra .chips.seachips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bar.tray .ttot .barr{display:block;font-size:.72rem;font-weight:700;color:#9aa3b8;white-space:nowrap;margin-top:1px}
 .planner .it .tags{gap:6px}
@@ -782,7 +784,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
   <section class="planner">
     <div class="mhead"><span class="memo" id="memo" aria-hidden="true"></span><h2 id="mtitle"></h2><span class="mcount" id="mcount"></span></div><p class="msub" id="msub"></p>
     <div class="filters"><div class="fchips" id="fchips"></div></div>
-    <div class="extra" data-tab="trav"><div class="prow"><p class="lab">Quick group preset</p><div class="chips" data-g="who"></div></div><div class="prow seasons"><p class="lab">When are you going?</p><div class="chips seachips" id="seas"></div><p class="seanote">Hotels cost more in busy weeks. Pick when you are going and the hotel prices follow; not sure gives the widest range.</p></div><div class="seg" id="styles" hidden></div></div>
+    <div class="extra" data-tab="trav"><div class="prow"><p class="lab">Quick group preset</p><div class="chips" data-g="who"></div></div><div class="prow seasons"><p class="lab">When are you going?</p><div class="chips seachips" id="seas"></div><p class="seanote">Hotels cost more in busy weeks. Pick when you are going and the hotel prices follow; not sure gives the widest range.</p></div><a class="pkg" id="pkg" hidden href="https://www.tourradar.com/d/japan?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador&amp;utm_campaign=budget-tours-top" target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-tours-top" data-go="tours_top"><span class="pkgi" id="pkgi" aria-hidden="true"></span><span class="pkgt"><b>Rather book one package?</b>Compare guided multi-day Japan tours <small>(partner link) ↗</small></span></a><div class="seg" id="styles" hidden></div></div>
     <div class="extra" data-tab="stays">
     <div class="fday" id="sday"></div><details class="info" id="hinfo" hidden><summary>ⓘ How we price this</summary><p class="hint" id="hhint"></p></details>
     <div class="row" id="hrooms" hidden><label>Rooms<small>most Japanese rooms sleep 2</small></label><div class="step" data-k="rm"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>2</output><button type="button" data-d="1" aria-label="More">+</button></div></div>
@@ -1089,6 +1091,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
  saveUrl();
 }
 document.getElementById('res').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;track('link',a.getAttribute('data-go'));});
+(function(){var a=document.getElementById('pkg');if(!a||!%%TOURS%%)return;a.hidden=false;setTimeout(function(){var i=(window.__ICON||{}).people;if(i)document.getElementById('pkgi').innerHTML=i;},0);a.addEventListener('click',function(){track('link','tours_top');});})();
 // the example trips under the calculator (B120): which one was opened
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ex]');if(!a)return;var h=a.getAttribute('href')||'';track('example',(h.match(/[?&]st=([a-z]+)/)||[])[1]+':'+(h.match(/[?&]ad=(\d+)/)||[])[1]+'a'+(h.match(/[?&]ch=(\d+)/)||[])[1]+'c'+(h.match(/[?&]nt=(\d+)/)||[])[1]+'n');});
 // ---- the trip in the address: Copy link, WhatsApp and the email all open this exact budget
