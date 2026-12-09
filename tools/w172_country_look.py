@@ -323,6 +323,27 @@ COUNTRIES = {
         "cities": None,
         "hero_pad": 200,
     },
+    # the Thailand guide for travellers from India (9 Dec 2026, owner: "check this too"), in the itinerary's Thailand look
+    "thailand-travel-packing-guide-from-india": {
+        "code": "th", "name": "Thailand", "region": "Asia",
+        "places": "Bangkok · Phuket · Krabi · Chiang Mai · Koh Samui",
+        "scene": "thai-temple", "tile": THAI_TILE,
+        "c1": "a3242c", "c1dark": "6e1820", "c2": "d4a017", "c3": "1f7a6a", "tint": "fbf0ec",
+        "hero": ("1d1838", "3a2a5e", "8a4a7a"),
+        "quick": [
+            ("&#128706;", "Indian passports", "Visa-free for tourism, up to 30 days since 15 September 2026", "visa",
+             "since 15 September 2026 the visa-free stay is up to 30 days"),
+            ("&#128241;", "Arrival card", "File the free Digital Arrival Card online within 3 days before you land", "visa",
+             "Submit it online within 3 days before you land"),
+            ("&#128095;", "Temples", "Shoes off before temples and homes; slip-ons help", "etiquette",
+             "Always take off shoes before entering temples, homes"),
+            ("&#128176;", "Markets", "Haggling is normal: start at 50-60% of the asking price", "etiquette",
+             "Start at 50&ndash;60% of the asking price"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+    },
 }
 
 
@@ -336,6 +357,9 @@ def css(c):
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
             # a long title (four lines on a phone) needs more room above the drawing ("hero_pad", phones only)
             + ('@media (max-width:600px){body%s .hero-blog.has-scene{padding-bottom:%dpx!important}}' % (k, c["hero_pad"]) if c.get("hero_pad") else '')
+            # a page whose headings open with an emoji and carry an underline ("h2_plain"): the tile mark stands in for the
+            # emoji (kept in the markup, hidden) and the heading drops its old underline
+            + ('body%s .content>h2{border-bottom:0!important;display:block!important;padding-bottom:0!important}.ps-h2e{display:none}' % k if c.get("h2_plain") else '')
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
             # on wide screens the white panel lines up with the /japan hub's cards (852px, 1272px from 1500px)
@@ -561,6 +585,8 @@ for slug, c in COUNTRIES.items():
     if c.get("packing"):
         s, _ = cards(s, c["packing"], "pack")
     s = swipe_hint(s)
+    if c.get("h2_plain"):
+        s = re.sub(r'(<h2 id="[^"]+"[^>]*>)((?:&#x[0-9A-Fa-f]+;)+)\s*', r'\1<span class="ps-h2e" aria-hidden="true">\2</span>', s)
     s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
     s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + (ph[0] if ph else "") + "</style>") + "</head>")
