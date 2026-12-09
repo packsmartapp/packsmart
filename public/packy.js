@@ -156,7 +156,7 @@
     '.pk-chips button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;background:#fff;color:#0f0f23;border:1.5px solid #BFEDE3;border-radius:999px;padding:7px 12px;cursor:pointer;animation:pkIn .3s ease both;transition:border-color .15s,transform .15s}' +
     '.pk-swcode{margin:6px 0 8px;padding:7px 10px;border:1.5px dashed #F49AB0;border-radius:10px;background:#fff;font-size:11.5px;line-height:1.4;color:#495057}.pk-swcode b{color:#E94560;font-family:monospace;letter-spacing:.03em}' +
     '.pk-chips .pk-mailchip{border-color:#F7B9C6;background:#FFF5F7}' +
-    '.pk-chips .pk-planchip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;color:#0f0f23;background:#FFF8DB;border:1.5px solid #F5CF5B;border-radius:14px;padding:8px 12px;animation:pkIn .35s both}.pk-chips .pk-planchip:hover{border-color:#E0A800}' +
+    '.pk-chips .pk-ico{display:inline-block;flex:none;vertical-align:-3px;color:#0a8f78}.pk-planchip .pk-ico{color:#B07D00;margin-right:0}.pk-planchip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;color:#0f0f23;background:#FFF8DB;border:1.5px solid #F5CF5B;border-radius:14px;padding:8px 12px;animation:pkIn .35s both}.pk-chips .pk-planchip:hover{border-color:#E0A800}' +
     '.pk-sent b{overflow-wrap:anywhere}.pk-other{background:none;border:0;padding:0;color:#0a8f78;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}' +
     '.pk-chips button:hover{border-color:#00C9A7;transform:translateY(-1px)}' +
     '.pk-form{display:flex;gap:8px;align-items:center;padding:10px 12px 8px;background:#fff;border-top:1px solid #E6EEF0}' +
@@ -194,22 +194,27 @@
     });
     return out + (list ? '</ul>' : '');
   }
+  // drawn line icons instead of emoji (owner, 9 Dec 2026: "the icons look very dated"); the same set as the hub's Ask box
+  var ICO = {"map": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/>", "flag": "<path d=\"M5 21V4\"/><path d=\"M5 4h12l-2.5 4L17 12H5\"/>", "plane": "<path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/>", "train": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 10h14M9 21l1.5-4M15 21l-1.5-4\"/><path d=\"M9 13.5h.01M15 13.5h.01\"/>", "card": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2\"/><path d=\"M2.5 10h19M6 15h4\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19\"/>", "cash": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 12h.01M18 12h.01\"/>", "bag": "<rect x=\"6\" y=\"7\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M9.5 7V4h5v3M10 11v5M14 11v5\"/>", "bus": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"15\" rx=\"2.5\"/><path d=\"M4 11h16M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "passport": "<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M9 17h6\"/>", "blossom": "<circle cx=\"12\" cy=\"12\" r=\"1.8\"/><path d=\"M12 10.2C10 8 10.5 4.5 12 3.5c1.5 1 2 4.5 0 6.7zM13.7 11.5c2.1-2 5.4-1.6 6.3 0-.9 1.6-4.2 2-6.3 0zM12 13.8c2 2.2 1.5 5.7 0 6.7-1.5-1-2-4.5 0-6.7zM10.3 11.5c-2.1-2-5.4-1.6-6.3 0 .9 1.6 4.2 2 6.3 0z\"/>", "snow": "<path d=\"M12 2.5v19M3.8 7.3l16.4 9.4M20.2 7.3 3.8 16.7\"/><path d=\"m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2\"/>", "spark": "<path d=\"M12 3.5 13.8 10l6.7 2-6.7 2-1.8 6.5-1.8-6.5-6.7-2 6.7-2z\"/>", "calc": "<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2\"/><path d=\"M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7\"/>"};
+  function svgIcon(k) { return '<svg class="pk-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICO[k] + '</svg>'; }
   function icon(q) {
     var s = q.toLowerCase();
-    if (/guided tour|package tour/.test(s)) return '🧑‍🤝‍🧑';
-    if (/plan|itinerar|route/.test(s)) return '🗺️';
-    if (/ski|snow|niseko/.test(s)) return '⛷️';
-    if (/atm|cash|money|yen|card|pay/.test(s) && !/suica|pasmo|ic card/.test(s)) return '💴';
-    if (/suica|pasmo|icoca|ic card|top up/.test(s)) return '💳';
-    if (/locker|luggage|bag|suitcase/.test(s)) return '🧳';
-    if (/airport|flight|narita|haneda|chitose|kix/.test(s)) return '✈️';
-    if (/bus/.test(s)) return '🚌';
-    if (/shinkansen|train|jr|rail|nozomi|line/.test(s)) return '🚄';
-    if (/exit|gate|where|which/.test(s)) return '🧭';
-    if (/visa|customs|passport|bring/.test(s)) return '🛂';
-    if (/blossom|weather|season|rain|zoo|park|festival/.test(s)) return '🌸';
-    return '✨';
+    if (/guided tour|package tour/.test(s)) return svgIcon('flag');
+    if (/plan|itinerar|route/.test(s)) return svgIcon('map');
+    if (/ski|snow|niseko/.test(s)) return svgIcon('snow');
+    if (/atm|cash|money|yen|card|pay/.test(s) && !/suica|pasmo|ic card/.test(s)) return svgIcon('cash');
+    if (/suica|pasmo|icoca|ic card|top up/.test(s)) return svgIcon('card');
+    if (/locker|luggage|bag|suitcase|pack/.test(s)) return svgIcon('bag');
+    if (/airport|flight|narita|haneda|chitose|kix/.test(s)) return svgIcon('plane');
+    if (/bus/.test(s)) return svgIcon('bus');
+    if (/shinkansen|train|jr|rail|nozomi|line/.test(s)) return svgIcon('train');
+    if (/exit|gate|where|which/.test(s)) return svgIcon('compass');
+    if (/visa|customs|passport|bring/.test(s)) return svgIcon('passport');
+    if (/blossom|weather|season|rain|zoo|park|festival/.test(s)) return svgIcon('blossom');
+    if (/[^\x00-\x7f]/.test(s) && !/[a-z]{3}/.test(s)) return svgIcon('globe');
+    return svgIcon('spark');
   }
+
   function track(status) { try { if (window.gtag) gtag('event', 'ask_' + country, { event_category: 'engagement', status: status, page_path: location.pathname }); } catch (e) {} }
   function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function save(h) { try { sessionStorage.setItem(KEY, JSON.stringify(h.slice(-10))); } catch (e) {} }
@@ -276,7 +281,7 @@
     if (fc) box.appendChild(fc);   // the follow-up questions come first; the fact is a bonus below them (owner, 26 Nov)
     // the first questions also offer the trip budget calculator (owner, 29 Nov); not on the calculator itself
     if (list === STARTERS && country === 'japan' && !/^\/japan-budget/.test(location.pathname)) {
-      var pb = el('a', 'pk-planchip', '<span aria-hidden="true">\uD83E\uDDEE</span>Japan budget planner&nbsp;→');
+      var pb = el('a', 'pk-planchip', '<span aria-hidden="true">' + svgIcon('calc') + '</span>Japan budget planner&nbsp;→');
       pb.href = '/japan-budget?src=packy_start'; pb.style.animationDelay = (list.length * 0.07) + 's';
       pb.addEventListener('click', function () { track('planner_chip'); });
       box.appendChild(pb);

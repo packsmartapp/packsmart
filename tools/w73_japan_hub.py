@@ -251,6 +251,7 @@ HUB_CSS = """<style id="jp-hub-css">
 @media (min-width:601px){.jp-ask-try{flex-wrap:wrap;overflow:visible}}
 .jp-ask-try button{flex:none;font:inherit;font-size:.82rem;font-weight:600;background:#fff;color:#0f0f23;border:1.5px solid #BFEDE3;border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer;white-space:nowrap}
 .jp-ask-try button:hover{border-color:#00C9A7}
+.jp-ask-try button{display:inline-flex;align-items:center;gap:6px}.jp-ask-try svg{flex:none;color:#0a8f78}
 .jp-ask-hint{font-size:.82rem;color:#5a6378;margin:8px 0 0}.jp-ask-hint b{color:#0a8f78}
 .jp-ask-lang{font-size:.82rem;color:#5a6378;margin:6px 0 0}.jp-ask-lang b{color:#0a8f78}
 .jp-ask-cont{font:inherit;font-size:.85rem;font-weight:700;color:#0a8f78;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
@@ -317,13 +318,13 @@ ASK = """<!-- ask-japan-slot -->
 <button type="submit" id="askBtn">Ask &#10148;</button>
 </form>
 <div class="jp-ask-try" role="group" aria-label="Example questions">
-<button type="button" data-q="Help me plan a trip to Japan">🗺️ Help me plan my trip</button>
-<button type="button" data-q="Would a guided tour of Japan be easier?">🧑‍🤝‍🧑 Guided tour or on my own?</button>
-<button type="button" data-q="How do I get from Ueno to Narita Airport?">✈️ Ueno to Narita Airport</button>
-<button type="button" data-q="How long is the Shinkansen from Tokyo to Osaka?">🚄 Tokyo to Osaka by Shinkansen</button>
-<button type="button" data-q="How do I top up a Suica card?">💳 Top up a Suica card</button>
-<button type="button" data-q="How do I get from New Chitose Airport to Sapporo?">✈️ New Chitose to Sapporo</button>
-<button type="button" lang="es" data-q="¿Cómo llego del aeropuerto de Narita a Tokio?">🌐 En español: Narita a Tokio</button>
+<button type="button" data-q="Help me plan a trip to Japan"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Help me plan my trip</button>
+<button type="button" data-q="Would a guided tour of Japan be easier?"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>Guided tour or on my own?</button>
+<button type="button" data-q="How do I get from Ueno to Narita Airport?"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Ueno to Narita Airport</button>
+<button type="button" data-q="How long is the Shinkansen from Tokyo to Osaka?"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l1.5-4M15 21l-1.5-4"/><path d="M9 13.5h.01M15 13.5h.01"/></svg>Tokyo to Osaka by Shinkansen</button>
+<button type="button" data-q="How do I top up a Suica card?"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Top up a Suica card</button>
+<button type="button" data-q="How do I get from New Chitose Airport to Sapporo?"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>New Chitose to Sapporo</button>
+<button type="button" lang="es" data-q="¿Cómo llego del aeropuerto de Narita a Tokio?"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"/></svg>En español: Narita a Tokio</button>
 </div>
 <p class="jp-ask-lang">🌐 <b>Ask in your own language</b>: <span lang="hi">हिन्दी</span>, <span lang="es">Español</span>, <span lang="fr">Français</span>, <span lang="de">Deutsch</span>… Packy answers in it.</p>
 <p class="jp-ask-hint" id="askHint">💬 <b>Opens a chat with Packy</b>: ask follow-ups, and get the whole chat by email if you like.</p>
