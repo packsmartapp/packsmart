@@ -6,6 +6,8 @@ the country's own world, the way the Japan guides show washi paper and sakura br
 
   * Portugal: a whitewashed lime wall, a column of hand-painted blue azulejo tiles down each side, and a
     string of paper sardines (the June Santo Antonio festival in Lisbon) across the top of each side.
+  * Spain: warm ochre plaster, a Seville orange branch (fruit and white azahar blossom) down each side, a
+    tiled skirting (zocalo) at the foot of each margin like an Andalusian courtyard, and blossoms drifting down.
 
 backdrop(code) returns (css, html) for a country, or None if it has none yet (it then keeps w172's plain
 pattern). Everything is drawn here as SVG: no photos, nothing to download. Phones never see it.
@@ -124,7 +126,117 @@ def _portugal():
     return css, html
 
 
-BACKDROPS = {"pt": _portugal}
+# ---------- Spain ----------
+def _es_wall():
+    """Warm ochre lime plaster: a soft uneven wash and a fine grain."""
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.01' numOctaves='3' seed='7'/>"
+            "<feColorMatrix values='0 0 0 0 .78  0 0 0 0 .55  0 0 0 0 .25  0 0 0 .9 -.3'/></filter>"
+            "<filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/>"
+            "<feColorMatrix values='0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .22  0 0 0 .14 0'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.45'/><rect width='420' height='420' filter='url(#b)'/></svg>")
+
+
+def _es_tile():
+    """A 64px Seville courtyard tile (cuerda seca style): a cobalt eight-point star with a saffron heart,
+    green corners that join into lozenges, on cream glaze."""
+    star = "M32 8 L37 22 L50 14 L42 27 L56 32 L42 37 L50 50 L37 42 L32 56 L27 42 L14 50 L22 37 L8 32 L22 27 L14 14 L27 22Z"
+    return (W + " width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' fill='#fbf1dc'/>"
+            "<path d='M0 0 H14 L0 14Z M64 0 H50 L64 14Z M0 64 H14 L0 50Z M64 64 H50 L64 50Z' fill='#3d8a5a'/>"
+            "<path d='M32 0 L38 4 L32 8 L26 4Z M32 64 L38 60 L32 56 L26 60Z M0 32 L4 26 L8 32 L4 38Z M64 32 L60 26 L56 32 L60 38Z' fill='#c0392b'/>"
+            "<path d='%s' fill='#1f4e9c' stroke='#173a75' stroke-width='1.4' stroke-linejoin='round'/>" % star
+            + "<circle cx='32' cy='32' r='9' fill='#e8a317' stroke='#173a75' stroke-width='1.4'/><circle cx='32' cy='32' r='3.4' fill='#fbf1dc'/>"
+            "<rect x='.5' y='.5' width='63' height='63' fill='none' stroke='#d9c7a2'/></svg>")
+
+
+def _es_blossom(x, y, r, rot=0):
+    pet = "".join("<ellipse cx='0' cy='%.1f' rx='%.1f' ry='%.1f' fill='#fffdf6' stroke='#d8cfb8' stroke-width='.8' transform='rotate(%d)'/>"
+                  % (-r * .62, r * .42, r * .62, a) for a in range(0, 360, 72))
+    return ("<g transform='translate(%.1f %.1f) rotate(%d)'>%s<circle r='%.1f' fill='#f2c14e'/>"
+            "<circle r='%.1f' fill='#e09a1a'/></g>" % (x, y, rot, pet, r * .3, r * .13))
+
+
+def _es_leaf(x, y, ang, L):
+    return ("<path d='M0 0 Q%.1f %.1f %.1f 0 Q%.1f %.1f 0 0Z' fill='#2f6b3a' transform='translate(%.1f %.1f) rotate(%d)'/>"
+            "<path d='M2 0 H%.1f' stroke='#5d9a5f' stroke-width='1' transform='translate(%.1f %.1f) rotate(%d)'/>"
+            % (L * .5, -L * .32, L, L * .5, L * .32, x, y, ang, L * .85, x, y, ang))
+
+
+def _es_orange(x, y, r):
+    return ("<g transform='translate(%.1f %.1f)'><path d='M0 %.1f V%.1f' stroke='#5b4a2a' stroke-width='1.6'/>"
+            "<circle r='%.1f' fill='#f08a1c' stroke='#c4620e' stroke-width='1.4'/>"
+            "<circle cx='%.1f' cy='%.1f' r='%.1f' fill='#ffc36b' opacity='.75'/>"
+            "<path d='M-3 %.1f L0 %.1f L3 %.1f' fill='none' stroke='#3f7a3f' stroke-width='1.6' stroke-linecap='round'/></g>"
+            % (x, y, -r - 9, -r, r, -r * .35, -r * .35, r * .32, -r + 1, -r - 3, -r + 1))
+
+
+def _es_branch():
+    """A Seville orange branch reaching in from the edge and hanging down (viewBox 300 x 720)."""
+    import random
+    rnd = random.Random(11)
+    main = [(0, 20), (90, 60), (150, 170), (175, 330), (160, 520), (120, 700)]
+    out = ["<path d='M0 20 C90 40 150 120 160 230 C172 360 182 470 150 600 C140 650 128 690 120 710' fill='none' stroke='#6b5232' stroke-width='9' stroke-linecap='round'/>",
+           "<path d='M150 170 C200 190 240 230 262 290' fill='none' stroke='#6b5232' stroke-width='5' stroke-linecap='round'/>",
+           "<path d='M172 420 C210 440 236 480 244 530' fill='none' stroke='#6b5232' stroke-width='4.5' stroke-linecap='round'/>",
+           "<path d='M110 90 C120 130 108 160 92 190' fill='none' stroke='#6b5232' stroke-width='4' stroke-linecap='round'/>"]
+    leaves, fruit, flowers = [], [], []
+    pts = [(40, 30), (80, 52), (118, 82), (146, 128), (158, 190), (165, 250), (172, 320), (176, 390), (172, 460), (163, 540),
+           (150, 610), (132, 680), (190, 196), (225, 228), (250, 270), (205, 448), (232, 496), (114, 128), (100, 170)]
+    for i, (x, y) in enumerate(pts):
+        for side in (-1, 1):
+            leaves.append(_es_leaf(x, y, rnd.randint(30, 80) * side + (90 if side > 0 else 90), rnd.randint(34, 48)))
+    for x, y, r in ((186, 260, 17), (140, 300, 15), (262, 318, 16), (198, 486, 17), (244, 556, 15), (136, 560, 16),
+                    (92, 214, 14), (166, 660, 15)):
+        fruit.append(_es_orange(x, y, r))
+    for x, y in ((60, 64), (130, 108), (226, 248), (186, 360), (150, 470), (214, 520), (112, 640)):
+        flowers.append(_es_blossom(x, y, 9, rnd.randint(0, 70)))
+    return "".join(out + leaves + fruit + flowers)
+
+
+def _es_falling(n=12):
+    """Orange blossoms drifting down in the margins, like the petals on the Japan pages."""
+    import random
+    rnd = random.Random(5)
+    out = []
+    for i in range(n):
+        side = "l" if i % 2 == 0 else "r"
+        pos = rnd.randint(8, 88)
+        out.append('<i class="ps-fb %s" style="--x:%d%%;animation-duration:%ds;animation-delay:-%ds">'
+                   '<svg viewBox="-12 -12 24 24">%s</svg></i>'
+                   % (side, pos, rnd.randint(16, 28), rnd.randint(0, 28), _es_blossom(0, 0, 9, rnd.randint(0, 70))))
+    return "".join(out)
+
+
+def _spain():
+    css = (
+        "@media (min-width:1200px){.ps-c-es{background-color:#f3e2c1!important;background-image:%s!important;"
+        "background-size:420px 420px!important;background-attachment:fixed}}" % _uri(_es_wall())
+        + ".ps-cbg{display:none}"
+        "@media (min-width:1200px) and (max-width:1499px),(min-width:1640px){"
+        ".ps-cbg{display:block;position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;"
+        "--pw:900px;--m:calc((100vw - var(--pw)) / 2)}"
+        ".ps-cbg-br{position:absolute;top:150px;width:min(300px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 260px)}"
+        ".ps-cbg-br.l{left:0}.ps-cbg-br.r{right:0;transform:scaleX(-1)}"
+        ".ps-cbg-z{position:absolute;bottom:0;height:96px;width:calc(var(--m) - 28px);background:%s;background-size:48px 48px;"
+        "border-top:6px solid #b3262e;box-shadow:0 -3px 0 #fbf1dc,0 -9px 0 #1f4e9c;opacity:.85}"
+        ".ps-cbg-z.l{left:0}.ps-cbg-z.r{right:0}"
+        ".ps-fb{position:absolute;top:-30px;width:18px;height:18px;animation:psFall linear infinite}"
+        ".ps-fb svg{width:100%%;height:100%%;display:block}"
+        ".ps-fb.l{left:calc(var(--m) * var(--x) / 100)}.ps-fb.r{right:calc(var(--m) * var(--x) / 100)}"
+        "@keyframes psFall{0%%{transform:translate(0,0) rotate(0)}50%%{transform:translate(26px,52vh) rotate(160deg)}"
+        "100%%{transform:translate(-10px,104vh) rotate(330deg)}}"
+        "}"
+        "@media (min-width:1640px){.ps-cbg{--pw:1320px}}"
+        "@media (prefers-reduced-motion:reduce){.ps-fb{display:none!important}}"
+        % _uri(_es_tile()))
+    svg = '<svg class="ps-cbg-br %s" viewBox="0 0 300 720" width="300" height="720" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    br = _es_branch()
+    html = ('<div class="ps-cbg" aria-hidden="true">' + svg % ("l", br) + svg % ("r", br)
+            + '<div class="ps-cbg-z l"></div><div class="ps-cbg-z r"></div>' + _es_falling() + '</div>')
+    return css, html
+
+
+BACKDROPS = {"pt": _portugal, "es": _spain}
 
 
 def backdrop(code):
