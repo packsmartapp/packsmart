@@ -190,7 +190,7 @@ def css(c):
             + '.ps-city:nth-of-type(2n){border-top-color:#%s}.ps-city:nth-of-type(3n){border-top-color:#%s}' % (c["c3"], c["c2"])
             + '@media (max-width:600px){.ps-city{padding:4px 14px 6px}}'
             # wide screens: the pattern behind a white paper panel
-            + '@media (min-width:1200px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),' % c["tint"] + tile + ';background-size:auto,44px 44px;background-attachment:fixed}'
+            + '@media (min-width:1200px){' + k + '{background-color:#%s;background-image:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),' % c["tint"] + tile + ';background-size:auto,72px 72px;background-attachment:fixed}'
             + k + ' .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px!important;margin-bottom:28px!important;padding:3rem 2rem!important}'
             + k + ' .ps-cband{background:#fff}}'
             '</style>\n')
