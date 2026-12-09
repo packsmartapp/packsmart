@@ -1161,3 +1161,101 @@ def _th_phone():
 
 BACKDROPS.update({"th": _thailand})
 PHONES.update({"th": _th_phone})
+
+
+
+# Vietnam (9 Dec 2026): a Hoi An yellow wall, silk lanterns swaying on a string across the top, bamboo down each side,
+# a river of floating candle lanterns at the foot, bamboo leaves drifting.
+VN_COLS = ("#d9302a", "#f0aa2a", "#2f78b0", "#3f9a5a", "#c2306a")
+
+
+def _vn_lantern(x, y, i, sway=True, s=1.0):
+    """A Hoi An silk lantern: a ribbed round body, gold caps and a tassel."""
+    c = VN_COLS[i % 5]
+    g = ("<path d='M0 0 V8' stroke='#6a4a30' stroke-width='1'/>"
+         "<rect x='-5' y='8' width='10' height='3' fill='#c99a2e'/>"
+         "<ellipse cx='0' cy='22' rx='11' ry='12' fill='%s'/>"
+         "<path d='M0 10 C-7 14 -7 30 0 34 M0 10 C7 14 7 30 0 34' fill='none' stroke='#fff4d0' stroke-width='.9' opacity='.6'/>"
+         "<ellipse cx='-3' cy='19' rx='3' ry='6' fill='#fff4d0' opacity='.3'/>"
+         "<rect x='-5' y='33' width='10' height='3' fill='#c99a2e'/>"
+         "<path d='M0 36 V48 M-2 36 L-3 47 M2 36 L3 47' stroke='%s' stroke-width='1.2'/>" % (c, c))
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _vn_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#6a4a30").replace("stroke-width='1.6'", "stroke-width='1.6'")]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_vn_lantern(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _vn_bamboo():
+    """Bamboo canes rising from the foot with long leaves (viewBox 260 x 520)."""
+    import random
+    rnd = random.Random(41)
+    out = []
+    for x, top, wd, col in ((40, 20, 12, "#7a9a4a"), (92, 70, 10, "#6a8a3e"), (140, 0, 13, "#88a855")):
+        out.append("<rect x='%d' y='%d' width='%d' height='%d' rx='%d' fill='%s'/>" % (x, top, wd, 520 - top, wd // 2, col))
+        out += ["<rect x='%d' y='%d' width='%d' height='3' rx='1.5' fill='#55702e'/>" % (x - 1, y, wd + 2) for y in range(top + 40, 520, 64)]
+    for k in range(16):
+        bx = rnd.choice((52, 102, 153)); by = rnd.randint(30, 480); a = rnd.choice((-1, 1)) * rnd.randint(20, 60)
+        out.append("<path d='M0 0 C12 -5 40 -5 64 0 C40 5 12 5 0 0Z' fill='%s' transform='translate(%d %d) rotate(%d)'/>"
+                   % (rnd.choice(("#4f7a34", "#5f8a3a", "#3f6a2c")), bx, by, a))
+    return "".join(out)
+
+
+def _vn_river():
+    """Water with floating candle lanterns, one 110 x 60 repeat."""
+    return (W + " width='110' height='60' viewBox='0 0 110 60'>"
+            "<rect y='34' width='110' height='26' fill='#2f5a70' opacity='.7'/>"
+            "<rect x='10' y='44' width='26' height='1.4' fill='#ffc06a' opacity='.6'/><rect x='64' y='52' width='30' height='1.4' fill='#ffc06a' opacity='.5'/>"
+            "<g transform='translate(28 40)'><path d='M-8 0 h16 l-3 -9 h-10z' fill='#d9302a'/><circle cy='-12' r='3' fill='#ffe08a'/></g>"
+            "<g transform='translate(82 46)'><path d='M-8 0 h16 l-3 -9 h-10z' fill='#f0aa2a'/><circle cy='-12' r='3' fill='#ffe08a'/></g></svg>")
+
+
+def _vn_wall():
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='17'/>"
+            "<feColorMatrix values='0 0 0 0 .80  0 0 0 0 .58  0 0 0 0 .20  0 0 0 .9 -.30'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.42'/></svg>")
+
+
+def _vn_leaf(rot):
+    return ("<g transform='rotate(%d)'><path d='M-14 0 C-6 -4 6 -4 14 0 C6 4 -6 4 -14 0Z' fill='#5f8a3a'/>"
+            "<path d='M-13 0 H13' stroke='#3f6a2c' stroke-width='.6'/></g>" % rot)
+
+
+def _vietnam():
+    css = (_frame_css("vn", "#f4d886", _uri(_vn_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:290px;width:min(200px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 370px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-river{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_vn_river()) + ";background-size:110px 60px}"
+           ".ps-cbg-river.l{left:0}.ps-cbg-river.r{right:0}"
+           ".ps-sw{animation:psSwayV 4.4s ease-in-out infinite}"
+           "@keyframes psSwayV{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 200 520" width="200" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _vn_string(320, 50, (0.1, 0.28, 0.46, 0.64, 0.82))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _vn_bamboo()) + v % ("r", _vn_bamboo())
+            + '<div class="ps-cbg-river l"></div><div class="ps-cbg-river r"></div>' + _falling(_vn_leaf, 91, 10) + '</div>')
+    return css, html
+
+
+def _vn_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 90' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _vn_string(560, 24, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93), s=.8))
+    div = _uri(W + " viewBox='0 0 200 64'>" + _vn_string(200, 14, (0.25, 0.5, 0.75), sway=False, s=.7) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayVp 4.4s ease-in-out infinite}"
+            "@keyframes psSwayVp{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}")
+    return _phone_css("vn", 100, div, 150, 48, sway), band
+
+
+BACKDROPS.update({"vn": _vietnam})
+PHONES.update({"vn": _vn_phone})

@@ -96,6 +96,14 @@ SWISS_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' vi
               "<circle cx='22' cy='22' r='3.4' fill='%23C2C}'/>"
               "</svg>")
 
+VIET_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+             "<rect width='44' height='44' fill='%23fbf1d8'/>"
+             "<path d='M22 4 V9' stroke='%23C2C}' stroke-width='1.4'/>"
+             "<ellipse cx='22' cy='20' rx='9' ry='11' fill='%23C1C}'/>"
+             "<path d='M22 9 C17 13 17 27 22 31 M22 9 C27 13 27 27 22 31' fill='none' stroke='%23C2C}' stroke-width='1' opacity='.8'/>"
+             "<rect x='18' y='7.5' width='8' height='2.4' fill='%23C2C}'/><rect x='18' y='30' width='8' height='2.4' fill='%23C2C}'/>"
+             "<path d='M22 32.5 V40 M20 33 L19 39 M24 33 L25 39' stroke='%23C1C}' stroke-width='1.1'/></svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -343,6 +351,26 @@ COUNTRIES = {
         "cities": None,
         "packing": "packing-list",
         "h2_plain": True,
+    },
+    # the Vietnam 10-day itinerary (9 Dec 2026, owner: "do the Vietnam itinerary"): Hoi An's silk lanterns and Ha Long Bay
+    "vietnam-10-day-itinerary-mid-range": {
+        "code": "vn", "name": "Vietnam in 10 days", "region": "Asia",
+        "places": "Hanoi · Ha Long Bay · Hoi An · Ho Chi Minh City",
+        "scene": "hoian-halong", "tile": VIET_TILE,
+        "c1": "c62a24", "c1dark": "861a16", "c2": "e0a21b", "c3": "2f7a5a", "tint": "fdf3e2",
+        "hero": ("1c1a3e", "2e2a5a", "6a3f6e"),
+        "quick": [
+            ("&#128506;", "The route", "North to south: Hanoi 2 days, Ha Long Bay 2, Hoi An 3, Saigon 3", "itinerary",
+             "North to south: 2 days in Hanoi, 2 on Ha Long Bay, 3 in Hoi An, 3 in Saigon"),
+            ("&#9973;", "Ha Long Bay", "Nearly 2,000 limestone karsts and islands", "day-3-4",
+             "Nearly 2,000 limestone karsts and islands"),
+            ("&#129525;", "Hoi An tailors", "Suits, dresses and shoes made in 24-48 hours", "day-5",
+             "custom suits, dresses, coats, and shoes made in 24&ndash;48 hours"),
+            ("&#9728;&#65039;", "Best months", "March-April and October-November; avoid Tet week", "best-time",
+             "March&ndash;April and October&ndash;November offer the best overlap"),
+        ],
+        "cities": None,
+        "hero_pad": 200,
     },
 }
 
