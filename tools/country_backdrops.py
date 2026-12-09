@@ -1259,3 +1259,103 @@ def _vn_phone():
 
 BACKDROPS.update({"vn": _vietnam})
 PHONES.update({"vn": _vn_phone})
+
+
+
+# Bali (9 Dec 2026): a woven bamboo wall, palm-leaf offerings (sampian) swaying from a curved penjor pole across the
+# top, a split temple gate half down each side, rice terraces at the foot, frangipani drifting.
+def _ba_sampian(x, y, i, sway=True, s=1.0):
+    """A hanging palm-leaf ornament: a pale-green woven star, a fringe of leaf strips and a red and gold flower."""
+    g = ("<path d='M0 0 V8' stroke='#8a7a4a' stroke-width='1'/>"
+         "<path d='M0 8 L9 20 L0 32 L-9 20Z' fill='#d8d68a' stroke='#a8a650' stroke-width='.8'/>"
+         "<path d='M0 12 L5 20 L0 28 L-5 20Z' fill='#eae8a6'/>"
+         + "".join("<path d='M%d 30 C%d 40 %d 48 %d 56' stroke='#c4c27a' stroke-width='1.6' fill='none'/>" % (dx, dx, dx * 1.4, dx * 1.6) for dx in (-6, -3, 0, 3, 6))
+         + "<circle cx='0' cy='20' r='3' fill='%s'/><circle cx='0' cy='20' r='1.2' fill='#f5c542'/>" % ("#d9452a", "#e07a2a", "#c2306a")[i % 3])
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.3, body)
+
+
+def _ba_penjor(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#a8925a").replace("stroke-width='1.6'", "stroke-width='3.2'")]
+    n = int(w / 18)
+    for k in range(n):
+        x, y = at((k + .5) / n)
+        out.append("<path d='M%.1f %.1f l-3 7 M%.1f %.1f l3 7' stroke='#c4c27a' stroke-width='1.2'/>" % (x, y, x, y))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_ba_sampian(x, y + 1, i, sway, s))
+    return "".join(out)
+
+
+def _ba_gate():
+    """One half of a split temple gate in grey stone, stepped and carved (viewBox 200 x 520)."""
+    out = []
+    steps = ((150, 0), (136, 70), (120, 140), (104, 205), (88, 265), (72, 320), (56, 370), (40, 410))
+    for w, h in steps:
+        y = 520 - h - 110
+        out.append("<rect x='0' y='%d' width='%d' height='112' fill='#a8553a'/>" % (y, w))
+        out.append("".join("<path d='M0 %d H%d' stroke='#8e4430' stroke-width='1'/>" % (yy, w) for yy in range(y + 14, y + 112, 12)))
+        out.append("<rect x='0' y='%d' width='%d' height='8' fill='#8a887c'/>" % (y, w + 6))
+        out.append("<rect x='%d' y='%d' width='8' height='112' fill='#6a3424'/>" % (w - 8, y))
+        out.append("<g fill='#8a887c'>" + "".join("<rect x='%d' y='%d' width='10' height='14' rx='2'/>" % (x, y + 40) for x in range(12, w - 18, 22)) + "</g>")
+    out.append("<path d='M8 94 l12 -20 l12 20z' fill='#8a887c'/>")
+    out.append("<g fill='#3f7a34'>" + "".join("<path d='M%d %d c6 -8 14 -8 18 0 c-6 4 -12 4 -18 0z'/>" % (x, y) for x, y in ((20, 200), (60, 330), (100, 430), (16, 470), (130, 490))) + "</g>")
+    return "".join(out)
+
+
+def _ba_terrace():
+    """Rice terraces stepping down, one 120 x 60 repeat."""
+    return (W + " width='120' height='60' viewBox='0 0 120 60'>"
+            "<path d='M0 18 Q30 12 60 18 T120 18 V60 H0Z' fill='#7ab84a'/>"
+            "<path d='M0 32 Q30 26 60 32 T120 32 V60 H0Z' fill='#5f9a3a'/>"
+            "<path d='M0 46 Q30 40 60 46 T120 46 V60 H0Z' fill='#4f8a34'/>"
+            "<path d='M0 18 Q30 12 60 18 T120 18 M0 32 Q30 26 60 32 T120 32 M0 46 Q30 40 60 46 T120 46' fill='none' stroke='#3f6a2a' stroke-width='1.2'/>"
+            + "".join("<path d='M%d %d v-4' stroke='#3f7a2a' stroke-width='1'/>" % (x, y) for x, y in ((10, 26), (34, 24), (58, 26), (86, 25), (104, 40), (22, 40), (70, 41), (44, 54), (96, 55)))
+            + "</svg>")
+
+
+def _ba_wall():
+    weave = "".join("<path d='M%d %d h20 M%d %d v20' stroke='#c2a878' stroke-width='4' opacity='.1'/>" % (x, y, x + 30, y - 10)
+                    for x in range(0, 420, 40) for y in range(10, 420, 40))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='3' seed='23'/>"
+            "<feColorMatrix values='0 0 0 0 .70  0 0 0 0 .58  0 0 0 0 .40  0 0 0 .9 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.36'/>" + weave + "</svg>")
+
+
+def _ba_petal(rot):
+    return _th_flower(0, 0, .7, rot)
+
+
+def _bali():
+    css = (_frame_css("ba", "#efe2c8", _uri(_ba_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;bottom:52px;width:min(170px,calc(var(--m) - 30px));height:auto;max-height:calc(100vh - 340px)}"
+           ".ps-cbg-v.l{left:0;transform:scaleX(-1)}.ps-cbg-v.r{right:0}"
+           ".ps-cbg-terr{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_ba_terrace()) + ";background-size:120px 60px}"
+           ".ps-cbg-terr.l{left:0}.ps-cbg-terr.r{right:0}"
+           ".ps-sw{animation:psSwayB 5s ease-in-out infinite}"
+           "@keyframes psSwayB{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 200 520" width="200" height="520" preserveAspectRatio="xMinYMax meet">%s</svg>'
+    line = _ba_penjor(320, 50, (0.1, 0.28, 0.46, 0.64, 0.82))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _ba_gate()) + v % ("r", _ba_gate())
+            + '<div class="ps-cbg-terr l"></div><div class="ps-cbg-terr r"></div>' + _falling(_ba_petal, 97, 10) + '</div>')
+    return css, html
+
+
+def _ba_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 90' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _ba_penjor(560, 24, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93), s=.8))
+    div = _uri(W + " viewBox='0 0 200 64'>" + _ba_penjor(200, 14, (0.25, 0.5, 0.75), sway=False, s=.7) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayBp 5s ease-in-out infinite}"
+            "@keyframes psSwayBp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("ba", 100, div, 150, 48, sway), band
+
+
+BACKDROPS.update({"ba": _bali})
+PHONES.update({"ba": _ba_phone})

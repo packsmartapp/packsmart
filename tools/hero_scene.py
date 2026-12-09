@@ -76,7 +76,9 @@ people, kind "alpine-village"). The Thailand 7-day itinerary (w172, 9 Dec 2026: 
 and gold roofs, a white spire, palms, a longtail boat on the river and limestone karst islands in the sea at dusk, no
 people, kind "thai-temple"). The Vietnam 10-day itinerary (w172, 9 Dec 2026: a Hoi An street of yellow
 shophouses under strings of silk lanterns, a river with a boat and floating candle lanterns, and Ha Long Bay's karsts
-with a junk under ochre sails at dusk, no people, kind "hoian-halong").
+with a junk under ochre sails at dusk, no people, kind "hoian-halong"). The Bali 10-day itinerary (w172, 9 Dec 2026: a volcano at dusk, a
+split temple gate in grey stone, coconut palms and green rice terraces stepping down in front, no people, kind
+"bali-terraces").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2623,10 +2625,56 @@ def _hoian_halong():
     return out + sea + karst + junk + street + lant + river + floats + boat
 
 
+def _bali_terraces():
+    # Bali 10-day itinerary (w172, 9 Dec 2026, B141): the route's interior at dusk. A volcano cone on the right with the
+    # sun low beside it, a carved split temple gate in grey stone in the middle, coconut palms, and green rice terraces
+    # stepping down the hillside in front with water catching the light. Drawn, not a copy of any photo or temple; no
+    # people, no lettering.
+    import random
+    rnd = random.Random(1500)
+    out = _sky("psBa", "#33285a", "#7a4a76", "#f08a5a", "#ffd27a", 600, 86)
+    out += '<path d="M640 112 L780 40 Q800 30 820 40 L960 112Z" fill="#5a4a6e"/>'
+    out += '<path d="M-600 108 Q-200 92 200 104 T900 100 T1800 104 V140 H-600Z" fill="#3f6a4a"/>'
+    def half(cx, flip):
+        f = -1 if flip else 1
+        pts = []
+        for k, (w, h) in enumerate(((44, 0), (40, 18), (34, 34), (28, 48), (22, 60), (16, 70), (10, 78))):
+            pts.append((w, h))
+        r = ""
+        for w, h in pts:
+            r += '<rect x="%d" y="%d" width="%d" height="%d" fill="#6a6a6a"/>' % (cx - w // 2, 128 - h - 14, w, 14 + 2)
+            r += '<rect x="%d" y="%d" width="%d" height="2" fill="#8a8a82"/>' % (cx - w // 2, 128 - h - 14, w)
+        r += '<path d="M%d %d l6 -10 l6 10z" fill="#6a6a6a"/>' % (cx - 6, 128 - 92)
+        # the cut face toward the centre
+        r += '<rect x="%d" y="%d" width="3" height="%d" fill="#4a4a48"/>' % (cx + f * 20 - (3 if f > 0 else 0), 128 - 90, 90)
+        return r
+    gate = half(388, False) + half(452, True)
+    gate += '<path d="M410 128 V100 M430 128 V100" stroke="#55554f" stroke-width="2"/><rect x="396" y="126" width="68" height="6" fill="#7a7a72"/>'
+    gate += "".join('<rect x="%d" y="%d" width="5" height="4" fill="#c99a2e"/>' % (x, y) for x, y in ((385, 64), (449, 64), (385, 88), (449, 88)))
+    palms = "".join('<path d="M%d 140 Q%d 100 %d %d" stroke="#4a3a2a" stroke-width="3" fill="none"/>'
+                    '<g fill="#2f5a34">%s</g>' % (x, x + 8, x + 6, 140 - h, "".join('<path d="M%d %d q%d %d %d %d q%d %d %d %dz"/>' % (x + 6, 140 - h, dx, -8, dx * 2, 8, -dx, -3, -dx * 2, -6) for dx in (-12, 12, -8, 8, -3)))
+                    for x, h in ((260, 74), (300, 60), (540, 70), (590, 56), (1040, 64), (-120, 60), (-60, 72)))
+    ter = ""
+    cols = ("#5f9a3a", "#6fae44", "#4f8a34", "#7ab84a", "#5a9a40", "#6aa83e")
+    for k in range(6):
+        y = 138 + k * 13
+        col = cols[k % 6]
+        ter += ('<path d="M-600 %d Q-300 %d 0 %d T600 %d T1200 %d T1800 %d V220 H-600Z" fill="%s"/>'
+                % (y, y - 6 + k, y + 2, y - 3, y + 4, y - 2, col))
+        ter += ('<path d="M-600 %d Q-300 %d 0 %d T600 %d T1200 %d T1800 %d" fill="none" stroke="#3f6a2a" stroke-width="1.2"/>'
+                % (y, y - 6 + k, y + 2, y - 3, y + 4, y - 2))
+    glint = "".join('<rect x="%d" y="%d" width="%d" height="1.4" fill="#ffd27a" opacity=".55"/>' % (x, y, l)
+                    for x, y, l in ((560, 146, 50), (640, 160, 34), (520, 174, 40), (700, 188, 30)))
+    rice = "".join('<path d="M%d %d v-5 M%d %d l-2 -4 M%d %d l2 -4" stroke="#3f7a2a" stroke-width="1"/>' % (x, y, x, y, x, y)
+                   for x, y in ((rnd.randint(-200, 1200), rnd.choice((150, 163, 176, 189, 202))) for _ in range(70)))
+    gate = '<g transform="translate(420 132) scale(1.35) translate(-420 -132)">' + gate + '</g>'
+    return out + gate + palms + ter + glint + rice
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

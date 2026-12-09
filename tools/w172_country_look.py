@@ -104,6 +104,13 @@ VIET_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' vie
              "<rect x='18' y='7.5' width='8' height='2.4' fill='%23C2C}'/><rect x='18' y='30' width='8' height='2.4' fill='%23C2C}'/>"
              "<path d='M22 32.5 V40 M20 33 L19 39 M24 33 L25 39' stroke='%23C1C}' stroke-width='1.1'/></svg>")
 
+BALI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+             "<rect width='44' height='44' fill='%23f6efe0'/>"
+             "<path d='M6 40 V34 H8 V28 H10 V22 H12 V16 H14 V10 H16 V6 H19 V40Z' fill='%23C1C}'/>"
+             "<path d='M38 40 V34 H36 V28 H34 V22 H32 V16 H30 V10 H28 V6 H25 V40Z' fill='%23C1C}'/>"
+             "<path d='M19 6 V40 M25 6 V40' stroke='%23C2C}' stroke-width='1.2'/>"
+             "<rect x='4' y='40' width='36' height='2' fill='%23C2C}'/></svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -368,6 +375,26 @@ COUNTRIES = {
              "custom suits, dresses, coats, and shoes made in 24&ndash;48 hours"),
             ("&#9728;&#65039;", "Best months", "March-April and October-November; avoid Tet week", "best-time",
              "March&ndash;April and October&ndash;November offer the best overlap"),
+        ],
+        "cities": None,
+        "hero_pad": 200,
+    },
+    # the Bali 10-day itinerary (9 Dec 2026, owner: "do Bali"): rice terraces and a split temple gate
+    "bali-10-day-itinerary-mid-range": {
+        "code": "ba", "name": "Bali in 10 days", "region": "Asia",
+        "places": "Ubud · Seminyak and Canggu · Uluwatu · Nusa Penida",
+        "scene": "bali-terraces", "tile": BALI_TILE,
+        "c1": "a8482a", "c1dark": "6e2e1a", "c2": "d9a52a", "c3": "3f8a3a", "tint": "f8efe2",
+        "hero": ("1e1a3e", "33285a", "7a4a76"),
+        "quick": [
+            ("&#128506;", "The route", "From the interior to the coast and out to the islands", "itinerary",
+             "flows from the cultural interior to the coast and out to the islands"),
+            ("&#127806;", "Tegallalang", "Arrive by 7:30 am, before the crowds", "day-2",
+             "Arrive early (7:30 AM) at Tegallalang"),
+            ("&#128725;", "Temples", "Bring a sarong, or rent one at the entrance", "day-3",
+             "Bring a sarong (or rent one at the entrance)"),
+            ("&#9728;&#65039;", "Best months", "May-June and September: dry, with thinner crowds", "best-time",
+             "May&ndash;June and September offer the sweet spot"),
         ],
         "cities": None,
         "hero_pad": 200,
