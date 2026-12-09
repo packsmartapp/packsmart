@@ -51,9 +51,30 @@ ICONS = {
                    '<circle cx="20" cy="45" r="6" fill="#374151" %s/><circle cx="44" cy="45" r="6" fill="#374151" %s/>' % (S, S, S, S)),
 }
 
-CSS = ('<style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}'
-       '@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}</style>\n')
+# Balanced tile rows (9 Dec 2026, owner: "Crowds" alone on a row). The grid fits
+# k columns of 138px (gap 10px) from 148k-10px of width. For each tile count we
+# pick a column count that leaves no lone tile, and only ever fewer columns than
+# would fit, so a tile never gets narrower than 138px.
+_PLAN = {5: [(5, 5), (3, 3)], 6: [(6, 6), (3, 3)], 7: [(7, 7), (4, 4)],
+         8: [(8, 8), (4, 4)], 9: [(9, 9), (5, 5), (3, 3)]}
 
+
+def _balance():
+    out = ".psn-now{container-type:inline-size}"
+    for n, steps in _PLAN.items():
+        has = ".psn-tiles:has(>.psn-tile:nth-child(%d):last-child)" % n
+        for fit, cols in reversed(steps):      # smallest first, wider ones override
+            out += "@container (min-width:%dpx){%s{grid-template-columns:repeat(%d,1fr)}}" % (148 * fit - 10, has, cols)
+    return out
+
+
+BALANCE = _balance()
+
+
+CSS = ('<style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}'
+       '@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}' + BALANCE + '</style>\n')
+
+_STYLE = re.compile(r'<style id="ps-tile-icons">.*?</style>', re.S)
 _EM = re.compile(r'(<a class="psn-tile"[^>]*>)<span class="em">&#(\d+);(?:&#65039;)?</span>')
 
 
@@ -69,6 +90,7 @@ def swap(html):
         n += 1
         return m.group(1) + '<span class="em ps-ic" aria-hidden="true">' + icon + '</span>'
     html = _EM.sub(rep, html)
+    html = _STYLE.sub(CSS.rstrip('\n'), html)
     if 'class="em ps-ic"' in html and 'id="ps-tile-icons"' not in html:
         assert html.count("</head>") == 1
         html = html.replace("</head>", CSS + "</head>")
@@ -198,6 +220,7 @@ def swap_all(html):
         n += 1
         return m.group(1) + '<span class="em ps-ic" aria-hidden="true">' + DRAW[name] + '</span>'
     html = _ANY.sub(rep, html)
+    html = _STYLE.sub(CSS.rstrip('\n'), html)
     if 'class="em ps-ic"' in html and 'id="ps-tile-icons"' not in html:
         assert html.count("</head>") == 1
         html = html.replace("</head>", CSS + "</head>")

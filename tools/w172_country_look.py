@@ -155,6 +155,7 @@ def css(c):
             + '@media (max-width:600px){' + k + ' .ps-scene>svg:last-child{left:50%;width:190%;transform:translateX(-50%)}}'
             # the text column as wide as the Japan guides (900px, 2rem sides)
             + '@media (min-width:901px){' + k + ' .content{max-width:900px!important;padding-left:2rem!important;padding-right:2rem!important}}'
+            + '@media (min-width:1500px){' + k + ' .content{max-width:1320px!important}.ps-cband-in{max-width:1320px}}'
             # the band
             + '.ps-cband{background:#fff;border-bottom:1px solid #e6ebf3}'
             '.ps-cband-strip{height:22px;background-image:' + tile + ';background-size:22px 22px}'
