@@ -5,7 +5,8 @@ Used by tools/w172_country_look.py. On screens 1200px and wider, the space besid
 the country's own world, the way the Japan guides show washi paper and sakura branches:
 
   * Portugal: a whitewashed lime wall, a column of hand-painted blue azulejo tiles down each side, and a
-    string of paper sardines (the June Santo Antonio festival in Lisbon) across the top of each side.
+    string of paper sardines (the June Santo Antonio festival in Lisbon) across the top of each side, swaying,
+    and lilac jacaranda flowers drifting down (Lisbon's squares in late spring).
   * Spain: warm ochre plaster, a Seville orange branch (fruit and white azahar blossom) down each side, a
     tiled skirting (zocalo) at the foot of each margin like an Andalusian courtyard, and blossoms drifting down.
 
@@ -96,6 +97,27 @@ def _pt_garland(flip=False):
     return "".join(out)
 
 
+def _pt_jacaranda(rot=0):
+    """A jacaranda flower: a lilac trumpet with a pale throat (viewBox -12 -12 24 24)."""
+    return ("<g transform='rotate(%d)'><path d='M-2 -9 Q0 -11 2 -9 L4 2 Q8 4 9 8 Q4 10 0 8 Q-4 10 -9 8 Q-8 4 -4 2Z' "
+            "fill='#9b7fd4' stroke='#6f55ad' stroke-width='.9' stroke-linejoin='round'/>"
+            "<path d='M-3 5 Q0 3 3 5' fill='none' stroke='#efe6ff' stroke-width='1.6' stroke-linecap='round'/>"
+            "<path d='M0 -9 V-3' stroke='#7f66bf' stroke-width='.8'/></g>" % rot)
+
+
+def _pt_falling(n=12):
+    """Jacaranda flowers drifting down the margins (Lisbon's squares turn lilac in late spring)."""
+    import random
+    rnd = random.Random(21)
+    out = []
+    for i in range(n):
+        side = "l" if i % 2 == 0 else "r"
+        out.append('<i class="ps-fb %s" style="--x:%d;animation-duration:%ds;animation-delay:-%ds">'
+                   '<svg viewBox="-12 -12 24 24">%s</svg></i>'
+                   % (side, rnd.randint(8, 88), rnd.randint(16, 28), rnd.randint(0, 28), _pt_jacaranda(rnd.randint(-60, 60))))
+    return "".join(out)
+
+
 def _portugal():
     tile = _uri(_pt_tile())
     css = (
@@ -114,15 +136,20 @@ def _portugal():
         ".ps-cbg-col.l{left:calc(var(--m) / 2 - var(--cw) / 2)}.ps-cbg-col.r{right:calc(var(--m) / 2 - var(--cw) / 2)}"
         ".ps-cbg-g{position:absolute;top:196px;width:min(320px,calc(var(--m) - 12px));height:auto}"
         ".ps-cbg-g.l{left:8px}.ps-cbg-g.r{right:8px}"
-        ".ps-sw{animation:psSway 7s ease-in-out infinite}"
-        "@keyframes psSway{0%%,100%%{transform:rotate(-4deg)}50%%{transform:rotate(4deg)}}"
+        ".ps-sw{animation:psSway 4.5s ease-in-out infinite}"
+        "@keyframes psSway{0%%,100%%{transform:rotate(-9deg)}50%%{transform:rotate(9deg)}}"
+        ".ps-fb{position:absolute;top:-30px;width:24px;height:24px;animation:psFall linear infinite}"
+        ".ps-fb svg{width:100%%;height:100%%;display:block}"
+        ".ps-fb.l{left:calc(var(--m) * var(--x) / 100)}.ps-fb.r{right:calc(var(--m) * var(--x) / 100)}"
+        "@keyframes psFall{0%%{transform:translate(0,0) rotate(0)}50%%{transform:translate(26px,52vh) rotate(160deg)}"
+        "100%%{transform:translate(-10px,104vh) rotate(330deg)}}"
         "}"
         "@media (min-width:1500px){.ps-cbg{--pw:1320px}}"
-        "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}}"
+        "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}"
         % (tile, PT_BLUE))
     svg = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
     html = ('<div class="ps-cbg" aria-hidden="true"><div class="ps-cbg-col l"></div><div class="ps-cbg-col r"></div>'
-            + svg % ("l", _pt_garland()) + svg % ("r", _pt_garland(True)) + '</div>')
+            + svg % ("l", _pt_garland()) + svg % ("r", _pt_garland(True)) + _pt_falling() + '</div>')
     return css, html
 
 
@@ -201,7 +228,7 @@ def _es_falling(n=12):
     for i in range(n):
         side = "l" if i % 2 == 0 else "r"
         pos = rnd.randint(8, 88)
-        out.append('<i class="ps-fb %s" style="--x:%d%%;animation-duration:%ds;animation-delay:-%ds">'
+        out.append('<i class="ps-fb %s" style="--x:%d;animation-duration:%ds;animation-delay:-%ds">'
                    '<svg viewBox="-12 -12 24 24">%s</svg></i>'
                    % (side, pos, rnd.randint(16, 28), rnd.randint(0, 28), _es_blossom(0, 0, 9, rnd.randint(0, 70))))
     return "".join(out)
