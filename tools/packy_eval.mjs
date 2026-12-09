@@ -812,6 +812,13 @@ const OFF = [
   ['What are the best night cherry blossom spots in Kyoto and Osaka for families?', 'Should I rent a car for the trip?', 'japan', null],
   ['is it cheaper?', 'How do I get from Narita to Ueno on the Skyliner?', 'narita', 'skyliner'],
   ['Where can I store my luggage at Kyoto Station?', '', 'japan', 'bags'],
+  // guided multi-day tours (9 Dec 2026, D80)
+  ['Would a guided tour be easier?', 'About a week', 'japan', 'multitour'],
+  ['Are there package tours of Japan?', '', 'japan', 'multitour'],
+  ["I don't want to plan everything myself, what are my options?", '', 'japan', 'multitour'],
+  ['What is the easiest way to see Japan for a first timer?', '', 'japan', 'multitour'],
+  ['Tokyo day tours?', '', 'japan', 'tour'],
+  ['10 days in Japan for a family of 4 in April', '', 'japan', 'plan'],
 ];
 const offBad = OFF.filter(([q, p, t, want]) => ((offerFor(q, p, t) || {}).id || null) !== want);
 if (offBad.length) { console.log('FAIL booking buttons', offBad.map(x => x[0])); process.exit(1); }

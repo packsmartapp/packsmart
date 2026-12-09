@@ -5,7 +5,7 @@
 // Guarded: only pages on packsmartapp.com (and this project's Vercel previews) may call it; a few questions per visitor;
 // a daily cap per instance. Questions are logged without personal data, so the owner can see what travellers ask.
 import JAPAN_KB from './_japan_kb.js';
-import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ } from './_offers.js';
+import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ, TOURQ } from './_offers.js';
 import { isAboutQ, ABOUT_TEXT, ABOUT_NEXT } from './_about.js';   // 7 Dec 2026: Packy about itself, fixed words
 import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, visaLine, looksEnglish, isForeignVisaQ, otherDest, otherDestAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
@@ -821,6 +821,8 @@ export default async function handler(req, res) {
     tripNote = 'EARLIER QUESTIONS IN THIS CHAT (older ones; context only, not a source of facts): ' + olderQs.join(' | ') + (who.length ? '\nTRAVELLER SO FAR: ' + who.join(', ') + '. Use this instead of asking again.' : '') + (tripNote ? '\n\n' + tripNote : '');
   }
   if (tripChat) tripNote += (tripNote ? '\n\n' : '') + 'SITE MAP (PackSmart\'s own Japan pages). When the traveller has named places, a season or a trip length, link the 1 to 3 pages from this list that fit best, as markdown links with the exact path plus ?src=packy (for example [Kyoto Station guide](/blog/kyoto-station-guide?src=packy)). For a whole trip, the route pages come first: ' + ROUTE_PAGES + '. Never link a page that is not on this list.\n' + GUIDES.map(g => '- ' + g[0] + ': ' + g[1]).join('\n');
+  // guided multi-day tours (9 Dec 2026, D80): a fixed brief, so the answer says what a package is without facts we have not checked
+  if (!visa && TOURQ.test(qv.toLowerCase())) tripNote += (tripNote ? '\n\n' : '') + 'GUIDED TOURS (the traveller asks about a package or guided multi-day tour, or would rather not plan and book it all themselves). In two or three short sentences: a guided multi-day tour follows a set route and is booked once, which suits travellers who would rather not book trains, hotels and tickets piece by piece; tours differ in what they include (hotels, meals, transport between cities, a guide), so check each tour\'s list and its dates before booking; the button below compares guided multi-day Japan tours (partner link). Then one sentence that if they would rather travel on their own, our route pages give a day-by-day plan (link the fitting one from the SITE MAP, or [our 7-day Japan route](/blog/japan-7-day-itinerary-budget?src=packy)). No prices, no tour or company names, no claims about any tour. Answer anything else they asked from the notes as usual.';
   const notesText = destOnly ? visa : (visa ? visa + '\n\n---\n\n' : '') + (visaHint ? visaHint + '\n\n---\n\n' : '') + (tripNote ? tripNote + '\n\n---\n\n' : '') + (notesAI.length ? notesAI.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : (visa ? '' : '(no notes match this question: state no facts; clarify or say what you can help with)'));
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
@@ -858,6 +860,8 @@ export default async function handler(req, res) {
     if (intakeNext && !lang) next = intakeNext;
     // 8 Dec 2026 (owner: "cost for 4 people" got "cheapest train from the airport?"): a whole-trip cost question gets the next steps of costing that trip
     else if (!lang && !visa && BUDGETQ.test(qv.toLowerCase())) next = ['What do children pay on trains?', 'Is the Japan Rail Pass worth it for our trip?', 'How much is the departure tax for us?'].filter(x => !chatAll.includes(x.toLowerCase().slice(0, 20)));   // 8 Dec 2026: tappable answers to the front-desk question
+    // 9 Dec 2026 (D80): once a trip chat has where and when, one tappable answer offers the guided-tour option, once
+    if (!lang && !visa && tripChat && hasPlace && hasWhen && !TOURQ.test(chatAll)) next = next.filter(x => !/\btour/i.test(x)).slice(0, 2).concat('Would a guided tour be easier?');
     if (sakPage && !lang && !visa && !earlierVisa) next = ['Do I need a visa for Japan?'].concat(next.filter(x => !/\bvisa/i.test(x))).slice(0, 3);
     let fact = null;
     const fm = text.match(/\n?[ \t]*FACT:[ \t]*(.*)[ \t]*$/im);

@@ -14,7 +14,9 @@ const CASES = [
   // [question, prev, earlier, intake regex or null, next regex or null, offer url regex or null, site map expected]
   [fam, '', [], /has not said where in Japan, when/, /Tokyo, Kyoto and Osaka/, null, true],
   ['Tokyo, Kyoto and Osaka', fam, [], /said where but not when/, /About a week/, null, true],
-  ['About a week', 'Tokyo, Kyoto and Osaka', [{ q: fam }], null, null, /japan-7-day-itinerary-budget/, true],
+  ['About a week', 'Tokyo, Kyoto and Osaka', [{ q: fam }], null, /Would a guided tour be easier/, /japan-7-day-itinerary-budget/, true],
+  // 9 Dec 2026 (D80): the guided-tour answer gets its brief and the multi-day tours button
+  ['Would a guided tour be easier?', 'About a week', [{ q: fam }, { q: 'Tokyo, Kyoto and Osaka' }], null, null, /tourradar\.com/, true],
   ['We want 12 days in Japan in April', '', [], /has not said where in Japan\)/, /The cherry blossoms/, /japan-itinerary-10-14-days/, true],
   ['How do I get from Narita to Shinjuku?', 'Tokyo, Kyoto and Osaka', [{ q: fam }], null, null, null, true],
   ['How do I get from Narita to Shinjuku?', '', [], null, null, null, false],
