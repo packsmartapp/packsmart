@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 9 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 10 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -199,11 +199,11 @@ Nothing.
 - **10 Mar 2027**, Cherry blossom 2027 reports start (/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027). From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117).
 - **10 Mar 2027**, ETIAS start date (not announced) (/blog/europe-travel-packing-list Documents list, docs/research/travel-entry-sources.md; also the Germany, France and other Schengen guides). Read travel-europe.europa.eu/etias_en; once a start date is announced, update every page that says ETIAS is not in operation yet.
 - **10 Mar 2027**, Re-read the official sources in docs/research/travel-entry-sources.md (docs/research/travel-entry-sources.md). Last read 9 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
-- **10 Mar 2027**, Re-read the official sources in docs/research/uk-rail-sources.md (docs/research/uk-rail-sources.md). Last read 9 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Dated facts on /blog/bali-10-day-itinerary-mid-range (/blog/bali-10-day-itinerary-mid-range). Oldest 'checked' date 9 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/bali-travel-packing-guide-from-india (/blog/bali-travel-packing-guide-from-india). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/mexico-travel-packing-guide (/blog/mexico-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
-- **10 Mar 2027**, Dated facts on /blog/uk-travel-packing-guide (/blog/uk-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **10 Mar 2027**, Dated facts on /blog/uk-travel-packing-guide (/blog/uk-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Re-read the official sources in docs/research/uk-rail-sources.md (docs/research/uk-rail-sources.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.
