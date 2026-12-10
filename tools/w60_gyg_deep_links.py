@@ -56,7 +56,7 @@ DEST = {
     "uk-travel-packing-guide": "United Kingdom",
     "usa-travel-packing-guide": "USA",
     "vietnam-10-day-itinerary-mid-range": "Vietnam",
-    "vietnam-travel-packing-guide-from-india": "Vietnam",
+    "vietnam-travel-packing-guide": "Vietnam",
 }
 
 # in-text links: (page slug, link text) -> search

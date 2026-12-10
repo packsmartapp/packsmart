@@ -467,17 +467,18 @@ COUNTRIES = {
         "hero_pad": 200,
     },
     # the Vietnam and Bali guides for travellers from India (9 Dec 2026, owner: "please check"), in their itineraries' looks
-    "vietnam-travel-packing-guide-from-india": {
+    # made global 10 Dec 2026 (D83)
+    "vietnam-travel-packing-guide": {
         "code": "vn", "name": "Vietnam", "region": "Asia",
         "places": "Hanoi · Ha Long Bay · Hoi An · Ho Chi Minh City · Sapa",
         "scene": "hoian-halong", "tile": VIET_TILE,
         "c1": "c62a24", "c1dark": "861a16", "c2": "e0a21b", "c3": "2f7a5a", "tint": "fdf3e2",
         "hero": ("1c1a3e", "2e2a5a", "6a3f6e"),
         "quick": [
-            ("&#128706;", "Indian passports", "A visa is needed: the e-visa, applied for online", "visa",
-             "Indian citizens need a visa to enter Vietnam. The easiest option is the e-visa"),
-            ("&#9203;", "E-visa", "Processing takes 3-7 business days; print it and carry it", "visa",
-             "Processing takes 3&ndash;7 business days"),
+            ("&#128706;", "E-visa", "Open to every nationality, up to 90 days; 3-5 working days to process", "visa",
+             "citizens of all countries and territories can apply for an e-visa online"),
+            ("&#9203;", "Visa-free", "25 countries, including the UK and much of Europe: up to 45 days", "visa",
+             "visa-free entry for up to 45 days"),
             ("&#127777;&#65039;", "Weather", "1,650 km north to south: layers for the north, light clothes for the south", "weather",
              "Vietnam stretches 1,650 km north to south"),
             ("&#129525;", "Hoi An", "Get a suit made in 24 hours", "experiences",

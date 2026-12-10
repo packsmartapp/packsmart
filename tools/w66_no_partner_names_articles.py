@@ -120,7 +120,7 @@ ONEOFFS = [
  ("vietnam-10-day-itinerary-mid-range.html", ">Book Ha Long Bay overnight cruises</a> on GetYourGuide &mdash; hotel pickup, all meals included.", ">Book Ha Long Bay overnight cruises</a> (partner link)."),
  ("vietnam-10-day-itinerary-mid-range.html", ">Book Cu Chi Tunnels &amp; Mekong Delta tours</a> on GetYourGuide &mdash; hotel pickup and English guides included.", ">Book Cu Chi Tunnels &amp; Mekong Delta tours</a> (partner link)."),
  ("vietnam-10-day-itinerary-mid-range.html", "<tr><td>GetYourGuide</td><td>Book tours, cruises, and activities</td>", "<tr><td>Tour booking app</td><td>Book tours, cruises, and activities</td>"),
- ("vietnam-travel-packing-guide-from-india.html", "rel=\"nofollow noopener sponsored\">12Go Asia</a>).", "rel=\"nofollow noopener sponsored\">partner link</a>)."),
+ ("vietnam-travel-packing-guide.html", "rel=\"nofollow noopener sponsored\">12Go Asia</a>).", "rel=\"nofollow noopener sponsored\">partner link</a>)."),
  ("flights.html", "Search and compare hotel deals from Trip.com — great prices worldwide.", "Search and compare hotel prices."),
  ("index.html", "Book tours, day trips, and experiences worldwide. Best price guarantee by GetYourGuide.", "Book tours, day trips, and experiences worldwide."),
 ]
