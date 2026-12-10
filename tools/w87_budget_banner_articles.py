@@ -94,19 +94,27 @@ plans, problems, n = {}, [], 0
 for path in sorted(glob.glob(os.path.join(BLOG, "*.html"))):
     slug = os.path.basename(path)[:-5]
     s = open(path, encoding="utf-8").read()
-    new = CSSBLOCK.sub("", BLOCK.sub("", s))
+    # keep the old CSS block's place (a placeholder), so a re-run does not move it past later scripts' head styles
+    new = CSSBLOCK.sub("", CSSBLOCK.sub("\x00PS-BUD-CSS\x00", BLOCK.sub("", BLOCK.sub("\x00PS-BUD\x00", s, count=1)), count=1))
     if slug in JAPAN:
-        at = anchor(new)
-        if at < 0:
-            problems.append(slug + " (no budget or FAQ heading)")
-            continue
-        new = new[:at] + banner(slug) + new[at:]
+        if "\x00PS-BUD\x00" in new:   # a re-run keeps the banner where it is (later scripts such as w125 add boxes around it)
+            new = new.replace("\x00PS-BUD\x00", banner(slug), 1)
+        else:
+            at = anchor(new)
+            if at < 0:
+                problems.append(slug + " (no budget or FAQ heading)")
+                continue
+            new = new[:at] + banner(slug) + new[at:]
         heads = list(re.finditer(r"(?m)^[ \t]*</head>", new))
         if len(heads) != 1:
             problems.append(slug + " (</head>)")
             continue
-        new = new[:heads[0].start()] + CSS + new[heads[0].start():]
+        if "\x00PS-BUD-CSS\x00" in new:
+            new = new.replace("\x00PS-BUD-CSS\x00", CSS, 1)
+        else:
+            new = new[:heads[0].start()] + CSS + new[heads[0].start():]
         n += 1
+    new = new.replace("\x00PS-BUD-CSS\x00", "").replace("\x00PS-BUD\x00", "")   # a page that no longer gets the banner
     if new != s:
         plans[path] = new
 missing = JAPAN - {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(BLOG, "*.html"))}

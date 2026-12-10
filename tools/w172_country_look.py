@@ -440,8 +440,8 @@ COUNTRIES = {
         "quick": [
             ("&#128506;", "The route", "Bangkok 2 days, Chiang Mai 2, the islands 3", "itinerary",
              "the chaotic, food-obsessed capital (2 days), the cultural heartland of the north (2 days), and the tropical island coast (3 days)"),
-            ("&#9992;&#65039;", "Between cities", "Book domestic flights 3-4 weeks ahead", "itinerary",
-             "3&ndash;4 weeks ahead for the best prices"),
+            ("&#9992;&#65039;", "Between cities", "Book domestic flights a few weeks ahead", "itinerary",
+             "Book domestic flights a few weeks ahead; fares change with the date"),
             ("&#127983;", "The Grand Palace", "Start at 8:30 am, before the heat and the crowds", "day-1",
              "Start early (8:30 AM) at the Grand Palace"),
             ("&#9728;&#65039;", "Best months", "November to February: the cool, dry season", "best-time",
@@ -1118,6 +1118,8 @@ for slug, c in COUNTRIES.items():
     # remove what an earlier run added
     s = re.sub(r'<!-- ps-country:scene -->.*?<!-- /ps-country:scene -->', "", s, flags=re.S)
     s = re.sub(r'<!-- ps-country:band -->.*?<!-- /ps-country:band -->\n?', "", s, flags=re.S)
+    # keep the old block's place (a placeholder) so a re-run does not move it past later scripts' head styles (w174)
+    s = re.sub(r'<style id="ps-country-css">.*?</style>\n?', "\x00PS-COUNTRY-CSS\x00", s, count=1, flags=re.S)
     s = re.sub(r'<style id="ps-country-css">.*?</style>\n?', "", s, flags=re.S)
     s = re.sub(r'<!-- ps-country:bg -->.*?<!-- /ps-country:bg -->\n?', "", s, flags=re.S)
     # hero: drop the stock photo, add the drawn scene
@@ -1158,7 +1160,11 @@ for slug, c in COUNTRIES.items():
         s = re.sub(r'(<h2 id="[^"]+"[^>]*>)((?:&#x[0-9A-Fa-f]+;)+)\s*', r'\1<span class="ps-h2e" aria-hidden="true">\2</span>', s)
     s, _ = tile_icons.swap(s)
     assert s.count("</head>") == 1
-    s = s.replace("</head>", css(c).replace("</style>", (bd[0] if bd else "") + (ph[0] if ph else "") + "</style>") + "</head>")
+    block = css(c).replace("</style>", (bd[0] if bd else "") + (ph[0] if ph else "") + "</style>")
+    if "\x00PS-COUNTRY-CSS\x00" in s:
+        s = s.replace("\x00PS-COUNTRY-CSS\x00", block, 1)
+    else:
+        s = s.replace("</head>", block + "</head>")
     if s != orig:
         changed[path] = (s, n)
 
