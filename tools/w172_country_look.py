@@ -192,6 +192,12 @@ AU_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='33' cy='11' r='3.4' fill='%23C1C}'/>"
            "</svg>")
 
+NZ_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23eef3ea'/>"
+           "<path d='M10 38 C10 22 16 10 28 10 C36 10 38 20 32 24 C27 27 22 22 25 18 C27 16 30 17 30 19' stroke='%23C1C}' stroke-width='3' fill='none' stroke-linecap='round'/>"
+           "<circle cx='36' cy='36' r='2.2' fill='%23C2C}'/><circle cx='8' cy='8' r='2.2' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -754,6 +760,26 @@ COUNTRIES = {
         "cities": "city-specific-tips",
         "packing": "the-complete-australia-packing",
         "h2_plain": True,
+        "hero_pad": 200,
+    },
+    "new-zealand-travel-packing-guide": {
+        "code": "nz", "name": "New Zealand", "region": "Oceania",
+        "places": "Auckland · Rotorua · Wellington · Queenstown · Milford Sound",
+        "scene": "nz-fiord", "tile": NZ_TILE,
+        "c1": "2f6a4e", "c1dark": "1e4a36", "c2": "2f7a9a", "c3": "b8402e", "tint": "eef3ea",
+        "hero": ("1e2a52", "2c3660", "c0786a"),
+        "quick": [
+            ("&#128706;", "Entry", "NZeTA or visa before you fly, then the free NZTD", "visa-entry-requirements",
+             "everyone arriving must complete the new zealand traveller declaration"),
+            ("&#9728;&#65039;", "Best time", "October to April; the seasons are reversed", "best-time-to-visit",
+             "seasons are opposite to the northern hemisphere"),
+            ("&#128179;", "Money", "Contactless almost everywhere; a little cash for the country", "money",
+             "contactless card and phone payments are accepted almost everywhere"),
+            ("&#128268;", "Plugs", "Type I, the same as Australia", "what-to-pack-by",
+             "same as australia"),
+        ],
+        "cities": "must-visit-cities-regions",
+        "packing": "what-to-pack-by",
         "hero_pad": 200,
     },
     "nepal-travel-packing-guide": {

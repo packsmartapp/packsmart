@@ -22,7 +22,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (208)
+## Later (211)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -67,6 +67,7 @@ Nothing.
 - **28 Feb 2027**, eSIM promo (20% first order) ends (pages with the eSIM promo link). Remove the promo copy (CLAUDE.md, Affiliate rules).
 - **1 Mar 2027**, 2027 night cherry light-ups in Tokyo and Kyoto (the note has 2026 times) (docs/research/cherry-blossom-sources.md (night section), Packy). Read GO TOKYO's yozakura story and Kyoto Navi's spring night list for 2027; replace the 2026 times; re-run w74 and node tools/packy_eval.mjs.
 - **1 Mar 2027**, Cherry blossoms 2027: forecasts and festival dates (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). Re-check the JMA and each park's or festival's page; replace 'not announced' where dates are out.
+- **1 Mar 2027**, New Zealand biosecurity instant fine: a proposed rise to NZD 800 for high-risk items (NZD 400 on MPI's pages, Dec 2026) (/blog/new-zealand-travel-packing-guide (biosecurity section), docs/research/new-zealand-entry-notes.md). Read MPI's 'How to declare items when arriving in NZ' and fines pages; update the amount if changed. Also re-check the NZeTA visa waiver list (Kuwait suspended) and the NZTD page.
 - **1 Mar 2027**, Okinawa: Yui Rail timetable data runs to 28 Feb 2027 (/blog/okinawa-guide (w161), docs/research/okinawa-sources.md). Read the new timetable; update the note and re-run w161 and w74.
 - **1 Mar 2027**, Quarterly fare re-check (D64) and JAPAN RAIL PASS prices (D65) (every page with a dated fare or pass price). Re-read each operator's fare page; update fare and checked date only after a real re-check (B104).
 - **1 Mar 2027**, Sagano Romantic Train: winter break ends, new cars from 1 March 2027 (/blog/fushimi-inari-arashiyama (w157)). Update the warning box from the operator's own page; re-run w157.
@@ -205,6 +206,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/bali-entry-notes.md (docs/research/bali-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/maldives-entry-notes.md (docs/research/maldives-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/nepal-entry-notes.md (docs/research/nepal-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/new-zealand-entry-notes.md (docs/research/new-zealand-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/singapore-entry-notes.md (docs/research/singapore-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/south-korea-entry-notes.md (docs/research/south-korea-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -218,6 +220,7 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/dubai-travel-packing-guide (/blog/dubai-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/maldives-travel-packing-guide (/blog/maldives-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/nepal-travel-packing-guide (/blog/nepal-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/new-zealand-travel-packing-guide (/blog/new-zealand-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide (/blog/singapore-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/south-korea-travel-packing-guide (/blog/south-korea-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/sri-lanka-travel-packing-guide (/blog/sri-lanka-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.

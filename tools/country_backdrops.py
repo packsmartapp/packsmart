@@ -2504,3 +2504,104 @@ def _au_phone():
 
 BACKDROPS.update({"au": _australia})
 PHONES.update({"au": _au_phone})
+
+
+# New Zealand (w172, 10 Dec 2026, B146): a pale fern-green wall with faint koru marks, paua shells swaying on a line
+# across the top, a silver fern frond down each side, green hills dotted with sheep at the foot, pohutukawa blossoms
+# drifting.
+def _nz_paua(x, y, i, sway=True, s=1.0):
+    """A paua shell hanging from the line: an oval of blue, green and violet with its row of holes."""
+    g = "<path d='M0 0 V5' stroke='#6a6a6a' stroke-width='1.1'/>"
+    g += "<ellipse cx='0' cy='17' rx='10' ry='13' fill='#2f7a8a'/>"
+    g += "<ellipse cx='-2' cy='15' rx='7' ry='9' fill='#4aa0a0'/><ellipse cx='2' cy='19' rx='5' ry='6' fill='#6a5aa8' opacity='.7'/>"
+    g += "<ellipse cx='-1' cy='14' rx='3' ry='4' fill='#9ad8c8' opacity='.8'/>"
+    g += "".join("<circle cx='%.1f' cy='%.1f' r='.9' fill='#1e3a44'/>" % (7.5 - k * .3, 9 + k * 3.2) for k in range(5))
+    g += "<ellipse cx='0' cy='17' rx='10' ry='13' fill='none' stroke='#d8d0c0' stroke-width='1'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .8, body)
+
+
+def _nz_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_nz_paua(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _nz_fern():
+    """A silver fern frond hanging down and curling at the tip: green above, silver below (260 x 520)."""
+    out = ["<path d='M20 10 C90 60 150 160 160 280 C168 380 150 450 120 490 C110 504 96 506 92 494 C90 484 104 480 108 490' "
+           "fill='none' stroke='#5a6e52' stroke-width='5' stroke-linecap='round'/>"]
+    for k in range(1, 24):
+        t = k / 24.0
+        x = 20 + 140 * math.sin(t * 1.7) * (1 - t * .3)
+        y = 10 + 480 * t
+        L = 70 * (1 - t) ** .8 + 10
+        out.append("<path d='M%.1f %.1f q%.1f %.1f %.1f %.1f' stroke='#4e7a52' stroke-width='6' fill='none' stroke-linecap='round'/>"
+                   % (x, y, -L * .5, L * .05, -L, L * .35))
+        out.append("<path d='M%.1f %.1f q%.1f %.1f %.1f %.1f' stroke='#dfe8e0' stroke-width='5' fill='none' stroke-linecap='round'/>"
+                   % (x, y, L * .5, L * .05, L, L * .35))
+    return "".join(out)
+
+
+def _nz_tiles():
+    """A band of green hills dotted with sheep, one 60 x 60 repeat."""
+    sheep = "".join("<g transform='translate(%d %d)'><ellipse rx='4' ry='2.8' fill='#fbfaf4'/><circle cx='4' cy='-1' r='1.5' fill='#3a3a3a'/></g>" % xy
+                    for xy in ((14, 40), (40, 47), (50, 36)))
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#cfe4e8'/>"
+            "<path d='M0 30 Q15 18 30 28 T60 30 V60 H0Z' fill='#7aa860'/>"
+            "<path d='M0 44 Q20 34 40 42 T60 44 V60 H0Z' fill='#5e9450'/>" + sheep + "</svg>")
+
+
+def _nz_wall():
+    marks = "".join("<g transform='translate(%d %d)'><path d='M0 6 C-8 6 -8 -6 0 -6 C6 -6 6 2 1 2' fill='none' stroke='#5e8a5a' stroke-width='1.1' opacity='.2'/></g>"
+                    % (x + (35 if (y // 70) % 2 else 0), y) for x in range(20, 440, 70) for y in range(20, 440, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='67'/>"
+            "<feColorMatrix values='0 0 0 0 .70  0 0 0 0 .80  0 0 0 0 .70  0 0 0 .9 -.38'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + marks + "</svg>")
+
+
+def _nz_bloom(rot):
+    """A pohutukawa blossom: a red puff of stamens."""
+    return ("<g transform='rotate(%d)'>" % rot
+            + "".join("<path d='M0 0 l%.1f %.1f' stroke='#c8302c' stroke-width='1.3' stroke-linecap='round'/>"
+                      % (8 * math.cos(math.radians(a)), 8 * math.sin(math.radians(a))) for a in range(0, 360, 30))
+            + "<circle r='2' fill='#e0b040'/></g>")
+
+
+def _new_zealand():
+    css = (_frame_css("nz", "#eef3ea", _uri(_nz_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_nz_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayNz 3.8s ease-in-out infinite}"
+           "@keyframes psSwayNz{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _nz_string(320, 56, 7)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _nz_fern()) + v % ("r", _nz_fern())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_nz_bloom, 131, 9) + '</div>')
+    return css, html
+
+
+def _nz_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _nz_string(560, 28, 11, s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _nz_string(200, 16, 5, sway=False, s=.9, pad=.2) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayNzp 3.8s ease-in-out infinite}"
+            "@keyframes psSwayNzp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}")
+    return _phone_css("nz", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"nz": _new_zealand})
+PHONES.update({"nz": _nz_phone})
