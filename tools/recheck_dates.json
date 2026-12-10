@@ -176,6 +176,18 @@
       "what": "ETIAS start date (not announced)",
       "where": "/blog/europe-travel-packing-list Documents list, docs/research/travel-entry-sources.md; also the Germany, France and other Schengen guides",
       "how": "Read travel-europe.europa.eu/etias_en; once a start date is announced, update every page that says ETIAS is not in operation yet."
+    },
+    {
+      "due": "2027-12-01",
+      "what": "South Korea's temporary K-ETA exemption ends 31 Dec 2027",
+      "where": "/blog/south-korea-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/south-korea-entry-notes.md",
+      "how": "Read the K-ETA site's notices: extended again, ended or made permanent? Update the page, the FAQ and the chip's fact in w172."
+    },
+    {
+      "due": "2027-04-01",
+      "what": "N Seoul Tower closed for remodelling January to March 2027",
+      "where": "/blog/south-korea-travel-packing-guide (Top Experiences)",
+      "how": "Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line."
     }
   ]
 }

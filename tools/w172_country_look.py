@@ -178,6 +178,13 @@ NP_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M6 34 H38' stroke='%23C1C}' stroke-width='2.4' stroke-linecap='round'/>"
            "</svg>")
 
+KR_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f6f0e2'/>"
+           "<rect x='7' y='7' width='30' height='30' fill='none' stroke='%23C1C}' stroke-width='2.4'/>"
+           "<path d='M7 22 H37 M22 7 V37 M14 7 V14 H7 M30 37 V30 H37 M30 7 V14 H37 M14 37 V30 H7' fill='none' stroke='%23C1C}' stroke-width='1.6'/>"
+           "<circle cx='22' cy='22' r='4' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -695,6 +702,29 @@ COUNTRIES = {
         ],
         "cities": None,
         "packing": "what-to-pack",
+        "h2_plain": True,
+        "hero_pad": 200,
+    },
+    # the South Korea guide (10 Dec 2026, B141, owner: "do South Korea"; already a global guide): Seoul at dusk, a palace
+    # gate between palace walls; a window-lattice tile
+    "south-korea-travel-packing-guide": {
+        "code": "kr", "name": "South Korea", "region": "Asia",
+        "places": "Seoul · Busan · Jeju · Gyeongju · the DMZ",
+        "scene": "kr-palace", "tile": KR_TILE,
+        "c1": "2a4ea0", "c1dark": "1c3670", "c2": "c8302c", "c3": "2f7a5e", "tint": "f6f0e2",
+        "hero": ("1c2650", "23305e", "4a4a86"),
+        "quick": [
+            ("&#128706;", "Entry", "K-ETA before you fly, or the free e-Arrival Card", "visa-entry-requirements-by",
+             "exempt from the k-eta until 31 december 2027"),
+            ("&#9728;&#65039;", "Best time", "Spring and autumn; cherry blossoms in early April", "best-time-to-visit",
+             "are the best seasons"),
+            ("&#128179;", "Money", "Cards almost everywhere; some won for markets", "money",
+             "cards are accepted almost everywhere"),
+            ("&#128268;", "Plugs", "220 V, two round pins (the European plug)", "the-complete-south-korea",
+             "sockets take plugs with two round pins"),
+        ],
+        "cities": "city-specific-tips",
+        "packing": "the-complete-south-korea",
         "h2_plain": True,
         "hero_pad": 200,
     },

@@ -98,7 +98,9 @@ stupa with coconut palms, drawn, no people and no lettering, kind "lk-sigiriya")
 Caspian at dusk: three flame-shaped towers lit on the hill, the Old City walls and the round Maiden Tower, a white wave of a
 building and the seafront boulevard with lamps, drawn, no people and no lettering, kind "baku-flames"). The Nepal guide (10 Dec 2026, D83) has Kathmandu at dawn:
 snow peaks, the white dome of a great stupa with painted eyes and prayer flags, a tiered pagoda temple and brick houses, drawn,
-no people and no lettering, kind "np-stupa").
+no people and no lettering, kind "np-stupa"). The South Korea guide (10 Dec 2026, B141) has Seoul at dusk: granite
+peaks, a broadcast tower on a green hill, a palace gate with a two-tier painted roof between palace walls, tiled hanok roofs
+and ginkgo trees in autumn gold, drawn, no people and no lettering, kind "kr-palace").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -3194,10 +3196,87 @@ def _np_stupa():
     return out + peaks + snow + hills + houses + pg + stupa + flags + street
 
 
+def _kr_palace():
+    # South Korea guide (w172, 10 Dec 2026, B141): Seoul at dusk. Granite peaks behind the city, a broadcast tower on the
+    # green hill to the right, a palace gate in the middle (a stone base with three arched openings and a two-tier roof
+    # with upturned eaves painted green and red underneath), the palace wall either side, tiled hanok roofs on the left
+    # and ginkgo trees in autumn gold along the street. Drawn, not a copy of any photo; no people, no lettering.
+    out = _sky("psKr", "#23305e", "#4a4a86", "#e8906a", "#ffd2a0", 980, 96)
+    peaks = ('<path d="M-600 110 L-470 60 L-400 76 L-300 26 L-230 50 L-150 8 L-70 40 L20 18 L90 54 L180 30 L260 70 '
+             'L360 60 L1400 70 L1500 40 L1600 66 L1800 50 V120 H-600Z" fill="#6c6a98"/>'
+             '<path d="M-300 26 L-280 60 L-310 70Z M-150 8 L-128 48 L-162 56Z M20 18 L40 52 L8 58Z" fill="#9a96c0" opacity=".7"/>')
+    # city towers, faint, behind the palace
+    towers = ""
+    for x, w, h in ((300, 36, 70), (344, 24, 96), (376, 40, 60), (580, 30, 84), (616, 44, 64), (1180, 34, 88), (1222, 28, 66), (1256, 40, 104), (1304, 30, 74)):
+        towers += '<rect x="%d" y="%d" width="%d" height="%d" fill="#5a5a8a" opacity=".75"/>' % (x, 160 - h, w, h)
+        towers += "".join('<rect x="%d" y="%d" width="4" height="3" fill="#ffd98f" opacity=".55"/>' % (xx, yy)
+                          for xx in range(x + 5, x + w - 4, 9) for yy in range(170 - h, 156, 12))
+    # Namsan: green hill with the tower
+    nam = '<path d="M840 170 Q960 60 1100 72 Q1220 80 1320 170Z" fill="#3e5a4a"/>'
+    nam += ('<path d="M1012 76 L1018 20 L1022 20 L1028 76Z" fill="#e8e4ec"/>'
+            '<path d="M1004 26 H1036 L1032 14 H1008Z" fill="#d8d0e4"/><rect x="1008" y="10" width="24" height="4" fill="#bdb4cc"/>'
+            '<path d="M1020 10 V-22" stroke="#d0c8dc" stroke-width="2.4"/><circle cx="1020" cy="-23" r="2.4" fill="#ff7a6a"/>'
+            '<path d="M1006 20 H1034" stroke="#ffd98f" stroke-width="1.6" opacity=".9"/>')
+    # palace wall
+    wall = ('<path d="M-600 188 V162 H1800 V188Z" fill="#b89a86"/>'
+            '<path d="M-600 162 H1800 V156 H-600Z" fill="#3a3448"/>'
+            '<path d="M-600 156 Q600 150 1800 156 V160 H-600Z" fill="#4a4258"/>')
+    wall += "".join('<rect x="%d" y="166" width="38" height="9" fill="#a68a76" opacity=".6"/>' % x for x in range(-596, 1800, 44))
+    wall += "".join('<rect x="%d" y="178" width="38" height="9" fill="#a68a76" opacity=".6"/>' % x for x in range(-574, 1800, 44))
+    # hanok roofs behind the palace wall on the left: dark tiled roofs with upturned ends, a lit window or two below
+    hanok = ""
+    for x, w, y in ((-580, 150, 128), (-410, 130, 120), (-260, 160, 132), (-80, 140, 124), (840, 0, 0)):
+        if not w:
+            continue
+        hanok += '<rect x="%d" y="%d" width="%d" height="%d" fill="#e8dcc6"/>' % (x + 14, y + 14, w - 28, 160 - y - 14)
+        hanok += "".join('<rect x="%d" y="%d" width="10" height="10" fill="#ffd98f" opacity=".85"/>' % (xx, y + 20) for xx in range(x + 24, x + w - 28, 26))
+        hanok += ('<path d="M%d %d Q%d %d %d %d H%d Q%d %d %d %d L%d %d Q%d %d %d %d H%d Q%d %d %d %d Z" fill="#2c2a3c"/>'
+                  % (x - 8, y + 4, x + 8, y + 16, x + 28, y + 14, x + w - 28, x + w - 8, y + 16, x + w + 8, y + 4,
+                     x + w - 20, y - 12, x + w * .5 + 30, y - 16, x + w * .5, y - 16, x + w * .5 - 30, x + 20, y - 12, x - 8, y + 4))
+        hanok += '<path d="M%d %d H%d" stroke="#4a4660" stroke-width="3" stroke-linecap="round"/>' % (x + w * .5 - 30, y - 16, x + w * .5 + 30)
+        hanok += "".join('<path d="M%d %d V%d" stroke="#45425a" stroke-width="1"/>' % (xx, y - 8, y + 12) for xx in range(x + 12, x + w - 8, 9))
+    # the palace gate, centred at x 470
+    cx = 470
+    g = '<rect x="%d" y="112" width="340" height="76" fill="#cbbfae"/>' % (cx - 170)
+    g += "".join('<rect x="%d" y="%d" width="40" height="12" fill="#b8ab98" opacity=".7"/>' % (x, y) for x in range(cx - 166, cx + 166, 44) for y in (118, 136, 154, 172))
+    for ax in (cx - 90, cx, cx + 90):
+        g += '<path d="M%d 188 V150 Q%d 126 %d 150 V188Z" fill="#2a2438"/>' % (ax - 22, ax, ax + 22)
+        g += '<path d="M%d 150 Q%d 126 %d 150" stroke="#e0d6c6" stroke-width="2" fill="none"/>' % (ax - 22, ax, ax + 22)
+    g += '<path d="M%d 112 H%d V106 H%d Z" fill="#9a8c7a"/>' % (cx - 176, cx + 176, cx - 176)
+    # lower pavilion: red pillars, green-and-red painted brackets, the first roof
+    g += '<rect x="%d" y="80" width="220" height="26" fill="#a8322c"/>' % (cx - 110)
+    g += "".join('<rect x="%d" y="80" width="6" height="26" fill="#7a1e1c"/>' % x for x in range(cx - 108, cx + 110, 31))
+    g += '<rect x="%d" y="74" width="236" height="7" fill="#2f8a6a"/>' % (cx - 118)
+    g += "".join('<rect x="%d" y="75" width="5" height="5" fill="#e0b040"/>' % x for x in range(cx - 114, cx + 116, 12))
+    roof1 = '<path d="M%d 76 Q%d 62 %d 60 H%d Q%d 62 %d 76 Q%d 66 %d 50 H%d Q%d 66 %d 76Z" fill="#2a2a3c"/>' % (
+        cx - 176, cx - 140, cx - 120, cx + 120, cx + 140, cx + 176, cx + 120, cx + 90, cx - 90, cx - 120, cx - 176)
+    g += roof1
+    g += '<path d="M%d 76 Q%d 62 %d 60 M%d 76 Q%d 62 %d 60" stroke="#4a4a60" stroke-width="2" fill="none"/>' % (cx - 176, cx - 140, cx - 120, cx + 176, cx + 140, cx + 120)
+    # upper pavilion and the top roof
+    g += '<rect x="%d" y="34" width="150" height="18" fill="#a8322c"/>' % (cx - 75)
+    g += "".join('<rect x="%d" y="34" width="5" height="18" fill="#7a1e1c"/>' % x for x in range(cx - 73, cx + 76, 30))
+    g += '<rect x="%d" y="29" width="164" height="6" fill="#2f8a6a"/>' % (cx - 82)
+    g += '<rect x="%d" y="38" width="36" height="12" fill="#1f3a5a"/>' % (cx - 18)  # the name board, left blank
+    g += '<path d="M%d 32 Q%d 18 %d 14 H%d Q%d 18 %d 32 Q%d 18 %d 0 H%d Q%d 18 %d 32Z" fill="#2a2a3c"/>' % (
+        cx - 128, cx - 100, cx - 84, cx + 84, cx + 100, cx + 128, cx + 84, cx + 60, cx - 60, cx - 84, cx - 128)
+    g += '<path d="M%d 0 H%d" stroke="#3a3a50" stroke-width="5" stroke-linecap="round"/>' % (cx - 64, cx + 64)
+    g += '<path d="M%d 0 q-6 -10 2 -12 M%d 0 q6 -10 -2 -12" stroke="#3a3a50" stroke-width="3" fill="none"/>' % (cx - 62, cx + 62)
+    # ginkgo trees in gold along the street
+    trees = ""
+    for x in (-470, -250, -40, 700, 780, 1380, 1520, 1660):
+        trees += '<rect x="%d" y="150" width="6" height="38" fill="#4a3428"/>' % (x - 3)
+        trees += '<path d="M%d 154 Q%d 118 %d 86 Q%d 118 %d 154Z" fill="#e8b830"/>' % (x - 26, x - 24, x, x + 24, x + 26)
+        trees += '<path d="M%d 150 Q%d 122 %d 100 Q%d 124 %d 150Z" fill="#f2cc4a" opacity=".8"/>' % (x - 14, x - 12, x + 2, x + 10, x + 12)
+    street = '<path d="M-600 188 H1800 V220 H-600Z" fill="#9a8a7a"/>'
+    street += "".join('<rect x="%d" y="%d" width="26" height="5" fill="#b6a694" opacity=".6"/>' % (x, y) for x in range(-596, 1800, 32) for y in (196, 208))
+    leaves = "".join('<path d="M%d %d l4 -3 l1 4z" fill="#f2c23a" opacity=".85"/>' % (x, 192 + (x * 7) % 20) for x in range(-560, 1800, 37))
+    return out + peaks + towers + nam + hanok + wall + g + trees + street + leaves
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa, "kr-palace": _kr_palace}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

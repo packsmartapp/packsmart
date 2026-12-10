@@ -2285,3 +2285,111 @@ def _np_phone():
 
 BACKDROPS.update({"np": _nepal})
 PHONES.update({"np": _np_phone})
+
+
+# South Korea (w172, 10 Dec 2026, B141): pale hanji paper with a faint window-lattice pattern, blue-and-red silk
+# lanterns (cheongsachorong) swaying on a string across the top, a pine branch with cones down each side, a band of
+# painted palace-eave pattern (dancheong) at the foot and ginkgo leaves drifting. Drawn, no lettering.
+
+def _kr_lantern(x, y, i, sway=True, s=1.0):
+    """A silk lantern: a blue top band, a red body, a gold cap and a red tassel."""
+    g = "<path d='M0 0 V7' stroke='#6a5a44' stroke-width='1.2'/>"
+    g += "<rect x='-6' y='6' width='12' height='3' rx='1' fill='#c8962e'/>"
+    g += "<path d='M-10 9 H10 V15 H-10Z' fill='#2a4ea0'/>"
+    g += "<path d='M-10 15 H10 L9 33 Q0 36 -9 33Z' fill='%s'/>" % ("#c8302c", "#d8423a")[i % 2]
+    g += "<path d='M-6 17 V31 M0 17 V33 M6 17 V31' stroke='#f4c6a0' stroke-width='.7' opacity='.6'/>"
+    g += "<rect x='-6' y='33' width='12' height='3' rx='1' fill='#c8962e'/>"
+    g += "<path d='M0 36 V48 M-2 38 V47 M2 38 V47' stroke='#c8302c' stroke-width='1.2' stroke-linecap='round'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _kr_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_kr_lantern(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _kr_pine():
+    """A pine branch reaching in and down: tufts of needles in fans and a few brown cones (260 x 520)."""
+    out = ["<path d='M0 16 C80 40 140 120 150 230 C158 330 140 420 118 512' fill='none' stroke='#5a3e2a' stroke-width='5' stroke-linecap='round'/>"]
+    for k in range(9):
+        t = (k + .4) / 9.0
+        x = 6 + t * 144 - (t ** 2) * 14
+        y = 20 + t * 480
+        side = 1 if k % 2 else -1
+        tx, ty = x + side * 26, y + 6
+        out.append("<path d='M%.1f %.1f L%.1f %.1f' stroke='#5a3e2a' stroke-width='3' stroke-linecap='round'/>" % (x, y, tx, ty))
+        for a in range(-80, 81, 14):
+            dx, dy = 30 * math.cos(math.radians(a)) * side, -30 * math.sin(math.radians(a)) * .6 - 6
+            out.append("<path d='M%.1f %.1f l%.1f %.1f' stroke='%s' stroke-width='1.8' stroke-linecap='round'/>"
+                       % (tx, ty, dx, dy, ("#2f5a3a", "#3f6e46")[(a // 14) % 2]))
+        if k % 3 == 1:
+            cx, cy = tx + side * 4, ty + 14
+            out.append("<ellipse cx='%.1f' cy='%.1f' rx='6' ry='9' fill='#8a5a32'/>" % (cx, cy))
+            out.append("<path d='M%.1f %.1f h12 M%.1f %.1f h10 M%.1f %.1f h8' stroke='#5a3a1e' stroke-width='1' transform='translate(-6 0)'/>"
+                       % (cx, cy - 4, cx + 1, cy, cx + 2, cy + 4))
+    return "".join(out)
+
+
+def _kr_tiles():
+    """A band of dancheong, one 60 x 60 repeat: green ground, a red and white flower medallion, blue and gold bands."""
+    petals = "".join("<circle cx='%.1f' cy='%.1f' r='6' fill='%s'/>" % (30 + 10 * math.cos(a), 30 + 10 * math.sin(a), ("#c8302c", "#e0605a")[k % 2])
+                     for k, a in enumerate(i * math.pi / 4 for i in range(8)))
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#2f7a5e'/>"
+            "<rect y='0' width='60' height='6' fill='#2a4ea0'/><rect y='54' width='60' height='6' fill='#2a4ea0'/>"
+            "<rect y='6' width='60' height='2' fill='#e8b830'/><rect y='52' width='60' height='2' fill='#e8b830'/>"
+            + petals + "<circle cx='30' cy='30' r='6' fill='#fdf6e8'/><circle cx='30' cy='30' r='2.6' fill='#e8b830'/>"
+            "<path d='M0 30 L6 24 L6 36Z M60 30 L54 24 L54 36Z' fill='#fdf6e8' opacity='.8'/></svg>")
+
+
+def _kr_wall():
+    marks = "".join("<g transform='translate(%d %d)'><path d='M-10 -10 H10 V10 H-10Z M-10 0 H10 M0 -10 V10 M-5 -10 V-5 H-10 M5 10 V5 H10' fill='none' stroke='#b8a684' stroke-width='1' opacity='.24'/></g>"
+                    % (x + (35 if (y // 70) % 2 else 0), y) for x in range(20, 440, 70) for y in range(20, 440, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='53'/>"
+            "<feColorMatrix values='0 0 0 0 .84  0 0 0 0 .78  0 0 0 0 .66  0 0 0 .9 -.4'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.28'/>" + marks + "</svg>")
+
+
+def _kr_leaf(rot):
+    """A ginkgo leaf in autumn gold: a fan on a short stem."""
+    return ("<g transform='rotate(%d)'><path d='M0 6 L0 1' stroke='#b88a1e' stroke-width='1.2'/>"
+            "<path d='M0 1 L-8 -5 Q0 -10 8 -5Z' fill='#e8b830'/><path d='M0 1 L0 -7' stroke='#c8962e' stroke-width='.7'/></g>" % rot)
+
+
+def _korea():
+    css = (_frame_css("kr", "#f6f0e2", _uri(_kr_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_kr_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayKr 4.4s ease-in-out infinite}"
+           "@keyframes psSwayKr{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _kr_string(320, 56, (0.14, 0.38, 0.62, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _kr_pine()) + v % ("r", _kr_pine())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_kr_leaf, 113, 9) + '</div>')
+    return css, html
+
+
+def _kr_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _kr_string(560, 28, (0.08, 0.25, 0.42, 0.58, 0.75, 0.92), s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _kr_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.85) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayKrp 4.4s ease-in-out infinite}"
+            "@keyframes psSwayKrp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("kr", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"kr": _korea})
+PHONES.update({"kr": _kr_phone})
