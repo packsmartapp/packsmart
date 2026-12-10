@@ -284,6 +284,12 @@
       "what": "Greece: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, customs, carrying the passport and the driving-permit line, read on GOV.UK's Greece travel advice on 10 Dec 2026",
       "where": "/blog/greece-travel-packing-guide (Visa & Entry section, Money and Costs, FAQ and its JSON-LD)",
       "how": "Read GOV.UK's Greece entry requirements and safety pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ."
+    },
+    {
+      "due": "2027-03-10",
+      "what": "Spain: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, Spanish border checks, customs, the Balearic resort alcohol rules, and the urban speed limits and tourist-tax lines (general knowledge, not from an official page read in the sandbox), read on GOV.UK's Spain travel advice on 10 Dec 2026",
+      "where": "/blog/spain-travel-packing-guide (Visa & Entry, Mallorca card, Car Rental, Money and Costs, FAQ and its JSON-LD)",
+      "how": "Read GOV.UK's Spain entry and safety pages again, try travel-europe.europa.eu/etias and the DGT's speed-limit page; update the lines and the FAQ."
     }
   ]
 }
