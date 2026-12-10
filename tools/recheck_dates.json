@@ -308,6 +308,12 @@
       "what": "Japan 7-day budget itinerary: the Osaka Castle museum (Main Tower) fee and the teamLab Borderless price are estimates with no source note (the castle site did not load in the sandbox; teamLab prices by date); add them to japan-prices-sources.md from the official pages or keep them labelled as estimates",
       "where": "/blog/japan-7-day-itinerary-budget",
       "how": "Read the Osaka Castle Main Tower and teamLab Borderless ticket pages; update the note, the day 7 text, the Full Budget table and the About these prices line"
+    },
+    {
+      "due": "2027-03-10",
+      "what": "Vietnam 10-day itinerary: the visa FAQ (25 visa-free countries for 45 days, e-visa up to 90 days, 3 to 5 working days), from docs/research/vietnam-entry-notes.md, checked 10 December 2026",
+      "where": "/blog/vietnam-10-day-itinerary-mid-range",
+      "how": "Re-read the Vietnam National Authority of Tourism's visa pages; update the note, both copies of the visa FAQ and the Vietnam guide together"
     }
   ]
 }
