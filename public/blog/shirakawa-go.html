@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -857,7 +858,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="from-kanazawa">The bus from Kanazawa</h2>
 <p>Nohi Bus runs the Takayama &ndash; Shirakawa-go &ndash; Kanazawa line jointly with Hokuriku Railroad and others. It changed its times and fares on <strong>1 December 2026</strong>; the timetable below is the one in force from that day (it has no end date).</p>
-<table class="ps-tt checklist-table">
+<div class="ps-tscroll"><table class="ps-tt checklist-table">
 <thead><tr><th>Leaves Kanazawa Station</th><th>Arrives Shirakawa-go</th></tr></thead>
 <tbody>
 <tr><td>8:10</td><td>9:25</td></tr>
@@ -869,8 +870,8 @@ html{scroll-behavior:smooth}
 <tr><td>13:20</td><td>14:35</td></tr>
 <tr><td>14:00</td><td>15:25</td></tr>
 <tr><td>16:00</td><td>17:15</td></tr>
-</tbody></table>
-<table class="ps-tt checklist-table">
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
+<div class="ps-tscroll"><table class="ps-tt checklist-table">
 <thead><tr><th>Leaves Shirakawa-go</th><th>Arrives Kanazawa Station</th></tr></thead>
 <tbody>
 <tr><td>8:50</td><td>10:05</td></tr>
@@ -882,7 +883,7 @@ html{scroll-behavior:smooth}
 <tr><td>15:10</td><td>16:35</td></tr>
 <tr><td>15:55</td><td>17:20</td></tr>
 <tr><td>17:30</td><td>18:45</td></tr>
-</tbody></table>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 <ul>
 <li><strong>Every run above needs a reservation</strong> (marked R on Nohi Bus&rsquo;s timetable). Bookings open one month ahead.</li>
 <li><strong>Not this one:</strong> the <strong>15:00 from Kanazawa</strong> is the new direct bus to Takayama (arrives 17:00) and does not stop at Shirakawa-go.</li>
@@ -1031,7 +1032,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <li><strong>A second viewpoint,</strong> the Tenshukaku Observatory, is free but on private property: &ldquo;Please use it with consideration.&rdquo;</li>
 </ul>
 <h3>Houses and museums you can go into</h3>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Place</th><th>Hours</th><th>Adult / child</th><th>Closed</th></tr></thead>
 <tbody>
 <tr><td data-label="Place"><strong>Wada House</strong>: the largest gassho house, a National Important Cultural Property; two floors open, English on the second</td><td data-label="Hours">9:00 to 17:00</td><td data-label="Adult / child">400 / 200 yen (250 on the village&rsquo;s page), cash</td><td data-label="Closed">Irregular days</td></tr>
@@ -1039,7 +1040,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="Place"><strong>Nagase House</strong>: five floors, built in 1890; a film of the 2001 re-thatching by about 500 volunteers</td><td data-label="Hours">9:00 to 17:00</td><td data-label="Adult / child">300 / 150 yen, cash</td><td data-label="Closed">Irregular days</td></tr>
 <tr><td data-label="Place"><strong>Myozenji Temple Museum</strong>: temple buildings in gassho style, the gate from 1801; &ldquo;The fireplace here is always lit&rdquo;</td><td data-label="Hours">December to March 9:00 to 16:00; April to November 8:30 to 17:00</td><td data-label="Adult / child">300 / 100 yen, cash or WAON</td><td data-label="Closed">Irregular days</td></tr>
 <tr><td data-label="Place"><strong>Gasshozukuri Minkaen</strong> open-air museum: 25 or 26 gassho buildings (sources differ), nine of them prefectural Important Cultural Properties; by the Seseragi car park, about 15 minutes on foot from the bus terminal</td><td data-label="Hours">1 Dec 2026 to 28 Feb 2027: 9:00 to 16:00, last entry 15:40</td><td data-label="Adult / child">800 / 400 yen (school pupils; under school age free)</td><td data-label="Closed">Thursdays in winter (the day before if Thursday is a holiday); open every day 25 Dec to 6 Jan</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Minkaen prices:</strong> the museum&rsquo;s own site gives 800 yen from 1 October 2025; some Tourist Association and village pages still say 600. It may close fully or partly in heavy snow.</li>
 <li><strong>Walking times</strong> from the bus terminal to Wada, Kanda and Nagase houses are a few minutes each (Nohi Bus says 1, 5 and 6 minutes, the Tourist Association 3, 7 and 8).</li>
@@ -1431,5 +1432,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="kanazawa" data-starters="shirakawago" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

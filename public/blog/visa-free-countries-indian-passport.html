@@ -455,6 +455,7 @@
 .nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
 </style>
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
     <nav class="nav" id="nav">
@@ -613,7 +614,7 @@ html{scroll-behavior:smooth}
         <p>These countries require no visa at all for Indian citizens. Just book your flight, carry your valid passport, and go.</p>
 <p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Thailand is visa-free and popular — read our <a href="/blog/thailand-travel-packing-guide#from-india" style="color:#00C9A7;text-decoration:underline;">Thailand packing guide</a>.</p>
 
-        <table class="country-table">
+        <div class="ps-tscroll"><table class="country-table">
             <thead>
                 <tr><th>Country</th><th>Region</th><th>Max Stay</th><th>Type</th></tr>
             </thead>
@@ -646,7 +647,7 @@ html{scroll-behavior:smooth}
                 <tr><td>Niue</td><td>Pacific</td><td>30 days</td><td><span class="badge badge-free">Visa-Free</span></td></tr>
                 <tr><td>Cook Islands</td><td>Pacific</td><td>31 days</td><td><span class="badge badge-free">Visa-Free</span></td></tr>
             </tbody>
-        </table>
+        </table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 
         <!-- SECTION 4: VOA -->
         <h2 id="voa">4. Visa-on-Arrival Countries</h2>
@@ -655,7 +656,7 @@ html{scroll-behavior:smooth}
 <p><strong>Recent changes:</strong> Cape Verde ended visa on arrival for Indians on 1 January 2026, so a visa is now needed before you travel. Iran suspended its visa waiver for Indians from 22 November 2025 and is no longer visa-free. Bolivia and Nicaragua have also reportedly ended visa on arrival. Check the embassy site before booking.</p>
 <p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Also consider Europe — see our <a href="/blog/europe-travel-packing-list" style="color:#00C9A7;text-decoration:underline;">Europe packing list</a>.</p>
 
-        <table class="country-table">
+        <div class="ps-tscroll"><table class="country-table">
             <thead>
                 <tr><th>Country</th><th>Region</th><th>Max Stay</th><th>Fee (Approx.)</th></tr>
             </thead>
@@ -680,7 +681,7 @@ html{scroll-behavior:smooth}
                 
                 <tr><td>Burundi</td><td>Africa</td><td>30 days</td><td>$40 USD</td></tr>
             </tbody>
-        </table>
+        </table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 
         <p><small>*Philippines visa-free entry for 30 days applies to Indians holding valid visas from Australia, Japan, Canada, Schengen Area, Singapore, UK, or USA.</small></p>
 
@@ -1012,5 +1013,6 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

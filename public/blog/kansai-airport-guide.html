@@ -657,6 +657,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 </style>
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -909,13 +910,13 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <h2 id="terminals">Which terminal?</h2>
 <p>Kansai Airport has two terminals. Check your ticket or airline app, because airlines can change terminals.</p>
 <div class="ps-scroll">
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Terminal</th><th>Who uses it</th><th>Trains and buses</th></tr></thead>
 <tbody>
 <tr><td data-label="Terminal"><strong>Terminal 1</strong></td><td data-label="Who uses it">International arrivals (1st floor). Most airlines, and domestic flights other than Peach.</td><td data-label="Trains and buses">Kansai Airport Station is joined to Terminal 1 on the 2nd floor, and to Aeroplaza on its 2nd floor. Haruka and Rapi:t trains board outside Terminal 1, 2nd floor. Bus stops are on the 1st floor.</td></tr>
 <tr><td data-label="Terminal"><strong>Terminal 2</strong></td><td data-label="Who uses it">Peach, Jeju Air and Spring Airlines.</td><td data-label="Trains and buses">Airport limousine buses stop at both terminals. For the trains, use the free shuttle bus to Terminal 1.</td></tr>
 </tbody>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 </div>
 <div class="tip-box">
     <strong>Moving between terminals:</strong> a free shuttle bus links Terminal 1 and Terminal 2. The stop for Terminal 2 is on the 1st floor of Aeroplaza. See the airport's connections guide and Terminal 2 access page for the current details. Allow extra time for the transfer.
@@ -966,7 +967,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <h2 id="connected">Getting online: SIM, eSIM and Wi-Fi</h2>
 <p>You will want a connection soon after landing, for maps, messages and your hotel. Here are the usual choices.</p>
 <div class="ps-scroll">
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Option</th><th>How it works</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Option"><strong>eSIM</strong></td><td data-label="How it works">Install it on your phone before you fly. It works as soon as you land.</td><td data-label="Good to know">Needs an eSIM-ready, unlocked phone. No counter or queue.</td></tr>
@@ -974,7 +975,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="Option"><strong>Pocket Wi-Fi</strong></td><td data-label="How it works">Pick up a small device that shares one connection with several phones.</td><td data-label="Good to know">You must return it. The airport lists Global WiFi pick-up lockers and an unmanned WiFiBOX machine near the arrival gate on the 1st floor, and an XCom Global shop at the arrival gate (7 am to 10 pm).</td></tr>
 <tr><td data-label="Option"><strong>Airport free Wi-Fi</strong></td><td data-label="How it works">Connect to AirportFreeWiFi-Kansai.</td><td data-label="Good to know">Fine for a quick "I have landed" message, not for a full day of maps and apps.</td></tr>
 </tbody>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 </div>
 <p>Rental is not available after security, so collect your device on the way out. Counter hours and stock vary by company, so ordering ahead is safer. The airport lists free Wi-Fi in Terminal 1, the bus station, the railway station, Aeroplaza and Terminal 2, with a few gaps along the international arrival route.</p>
 <p class="ps-note">Sources: Kansai Airport: Wi-Fi and SIM rental and free Wi-Fi. Checked 18 November 2026.</p>
@@ -1025,7 +1026,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <p>Kansai Airport has trains and buses to both cities. Times and prices below are approximate: they differ a little between sources and change over time, so check the operator before you go.</p>
 <h3>Where are you staying?</h3>
 <div class="ps-scroll">
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>You are going to</th><th>Easiest choice</th><th>Why</th></tr></thead>
 <tbody>
 <tr><td data-label="You are going to"><strong>Namba and the south side of central Osaka</strong></td><td data-label="Easiest choice">Nankai Line (Rapi:t or Airport Express)</td><td data-label="Why">Nankai trains end at Namba, about 34 to 45 minutes from the airport.</td></tr>
@@ -1034,12 +1035,12 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="You are going to"><strong>Tennoji</strong></td><td data-label="Easiest choice">Haruka or Rapid</td><td data-label="Why">About 30 minutes by Haruka, about 45 by Rapid.</td></tr>
 <tr><td data-label="You are going to"><strong>Tired, lots of luggage, or not sure</strong></td><td data-label="Easiest choice">Limousine bus, or a pre-booked private transfer</td><td data-label="Why">No station stairs and no changing trains.</td></tr>
 </tbody>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 </div>
 
 <h3>All the options</h3>
 <div class="ps-scroll">
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Option</th><th>Goes to</th><th>About how long</th><th>About how much</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Option"><strong>JR Haruka (limited express)</strong></td><td data-label="Goes to">Tennoji, Shin-Osaka, Kyoto</td><td data-label="About how long">Tennoji about 30 min; Shin-Osaka about 50; Kyoto about 75</td><td data-label="About how much">Basic fare plus a limited express ticket</td><td data-label="Good to know">Boards outside Terminal 1, 2nd floor. Visitors with Temporary Visitor status can buy the discounted WEST QR HARUKA ticket through travel agencies. JR West listed 2,700 yen to Kyoto and 1,900 yen to Osaka or Shin-Osaka (adult) on 18 Nov 2026.</td></tr>
@@ -1049,7 +1050,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="Option"><strong>Airport Limousine Bus to Osaka Station</strong></td><td data-label="Goes to">Osaka Station (Umeda)</td><td data-label="About how long">About 60 min</td><td data-label="About how much">1,800 yen one way</td><td data-label="Good to know">Buses to Osaka Station leave from stop 5 on the 1st floor of Terminal 1. Buy a ticket from the window or machines on the 1st floor.</td></tr>
 <tr><td data-label="Option"><strong>Airport Limousine Bus to Kyoto</strong></td><td data-label="Goes to">Kyoto Station</td><td data-label="About how long">About 1 h 25 to 1 h 30</td><td data-label="About how much">2,800 yen one way</td><td data-label="Good to know">Buses to Kyoto leave from stop 8 on the 1st floor of Terminal 1. No train change.</td></tr>
 </tbody>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 </div>
 <p>The bus company also lists other routes from Terminal 1: Namba (OCAT) at 1,400 yen (about 50 minutes), the Universal Studios Japan area at 1,800 yen, Kobe at 2,200 yen and Nara at 2,400 yen, all one way.</p>
 <div class="warning-box">
@@ -1243,7 +1244,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <h2 id="facilities">Facilities in Terminal 1</h2>
 <p>This table follows Kansai Airport's own service pages, checked on 18 November 2026. Floor labels use the airport's wording. A dash means the airport pages we read do not list one. Hours are as printed on those pages and can change.</p>
 <div class="ps-scroll">
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Facility</th><th>Terminal 1</th><th>Terminal 2</th></tr></thead>
 <tbody>
 <tr><td data-label="Facility"><strong>Prayer room</strong></td><td data-label="Terminal 1">3F, and in the international gate area (3 locations listed), separate washing spaces for men and women</td><td data-label="Terminal 2">-</td></tr>
@@ -1257,7 +1258,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="Facility"><strong>Clinic</strong></td><td data-label="Terminal 1">2F (9 am to 5 pm)</td><td data-label="Terminal 2">-</td></tr>
 <tr><td data-label="Facility"><strong>Airport hotel</strong></td><td data-label="Terminal 1">Hotel Nikko Kansai Airport (Aeroplaza)</td><td data-label="Terminal 2">-</td></tr>
 </tbody>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 </div>
 <h3>If you need help</h3>
 <p>If you are tired, unsure or carrying a lot, go straight to the Kansai Tourist Information Center on 1F instead of searching on your own.</p>
@@ -1542,5 +1543,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="kansai" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

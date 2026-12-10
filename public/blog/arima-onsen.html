@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -860,7 +861,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="getting-there">Getting there from Kobe, Osaka and Kyoto</h2>
 <p>Arima Onsen has its own station, Arima Onsen, on the Kobe Electric Railway (Shintetsu), about 5 minutes&rsquo; walk from the public baths. Most trips go through Kobe&rsquo;s Sannomiya; highway buses run direct from Osaka and Kyoto.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Way</th><th>From</th><th>Time</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Way"><strong>Subway and Shintetsu</strong></td><td data-label="From">Kobe Sannomiya, Shin-Kobe</td><td data-label="Time">About 30 min</td><td data-label="Good to know">The subway to Tanigami, then Shintetsu via Arima-guchi to Arima Onsen. Shin-Kobe is the Shinkansen station</td></tr>
@@ -871,7 +872,7 @@ html{scroll-behavior:smooth}
 <tr><td data-label="Way"><strong>Highway bus</strong></td><td data-label="From">Kyoto Station, Hachijo exit (stop H2)</td><td data-label="Time">About 1 h 15</td><td data-label="Good to know">All seats reserved; times below</td></tr>
 <tr><td data-label="Way"><strong>Highway bus (Arima Express)</strong></td><td data-label="From">Shin-Kobe, Sannomiya</td><td data-label="Time">About 30 min</td><td data-label="Good to know">A JR bus, the tourism association says; we could not read the times or fares</td></tr>
 <tr><td data-label="Way"><strong>Train</strong></td><td data-label="From">JR Himeji</td><td data-label="Time">About 1 h 30</td><td data-label="Good to know">Via Sannomiya</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <p><strong>From the airports</strong> (the tourism association&rsquo;s times):</p>
 <ul>
 <li><strong>Osaka (Itami) Airport:</strong> some of the Umeda buses stop there; about 30 minutes to Arima.</li>
@@ -938,12 +939,12 @@ if(phone.addEventListener){phone.addEventListener('change',function(){if(started
 <li><strong>17:40</strong> &rarr; 18:35</li>
 </ul>
 <p><strong>Kyoto Station (Hachijo exit, stop H2) and Arima Onsen,</strong> about 1 hour 15. From 1 December 2026 to 31 March 2027 two extra seasonal trips run, so there are four a day each way:</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Direction</th><th>Leaves</th><th>Arrives</th></tr></thead>
 <tbody>
 <tr><td data-label="Direction">Kyoto to Arima</td><td data-label="Leaves">9:30, 12:30, 15:10, 17:10</td><td data-label="Arrives">10:45, 13:45, 16:25, 18:25</td></tr>
 <tr><td data-label="Direction">Arima to Kyoto</td><td data-label="Leaves">9:20, 11:30, 14:20, 17:20</td><td data-label="Arrives">10:35, 12:45, 15:35, 18:35</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <p>Seats go on sale at 9:00 on the same date of the month before. Our <a href="/blog/osaka-station-guide?src=art_arima">Shin-Osaka and Osaka Station guide</a> and <a href="/blog/kyoto-station-guide?src=art_arima">Kyoto Station guide</a> have the exits, lockers and help at the other end.</p>
 
 <style id="pga-css">
@@ -1021,12 +1022,12 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 
 <h2 id="baths">Kin no Yu and Gin no Yu: hours and closing days</h2>
 <p>Arima has two public day baths (sotoyu), each with its own water, about 5 minutes&rsquo; walk from Arima Onsen Station:</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Bath</th><th>Open</th><th>Closed on</th><th>The water</th></tr></thead>
 <tbody>
 <tr><td data-label="Bath"><strong>Kin no Yu</strong> (金の湯)</td><td data-label="Open">8:00 to 22:00 (last entry 21:30)</td><td data-label="Closed on">The 2nd and 4th Tuesday, and 1 January</td><td data-label="The water">Kinsen, the golden spring: iron and salt, clear when it comes out, then it turns brown; strongly salty</td></tr>
 <tr><td data-label="Bath"><strong>Gin no Yu</strong> (銀の湯)</td><td data-label="Open">9:00 to 21:00 (last entry 20:30)</td><td data-label="Closed on">The 1st and 3rd Tuesday, and 1 January</td><td data-label="The water">Ginsen, the silver spring: carbonated and radium springs, clear. A steam sauna too</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Public holidays:</strong> when a closing Tuesday is a holiday, the bath opens and closes the next day instead.</li>
 <li><strong>What to bring:</strong> body soap, shampoo and hair dryers are there; towels are sold, so bring one if you like.</li>
@@ -1361,5 +1362,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="japan" data-starters="arima" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

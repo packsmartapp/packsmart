@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -860,7 +861,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="getting-there">Getting there from Tokyo, Nagoya and beyond</h2>
 <p>Matsumoto is in the middle of Nagano Prefecture. The castle is about 15 minutes&rsquo; walk from Matsumoto Station, or a short ride on the Town Sneaker bus.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Way</th><th>From</th><th>Time</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Way"><strong>Limited Express Azusa</strong></td><td data-label="From">Shinjuku</td><td data-label="Time">About 2 h 30 to 2 h 50</td><td data-label="Good to know">All seats reserved; a seat-unspecified ticket lets you use an empty seat. The JR Pass covers the seat reservation. Times below</td></tr>
@@ -870,7 +871,7 @@ html{scroll-behavior:smooth}
 <tr><td data-label="Way"><strong>Highway bus</strong></td><td data-label="From">Busta Shinjuku</td><td data-label="Time">About 3 h 20</td><td data-label="Good to know">To Matsumoto Bus Terminal. Book with the bus company; some trips are not running</td></tr>
 <tr><td data-label="Way"><strong>Highway bus</strong></td><td data-label="From">Narita, Nagoya, Osaka, Takayama</td><td data-label="Time">Varies</td><td data-label="Good to know">To Matsumoto Bus Terminal</td></tr>
 <tr><td data-label="Way"><strong>Plane</strong></td><td data-label="From">Sapporo (New Chitose), Fukuoka, Kobe</td><td data-label="Time">About 30 min to town</td><td data-label="Good to know">Flights to Shinshu Matsumoto Airport, then the shuttle bus to the city</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Driving in winter:</strong> from December to March the roads can be icy, and winter tyres are required by law, Visit Matsumoto says.</li>
 <li><strong>Going on to the Alps:</strong> the 8:00 Azusa from Shinjuku runs on past Matsumoto to Hakuba; Takayama has a highway bus from Matsumoto Bus Terminal.</li>
@@ -1346,5 +1347,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="japan" data-starters="matsumoto" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

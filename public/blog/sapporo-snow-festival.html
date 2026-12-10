@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -872,14 +873,14 @@ html{scroll-behavior:smooth}
 
 <h2 id="getting-there">Getting there</h2>
 <p>The festival asks visitors to come by public transport. Odori and Susukino are in the city centre; Tsudome is in Higashi-ku, by shuttle bus from the subway.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Site</th><th>How</th><th>Time</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Site"><strong>Odori Park</strong></td><td data-label="How">Subway to Odori (Namboku, Tozai or Toho Line)</td><td data-label="Time">2 min from Sapporo Station on the Namboku Line</td><td data-label="Good to know">The site is right by the station. Exits 3, 4 and 9 at Odori were shown closed on the station map</td></tr>
 <tr><td data-label="Site"><strong>Susukino</strong></td><td data-label="How">Namboku Line to Susukino</td><td data-label="Time">3 min from Sapporo Station</td><td data-label="Good to know">The site starts at Minami 4-jo, where the station exits come up</td></tr>
 <tr><td data-label="Site"><strong>Tsudome</strong></td><td data-label="How">Toho Line to Sakaemachi, then the shuttle bus or a walk</td><td data-label="Time">11 min from Sapporo Station to Sakaemachi; walk about 15 min</td><td data-label="Good to know">In 2026 the shuttle ran from Sakaemachi 9:40 to 14:30, about every 5 to 10 minutes, and back from Tsudome 12:00 to 16:20. No car park</td></tr>
 <tr><td data-label="Site"><strong>Shuttle fare, 2026</strong></td><td data-label="How">Sakaemachi to Tsudome</td><td data-label="Time">One way</td><td data-label="Good to know"><span class="ps-fare">200 yen for adults, cash only; IC cards not accepted</span> (the festival&rsquo;s shuttle with Hokkaido Chuo Bus, 2026 festival, checked 5 December 2026; 2027 fare not announced)</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>The shuttle stop</strong> in 2026 was outside exit 2 of Sakaemachi Station on weekdays and outside exit 1 on the weekend and the holiday. There was no discount for changing from the subway. Children of primary-school age and under rode free.</li>
 <li><strong>Changing lines at Sapporo Station:</strong> the Namboku and Toho Lines both stop at Sapporo, but changing between them means going out through the gates and back in within 30 minutes. From Odori, Sakaemachi is 13 minutes on the Toho Line.</li>
@@ -1335,5 +1336,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="sapporo" data-starters="snowfes" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

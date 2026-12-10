@@ -651,6 +651,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 </style>
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -907,7 +908,7 @@ a=e.target.closest&&e.target.closest('[data-pga-to]');if(!a)return;
 try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to:a.getAttribute('data-pga-to'),article:art,page_path:location.pathname})}catch(x){}});})();</script>
 <h2 id="trains">The trains: Nozomi, Mizuho, Sakura, Hikari, Kodama</h2>
 <p>Osaka to Hiroshima is one stretch of the <strong>Sanyo Shinkansen</strong>, which runs from Shin-Osaka to Hakata. There is no change of train. Osaka&rsquo;s tourism bureau puts the trip at about 1 hour 30 minutes; the faster trains take a little less. The times below are examples read from JR Central&rsquo;s timetable, which is published as images, so they are <strong>approximate</strong>. Check JR Central&rsquo;s timetable for your train.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Train</th><th>Shin-Osaka to Hiroshima, example</th><th>Japan Rail Pass</th></tr></thead>
 <tbody>
 <tr><td data-label="Train"><strong>Nozomi</strong></td><td data-label="Shin-Osaka to Hiroshima, example">About 7:11 to 8:37 (about 1 h 26 min)</td><td data-label="Japan Rail Pass">Not valid on its own: buy the NOZOMI MIZUHO ticket</td></tr>
@@ -915,7 +916,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="Train"><strong>Sakura</strong></td><td data-label="Shin-Osaka to Hiroshima, example">About 6:25 to 7:58</td><td data-label="Japan Rail Pass">Valid</td></tr>
 <tr><td data-label="Train"><strong>Hikari</strong></td><td data-label="Shin-Osaka to Hiroshima, example">About 7:34 to 9:05</td><td data-label="Japan Rail Pass">Valid</td></tr>
 <tr><td data-label="Train"><strong>Kodama</strong></td><td data-label="Shin-Osaka to Hiroshima, example">Slower, with more stops; check the timetable</td><td data-label="Japan Rail Pass">Valid</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Stops:</strong> JNTO says the Nozomi &ldquo;stops at fewer stations&rdquo;. On the evening timetable from Hiroshima, a Kodama takes about 62 minutes to Okayama where a Hikari takes about 42, and some Kodama end at Okayama, so check where yours goes.</li>
 <li><strong>Busy periods:</strong> &ldquo;All seats on Nozomi trains on the Tokaido and Sanyo Shinkansen are reserved seats during the major peak periods&rdquo; (JR Central). This winter that is 25 December 2026 to 5 January 2027 and 9 to 11 January 2027 (JR Central and JR West, checked 1 December 2026).</li>
@@ -958,12 +959,12 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 
 <h2 id="first-last">First and last trains, both ways</h2>
 <p>From JR Central&rsquo;s basic timetable from 14 March 2026, read from images, so <strong>about</strong>. Extra trains run on busy days and not every train is listed: check JR Central&rsquo;s timetable for your date.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Direction</th><th>First train, about</th><th>Last train, about</th><th>Last with the Japan Rail Pass alone</th></tr></thead>
 <tbody>
 <tr><td data-label="Direction"><strong>Shin-Osaka to Hiroshima</strong></td><td data-label="First train, about">6:00, Mizuho (Hiroshima 7:26). First Sakura 6:25 (Hiroshima 7:58)</td><td data-label="Last train, about">22:29, Nozomi (Hiroshima 23:54)</td><td data-label="Last with the Japan Rail Pass alone">Not confirmed: check the timetable</td></tr>
 <tr><td data-label="Direction"><strong>Hiroshima to Shin-Osaka</strong></td><td data-label="First train, about">6:00, Nozomi (Shin-Osaka 7:28)</td><td data-label="Last train, about">22:12, Mizuho (Shin-Osaka 23:37)</td><td data-label="Last with the Japan Rail Pass alone">21:59, Hikari (Shin-Osaka 23:32)</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li>The Sakura at about 21:25 from Hiroshima reaches Shin-Osaka about 22:53, if you want an earlier train the pass covers.</li>
 <li>Going on to Kyoto? The last Nozomi from Hiroshima that runs through to Kyoto leaves about 21:03 (Kyoto about 22:46); our <a href="/blog/hiroshima-station-guide#shinkansen">Hiroshima Station guide</a> has the Tokyo and Hakata trains too.</li>
@@ -974,7 +975,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <p>A day trip from Osaka works if you start early: the Shinkansen takes about 1 hour 25 minutes each way, and trains run back to Shin-Osaka until about 22:12. The <strong>Peace Memorial Park and museum</strong> fit easily into a day. <strong>Miyajima as well</strong> is possible, but rushed: the island&rsquo;s tourist association says most visitors spend 2 to 3 hours there, on top of the train and ferry each way.</p>
 
 <h3>A sample day with both (December to February hours)</h3>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>About</th><th>What</th><th>Why this time</th></tr></thead>
 <tbody>
 <tr><td data-label="About"><strong>6:25 or 7:11</strong></td><td data-label="What">Shinkansen from Shin-Osaka: a Sakura (Japan Rail Pass) arriving about 7:58, or a Nozomi arriving about 8:37</td><td data-label="Why this time">Gives you the morning in the Peace Park</td></tr>
@@ -983,7 +984,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="About"><strong>12:15 to 16:00</strong></td><td data-label="What">Miyajima: Itsukushima Shrine and the Great Torii; the ropeway if the weather is good</td><td data-label="Why this time">The shrine closes at 17:00 in December; the ropeway&rsquo;s last car up is at 16:00</td></tr>
 <tr><td data-label="About"><strong>16:00 to 18:00</strong></td><td data-label="What">Ferry back, JR to Hiroshima</td><td data-label="Why this time">Ferries every 15 minutes or so in the day</td></tr>
 <tr><td data-label="About"><strong>18:00 to 20:00</strong></td><td data-label="What">Shinkansen back to Shin-Osaka, about 1 hour 25 to 35 minutes</td><td data-label="Why this time">Leaves time to spare before the last trains (about 21:59 with the pass, 22:12 without)</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Museum hours:</strong> it opens at 7:30 every day and closes at 18:00 from December to February, 19:00 from March to July and September to November and 20:00 in August; last entry 30 minutes before closing. In the first hour and the last part of the day only visitors with a WEB ticket can enter, and WEB tickets can sell out; the counter sells 8:30 to 16:30 from December to February (17:30 from March to July and September to November, 18:30 in August). Closed 30 and 31 December and 15 to 20 February 2027. Adults 200 yen (the museum, checked 30 Nov 2026).</li>
 <li><strong>Crowds:</strong> the museum may hold visitors at the entrance when it is busy, even with a WEB ticket. Allow time.</li>
@@ -1339,5 +1340,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="hiroshima" data-starters="hiroshima" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

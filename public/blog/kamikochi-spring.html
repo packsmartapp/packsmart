@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -870,7 +871,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="getting-there">Getting there</h2>
 <p>All the ways in end at the <strong>Kamikochi Bus Terminal</strong>. The times below are from the 2026 season; check the 2027 timetables when they come out.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Way</th><th>From</th><th>Time</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Way"><strong>Alpico train and bus</strong></td><td data-label="From">Matsumoto Station (Kamikochi Line, platform 7)</td><td data-label="Time">About 30 min to Shin-Shimashima, then about 65 min by bus</td><td data-label="Good to know">The train takes cash only for tickets, no IC cards. Book the bus both ways. Details below</td></tr>
@@ -879,7 +880,7 @@ html{scroll-behavior:smooth}
 <tr><td data-label="Way"><strong>Highway buses</strong></td><td data-label="From">Shinjuku, Tokyo Station, Osaka and Kyoto</td><td data-label="Time">Day bus from Shinjuku about 4 h 47</td><td data-label="Good to know">Booking only, in season. See Direct buses below</td></tr>
 <tr><td data-label="Way"><strong>Shuttle bus</strong> (drivers)</td><td data-label="From">Sawando car parks</td><td data-label="Time">About 30 min</td><td data-label="Good to know">Park at Sawando, then the shuttle or a taxi. See No cars below</td></tr>
 <tr><td data-label="Way"><strong>Fares, 2026 season</strong></td><td data-label="From">Alpico</td><td data-label="Time">One way, adults</td><td data-label="Good to know"><span class="ps-fare">710 yen Matsumoto to Shin-Shimashima by train, 3,100 yen Shin-Shimashima to Kamikochi by bus, 1,600 yen Sawando to Kamikochi by shuttle</span> (Alpico, 2026 season, checked 5 December 2026; 2027 fares not announced)</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>The JR Pass</strong> does not cover the way in: &ldquo;the JR pass is valid only to Matsumoto or Takayama,&rdquo; the Kamikochi official site says.</li>
 <li><strong>From Tokyo by train:</strong> the Limited Express Azusa from Shinjuku to Matsumoto takes about 2 hours 40; on weekdays this December one leaves every hour on the hour from 7:00 (for example 7:00 &rarr; Matsumoto 9:38).</li>
@@ -1028,14 +1029,14 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 
 <h2 id="walks">The walks</h2>
 <p>The official times, walking without stops at about 3 km an hour:</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Walk</th><th>Distance</th><th>Time</th><th>Good to know</th></tr></thead>
 <tbody>
 <tr><td data-label="Walk"><strong>Bus terminal to Kappa-bashi</strong></td><td data-label="Distance">0.3 km</td><td data-label="Time">About 6 min</td><td data-label="Good to know">A toilet near the bridge</td></tr>
 <tr><td data-label="Walk"><strong>Kappa-bashi to Taisho-ike</strong></td><td data-label="Distance">3.8 to 4.0 km</td><td data-label="Time">About 75 to 80 min</td><td data-label="Good to know">Or take the bus to the Taisho-ike stop and walk back; in spring the forest path is suggested</td></tr>
 <tr><td data-label="Walk"><strong>Kappa-bashi to Myojin</strong></td><td data-label="Distance">2.5 to 3.0 km</td><td data-label="Time">About 50 to 60 min</td><td data-label="Good to know">Myojin Pond, at the Hotaka Shrine&rsquo;s inner shrine, is a short detour, for a fee</td></tr>
 <tr><td data-label="Walk"><strong>Myojin to Tokusawa</strong></td><td data-label="Distance">3.0 km</td><td data-label="Time">About 60 min</td><td data-label="Good to know">Kappa-bashi to Tokusawa is just over 2 hours one way: flat but long</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Shoes:</strong> from Taisho-ike to about Yokoo, everyday trainers are fine on the paths; hiking shoes on wet or muddy days.</li>
 <li><strong>Toilets and water:</strong> there are toilets and rest stops along the way, but some stretches are long; carry water.</li>
@@ -1357,5 +1358,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="japan" data-starters="kamikochi" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

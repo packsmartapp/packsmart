@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -855,14 +856,14 @@ html{scroll-behavior:smooth}
 
 <h2 id="train">Fukuoka to Nagasaki by train</h2>
 <p>There is no through train. From Hakata the limited express <strong>Relay Kamome</strong> runs to <strong>Takeo-Onsen</strong>, where the <strong>Nishi-Kyushu Shinkansen Kamome</strong> waits &ldquo;on the same platform&rdquo; for Nagasaki: the change is usually 3 minutes. JR Kyushu: &ldquo;If you transfer to the &lsquo;Nishi Kyushu Shinkansen KAMOME&rsquo; without exiting the ticket gate on the day of boarding, a single ticket will be issued.&rdquo;</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Train</th><th>Hakata to Nagasaki, example</th><th>Nagasaki to Hakata, example</th></tr></thead>
 <tbody>
 <tr><td data-label="Train"><strong>Fastest</strong></td><td data-label="Hakata to Nagasaki, example">About 10:03 to 11:28 (1 h 25 min)</td><td data-label="Nagasaki to Hakata, example">About 9:50 to 11:10 (1 h 20 min)</td></tr>
 <tr><td data-label="Train"><strong>Slower</strong></td><td data-label="Hakata to Nagasaki, example">About 7:16 to 8:59 (1 h 43 min)</td><td data-label="Nagasaki to Hakata, example">About 7:46 to 9:25 (1 h 39 min)</td></tr>
 <tr><td data-label="Train"><strong>First</strong></td><td data-label="Hakata to Nagasaki, example">About 6:00 to 7:33</td><td data-label="Nagasaki to Hakata, example">About 6:17 to 7:55</td></tr>
 <tr><td data-label="Train"><strong>Last</strong></td><td data-label="Hakata to Nagasaki, example">About 22:11 to 23:44</td><td data-label="Nagasaki to Hakata, example">About 22:10 to 23:41</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>How often:</strong> 22 a day each way, about one an hour (two in some morning and evening hours). From Hakata there is none between about 8:54 and 10:03.</li>
 <li><strong>Times</strong> are from JR Kyushu&rsquo;s timetable for Monday 30 November 2026; all those trains run daily, but times can change on some dates. Check your day.</li>
@@ -968,7 +969,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <li><strong>1-day ticket:</strong> <strong>600 yen</strong> adult, 300 yen child, all lines all day. &ldquo;Not sold on the tram&rdquo;: buy it at the tourist information centre in the station, hotels on the line or the tram company&rsquo;s offices, or as a mobile ticket in an app (also a 24-hour ticket, 700 yen). Show it to the driver when you get off. Four rides or more and it pays off.</li>
 <li><strong>Children ride free</strong> on every third Sunday of the month.</li>
 </ul>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>For</th><th>Tram stop</th><th>Route</th><th>From Nagasaki Ekimae, about</th></tr></thead>
 <tbody>
 <tr><td data-label="For"><strong>Atomic Bomb Museum</strong></td><td data-label="Tram stop">Genbaku Shiryokan (Atomic Bomb Museum)</td><td data-label="Route">1 or 3, bound for Akasako</td><td data-label="From Nagasaki Ekimae, about">12 min, then about 5 min on foot</td></tr>
@@ -976,7 +977,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <tr><td data-label="For"><strong>Dejima</strong></td><td data-label="Tram stop">Dejima</td><td data-label="Route">1</td><td data-label="From Nagasaki Ekimae, about">6 min</td></tr>
 <tr><td data-label="For"><strong>Chinatown</strong></td><td data-label="Tram stop">Shinchi Chukagai</td><td data-label="Route">1 (then 5)</td><td data-label="From Nagasaki Ekimae, about">9 min</td></tr>
 <tr><td data-label="For"><strong>Oura Cathedral, Glover Garden</strong></td><td data-label="Tram stop">Oura Tenshudo</td><td data-label="Route">1 to Shinchi Chukagai, change to 5</td><td data-label="From Nagasaki Ekimae, about">About 7 + 4 min, then 5 to 7 min on foot</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <p>Route 1 runs about every 7 minutes in the day, route 3 about every 10, route 5 about every 11. The first and last trams were not readable on the tram company&rsquo;s timetables, so check them at the stop if you are out early or late.</p>
 
 <h2 id="peace">The Atomic Bomb Museum and Peace Park</h2>
@@ -1383,5 +1384,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="fukuoka" data-starters="nagasaki" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

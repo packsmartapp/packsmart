@@ -661,6 +661,7 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
 <style id="ps-gyg-compact">@media(min-width:1200px){:is(.content,.article) .ps-gyg[data-ps-placement],:is(.content,.article) .ps-gyg-picks[data-ps-placement]{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="ps-tile-icons">.psn-tile .em.ps-ic{display:block;width:44px;height:44px;font-size:0;line-height:0;margin-bottom:6px}@media (max-width:600px){.psn-tile .em.ps-ic{width:38px;height:38px}}.psn-now{container-type:inline-size}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:878px){.psn-tiles:has(>.psn-tile:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1026px){.psn-tiles:has(>.psn-tile:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}}@container (min-width:582px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}@container (min-width:1174px){.psn-tiles:has(>.psn-tile:nth-child(8):last-child){grid-template-columns:repeat(8,1fr)}}@container (min-width:434px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}}@container (min-width:730px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}}@container (min-width:1322px){.psn-tiles:has(>.psn-tile:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <!-- jp-guide-bg -->
@@ -854,7 +855,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="getting-there">Getting there from Kyoto and Osaka</h2>
 <p>Nara has two main stations about 15 minutes&rsquo; walk apart, on two different railways: <strong>Kintetsu Nara</strong> (Kintetsu Railway) and <strong>JR Nara</strong> (JR). Kintetsu Nara is the closer one to Nara Park and the temples. The Nara City Tourism Association says there is <strong>no direct bus</strong> to or from Osaka or Kyoto.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>From</th><th>Train</th><th>About</th><th>Arrives at</th></tr></thead>
 <tbody>
 <tr><td data-label="From"><strong>Kyoto Station</strong></td><td data-label="Train">Kintetsu limited express (limited express ticket needed)</td><td data-label="About">35 minutes</td><td data-label="Arrives at">Kintetsu Nara</td></tr>
@@ -863,7 +864,7 @@ html{scroll-behavior:smooth}
 <tr><td data-label="From"><strong>Osaka Namba</strong></td><td data-label="Train">Kintetsu, direct service</td><td data-label="About">40 minutes</td><td data-label="Arrives at">Kintetsu Nara</td></tr>
 <tr><td data-label="From"><strong>Osaka Station</strong></td><td data-label="Train">JR Yamatoji Rapid, direct</td><td data-label="About">50 minutes</td><td data-label="Arrives at">JR Nara</td></tr>
 <tr><td data-label="From"><strong>Tennoji (Osaka)</strong></td><td data-label="Train">JR Yamatoji Rapid</td><td data-label="About">36 minutes</td><td data-label="Arrives at">JR Nara</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>The Kintetsu limited express</strong> is a separate ticket: the Nara City Tourism Association marks the 35-minute train from Kyoto &ldquo;need surcharge&rdquo;, and Kintetsu says that to board a limited express you buy a limited express ticket as well. Without it, take a train that is not a limited express.</li>
 <li><strong>The Japan Rail Pass</strong> covers JR trains, so it takes you to JR Nara. Kintetsu is a private railway: the official Japan Rail Pass site says private railway sections are extra or not covered.</li>
@@ -988,13 +989,13 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 
 <h2 id="todaiji">Todai-ji and the Great Buddha</h2>
 <p>Todai-ji was completed around 752 on the orders of Emperor Shomu and is a World Heritage site. Its Great Buddha Hall (Daibutsu-den), the temple&rsquo;s main hall, burned in 1180 and 1567; the present hall dates from the Edo period, and the temple calls it &ldquo;the largest wooden structure in the world&rdquo;. Inside sits the Daibutsu, the Vairocana Buddha: Visit Nara gives 15 metres high and over 400 tons of bronze. On the way in you pass the Nandaimon (Great South Gate) with its Nio guardians carved by Unkei and Kaikei.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Hall</th><th>Open</th></tr></thead>
 <tbody>
 <tr><td data-label="Hall"><strong>Great Buddha Hall</strong></td><td data-label="Open">April to October 7:30 to 17:30; November to March 8:00 to 17:00</td></tr>
 <tr><td data-label="Hall"><strong>Hokke-do (Sangatsu-do) and the Kaidan-in&rsquo;s Senju-do</strong></td><td data-label="Open">8:30 to 16:00</td></tr>
 <tr><td data-label="Hall"><strong>Todai-ji Museum</strong></td><td data-label="Open">April to October 9:30 to 17:30 (last entry 17:00); November to March 9:30 to 17:00 (last entry 16:30)</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <ul>
 <li><strong>Fees</strong> are charged at the Great Buddha Hall, the Hokke-do, the Kaidan-do and the museum, with a joint ticket for the hall and the museum; the temple&rsquo;s opening hours page gives them. An audio guide in English and other languages is just past the hall&rsquo;s ticket gate.</li>
 <li><strong>The hall&rsquo;s rules:</strong> no sketching and no flashlights. Photos for yourself are fine in the corridor, along the approach and inside the hall, but no group photos and no tripods.</li>
@@ -1050,12 +1051,12 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <h2 id="seasons">Seasons and events 2026/27</h2>
 <h3>Deer calling (Shika-yose) this winter</h3>
 <p>A natural horn calls the deer across Tobihino, the lawn on Kasuga Taisha&rsquo;s grounds; the custom started in 1892. The Nara Deer Preservation Foundation lists these free sessions, one a day, with <strong>no booking</strong>. They go ahead in rain and are called off in stormy weather, and the organisers can change or cancel the dates.</p>
-<div class="ps-scroll"><table class="checklist-table">
+<div class="ps-scroll"><div class="ps-tscroll"><table class="checklist-table">
 <thead><tr><th>Dates</th><th>Time</th><th>Not on</th></tr></thead>
 <tbody>
 <tr><td data-label="Dates"><strong>1 to 14 December 2026</strong></td><td data-label="Time">10:00</td><td data-label="Not on">Sunday 13 December</td></tr>
 <tr><td data-label="Dates"><strong>Sundays and public holidays, 10 January to 28 February 2027</strong>: 10, 11, 17 and 31 January; 7, 11, 14, 21, 23 and 28 February</td><td data-label="Time">10:00</td><td data-label="Not on">Sunday 24 January</td></tr>
-</tbody></table></div>
+</tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p></div>
 <p>The spring and summer 2027 sessions were not announced when we checked.</p>
 <h3>Through the year</h3>
 <ul>
@@ -1359,5 +1360,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);set
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
 <script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="nara" data-starters="nara" defer></script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

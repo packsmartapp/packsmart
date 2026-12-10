@@ -356,6 +356,7 @@
 .nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
 </style>
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}</style>
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 
@@ -572,7 +573,7 @@ html{scroll-behavior:smooth}
 <p>These are the non-negotiable documents you need for any international trip. Start here and work your way down.</p>
 
 
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <tr><th>Document</th><th>Details</th><th>When to Check</th></tr>
 <tr><td><span class="check">☐</span> <strong>Passport</strong></td><td>Many countries want it valid for some months after your trip ends (often 6). Check your destination's own rule, and renew early if you are close.</td><td>3+ months before</td></tr>
 <tr><td><span class="check">☐</span> <strong>Visa / e-Visa / ETA</strong></td><td>Research your destination's requirements. Some offer visa-on-arrival, others require advance applications.</td><td>6–8 weeks before</td></tr>
@@ -581,7 +582,7 @@ html{scroll-behavior:smooth}
 <tr><td><span class="check">☐</span> <strong>Hotel Reservations</strong></td><td>Print or save confirmation emails. Some immigration officers ask for proof of accommodation.</td><td>1 week before</td></tr>
 <tr><td><span class="check">☐</span> <strong>International Driving Permit</strong></td><td>Many countries ask for one if you plan to drive. In most countries it is issued by your national automobile association; check that your destination accepts it.</td><td>1 month before</td></tr>
 <tr><td><span class="check">☐</span> <strong>Travel Itinerary</strong></td><td>Share with family/friends. Include flight numbers, hotel addresses, emergency contacts.</td><td>1 week before</td></tr>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 
 <div class="tip-box">
     <strong>💡 Pro Tip:</strong> Scan all your documents and email them to yourself. Store copies in a cloud folder (Google Drive, iCloud) so you can access them from any device if originals are lost or stolen.
@@ -751,7 +752,7 @@ html{scroll-behavior:smooth}
 
 <h2 id="the-master-checklist-print">✅ The Master Checklist (Print This!)</h2>
 
-<table class="checklist-table">
+<div class="ps-tscroll"><table class="checklist-table">
 <tr><th>Category</th><th>Item</th><th>Done?</th></tr>
 <tr><td>Documents</td><td>Passport (valid long enough for your destination)</td><td>☐</td></tr>
 <tr><td>Documents</td><td>Visa, e-visa or travel authorisation (ETA, ESTA)</td><td>☐</td></tr>
@@ -772,7 +773,7 @@ html{scroll-behavior:smooth}
 <tr><td>Home</td><td>Pet/plant care arranged</td><td>☐</td></tr>
 <tr><td>Home</td><td>Mail held / redirected</td><td>☐</td></tr>
 <tr><td>Home</td><td>Key left with someone trusted</td><td>☐</td></tr>
-</table>
+</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>
 
 <p>International travel doesn't need to be stressful. With this checklist and some advance planning, you can focus on what really matters — the excitement of exploring somewhere new. Safe travels! ✈️</p>
 
@@ -933,5 +934,6 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>
