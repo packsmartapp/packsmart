@@ -62,7 +62,7 @@ Status as of 25 Nov 2026. Source of truth for what the site does today and what 
 - Page is listed on `public/blog.html` and `sitemap.xml`.
 - No horizontal scroll at 390px wide.
 - Visa and entry statements are hedged ("check current rules") and link to the official page.
-**Notes:** about 68 pages in `public/blog/`. Six guides were renamed without `-from-india` on 16 Nov, with 301s from old URLs. Since 10 Dec 2026 (D83) the seven remaining from-India destination guides follow, each rewritten as a global guide with a "Travelling from India" section (Malaysia and the Maldives done).
+**Notes:** about 68 pages in `public/blog/`. Six guides were renamed without `-from-india` on 16 Nov, with 301s from old URLs. Since 10 Dec 2026 (D83) the seven remaining from-India destination guides follow, each rewritten as a global guide with a "Travelling from India" section (Malaysia, the Maldives and Singapore done).
 
 ### F2 India-segment guides (Built)
 **User:** a traveller from India. **Pages:** since D83 (10 Dec 2026) the India-by-nature pages (Schengen visa for Indians, visa-free countries for Indian passports, Diwali trips, summer destinations from India) and, until each is made global, the remaining from-India destination guides. **Criteria:** these are the only pages allowed to use INR, Indian-passport visa text and India-only IDs or application centres (list in F15). They are linked from the Destinations index, not from neutral pages' cards or CTAs.

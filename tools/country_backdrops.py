@@ -1768,3 +1768,98 @@ def _mv_phone():
 
 BACKDROPS.update({"mv": _maldives})
 PHONES.update({"mv": _mv_phone})
+
+
+# ---------- Singapore (10 Dec 2026): orchids on a string, an orchid spray down each side, a shophouse five-foot-way tile
+# band at the foot, a pastel wall with faint fretwork; orchid petals drifting ----------
+def _sg_orchid(x, y, i, sway=True, s=1.0):
+    """A purple orchid hanging on a short stem: two side petals, a top sepal, a lip and a yellow throat."""
+    c1, c2 = (("#a04ab8", "#d79ae0"), ("#c0569a", "#ef9ac8"), ("#8a4ac8", "#c8a0f0"))[i % 3]
+    g = "<path d='M0 0 V12' stroke='#5a7a3a' stroke-width='1.2'/>"
+    g += "<g transform='translate(0 24)'>"
+    g += "<ellipse cx='-9' cy='-2' rx='9' ry='6' fill='%s' transform='rotate(-20 -9 -2)'/><ellipse cx='9' cy='-2' rx='9' ry='6' fill='%s' transform='rotate(20 9 -2)'/>" % (c2, c2)
+    g += "<ellipse cx='0' cy='-10' rx='5' ry='8' fill='%s'/>" % c2
+    g += "<path d='M-7 2 Q0 16 7 2 Q0 6 -7 2Z' fill='%s'/><circle cx='0' cy='2' r='2.4' fill='#f2c94c'/></g>" % c1
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _sg_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#5a7a3a").replace("stroke-width='1.6'", "stroke-width='2'")]
+    n = int(w / 16)
+    for k in range(n):
+        x, y = at((k + .5) / n)
+        out.append("<ellipse cx='%.1f' cy='%.1f' rx='3' ry='1.6' fill='#4f8a3a' transform='rotate(%d %.1f %.1f)'/>" % (x, y, (-30, 30)[k % 2], x, y))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_sg_orchid(x, y + 2, i, sway, s))
+    return "".join(out)
+
+
+def _sg_spray():
+    """An orchid spray reaching in and down: a bending stem with flowers and long strap leaves (viewBox 260 x 520)."""
+    import random
+    rnd = random.Random(53)
+    out = ["<path d='M0 30 C80 36 140 90 150 170 C160 260 130 340 140 420 C146 470 132 500 120 512' fill='none' stroke='#5a7a3a' stroke-width='4' stroke-linecap='round'/>"]
+    for x, y, a in ((20, 40, 10), (40, 46, -20), (8, 70, 40), (30, 90, 60), (60, 60, 30)):
+        out.append("<path d='M0 0 C20 -8 80 -8 110 6 C80 2 20 6 0 0Z' fill='%s' transform='translate(%d %d) rotate(%d)'/>" % (rnd.choice(("#2f6a2f", "#3f7a38")), x, y, a))
+    for k, (cx, cy) in enumerate(((96, 80), (132, 130), (150, 190), (148, 250), (138, 310), (136, 370), (140, 430), (128, 490))):
+        out.append(_sg_orchid(cx + rnd.randint(-6, 6), cy - 24, k, False, rnd.uniform(1.4, 1.8)))
+    return "".join(out)
+
+
+def _sg_tiles():
+    """Five-foot-way tiles, one 60 x 60 repeat: green and cream with a white star and red dots."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#f6ecd8'/>"
+            "<g fill='#3f8a6a'><path d='M0 0 H30 L0 30Z'/><path d='M60 60 H30 L60 30Z'/><path d='M60 0 V30 L30 0Z'/><path d='M0 60 V30 L30 60Z'/></g>"
+            "<path d='M30 14 L34 26 L46 30 L34 34 L30 46 L26 34 L14 30 L26 26Z' fill='#fff'/>"
+            "<circle cx='30' cy='30' r='3.4' fill='#d8352a'/></svg>")
+
+
+def _sg_wall():
+    fret = "".join("<path d='M%d %d h20 v20 h-14 v-8 h8' fill='none' stroke='#c99a7a' stroke-width='1.2' opacity='.3'/>"
+                   % (x, y) for x in range(10, 420, 60) for y in range(10, 420, 60))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.015' numOctaves='3' seed='29'/>"
+            "<feColorMatrix values='0 0 0 0 .86  0 0 0 0 .66  0 0 0 0 .62  0 0 0 .9 -.34'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + fret + "</svg>")
+
+
+def _sg_petal(rot):
+    return ("<g transform='rotate(%d)'><ellipse cx='0' cy='0' rx='5' ry='8' fill='#c06ad0' stroke='#9a4ab0' stroke-width='.6'/>"
+            "<ellipse cx='-1' cy='-2' rx='1.6' ry='3' fill='#fff' opacity='.4'/></g>" % rot)
+
+
+def _singapore():
+    css = (_frame_css("sg", "#f8ece6", _uri(_sg_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_sg_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwaySg 4.4s ease-in-out infinite}"
+           "@keyframes psSwaySg{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _sg_string(320, 56, (0.12, 0.31, 0.5, 0.69, 0.88))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _sg_spray()) + v % ("r", _sg_spray())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_sg_petal, 71, 11) + '</div>')
+    return css, html
+
+
+def _sg_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _sg_string(560, 28, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93), s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _sg_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.85) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwaySgp 4.4s ease-in-out infinite}"
+            "@keyframes psSwaySgp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}")
+    return _phone_css("sg", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"sg": _singapore})
+PHONES.update({"sg": _sg_phone})

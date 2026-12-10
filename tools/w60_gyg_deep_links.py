@@ -45,7 +45,7 @@ DEST = {
     "new-zealand-travel-packing-guide": "New Zealand",
     "portugal-travel-packing-guide": "Portugal",
     "schengen-visa-guide-for-indians": "Europe",
-    "singapore-travel-packing-guide-from-india": "Singapore",
+    "singapore-travel-packing-guide": "Singapore",
     "south-korea-travel-packing-guide": "South Korea",
     "spain-10-day-itinerary-mid-range": "Spain",
     "spain-travel-packing-guide": "Spain",

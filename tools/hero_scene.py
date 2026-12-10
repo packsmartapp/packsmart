@@ -87,7 +87,10 @@ by a sky bridge and a slim telecom tower behind, rainforest hills, a row of Pena
 lanterns in front, palms and a hibiscus bush, no people and no lettering, kind "kl-skyline"). The Maldives guide (w172, 10 Dec 2026: a
 lagoon at dusk, a row of thatched overwater villas on stilts along a curving jetty, a small island of palms and white sand,
 a dhoni boat with a white sail, the reef's turquoise ring and gentle swell, no people and no lettering, kind
-"maldives-lagoon").
+"maldives-lagoon"). The Singapore guide (w172, 10 Dec 2026: Marina Bay at dusk, a
+three-tower hotel joined by a long sky deck, lit glass towers, a lotus-shaped museum by the water, glowing tree-like
+vertical gardens, the bay with reflections, a row of pastel shophouses with lanterns and an orchid bush in front, no people
+and no lettering, kind "sg-marina").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2897,10 +2900,68 @@ def _maldives_lagoon():
     return out + sea + isl + jet + vil + dh
 
 
+def _sg_marina():
+    # Singapore guide (w172, 10 Dec 2026, D83): Marina Bay at dusk. A skyline of lit glass towers; a hotel of three slanted
+    # towers joined at the top by a long sky deck; a lotus-shaped museum on the water's edge; glowing tree-like vertical
+    # gardens with canopies; the bay with reflections; pastel shophouses with lanterns and an orchid bush in front.
+    # Drawn, not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1965)
+    out = _sky("psSg", "#1b2452", "#3a3474", "#e87a6a", "#ffd08a", 860, 80)
+    city = ""
+    for x, w, h in ((-420, 50, 70), (-360, 40, 96), (-300, 56, 80), (-230, 44, 110), (-170, 60, 88), (-100, 40, 124), (-50, 52, 100),
+                    (20, 46, 132), (76, 40, 104), (130, 54, 118), (196, 38, 90), (1060, 48, 96), (1120, 40, 120), (1170, 56, 84), (1240, 44, 108), (1300, 50, 76)):
+        city += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, 116 - h, w, h, rnd.choice(("#3a3f78", "#33386e", "#424683")))
+        city += "".join('<rect x="%d" y="%d" width="4" height="3" fill="#ffd98f" opacity="%.2f"/>' % (xx, yy, rnd.uniform(.3, .9))
+                        for xx in range(x + 5, x + w - 5, 8) for yy in range(116 - h + 6, 112, 8) if rnd.random() < .45)
+    # three slanted towers with a sky deck
+    hotel = ""
+    for cx in (560, 620, 680):
+        hotel += '<path d="M%d 116 L%d 10 H%d L%d 116Z" fill="#cfd2e6"/>' % (cx - 18, cx - 14, cx + 10, cx + 18)
+        hotel += '<path d="M%d 116 L%d 10" stroke="#a9aed0" stroke-width="2"/>' % (cx, cx - 2)
+        hotel += "".join('<rect x="%d" y="%d" width="22" height="1.2" fill="#fff0c8" opacity=".5"/>' % (cx - 11, y) for y in range(18, 112, 7))
+    hotel += '<path d="M520 4 Q620 -6 736 2 L732 10 Q620 2 524 12Z" fill="#e2e4f2"/><path d="M524 12 L732 10" stroke="#a9aed0" stroke-width="1.4"/>'
+    hotel += '<path d="M600 4 Q640 -2 680 3" stroke="#3fc9c0" stroke-width="2" fill="none" opacity=".8"/>'
+    # lotus museum
+    lotus = "".join('<path d="M480 116 Q%d %d %d %d Q%d %d 480 116Z" fill="#f4ecf2" stroke="#c9bcd6" stroke-width="1"/>'
+                    % (480 + dx * .4, 116 - h * .7, 480 + dx, 116 - h, 480 + dx * .9, 116 - h * .3) for dx, h in ((-46, 30), (-30, 44), (-12, 52), (8, 52), (26, 44), (42, 30)))
+    # bay and reflections
+    bay = ('<rect x="-600" y="116" width="2400" height="44" fill="#2a3a78"/>'
+           '<rect x="-600" y="116" width="2400" height="3" fill="#ffd98f" opacity=".35"/>')
+    bay += "".join('<rect x="%d" y="%d" width="%d" height="1.6" fill="#ffd98f" opacity="%.2f"/>' % (rnd.randint(-560, 1760), rnd.randint(120, 156), rnd.randint(10, 40), rnd.uniform(.2, .55)) for _ in range(80))
+    bay += "".join('<rect x="%d" y="%d" width="%d" height="1.6" fill="#cfd2e6" opacity=".35"/>' % (cx - 14, y, 28) for cx in (560, 620, 680) for y in range(122, 156, 5))
+    # supertrees on the right bank
+    trees = '<path d="M780 160 Q1000 140 1800 150 V160Z" fill="#203060"/>'
+    for x, h, r in ((820, 70, 26), (880, 92, 32), (950, 60, 22), (1010, 84, 28), (1440, 74, 26)):
+        trees += '<path d="M%d 160 L%d %d H%d L%d 160Z" fill="#5a3a6e"/>' % (x - 6, x - 3, 160 - h, x + 3, x + 6)
+        trees += "".join('<path d="M%d %d L%d %d" stroke="#8a5aa0" stroke-width="1.2"/>' % (x, 160 - h + k * 10, x + (r if k % 2 else -r) * .6, 160 - h + k * 10 - 6) for k in range(1, 5))
+        trees += '<ellipse cx="%d" cy="%d" rx="%d" ry="7" fill="#c04a8a"/><ellipse cx="%d" cy="%d" rx="%d" ry="4" fill="#ff8ac0" opacity=".8"/>' % (x, 160 - h, r, x, 162 - h, r - 6)
+        trees += "".join('<circle cx="%d" cy="%d" r="1.4" fill="#ffe0f0"/>' % (x + dx, 160 - h + 2) for dx in range(-r + 4, r - 3, 6))
+    # shophouses in front
+    shop = ""
+    cols = ("#f4b6a0", "#a8d8c8", "#f6d88a", "#b8c8f0", "#f0a8c0", "#c8e0a0", "#f4c890", "#a8d0e8")
+    for i in range(12):
+        x = -420 + i * 96
+        if 420 < x < 760:
+            continue
+        shop += '<rect x="%d" y="150" width="96" height="40" fill="%s"/>' % (x, cols[i % 8])
+        shop += '<path d="M%d 150 L%d 142 H%d L%d 150Z" fill="#b2483a"/>' % (x - 4, x + 6, x + 90, x + 100)
+        shop += "".join('<rect x="%d" y="154" width="14" height="14" fill="#3e6a5a"/><path d="M%d 161 h14" stroke="#2e5246" stroke-width="1"/>' % (wx, wx) for wx in (x + 12, x + 41, x + 70))
+        shop += '<path d="M%d 174 V168 Q%d 162 %d 168 V174Z" fill="#6a4a3a" opacity=".5"/>' % (x + 38, x + 48, x + 58)
+        shop += '<ellipse cx="%d" cy="176" rx="4.5" ry="5.5" fill="#d8352a"/>' % (x + 22)
+    street = '<path d="M-600 188 H1800 V220 H-600Z" fill="#3e3a52"/>' + "".join('<rect x="%d" y="202" width="30" height="3" fill="#e9d38a" opacity=".5"/>' % x for x in range(-560, 1800, 70))
+    orchid = '<ellipse cx="600" cy="186" rx="60" ry="16" fill="#2f6a3a"/>'
+    for k in range(9):
+        ox, oy = 552 + k * 12 + rnd.randint(-3, 3), 178 + rnd.randint(-6, 4)
+        orchid += ('<g transform="translate(%d %d)">%s<circle r="1.8" fill="#f2c94c"/></g>'
+                   % (ox, oy, "".join('<ellipse cx="0" cy="-3.4" rx="2.4" ry="3.6" fill="%s" transform="rotate(%d)"/>' % (("#b05ac0", "#d88ad8")[a // 72 % 2], a) for a in range(0, 360, 72))))
+    return out + city + lotus + hotel + bay + trees + shop + street + orchid
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

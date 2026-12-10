@@ -141,6 +141,14 @@ MV_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='34' cy='7' r='3.4' fill='%23C2C}'/>"
            "</svg>")
 
+SG_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23fbf1ec'/>"
+           "<ellipse cx='13' cy='20' rx='9' ry='6' fill='%23C1C}' opacity='.55' transform='rotate(-20 13 20)'/>"
+           "<ellipse cx='31' cy='20' rx='9' ry='6' fill='%23C1C}' opacity='.55' transform='rotate(20 31 20)'/>"
+           "<ellipse cx='22' cy='12' rx='5' ry='8' fill='%23C1C}' opacity='.55'/>"
+           "<path d='M15 24 Q22 38 29 24 Q22 28 15 24Z' fill='%23C1C}'/><circle cx='22' cy='24' r='2.6' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -569,6 +577,28 @@ COUNTRIES = {
              "valid for at least 1 month"),
             ("&#128087;", "Local islands", "Cover shoulders and knees; bikinis on bikini beaches", "packing-list",
              "bikinis are only allowed at designated"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+    },
+    # the Singapore guide (10 Dec 2026, D83, owner: "do Singapore"; the guide from India rewritten as a global guide with
+    # a "Travelling from India" section): Marina Bay at dusk; an orchid tile
+    "singapore-travel-packing-guide": {
+        "code": "sg", "name": "Singapore", "region": "Asia",
+        "places": "Marina Bay · Chinatown · Little India · Kampong Glam · Sentosa",
+        "scene": "sg-marina", "tile": SG_TILE,
+        "c1": "8a3a9a", "c1dark": "5e2468", "c2": "d8352a", "c3": "3f8a6a", "tint": "f8eff6",
+        "hero": ("141a3e", "1b2452", "3a3474"),
+        "quick": [
+            ("&#128706;", "Visa", "Most passports need none; 34 countries on ICA's list do", "visa",
+             "most visitors need no visa for a short trip"),
+            ("&#128241;", "Arrival card", "Free SG Arrival Card within 3 days before you land", "visa",
+             "within 3 days before you arrive"),
+            ("&#128683;", "Banned", "No chewing gum, vapes or e-cigarettes in your bag", "laws",
+             "chewing gum is on ica"),
+            ("&#128268;", "Plugs", "Type G, the UK-style three-pin plug", "packing-list",
+             "type g plugs"),
         ],
         "cities": None,
         "packing": "packing-list",

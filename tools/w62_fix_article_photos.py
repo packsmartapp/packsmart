@@ -35,7 +35,7 @@ CALLOUTS = {
     "portugal-travel-packing-guide.html": ["Also visiting Spain?"],
     "switzerland-travel-packing-guide.html": ["Also visiting France or Italy?"],
     "greece-travel-packing-guide.html": ["Also visiting Spain?"],
-    "singapore-travel-packing-guide-from-india.html": ["Also visiting Malaysia?"],
+    "singapore-travel-packing-guide.html": ["Also visiting Malaysia?"],
     "china-travel-packing-guide.html": ["Planning to explore more of Asia?"],
 }
 

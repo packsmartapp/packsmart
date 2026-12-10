@@ -173,6 +173,16 @@
       "source": "/blog/maldives-travel-packing-guide-from-india.html",
       "destination": "/blog/maldives-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/blog/singapore-travel-packing-guide-from-india",
+      "destination": "/blog/singapore-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/singapore-travel-packing-guide-from-india.html",
+      "destination": "/blog/singapore-travel-packing-guide",
+      "permanent": true
     }
   ],
   "headers": [
