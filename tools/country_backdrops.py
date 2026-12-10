@@ -2862,8 +2862,8 @@ def _cn_spiral(cx, cy, k):
 
 
 def _cn_cloud(col, bg, sw=1.6):
-    """An auspicious cloud (xiangyun) in line: three round lobes, each holding an open curl, on a flat base with a
-    curling tail; about 50 x 26, origin bottom left. The outline is the union of the lobes (stroked shapes under filled ones)."""
+    """An auspicious cloud (xiangyun) in line: three round lobes, each holding an open curl, on a flat base;
+    about 50 x 26, origin bottom left. The outline is the union of the lobes (stroked shapes under filled ones)."""
     lobes = ((13, 16, 7, 3.2, 1), (27, 12, 9.5, 4.2, -1), (40, 16, 7, 3.2, 1))
     shapes = "".join("<circle cx='%s' cy='%s' r='%s'/>" % (x, y, r) for x, y, r, _, _ in lobes) + "<rect x='6' y='13' width='41' height='10.5' rx='4'/>"
     under = "<g fill='%s' stroke='%s' stroke-width='%s'>%s</g>" % (col, col, sw * 2, shapes)
@@ -2873,19 +2873,23 @@ def _cn_cloud(col, bg, sw=1.6):
     for x, y, r, k, d in lobes:
         p = _cn_spiral(x, y, k)
         curls += "<path d='%s' %s transform='%s'/>" % (p, st, "" if d > 0 else "translate(%s 0) scale(-1 1)" % (2 * x))
-    tail = "<path d='M47 23.5 q7 0 8 -6 a3 3 0 0 0 -5 -1.5' %s/>" % st
-    return under + over + curls + tail
+    return under + over + curls
 
 
 def _cn_tiles():
-    """Blue-and-white porcelain: an auspicious cloud in a square with fret corners, one 60 x 60 repeat."""
-    c = "#2a4a8a"
-    corner = "<path d='M6 14 V6 H14 M10 10 h0' fill='none' stroke='%s' stroke-width='2'/>" % c
-    corners = "".join("<g transform='rotate(%d 30 30)'>%s</g>" % (r, corner) for r in (0, 90, 180, 270))
-    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
-            "<rect width='60' height='60' fill='#f6f8fc'/>"
-            "<rect x='2.5' y='2.5' width='55' height='55' fill='none' stroke='" + c + "' stroke-width='1.5'/>"
-            + corners + "<g transform='translate(7.5 19) scale(.8)'>" + _cn_cloud(c, "#f6f8fc", 1.8) + "</g></svg>")
+    """Blue-and-white porcelain rim: hanging cloud-collar lappets with ruyi tips between blue rules, one 40 x 56 repeat
+    (owner, 10 Dec 2026: the boxed cloud tiles looked like stickers)."""
+    b, g = "#2a4a8a", "#f6f8fc"
+    lap = "M3 9 H37 V18 C37 27 30 26 28.5 33 C27.5 39 23 41 20 48 C17 41 12.5 39 11.5 33 C10 26 3 27 3 18 Z"
+    inner = "M7 13 H33 V18 C33 24 27 24 25.5 31 C24.8 35 22 37 20 42 C18 37 15.2 35 14.5 31 C13 24 7 24 7 18 Z"
+    curl = "<path d='%s' fill='none' stroke='%s' stroke-width='1.4' stroke-linecap='round'%%s/>" % (_cn_spiral(14, 21, 2.2), g)
+    return (W + " width='40' height='56' viewBox='0 0 40 56'>"
+            "<rect width='40' height='56' fill='" + g + "'/>"
+            "<rect y='1' width='40' height='2.5' fill='" + b + "'/><rect y='5.5' width='40' height='1' fill='" + b + "'/>"
+            "<path d='" + lap + "' fill='" + b + "'/>"
+            "<path d='" + inner + "' fill='none' stroke='" + g + "' stroke-width='1.4'/>"
+            + curl % "" + curl % " transform='translate(40 0) scale(-1 1)'" +
+            "<rect y='52' width='40' height='1' fill='" + b + "'/><rect y='54.5' width='40' height='1.5' fill='" + b + "'/></svg>")
 
 
 def _cn_wall():
@@ -2907,8 +2911,8 @@ def _china():
            + "@media (min-width:1024px){"
            ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
            ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
-           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_cn_tiles()) + ";background-size:60px 60px}"
-           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:56px;width:calc(var(--m) - 24px);background:" + _uri(_cn_tiles()) + ";background-size:40px 56px}"
+           ".ps-cbg-tiles.l{left:0;background-position:right 0 top 0}.ps-cbg-tiles.r{right:0;background-position:left 0 top 0}"
            ".ps-sw{animation:psSwayCn 4s ease-in-out infinite}"
            "@keyframes psSwayCn{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}}"
            "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
