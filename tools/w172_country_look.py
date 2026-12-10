@@ -185,6 +185,13 @@ KR_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='22' cy='22' r='4' fill='%23C2C}'/>"
            "</svg>")
 
+AU_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f5e8d2'/>"
+           "<path d='M8 36 C16 26 24 18 36 8' stroke='%23C2C}' stroke-width='2.2' fill='none'/>"
+           "<circle cx='16' cy='24' r='5' fill='%23C1C}'/><circle cx='26' cy='16' r='5' fill='%23C1C}'/><circle cx='22' cy='30' r='4' fill='%23C1C}'/>"
+           "<circle cx='33' cy='11' r='3.4' fill='%23C1C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -725,6 +732,27 @@ COUNTRIES = {
         ],
         "cities": "city-specific-tips",
         "packing": "the-complete-south-korea",
+        "h2_plain": True,
+        "hero_pad": 200,
+    },
+    "australia-travel-packing-guide": {
+        "code": "au", "name": "Australia", "region": "Oceania",
+        "places": "Sydney · Melbourne · the Great Barrier Reef · Uluru · Perth · Tasmania",
+        "scene": "au-harbour", "tile": AU_TILE,
+        "c1": "b9542c", "c1dark": "7a3418", "c2": "1f6fa8", "c3": "4f7d55", "tint": "f5e8d2",
+        "hero": ("1b2448", "2c3560", "c0704a"),
+        "quick": [
+            ("&#128706;", "Entry", "ETA, eVisitor or visa before you fly", "visa-entry-requirements",
+             "everyone except new zealanders needs permission to travel"),
+            ("&#9728;&#65039;", "Best time", "Spring and autumn; the seasons are reversed", "best-time-to-visit",
+             "seasons are reversed"),
+            ("&#128179;", "Money", "Contactless almost everywhere; tipping not expected", "money",
+             "contactless card and phone payments are accepted almost everywhere"),
+            ("&#128268;", "Plugs", "Type I: two flat pins in a V", "the-complete-australia-packing",
+             "two flat pins set in a v"),
+        ],
+        "cities": "city-specific-tips",
+        "packing": "the-complete-australia-packing",
         "h2_plain": True,
         "hero_pad": 200,
     },

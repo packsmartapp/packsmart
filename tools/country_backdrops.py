@@ -2393,3 +2393,114 @@ def _kr_phone():
 
 BACKDROPS.update({"kr": _korea})
 PHONES.update({"kr": _kr_phone})
+
+
+# Australia (w172, 10 Dec 2026, B145): warm Sydney sandstone, red-and-yellow surf patrol flags swaying on a line across
+# the top, a gum (eucalyptus) branch with red blossom and gum nuts down each side, a band of surf at the foot and gum
+# leaves drifting. Drawn, no lettering.
+
+def _au_flag(x, y, i, sway=True, s=1.0):
+    """A surf patrol flag: red over yellow, split on the diagonal, hanging from the line on a short tab."""
+    g = "<path d='M0 0 V4' stroke='#6a5a44' stroke-width='1.2'/>"
+    g += "<path d='M-9 4 H9 L-9 26Z' fill='#d8342a'/><path d='M9 4 V26 H-9Z' fill='#f2c42e'/>"
+    g += "<path d='M-9 4 H9 V26 H-9Z' fill='none' stroke='#b8a888' stroke-width='.6'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .8, body)
+
+
+def _au_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_au_flag(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _au_blossom(x, y, s=1.0):
+    """A red gum blossom: a fan of stamens around a small cap."""
+    out = []
+    for k in range(13):
+        a = math.radians(-160 + k * 140 / 12)
+        out.append("<path d='M%.1f %.1f l%.1f %.1f' stroke='%s' stroke-width='1.4' stroke-linecap='round'/>"
+                   % (x, y, 13 * s * math.cos(a), 13 * s * math.sin(a), ("#d8342a", "#e8604a")[k % 2]))
+    out.append("<circle cx='%.1f' cy='%.1f' r='%.1f' fill='#8a6a3a'/>" % (x, y + 2, 3.4 * s))
+    return "".join(out)
+
+
+def _au_gum():
+    """A gum branch reaching in and down: long hanging blue-green leaves, red blossom and gum nuts (260 x 520)."""
+    out = ["<path d='M0 16 C80 40 140 120 150 230 C158 330 140 420 118 512' fill='none' stroke='#b8aa98' stroke-width='5' stroke-linecap='round'/>"]
+    for k in range(16):
+        t = k / 15.0
+        x = 6 + t * 144 - (t ** 2) * 14
+        y = 20 + t * 480
+        side = 1 if k % 2 else -1
+        ang = 70 + side * 18
+        col = ("#5a7a6a", "#6e8e78", "#4e6a5c")[k % 3]
+        out.append("<g transform='translate(%.1f %.1f) rotate(%d)'>"
+                   "<path d='M0 0 C10 -5 44 -3 62 2 C44 7 10 6 0 0Z' fill='%s'/>"
+                   "<path d='M2 0 H58' stroke='#c8d8c0' stroke-width='.8' opacity='.6'/></g>" % (x, y, ang, col))
+        if k % 4 == 2:
+            out.append(_au_blossom(x + side * 22, y + 8, 1.1))
+        if k % 5 == 3:
+            out.append("".join("<path d='M%.1f %.1f q-4 0 -4 5 q0 5 4 5 q4 0 4 -5 q0 -5 -4 -5Z' fill='#8a6a3a'/>" % (x - side * 16 + dx, y + 10 + dy)
+                               for dx, dy in ((0, 0), (8, 3), (3, 9))))
+    return "".join(out)
+
+
+def _au_tiles():
+    """A band of surf, one 60 x 60 repeat: deep blue, a curling wave and white foam."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#1f6a9a'/><rect y='38' width='60' height='22' fill='#e8d2a0'/>"
+            "<path d='M0 38 Q15 30 30 38 T60 38 V44 Q45 40 30 44 T0 44Z' fill='#fdfaf2'/>"
+            "<path d='M0 20 C10 10 22 8 30 16 C24 14 18 16 18 22 C24 22 26 26 22 28 C12 30 4 26 0 20Z' fill='#3a8ab8'/>"
+            "<path d='M30 22 C40 12 52 10 60 18' stroke='#9ad0e8' stroke-width='2' fill='none'/></svg>")
+
+
+def _au_wall():
+    marks = "".join("<g transform='translate(%d %d)'><path d='M-12 0 Q0 -5 12 0' fill='none' stroke='#b88a5a' stroke-width='1' opacity='.22'/></g>"
+                    % (x + (35 if (y // 70) % 2 else 0), y) for x in range(20, 440, 70) for y in range(20, 440, 35))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.013' numOctaves='3' seed='61'/>"
+            "<feColorMatrix values='0 0 0 0 .86  0 0 0 0 .70  0 0 0 0 .50  0 0 0 .9 -.36'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + marks + "</svg>")
+
+
+def _au_leaf(rot):
+    return ("<g transform='rotate(%d)'><path d='M-9 0 C-4 -4 5 -3 9 1 C4 4 -4 3 -9 0Z' fill='#6e8e78'/>"
+            "<path d='M-8 0 H8' stroke='#c8d8c0' stroke-width='.6'/></g>" % rot)
+
+
+def _australia():
+    css = (_frame_css("au", "#f5e8d2", _uri(_au_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_au_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayAu 3.6s ease-in-out infinite}"
+           "@keyframes psSwayAu{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _au_string(320, 56, 7)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _au_gum()) + v % ("r", _au_gum())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_au_leaf, 127, 9) + '</div>')
+    return css, html
+
+
+def _au_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _au_string(560, 28, 11, s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _au_string(200, 16, 5, sway=False, s=.9, pad=.2) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayAup 3.6s ease-in-out infinite}"
+            "@keyframes psSwayAup{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}")
+    return _phone_css("au", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"au": _australia})
+PHONES.update({"au": _au_phone})
