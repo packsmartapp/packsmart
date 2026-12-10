@@ -156,6 +156,14 @@ AE_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='22' cy='22' r='5' fill='%23f6efe2'/><circle cx='22' cy='22' r='2.6' fill='%23C2C}'/>"
            "</svg>")
 
+LK_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f7eedd'/>"
+           "<path d='M22 8 Q30 18 22 30 Q14 18 22 8Z' fill='%23C1C}' opacity='.6'/>"
+           "<path d='M22 30 Q10 26 8 16 Q18 18 22 30Z' fill='%23C1C}' opacity='.45'/>"
+           "<path d='M22 30 Q34 26 36 16 Q26 18 22 30Z' fill='%23C1C}' opacity='.45'/>"
+           "<path d='M10 34 H34' stroke='%23C2C}' stroke-width='2.4' stroke-linecap='round'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -626,6 +634,27 @@ COUNTRIES = {
              "controlled medicines (class a and b) cannot be freely brought in"),
             ("&#128268;", "Plugs", "Type G, the UK-style three-pin plug", "packing-list",
              "type g plugs"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+        "hero_pad": 200,
+    },
+    "sri-lanka-travel-packing-guide": {
+        "code": "lk", "name": "Sri Lanka", "region": "Asia",
+        "places": "Colombo · Kandy · Sigiriya · Ella · Galle · the south coast",
+        "scene": "lk-sigiriya", "tile": LK_TILE,
+        "c1": "8d2a3a", "c1dark": "5e1a28", "c2": "e08a1e", "c3": "2f6a4a", "tint": "f7eedd",
+        "hero": ("1d3a5a", "3a4a7a", "c8705a"),
+        "quick": [
+            ("&#128706;", "ETA", "Every visitor needs one before arriving; free for 40 countries", "visa",
+             "nationals of 40 countries get a 30-day tourist eta free of charge"),
+            ("&#128216;", "Passport", "Valid for at least 6 months from the date of arrival", "visa",
+             "valid for not less than 6 months from the date of arrival"),
+            ("&#128725;", "Temples", "Cover shoulders and knees; shoes and hats off", "packing-list",
+             "shoulders covered"),
+            ("&#9728;&#65039;", "Best time", "Dec to Mar for the west and south; May to Sep for the east", "weather",
+             "december to march is best for the west and south coasts"),
         ],
         "cities": None,
         "packing": "packing-list",

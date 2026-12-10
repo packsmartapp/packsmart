@@ -92,7 +92,9 @@ three-tower hotel joined by a long sky deck, lit glass towers, a lotus-shaped mu
 vertical gardens, the bay with reflections, a row of pastel shophouses with lanterns and an orchid bush in front, no people
 and no lettering, kind "sg-marina"). The Dubai guide (10 Dec 2026, D83) has Dubai Creek at dusk: a skyline with a needle
 tower in setbacks, a sail-shaped hotel, dunes, an abra and a dhow, old houses with wind towers and a date palm, drawn,
-no people and no lettering, kind "dubai-creek").
+no people and no lettering, kind "dubai-creek"). The Sri Lanka guide (10 Dec 2026, D83) has a sunrise over the island:
+Sigiriya's flat-topped rock above the jungle, a blue train on a nine-arched bridge, tea bushes in rows and a white
+stupa with coconut palms, drawn, no people and no lettering, kind "lk-sigiriya").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -3017,10 +3019,62 @@ def _dubai_creek():
     return out + dunes + city + tower + sail + creek + boats + old + palm + street
 
 
+def _lk_sigiriya():
+    # Sri Lanka guide (w172, 10 Dec 2026, D83): sunrise over the island. Sigiriya's flat-topped rock above the jungle,
+    # blue hill-country ridges, a blue train crossing a nine-arched stone bridge, tea bushes in rows on the slope in front,
+    # and a white stupa with coconut palms on the left.
+    # Drawn, not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1948)
+    out = _sky("psLk", "#1d3a5a", "#c8705a", "#f4a24a", "#ffe0a0", 330, 78)
+    ridges = ('<path d="M-600 116 Q-480 70 -360 92 Q-260 62 -150 88 Q-40 66 60 96 Q160 74 260 100 Q420 60 560 90 Q700 58 840 86 Q980 64 1100 92 Q1260 66 1400 90 Q1560 70 1800 96 V116Z" fill="#5a7a9a" opacity=".55"/>'
+              '<path d="M-600 116 Q-420 88 -260 104 Q-120 86 20 108 Q200 90 380 110 Q560 88 740 106 Q920 86 1100 108 Q1300 90 1500 104 Q1660 92 1800 110 V116Z" fill="#3f6a5a"/>')
+    # Sigiriya rock: steep sides, a slightly rounded flat top, a darker face
+    rock = ('<path d="M196 116 Q200 70 214 40 Q220 26 236 22 Q272 18 300 24 Q314 30 318 50 Q326 86 336 116Z" fill="#9a5a3a"/>'
+            '<path d="M300 24 Q314 30 318 50 Q326 86 336 116 H300 Q306 70 300 24Z" fill="#7a4430"/>'
+            '<path d="M214 40 Q236 32 262 34" stroke="#b8704a" stroke-width="2" fill="none" opacity=".7"/>'
+            + "".join('<path d="M%d %d q4 -6 8 0" stroke="#6a3a28" stroke-width="1.4" fill="none" opacity=".6"/>' % (210 + k * 14, 60 + (k % 3) * 14) for k in range(7))
+            + '<path d="M226 22 Q262 12 296 20" stroke="#4f7a3a" stroke-width="4" fill="none" stroke-linecap="round"/>')
+    jungle = "".join('<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, 116 - rnd.randint(0, 6), rnd.randint(12, 22), rnd.choice(("#2f5a3a", "#356644", "#2a5034")))
+                     for x in range(-580, 1800, 26))
+    # nine-arched bridge with a blue train
+    bridge = '<rect x="600" y="98" width="360" height="8" fill="#b9a48a"/><rect x="600" y="96" width="360" height="3" fill="#cdb99c"/>'
+    bridge += "".join('<path d="M%d 106 H%d V146 H%d Q%d 116 %d 146 H%d Z" fill="#a8927a"/>' % (x, x + 40, x + 40, x + 20, x, x) for x in range(600, 960, 40))
+    bridge += "".join('<path d="M%d 146 Q%d 118 %d 146" stroke="#8a7660" stroke-width="2" fill="none"/>' % (x + 4, x + 20, x + 36) for x in range(600, 960, 40))
+    train = ""
+    for k, x in enumerate(range(640, 900, 52)):
+        train += '<rect x="%d" y="80" width="48" height="17" rx="3" fill="%s"/>' % (x, "#2a4e9a" if k else "#1f3e80")
+        train += '<rect x="%d" y="84" width="44" height="5" fill="#ffd98f" opacity=".85"/>' % (x + 2)
+        train += '<rect x="%d" y="92" width="48" height="2.5" fill="#c43a3a"/>' % x
+    train += '<path d="M640 80 q-10 2 -12 17 h12Z" fill="#1f3e80"/>'
+    # tea slope in front, right
+    tea = '<path d="M420 190 Q560 132 760 140 Q960 128 1180 150 Q1460 140 1800 160 V190Z" fill="#4f8a3a"/>'
+    for r in range(8):
+        y0 = 150 + r * 5
+        tea += "".join('<ellipse cx="%d" cy="%d" rx="11" ry="4" fill="%s"/>' % (x, y0 + (x % 60) // 20, ("#3f7a2e", "#5a9a42")[r % 2])
+                       for x in range(470 + r * 12, 1800, 24))
+    # white stupa and palms, left
+    stupa = ('<rect x="40" y="180" width="200" height="10" fill="#e6dccb"/><rect x="58" y="172" width="164" height="9" fill="#f2ece0"/>'
+             '<path d="M70 172 Q70 112 140 108 Q210 112 210 172Z" fill="#f7f3ea"/>'
+             '<path d="M190 172 Q206 140 196 120 Q210 136 210 172Z" fill="#e4dccb"/>'
+             '<rect x="122" y="96" width="36" height="13" fill="#f2ece0"/><rect x="118" y="94" width="44" height="4" fill="#e4dccb"/>'
+             '<path d="M128 94 L140 46 L152 94Z" fill="#f7f3ea"/><path d="M140 46 L152 94 H146Z" fill="#e4dccb"/>'
+             + "".join('<rect x="%d" y="%d" width="%d" height="2" fill="#d8ccb4"/>' % (140 - w, y, w * 2) for w, y in ((10, 82), (8, 70), (6, 60)))
+             + '<path d="M138 46 L140 34 L142 46Z" fill="#d9b25a"/>')
+    palms = ""
+    for x, top in ((-60, 112), (10, 124), (268, 118), (330, 130), (-210, 120)):
+        palms += '<path d="M%d 190 Q%d %d %d %d" stroke="#6a4a2a" stroke-width="4.5" fill="none"/>' % (x, x - 6, (190 + top) // 2, x + 6, top)
+        palms += "".join('<path d="M%d %d Q%d %d %d %d" stroke="#2f6a34" stroke-width="3.6" fill="none" stroke-linecap="round"/>' % (x + 6, top, x + 6 + dx * .5, top - 10 + dy, x + 6 + dx, top + dy * 1.4)
+                         for dx, dy in ((-30, 6), (-22, -6), (0, -10), (22, -6), (30, 6), (-12, 10), (12, 10)))
+        palms += '<circle cx="%d" cy="%d" r="2.6" fill="#8a6a2a"/><circle cx="%d" cy="%d" r="2.6" fill="#8a6a2a"/>' % (x + 3, top + 5, x + 9, top + 5)
+    street = '<path d="M-600 188 H1800 V220 H-600Z" fill="#b5653a"/>' + "".join('<rect x="%d" y="200" width="18" height="2.4" fill="#d08a5a" opacity=".6"/>' % x for x in range(-560, 1800, 48))
+    return out + ridges + rock + jungle + bridge + train + tea + stupa + palms + street
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

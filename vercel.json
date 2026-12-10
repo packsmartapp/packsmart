@@ -193,6 +193,16 @@
       "source": "/blog/dubai-travel-packing-guide-from-india.html",
       "destination": "/blog/dubai-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/blog/sri-lanka-travel-packing-guide-from-india",
+      "destination": "/blog/sri-lanka-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sri-lanka-travel-packing-guide-from-india.html",
+      "destination": "/blog/sri-lanka-travel-packing-guide",
+      "permanent": true
     }
   ],
   "headers": [

@@ -49,7 +49,7 @@ DEST = {
     "south-korea-travel-packing-guide": "South Korea",
     "spain-10-day-itinerary-mid-range": "Spain",
     "spain-travel-packing-guide": "Spain",
-    "sri-lanka-travel-packing-guide-from-india": "Sri Lanka",
+    "sri-lanka-travel-packing-guide": "Sri Lanka",
     "switzerland-travel-packing-guide": "Switzerland",
     "thailand-7-day-itinerary-mid-range": "Thailand",
     "thailand-travel-packing-guide-from-india": "Thailand",

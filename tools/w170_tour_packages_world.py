@@ -58,7 +58,7 @@ PAGES = [
     ("china-travel-packing-guide", "china", "d/china", "China", "budget"),
     ("south-korea-travel-packing-guide", "korea", "d/south-korea", "South Korea", "budget"),
     ("nepal-travel-packing-guide-from-india", "nepal-india", "d/nepal", "Nepal", "budget"),
-    ("sri-lanka-travel-packing-guide-from-india", "srilanka-india", "d/sri-lanka", "Sri Lanka", "budget"),
+    ("sri-lanka-travel-packing-guide", "srilanka-india", "d/sri-lanka", "Sri Lanka", "budget"),
     ("thailand-travel-packing-guide-from-india", "thailand-india", "d/thailand", "Thailand", "budget"),
     ("vietnam-travel-packing-guide-from-india", "vietnam-india", "d/vietnam", "Vietnam", "budget"),
     ("bali-travel-packing-guide-from-india", "bali-india", "v/islands-bali", "Bali", "budget"),
@@ -92,7 +92,8 @@ def anchor_pos(s, kind, rel):
     if kind == "route":
         hits = [i for i, (_, t) in enumerate(heads) if t.startswith("The Route")]
     elif kind == "budget":
-        hits = [i for i, (_, t) in enumerate(heads) if "budget" in t.lower()][:1]
+        # "Money and Costs" is the budget section of the guides made global (D83, 10 Dec 2026)
+        hits = [i for i, (_, t) in enumerate(heads) if "budget" in t.lower() or "money and costs" in t.lower()][:1]
         if hits:
             return heads[hits[0]][0]
         sys.exit("w170: %s: no budget heading, nothing written" % rel)

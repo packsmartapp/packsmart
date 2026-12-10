@@ -1963,3 +1963,110 @@ def _ae_phone():
 
 BACKDROPS.update({"ae": _dubai})
 PHONES.update({"ae": _ae_phone})
+
+
+# ---- Sri Lanka (w172, 10 Dec 2026, D83): a whitewashed wall with faint lotus marks, paper Vesak lanterns swaying on a
+# string across the top, a tea branch with white flowers down each side, a band of Kandyan lotus tiles at the foot and
+# tea leaves drifting. Drawn, no lettering.
+
+def _lk_lantern(x, y, i, sway=True, s=1.0):
+    """A paper Vesak lantern: a six-sided body in bright paper on a white frame, a glow inside, paper tails below."""
+    c, d = (("#e2463a", "#f4877a"), ("#f2b134", "#ffd77a"), ("#2f7fd0", "#7ab6ee"), ("#2fa36b", "#7fd4a6"))[i % 4]
+    g = "<path d='M0 0 V8' stroke='#7a6a4a' stroke-width='1.2'/>"
+    g += "<path d='M0 8 L10 15 V27 L0 34 L-10 27 V15Z' fill='%s'/>" % c
+    g += "<path d='M0 12 L5 16 V26 L0 30 L-5 26 V16Z' fill='%s' opacity='.9'/>" % d
+    g += "<path d='M0 8 L10 15 V27 L0 34 L-10 27 V15Z M-10 15 H10 M-10 27 H10 M0 8 V34' fill='none' stroke='#fff8e8' stroke-width='1.3'/>"
+    g += "".join("<path d='M%d 30 q%d 8 0 14 q%d 6 0 12' stroke='%s' stroke-width='1.6' fill='none' stroke-linecap='round'/>" % (dx, w, -w, col)
+                 for dx, w, col in ((-6, 3, c), (0, -3, d), (6, 3, c)))
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _lk_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_lk_lantern(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _lk_tea():
+    """A tea branch reaching in and down: glossy alternate leaves with serrated edges and small white flowers (260 x 520)."""
+    out = ["<path d='M0 16 C80 40 140 120 150 230 C158 330 140 420 118 512' fill='none' stroke='#6a4a2a' stroke-width='4.5' stroke-linecap='round'/>"]
+    for k in range(18):
+        t = k / 17.0
+        x = 6 + t * 144 - (t ** 2) * 14
+        y = 20 + t * 480
+        side = 1 if k % 2 else -1
+        ang = 38 + 10 * (k % 3) if side > 0 else 142 - 10 * (k % 3)
+        col = ("#2f6a2e", "#3f7f36", "#4f8f3e")[k % 3]
+        out.append("<g transform='translate(%.1f %.1f) rotate(%d)'>"
+                   "<path d='M0 0 C10 -12 34 -12 46 0 C34 12 10 12 0 0Z' fill='%s'/>"
+                   "<path d='M2 0 H42' stroke='#bfe0a8' stroke-width='1' opacity='.7'/></g>" % (x, y, ang, col))
+        if k % 4 == 1:
+            fx, fy = x + side * 20, y + 18
+            out.append("".join("<circle cx='%.1f' cy='%.1f' r='4.2' fill='#fffaf0' stroke='#e9dcc2' stroke-width='.6'/>" % (fx + 4.5 * math.cos(a), fy + 4.5 * math.sin(a))
+                               for a in (0, 1.26, 2.51, 3.77, 5.03)))
+            out.append("<circle cx='%.1f' cy='%.1f' r='2.6' fill='#f2c23a'/>" % (fx, fy))
+    return "".join(out)
+
+
+def _lk_tiles():
+    """A band of Kandyan lotus tiles, one 60 x 60 repeat: a red lotus on sandstone with leaf corners."""
+    petals = "".join("<path d='M30 30 Q%.1f %.1f %.1f %.1f Q%.1f %.1f 30 30Z' fill='%s'/>"
+                     % (30 + 6 * math.cos(a - .5), 30 + 6 * math.sin(a - .5), 30 + 20 * math.cos(a), 30 + 20 * math.sin(a),
+                        30 + 6 * math.cos(a + .5), 30 + 6 * math.sin(a + .5), ("#b8402e", "#d0603e")[k % 2])
+                     for k, a in enumerate(i * math.pi / 4 for i in range(8)))
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#ecd9b4'/>" + petals +
+            "<circle cx='30' cy='30' r='5' fill='#f2c23a'/>"
+            "<g fill='#3f7f36'><path d='M0 0 Q10 0 10 10 Q0 10 0 0Z'/><path d='M60 0 Q50 0 50 10 Q60 10 60 0Z'/>"
+            "<path d='M0 60 Q10 60 10 50 Q0 50 0 60Z'/><path d='M60 60 Q50 60 50 50 Q60 50 60 60Z'/></g></svg>")
+
+
+def _lk_wall():
+    marks = "".join("<g transform='translate(%d %d)'><path d='M0 6 Q-8 -2 0 -10 Q8 -2 0 6Z M0 6 Q-12 2 -12 -6 M0 6 Q12 2 12 -6' fill='none' stroke='#c9a87a' stroke-width='1.1' opacity='.26'/></g>"
+                    % (x + (20 if (y // 70) % 2 else 0), y) for x in range(20, 440, 70) for y in range(20, 440, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='41'/>"
+            "<feColorMatrix values='0 0 0 0 .86  0 0 0 0 .78  0 0 0 0 .64  0 0 0 .9 -.36'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + marks + "</svg>")
+
+
+def _lk_leaf(rot):
+    return ("<g transform='rotate(%d)'><path d='M-7 0 C-3 -5 3 -5 7 0 C3 5 -3 5 -7 0Z' fill='#4f8f3e'/>"
+            "<path d='M-6 0 H6' stroke='#bfe0a8' stroke-width='.7'/></g>" % rot)
+
+
+def _srilanka():
+    css = (_frame_css("lk", "#f7eedd", _uri(_lk_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_lk_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayLk 4.6s ease-in-out infinite}"
+           "@keyframes psSwayLk{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _lk_string(320, 56, (0.14, 0.38, 0.62, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _lk_tea()) + v % ("r", _lk_tea())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_lk_leaf, 89, 9) + '</div>')
+    return css, html
+
+
+def _lk_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _lk_string(560, 28, (0.08, 0.25, 0.42, 0.58, 0.75, 0.92), s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _lk_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.85) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayLkp 4.6s ease-in-out infinite}"
+            "@keyframes psSwayLkp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("lk", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"lk": _srilanka})
+PHONES.update({"lk": _lk_phone})
