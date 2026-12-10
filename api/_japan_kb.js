@@ -19769,7 +19769,12 @@ export default [
 },
 {
 "t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > EU: ETIAS and the Entry/Exit System",
-"x": "The EU's official pages (travel-europe.europa.eu) could not be read on 3 Dec 2026 (the pages did not render for us). The article therefore gives no ETIAS start date, fee or validity: it says to check the EU's official ETIAS page before booking. Re-check and fill this section when the page can be read.",
+"x": "The EU's official pages (travel-europe.europa.eu) could not be read on 3 Dec 2026 (the pages did not render for us). The international travel checklist therefore gives no ETIAS start date, fee or validity: it says to check the EU's official ETIAS page before booking.\n\nRead 9 December 2026, for `/blog/europe-travel-packing-list` (its Documents list):\n- ETIAS, official site travel-europe.europa.eu/etias_en: \"ETIAS is the new travel authorisation for visa-exempt travellers to enter 30 European countries.\" \"ETIAS is currently not in operation and no applications for travel authorisations are collected at this point.\" \"The European Union will inform about the specific date for the start of ETIAS several months prior to its launch.\" Its steps list a \"EUR 20 application fee\" (the fee is not written in the article's body; it names the official site instead).",
+"u": []
+},
+{
+"t": "travel entry > Entry permits for short visits: UK ETA and US ESTA (official sources) > EU: ETIAS and the Entry/Exit System",
+"x": "- EES, European Commission (Migration and Home Affairs), \"Entry/Exit System (EES)\" page dated 10 April 2026: the EES registers \"the person's name, travel document data, biometric data (fingerprints and captured facial images) and the date and place of entry and exit\"; \"As of 10 April 2026, the EES replaces the stamping of passports\". The EES page on travel-europe.europa.eu did not render.\n- Passport, the EU's Your Europe site, \"Travel documents for non-EU nationals\": \"Your passport should be valid for at least 3 months after the date you intend to leave the EU and it must have been issued within the last 10 years.\" Short stays are \"up to 90 days in any 180-day period\" in 29 countries; \"EU visa rules do not apply in Cyprus and Ireland.\"",
 "u": []
 },
 {
@@ -19886,5 +19891,15 @@ export default [
 "https://www.gotokyo.org/en/plan/tourist-info-center/index.html",
 "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/findus/index.php"
 ]
+},
+{
+"t": "uk rail > UK long-distance train times (official source)",
+"x": "Used by `/blog/uk-travel-packing-guide` (its National Rail list, \"Journey Times\"). Read 9 December 2026.",
+"u": []
+},
+{
+"t": "uk rail > UK long-distance train times (official source) > National Rail Enquiries journey planner",
+"x": "Source: National Rail Enquiries (nationalrail.co.uk) journey planner, searches for Thursday 10 December 2026 from 09:00, read 9 December 2026. LNER's own route pages refused automated readers (403), so the operator's advertised times were not read.\n- London Kings Cross to Edinburgh, direct: 09:03 to 13:32 (4 hours 29 minutes), 09:30 to 13:38 (4 hours 8 minutes, \"the fastest available journey\"), 10:03 to 14:27 (4 hours 24 minutes). A 09:33 option with one change took 4 hours 37 minutes.\n- London Euston to Manchester Piccadilly, direct: 09:13 to 11:19 (2 hours 6 minutes, fastest), 09:33 to 11:44 (2 hours 11 minutes), 09:53 to 12:05 (2 hours 12 minutes), 10:13 to 12:19 (2 hours 6 minutes), 10:33 to 12:44 (2 hours 11 minutes).\n- London Paddington to Oxford, direct: 09:23 to 10:19 (56 minutes), 09:52 to 10:43 (51 minutes, fastest), 10:23 to 11:18 (55 minutes).",
+"u": []
 }
 ];
