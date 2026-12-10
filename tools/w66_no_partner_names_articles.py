@@ -66,9 +66,7 @@ ONEOFFS = [
  ("carry-on-packing-list.html", "get an eSIM (Airalo, Holafly) before you leave.", "get an eSIM before you leave."),
  # China's Ctrip line went with the apps rewrite (B149, 10 Dec 2026)
  ("china-travel-packing-guide.html", "<strong>eSIM (Airalo):</strong>", "<strong>eSIM:</strong>"),
- ("costa-rica-packing-list.html", "An Airalo eSIM covers Costa Rica", "An eSIM covers Costa Rica"),
- ("costa-rica-packing-list.html", "<li><strong>GetYourGuide:</strong> Skip-the-line attraction access; pre-book", "<li><strong>Tour booking apps:</strong> Pre-book"),
- ("costa-rica-packing-list.html", "<li><strong>Airalo:</strong> eSIM data service with Costa Rica plans", "<li><strong>eSIM:</strong> Costa Rica data plans"),
+ # costa-rica-packing-list.html: its three one-offs went with the global rewrite (10 Dec 2026, B150); the lines no longer exist.
  ("france-travel-packing-guide.html", "<strong>eSIM (Airalo):</strong>", "<strong>eSIM:</strong>"),
  ("greece-travel-packing-guide.html", "<li><strong>Viator/GetYourGuide:</strong> Book tours and activities. Often cheaper than booking locally.</li>", "<li><strong>Tour booking apps:</strong> Book tours and activities ahead.</li>"),
  ("international-travel-checklist.html", " — Services like Airalo or Holafly offer affordable eSIMs for most countries.", " — eSIMs are sold for most countries and installed on your phone before you fly."),

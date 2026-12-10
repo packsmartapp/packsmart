@@ -215,6 +215,14 @@ CN_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='22' cy='22' r='4.5' fill='%23C2C}'/>"
            "</svg>")
 
+CR_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f4f1e6'/>"
+           "<circle cx='22' cy='22' r='17' fill='none' stroke='%23C1C}' stroke-width='2.4'/>"
+           "<path d='M22 8 L25 19 L36 22 L25 25 L22 36 L19 25 L8 22 L19 19Z' fill='%23C1C}'/>"
+           "<path d='M22 13 L24 20 L31 22 L24 24 L22 31 L20 24 L13 22 L20 20Z' fill='%23C2C}'/>"
+           "<circle cx='22' cy='22' r='3' fill='%232f6aa8'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -858,6 +866,26 @@ COUNTRIES = {
         ],
         "cities": "city-guides",
         "packing": "seasonal-packing",
+        "hero_pad": 200,
+    },
+    "costa-rica-packing-list": {
+        "code": "cr", "name": "Costa Rica", "region": "Central America",
+        "places": "San José · Arenal · Monteverde · Manuel Antonio · Guanacaste · Caribbean coast",
+        "scene": "cr-arenal", "tile": CR_TILE,
+        "c1": "c8302c", "c1dark": "8a1e1a", "c2": "f2c43a", "c3": "2f7a44", "tint": "f4f1e6",
+        "hero": ("20304e", "2c3e56", "b07a5a"),
+        "quick": [
+            ("&#128706;", "Entry", "Four passport groups: up to 180 days visa-free for group 1", "entry-requirements-for-us",
+             "up to 180 days; the officer at the border sets your days"),
+            ("&#127782;&#65039;", "Seasons", "Dry December to April, green May to November", "best-time-to-visit",
+             "dry season (december to april) and a green season (may to november)"),
+            ("&#127915;", "Parks", "Book timed park tickets online, no refunds", "entry-requirements-for-us",
+             "sell timed tickets online through the national parks service"),
+            ("&#128181;", "Money", "US dollars and major cards widely accepted", "costa-rica-budget-breakdown",
+             "us dollars and major cards are widely accepted"),
+        ],
+        "cities": "regional-packing-guide",
+        "packing": "essential-costa-rica-clothing",
         "hero_pad": 200,
     },
     "nepal-travel-packing-guide": {

@@ -24,7 +24,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (221)
+## Later (225)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -200,6 +200,8 @@ Nothing.
 - **9 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 8 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **9 Mar 2027**, Re-read the official sources in docs/research/japan-visa-sources.md (docs/research/japan-visa-sources.md). Last read 8 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Cherry blossom 2027 reports start (/japan tracker (tools/sakura_2027.json), /blog/japan-cherry-blossoms-2027). From about 10 March, run python3 -I tools/sakura_reports.py every day or two until Sapporo reports, rebuild the hub, push after the owner's OK (B117).
+- **10 Mar 2027**, Costa Rica: driving on a foreign licence (Tourism Board says three months, UK and Canada say up to 180 days), the minors' exit permit for foreign children, and SINAC's park ticket rules (Manuel Antonio's closing day and cap) (/blog/costa-rica-packing-list (Driving and National parks lines), docs/research/costa-rica-entry-notes.md). Read the traffic law (Ley 9078) in SINALEVI, PANI's and Migración's minors pages and SINAC's park pages; replace the 'sources differ' line if the law states it.
+- **10 Mar 2027**, Costa Rica: the visa groups and exceptions (directives AJ-484-11-2025), and the immigration service's own pages (migracion.go.cr sat behind a bot check on 10 Dec 2026: overstay fine, extensions, any arrival form) (/blog/costa-rica-packing-list (entry section, FAQ, w172 Entry chip), docs/research/costa-rica-entry-notes.md). Read the latest visa directives in SINALEVI and try migracion.go.cr again; update the group cards, the FAQ and its JSON-LD.
 - **10 Mar 2027**, ETIAS start date (not announced) (/blog/europe-travel-packing-list Documents list, docs/research/travel-entry-sources.md; also the Germany, France and other Schengen guides). Read travel-europe.europa.eu/etias_en; once a start date is announced, update every page that says ETIAS is not in operation yet.
 - **10 Mar 2027**, Re-read the official sources in docs/research/travel-entry-sources.md (docs/research/travel-entry-sources.md). Last read 9 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **10 Mar 2027**, Dated facts on /blog/bali-10-day-itinerary-mid-range (/blog/bali-10-day-itinerary-mid-range). Oldest 'checked' date 9 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
@@ -211,6 +213,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/bali-entry-notes.md (docs/research/bali-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/canada-entry-notes.md (docs/research/canada-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/china-entry-notes.md (docs/research/china-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/costa-rica-entry-notes.md (docs/research/costa-rica-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/maldives-entry-notes.md (docs/research/maldives-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/nepal-entry-notes.md (docs/research/nepal-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/new-zealand-entry-notes.md (docs/research/new-zealand-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -227,6 +230,7 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/baku-travel-packing-guide (/blog/baku-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/canada-travel-packing-guide (/blog/canada-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/china-travel-packing-guide (/blog/china-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/costa-rica-packing-list (/blog/costa-rica-packing-list). Oldest 'checked' date 10 Dec 2026 (8 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/dubai-travel-packing-guide (/blog/dubai-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/maldives-travel-packing-guide (/blog/maldives-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/nepal-travel-packing-guide (/blog/nepal-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.

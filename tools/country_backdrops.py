@@ -2956,3 +2956,140 @@ def _cn_phone():
 
 BACKDROPS.update({"cn": _china})
 PHONES.update({"cn": _cn_phone})
+
+
+# --- Costa Rica (B150, 10 Dec 2026, owner: "do costa rica") ---------------------------------------------------------
+
+def _cr_rosette(r, cols):
+    """The painted oxcart wheel's star rosette (centred on 0 0): a rim, a ring of triangles, an eight-point star, a hub."""
+    rim, ring, star, hub = cols
+    g = "<circle r='%.1f' fill='%s' stroke='#5a3a22' stroke-width='%.1f'/>" % (r, rim, r * .08)
+    g += "".join("<path d='M%.1f %.1f L%.1f %.1f L%.1f %.1f Z' fill='%s'/>"
+                 % (r * .86 * math.cos(math.radians(a - 11)), r * .86 * math.sin(math.radians(a - 11)),
+                    r * .62 * math.cos(math.radians(a)), r * .62 * math.sin(math.radians(a)),
+                    r * .86 * math.cos(math.radians(a + 11)), r * .86 * math.sin(math.radians(a + 11)), ring) for a in range(0, 360, 30))
+    pts = []
+    for k in range(16):
+        rr = r * (.58 if k % 2 == 0 else .26)
+        a = math.radians(k * 22.5 - 90)
+        pts.append("%.1f %.1f" % (rr * math.cos(a), rr * math.sin(a)))
+    g += "<path d='M%s Z' fill='%s'/>" % (" L".join(pts), star)
+    g += "<circle r='%.1f' fill='%s' stroke='#5a3a22' stroke-width='%.1f'/>" % (r * .16, hub, r * .05)
+    return g
+
+
+CR_COLS = (("#c8302c", "#f4c430", "#2a62a8", "#f4c430"), ("#2a62a8", "#f6f0e2", "#c8302c", "#f4c430"), ("#f4c430", "#c8302c", "#2a8a5a", "#c8302c"))
+
+
+def _cr_wheel(x, y, i, sway=True, s=1.0):
+    """A small painted oxcart wheel hanging from the line."""
+    g = "<path d='M0 0 V5' stroke='#7a5a3a' stroke-width='1'/><g transform='translate(0 18)'>%s</g>" % _cr_rosette(13, CR_COLS[i % 3])
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .7, body)
+
+
+def _cr_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_cr_wheel(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _cr_monstera(x, y, rot, sc, c):
+    """A monstera leaf, stem at its base (0 0), tip up before rotation: a broad heart with deep cuts from the edge
+    toward the midrib and two small holes."""
+    bg = "#f4f1e6"
+    g = "<path d='M0 -6 C-8 0 -46 -6 -50 -40 C-54 -80 -24 -104 0 -110 C24 -104 54 -80 50 -40 C46 -6 8 0 0 -6Z' fill='%s'/>" % c
+    for yy in (-24, -44, -64, -84):
+        w = 50 - abs(yy + 50) * .35
+        g += "<path d='M%.1f %.1f L-9 %.1f L%.1f %.1fZ' fill='%s'/>" % (-w - 4, yy + 3, yy - 9, -w - 4, yy - 4, bg)
+        g += "<path d='M%.1f %.1f L9 %.1f L%.1f %.1fZ' fill='%s'/>" % (w + 4, yy - 1, yy - 13, w + 4, yy - 8, bg)
+    g += "<ellipse cx='-18' cy='-34' rx='3' ry='5' fill='%s'/><ellipse cx='17' cy='-58' rx='3' ry='5' fill='%s'/>" % (bg, bg)
+    g += "<path d='M0 0 V-106' stroke='#1f5a34' stroke-width='1.8'/>"
+    return "<g transform='translate(%d %d) rotate(%d) scale(%.2f)'>%s</g>" % (x, y, rot, sc, g)
+
+
+def _cr_side():
+    """A rainforest stem with split monstera leaves and a keel-billed toucan perched on a branch, facing the page (260 x 520)."""
+    out = ["<path d='M40 0 C70 90 60 200 90 300 C110 380 100 450 84 520' fill='none' stroke='#5a4a2a' stroke-width='7' stroke-linecap='round'/>",
+           "<path d='M84 262 C130 262 180 256 236 246' fill='none' stroke='#5a4a2a' stroke-width='6' stroke-linecap='round'/>"]
+    for x, y, r, sc, c in ((56, 96, 50, .95, "#2f7a44"), (66, 176, -60, .8, "#3a8a4e"), (100, 380, 70, 1.05, "#2a6a3c"), (90, 480, -45, .9, "#3a8a4e")):
+        out.append(_cr_monstera(x, y, r, sc, c))
+    # the toucan, perched at x 170 on the branch (y about 254), facing right
+    t = ("<g transform='translate(150 254) scale(1.6)'>"
+         "<path d='M-14 0 C-22 -16 -18 -44 0 -50 C14 -54 22 -40 20 -24 C18 -8 8 2 -14 0Z' fill='#1a1a1a'/>"     # body
+         "<path d='M-12 -2 L-24 30 L-14 30 L-4 2Z' fill='#1a1a1a'/>"                                             # tail
+         "<path d='M6 -46 C18 -48 22 -36 18 -24 C12 -20 6 -26 4 -34Z' fill='#f4d23a'/>"                          # yellow bib
+         "<path d='M10 -22 C14 -18 14 -14 10 -12' stroke='#c8302c' stroke-width='2.4' fill='none'/>"            # red band
+         "<path d='M16 -48 C40 -56 62 -48 74 -36 C58 -36 36 -34 18 -36Z' fill='#7ac04a'/>"                     # bill, green base
+         "<path d='M36 -52 C52 -52 66 -44 74 -36 C60 -38 46 -40 34 -40Z' fill='#f08a2a'/>"
+         "<path d='M54 -48 C64 -46 70 -40 74 -36 C66 -38 58 -40 52 -41Z' fill='#c8302c'/>"
+         "<path d='M18 -38 C40 -38 58 -37 74 -36' stroke='#2a62a8' stroke-width='1.4' fill='none'/>"
+         "<circle cx='8' cy='-42' r='4.2' fill='#7ac04a'/><circle cx='8' cy='-42' r='2' fill='#111'/>"
+         "<path d='M-4 0 L-6 8 M4 0 L6 8' stroke='#4a6a9a' stroke-width='2.4' stroke-linecap='round'/></g>")
+    out.append(t)
+    return "".join(out)
+
+
+def _cr_tiles():
+    """Oxcart painting: a star rosette on white with red corner triangles, one 60 x 60 repeat."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#f6f0e2'/>"
+            "<path d='M0 0 H14 L0 14Z M60 0 V14 L46 0Z M0 60 V46 L14 60Z M60 60 H46 L60 46Z' fill='#c8302c'/>"
+            "<path d='M30 2 L33 6 L27 6Z M30 58 L33 54 L27 54Z M2 30 L6 27 L6 33Z M58 30 L54 27 L54 33Z' fill='#2a62a8'/>"
+            "<g transform='translate(30 30)'>" + _cr_rosette(21, ("#2a62a8", "#f4c430", "#c8302c", "#f4c430")) + "</g></svg>")
+
+
+def _cr_wall():
+    frond = ("<path d='M0 0 C10 -30 30 -50 60 -60' stroke='#2f7a44' stroke-width='2' fill='none'/>"
+             + "".join("<path d='M%.1f %.1f l%.1f %.1f' stroke='#2f7a44' stroke-width='2'/>" % (6 * k, -6 * k - k * k * .25, -8 + k * .2, -10 + k * .3) for k in range(1, 10))
+             + "".join("<path d='M%.1f %.1f l%.1f %.1f' stroke='#2f7a44' stroke-width='2'/>" % (6 * k, -6 * k - k * k * .25, 10 - k * .3, 6 - k * .2) for k in range(1, 10)))
+    marks = "".join("<g transform='translate(%d %d) rotate(%d)' opacity='.045'>%s</g>" % (x, y, r, frond) for x, y, r in ((40, 110, 0), (260, 70, 30), (150, 250, -20), (330, 300, 10), (60, 380, 20), (240, 400, -10)))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='2' seed='29'/>"
+            "<feColorMatrix values='0 0 0 0 .74  0 0 0 0 .78  0 0 0 0 .66  0 0 0 .7 -.35'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.25'/>" + marks + "</svg>")
+
+
+def _cr_morpho(rot):
+    """A drifting blue morpho butterfly."""
+    return ("<g transform='rotate(%d) scale(.8)'>"
+            "<path d='M0 0 C-4 -14 -18 -16 -16 -4 C-15 2 -6 2 0 0Z M0 0 C4 -14 18 -16 16 -4 C15 2 6 2 0 0Z' fill='#2a7ad8' stroke='#14284a' stroke-width='1.2'/>"
+            "<path d='M0 0 C-3 8 -12 10 -11 3 Z M0 0 C3 8 12 10 11 3 Z' fill='#3a8ae8' stroke='#14284a' stroke-width='1.2'/>"
+            "<path d='M0 -4 V5' stroke='#14284a' stroke-width='1.6'/></g>" % rot)
+
+
+def _costa_rica():
+    css = (_frame_css("cr", "#f4f1e6", _uri(_cr_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_cr_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0;background-position:right 0 top 0}.ps-cbg-tiles.r{right:0;background-position:left 0 top 0}"
+           ".ps-sw{animation:psSwayCr 3.6s ease-in-out infinite}"
+           "@keyframes psSwayCr{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _cr_string(320, 56, 6)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _cr_side()) + v % ("r", _cr_side())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_cr_morpho, 1821, 9) + '</div>')
+    return css, html
+
+
+def _cr_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _cr_string(560, 28, 9, s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _cr_string(200, 16, 3, sway=False, s=.9, pad=.25) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayCrp 3.6s ease-in-out infinite}"
+            "@keyframes psSwayCrp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("cr", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"cr": _costa_rica})
+PHONES.update({"cr": _cr_phone})
