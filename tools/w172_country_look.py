@@ -125,6 +125,14 @@ EU_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M-22 22 A22 22 0 0 1 22 22 M22 22 A22 22 0 0 1 66 22' opacity='.55'/></g>"
            "<g fill='%23C2C}'><circle cx='22' cy='37' r='1.8'/><circle cx='0' cy='15' r='1.8'/><circle cx='44' cy='15' r='1.8'/></g></svg>")
 
+MY_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23fbf3e6'/>"
+           "<path d='M22 4 L40 22 L22 40 L4 22Z' fill='none' stroke='%23C1C}' stroke-width='2.4'/>"
+           "<path d='M22 12 L32 22 L22 32 L12 22Z' fill='%23C2C}'/>"
+           "<path d='M22 17 L27 22 L22 27 L17 22Z' fill='%23fbf3e6'/>"
+           "<circle cx='4' cy='4' r='2' fill='%23C1C}'/><circle cx='40' cy='4' r='2' fill='%23C1C}'/><circle cx='4' cy='40' r='2' fill='%23C1C}'/><circle cx='40' cy='40' r='2' fill='%23C1C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -512,6 +520,28 @@ COUNTRIES = {
         ],
         "cities": "city-specific-packing-tips",
         "old_hero": True,
+        "h2_plain": True,
+    },
+    # the Malaysia guide (10 Dec 2026, owner: "start with Malaysia"; the guide from India rewritten as a global guide with a
+    # "Travelling from India" section): Kuala Lumpur's towers over a Penang shophouse row; a songket diamond tile
+    "malaysia-travel-packing-guide": {
+        "code": "my", "name": "Malaysia", "region": "Asia",
+        "places": "Kuala Lumpur · Penang · Langkawi · Melaka · Borneo",
+        "scene": "kl-skyline", "tile": MY_TILE,
+        "c1": "0f6e64", "c1dark": "0a4a44", "c2": "c8282e", "c3": "e9b13a", "tint": "f8efe0",
+        "hero": ("1a2148", "1f2a5a", "5a3a6e"),
+        "quick": [
+            ("&#128706;", "Visa", "Most passports need none for a holiday; check the list", "visa",
+             "Most visitors can enter Malaysia for a short holiday without a visa"),
+            ("&#128241;", "Arrival card", "File the free MDAC online within 3 days before you land", "visa",
+             "within 3 days before you arrive"),
+            ("&#128268;", "Plugs", "Type G, the UK-style three-pin plug", "packing-list",
+             "Type G plugs"),
+            ("&#128332;", "Mosques", "Cover shoulders and knees; shoes off at the door", "laws",
+             "Covered shoulders and knees required for temples and mosques"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
         "h2_plain": True,
     },
 }

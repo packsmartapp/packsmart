@@ -37,7 +37,7 @@ DEST = {
     "greece-travel-packing-guide": "Greece",
     "italy-7-day-itinerary-mid-range": "Italy",
     "italy-travel-packing-guide": "Italy",
-    "malaysia-travel-packing-guide-from-india": "Malaysia",
+    "malaysia-travel-packing-guide": "Malaysia",
     "maldives-travel-packing-guide-from-india": "Maldives",
     "mexico-7-day-itinerary-mid-range": "Mexico",
     "mexico-travel-packing-guide": "Mexico",

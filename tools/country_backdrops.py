@@ -1560,3 +1560,109 @@ def _eu_phone():
 
 BACKDROPS.update({"eu": _europe})
 PHONES.update({"eu": _eu_phone})
+
+
+# ---------- Malaysia (10 Dec 2026): woven ketupat on a string, hibiscus branches, a Peranakan tile skirting, a cream wall
+# with faint songket diamonds; hibiscus (bunga raya) petals drifting ----------
+def _my_ketupat(x, y, i, sway=True, s=1.0):
+    """A woven palm-leaf ketupat: a green diamond with a criss-cross weave and two leaf tails, on a short cord."""
+    g = "<path d='M0 0 V12' stroke='#b89a5a' stroke-width='1'/>"
+    g += "<path d='M0 12 L14 28 L0 44 L-14 28Z' fill='%s' stroke='#4f7a2a' stroke-width='1'/>" % ("#9cc44a", "#b5d35a", "#8ab43e")[i % 3]
+    g += "<g stroke='#5f8a2e' stroke-width='.9' opacity='.8'>%s</g>" % "".join(
+        "<path d='M%.1f %.1f l14 16'/><path d='M%.1f %.1f l-14 16'/>" % (-14 + k * 7 / 2, 28 - k * 8 / 2, 14 - k * 7 / 2, 28 - k * 8 / 2) for k in (1, 2, 3))
+    g += "<path d='M0 44 Q-4 54 -10 60 M0 44 Q4 56 8 64' stroke='#7aa83a' stroke-width='2.4' fill='none' stroke-linecap='round'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _my_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#b89a5a").replace("stroke-width='1.6'", "stroke-width='2'")]
+    n = int(w / 14)
+    for k in range(n):
+        x, y = at((k + .5) / n)
+        out.append("<circle cx='%.1f' cy='%.1f' r='2.2' fill='%s'/>" % (x, y, ("#d8352a", "#f2c94c", "#2f8a7a")[k % 3]))
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_my_ketupat(x, y + 2, i, sway, s))
+    return "".join(out)
+
+
+def _my_hibiscus(x, y, s=1.0, rot=0):
+    """A red hibiscus: five broad petals, a darker heart and a long stamen column with a yellow tip."""
+    pet = "".join("<path d='M0 0 C-9 -6 -9 -18 0 -20 C9 -18 9 -6 0 0Z' transform='rotate(%d)'/>" % a for a in range(0, 360, 72))
+    return ("<g transform='translate(%.1f %.1f) rotate(%d) scale(%.2f)'><g fill='#e0303a' stroke='#b8242c' stroke-width='.8'>%s</g>"
+            "<circle r='4' fill='#8a1420'/><path d='M0 0 L10 -14' stroke='#f3d0a0' stroke-width='1.6'/>"
+            "<circle cx='10.5' cy='-14.5' r='2' fill='#f2c94c'/></g>" % (x, y, rot, s, pet))
+
+
+def _my_branch():
+    """A hibiscus branch reaching in and down: a woody stem, toothed glossy leaves and red flowers (viewBox 260 x 520)."""
+    import random
+    rnd = random.Random(31)
+    out = ["<path d='M0 24 C70 30 120 80 118 150 C116 220 98 280 118 350 C130 400 122 450 108 512' fill='none' stroke='#6a5a3a' stroke-width='6' stroke-linecap='round'/>",
+           "<path d='M118 150 C160 160 192 196 198 240 M114 320 C158 326 186 360 190 400' fill='none' stroke='#6a5a3a' stroke-width='4' stroke-linecap='round'/>"]
+    for x, y, a in ((60, 36, 25), (84, 50, -30), (126, 126, 15), (112, 176, 160), (190, 226, 50), (200, 250, 120), (118, 270, 165),
+                    (126, 334, 20), (180, 384, 55), (194, 398, 125), (112, 430, 170), (120, 480, 25), (104, 500, 150)):
+        out.append("<path d='M0 0 C8 -10 30 -12 42 0 C30 12 8 10 0 0Z' fill='%s' transform='translate(%d %d) rotate(%d)'/>"
+                   "<path d='M0 0 H40' stroke='#2f5a2a' stroke-width='.8' transform='translate(%d %d) rotate(%d)'/>"
+                   % (rnd.choice(("#2f6a2f", "#3f7a38", "#2a5e2c")), x, y, a, x, y, a))
+    for cx, cy in ((98, 58), (196, 212), (150, 300), (190, 372), (118, 452)):
+        out.append(_my_hibiscus(cx + rnd.randint(-8, 8), cy + rnd.randint(-8, 8), rnd.uniform(.95, 1.2), rnd.randint(0, 72)))
+    return "".join(out)
+
+
+def _my_tiles():
+    """Peranakan floor tiles, one 60 x 60 repeat: a pink four-petal flower on cream with teal corners."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#f6ecd8'/><rect x='.5' y='.5' width='59' height='59' fill='none' stroke='#2f8a7a' stroke-width='1'/>"
+            "<g fill='#2f8a7a'><path d='M0 0 H14 Q8 8 0 14Z'/><path d='M60 0 H46 Q52 8 60 14Z'/><path d='M0 60 H14 Q8 52 0 46Z'/><path d='M60 60 H46 Q52 52 60 46Z'/></g>"
+            "<g fill='#e27a9a'>" + "".join("<path d='M30 30 C24 22 26 14 30 12 C34 14 36 22 30 30Z' transform='rotate(%d 30 30)'/>" % a for a in (0, 90, 180, 270)) + "</g>"
+            "<g fill='#f2c94c'>" + "".join("<circle cx='%d' cy='%d' r='2.4'/>" % p for p in ((30, 8), (52, 30), (30, 52), (8, 30))) + "</g>"
+            "<circle cx='30' cy='30' r='4' fill='#d8352a'/></svg>")
+
+
+def _my_wall():
+    dia = "".join("<path d='M%d %d l12 -14 l12 14 l-12 14z M%d %d l5 -6 l5 6 l-5 6z' fill='none' stroke='#c9a24a' stroke-width='1' opacity='.32'/>"
+                  % (x, y, x + 7, y) for x in range(0, 420, 70) for y in range(35, 420, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.013' numOctaves='3' seed='17'/>"
+            "<feColorMatrix values='0 0 0 0 .80  0 0 0 0 .62  0 0 0 0 .38  0 0 0 .9 -.32'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.34'/>" + dia + "</svg>")
+
+
+def _my_petal(rot):
+    return ("<g transform='rotate(%d)'><path d='M0 7 C-7 2 -7 -8 0 -10 C7 -8 7 2 0 7Z' fill='#e0303a' stroke='#b8242c' stroke-width='.7'/></g>" % rot)
+
+
+def _malaysia():
+    css = (_frame_css("my", "#f8ecd6", _uri(_my_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_my_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayM 4.6s ease-in-out infinite}"
+           "@keyframes psSwayM{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _my_string(320, 56, (0.12, 0.31, 0.5, 0.69, 0.88))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _my_branch()) + v % ("r", _my_branch())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_my_petal, 89, 12) + '</div>')
+    return css, html
+
+
+def _my_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _my_string(560, 28, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93), s=.85))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _my_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.72) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayMp 4.6s ease-in-out infinite}"
+            "@keyframes psSwayMp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}")
+    return _phone_css("my", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"my": _malaysia})
+PHONES.update({"my": _my_phone})

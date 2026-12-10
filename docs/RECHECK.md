@@ -186,11 +186,10 @@ Nothing.
 - **6 Mar 2027**, Dated facts on /blog/okinawa-guide (/blog/okinawa-guide). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/otaru-day-trip (/blog/otaru-day-trip). Oldest 'checked' date 5 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **6 Mar 2027**, Dated facts on /blog/sapporo-snow-festival (/blog/sapporo-snow-festival). Oldest 'checked' date 5 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
-- **7 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Re-read the official sources in docs/research/tokyo-budget-food-sources.md (docs/research/tokyo-budget-food-sources.md). Last read 6 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **7 Mar 2027**, Dated facts on /blog/diwali-2026-international-trips-from-india (/blog/diwali-2026-international-trips-from-india). Oldest 'checked' date 6 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/do-i-need-a-visa-for-japan (/blog/do-i-need-a-visa-for-japan). Oldest 'checked' date 6 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
-- **7 Mar 2027**, Dated facts on /blog/malaysia-travel-packing-guide-from-india (/blog/malaysia-travel-packing-guide-from-india). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **7 Mar 2027**, Dated facts on /blog/malaysia-travel-packing-guide (/blog/malaysia-travel-packing-guide). Oldest 'checked' date 6 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide-from-india (/blog/singapore-travel-packing-guide-from-india). Oldest 'checked' date 6 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **7 Mar 2027**, Dated facts on /blog/visa-free-countries-indian-passport (/blog/visa-free-countries-indian-passport). Oldest 'checked' date 6 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **8 Mar 2027**, Ginzan Onsen winter rules end 7 Mar 2027 (/blog/ginzan-onsen-winter (w145)). Update the warning box and transport section for spring from the association's pages.
@@ -203,6 +202,7 @@ Nothing.
 - **10 Mar 2027**, Dated facts on /blog/bali-travel-packing-guide-from-india (/blog/bali-travel-packing-guide-from-india). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/mexico-travel-packing-guide (/blog/mexico-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/uk-travel-packing-guide (/blog/uk-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/uk-rail-sources.md (docs/research/uk-rail-sources.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.

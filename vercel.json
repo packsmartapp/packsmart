@@ -153,6 +153,16 @@
       "source": "/blog/new-zealand-travel-packing-guide-from-india.html",
       "destination": "/blog/new-zealand-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/blog/malaysia-travel-packing-guide-from-india",
+      "destination": "/blog/malaysia-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/malaysia-travel-packing-guide-from-india.html",
+      "destination": "/blog/malaysia-travel-packing-guide",
+      "permanent": true
     }
   ],
   "headers": [
