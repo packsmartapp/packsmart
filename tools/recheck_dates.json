@@ -314,6 +314,18 @@
       "what": "Vietnam 10-day itinerary: the visa FAQ (25 visa-free countries for 45 days, e-visa up to 90 days, 3 to 5 working days), from docs/research/vietnam-entry-notes.md, checked 10 December 2026",
       "where": "/blog/vietnam-10-day-itinerary-mid-range",
       "how": "Re-read the Vietnam National Authority of Tourism's visa pages; update the note, both copies of the visa FAQ and the Vietnam guide together"
+    },
+    {
+      "due": "2026-12-21",
+      "what": "Kyoto travel guide: the December 2026 Amanohashidate Viewland closure (15-17 Dec), lift stop (14-18 Dec), Kasamatsu Park closure (18 Dec) and the Ine sightseeing express bus 'daily until 20 December 2026' expire",
+      "where": "/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)",
+      "how": "Take the dated December lines out of w41 and the page (or replace with any new notices from amanohashidate.jp and tankai.jp); update docs/research/amanohashidate-sources.md"
+    },
+    {
+      "due": "2027-03-10",
+      "what": "Kyoto travel guide: Amanohashidate and Ine facts (sandbar size, walk times, Viewland winter hours, Ine about 3 hours from Kyoto, about 230 funaya), from docs/research/amanohashidate-sources.md, checked 10 December 2026",
+      "where": "/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)",
+      "how": "Re-read the Amanohashidate Tourism Association, Ine Town Tourism Association and Tango Kairiku Kotsu pages; update the note, w41 and the page together"
     }
   ]
 }

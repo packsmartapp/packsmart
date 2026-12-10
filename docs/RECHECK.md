@@ -10,10 +10,11 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (11)
+## Next 30 days (12)
 
 - **15 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week.
 - **15 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
+- **21 Dec 2026**, Kyoto travel guide: the December 2026 Amanohashidate Viewland closure (15-17 Dec), lift stop (14-18 Dec), Kasamatsu Park closure (18 Dec) and the Ine sightseeing express bus 'daily until 20 December 2026' expire (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Take the dated December lines out of w41 and the page (or replace with any new notices from amanohashidate.jp and tankai.jp); update docs/research/amanohashidate-sources.md
 - **31 Dec 2026**, Luggage storage label '30% off until 31 Dec' ends (pages with the luggage storage block (dated labels in the page code)). Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own).
 - **31 Dec 2026**, Tours partner's commission boost ends (any copy or placement chosen for the boost). Check nothing on the site still relies on it (CLAUDE.md, Facts that expire).
 - **31 Dec 2026**, USA: the State Department's expedited B-1/B-2 interview appointment fee runs 1 Jul to 31 Dec 2026 (not stated on the page); a 180-day review of the visa restrictions (Proclamation 10998, 39 countries) (/blog/usa-travel-packing-guide (visa section), docs/research/usa-entry-notes.md). Search the Federal Register for a new proclamation or an extension; try travel.state.gov again. Update the 39-country line if the list changed.
@@ -24,7 +25,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (243)
+## Later (245)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -40,7 +41,7 @@ Nothing.
 - **17 Feb 2027**, Dated facts on /kix-pocket (/kix-pocket). Oldest 'checked' date 18 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
 - **17 Feb 2027**, Dated facts on /osaka-pocket (/osaka-pocket). Oldest 'checked' date 18 Nov 2026 (6 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /blog/kyoto-station-guide (/blog/kyoto-station-guide). Oldest 'checked' date 19 Nov 2026 (17 dated facts). Fix in the generator that owns the page.
-- **18 Feb 2027**, Dated facts on /blog/kyoto-travel-guide (/blog/kyoto-travel-guide). Oldest 'checked' date 19 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
+- **18 Feb 2027**, Dated facts on /blog/kyoto-travel-guide (/blog/kyoto-travel-guide). Oldest 'checked' date 19 Nov 2026 (3 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /blog/osaka-station-guide (/blog/osaka-station-guide). Oldest 'checked' date 19 Nov 2026 (16 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /blog/tokyo-station-guide (/blog/tokyo-station-guide). Oldest 'checked' date 19 Nov 2026 (16 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /kyoto-pocket (/kyoto-pocket). Oldest 'checked' date 19 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
@@ -53,7 +54,7 @@ Nothing.
 - **23 Feb 2027**, Re-read the official sources in docs/research/sapporo-daytrips-sources.md (docs/research/sapporo-daytrips-sources.md). Last read 24 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **23 Feb 2027**, Dated facts on /blog/international-travel-checklist (/blog/international-travel-checklist). Oldest 'checked' date 24 Nov 2026 (17 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/japan-itinerary-10-14-days (/blog/japan-itinerary-10-14-days). Oldest 'checked' date 24 Nov 2026 (22 dated facts). Fix in the generator that owns the page.
-- **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide (/blog/japan-travel-packing-guide). Oldest 'checked' date 24 Nov 2026 (3 dated facts). Fix in the generator that owns the page.
+- **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide (/blog/japan-travel-packing-guide). Oldest 'checked' date 24 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide-from-india (/blog/japan-travel-packing-guide-from-india). Oldest 'checked' date 24 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/new-chitose-airport-guide (/blog/new-chitose-airport-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/sapporo-station-guide (/blog/sapporo-station-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
@@ -128,7 +129,7 @@ Nothing.
 - **3 Mar 2027**, Dated facts on /blog/japan-etiquette (/blog/japan-etiquette). Oldest 'checked' date 2 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **3 Mar 2027**, Dated facts on /blog/mt-fuji-day-trip (/blog/mt-fuji-day-trip). Oldest 'checked' date 2 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **3 Mar 2027**, Dated facts on /blog/nagoya-station-guide (/blog/nagoya-station-guide). Oldest 'checked' date 2 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
-- **3 Mar 2027**, Dated facts on /blog/osaka-travel-guide (/blog/osaka-travel-guide). Oldest 'checked' date 2 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **3 Mar 2027**, Dated facts on /blog/osaka-travel-guide (/blog/osaka-travel-guide). Oldest 'checked' date 2 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **3 Mar 2027**, Dated facts on /blog/tateyama-kurobe-alpine-route (/blog/tateyama-kurobe-alpine-route). Oldest 'checked' date 2 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **3 Mar 2027**, Dated facts on /japan-quiz (/japan-quiz). Oldest 'checked' date 2 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **3 Mar 2027**, Dated facts on /nagoya-pocket (/nagoya-pocket). Oldest 'checked' date 2 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
@@ -208,6 +209,7 @@ Nothing.
 - **10 Mar 2027**, Greece: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, customs, carrying the passport and the driving-permit line, read on GOV.UK's Greece travel advice on 10 Dec 2026 (/blog/greece-travel-packing-guide (Visa & Entry section, Money and Costs, FAQ and its JSON-LD)). Read GOV.UK's Greece entry requirements and safety pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ.
 - **10 Mar 2027**, Italy: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES and Italian border checks, UK customs, driving permit, city tourist tax and the Venice access fee, read on GOV.UK's Italy travel advice on 10 Dec 2026 (/blog/italy-travel-packing-guide (Visa Requirements, Venice card, Money and Costs, FAQ and its JSON-LD)). Read GOV.UK's Italy entry requirements and safety pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ.
 - **10 Mar 2027**, Japan 7-day budget itinerary: the Osaka Castle museum (Main Tower) fee and the teamLab Borderless price are estimates with no source note (the castle site did not load in the sandbox; teamLab prices by date); add them to japan-prices-sources.md from the official pages or keep them labelled as estimates (/blog/japan-7-day-itinerary-budget). Read the Osaka Castle Main Tower and teamLab Borderless ticket pages; update the note, the day 7 text, the Full Budget table and the About these prices line
+- **10 Mar 2027**, Kyoto travel guide: Amanohashidate and Ine facts (sandbar size, walk times, Viewland winter hours, Ine about 3 hours from Kyoto, about 230 funaya), from docs/research/amanohashidate-sources.md, checked 10 December 2026 (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Re-read the Amanohashidate Tourism Association, Ine Town Tourism Association and Tango Kairiku Kotsu pages; update the note, w41 and the page together
 - **10 Mar 2027**, Mexico: customs (online declaration, vape ban), the Quintana Roo entry tax, authorised taxis and the UK IDP line, read on GOV.UK's Mexico travel advice on 10 Dec 2026; the lodging-tax, Sunday museum, insurance and transit-card lines in Money and Costs and Getting Around are general knowledge, not from an official page read in the sandbox (/blog/mexico-travel-packing-guide). Re-read GOV.UK's Mexico travel advice and INM's tourist form pages; fix the visa section, transport, Money and Costs and the FAQ; only then move Last updated
 - **10 Mar 2027**, Portugal: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, UK customs and driving-permit lines, read on GOV.UK's Portugal travel advice on 10 Dec 2026 (/blog/portugal-travel-packing-guide (Visa Requirements section, FAQ and its JSON-LD, w172 visa chip)). Read GOV.UK's Portugal entry requirements and driving pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ.
 - **10 Mar 2027**, Spain: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, Spanish border checks, customs, the Balearic resort alcohol rules, and the urban speed limits and tourist-tax lines (general knowledge, not from an official page read in the sandbox), read on GOV.UK's Spain travel advice on 10 Dec 2026 (/blog/spain-travel-packing-guide (Visa & Entry, Mallorca card, Car Rental, Money and Costs, FAQ and its JSON-LD)). Read GOV.UK's Spain entry and safety pages again, try travel-europe.europa.eu/etias and the DGT's speed-limit page; update the lines and the FAQ.
@@ -219,6 +221,7 @@ Nothing.
 - **10 Mar 2027**, Dated facts on /blog/bali-travel-packing-guide (/blog/bali-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/mexico-travel-packing-guide (/blog/mexico-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (7 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/uk-travel-packing-guide (/blog/uk-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Re-read the official sources in docs/research/amanohashidate-sources.md (docs/research/amanohashidate-sources.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/australia-entry-notes.md (docs/research/australia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/azerbaijan-entry-notes.md (docs/research/azerbaijan-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/bali-entry-notes.md (docs/research/bali-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.

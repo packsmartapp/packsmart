@@ -483,6 +483,10 @@ const CASES = [
   ['How do I use an onsen?', '', /kakeyu|wash|towel/i],
   ['Do I have to be naked in an onsen?', '', /swimsuit|naked|kashikiri/i],
   ['Are there free footbaths in Japan?', '', /footbath|足湯|ashiyu/i],
+  // 10 Dec 2026: Amanohashidate and Ine from Kyoto (amanohashidate-sources.md)
+  ['How long does it take to get from Kyoto to Ine?', '', /approx\. 3 hours|about 3 hours/i],
+  ['Is Amanohashidate Viewland open in December?', '', /15 to 17 Dec|14 to 18 Dec/i],
+  ['How long is the Amanohashidate sandbar?', '', /3\.6 ?km/i],
   // 5 Dec 2026 (w148): the Kinosaki Onsen article's questions (kinosaki-sources.md)
   ['Can I go to Kinosaki Onsen with a tattoo?', '', /tattoos of all sizes|tattoo-friendly/i],
   ['How do I get to Kinosaki Onsen from Kyoto?', '', /Kinosaki 1|7:32|Limited Express Kinosaki/i],

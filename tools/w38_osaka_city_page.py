@@ -356,7 +356,7 @@ SIGHTS = ("""<h2 id="sights">The main sights in the city</h2>
 <h3>Umeda Sky Building</h3>
 <p>The Floating Garden Observatory is an open-air rooftop 173 metres above the ground, reached by a see-through escalator from the 35th to the 39th floor. Osaka Info lists it as open 9:30 to 22:30, last entry 22:00. Hours can be shorter on event days. If you buy an Osaka e-Pass, admission is free until 3 pm.</p>
 <h3>Shinsekai and Tsutenkaku</h3>
-<p>Tsutenkaku Tower's main observation deck is open every day from 9:00 to 21:45, with the last entry at 21:15, according to Osaka Info. The Shinsekai streets below are where kushikatsu began.</p>
+<p>Tsutenkaku Tower's main observation deck is open every day from 9:00 to 21:45, with the last entry at 21:15, according to Osaka Info. Over the holidays the tower's own site lists shorter hours: 9:30 to 21:45 on 25 December, 9:00 to 19:00 on 31 December and 10:00 to 20:00 on 1 January 2027 (last entry 30 minutes before closing). Every ticket needs a booked entry time, and evening tickets can sell out (Tsutenkaku, checked 2 December 2026). The Shinsekai streets below are where kushikatsu began.</p>
 """ + exp("klook-osaka-food-shinsekai", "Night food tour",
           "Shinsekai night food tour with 15 dishes and 3 drinks",
           ["3 hours from 17:30, in a small group of 2 to 9 with an English guide.",
