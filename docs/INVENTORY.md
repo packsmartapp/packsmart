@@ -234,6 +234,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w172_country_look.py` | w172: a fresher look for the country guides, piloted on Portugal (9 Dec 2026, owner: "with Japan mostly done ... amp up |
 | `w173_japan_tile_icons.py` | w173: drawn icons on the "What do you need first?" tiles of the Japan articles (9 Dec 2026, owner: "these icons look |
 | `w174_table_scroll.py` | w174: tables swipe sideways on phones (10 Dec 2026, owner: "some places the tables is not swipe-able"). |
+| `w175_commons_photos.py` | w175: replacement photos from Wikimedia Commons (B35, step 2 of the 23 Nov 2026 photo fix). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
@@ -257,6 +258,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `tp_subid_links.json` | data file read by the scripts above |
 | `trip_eval.mjs` | data file read by the scripts above |
 | `visa_eval.mjs` | data file read by the scripts above |
+| `w175_photos.json` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
 
 ## public/ pages
