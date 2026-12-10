@@ -10,19 +10,20 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (9)
+## Next 30 days (10)
 
 - **15 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week.
 - **15 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
 - **31 Dec 2026**, Luggage storage label '30% off until 31 Dec' ends (pages with the luggage storage block (dated labels in the page code)). Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own).
 - **31 Dec 2026**, Tours partner's commission boost ends (any copy or placement chosen for the boost). Check nothing on the site still relies on it (CLAUDE.md, Facts that expire).
+- **31 Dec 2026**, USA: the State Department's expedited B-1/B-2 interview appointment fee runs 1 Jul to 31 Dec 2026 (not stated on the page); a 180-day review of the visa restrictions (Proclamation 10998, 39 countries) (/blog/usa-travel-packing-guide (visa section), docs/research/usa-entry-notes.md). Search the Federal Register for a new proclamation or an extension; try travel.state.gov again. Update the 39-country line if the list changed.
 - **1 Jan 2027**, Malaysia: visa-free entry for Indian passport holders ends (Malaysia guides, docs/research/southeast-asia-entry-notes.md). Check the pages read correctly after the change (B9).
 - **3 Jan 2027**, eSIM plan tile prices (pages with eSIM plan tiles). Re-read the partner's tile prices (B11).
 - **4 Jan 2027**, January entry-rule re-checks (travel entry pages, the trip checklist (w135)). South Korea K-ETA exemption (to 31 Dec 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11).
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (211)
+## Later (214)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -71,6 +72,7 @@ Nothing.
 - **1 Mar 2027**, Okinawa: Yui Rail timetable data runs to 28 Feb 2027 (/blog/okinawa-guide (w161), docs/research/okinawa-sources.md). Read the new timetable; update the note and re-run w161 and w74.
 - **1 Mar 2027**, Quarterly fare re-check (D64) and JAPAN RAIL PASS prices (D65) (every page with a dated fare or pass price). Re-read each operator's fare page; update fare and checked date only after a real re-check (B104).
 - **1 Mar 2027**, Sagano Romantic Train: winter break ends, new cars from 1 March 2027 (/blog/fushimi-inari-arashiyama (w157)). Update the warning box from the operator's own page; re-run w157.
+- **1 Mar 2027**, USA ESTA: whether the social media question is now mandatory (proposed Dec 2025), the fee (inflation-adjusted each October) and the VWP list; national parks' 2027 timed entry and non-resident fees (/blog/usa-travel-packing-guide (ESTA list, Grand Canyon card, money table), docs/research/usa-entry-notes.md). Read the ESTA site's FAQ, DHS's VWP page and the NPS fee and reservation pages; remove 'proposed' if the rule is in force.
 - **1 Mar 2027**, Re-read the official sources in docs/research/beppu-sources.md (docs/research/beppu-sources.md). Last read 30 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **1 Mar 2027**, Re-read the official sources in docs/research/fukuoka-yatai-sources.md (docs/research/fukuoka-yatai-sources.md). Last read 30 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **1 Mar 2027**, Re-read the official sources in docs/research/hiroshima-peace-sources.md (docs/research/hiroshima-peace-sources.md). Last read 30 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -214,6 +216,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/thailand-entry-notes.md (docs/research/thailand-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/uae-entry-notes.md (docs/research/uae-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/uk-rail-sources.md (docs/research/uk-rail-sources.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/usa-entry-notes.md (docs/research/usa-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/vietnam-entry-notes.md (docs/research/vietnam-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Dated facts on /blog/australia-travel-packing-guide (/blog/australia-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/baku-travel-packing-guide (/blog/baku-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
@@ -225,6 +228,7 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/south-korea-travel-packing-guide (/blog/south-korea-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/sri-lanka-travel-packing-guide (/blog/sri-lanka-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/thailand-travel-packing-guide (/blog/thailand-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/usa-travel-packing-guide (/blog/usa-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (9 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/vietnam-travel-packing-guide (/blog/vietnam-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.

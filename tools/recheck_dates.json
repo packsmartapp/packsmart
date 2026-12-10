@@ -200,6 +200,18 @@
       "what": "New Zealand biosecurity instant fine: a proposed rise to NZD 800 for high-risk items (NZD 400 on MPI's pages, Dec 2026)",
       "where": "/blog/new-zealand-travel-packing-guide (biosecurity section), docs/research/new-zealand-entry-notes.md",
       "how": "Read MPI's 'How to declare items when arriving in NZ' and fines pages; update the amount if changed. Also re-check the NZeTA visa waiver list (Kuwait suspended) and the NZTD page."
+    },
+    {
+      "due": "2026-12-31",
+      "what": "USA: the State Department's expedited B-1/B-2 interview appointment fee runs 1 Jul to 31 Dec 2026 (not stated on the page); a 180-day review of the visa restrictions (Proclamation 10998, 39 countries)",
+      "where": "/blog/usa-travel-packing-guide (visa section), docs/research/usa-entry-notes.md",
+      "how": "Search the Federal Register for a new proclamation or an extension; try travel.state.gov again. Update the 39-country line if the list changed."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "USA ESTA: whether the social media question is now mandatory (proposed Dec 2025), the fee (inflation-adjusted each October) and the VWP list; national parks' 2027 timed entry and non-resident fees",
+      "where": "/blog/usa-travel-packing-guide (ESTA list, Grand Canyon card, money table), docs/research/usa-entry-notes.md",
+      "how": "Read the ESTA site's FAQ, DHS's VWP page and the NPS fee and reservation pages; remove 'proposed' if the rule is in force."
     }
   ]
 }

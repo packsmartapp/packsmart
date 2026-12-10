@@ -2605,3 +2605,106 @@ def _nz_phone():
 
 BACKDROPS.update({"nz": _new_zealand})
 PHONES.update({"nz": _nz_phone})
+
+
+# USA (w172, 10 Dec 2026, B147): white clapboard siding, red, white and blue paper stars swaying on a string across the
+# top, a flowering saguaro cactus down each side, a patchwork quilt band at the foot, small stars drifting.
+def _star_path(r, r2):
+    pts = []
+    for k in range(10):
+        a = math.radians(-90 + k * 36)
+        rr = r if k % 2 == 0 else r2
+        pts.append("%.1f %.1f" % (rr * math.cos(a), rr * math.sin(a)))
+    return "M" + " L".join(pts) + "Z"
+
+
+def _us_star(x, y, i, sway=True, s=1.0):
+    """A folded paper star hanging from the string: red, cream or blue, with a fold line down its middle."""
+    col = ("#c0392f", "#f4efe2", "#2c4a86")[i % 3]
+    g = "<path d='M0 0 V5' stroke='#6a6a6a' stroke-width='1.1'/>"
+    g += "<g transform='translate(0 17)'><path d='%s' fill='%s' stroke='#8a7e6a' stroke-width='.8'/>" % (_star_path(12, 5), col)
+    g += "<path d='M0 -12 V5' stroke='#000' stroke-width='.7' opacity='.15'/></g>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .8, body)
+
+
+def _us_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_us_star(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _us_saguaro():
+    """A tall saguaro with two arms and white flowers on its crown (260 x 520)."""
+    c, d = "#4e7e58", "#3a6446"
+    out = ["<rect x='106' y='40' width='48' height='480' rx='24' fill='%s'/>" % c,
+           "<path d='M110 300 H70 Q44 300 44 270 V150' stroke='%s' stroke-width='38' fill='none' stroke-linecap='round'/>" % c,
+           "<path d='M150 220 H190 Q214 220 214 194 V100' stroke='%s' stroke-width='34' fill='none' stroke-linecap='round'/>" % c]
+    out += ["<path d='M%d 60 V520' stroke='%s' stroke-width='2.4'/>" % (x, d) for x in (118, 130, 142)]
+    out += ["<path d='M%d 160 V280' stroke='%s' stroke-width='2'/>" % (x, d) for x in (38, 50)]
+    out += ["<path d='M%d 110 V200' stroke='%s' stroke-width='2'/>" % (x, d) for x in (208, 220)]
+    for x, y in ((130, 42), (116, 48), (144, 48), (44, 152), (214, 102)):
+        out.append("".join("<ellipse cx='%.1f' cy='%.1f' rx='5' ry='3' fill='#fbf6ea' transform='rotate(%d %.1f %.1f)'/>"
+                           % (x + 5 * math.cos(math.radians(a)), y + 5 * math.sin(math.radians(a)), a, x + 5 * math.cos(math.radians(a)), y + 5 * math.sin(math.radians(a)))
+                           for a in range(0, 360, 60)) + "<circle cx='%d' cy='%d' r='2.6' fill='#e8c040'/>" % (x, y))
+    return "".join(out)
+
+
+def _us_tiles():
+    """A patchwork quilt band, one 60 x 60 repeat: a pieced eight-point star square."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#f4efe2'/>"
+            "<path d='M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24Z' fill='#2c4a86'/>"
+            "<path d='M30 6 L36 24 L30 30Z M54 30 L36 36 L30 30Z M30 54 L24 36 L30 30Z M6 30 L24 24 L30 30Z' fill='#c0392f'/>"
+            "<rect x='.5' y='.5' width='59' height='59' fill='none' stroke='#b8ac94' stroke-dasharray='3 2'/></svg>")
+
+
+def _us_wall():
+    boards = "".join("<path d='M0 %d H420' stroke='#a8a090' stroke-width='1.2' opacity='.32'/><path d='M0 %d H420' stroke='#fff' stroke-width='1' opacity='.5'/>"
+                     % (y, y + 2) for y in range(0, 420, 28))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.02 .3' numOctaves='2' seed='76'/>"
+            "<feColorMatrix values='0 0 0 0 .78  0 0 0 0 .76  0 0 0 0 .70  0 0 0 .8 -.38'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.28'/>" + boards + "</svg>")
+
+
+def _us_fall(rot):
+    """A small drifting star."""
+    return "<path d='%s' fill='%s' transform='rotate(%d)'/>" % (_star_path(8, 3.4), ("#c0392f", "#2c4a86", "#e0b040")[rot % 3], rot)
+
+
+def _usa():
+    css = (_frame_css("us", "#f6f3ec", _uri(_us_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_us_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayUs 3.6s ease-in-out infinite}"
+           "@keyframes psSwayUs{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _us_string(320, 56, 7)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _us_saguaro()) + v % ("r", _us_saguaro())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_us_fall, 1776, 9) + '</div>')
+    return css, html
+
+
+def _us_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _us_string(560, 28, 11, s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _us_string(200, 16, 5, sway=False, s=.9, pad=.2) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayUsp 3.6s ease-in-out infinite}"
+            "@keyframes psSwayUsp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}")
+    return _phone_css("us", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"us": _usa})
+PHONES.update({"us": _us_phone})

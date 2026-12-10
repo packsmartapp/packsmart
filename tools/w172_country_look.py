@@ -198,6 +198,12 @@ NZ_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='36' cy='36' r='2.2' fill='%23C2C}'/><circle cx='8' cy='8' r='2.2' fill='%23C2C}'/>"
            "</svg>")
 
+US_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f6f3ec'/>"
+           "<path d='M22 5 L26 18 L39 22 L26 26 L22 39 L18 26 L5 22 L18 18Z' fill='%23C1C}'/>"
+           "<path d='M22 5 L26 18 L22 22Z M39 22 L26 26 L22 22Z M22 39 L18 26 L22 22Z M5 22 L18 18 L22 22Z' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -779,6 +785,26 @@ COUNTRIES = {
              "same as australia"),
         ],
         "cities": "must-visit-cities-regions",
+        "packing": "what-to-pack-by",
+        "hero_pad": 200,
+    },
+    "usa-travel-packing-guide": {
+        "code": "us", "name": "USA", "region": "North America",
+        "places": "New York · Washington DC · Miami · Las Vegas · Grand Canyon · Los Angeles · San Francisco",
+        "scene": "us-road", "tile": US_TILE,
+        "c1": "2c4a86", "c1dark": "1c3060", "c2": "c0392f", "c3": "c8743a", "tint": "f6f3ec",
+        "hero": ("2a2350", "3a2e5e", "c0705a"),
+        "quick": [
+            ("&#128706;", "Entry", "ESTA or a visitor visa before you fly", "visa-entry-requirements",
+             "an approved esta or a visitor visa before you fly"),
+            ("&#9728;&#65039;", "Best time", "Spring and autumn for most regions", "best-time-to-visit",
+             "the usa spans multiple climate zones"),
+            ("&#128179;", "Money", "Cards almost everywhere; tax and tips on top", "money",
+             "cards are accepted almost everywhere"),
+            ("&#128268;", "Plugs", "Type A and B, 120V", "complete-packing-essentials",
+             "type a (two flat prongs)"),
+        ],
+        "cities": "popular-destinations-city-regional",
         "packing": "what-to-pack-by",
         "hero_pad": 200,
     },

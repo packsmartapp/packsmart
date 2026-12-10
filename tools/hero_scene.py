@@ -104,7 +104,10 @@ and ginkgo trees in autumn gold, drawn, no people and no lettering, kind "kr-pal
 B145) has Sydney Harbour at dusk: a steel arch bridge, white shell roofs on the point, city towers, a ferry and a gum tree
 on the foreshore, drawn, no people and no lettering, kind "au-harbour"). The New Zealand guide (10 Dec 2026, B146) has
 Milford Sound at dusk: a pointed peak rising out of the fiord, steep forested walls, a waterfall, snowy peaks behind, a
-small cruise boat and silver fern fronds, drawn, no people and no lettering, kind "nz-fiord").
+small cruise boat and silver fern fronds, drawn, no people and no lettering, kind "nz-fiord"). The USA guide (10 Dec
+2026, B147) has a desert highway in the Southwest at sunset: red sandstone buttes and mesas, a straight road to the
+horizon, a vintage car with its headlights on, saguaro cacti and a windmill, drawn, no people and no lettering, kind
+"us-road").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -3383,10 +3386,66 @@ def _nz_fiord():
     return out + far + mp + walls + trees + wf + water + bt + shore + ferns
 
 
+def _us_road():
+    # USA guide (w172, 10 Dec 2026, B147): a desert highway in the Southwest at sunset. Red sandstone buttes and mesas on
+    # the horizon, a straight two-lane road running to the vanishing point with a dashed centre line, a vintage car with
+    # its headlights on, saguaro cacti and a road-side windmill. Drawn, not a copy of any photo; no people, no lettering.
+    out = _sky("psUs", "#2a2350", "#7a3e6a", "#f0824a", "#ffd27a", 560, 92)
+    out += '<path d="M-600 108 Q-300 98 0 104 T600 100 T1200 104 T1800 100 V130 H-600Z" fill="#b86a52" opacity=".6"/>'
+    def butte(x, w, h, top, c, cs):
+        # a butte: a talus slope and a sheer flat-topped rock
+        g = ('<path d="M%d 132 C%d 124 %d 118 %d %d H%d C%d 118 %d 124 %d 132Z" fill="%s"/>'
+             % (x - w, x - w * .6, x - w * .45, x - top, 132 - h * .35, x + top, x + w * .45, x + w * .6, x + w, c))
+        g += ('<path d="M%d %d V%d H%d V%dZ" fill="%s"/>' % (x - top, 132 - h * .35, 132 - h, x + top, 132 - h * .35, c))
+        g += ('<path d="M%d %d V%d H%d V%dZ" fill="%s"/>' % (x + top * .25, 132 - h * .35, 132 - h, x + top, 132 - h * .35, cs))
+        # rock strata and a lit rim
+        for k in (.5, .68, .84):
+            g += '<rect x="%d" y="%.1f" width="%d" height="1.4" fill="#5a2a24" opacity=".22"/>' % (x - top, 132 - h * k, 2 * top)
+        g += '<rect x="%d" y="%d" width="%d" height="2.4" fill="#f0a070" opacity=".7"/>' % (x - top, 132 - h, int(top * 1.25))
+        return g
+    far = butte(-360, 140, 60, 70, "#a35a4e", "#8a4a44") + butte(1340, 160, 56, 90, "#a35a4e", "#8a4a44")
+    mid = (butte(230, 120, 92, 26, "#b9583c", "#963f30") + butte(330, 90, 74, 14, "#b9583c", "#963f30")
+           + butte(820, 170, 82, 96, "#b9583c", "#963f30") + butte(-80, 120, 70, 50, "#b9583c", "#963f30"))
+    ground = ('<path d="M-600 130 H1800 V220 H-600Z" fill="#d48a5a"/>'
+              '<path d="M-600 150 Q-200 140 200 152 T1000 148 T1800 152 V220 H-600Z" fill="#c47a4c"/>')
+    # the road to the vanishing point under the sun
+    road = ('<path d="M548 130 H572 L760 220 H360Z" fill="#3c3442"/>'
+            '<path d="M552 130 L380 220 H372 L548 130Z" fill="#e8d8b8" opacity=".7"/>'
+            '<path d="M568 130 L740 220 H748 L572 130Z" fill="#e8d8b8" opacity=".7"/>')
+    for k in range(9):
+        t0, t1 = (k / 9.0) ** 1.6, ((k + .45) / 9.0) ** 1.6
+        y0, y1 = 130 + 90 * t0, 130 + 90 * t1
+        road += '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#f2c24a"/>' % (
+            560 - .6 - 2 * t0, y0, 560 + .6 + 2 * t0, y0, 560 + .6 + 2 * t1, y1, 560 - .6 - 2 * t1, y1)
+    # a vintage car coming toward us, headlights on
+    car = ('<g transform="translate(588 172)">'
+           '<path d="M-26 14 V2 Q-24 -4 -16 -6 L-10 -14 H10 L16 -6 Q24 -4 26 2 V14Z" fill="#4a8ab0"/>'
+           '<path d="M-8 -12 H8 L13 -6 H-13Z" fill="#cfe4f0" opacity=".85"/>'
+           '<rect x="-26" y="4" width="52" height="4" fill="#e8e4dc"/>'
+           '<circle cx="-18" cy="8" r="3.4" fill="#fff6d0"/><circle cx="18" cy="8" r="3.4" fill="#fff6d0"/>'
+           '<rect x="-24" y="14" width="8" height="5" rx="1.5" fill="#1e1a24"/><rect x="16" y="14" width="8" height="5" rx="1.5" fill="#1e1a24"/>'
+           '<path d="M-18 8 L-60 40 H-6Z M18 8 L60 40 H6Z" fill="#fff6d0" opacity=".14"/></g>')
+    def saguaro(x, y, s):
+        g = ('<rect x="-5" y="-70" width="10" height="70" rx="5" fill="#3e6a48"/>'
+             '<path d="M-5 -30 H-14 Q-20 -30 -20 -38 V-52" stroke="#3e6a48" stroke-width="8" fill="none" stroke-linecap="round"/>'
+             '<path d="M5 -40 H13 Q19 -40 19 -48 V-60" stroke="#3e6a48" stroke-width="8" fill="none" stroke-linecap="round"/>'
+             '<path d="M-1 -66 V-4 M2 -66 V-4" stroke="#2e5238" stroke-width="1"/>')
+        return '<g transform="translate(%d %d) scale(%.2f)">%s</g>' % (x, y, s, g)
+    cacti = saguaro(130, 200, 1.1) + saguaro(220, 168, .6) + saguaro(900, 196, 1.0) + saguaro(1010, 176, .7) + saguaro(-240, 190, .9) + saguaro(1300, 186, .9)
+    # a road-side windmill on the right
+    mill = ('<g transform="translate(1120 196)"><path d="M-14 0 L-3 -96 H3 L14 0" stroke="#4a3a3c" stroke-width="2.4" fill="none"/>'
+            '<path d="M-10 -30 H10 M-7 -60 H7 M-12 -14 L8 -46 M12 -14 L-8 -46" stroke="#4a3a3c" stroke-width="1.4"/>'
+            + "".join('<path d="M0 -100 L%.1f %.1f" stroke="#4a3a3c" stroke-width="3"/>' % (24 * __import__("math").cos(a / 6.0 * 3.1416), -100 + 24 * __import__("math").sin(a / 6.0 * 3.1416)) for a in range(12))
+            + '<circle cx="0" cy="-100" r="3.4" fill="#4a3a3c"/><path d="M4 -100 H30 L36 -94 L30 -106 Z" fill="#4a3a3c"/></g>')
+    scrub = "".join('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#8a7a4e" opacity=".8"/>' % (x, y, rx, ry) for x, y, rx, ry in
+                    ((40, 206, 14, 5), (300, 190, 10, 4), (820, 200, 12, 5), (1060, 210, 16, 5), (-120, 196, 12, 4), (1400, 204, 14, 5), (460, 160, 6, 2), (680, 164, 7, 2)))
+    return out + far + mid + ground + road + scrub + mill + cacti + car
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa, "kr-palace": _kr_palace, "au-harbour": _au_harbour, "nz-fiord": _nz_fiord}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa, "kr-palace": _kr_palace, "au-harbour": _au_harbour, "nz-fiord": _nz_fiord, "us-road": _us_road}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
