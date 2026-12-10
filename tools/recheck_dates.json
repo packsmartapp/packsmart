@@ -224,6 +224,18 @@
       "what": "Canada: Parks Canada's 2027 Lake Louise and Moraine Lake shuttle dates and reservation launch (not announced on 10 Dec 2026); the expanded eTA list (17 countries) and the eTA page",
       "where": "/blog/canada-travel-packing-guide (Banff card, visa table), docs/research/canada-entry-notes.md",
       "how": "Read Banff National Park's 'Visiting Lake Louise and Moraine Lake' and IRCC's eTA-x eligibility page; update the card and table."
+    },
+    {
+      "due": "2027-01-04",
+      "what": "China: the Chinese embassy in the US's reduced visa fees end 31 Dec 2026; the visa-free list (50 countries, to 31 Dec 2028), mutual exemptions (stay length for Malaysia, Azerbaijan, Uzbekistan) and the 240-hour transit list",
+      "where": "/blog/china-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/china-entry-notes.md",
+      "how": "Read the NIA's visa-free and transit pages and the MFA consular site; update the page, the FAQ and its JSON-LD; the page names no fee, so only the note changes for the fee."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "China: Tibet permits for foreign visitors (not confirmed on an official page on 10 Dec 2026), border-area permits for Shigatse, and the arrival card exemptions",
+      "where": "/blog/china-travel-packing-guide (Hong Kong, Macao and Tibet list), docs/research/china-entry-notes.md",
+      "how": "Try the Tibet Tourism Bureau (lyw.xizang.gov.cn) and the NIA's announcements again; replace the 'could not confirm' line if an official page states the rule."
     }
   ]
 }

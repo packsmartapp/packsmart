@@ -10,7 +10,7 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (10)
+## Next 30 days (11)
 
 - **15 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week.
 - **15 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
@@ -19,11 +19,12 @@ Nothing.
 - **31 Dec 2026**, USA: the State Department's expedited B-1/B-2 interview appointment fee runs 1 Jul to 31 Dec 2026 (not stated on the page); a 180-day review of the visa restrictions (Proclamation 10998, 39 countries) (/blog/usa-travel-packing-guide (visa section), docs/research/usa-entry-notes.md). Search the Federal Register for a new proclamation or an extension; try travel.state.gov again. Update the 39-country line if the list changed.
 - **1 Jan 2027**, Malaysia: visa-free entry for Indian passport holders ends (Malaysia guides, docs/research/southeast-asia-entry-notes.md). Check the pages read correctly after the change (B9).
 - **3 Jan 2027**, eSIM plan tile prices (pages with eSIM plan tiles). Re-read the partner's tile prices (B11).
+- **4 Jan 2027**, China: the Chinese embassy in the US's reduced visa fees end 31 Dec 2026; the visa-free list (50 countries, to 31 Dec 2028), mutual exemptions (stay length for Malaysia, Azerbaijan, Uzbekistan) and the 240-hour transit list (/blog/china-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/china-entry-notes.md). Read the NIA's visa-free and transit pages and the MFA consular site; update the page, the FAQ and its JSON-LD; the page names no fee, so only the note changes for the fee.
 - **4 Jan 2027**, January entry-rule re-checks (travel entry pages, the trip checklist (w135)). South Korea K-ETA exemption (to 31 Dec 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11).
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (218)
+## Later (221)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -69,6 +70,7 @@ Nothing.
 - **28 Feb 2027**, eSIM promo (20% first order) ends (pages with the eSIM promo link). Remove the promo copy (CLAUDE.md, Affiliate rules).
 - **1 Mar 2027**, 2027 night cherry light-ups in Tokyo and Kyoto (the note has 2026 times) (docs/research/cherry-blossom-sources.md (night section), Packy). Read GO TOKYO's yozakura story and Kyoto Navi's spring night list for 2027; replace the 2026 times; re-run w74 and node tools/packy_eval.mjs.
 - **1 Mar 2027**, Cherry blossoms 2027: forecasts and festival dates (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). Re-check the JMA and each park's or festival's page; replace 'not announced' where dates are out.
+- **1 Mar 2027**, China: Tibet permits for foreign visitors (not confirmed on an official page on 10 Dec 2026), border-area permits for Shigatse, and the arrival card exemptions (/blog/china-travel-packing-guide (Hong Kong, Macao and Tibet list), docs/research/china-entry-notes.md). Try the Tibet Tourism Bureau (lyw.xizang.gov.cn) and the NIA's announcements again; replace the 'could not confirm' line if an official page states the rule.
 - **1 Mar 2027**, New Zealand biosecurity instant fine: a proposed rise to NZD 800 for high-risk items (NZD 400 on MPI's pages, Dec 2026) (/blog/new-zealand-travel-packing-guide (biosecurity section), docs/research/new-zealand-entry-notes.md). Read MPI's 'How to declare items when arriving in NZ' and fines pages; update the amount if changed. Also re-check the NZeTA visa waiver list (Kuwait suspended) and the NZTD page.
 - **1 Mar 2027**, Okinawa: Yui Rail timetable data runs to 28 Feb 2027 (/blog/okinawa-guide (w161), docs/research/okinawa-sources.md). Read the new timetable; update the note and re-run w161 and w74.
 - **1 Mar 2027**, Quarterly fare re-check (D64) and JAPAN RAIL PASS prices (D65) (every page with a dated fare or pass price). Re-read each operator's fare page; update fare and checked date only after a real re-check (B104).
@@ -208,6 +210,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/azerbaijan-entry-notes.md (docs/research/azerbaijan-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/bali-entry-notes.md (docs/research/bali-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/canada-entry-notes.md (docs/research/canada-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/china-entry-notes.md (docs/research/china-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/maldives-entry-notes.md (docs/research/maldives-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/nepal-entry-notes.md (docs/research/nepal-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/new-zealand-entry-notes.md (docs/research/new-zealand-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -223,6 +226,7 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/australia-travel-packing-guide (/blog/australia-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/baku-travel-packing-guide (/blog/baku-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/canada-travel-packing-guide (/blog/canada-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/china-travel-packing-guide (/blog/china-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/dubai-travel-packing-guide (/blog/dubai-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/maldives-travel-packing-guide (/blog/maldives-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/nepal-travel-packing-guide (/blog/nepal-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.

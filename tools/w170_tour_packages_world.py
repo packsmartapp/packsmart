@@ -92,8 +92,10 @@ def anchor_pos(s, kind, rel):
     if kind == "route":
         hits = [i for i, (_, t) in enumerate(heads) if t.startswith("The Route")]
     elif kind == "budget":
-        # "Money and Costs" is the budget section of the guides made global (D83, 10 Dec 2026)
-        hits = [i for i, (_, t) in enumerate(heads) if "budget" in t.lower() or "money and costs" in t.lower()][:1]
+        # "Money and Costs" is the budget section of the guides made global (D83, 10 Dec 2026);
+        # China's is "Money and Paying in China" (B149)
+        hits = [i for i, (_, t) in enumerate(heads)
+                if "budget" in t.lower() or "money and costs" in t.lower() or "money and paying" in t.lower()][:1]
         if hits:
             return heads[hits[0]][0]
         sys.exit("w170: %s: no budget heading, nothing written" % rel)

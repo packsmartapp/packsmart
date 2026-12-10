@@ -2804,3 +2804,104 @@ def _ca_phone():
 
 BACKDROPS.update({"ca": _canada})
 PHONES.update({"ca": _ca_phone})
+
+
+# China (w172, 10 Dec 2026, B149): pale rice paper with faint cloud scrolls, round red lanterns with gold tassels
+# swaying on a string across the top, a plum-blossom branch down each side, blue-and-white porcelain tiles at the foot,
+# plum petals drifting.
+def _cn_lantern(x, y, i, sway=True, s=1.0):
+    """A round red paper lantern with gold caps and a tassel, hanging from the string."""
+    g = "<path d='M0 -2 V5' stroke='#7a5a2a' stroke-width='1.2'/>"
+    g += "<rect x='-6' y='4' width='12' height='4' rx='1' fill='#d8a83a'/>"
+    g += "<ellipse cx='0' cy='19' rx='15' ry='12' fill='#c8282a'/>"
+    g += "".join("<path d='M%d 8 Q%d 19 %d 30' stroke='#9a1a1c' stroke-width='.9' fill='none'/>" % (dx, dx * 1.6, dx) for dx in (-8, -3, 3, 8))
+    g += "<ellipse cx='-5' cy='15' rx='3' ry='5' fill='#ff6a5a' opacity='.35'/>"
+    g += "<rect x='-6' y='30' width='12' height='4' rx='1' fill='#d8a83a'/>"
+    g += "<path d='M-2 34 V44 M0 34 V46 M2 34 V44' stroke='#d8a83a' stroke-width='1.1'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .7, body)
+
+
+def _cn_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_cn_lantern(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _cn_plum():
+    """A plum branch hanging down, dark twigs with pink and white five-petal blossoms (260 x 520)."""
+    out = ["<path d='M40 0 C60 90 120 150 110 250 C104 330 140 410 120 510' fill='none' stroke='#3a2a2a' stroke-width='7' stroke-linecap='round'/>",
+           "<path d='M70 110 L150 140 L200 120 M110 250 L40 300 L20 360 M118 380 L190 420 L220 470 M60 60 L10 90' fill='none' stroke='#3a2a2a' stroke-width='3.5' stroke-linecap='round'/>"]
+    def flower(x, y, r, c):
+        f = "".join("<circle cx='%.1f' cy='%.1f' r='%.1f' fill='%s'/>" % (x + r * .9 * math.cos(a), y + r * .9 * math.sin(a), r * .62, c)
+                    for a in [k * 2 * math.pi / 5 - math.pi / 2 for k in range(5)])
+        return f + "<circle cx='%.1f' cy='%.1f' r='%.1f' fill='#f2c94c'/>" % (x, y, r * .32)
+    pts = ((150, 140, 9, "#e88aa0"), (200, 120, 8, "#f7c6d0"), (96, 120, 7, "#e88aa0"), (40, 300, 9, "#f7c6d0"),
+           (20, 360, 8, "#e88aa0"), (70, 280, 6, "#e88aa0"), (190, 420, 9, "#e88aa0"), (220, 470, 8, "#f7c6d0"),
+           (112, 220, 7, "#f7c6d0"), (10, 90, 8, "#e88aa0"), (130, 330, 6, "#e88aa0"), (122, 480, 7, "#f7c6d0"))
+    for x, y, r, c in pts:
+        out.append(flower(x, y, r, c))
+    out += ["<circle cx='%d' cy='%d' r='3' fill='#c8506a'/>" % (x, y) for x, y in ((176, 132), (58, 292), (160, 400), (104, 180))]
+    return "".join(out)
+
+
+def _cn_tiles():
+    """Blue-and-white porcelain: a cloud scroll in a square, one 60 x 60 repeat."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#f6f8fc'/>"
+            "<rect x='3' y='3' width='54' height='54' fill='none' stroke='#2a4a8a' stroke-width='2'/>"
+            "<path d='M14 38 q0 -10 9 -10 q2 -8 10 -6 q8 -4 12 4 q6 2 4 10 Z' fill='none' stroke='#2a4a8a' stroke-width='2'/>"
+            "<path d='M22 38 q0 -5 5 -5 M34 30 q4 0 4 4' fill='none' stroke='#2a4a8a' stroke-width='1.6'/>"
+            "<circle cx='9' cy='9' r='2' fill='#2a4a8a'/><circle cx='51' cy='9' r='2' fill='#2a4a8a'/>"
+            "<circle cx='9' cy='51' r='2' fill='#2a4a8a'/><circle cx='51' cy='51' r='2' fill='#2a4a8a'/></svg>")
+
+
+def _cn_wall():
+    cloud = ("<path d='M0 0 q0 -14 14 -14 q4 -12 18 -8 q14 -6 20 6 q10 2 8 16 Z M10 0 q0 -7 7 -7 M30 -12 q7 0 7 7' "
+             "fill='none' stroke='#c8282a' stroke-width='2' opacity='.07'/>")
+    marks = "".join("<g transform='translate(%d %d)'>%s</g>" % (x, y, cloud) for x, y in ((40, 70), (250, 40), (140, 210), (320, 260), (60, 360), (260, 390)))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='2' seed='22'/>"
+            "<feColorMatrix values='0 0 0 0 .82  0 0 0 0 .74  0 0 0 0 .62  0 0 0 .7 -.35'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.25'/>" + marks + "</svg>")
+
+
+def _cn_petal(rot):
+    return ("<ellipse rx='5' ry='3.4' fill='%s' transform='rotate(%d)'/>" % (("#e88aa0", "#f7c6d0", "#f2a6b8")[rot % 3], rot))
+
+
+def _china():
+    css = (_frame_css("cn", "#f8f3ea", _uri(_cn_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_cn_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayCn 4s ease-in-out infinite}"
+           "@keyframes psSwayCn{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _cn_string(320, 50, 5)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _cn_plum()) + v % ("r", _cn_plum())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_cn_petal, 1949, 12) + '</div>')
+    return css, html
+
+
+def _cn_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _cn_string(560, 26, 8, s=.9))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _cn_string(200, 14, 3, sway=False, s=.85, pad=.25) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayCnp 4s ease-in-out infinite}"
+            "@keyframes psSwayCnp{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}")
+    return _phone_css("cn", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"cn": _china})
+PHONES.update({"cn": _cn_phone})

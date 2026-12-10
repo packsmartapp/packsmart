@@ -209,6 +209,12 @@ CA_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path transform='translate(22 21)' d='M0 -18 L3 -11 L7 -13 L6 -5 L12 -9 L11 -6 L16 -6 L13 -1 L15 1 L8 5 L9 8 L1 7 L1 15 L-1 15 L-1 7 L-9 8 L-8 5 L-15 1 L-13 -1 L-16 -6 L-11 -6 L-12 -9 L-6 -5 L-7 -13 L-3 -11Z' fill='%23C1C}'/>"
            "</svg>")
 
+CN_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f8f3ea'/>"
+           "<circle cx='22.0' cy='13.0' r='7' fill='%23C1C}'/><circle cx='30.6' cy='19.2' r='7' fill='%23C1C}'/><circle cx='27.3' cy='29.3' r='7' fill='%23C1C}'/><circle cx='16.7' cy='29.3' r='7' fill='%23C1C}'/><circle cx='13.4' cy='19.2' r='7' fill='%23C1C}'/>"
+           "<circle cx='22' cy='22' r='4.5' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -832,6 +838,26 @@ COUNTRIES = {
         "cities": "top-canadian-cities-experiences",
         "packing": "complete-canada-packing-list",
         "h2_plain": True,
+        "hero_pad": 200,
+    },
+    "china-travel-packing-guide": {
+        "code": "cn", "name": "China", "region": "Asia",
+        "places": "Beijing · Shanghai · Xi'an · Chengdu · Guilin · Hong Kong",
+        "scene": "cn-wall", "tile": CN_TILE,
+        "c1": "c8282a", "c1dark": "8a1a1c", "c2": "d8a83a", "c3": "2a4a8a", "tint": "f8f3ea",
+        "hero": ("2a2648", "3a3058", "c07a6a"),
+        "quick": [
+            ("&#128706;", "Entry", "Visa-free 30 days for 50 passports; check yours", "visa-requirements",
+             "ordinary passport holders of 50 countries"),
+            ("&#10052;&#65039;", "Seasons", "Hard winters in the north, humid summers", "best-time",
+             "beijing have hard, dry winters"),
+            ("&#128241;", "Money", "Phones pay: set up Alipay or WeChat Pay", "money",
+             "most people pay by scanning a qr code"),
+            ("&#128644;", "Trains", "Book on 12306 with your passport", "transportation",
+             "sell tickets in english with a foreign passport"),
+        ],
+        "cities": "city-guides",
+        "packing": "seasonal-packing",
         "hero_pad": 200,
     },
     "nepal-travel-packing-guide": {
