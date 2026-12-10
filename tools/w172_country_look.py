@@ -802,7 +802,7 @@ COUNTRIES = {
     "usa-travel-packing-guide": {
         "code": "us", "name": "USA", "region": "North America",
         "places": "New York · Washington DC · Miami · Las Vegas · Grand Canyon · Los Angeles · San Francisco",
-        "scene": "us-road", "tile": US_TILE,
+        "scene": "us-nyc", "tile": US_TILE,
         "c1": "2c4a86", "c1dark": "1c3060", "c2": "c0392f", "c3": "c8743a", "tint": "f6f3ec",
         "hero": ("2a2350", "3a2e5e", "c0705a"),
         "quick": [

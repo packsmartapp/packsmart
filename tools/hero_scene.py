@@ -107,7 +107,7 @@ Milford Sound at dusk: a pointed peak rising out of the fiord, steep forested wa
 small cruise boat and silver fern fronds, drawn, no people and no lettering, kind "nz-fiord"). The USA guide (10 Dec
 2026, B147) has a desert highway in the Southwest at sunset: red sandstone buttes and mesas, a straight road to the
 horizon, a vintage car with its headlights on, saguaro cacti and a windmill, drawn, no people and no lettering, kind
-"us-road"). The Canada guide (10 Dec 2026, B148) has a Rocky Mountain lake at dusk: snowy peaks and a
+"us-road"; since 10 Dec 2026, owner: "not so touristy", New York Harbor at dusk, kind "us-nyc"). The Canada guide (10 Dec 2026, B148) has a Rocky Mountain lake at dusk: snowy peaks and a
 glacier, a turquoise lake, spruce forest, a dock with a red canoe and a loon, drawn, no people and no lettering, kind
 "ca-lake". The China guide (10 Dec 2026, B149) has the Great Wall at dawn: misty ridges in layers, the wall
 winding over the near ridge with square watchtowers, autumn trees and a pale sun, drawn, no people and no lettering, kind
@@ -3446,6 +3446,99 @@ def _us_road():
     return out + far + mid + ground + road + scrub + mill + cacti + car
 
 
+def _us_nyc():
+    # USA guide (w172, 10 Dec 2026, B147; owner: the desert road "not so touristy"): New York Harbor at dusk. The
+    # Statue of Liberty on its island at the left, the Manhattan skyline across the water with an Art Deco tower with a
+    # mast, a crowned tower with a spire and a tapering glass tower, the Brooklyn Bridge with its pointed-arch towers at
+    # the right, and an orange ferry on the water. Drawn, not a copy of any photo; no people, no lettering.
+    import math
+    import random
+    rnd = random.Random(1886)
+    out = _sky("psUs", "#2a2350", "#5a3e78", "#f0824a", "#ffd27a", 880, 94)
+    far = '<path d="M-600 140 Q-300 130 0 136 T600 134 T1200 136 T1800 134 V152 H-600Z" fill="#4a3e6e" opacity=".7"/>'
+    def tower(x, w, h, c="#2e2a52", lit=.55):
+        g = '<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (x, 150 - h, w, h, c)
+        for xx in range(x + 4, x + w - 3, 8):
+            for yy in range(156 - h, 146, 9):
+                o = rnd.choice((.5, 1, 0, 0, 0))
+                if o:
+                    g += '<rect x="%d" y="%d" width="3" height="3" fill="#ffd98f" opacity="%.2f"/>' % (xx, yy, lit * o)
+        return g
+    city = ""
+    # back row, lower
+    for x in list(range(-600, 380, 34)) + list(range(1000, 1800, 34)):
+        city += tower(x, rnd.randint(22, 30), rnd.randint(24, 52), "#3a3462", .4)
+    for x in range(380, 1000, 26):
+        city += tower(x, rnd.randint(20, 26), rnd.randint(40, 80), "#3a3462", .45)
+    # the tapering glass tower (left of centre)
+    city += ('<path d="M478 150 L486 2 L514 2 L522 150Z" fill="#3c4a7a"/><path d="M486 2 L500 150 L514 2Z" fill="#4c5c90" opacity=".7"/>'
+             '<rect x="498" y="-34" width="4" height="36" fill="#8a90b8"/><circle cx="500" cy="-35" r="2" fill="#ffe0a0"/>')
+    # front row
+    for x, w, h in ((420, 40, 66), (540, 34, 84), (580, 30, 58), (690, 36, 74), (760, 32, 96), (800, 40, 62), (850, 34, 88), (890, 44, 56), (940, 36, 70)):
+        city += tower(x, w, h)
+    # the Art Deco tower with setbacks and a mast
+    city += ('<path d="M614 150 V82 H620 V64 H626 V40 H632 V24 H648 V40 H654 V64 H660 V82 H666 V150Z" fill="#26224a"/>'
+             '<rect x="636" y="10" width="8" height="14" fill="#26224a"/><rect x="638.5" y="-20" width="3" height="30" fill="#8a86b0"/>'
+             '<circle cx="640" cy="-21" r="1.8" fill="#ffb0a0"/>')
+    city += "".join('<rect x="%d" y="%d" width="2.4" height="3" fill="#ffd98f" opacity=".7"/>' % (xx, yy)
+                    for xx in range(630, 652, 5) for yy in range(30, 146, 8) if rnd.random() < .7)
+    # the crowned tower with a spire
+    crown = '<rect x="724" y="56" width="22" height="94" fill="#2a2650"/>'
+    for k, r in enumerate((11, 8.5, 6, 3.6)):
+        crown += '<path d="M%.1f %d a%.1f %.1f 0 0 1 %.1f 0Z" fill="%s"/>' % (735 - r, 56 - k * 7, r, r * 1.2, 2 * r, ("#b8b4d4", "#a8a4c8", "#9894bc", "#8884b0")[k])
+        crown += "".join('<path d="M%.1f %d l-1.2 -3 l2.4 0Z" fill="#ffe8b0"/>' % (735 + (r - 1.6) * math.cos(math.radians(a)), 54 - k * 7 - int((r - 1.6) * math.sin(math.radians(a)) * 1.1))
+                         for a in (30, 60, 90, 120, 150))
+    crown += '<path d="M733.6 30 L735 6 L736.4 30Z" fill="#c8c4e0"/>'
+    city += crown
+    water = '<rect x="-600" y="150" width="2400" height="70" fill="#253262"/>'
+    water += "".join('<rect x="%d" y="%d" width="%d" height="1.6" fill="#ffd27a" opacity=".3"/>' % (rnd.randint(380, 1000), rnd.randint(154, 172), rnd.randint(8, 30)) for _ in range(26))
+    water += "".join('<rect x="%d" y="%d" width="%d" height="1.6" fill="#ffd2a0" opacity=".38"/>' % (x, y, w) for x, y, w in ((840, 160, 110), (860, 170, 80), (880, 182, 50)))
+    # the suspension bridge, x 1010..1560, deck at y 124
+    br = '<rect x="960" y="122" width="680" height="6" fill="#4a4470"/>'
+    br += "".join('<circle cx="%d" cy="125" r="1.4" fill="#ffe0a0"/>' % x for x in range(970, 1640, 16))
+    for t0, t1 in ((960, 1110), (1110, 1410), (1410, 1640)):
+        mid = (t0 + t1) / 2.0
+        y0 = 34 if t0 in (1110, 1410) else 118
+        y1 = 34 if t1 in (1110, 1410) else 118
+        sag = 112
+        br += '<path d="M%d %d Q%.1f %d %d %d" stroke="#8a84b0" stroke-width="1.6" fill="none"/>' % (t0, y0, mid, sag + 10, t1, y1)
+        for k in range(1, 14):
+            t = k / 14.0
+            x = t0 + (t1 - t0) * t
+            y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * (sag + 10) + t * t * y1
+            if y < 122:
+                br += '<path d="M%.1f %.1f V122" stroke="#8a84b0" stroke-width=".8" opacity=".8"/>' % (x, y)
+    for tx in (1110, 1410):
+        br += ('<path d="M%d 150 V40 H%d V150Z" fill="#9a8478"/>' % (tx - 22, tx + 22)
+               + '<rect x="%d" y="34" width="48" height="8" fill="#8a7468"/>' % (tx - 24)
+               + '<path d="M%d 122 V74 Q%d 58 %d 74 V122Z M%d 122 V74 Q%d 58 %d 74 V122Z" fill="#3a3462"/>' % (tx - 17, tx - 10.5, tx - 4, tx + 4, tx + 10.5, tx + 17)
+               + '<rect x="%d" y="128" width="44" height="22" fill="#86706a"/>' % (tx - 22))
+    # Liberty Island and the statue, drawn at x 190 and moved to x 350 so phones show it
+    isl = ('<path d="M60 168 Q120 154 190 156 Q270 154 330 168 Q200 176 60 168Z" fill="#2c3a3a"/>'
+           + "".join('<circle cx="%d" cy="%d" r="%d" fill="#2a4a3c"/>' % (x, 160, r) for x, r in ((96, 8), (118, 10), (260, 9), (286, 8))))
+    st = '#5f9a88'
+    statue = ('<path d="M150 158 L160 140 H220 L230 158Z" fill="#8a8070"/>'          # star fort, simplified
+              '<path d="M168 140 L172 96 H208 L212 140Z" fill="#a89a84"/>'           # pedestal
+              '<rect x="166" y="92" width="48" height="6" fill="#9a8c76"/>'
+              '<rect x="182" y="110" width="16" height="16" fill="#8a7c68" opacity=".6"/>'
+              '<path d="M178 92 Q176 70 182 52 Q186 44 190 42 Q196 44 198 52 Q204 70 202 92Z" fill="%s"/>'  # robe
+              '<path d="M181 72 Q186 66 199 70" stroke="#4a8070" stroke-width="1.4" fill="none"/>'
+              '<path d="M180 84 Q190 78 201 82" stroke="#4a8070" stroke-width="1.4" fill="none"/>'
+              '<path d="M184 56 L178 64 L176 60 L182 50Z" fill="%s"/>'                # left arm with tablet
+              '<rect x="171" y="58" width="9" height="12" rx="1" fill="%s" transform="rotate(-12 175 64)"/>'
+              '<path d="M195 48 L203 14 L207 15 L200 50Z" fill="%s"/>'                # raised right arm
+              '<rect x="201" y="8" width="6" height="6" fill="%s"/>'
+              '<path d="M204 8 Q199 0 204 -8 Q209 0 204 8Z" fill="#ffc24a"/><circle cx="204" cy="-2" r="7" fill="#ffd98f" opacity=".35"/>'
+              '<circle cx="190" cy="38" r="5" fill="%s"/>' % (st, st, st, st, st, st))
+    statue += "".join('<path d="M190 38 L%.1f %.1f" stroke="%s" stroke-width="1.6" stroke-linecap="round"/>'
+                      % (190 + 10 * math.cos(math.radians(a)), 38 - 10 * math.sin(math.radians(a)), st) for a in (30, 60, 90, 120, 150))
+    ferry = ('<g transform="translate(800 170)"><path d="M0 0 H70 L64 10 H6Z" fill="#e06a2a"/><rect x="10" y="-8" width="50" height="8" fill="#ee8a3a"/>'
+             '<rect x="22" y="-14" width="26" height="6" fill="#f0a050"/>'
+             + "".join('<rect x="%d" y="-6" width="4" height="3" fill="#fff2c8"/>' % x for x in range(14, 58, 8)) +
+             '<path d="M-10 12 Q35 16 80 12" stroke="#ffd2a0" stroke-width="1" fill="none" opacity=".5"/></g>')
+    return out + far + city + water + br + '<g transform="translate(160 0)">' + isl + statue + '</g>' + ferry
+
+
 def _ca_lake():
     # Canada guide (w172, 10 Dec 2026, B148): a Rocky Mountain lake at dusk. Snow-capped peaks with a glacier, a
     # turquoise lake reflecting them, dark spruce forest down to the shore, a wooden dock with a red canoe, and a loon on
@@ -3537,7 +3630,7 @@ def _cn_wall():
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa, "kr-palace": _kr_palace, "au-harbour": _au_harbour, "nz-fiord": _nz_fiord, "us-road": _us_road, "ca-lake": _ca_lake, "cn-wall": _cn_wall}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa, "kr-palace": _kr_palace, "au-harbour": _au_harbour, "nz-fiord": _nz_fiord, "us-road": _us_road, "us-nyc": _us_nyc, "ca-lake": _ca_lake, "cn-wall": _cn_wall}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

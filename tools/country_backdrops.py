@@ -2640,19 +2640,45 @@ def _us_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
     return "".join(out)
 
 
-def _us_saguaro():
-    """A tall saguaro with two arms and white flowers on its crown (260 x 520)."""
-    c, d = "#4e7e58", "#3a6446"
-    out = ["<rect x='106' y='40' width='48' height='480' rx='24' fill='%s'/>" % c,
-           "<path d='M110 300 H70 Q44 300 44 270 V150' stroke='%s' stroke-width='38' fill='none' stroke-linecap='round'/>" % c,
-           "<path d='M150 220 H190 Q214 220 214 194 V100' stroke='%s' stroke-width='34' fill='none' stroke-linecap='round'/>" % c]
-    out += ["<path d='M%d 60 V520' stroke='%s' stroke-width='2.4'/>" % (x, d) for x in (118, 130, 142)]
-    out += ["<path d='M%d 160 V280' stroke='%s' stroke-width='2'/>" % (x, d) for x in (38, 50)]
-    out += ["<path d='M%d 110 V200' stroke='%s' stroke-width='2'/>" % (x, d) for x in (208, 220)]
-    for x, y in ((130, 42), (116, 48), (144, 48), (44, 152), (214, 102)):
-        out.append("".join("<ellipse cx='%.1f' cy='%.1f' rx='5' ry='3' fill='#fbf6ea' transform='rotate(%d %.1f %.1f)'/>"
-                           % (x + 5 * math.cos(math.radians(a)), y + 5 * math.sin(math.radians(a)), a, x + 5 * math.cos(math.radians(a)), y + 5 * math.sin(math.radians(a)))
-                           for a in range(0, 360, 60)) + "<circle cx='%d' cy='%d' r='2.6' fill='#e8c040'/>" % (x, y))
+def _us_gate():
+    """A Golden Gate-style suspension tower in international orange, its cables sweeping down toward the page, the
+    deck across it and fog rolling in at its foot (260 x 520; owner, 10 Dec 2026: the saguaro was "not so touristy")."""
+    o, d = "#c4502e", "#9e3c22"
+    out = []
+    # main cables: the long span toward the page (right), the side span toward the edge
+    out.append("<path d='M150 40 Q205 330 260 352' stroke='%s' stroke-width='5' fill='none'/>" % d)
+    out.append("<path d='M98 40 Q60 250 0 300' stroke='%s' stroke-width='5' fill='none'/>" % d)
+    for k in range(1, 12):
+        t = k / 12.0
+        x = (1 - t) ** 2 * 150 + 2 * (1 - t) * t * 205 + t * t * 260
+        y = (1 - t) ** 2 * 40 + 2 * (1 - t) * t * 330 + t * t * 352
+        if y < 378:
+            out.append("<path d='M%.1f %.1f V380' stroke='%s' stroke-width='1.4'/>" % (x, y, d))
+    for k in range(1, 8):
+        t = k / 8.0
+        x = (1 - t) ** 2 * 98 + 2 * (1 - t) * t * 60 + t * t * 0
+        y = (1 - t) ** 2 * 40 + 2 * (1 - t) * t * 250 + t * t * 300
+        if y < 378:
+            out.append("<path d='M%.1f %.1f V380' stroke='%s' stroke-width='1.4'/>" % (x, y, d))
+    # the tower: two legs that step in, joined by Art Deco portals
+    for x in (92, 146):
+        out.append("<path d='M%d 520 V150 H%d V34 H%d V150 H%d V520Z' fill='%s'/>" % (x - 4, x - 2, x + 18, x + 20, o))
+        out.append("<path d='M%d 60 V500' stroke='%s' stroke-width='2' opacity='.6'/>" % (x + 8, d))
+    for y, h in ((44, 22), (118, 20), (206, 20), (300, 18)):
+        out.append("<rect x='100' y='%d' width='52' height='%d' fill='%s'/>" % (y, h, o))
+        out.append("".join("<rect x='%d' y='%d' width='8' height='%d' fill='%s'/>" % (x, y + 4, h - 8, d) for x in (106, 118, 130, 142)))
+    out.append("<rect x='86' y='28' width='86' height='8' fill='%s'/>" % d)
+    # the deck with its truss
+    out.append("<rect x='0' y='380' width='260' height='14' fill='%s'/>" % o)
+    out.append("<path d='%s' stroke='%s' stroke-width='1.6' fill='none'/>" % (" ".join("M%d 380 L%d 394 L%d 380" % (x, x + 7, x + 14) for x in range(0, 260, 14)), d))
+    out.append("<rect x='0' y='376' width='260' height='4' fill='%s'/>" % d)
+    # the bay, with piers under the legs
+    out.append("<path d='M0 486 Q65 480 130 486 T260 486 V520 H0Z' fill='#4f7fae' opacity='.85'/>")
+    out.append("".join("<path d='M%d %d q8 -3 16 0' stroke='#cfe2f2' stroke-width='1.4' fill='none'/>" % (x, y) for x, y in ((20, 500), (70, 508), (180, 498), (226, 510))))
+    out.append("<rect x='80' y='480' width='100' height='10' fill='%s'/>" % d)
+    # fog
+    for cx, cy, rx, ry in ((64, 470, 60, 20), (150, 458, 78, 22), (206, 482, 50, 18), (112, 494, 84, 16), (30, 490, 30, 12)):
+        out.append("<ellipse cx='%d' cy='%d' rx='%d' ry='%d' fill='#ffffff' opacity='.6'/>" % (cx, cy, rx, ry))
     return "".join(out)
 
 
@@ -2692,7 +2718,7 @@ def _usa():
     g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
     v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
     line = _us_string(320, 56, 7)
-    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _us_saguaro()) + v % ("r", _us_saguaro())
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _us_gate()) + v % ("r", _us_gate())
             + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_us_fall, 1776, 9) + '</div>')
     return css, html
 
