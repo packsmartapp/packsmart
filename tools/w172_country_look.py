@@ -164,6 +164,12 @@ LK_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M10 34 H34' stroke='%23C2C}' stroke-width='2.4' stroke-linecap='round'/>"
            "</svg>")
 
+AZ_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f4e8d2'/>"
+           "<path d='M22 36 C10 36 8 22 16 14 C22 8 32 10 30 18 C28 24 22 22 23 17' fill='none' stroke='%23C1C}' stroke-width='3' stroke-linecap='round'/>"
+           "<circle cx='19' cy='26' r='3' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -658,6 +664,27 @@ COUNTRIES = {
         ],
         "cities": None,
         "packing": "packing-list",
+        "h2_plain": True,
+        "hero_pad": 200,
+    },
+    "baku-travel-packing-guide": {
+        "code": "az", "name": "Azerbaijan", "region": "Caucasus",
+        "places": "Old City · Flame Towers · the Boulevard · Gobustan · Shahdag",
+        "scene": "baku-flames", "tile": AZ_TILE,
+        "c1": "9a2430", "c1dark": "641820", "c2": "d8822a", "c3": "1f3a6a", "tint": "f4e8d2",
+        "hero": ("22284f", "3a3560", "c8705a"),
+        "quick": [
+            ("&#128706;", "e-Visa", "Most visitors apply online; one stay of up to 30 days", "visa",
+             "allows a stay of up to 30 days"),
+            ("&#128216;", "Passport", "Valid 3 months beyond the e-visa's expiry", "visa",
+             "valid for at least three months beyond the expiry date of the e-visa"),
+            ("&#128204;", "Register", "Staying over 15 days? Register your place of stay", "visa",
+             "must register their place of stay"),
+            ("&#128268;", "Plugs", "Type C and Type F sockets, 220 V", "what-to-pack",
+             "azerbaijan uses type c and type f sockets"),
+        ],
+        "cities": None,
+        "packing": "what-to-pack",
         "h2_plain": True,
         "hero_pad": 200,
     },

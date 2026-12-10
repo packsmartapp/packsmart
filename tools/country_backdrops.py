@@ -2070,3 +2070,111 @@ def _lk_phone():
 
 BACKDROPS.update({"lk": _srilanka})
 PHONES.update({"lk": _lk_phone})
+
+
+# Baku (w172, 10 Dec 2026, D83): a sandstone wall with faint buta (paisley) marks, pomegranates swaying on a string across
+# the top, a pomegranate branch down each side, a carpet-border band at the foot and small buta shapes drifting.
+def _az_pom(x, y, i, sway=True, s=1.0):
+    """A pomegranate hanging from a short stalk: a round red fruit with a crown and a highlight."""
+    c, d = (("#b3202e", "#d8434a"), ("#c2303a", "#e05a58"), ("#a3182a", "#cc3a44"))[i % 3]
+    g = "<path d='M0 0 V8' stroke='#6a4a2a' stroke-width='1.3'/>"
+    g += "<path d='M-3 8 Q0 4 3 8' fill='#5a7a2e'/>"
+    g += "<circle cx='0' cy='22' r='13' fill='%s'/>" % c
+    g += "<ellipse cx='-4.5' cy='17' rx='4' ry='5.5' fill='%s' opacity='.75'/>" % d
+    g += "<path d='M-5 10 L-3 6 L-1 9 L1 5 L3 9 L5 6 L5 11Z' fill='%s'/>" % c
+    g += "<circle cx='-5' cy='16' r='1.6' fill='#fff' opacity='.55'/>"
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _az_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_az_pom(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _az_branch():
+    """A pomegranate branch reaching in and down: narrow leaves, orange-red flowers and two fruits (260 x 520)."""
+    out = ["<path d='M0 16 C80 40 140 120 150 230 C158 330 140 420 118 512' fill='none' stroke='#6a4a2a' stroke-width='4.5' stroke-linecap='round'/>"]
+    for k in range(20):
+        t = k / 19.0
+        x = 6 + t * 144 - (t ** 2) * 14
+        y = 20 + t * 480
+        side = 1 if k % 2 else -1
+        ang = 34 + 12 * (k % 3) if side > 0 else 146 - 12 * (k % 3)
+        col = ("#3f6a2a", "#4f7f32", "#5f8f3a")[k % 3]
+        out.append("<g transform='translate(%.1f %.1f) rotate(%d)'>"
+                   "<path d='M0 0 C10 -7 30 -7 42 0 C30 7 10 7 0 0Z' fill='%s'/>"
+                   "<path d='M2 0 H38' stroke='#c8e0a8' stroke-width='.9' opacity='.6'/></g>" % (x, y, ang, col))
+        if k in (4, 13):
+            out.append(_az_pom(x + side * 18, y + 4, k, sway=False, s=1.3))
+        elif k % 5 == 2:
+            fx, fy = x + side * 16, y + 14
+            out.append("<path d='M%.1f %.1f l-5 -10 l5 4 l5 -4Z' fill='#e2502e'/><path d='M%.1f %.1f l-3 6 h6Z' fill='#c23a22'/>" % (fx, fy, fx, fy))
+    return "".join(out)
+
+
+def _az_tiles():
+    """A carpet-border band, one 60 x 60 repeat: a stepped diamond (a gul) on madder red with indigo and cream."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#8e1f2a'/>"
+            "<rect y='0' width='60' height='5' fill='#1f2a5a'/><rect y='55' width='60' height='5' fill='#1f2a5a'/>"
+            "<path d='M30 9 L36 15 H40 V20 L45 25 V35 L40 40 V45 H36 L30 51 L24 45 H20 V40 L15 35 V25 L20 20 V15 H24Z' fill='#efe0c0'/>"
+            "<path d='M30 17 L38 30 L30 43 L22 30Z' fill='#1f2a5a'/>"
+            "<path d='M30 24 L34 30 L30 36 L26 30Z' fill='#d8a03a'/>"
+            "<path d='M0 30 L6 24 L12 30 L6 36Z M48 30 L54 24 L60 30 L54 36Z' fill='#d8a03a'/></svg>")
+
+
+def _az_buta_path(stroke, op, width=1.1):
+    return ("<path d='M0 10 C-9 10 -11 -2 -4 -8 C1 -12 8 -10 6 -4 C4 1 -1 0 0 -4' fill='none' stroke='%s' stroke-width='%.1f' opacity='%.2f'/>"
+            % (stroke, width, op))
+
+
+def _az_wall():
+    marks = "".join("<g transform='translate(%d %d)'>%s</g>" % (x + (25 if (y // 70) % 2 else 0), y, _az_buta_path("#b0804a", .26))
+                    for x in range(20, 440, 70) for y in range(20, 440, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='43'/>"
+            "<feColorMatrix values='0 0 0 0 .84  0 0 0 0 .72  0 0 0 0 .54  0 0 0 .9 -.36'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + marks + "</svg>")
+
+
+def _az_buta(rot):
+    return ("<g transform='rotate(%d)'><path d='M0 8 C-8 8 -9 -2 -3 -7 C1 -10 7 -8 5 -3 C3 1 0 4 0 8Z' fill='#b3202e' opacity='.85'/>"
+            "<circle cx='-1' cy='1' r='1.6' fill='#efe0c0'/></g>" % rot)
+
+
+def _baku():
+    css = (_frame_css("az", "#f4e8d2", _uri(_az_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_az_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayAz 4.6s ease-in-out infinite}"
+           "@keyframes psSwayAz{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _az_string(320, 56, (0.14, 0.38, 0.62, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _az_branch()) + v % ("r", _az_branch())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_az_buta, 97, 9) + '</div>')
+    return css, html
+
+
+def _az_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _az_string(560, 28, (0.08, 0.25, 0.42, 0.58, 0.75, 0.92), s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _az_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.85) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayAzp 4.6s ease-in-out infinite}"
+            "@keyframes psSwayAzp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("az", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"az": _baku})
+PHONES.update({"az": _az_phone})

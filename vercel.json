@@ -203,6 +203,16 @@
       "source": "/blog/sri-lanka-travel-packing-guide-from-india.html",
       "destination": "/blog/sri-lanka-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/blog/baku-azerbaijan-from-india",
+      "destination": "/blog/baku-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/baku-azerbaijan-from-india.html",
+      "destination": "/blog/baku-travel-packing-guide",
+      "permanent": true
     }
   ],
   "headers": [

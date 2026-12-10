@@ -26,7 +26,7 @@ PARTNER = "D7IXONS"
 # page slug -> destination searched by the generic card (None = keep the homepage)
 DEST = {
     "australia-travel-packing-guide": "Australia",
-    "baku-azerbaijan-from-india": "Baku",
+    "baku-travel-packing-guide": "Baku",
     "bali-10-day-itinerary-mid-range": "Bali",
     "bali-travel-packing-guide-from-india": "Bali",
     "canada-travel-packing-guide": "Canada",
