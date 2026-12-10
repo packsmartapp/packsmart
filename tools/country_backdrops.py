@@ -2851,21 +2851,47 @@ def _cn_plum():
     return "".join(out)
 
 
+def _cn_spiral(cx, cy, k):
+    """A cloud curl: a spiral of growing half-turns, k = size of the first turn."""
+    d = "M%.1f %.1f" % (cx, cy)
+    r, sgn = k / 2, 1
+    for _ in range(3):
+        d += " a%.1f %.1f 0 0 1 %.1f 0" % (r, r, sgn * 2 * r)
+        r, sgn = r * 1.6, -sgn
+    return d
+
+
+def _cn_cloud(col, bg, sw=1.6):
+    """An auspicious cloud (xiangyun) in line: three round lobes, each holding an open curl, on a flat base with a
+    curling tail; about 50 x 26, origin bottom left. The outline is the union of the lobes (stroked shapes under filled ones)."""
+    lobes = ((13, 16, 7, 3.2, 1), (27, 12, 9.5, 4.2, -1), (40, 16, 7, 3.2, 1))
+    shapes = "".join("<circle cx='%s' cy='%s' r='%s'/>" % (x, y, r) for x, y, r, _, _ in lobes) + "<rect x='6' y='13' width='41' height='10.5' rx='4'/>"
+    under = "<g fill='%s' stroke='%s' stroke-width='%s'>%s</g>" % (col, col, sw * 2, shapes)
+    over = "<g fill='%s'>%s</g>" % (bg, shapes)
+    st = "fill='none' stroke='%s' stroke-width='%s' stroke-linecap='round'" % (col, sw)
+    curls = ""
+    for x, y, r, k, d in lobes:
+        p = _cn_spiral(x, y, k)
+        curls += "<path d='%s' %s transform='%s'/>" % (p, st, "" if d > 0 else "translate(%s 0) scale(-1 1)" % (2 * x))
+    tail = "<path d='M47 23.5 q7 0 8 -6 a3 3 0 0 0 -5 -1.5' %s/>" % st
+    return under + over + curls + tail
+
+
 def _cn_tiles():
-    """Blue-and-white porcelain: a cloud scroll in a square, one 60 x 60 repeat."""
+    """Blue-and-white porcelain: an auspicious cloud in a square with fret corners, one 60 x 60 repeat."""
+    c = "#2a4a8a"
+    corner = "<path d='M6 14 V6 H14 M10 10 h0' fill='none' stroke='%s' stroke-width='2'/>" % c
+    corners = "".join("<g transform='rotate(%d 30 30)'>%s</g>" % (r, corner) for r in (0, 90, 180, 270))
     return (W + " width='60' height='60' viewBox='0 0 60 60'>"
             "<rect width='60' height='60' fill='#f6f8fc'/>"
-            "<rect x='3' y='3' width='54' height='54' fill='none' stroke='#2a4a8a' stroke-width='2'/>"
-            "<path d='M14 38 q0 -10 9 -10 q2 -8 10 -6 q8 -4 12 4 q6 2 4 10 Z' fill='none' stroke='#2a4a8a' stroke-width='2'/>"
-            "<path d='M22 38 q0 -5 5 -5 M34 30 q4 0 4 4' fill='none' stroke='#2a4a8a' stroke-width='1.6'/>"
-            "<circle cx='9' cy='9' r='2' fill='#2a4a8a'/><circle cx='51' cy='9' r='2' fill='#2a4a8a'/>"
-            "<circle cx='9' cy='51' r='2' fill='#2a4a8a'/><circle cx='51' cy='51' r='2' fill='#2a4a8a'/></svg>")
+            "<rect x='2.5' y='2.5' width='55' height='55' fill='none' stroke='" + c + "' stroke-width='1.5'/>"
+            + corners + "<g transform='translate(7.5 19) scale(.8)'>" + _cn_cloud(c, "#f6f8fc", 1.8) + "</g></svg>")
 
 
 def _cn_wall():
-    cloud = ("<path d='M0 0 q0 -14 14 -14 q4 -12 18 -8 q14 -6 20 6 q10 2 8 16 Z M10 0 q0 -7 7 -7 M30 -12 q7 0 7 7' "
-             "fill='none' stroke='#c8282a' stroke-width='2' opacity='.07'/>")
-    marks = "".join("<g transform='translate(%d %d)'>%s</g>" % (x, y, cloud) for x, y in ((40, 70), (250, 40), (140, 210), (320, 260), (60, 360), (260, 390)))
+    cloud = _cn_cloud("#c8282a", "#f8f3ea")
+    marks = "".join("<g transform='translate(%d %d) scale(1.3)' opacity='.06'>%s</g>" % (x, y, cloud)
+                    for x, y in ((40, 50), (250, 20), (140, 190), (320, 240), (60, 340), (260, 370)))
     return (W + " width='420' height='420'>"
             "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='2' seed='22'/>"
             "<feColorMatrix values='0 0 0 0 .82  0 0 0 0 .74  0 0 0 0 .62  0 0 0 .7 -.35'/></filter>"
