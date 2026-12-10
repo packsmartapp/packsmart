@@ -22,14 +22,13 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (197)
+## Later (198)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **1 Feb 2027**, Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78) (docs/research/cherry-blossom-sources.md). Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs.
 - **13 Feb 2027**, Snow Festival tour rows end after 12 Feb 2027 (Sapporo Station guide and Pocket Guide (w124)). Re-run w124 so it removes them.
 - **14 Feb 2027**, Dated facts on /blog/thailand-7-day-itinerary-mid-range (/blog/thailand-7-day-itinerary-mid-range). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
-- **14 Feb 2027**, Dated facts on /blog/thailand-travel-packing-guide-from-india (/blog/thailand-travel-packing-guide-from-india). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
 - **15 Feb 2027**, Spring 2027 cherry blossom boats and the Japan Mint's Torinuke: 2027 dates and booking (Okazaki canal boat, Chidorigafuchi boats, Tokyo Cruise, Osaka's Okawa cruises, the Mint) (docs/research/cherry-blossom-sources.md ("Cherry blossom boats and river cruises", "Where can I see cherry blossoms in Osaka?")). Read each operator's own page; replace the 2026 lines with 2027 ones; re-run w74 and node tools/packy_eval.mjs.
 - **15 Feb 2027**, Dated facts on /blog/narita-airport-guide (/blog/narita-airport-guide). Oldest 'checked' date 16 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
 - **15 Feb 2027**, Dated facts on /narita-pocket (/narita-pocket). Oldest 'checked' date 16 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
@@ -207,6 +206,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/singapore-entry-notes.md (docs/research/singapore-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/srilanka-entry-notes.md (docs/research/srilanka-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/thailand-entry-notes.md (docs/research/thailand-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/uae-entry-notes.md (docs/research/uae-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/uk-rail-sources.md (docs/research/uk-rail-sources.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Dated facts on /blog/baku-travel-packing-guide (/blog/baku-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
@@ -215,6 +215,7 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/nepal-travel-packing-guide (/blog/nepal-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide (/blog/singapore-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/sri-lanka-travel-packing-guide (/blog/sri-lanka-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/thailand-travel-packing-guide (/blog/thailand-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.

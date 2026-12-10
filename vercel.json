@@ -215,6 +215,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/thailand-travel-packing-guide-from-india",
+      "destination": "/blog/thailand-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/thailand-travel-packing-guide-from-india.html",
+      "destination": "/blog/thailand-travel-packing-guide",
+      "permanent": true
+    },
+    {
       "source": "/blog/nepal-travel-packing-guide-from-india",
       "destination": "/blog/nepal-travel-packing-guide",
       "permanent": true

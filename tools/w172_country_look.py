@@ -405,16 +405,16 @@ COUNTRIES = {
         "cities": None,
         "hero_pad": 200,
     },
-    # the Thailand guide for travellers from India (9 Dec 2026, owner: "check this too"), in the itinerary's Thailand look
-    "thailand-travel-packing-guide-from-india": {
+    # the Thailand guide (9 Dec 2026, owner: "check this too"), in the itinerary's Thailand look; made global 10 Dec 2026 (D83)
+    "thailand-travel-packing-guide": {
         "code": "th", "name": "Thailand", "region": "Asia",
         "places": "Bangkok · Phuket · Krabi · Chiang Mai · Koh Samui",
         "scene": "thai-temple", "tile": THAI_TILE,
         "c1": "a3242c", "c1dark": "6e1820", "c2": "d4a017", "c3": "1f7a6a", "tint": "fbf0ec",
         "hero": ("1d1838", "3a2a5e", "8a4a7a"),
         "quick": [
-            ("&#128706;", "Indian passports", "Visa-free for tourism, up to 30 days since 15 September 2026", "visa",
-             "since 15 September 2026 the visa-free stay is up to 30 days"),
+            ("&#128706;", "Visa-free", "Many passports, including the UK and India: up to 30 days for tourism", "visa",
+             "enter thailand without a visa for up to 30 days"),
             ("&#128241;", "Arrival card", "File the free Digital Arrival Card online within 3 days before you land", "visa",
              "Submit it online within 3 days before you land"),
             ("&#128095;", "Temples", "Shoes off before temples and homes; slip-ons help", "etiquette",

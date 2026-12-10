@@ -52,7 +52,7 @@ DEST = {
     "sri-lanka-travel-packing-guide": "Sri Lanka",
     "switzerland-travel-packing-guide": "Switzerland",
     "thailand-7-day-itinerary-mid-range": "Thailand",
-    "thailand-travel-packing-guide-from-india": "Thailand",
+    "thailand-travel-packing-guide": "Thailand",
     "uk-travel-packing-guide": "United Kingdom",
     "usa-travel-packing-guide": "USA",
     "vietnam-10-day-itinerary-mid-range": "Vietnam",
