@@ -110,7 +110,7 @@ ONEOFFS = [
  ("thailand-travel-packing-guide.html", "<li><strong>Klook</strong> / GetYourGuide &mdash; Book day trips, island hopping, and activities at discounted rates</li>", "<li><strong>Tour booking apps</strong> &mdash; Book day trips, island hopping and activities ahead</li>"),
  ("thailand-travel-packing-guide.html", "install an eSIM through Airalo before you fly", "install an eSIM before you fly"),
  ("thailand-travel-packing-guide.html", "tours on <a href=\"https://klook.tpx.li/PFWXpnlR\" target=\"_blank\" rel=\"nofollow noopener sponsored\">Klook</a></td></tr>", "tours <a href=\"https://klook.tpx.li/PFWXpnlR\" target=\"_blank\" rel=\"nofollow noopener sponsored\">online</a> (partner link)</td></tr>"),
- ("uk-travel-packing-guide.html", "(an Airalo eSIM works well / $9-15)", "(an eSIM, $9-15)"),
+ # uk-travel-packing-guide.html: the "(an eSIM, $9-15)" one-off went with the budget rewrite (10 Dec 2026, B151).
  ("uk-travel-packing-guide.html", "<li><strong>Airalo:</strong> eSIM for data and calls", "<li><strong>eSIM:</strong> Data and calls"),
  ("uk-travel-packing-guide.html", "<li><strong>Trip.com or Skyscanner:</strong>", "<li><strong>Skyscanner:</strong>"),
  ("usa-travel-packing-guide.html", ">GetYourGuide offers Grand Canyon tours →</a>", ">Grand Canyon tours (partner link) →</a>"),

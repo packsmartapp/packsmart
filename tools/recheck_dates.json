@@ -248,6 +248,12 @@
       "what": "Costa Rica: driving on a foreign licence (Tourism Board says three months, UK and Canada say up to 180 days), the minors' exit permit for foreign children, and SINAC's park ticket rules (Manuel Antonio's closing day and cap)",
       "where": "/blog/costa-rica-packing-list (Driving and National parks lines), docs/research/costa-rica-entry-notes.md",
       "how": "Read the traffic law (Ley 9078) in SINALEVI, PANI's and Migración's minors pages and SINAC's park pages; replace the 'sources differ' line if the law states it."
+    },
+    {
+      "due": "2027-03-10",
+      "what": "UK: the ETA rules (who needs one, decision time) and the Standard Visitor visa (apply window, stay, what visitors cannot do), read on GOV.UK on 10 Dec 2026; fees and processing times are named to GOV.UK, not stated",
+      "where": "/blog/uk-travel-packing-guide (Visa Requirements section, FAQ and its JSON-LD, w172 ETA chip)",
+      "how": "Read gov.uk/eta, gov.uk/standard-visitor and gov.uk/uk-border-control again (the content API works from the sandbox); update the section and the FAQ."
     }
   ]
 }
