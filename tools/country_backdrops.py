@@ -1863,3 +1863,103 @@ def _sg_phone():
 
 BACKDROPS.update({"sg": _singapore})
 PHONES.update({"sg": _sg_phone})
+
+
+def _ae_lantern(x, y, i, sway=True, s=1.0):
+    """A brass lantern (fanoos) on a short chain: a domed cap, a pierced body with a warm glow, a finial below."""
+    c = ("#c9963a", "#b8862e", "#d6a64a")[i % 3]
+    g = "<path d='M0 0 V10' stroke='#7a6a4a' stroke-width='1.2'/>"
+    g += "<g transform='translate(0 10)'>"
+    g += "<path d='M-6 4 Q0 -4 6 4Z' fill='%s'/><circle cx='0' cy='-1' r='1.6' fill='%s'/>" % (c, c)
+    g += "<path d='M-8 4 H8 L10 22 L0 30 L-10 22Z' fill='#ffcf7a' opacity='.9'/>"
+    g += "<path d='M-8 4 H8 L10 22 L0 30 L-10 22Z' fill='none' stroke='%s' stroke-width='2'/>" % c
+    g += "<path d='M0 4 V30 M-9 13 H9' stroke='%s' stroke-width='1.2'/>" % c
+    g += "<circle cx='-4.5' cy='9' r='1.2' fill='%s'/><circle cx='4.5' cy='9' r='1.2' fill='%s'/>" % (c, c)
+    g += "<path d='M0 30 V36' stroke='%s' stroke-width='1.6'/><circle cx='0' cy='37' r='1.6' fill='%s'/></g>" % (c, c)
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _ae_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#8a6a3a")]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_ae_lantern(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _ae_palm():
+    """A date palm frond reaching in and down, with hanging date clusters (viewBox 260 x 520)."""
+    out = ["<path d='M0 20 C90 40 150 120 160 230 C168 320 150 420 130 510' fill='none' stroke='#7a5a2a' stroke-width='5' stroke-linecap='round'/>"]
+    for k in range(26):
+        t = k / 25.0
+        x = 8 + t * 150 - (t ** 2) * 10
+        y = 22 + t * 480
+        ln = 70 - abs(t - .35) * 60
+        for side in (-1, 1):
+            out.append("<path d='M%.1f %.1f q%.1f %.1f %.1f %.1f' stroke='%s' stroke-width='3' fill='none' stroke-linecap='round'/>"
+                       % (x, y, side * ln * .5, -ln * .1, side * ln, ln * .45, ("#3f6a32", "#4f7a3a")[k % 2]))
+    for cx, cy in ((70, 120), (120, 260)):
+        out.append("<path d='M%d %d q-4 20 0 40' stroke='#a8742a' stroke-width='2' fill='none'/>" % (cx, cy))
+        out.append("".join("<ellipse cx='%d' cy='%d' rx='3.6' ry='5' fill='%s'/>" % (cx + dx, cy + dy, ("#a8541e", "#c0682a", "#8a3e16")[(dx + dy) % 3])
+                           for dx in (-8, -3, 2, 7) for dy in range(12, 48, 8) if abs(dx) * 2 < 60 - dy))
+    return "".join(out)
+
+
+def _ae_tiles():
+    """A band of eight-point star tiles, one 60 x 60 repeat: turquoise stars on sand with blue crosses between."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#efe0c2'/>"
+            "<path d='M30 8 L36 24 L52 30 L36 36 L30 52 L24 36 L8 30 L24 24Z' fill='#2f8a8a'/>"
+            "<rect x='21' y='21' width='18' height='18' fill='#2f8a8a' transform='rotate(45 30 30)'/>"
+            "<circle cx='30' cy='30' r='5' fill='#efe0c2'/><circle cx='30' cy='30' r='2.4' fill='#c9963a'/>"
+            "<g fill='#1f4f7a'><path d='M0 0 h6 v6 h-6Z' transform='rotate(45 0 0)'/><path d='M60 0 h6 v6 h-6Z' transform='rotate(45 60 0)'/>"
+            "<path d='M0 60 h6 v6 h-6Z' transform='rotate(45 0 60)'/><path d='M60 60 h6 v6 h-6Z' transform='rotate(45 60 60)'/></g></svg>")
+
+
+def _ae_wall():
+    lat = "".join("<path d='M%d %d l14 14 l-14 14 l-14 -14Z' fill='none' stroke='#b8955a' stroke-width='1.1' opacity='.28'/>"
+                  % (x, y) for x in range(0, 440, 40) for y in range(-10, 440, 40))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='3' seed='37'/>"
+            "<feColorMatrix values='0 0 0 0 .84  0 0 0 0 .70  0 0 0 0 .5  0 0 0 .9 -.34'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.32'/>" + lat + "</svg>")
+
+
+def _ae_star(rot):
+    return ("<g transform='rotate(%d)'><path d='M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z' fill='#d6a64a' stroke='#a8782a' stroke-width='.5'/>"
+            "<circle r='1.4' fill='#fff3c8'/></g>" % rot)
+
+
+def _dubai():
+    css = (_frame_css("ae", "#f6ebd6", _uri(_ae_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_ae_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayAe 4.8s ease-in-out infinite}"
+           "@keyframes psSwayAe{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _ae_string(320, 56, (0.14, 0.38, 0.62, 0.86))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _ae_palm()) + v % ("r", _ae_palm())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_ae_star, 83, 9) + '</div>')
+    return css, html
+
+
+def _ae_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _ae_string(560, 28, (0.08, 0.25, 0.42, 0.58, 0.75, 0.92), s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _ae_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.85) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayAep 4.8s ease-in-out infinite}"
+            "@keyframes psSwayAep{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("ae", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"ae": _dubai})
+PHONES.update({"ae": _ae_phone})

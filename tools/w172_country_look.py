@@ -149,6 +149,13 @@ SG_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M15 24 Q22 38 29 24 Q22 28 15 24Z' fill='%23C1C}'/><circle cx='22' cy='24' r='2.6' fill='%23C2C}'/>"
            "</svg>")
 
+AE_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f6efe2'/>"
+           "<rect x='12' y='12' width='20' height='20' fill='%23C1C}' opacity='.55'/>"
+           "<rect x='12' y='12' width='20' height='20' fill='%23C1C}' opacity='.55' transform='rotate(45 22 22)'/>"
+           "<circle cx='22' cy='22' r='5' fill='%23f6efe2'/><circle cx='22' cy='22' r='2.6' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -603,6 +610,27 @@ COUNTRIES = {
         "cities": None,
         "packing": "packing-list",
         "h2_plain": True,
+    },
+    "dubai-travel-packing-guide": {
+        "code": "ae", "name": "Dubai", "region": "Middle East",
+        "places": "Downtown · Deira · Al Fahidi · Dubai Marina · the desert",
+        "scene": "dubai-creek", "tile": AE_TILE,
+        "c1": "1f6f78", "c1dark": "134a52", "c2": "c9963a", "c3": "b0743a", "tint": "f6efe2",
+        "hero": ("1f2a5a", "2a2f66", "5a3a6e"),
+        "quick": [
+            ("&#128706;", "Visa", "About 90 passports need no visa in advance; others arrange one first", "visa",
+             "about 90 countries"),
+            ("&#128216;", "Passport", "Valid for at least 6 months from the day you enter", "visa",
+             "valid for at least 6 months"),
+            ("&#128138;", "Medicines", "Controlled medicines need approval; carry prescriptions", "packing-list",
+             "controlled medicines (class a and b) cannot be freely brought in"),
+            ("&#128268;", "Plugs", "Type G, the UK-style three-pin plug", "packing-list",
+             "type g plugs"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+        "hero_pad": 200,
     },
 }
 

@@ -32,7 +32,7 @@ DEST = {
     "canada-travel-packing-guide": "Canada",
     "china-travel-packing-guide": "China",
     "costa-rica-packing-list": "Costa Rica",
-    "dubai-travel-packing-guide-from-india": "Dubai",
+    "dubai-travel-packing-guide": "Dubai",
     "europe-travel-packing-list": "Europe",
     "greece-travel-packing-guide": "Greece",
     "italy-7-day-itinerary-mid-range": "Italy",
