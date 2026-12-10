@@ -53,7 +53,11 @@ CSS = ('<style id="ps-social-css">.ps-social{display:flex;align-items:center;gap
        '.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;'
        'border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}'
        '.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}'
-       '.ps-social.ps-social-c{justify-content:center}</style>')
+       '.ps-social.ps-social-c{justify-content:center}'
+       # phones (owner, 10 Dec 2026: the icons wrapped onto three lines): the brand column takes the footer's full width
+       # and the label sits on its own line, so the five icons stay on one row
+       '@media(max-width:600px){.footer-inner>.footer-brand-col{grid-column:1/-1}'
+       '.footer-brand-col .ps-social .ps-social-l{flex-basis:100%}}</style>')
 SITE_JS = ('<script>(function(){var r=document.currentScript.parentNode;r.addEventListener("click",function(e){'
            'var a=e.target.closest("a[data-social]");if(a&&typeof gtag==="function"){gtag("event","social_click",'
            '{network:a.getAttribute("data-social"),page:location.pathname});}});})();</script>')
