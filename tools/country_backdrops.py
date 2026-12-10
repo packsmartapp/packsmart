@@ -2877,19 +2877,14 @@ def _cn_cloud(col, bg, sw=1.6):
 
 
 def _cn_tiles():
-    """Blue-and-white porcelain rim: hanging cloud-collar lappets with ruyi tips between blue rules, one 40 x 56 repeat
-    (owner, 10 Dec 2026: the boxed cloud tiles looked like stickers)."""
-    b, g = "#2a4a8a", "#f6f8fc"
-    lap = "M3 9 H37 V18 C37 27 30 26 28.5 33 C27.5 39 23 41 20 48 C17 41 12.5 39 11.5 33 C10 26 3 27 3 18 Z"
-    inner = "M7 13 H33 V18 C33 24 27 24 25.5 31 C24.8 35 22 37 20 42 C18 37 15.2 35 14.5 31 C13 24 7 24 7 18 Z"
-    curl = "<path d='%s' fill='none' stroke='%s' stroke-width='1.4' stroke-linecap='round'%%s/>" % (_cn_spiral(14, 21, 2.2), g)
+    """Red lacquer with a gold key fret (hui wen) between gold rules, one 40 x 56 repeat (owner, 10 Dec 2026: the boxed
+    cloud tiles looked like stickers; of the bands offered, B)."""
+    r, g = "#b3242a", "#d8a83a"
     return (W + " width='40' height='56' viewBox='0 0 40 56'>"
-            "<rect width='40' height='56' fill='" + g + "'/>"
-            "<rect y='1' width='40' height='2.5' fill='" + b + "'/><rect y='5.5' width='40' height='1' fill='" + b + "'/>"
-            "<path d='" + lap + "' fill='" + b + "'/>"
-            "<path d='" + inner + "' fill='none' stroke='" + g + "' stroke-width='1.4'/>"
-            + curl % "" + curl % " transform='translate(40 0) scale(-1 1)'" +
-            "<rect y='52' width='40' height='1' fill='" + b + "'/><rect y='54.5' width='40' height='1.5' fill='" + b + "'/></svg>")
+            "<rect width='40' height='56' fill='" + r + "'/>"
+            "<rect y='4' width='40' height='2' fill='" + g + "'/><rect y='50' width='40' height='2' fill='" + g + "'/>"
+            "<path d='M2 44 V14 H32 V38 H10 V22 H24 V30 H17' fill='none' stroke='" + g + "' stroke-width='3' stroke-linecap='square'/>"
+            "<path d='M36 14 V44' stroke='" + g + "' stroke-width='3'/></svg>")
 
 
 def _cn_wall():
