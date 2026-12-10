@@ -25,7 +25,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (245)
+## Later (246)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -55,7 +55,7 @@ Nothing.
 - **23 Feb 2027**, Dated facts on /blog/international-travel-checklist (/blog/international-travel-checklist). Oldest 'checked' date 24 Nov 2026 (17 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/japan-itinerary-10-14-days (/blog/japan-itinerary-10-14-days). Oldest 'checked' date 24 Nov 2026 (22 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide (/blog/japan-travel-packing-guide). Oldest 'checked' date 24 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
-- **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide-from-india (/blog/japan-travel-packing-guide-from-india). Oldest 'checked' date 24 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
+- **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide-from-india (/blog/japan-travel-packing-guide-from-india). Oldest 'checked' date 24 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/new-chitose-airport-guide (/blog/new-chitose-airport-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/sapporo-station-guide (/blog/sapporo-station-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/winter-travel-packing-list (/blog/winter-travel-packing-list). Oldest 'checked' date 24 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
@@ -112,6 +112,7 @@ Nothing.
 - **2 Mar 2027**, Dated facts on /blog/kumamoto (/blog/kumamoto). Oldest 'checked' date 1 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **2 Mar 2027**, Dated facts on /blog/shirakawa-go (/blog/shirakawa-go). Oldest 'checked' date 1 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **2 Mar 2027**, Dated facts on /blog/takayama-station-guide (/blog/takayama-station-guide). Oldest 'checked' date 1 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **3 Mar 2027**, Japan from-India guide: JR Pass 7-day 50,000 and 14-day 80,000 yen in the budget section and the cost FAQ (JAPAN RAIL PASS official site, checked 3 December 2026) (/blog/japan-travel-packing-guide-from-india). Re-read japanrailpass.net's price page; update docs/research/japan-prices-sources.md and the page's budget list and both FAQ copies
 - **3 Mar 2027**, Re-read the official sources in docs/research/etiquette-sources.md (docs/research/etiquette-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/fuji-sources.md (docs/research/fuji-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/fukui-sources.md (docs/research/fukui-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
