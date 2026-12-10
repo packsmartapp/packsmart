@@ -260,6 +260,12 @@
       "what": "Germany: ETIAS launch and fee (fee named to europa.eu/etias, not stated), the Schengen visa-free rules and UK customs lines, read on GOV.UK's Germany entry advice on 10 Dec 2026 (the EU's own ETIAS pages did not load in the sandbox)",
       "where": "/blog/germany-travel-packing-guide (Visa Requirements section, FAQ and its JSON-LD, w172 visa chip)",
       "how": "Read GOV.UK's Germany entry requirements again and try travel-europe.europa.eu/etias; update the ETIAS lines and the FAQ."
+    },
+    {
+      "due": "2027-03-10",
+      "what": "Portugal: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, UK customs and driving-permit lines, read on GOV.UK's Portugal travel advice on 10 Dec 2026",
+      "where": "/blog/portugal-travel-packing-guide (Visa Requirements section, FAQ and its JSON-LD, w172 visa chip)",
+      "how": "Read GOV.UK's Portugal entry requirements and driving pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ."
     }
   ]
 }
