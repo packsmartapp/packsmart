@@ -213,6 +213,16 @@
       "source": "/blog/baku-azerbaijan-from-india.html",
       "destination": "/blog/baku-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/blog/nepal-travel-packing-guide-from-india",
+      "destination": "/blog/nepal-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/nepal-travel-packing-guide-from-india.html",
+      "destination": "/blog/nepal-travel-packing-guide",
+      "permanent": true
     }
   ],
   "headers": [

@@ -2178,3 +2178,110 @@ def _az_phone():
 
 BACKDROPS.update({"az": _baku})
 PHONES.update({"az": _az_phone})
+
+
+# Nepal (w172, 10 Dec 2026, D83): a warm brick-and-plaster wall with faint lattice marks, prayer flags swaying on a line
+# across the top, a rhododendron branch down each side, a band of carved Newari window lattice at the foot and
+# rhododendron petals drifting.
+_NP_COLS = ("#2f6fd0", "#f7f4ec", "#d8343a", "#2fa04a", "#f2c23a")
+
+
+def _np_flag(x, y, i, sway=True, s=1.0):
+    """One prayer flag hanging from the line: a small cloth square in the five colours, with a faint printed block."""
+    c = _NP_COLS[i % 5]
+    g = "<path d='M-9 0 H9 V20 Q4 22 0 20 Q-4 22 -9 20Z' fill='%s' stroke='#bdb39a' stroke-width='.6'/>" % c
+    g += "<rect x='-5' y='5' width='10' height='9' fill='none' stroke='%s' stroke-width='.9' opacity='.45'/>" % ("#1d2a4a" if i % 5 != 0 else "#e8eefc")
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .7, body)
+
+
+def _np_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.04):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_np_flag(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _np_rhodo(x, y, s=1.0):
+    """A rhododendron truss: a round cluster of red flowers."""
+    out = []
+    for k in range(7):
+        a = k * 2 * math.pi / 7
+        fx, fy = x + 9 * s * math.cos(a), y + 9 * s * math.sin(a)
+        out.append("<circle cx='%.1f' cy='%.1f' r='%.1f' fill='%s'/>" % (fx, fy, 7 * s, ("#c8202e", "#e0404a")[k % 2]))
+    out.append("<circle cx='%.1f' cy='%.1f' r='%.1f' fill='#d8303c'/>" % (x, y, 7 * s))
+    out.append("".join("<circle cx='%.1f' cy='%.1f' r='1.2' fill='#f2c23a'/>" % (x + 4 * s * math.cos(a), y + 4 * s * math.sin(a)) for a in (0, 2.1, 4.2)))
+    return "".join(out)
+
+
+def _np_branch():
+    """A rhododendron branch reaching in and down: long leathery leaves in whorls and red flower clusters (260 x 520)."""
+    out = ["<path d='M0 16 C80 40 140 120 150 230 C158 330 140 420 118 512' fill='none' stroke='#5a3a2a' stroke-width='5' stroke-linecap='round'/>"]
+    for k in range(6):
+        t = (k + .5) / 6.0
+        x = 6 + t * 144 - (t ** 2) * 14
+        y = 20 + t * 480
+        for ang in (20, 60, 120, 160, 200):
+            out.append("<g transform='translate(%.1f %.1f) rotate(%d)'>"
+                       "<path d='M0 0 C12 -8 40 -8 54 0 C40 8 12 8 0 0Z' fill='%s'/>"
+                       "<path d='M2 0 H50' stroke='#a8c890' stroke-width='1' opacity='.6'/></g>" % (x, y, ang, ("#2f5a2a", "#3f6a32")[ang % 2]))
+        out.append(_np_rhodo(x + 4, y - 4, 1.15))
+    return "".join(out)
+
+
+def _np_tiles():
+    """A band of carved Newari window lattice, one 60 x 60 repeat: dark wood with a diagonal lattice and a peacock-eye centre."""
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#5a2e1e'/>"
+            "<rect x='3' y='3' width='54' height='54' fill='#3a1c12'/>"
+            "<path d='M3 3 L57 57 M57 3 L3 57 M30 3 L57 30 L30 57 L3 30Z' stroke='#b0703a' stroke-width='3' fill='none'/>"
+            "<circle cx='30' cy='30' r='6' fill='#c8862e'/><circle cx='30' cy='30' r='2.6' fill='#2f6fd0'/></svg>")
+
+
+def _np_wall():
+    marks = "".join("<g transform='translate(%d %d)'><path d='M0 -8 L8 0 L0 8 L-8 0Z M-8 0 H8 M0 -8 V8' fill='none' stroke='#b07a52' stroke-width='1' opacity='.22'/></g>"
+                    % (x + (35 if (y // 70) % 2 else 0), y) for x in range(20, 440, 70) for y in range(20, 440, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='47'/>"
+            "<feColorMatrix values='0 0 0 0 .80  0 0 0 0 .62  0 0 0 0 .48  0 0 0 .9 -.36'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + marks + "</svg>")
+
+
+def _np_petal(rot):
+    return "<g transform='rotate(%d)'><path d='M0 -7 C6 -4 6 4 0 7 C-6 4 -6 -4 0 -7Z' fill='#d8303c' opacity='.85'/></g>" % rot
+
+
+def _nepal():
+    css = (_frame_css("np", "#f3e6d6", _uri(_np_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_np_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayNp 3.8s ease-in-out infinite}"
+           "@keyframes psSwayNp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _np_string(320, 56, 12)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _np_branch()) + v % ("r", _np_branch())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_np_petal, 101, 9) + '</div>')
+    return css, html
+
+
+def _np_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _np_string(560, 28, 20, s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _np_string(200, 16, 5, sway=False, s=.9, pad=.2) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayNpp 3.8s ease-in-out infinite}"
+            "@keyframes psSwayNpp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}")
+    return _phone_css("np", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"np": _nepal})
+PHONES.update({"np": _np_phone})

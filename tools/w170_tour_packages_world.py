@@ -57,7 +57,7 @@ PAGES = [
     ("new-zealand-travel-packing-guide", "nz", "d/new-zealand", "New Zealand", "budget"),
     ("china-travel-packing-guide", "china", "d/china", "China", "budget"),
     ("south-korea-travel-packing-guide", "korea", "d/south-korea", "South Korea", "budget"),
-    ("nepal-travel-packing-guide-from-india", "nepal-india", "d/nepal", "Nepal", "budget"),
+    ("nepal-travel-packing-guide", "nepal-india", "d/nepal", "Nepal", "budget"),
     ("sri-lanka-travel-packing-guide", "srilanka-india", "d/sri-lanka", "Sri Lanka", "budget"),
     ("thailand-travel-packing-guide-from-india", "thailand-india", "d/thailand", "Thailand", "budget"),
     ("vietnam-travel-packing-guide-from-india", "vietnam-india", "d/vietnam", "Vietnam", "budget"),

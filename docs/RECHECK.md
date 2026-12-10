@@ -22,7 +22,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (195)
+## Later (197)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -203,6 +203,7 @@ Nothing.
 - **10 Mar 2027**, Dated facts on /blog/uk-travel-packing-guide (/blog/uk-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Re-read the official sources in docs/research/azerbaijan-entry-notes.md (docs/research/azerbaijan-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/maldives-entry-notes.md (docs/research/maldives-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/nepal-entry-notes.md (docs/research/nepal-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/singapore-entry-notes.md (docs/research/singapore-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/southeast-asia-entry-notes.md (docs/research/southeast-asia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/srilanka-entry-notes.md (docs/research/srilanka-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -211,6 +212,7 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/baku-travel-packing-guide (/blog/baku-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/dubai-travel-packing-guide (/blog/dubai-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/maldives-travel-packing-guide (/blog/maldives-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/nepal-travel-packing-guide (/blog/nepal-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/singapore-travel-packing-guide (/blog/singapore-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/sri-lanka-travel-packing-guide (/blog/sri-lanka-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.

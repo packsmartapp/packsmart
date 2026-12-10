@@ -41,7 +41,7 @@ DEST = {
     "maldives-travel-packing-guide": "Maldives",
     "mexico-7-day-itinerary-mid-range": "Mexico",
     "mexico-travel-packing-guide": "Mexico",
-    "nepal-travel-packing-guide-from-india": "Nepal",
+    "nepal-travel-packing-guide": "Nepal",
     "new-zealand-travel-packing-guide": "New Zealand",
     "portugal-travel-packing-guide": "Portugal",
     "schengen-visa-guide-for-indians": "Europe",

@@ -170,6 +170,14 @@ AZ_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='19' cy='26' r='3' fill='%23C2C}'/>"
            "</svg>")
 
+NP_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f3e6d6'/>"
+           "<path d='M8 30 Q22 12 36 30Z' fill='%23C1C}' opacity='.55'/>"
+           "<rect x='18' y='10' width='8' height='8' fill='%23C2C}'/>"
+           "<path d='M22 4 V10' stroke='%23C2C}' stroke-width='2'/>"
+           "<path d='M6 34 H38' stroke='%23C1C}' stroke-width='2.4' stroke-linecap='round'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -685,6 +693,27 @@ COUNTRIES = {
         ],
         "cities": None,
         "packing": "what-to-pack",
+        "h2_plain": True,
+        "hero_pad": 200,
+    },
+    "nepal-travel-packing-guide": {
+        "code": "np", "name": "Nepal", "region": "Asia",
+        "places": "Kathmandu · Pokhara · Chitwan · Lumbini · Everest · Annapurna",
+        "scene": "np-stupa", "tile": NP_TILE,
+        "c1": "b02a32", "c1dark": "741a20", "c2": "2f6fd0", "c3": "2f6a3a", "tint": "f3e6d6",
+        "hero": ("1f2a52", "2a3a6a", "c8805a"),
+        "quick": [
+            ("&#128706;", "Visa", "On arrival for most; 15, 30 or 90 days, multiple entry", "visa",
+             "15, 30 or 90 days, all multiple entry"),
+            ("&#127470;&#127475;", "From India", "No visa; carry a passport or voter card", "from-india",
+             "indian nationals do not need a visa"),
+            ("&#127956;&#65039;", "Trekking", "A licensed guide and TIMS card on most routes", "trekking",
+             "must be accompanied by a licensed trekking guide"),
+            ("&#9728;&#65039;", "Best time", "Spring and autumn; clearest skies in Oct and Nov", "weather",
+             "spring and autumn are the best seasons for trekking"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
         "h2_plain": True,
         "hero_pad": 200,
     },

@@ -96,7 +96,9 @@ no people and no lettering, kind "dubai-creek"). The Sri Lanka guide (10 Dec 202
 Sigiriya's flat-topped rock above the jungle, a blue train on a nine-arched bridge, tea bushes in rows and a white
 stupa with coconut palms, drawn, no people and no lettering, kind "lk-sigiriya"). The Baku guide (10 Dec 2026, D83) has the
 Caspian at dusk: three flame-shaped towers lit on the hill, the Old City walls and the round Maiden Tower, a white wave of a
-building and the seafront boulevard with lamps, drawn, no people and no lettering, kind "baku-flames").
+building and the seafront boulevard with lamps, drawn, no people and no lettering, kind "baku-flames"). The Nepal guide (10 Dec 2026, D83) has Kathmandu at dawn:
+snow peaks, the white dome of a great stupa with painted eyes and prayer flags, a tiered pagoda temple and brick houses, drawn,
+no people and no lettering, kind "np-stupa").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -3124,10 +3126,78 @@ def _baku_flames():
     return out + hills + city + flames + wave + sea + wall + maiden + street + lamps
 
 
+def _np_stupa():
+    # Nepal guide (w172, 10 Dec 2026, D83): Kathmandu at dawn. Snow peaks catching the first light behind the valley, the white
+    # dome of a great stupa with its gilded tower, painted eyes and strings of prayer flags, a tiered pagoda temple beside it,
+    # and brick houses along the street. Drawn, not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1956)
+    out = _sky("psNp", "#2a3a6a", "#6a6a9a", "#f2a86a", "#ffe2b0", 170, 98)
+    peaks = ('<path d="M-600 100 L-420 40 L-330 70 L-200 10 L-90 60 L40 -6 L140 50 L250 4 L330 38 L430 -30 L520 30 L610 -10 L700 44 '
+             'L820 -4 L930 52 L1060 8 L1180 60 L1320 20 L1500 70 L1800 100Z" fill="#c8cde6"/>')
+    snow = ""
+    for x, y in ((-200, 10), (40, -6), (250, 4), (430, -30), (610, -10), (820, -4), (1060, 8), (1320, 20)):
+        snow += '<path d="M%d %d L%d %d L%d %d L%d %d L%d %d Z" fill="#fff4e4"/>' % (x - 30, y + 26, x, y, x + 30, y + 26, x + 12, y + 20, x - 8, y + 30)
+    snow += '<path d="M430 -30 L470 30 L455 26 Z" fill="#ffd8a8" opacity=".7"/>'
+    hills = ('<path d="M-600 116 Q-400 80 -200 96 Q0 72 200 92 Q420 70 640 90 Q860 74 1080 94 Q1300 80 1800 104 V120 H-600Z" fill="#5a6a5a"/>'
+             '<path d="M-600 120 Q-300 100 0 112 Q300 98 600 110 Q900 98 1200 112 Q1500 102 1800 116 V126 H-600Z" fill="#46564a"/>')
+    # brick houses
+    houses = ""
+    for x, w, h in ((-560, 60, 50), (-490, 50, 62), (-430, 70, 44), (-350, 56, 58), (-280, 64, 48), (-200, 50, 60), (-140, 70, 46),
+                    (-60, 56, 56), (10, 60, 48), (80, 50, 62), (140, 64, 44), (210, 26, 52),
+                    (790, 30, 54), (830, 60, 46), (900, 54, 60), (964, 66, 48), (1040, 56, 58), (1106, 60, 44), (1176, 70, 56), (1256, 56, 48), (1320, 64, 60), (1394, 60, 46)):
+        top = 188 - h
+        houses += '<rect x="%d" y="%d" width="%d" height="%d" fill="#9a4a32"/>' % (x, top, w, h)
+        houses += '<path d="M%d %d L%d %d L%d %d L%d %d Z" fill="#6a2e22"/>' % (x - 4, top, x + w + 4, top, x + w - 2, top - 6, x + 2, top - 6)
+        houses += "".join('<rect x="%d" y="%d" width="9" height="11" fill="#3a1e18"/><rect x="%d" y="%d" width="9" height="2" fill="#7a5030"/>' % (xx, yy, xx, yy - 3)
+                          for xx in range(x + 7, x + w - 9, 18) for yy in range(top + 10, 176, 20))
+    # stupa, centred near x 470
+    cx = 470
+    stupa = '<path d="M%d 188 V170 H%d V188Z" fill="#e8e2d4"/>' % (cx - 160, cx + 160)
+    stupa += '<path d="M%d 170 V156 H%d V170Z" fill="#f2ece0"/>' % (cx - 130, cx + 130)
+    stupa += '<path d="M%d 156 Q%d 70 %d 72 Q%d 70 %d 156Z" fill="#fbf8f2"/>' % (cx - 104, cx - 100, cx, cx + 100, cx + 104)
+    stupa += '<path d="M%d 150 Q%d 96 %d 92" stroke="#e8e0cc" stroke-width="3" fill="none"/>' % (cx + 70, cx + 62, cx + 40)
+    stupa += '<rect x="%d" y="54" width="60" height="22" fill="#e7b43a"/>' % (cx - 30)
+    # painted eyes and the nose sign
+    stupa += ('<path d="M%d 64 q8 -6 16 0 q-8 5 -16 0Z M%d 64 q8 -6 16 0 q-8 5 -16 0Z" fill="#fff" stroke="#1d1a2a" stroke-width="1.4"/>'
+              '<circle cx="%d" cy="63.6" r="2.4" fill="#1d1a2a"/><circle cx="%d" cy="63.6" r="2.4" fill="#1d1a2a"/>'
+              '<path d="M%d 58 q6 -4 12 0 M%d 58 q6 -4 12 0" stroke="#1d1a2a" stroke-width="1.4" fill="none"/>'
+              '<path d="M%d 66 q3 2 0 5 q-2 2 1 3" stroke="#2a5aa8" stroke-width="1.6" fill="none"/>'
+              % (cx - 24, cx + 8, cx - 16, cx + 16, cx - 22, cx + 10, cx))
+    # stepped gilded spire
+    for k in range(9):
+        w = 22 - k * 2
+        stupa += '<rect x="%d" y="%d" width="%d" height="5" fill="%s"/>' % (cx - w, 50 - k * 4, w * 2, ("#e7b43a", "#d29a28")[k % 2])
+    stupa += '<path d="M%d 18 Q%d 4 %d 18Z" fill="#e7b43a"/><path d="M%d 10 V0" stroke="#e7b43a" stroke-width="2.5"/>' % (cx - 12, cx, cx + 12, cx)
+    # prayer flags from the spire to the ground on both sides
+    flags = ""
+    cols = ("#2f6fd0", "#ffffff", "#d8343a", "#2fa04a", "#f2c23a")
+    for x1, y1, x2, y2 in ((cx, 2, cx - 230, 176), (cx, 2, cx + 230, 176), (cx, 2, cx - 120, 160), (cx, 2, cx + 120, 160)):
+        flags += '<path d="M%d %d L%d %d" stroke="#8a7a5a" stroke-width=".8"/>' % (x1, y1, x2, y2)
+        n = 14
+        for i in range(1, n):
+            t = i / n
+            x = x1 + (x2 - x1) * t; y = y1 + (y2 - y1) * t
+            flags += '<rect x="%.1f" y="%.1f" width="7" height="9" fill="%s" transform="rotate(%d %.1f %.1f)"/>' % (x - 3.5, y, cols[i % 5], rnd.randint(-8, 8), x, y)
+    # pagoda temple on the right, x 640..760
+    pg = ""
+    px = 700
+    pg += '<rect x="%d" y="150" width="80" height="38" fill="#9a4a32"/>' % (px - 40)
+    pg += "".join('<rect x="%d" y="160" width="10" height="28" fill="#3a1e18"/>' % x for x in (px - 30, px - 5, px + 20))
+    for k, (w, y) in enumerate(((66, 150), (52, 118), (38, 88))):
+        pg += '<path d="M%d %d L%d %d L%d %d L%d %d Z" fill="#5a3020"/>' % (px - w, y, px + w, y, px + w * .55, y - 18, px - w * .55, y - 18)
+        if k < 2:
+            pg += '<rect x="%d" y="%d" width="%d" height="14" fill="#a0523a"/>' % (px - w * .5, y - 32, w)
+    pg += '<path d="M%d 70 V54" stroke="#e7b43a" stroke-width="3"/><circle cx="%d" cy="52" r="4" fill="#e7b43a"/>' % (px, px)
+    street = '<path d="M-600 188 H1800 V220 H-600Z" fill="#b48a62"/>'
+    street += "".join('<rect x="%d" y="%d" width="16" height="6" fill="#a07a52" opacity=".7"/>' % (x, y) for x in range(-596, 1800, 20) for y in (194, 206) )
+    return out + peaks + snow + hills + houses + pg + stupa + flags + street
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon, "sg-marina": _sg_marina, "dubai-creek": _dubai_creek, "lk-sigiriya": _lk_sigiriya, "baku-flames": _baku_flames, "np-stupa": _np_stupa}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')
