@@ -84,7 +84,10 @@ people, kind "mexico-pyramid"). The Europe packing list (w172, 9 Dec 2026: a hil
 viaduct with a train crossing, snowy mountains behind, and a platform with a clock, a lamp, a suitcase and a backpack,
 no people, kind "europe-rail"). The Malaysia guide (w172, 10 Dec 2026: Kuala Lumpur at dusk, two tall twin towers joined
 by a sky bridge and a slim telecom tower behind, rainforest hills, a row of Penang-style shophouses with shutters and red
-lanterns in front, palms and a hibiscus bush, no people and no lettering, kind "kl-skyline").
+lanterns in front, palms and a hibiscus bush, no people and no lettering, kind "kl-skyline"). The Maldives guide (w172, 10 Dec 2026: a
+lagoon at dusk, a row of thatched overwater villas on stilts along a curving jetty, a small island of palms and white sand,
+a dhoni boat with a white sail, the reef's turquoise ring and gentle swell, no people and no lettering, kind
+"maldives-lagoon").
 
 scene(kind) returns a <style> and the scene: a band at the bottom of the hero, under the title and the "Save to your
 phone" card (the hero gets extra bottom padding so nothing overlaps). Two layers: the landscape (hills, bay, track)
@@ -2845,10 +2848,59 @@ def _kl_skyline():
     return out + blocks + tower + twins + park + shop + street + palms + bush
 
 
+def _maldives_lagoon():
+    # Maldives guide (w172, 10 Dec 2026, D83): a lagoon at dusk. Deep sea to the horizon with a low far island, the reef's
+    # turquoise ring, a curving wooden jetty with thatched overwater villas on stilts, a palm island with white sand on the
+    # left, a dhoni with a white sail. Drawn, not a copy of any photo; no people, no lettering.
+    import random
+    rnd = random.Random(1965)
+    out = _sky("psMv", "#1d3f6e", "#3a5f8e", "#f2a06a", "#ffe0a0", 640, 86)
+    sea = ('<defs><linearGradient id="psMvSea" gradientUnits="userSpaceOnUse" x1="0" y1="104" x2="0" y2="220">'
+           '<stop offset="0" stop-color="#2a6f9a"/><stop offset=".35" stop-color="#1fa3b0"/><stop offset=".7" stop-color="#3fd0c4"/>'
+           '<stop offset="1" stop-color="#8fe8d8"/></linearGradient></defs>'
+           '<rect x="-600" y="104" width="2400" height="120" fill="url(#psMvSea)"/>'
+           '<path d="M-600 104 H1800" stroke="#ffd9a0" stroke-width="1.2" opacity=".6"/>'
+           '<path d="M560 106 Q640 103 720 106 Q640 110 560 106Z" fill="#ffe6b0" opacity=".55"/>'
+           '<path d="M980 104 Q1040 96 1100 101 Q1130 98 1160 104Z" fill="#2c5a5a" opacity=".8"/>')
+    sea += "".join('<path d="M%d %d q8 -3 16 0" stroke="#e8fbf6" stroke-width="1.1" fill="none" opacity="%.2f"/>'
+                   % (rnd.randint(-580, 1780), rnd.randint(116, 214), rnd.uniform(.25, .6)) for _ in range(70))
+    # reef ring, lighter shallows
+    sea += '<ellipse cx="80" cy="166" rx="420" ry="26" fill="#8ff0dc" opacity=".45"/><ellipse cx="80" cy="166" rx="300" ry="16" fill="#c8fbe8" opacity=".5"/>'
+    # palm island on the left
+    isl = '<ellipse cx="-20" cy="166" rx="210" ry="14" fill="#f6ecd0"/><ellipse cx="-20" cy="160" rx="170" ry="12" fill="#5a9a4a"/>'
+    isl += '<ellipse cx="-60" cy="152" rx="60" ry="14" fill="#3f7f3a"/><ellipse cx="40" cy="154" rx="50" ry="11" fill="#4a8a40"/>'
+    for x, h, lean in ((-150, 70, -10), (-110, 84, 6), (-40, 92, -4), (20, 76, 12), (70, 64, 4)):
+        tx, ty = x + lean, 160 - h
+        isl += '<path d="M%d 160 Q%d %d %d %d" stroke="#6a4f36" stroke-width="3.2" fill="none"/>' % (x, x + lean / 2 + 4, 160 - h / 2, tx, ty)
+        isl += '<g fill="#2f6a3a">%s</g>' % "".join('<path d="M%d %d q%d %d %d %d q%d %d %d %dz"/>' % (tx, ty, dx, -7, dx * 2, 9, -dx, -3, -dx * 2, -6) for dx in (-13, 13, -9, 9, -3, 4))
+        isl += '<circle cx="%d" cy="%d" r="2" fill="#8a6a2a"/><circle cx="%d" cy="%d" r="2" fill="#8a6a2a"/>' % (tx - 2, ty + 3, tx + 2, ty + 4)
+    # jetty and overwater villas
+    jet = '<path d="M250 176 Q520 150 880 140 Q1040 136 1200 140" stroke="#8a6a48" stroke-width="5" fill="none"/>'
+    jet += '<path d="M250 176 Q520 150 880 140 Q1040 136 1200 140" stroke="#c9a678" stroke-width="2" fill="none"/>'
+    vil = ""
+    for k, (x, y, sc) in enumerate(((420, 150, 1.12), (540, 142, 1.0), (650, 137, .92), (750, 134, .84), (845, 131, .78), (930, 129, .72), (1010, 128, .66), (1085, 127, .6))):
+        g = ''
+        g += "".join('<path d="M%d 14 V40" stroke="#5a4232" stroke-width="2"/>' % xx for xx in (-26, -10, 10, 26))
+        g += '<path d="M%d 40 h%d" stroke="#e8fbf6" stroke-width="1.2" opacity=".6"/>' % (-30, 60)
+        g += '<rect x="-34" y="10" width="68" height="5" fill="#9a7650"/>'
+        g += '<rect x="-26" y="-12" width="52" height="22" fill="#f4e6c8"/>'
+        g += '<rect x="-18" y="-6" width="14" height="14" fill="%s"/><rect x="4" y="-6" width="14" height="14" fill="%s"/>' % (("#ffd98f", "#ffe8b0")[k % 2], ("#ffe8b0", "#ffd98f")[k % 2])
+        g += '<path d="M-38 -10 L0 -38 L38 -10Z" fill="#b88a4a"/><path d="M-38 -10 L0 -38 L38 -10" stroke="#8a6232" stroke-width="1.4" fill="none"/>'
+        g += "".join('<path d="M%d -10 L0 -36" stroke="#9a7038" stroke-width=".8" opacity=".6"/>' % xx for xx in (-26, -14, -2, 10, 22, 34))
+        g += '<path d="M-28 45 h56" stroke="#ffe0a0" stroke-width="2" opacity=".35"/>'
+        vil += '<g transform="translate(%d %d) scale(%.2f)">%s</g>' % (x, y - 40 * sc, sc, g)
+    # dhoni with a white sail
+    dh = ('<g transform="translate(250 190)"><path d="M-60 0 Q0 14 66 -2 L74 -14 Q60 -4 -40 -6 Z" fill="#6a3a2a"/>'
+          '<path d="M-48 -4 Q0 6 58 -6" stroke="#e9c58a" stroke-width="2" fill="none"/>'
+          '<path d="M0 -6 V-70" stroke="#5a3a2a" stroke-width="2.4"/><path d="M2 -66 Q40 -40 34 -10 L2 -10Z" fill="#fbf6ea"/>'
+          '<path d="M-2 -62 Q-30 -40 -26 -12 L-2 -12Z" fill="#f0e8d6"/><path d="M-70 4 q30 6 70 4 q40 -2 80 -8" stroke="#e8fbf6" stroke-width="1.4" fill="none" opacity=".7"/></g>')
+    return out + sea + isl + jet + vil + dh
+
+
 def scene(kind):
     fg = {"shinkansen": _shinkansen, "shinkansen-night": _shinkansen_night, "tram": _tram, "torii": _torii,
           "yatai": _yatai, "onsen": _onsen, "harbour-night": _harbour_night, "dome-dawn": _dome_dawn,
-          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline}[kind]()
+          "alley-night": _alley_night, "town-evening": _town_evening, "tsuzumi-dusk": _tsuzumi_dusk, "gassho-snow": _gassho_snow, "old-town-dusk": _old_town_dusk, "alps-snow": _alps_snow, "plum-shrine": _plum_shrine, "castle-dawn": _castle_dawn, "genkan": _genkan, "fuji-lake": _fuji_lake, "nagoya-castle-dusk": _nagoya_castle_dusk, "dino-dome": _dino_dome, "snow-wall": _snow_wall, "shibuya-scramble": _shibuya_scramble, "nara-deer-pagoda": _nara_deer_pagoda, "hakone-ropeway": _hakone_ropeway, "route-stops": _route_stops, "snow-monkeys": _snow_monkeys, "ginzan-night": _ginzan_night, "kusatsu-yubatake": _kusatsu_yubatake, "rotenburo-snow": _rotenburo_snow, "kinosaki-willow": _kinosaki_willow, "arima-kinsen": _arima_kinsen, "matsumoto-night": _matsumoto_night, "kamakura-daibutsu": _kamakura_daibutsu, "nikko-shinkyo": _nikko_shinkyo, "kamikochi-kappabashi": _kamikochi_kappabashi, "snowfes-odori": _snowfes_odori, "himeji-white": _himeji_white, "sakura-river": _sakura_river, "inari-bamboo": _inari_bamboo, "asakusa-kaminarimon": _asakusa_kaminarimon, "otaru-canal": _otaru_canal, "hakodate-night": _hakodate_night, "okinawa-shisa": _okinawa_shisa, "passport-arrival": _passport_arrival, "lisbon-tram": _lisbon_tram, "seville-sunset": _seville_sunset, "florence-dusk": _florence_dusk, "paris-evening": _paris_evening, "xmas-market": _xmas_market, "london-dusk": _london_dusk, "santorini-sunset": _santorini_sunset, "alpine-village": _alpine_village, "thai-temple": _thai_temple, "hoian-halong": _hoian_halong, "bali-terraces": _bali_terraces, "mexico-pyramid": _mexico_pyramid, "europe-rail": _europe_rail, "kl-skyline": _kl_skyline, "maldives-lagoon": _maldives_lagoon}[kind]()
     return (CSS + '<div class="ps-scene" aria-hidden="true">' + LAND +
             '<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" overflow="visible">'
             + fg + '</svg></div>')

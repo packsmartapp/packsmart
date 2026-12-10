@@ -1666,3 +1666,105 @@ def _my_phone():
 
 BACKDROPS.update({"my": _malaysia})
 PHONES.update({"my": _my_phone})
+
+
+# ---------- Maldives (10 Dec 2026): cowrie shells and turquoise glass floats on a fishing line, a palm frond down each side,
+# a turquoise wave band at the foot, sun-bleached sand with faint ripples; small reef fish drifting ----------
+def _mv_shell(x, y, i, sway=True, s=1.0):
+    """A cowrie shell or a glass float hanging on a short cord, by turn."""
+    g = "<path d='M0 0 V10' stroke='#a88a5a' stroke-width='1'/>"
+    if i % 2 == 0:
+        g += ("<ellipse cx='0' cy='22' rx='9' ry='13' fill='#f6ead2' stroke='#c9a87a' stroke-width='1'/>"
+              "<path d='M0 12 V32' stroke='#8a6a4a' stroke-width='1.4'/>"
+              + "".join("<path d='M-2.5 %d h5' stroke='#8a6a4a' stroke-width='.9'/>" % yy for yy in range(15, 31, 3))
+              + "<ellipse cx='-4' cy='18' rx='2.5' ry='4' fill='#fff' opacity='.6'/>")
+    else:
+        g += ("<circle cx='0' cy='22' r='11' fill='%s' opacity='.9' stroke='#1f7f86' stroke-width='1'/>"
+              "<path d='M-11 22 h22 M0 11 v22' stroke='#c9a87a' stroke-width='1.2'/>"
+              "<circle cx='-4' cy='17' r='3' fill='#fff' opacity='.55'/>" % ("#3fc9c0", "#5ab8e0")[(i // 2) % 2])
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * 1.1, body)
+
+
+def _mv_string(w, sag, ts, sway=True, y0=8, s=1.0):
+    path, at = _curve(w, sag, y0)
+    out = [path.replace("#6b6255", "#a88a5a").replace("stroke-width='1.6'", "stroke-width='2'")]
+    for i, t in enumerate(ts):
+        x, y = at(t)
+        out.append(_mv_shell(x, y + 2, i, sway, s))
+    return "".join(out)
+
+
+def _mv_frond():
+    """A coconut palm frond reaching in and down: a curved rib with long leaflets (viewBox 260 x 520)."""
+    import random
+    rnd = random.Random(47)
+    out = ["<path d='M0 20 C90 40 150 120 160 230 C168 320 150 420 120 512' fill='none' stroke='#7a6a3a' stroke-width='5' stroke-linecap='round'/>"]
+    for k in range(34):
+        t = k / 33.0
+        # point on the rib (rough cubic)
+        x = (1 - t) ** 3 * 0 + 3 * (1 - t) ** 2 * t * 90 + 3 * (1 - t) * t * t * 150 + t ** 3 * 160 if t < .5 else 160 - (t - .5) * 80
+        y = 20 + t * 480
+        for side in (-1, 1):
+            ln = 70 + rnd.randint(-12, 14) - abs(t - .4) * 50
+            a = 40 + side * 50 + rnd.randint(-8, 8)
+            out.append("<path d='M0 0 Q%.1f -6 %.1f 0 Q%.1f 4 0 0Z' fill='%s' transform='translate(%.1f %.1f) rotate(%d)'/>"
+                       % (ln / 2, ln, ln / 2, rnd.choice(("#3f8a3a", "#4f9a42", "#357a34")), x, y, a))
+    return "".join(out)
+
+
+def _mv_waves():
+    """A turquoise wave band, one 80 x 60 repeat."""
+    return (W + " width='80' height='60' viewBox='0 0 80 60'>"
+            "<rect width='80' height='60' fill='#3fc9c0'/>"
+            "<path d='M0 18 Q20 6 40 18 T80 18 V60 H0Z' fill='#1fa3b0'/>"
+            "<path d='M0 36 Q20 24 40 36 T80 36 V60 H0Z' fill='#16808f'/>"
+            "<path d='M0 18 Q20 6 40 18 T80 18' fill='none' stroke='#e8fbf6' stroke-width='2.2'/>"
+            "<path d='M0 36 Q20 24 40 36 T80 36' fill='none' stroke='#bff3ea' stroke-width='1.6' opacity='.8'/></svg>")
+
+
+def _mv_wall():
+    rip = "".join("<path d='M%d %d q15 -6 30 0 t30 0' fill='none' stroke='#c9a87a' stroke-width='1' opacity='.28'/>"
+                  % (x, y) for x in range(-20, 420, 84) for y in range(30, 420, 42))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='23'/>"
+            "<feColorMatrix values='0 0 0 0 .82  0 0 0 0 .72  0 0 0 0 .55  0 0 0 .9 -.34'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.3'/>" + rip + "</svg>")
+
+
+def _mv_fish(rot):
+    return ("<g transform='rotate(%d)'><path d='M-8 0 Q-2 -6 6 0 Q-2 6 -8 0Z M6 0 L11 -4 L11 4Z' fill='#2fb0b8' stroke='#1f7f86' stroke-width='.6'/>"
+            "<circle cx='-4' cy='-1' r='.9' fill='#0f3f46'/></g>" % rot)
+
+
+def _maldives():
+    css = (_frame_css("mv", "#f6efe0", _uri(_mv_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_mv_waves()) + ";background-size:80px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayMv 4.8s ease-in-out infinite}"
+           "@keyframes psSwayMv{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _mv_string(320, 56, (0.12, 0.31, 0.5, 0.69, 0.88))
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _mv_frond()) + v % ("r", _mv_frond())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_mv_fish, 97, 10) + '</div>')
+    return css, html
+
+
+def _mv_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _mv_string(560, 28, (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93), s=.85))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _mv_string(200, 16, (0.25, 0.5, 0.75), sway=False, s=.72) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayMvp 4.8s ease-in-out infinite}"
+            "@keyframes psSwayMvp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("mv", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"mv": _maldives})
+PHONES.update({"mv": _mv_phone})

@@ -163,6 +163,16 @@
       "source": "/blog/malaysia-travel-packing-guide-from-india.html",
       "destination": "/blog/malaysia-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/blog/maldives-travel-packing-guide-from-india",
+      "destination": "/blog/maldives-travel-packing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/maldives-travel-packing-guide-from-india.html",
+      "destination": "/blog/maldives-travel-packing-guide",
+      "permanent": true
     }
   ],
   "headers": [

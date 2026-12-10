@@ -133,6 +133,14 @@ MY_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<circle cx='4' cy='4' r='2' fill='%23C1C}'/><circle cx='40' cy='4' r='2' fill='%23C1C}'/><circle cx='4' cy='40' r='2' fill='%23C1C}'/><circle cx='40' cy='40' r='2' fill='%23C1C}'/>"
            "</svg>")
 
+MV_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f6f1e4'/>"
+           "<path d='M0 16 Q11 6 22 16 T44 16' fill='none' stroke='%23C1C}' stroke-width='2.4'/>"
+           "<path d='M0 28 Q11 18 22 28 T44 28' fill='none' stroke='%23C1C}' stroke-width='2.4' opacity='.7'/>"
+           "<path d='M0 40 Q11 30 22 40 T44 40' fill='none' stroke='%23C1C}' stroke-width='2.4' opacity='.45'/>"
+           "<circle cx='34' cy='7' r='3.4' fill='%23C2C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -539,6 +547,28 @@ COUNTRIES = {
              "Type G plugs"),
             ("&#128332;", "Mosques", "Cover shoulders and knees; shoes off at the door", "laws",
              "Covered shoulders and knees required for temples and mosques"),
+        ],
+        "cities": None,
+        "packing": "packing-list",
+        "h2_plain": True,
+    },
+    # the Maldives guide (10 Dec 2026, D83, owner: "do the Maldives"; the guide from India rewritten as a global guide with
+    # a "Travelling from India" section): overwater villas on a lagoon at dusk; a wave tile
+    "maldives-travel-packing-guide": {
+        "code": "mv", "name": "Maldives", "region": "Asia",
+        "places": "Malé · North and South Malé Atolls · Baa Atoll · Local islands",
+        "scene": "maldives-lagoon", "tile": MV_TILE,
+        "c1": "0e7f86", "c1dark": "0a575c", "c2": "e2725b", "c3": "f2c14e", "tint": "eef8f5",
+        "hero": ("15304f", "1d3f6e", "3a5f8e"),
+        "quick": [
+            ("&#128706;", "Visa", "Given on arrival to tourists; no pre-approval", "visa",
+             "do not need pre-approval or an application before they travel"),
+            ("&#128241;", "Declaration", "Free IMUGA form within 96 hours before you land", "visa",
+             "within 96 hours before arrival"),
+            ("&#128216;", "Passport", "At least 1 month valid, machine-readable", "visa",
+             "valid for at least 1 month"),
+            ("&#128087;", "Local islands", "Cover shoulders and knees; bikinis on bikini beaches", "packing-list",
+             "bikinis are only allowed at designated"),
         ],
         "cities": None,
         "packing": "packing-list",
