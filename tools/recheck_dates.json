@@ -266,6 +266,12 @@
       "what": "Portugal: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES, UK customs and driving-permit lines, read on GOV.UK's Portugal travel advice on 10 Dec 2026",
       "where": "/blog/portugal-travel-packing-guide (Visa Requirements section, FAQ and its JSON-LD, w172 visa chip)",
       "how": "Read GOV.UK's Portugal entry requirements and driving pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ."
+    },
+    {
+      "due": "2027-03-10",
+      "what": "Italy: ETIAS launch and fee (named to europa.eu/etias), Schengen passport validity, EES and Italian border checks, UK customs, driving permit, city tourist tax and the Venice access fee, read on GOV.UK's Italy travel advice on 10 Dec 2026",
+      "where": "/blog/italy-travel-packing-guide (Visa Requirements, Venice card, Money and Costs, FAQ and its JSON-LD)",
+      "how": "Read GOV.UK's Italy entry requirements and safety pages again and try travel-europe.europa.eu/etias; update the lines and the FAQ."
     }
   ]
 }
