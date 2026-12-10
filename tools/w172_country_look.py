@@ -488,20 +488,21 @@ COUNTRIES = {
         "packing": "packing-list",
         "h2_plain": True,
     },
-    "bali-travel-packing-guide-from-india": {
+    # made global 10 Dec 2026 (D83)
+    "bali-travel-packing-guide": {
         "code": "ba", "name": "Bali", "region": "Asia",
         "places": "Ubud · Seminyak · Uluwatu · Nusa Penida",
         "scene": "bali-terraces", "tile": BALI_TILE,
         "c1": "a8482a", "c1dark": "6e2e1a", "c2": "d9a52a", "c3": "3f8a3a", "tint": "f8efe2",
         "hero": ("1e1a3e", "33285a", "7a4a76"),
         "quick": [
-            ("&#128706;", "Indian passports", "Visa on arrival at Denpasar airport", "visa",
-             "Indians can get a Visa on Arrival (VOA) at Ngurah Rai International Airport"),
+            ("&#128706;", "Visa on arrival", "Most visitors, at Denpasar airport or online ahead as an e-VOA", "visa",
+             "or apply for the same visa online beforehand as an"),
             ("&#128197;", "How long", "30 days, extendable for another 30", "visa",
              "The VOA is valid for 30 days and can be extended for another 30 days"),
             ("&#9748;", "Seasons", "Dry April to October, wet November to March", "weather",
              "dry (April&ndash;October) and wet (November&ndash;March)"),
-            ("&#129367;", "Food", "Vegetarian food is easy, above all in Ubud", "indian-tips",
+            ("&#129367;", "Food", "Vegetarian food is easy, above all in Ubud", "tips",
              "Bali is probably the most vegetarian-friendly place in Southeast Asia"),
         ],
         "cities": None,

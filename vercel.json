@@ -35,13 +35,13 @@
       "permanent": true
     },
     {
-      "source": "/blog/bali-travel-packing-guide",
-      "destination": "/blog/bali-travel-packing-guide-from-india",
+      "source": "/blog/bali-travel-packing-guide-from-india",
+      "destination": "/blog/bali-travel-packing-guide",
       "permanent": true
     },
     {
-      "source": "/blog/bali-travel-packing-guide.html",
-      "destination": "/blog/bali-travel-packing-guide-from-india",
+      "source": "/blog/bali-travel-packing-guide-from-india.html",
+      "destination": "/blog/bali-travel-packing-guide",
       "permanent": true
     },
     {

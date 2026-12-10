@@ -57,7 +57,7 @@ export default async function handler(req, res) {
     <div style="background:#f0faf7;border-radius:12px;padding:20px;margin:20px 0;">
         <p style="font-size:14px;color:#212529;font-weight:600;margin:0 0 12px;">Popular guides to get you started:</p>
         <p style="margin:6px 0;font-size:14px;"><a href="https://www.packsmartapp.com/blog/summer-vacation-packing-list.html" style="color:#00C9A7;text-decoration:none;">☀️ Summer Vacation Packing List 2026</a></p>
-        <p style="margin:6px 0;font-size:14px;"><a href="https://www.packsmartapp.com/blog/bali-travel-packing-guide-from-india.html" style="color:#00C9A7;text-decoration:none;">🏝️ Bali Travel & Packing Guide</a></p>
+        <p style="margin:6px 0;font-size:14px;"><a href="https://www.packsmartapp.com/blog/bali-travel-packing-guide.html" style="color:#00C9A7;text-decoration:none;">🏝️ Bali Travel & Packing Guide</a></p>
         <p style="margin:6px 0;font-size:14px;"><a href="https://www.packsmartapp.com/blog/europe-travel-packing-list.html" style="color:#00C9A7;text-decoration:none;">🇪🇺 Europe Travel Packing List</a></p>
         <p style="margin:6px 0;font-size:14px;"><a href="https://www.packsmartapp.com/blog/minimalist-packing-guide.html" style="color:#00C9A7;text-decoration:none;">🎒 Minimalist Packing Guide</a></p>
     </div>

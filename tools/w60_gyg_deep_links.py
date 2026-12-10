@@ -28,7 +28,7 @@ DEST = {
     "australia-travel-packing-guide": "Australia",
     "baku-travel-packing-guide": "Baku",
     "bali-10-day-itinerary-mid-range": "Bali",
-    "bali-travel-packing-guide-from-india": "Bali",
+    "bali-travel-packing-guide": "Bali",
     "canada-travel-packing-guide": "Canada",
     "china-travel-packing-guide": "China",
     "costa-rica-packing-list": "Costa Rica",

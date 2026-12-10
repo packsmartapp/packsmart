@@ -62,7 +62,7 @@ ONEOFFS = [
  ("bali-10-day-itinerary-mid-range.html", ">Book Uluwatu temple &amp; Kecak dance tours</a> on GetYourGuide &mdash; includes hotel pickup and Jimbaran dinner.", ">Book Uluwatu temple &amp; Kecak dance tours</a> (partner link)."),
  ("bali-10-day-itinerary-mid-range.html", ">Book Nusa Penida day tours and snorkeling trips</a> on GetYourGuide &mdash; fast boat, driver, and lunch included.", ">Book Nusa Penida day tours and snorkeling trips</a> (partner link)."),
  ("bali-10-day-itinerary-mid-range.html", "<tr><td>Klook</td><td>Book tours, attractions, and transfers at discounted rates</td>", "<tr><td>Tour booking app</td><td>Book tours, attractions and transfers</td>"),
- ("bali-travel-packing-guide-from-india.html", "<strong>Klook</strong></a> &mdash; Book activities, day trips, and attraction tickets at discounted rates", "<strong>Tours and tickets</strong></a> (partner link) &mdash; Book activities, day trips, and attraction tickets ahead"),
+ ("bali-travel-packing-guide.html", "<strong>Klook</strong></a> &mdash; Book activities, day trips, and attraction tickets at discounted rates", "<strong>Tours and tickets</strong></a> (partner link) &mdash; Book activities, day trips, and attraction tickets ahead"),
  ("carry-on-packing-list.html", "get an eSIM (Airalo, Holafly) before you leave.", "get an eSIM before you leave."),
  ("china-travel-packing-guide.html", "<strong>Ctrip (Trip.com):</strong> Book trains, flights, hotels.", "<strong>Ctrip:</strong> Book trains, flights, hotels."),
  ("china-travel-packing-guide.html", "<strong>eSIM (Airalo):</strong>", "<strong>eSIM:</strong>"),
