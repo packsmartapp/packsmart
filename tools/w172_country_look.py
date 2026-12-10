@@ -204,6 +204,11 @@ US_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewB
            "<path d='M22 5 L26 18 L22 22Z M39 22 L26 26 L22 22Z M22 39 L18 26 L22 22Z M5 22 L18 18 L22 22Z' fill='%23C2C}'/>"
            "</svg>")
 
+CA_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
+           "<rect width='44' height='44' fill='%23f7f2ea'/>"
+           "<path transform='translate(22 21)' d='M0 -18 L3 -11 L7 -13 L6 -5 L12 -9 L11 -6 L16 -6 L13 -1 L15 1 L8 5 L9 8 L1 7 L1 15 L-1 15 L-1 7 L-9 8 L-8 5 L-15 1 L-13 -1 L-16 -6 L-11 -6 L-12 -9 L-6 -5 L-7 -13 L-3 -11Z' fill='%23C1C}'/>"
+           "</svg>")
+
 THAI_TILE = ("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>"
              "<rect width='44' height='44' fill='%23fbf3e6'/>"
              "<path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23C1C}'/>"
@@ -806,6 +811,27 @@ COUNTRIES = {
         ],
         "cities": "popular-destinations-city-regional",
         "packing": "what-to-pack-by",
+        "hero_pad": 200,
+    },
+    "canada-travel-packing-guide": {
+        "code": "ca", "name": "Canada", "region": "North America",
+        "places": "Toronto · Niagara Falls · Montreal · Quebec City · Vancouver · Banff · Lake Louise",
+        "scene": "ca-lake", "tile": CA_TILE,
+        "c1": "b8282a", "c1dark": "7e1a1c", "c2": "2f7a8a", "c3": "2a5a44", "tint": "f7f2ea",
+        "hero": ("1f2a50", "2c3460", "c07a6a"),
+        "quick": [
+            ("&#128706;", "Entry", "eTA or a visitor visa before you fly", "visa-entry-requirements-by",
+             "an eta or a visitor visa before you fly"),
+            ("&#10052;&#65039;", "Winter", "Deep cold Dec to Mar; mild on the Pacific coast", "canada-weather-season-by",
+             "mild and wet in winter"),
+            ("&#128179;", "Money", "Cards almost everywhere; tax and tips on top", "money",
+             "cards are accepted almost everywhere"),
+            ("&#128268;", "Plugs", "Type A and B, the same as the USA", "complete-canada-packing-list",
+             "same as usa"),
+        ],
+        "cities": "top-canadian-cities-experiences",
+        "packing": "complete-canada-packing-list",
+        "h2_plain": True,
         "hero_pad": 200,
     },
     "nepal-travel-packing-guide": {

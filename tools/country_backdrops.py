@@ -2708,3 +2708,99 @@ def _us_phone():
 
 BACKDROPS.update({"us": _usa})
 PHONES.update({"us": _us_phone})
+
+
+# Canada (w172, 10 Dec 2026, B148): a cream wall with a faint red buffalo check, knitted mittens swaying on a line across
+# the top, a red maple branch down each side, spruces in snow at the foot, maple leaves drifting.
+MAPLE = ("M0 -18 L3 -11 L7 -13 L6 -5 L12 -9 L11 -6 L16 -6 L13 -1 L15 1 L8 5 L9 8 L1 7 L1 15 L-1 15 L-1 7 L-9 8 L-8 5 "
+         "L-15 1 L-13 -1 L-16 -6 L-11 -6 L-12 -9 L-6 -5 L-7 -13 L-3 -11Z")
+
+
+def _ca_mitten(x, y, i, sway=True, s=1.0):
+    """A knitted mitten pegged to the line: red with a white cuff and a band of white stitches, or the reverse."""
+    body, trim = (("#c8302c", "#f6f2ea"), ("#f6f2ea", "#c8302c"), ("#2c5a8a", "#f6f2ea"))[i % 3]
+    g = "<rect x='-2.5' y='-2' width='5' height='7' rx='1' fill='#b08a5a'/>"
+    g += ("<path d='M-8 6 H8 V22 Q8 32 0 32 Q-9 32 -9 22 V18 Q-14 18 -14 12 Q-14 8 -9 9 Z' fill='%s' stroke='#7a6a5a' stroke-width='.7'/>" % body)
+    g += "<rect x='-8' y='5' width='16' height='5' fill='%s'/>" % trim
+    g += "".join("<path d='M%d 16 l2 2 l2 -2' stroke='%s' stroke-width='1.1' fill='none'/>" % (x0, trim) for x0 in (-7, -3, 1, 5))
+    body = "<g transform='translate(%.1f %.1f) scale(%.2f)'>%s</g>" % (x, y, s, g)
+    if not sway:
+        return body
+    return "<g class='ps-sw' style='transform-origin:%.1fpx %.1fpx;animation-delay:-%.1fs'>%s</g>" % (x, y, i * .8, body)
+
+
+def _ca_string(w, sag, n, sway=True, y0=8, s=1.0, pad=.06):
+    path, at = _curve(w, sag, y0)
+    out = [path]
+    for i in range(n):
+        t = pad + (1 - 2 * pad) * i / (n - 1)
+        x, y = at(t)
+        out.append(_ca_mitten(x, y, i, sway, s))
+    return "".join(out)
+
+
+def _ca_branch():
+    """A maple branch hanging down, red and orange leaves on short stems (260 x 520)."""
+    out = ["<path d='M30 0 C70 80 110 170 120 260 C128 340 118 420 96 510' fill='none' stroke='#6a4a32' stroke-width='7' stroke-linecap='round'/>",
+           "<path d='M84 120 C120 140 160 150 200 146 M112 300 C80 330 50 350 20 352 M122 220 C160 240 200 270 220 300' fill='none' stroke='#6a4a32' stroke-width='4' stroke-linecap='round'/>"]
+    leaves = ((62, 70, -20, 1.6, "#c8302c"), (200, 146, 30, 1.8, "#d8502c"), (160, 150, -10, 1.3, "#e07a2c"),
+              (130, 260, 10, 1.7, "#c8302c"), (20, 352, -30, 1.6, "#e07a2c"), (60, 340, 20, 1.3, "#c8302c"),
+              (220, 300, 40, 1.7, "#b8282a"), (110, 420, -15, 1.6, "#d8502c"), (96, 500, 10, 1.5, "#c8302c"))
+    for x, y, r, sc, c in leaves:
+        out.append("<g transform='translate(%d %d) rotate(%d) scale(%.2f)'><path d='%s' fill='%s'/>"
+                   "<path d='M0 -12 V14 M0 2 L-10 -3 M0 2 L10 -3' stroke='#7a1e1a' stroke-width='.7' opacity='.5'/></g>" % (x, y, r, sc, MAPLE, c))
+    return "".join(out)
+
+
+def _ca_tiles():
+    """Spruces in snow, one 60 x 60 repeat."""
+    tree = lambda x, h: ("<path d='M%d %d L%d %d L%d %d Z M%d %d L%d %d L%d %d Z' fill='#2a5a44'/>"
+                         % (x - 9, 50, x, 50 - h, x + 9, 50, x - 7, 50 - h * .45, x, 50 - h * 1.05, x + 7, 50 - h * .45))
+    return (W + " width='60' height='60' viewBox='0 0 60 60'>"
+            "<rect width='60' height='60' fill='#dfe9f2'/>" + tree(14, 30) + tree(40, 38) +
+            "<path d='M0 48 Q15 44 30 48 T60 48 V60 H0Z' fill='#fbfdff'/></svg>")
+
+
+def _ca_wall():
+    check = "".join("<rect x='%d' y='0' width='35' height='420' fill='#c8302c' opacity='.05'/>" % x for x in range(0, 420, 70))
+    check += "".join("<rect x='0' y='%d' width='420' height='35' fill='#c8302c' opacity='.05'/>" % y for y in range(0, 420, 70))
+    return (W + " width='420' height='420'>"
+            "<filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='2' seed='18'/>"
+            "<feColorMatrix values='0 0 0 0 .78  0 0 0 0 .72  0 0 0 0 .66  0 0 0 .7 -.35'/></filter>"
+            "<rect width='420' height='420' filter='url(#a)' opacity='.25'/>" + check + "</svg>")
+
+
+def _ca_leaf(rot):
+    """A drifting maple leaf."""
+    return "<path d='%s' fill='%s' transform='rotate(%d) scale(.6)'/>" % (MAPLE, ("#c8302c", "#e07a2c", "#d8502c")[rot % 3], rot)
+
+
+def _canada():
+    css = (_frame_css("ca", "#f7f2ea", _uri(_ca_wall()))
+           + "@media (min-width:1024px){"
+           ".ps-cbg-v{position:absolute;top:300px;width:min(250px,calc(var(--m) - 10px));height:auto;max-height:calc(100vh - 380px)}"
+           ".ps-cbg-v.l{left:0}.ps-cbg-v.r{right:0;transform:scaleX(-1)}"
+           ".ps-cbg-tiles{position:absolute;bottom:0;height:60px;width:calc(var(--m) - 24px);background:" + _uri(_ca_tiles()) + ";background-size:60px 60px}"
+           ".ps-cbg-tiles.l{left:0}.ps-cbg-tiles.r{right:0}"
+           ".ps-sw{animation:psSwayCa 3.8s ease-in-out infinite}"
+           "@keyframes psSwayCa{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}}"
+           "@media (prefers-reduced-motion:reduce){.ps-sw{animation:none!important}.ps-fb{display:none!important}}")
+    g = '<svg class="ps-cbg-g %s" viewBox="0 0 320 150" width="320" height="150">%s</svg>'
+    v = '<svg class="ps-cbg-v %s" viewBox="0 0 260 520" width="260" height="520" preserveAspectRatio="xMinYMin meet">%s</svg>'
+    line = _ca_string(320, 56, 6)
+    html = ('<div class="ps-cbg" aria-hidden="true">' + g % ("l", line) + g % ("r", line) + v % ("l", _ca_branch()) + v % ("r", _ca_branch())
+            + '<div class="ps-cbg-tiles l"></div><div class="ps-cbg-tiles r"></div>' + _falling(_ca_leaf, 1867, 10) + '</div>')
+    return css, html
+
+
+def _ca_phone():
+    band = ("<svg class='ps-cph-g' viewBox='0 0 560 100' preserveAspectRatio='xMidYMin meet'>%s</svg>"
+            % _ca_string(560, 28, 9, s=.95))
+    div = _uri(W + " viewBox='0 0 200 70'>" + _ca_string(200, 16, 3, sway=False, s=.9, pad=.25) + "</svg>")
+    sway = (".ps-cph-g .ps-sw{animation:psSwayCap 3.8s ease-in-out infinite}"
+            "@keyframes psSwayCap{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}")
+    return _phone_css("ca", 110, div, 150, 52, sway), band
+
+
+BACKDROPS.update({"ca": _canada})
+PHONES.update({"ca": _ca_phone})

@@ -23,7 +23,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (214)
+## Later (218)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -62,6 +62,7 @@ Nothing.
 - **23 Feb 2027**, Dated facts on /new-chitose-pocket (/new-chitose-pocket). Oldest 'checked' date 24 Nov 2026 (8 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /sapporo-pocket (/sapporo-pocket). Oldest 'checked' date 24 Nov 2026 (12 dated facts). Fix in the generator that owns the page.
 - **24 Feb 2027**, Re-read the official sources in docs/research/kansai-sources.md (docs/research/kansai-sources.md). Last read 25 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
+- **25 Feb 2027**, Canada: IRCC's Ebola measures (visas and eTAs of residents of the DR Congo, South Sudan and Uganda suspended) end 25 Feb 2027 unless extended (/blog/canada-travel-packing-guide (warning box in the visa section), docs/research/canada-entry-notes.md). Read IRCC's 'Ebola disease: Temporary immigration measures' page; remove the box if the measures ended, or change the date.
 - **25 Feb 2027**, Re-read the official sources in docs/research/japan-daily-life-sources.md (docs/research/japan-daily-life-sources.md). Last read 26 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **25 Feb 2027**, Re-read the official sources in docs/research/japan-health-sources.md (docs/research/japan-health-sources.md). Last read 26 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **25 Feb 2027**, Dated facts on /blog/japan-travel-medical-insurance (/blog/japan-travel-medical-insurance). Oldest 'checked' date 26 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
@@ -206,6 +207,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/australia-entry-notes.md (docs/research/australia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/azerbaijan-entry-notes.md (docs/research/azerbaijan-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/bali-entry-notes.md (docs/research/bali-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **11 Mar 2027**, Re-read the official sources in docs/research/canada-entry-notes.md (docs/research/canada-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/maldives-entry-notes.md (docs/research/maldives-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/nepal-entry-notes.md (docs/research/nepal-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/new-zealand-entry-notes.md (docs/research/new-zealand-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -220,6 +222,7 @@ Nothing.
 - **11 Mar 2027**, Re-read the official sources in docs/research/vietnam-entry-notes.md (docs/research/vietnam-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Dated facts on /blog/australia-travel-packing-guide (/blog/australia-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/baku-travel-packing-guide (/blog/baku-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **11 Mar 2027**, Dated facts on /blog/canada-travel-packing-guide (/blog/canada-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/dubai-travel-packing-guide (/blog/dubai-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/maldives-travel-packing-guide (/blog/maldives-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/nepal-travel-packing-guide (/blog/nepal-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
@@ -234,6 +237,7 @@ Nothing.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.
+- **15 Apr 2027**, Canada: Parks Canada's 2027 Lake Louise and Moraine Lake shuttle dates and reservation launch (not announced on 10 Dec 2026); the expanded eTA list (17 countries) and the eTA page (/blog/canada-travel-packing-guide (Banff card, visa table), docs/research/canada-entry-notes.md). Read Banff National Park's 'Visiting Lake Louise and Moraine Lake' and IRCC's eTA-x eligibility page; update the card and table.
 - **20 Apr 2027**, Spring cherry blossom tour rows end (pages with the hanami tours row (w120)). Re-run w120 so it removes them.
 - **1 Jun 2027**, Australia: the digital Australia Travel Declaration replaces the paper Incoming Passenger Card airport by airport (all by the end of 2027) (/blog/australia-travel-packing-guide (visa table 'On arrival', biosecurity box), docs/research/australia-entry-notes.md). Read the ABF's Australia Travel Declaration and Incoming Passenger Card pages; update which airports use it. Also try agriculture.gov.au and the TGA again for the fine amounts and medicine rules.
 - **1 Jul 2027**, Himeji Castle building work planned to July 2027 (/blog/himeji-castle-day-trip (w155)). Check Himeji City's castle pages; update or remove the note.
