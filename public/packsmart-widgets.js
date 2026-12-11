@@ -617,6 +617,7 @@
   var _widgetLastContent = '';
 
   function startWidgetPolling() {
+    if (window.PS_PLAN_V2) return; // the plan view does these (home_plan_view.py)
     setInterval(function () {
       var resBody = document.getElementById('resBody');
       if (!resBody) return;

@@ -120,6 +120,7 @@
 
   // ── Action buttons (injected above plan) ──
   function injectButtons() {
+    if (window.PS_PLAN_V2) return; // the plan view's own bar (home_plan_view.py)
     var old = document.getElementById('ps-actions');
     if (old) old.remove();
 
@@ -245,6 +246,8 @@
       }
     }, 500);
   }
+
+  window.psTrip = { save: saveTrip, share: shareLink, cal: exportCalendar };
 
   // ── Init on DOM ready ──
   function init() {

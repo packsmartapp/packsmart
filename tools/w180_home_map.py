@@ -24,6 +24,9 @@ import ast, hashlib, html, json, os, re, sys
 
 ROOT = os.getcwd()
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import home_plan_view  # noqa: E402  the trip planner's form and plan view
+PV_DESTS = []
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 import hero_scene  # noqa: E402
 
 INDEX = os.path.join(ROOT, "public", "index.html")
@@ -135,6 +138,8 @@ def build():
         jp_places.append({"k": p["key"], "name": p["name"], "jp": p["jp"], "dot": japan["dots"][p["key"]],
                           "big": bool(p.get("big")), "air": bool(p.get("air")), "t": types,
                           "scene": write_scene(JP_SCENE[p["key"]]), "pages": p["pages"]})
+    global PV_DESTS
+    PV_DESTS = home_plan_view.dest_list(countries, jp_places)
     jp_articles = len([f for f in os.listdir(os.path.join(ROOT, "public", "blog"))
                        if f.endswith(".html") and 'data-country="japan"' in open(os.path.join(ROOT, "public", "blog", f)).read()])
     n_countries = len(countries) + 1
@@ -648,8 +653,9 @@ LOWER_CSS = r"""
 .hp-disc a{color:#5ee6cc}
 .footer{background:#efe8dc;position:relative;z-index:1}
 .footer .footer-col a,.footer .footer-brand p{color:#4a4f5a}.footer .footer-col h4{color:#2b2f38}.footer .footer-bottom span{color:#5f6470}.footer .footer-col a:hover{color:#00a68a}
-@media (max-width:900px){#plan.form-section{grid-template-columns:1fr;gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
-@media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{grid-template-columns:1fr 1fr;gap:8px}.hp-inc li{padding:9px 10px;column-gap:9px;grid-template-columns:30px minmax(0,1fr)}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
+#plan>*{min-width:0}
+@media (max-width:900px){#plan.form-section{grid-template-columns:minmax(0,1fr);gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
+@media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-16px;padding-right:16px}.hp-inc::-webkit-scrollbar{display:none}.hp-inc li{flex:0 0 auto;padding:8px 12px 8px 9px;column-gap:8px;grid-template-columns:30px auto}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
 """
 
 PARTICLE_START = "<script>\n// ===== INTERACTIVE PARTICLE MESH ====="
@@ -682,6 +688,7 @@ def main():
             die("font links not found")
         s = s.replace(FONTS_OLD, FONTS_NEW)
     s = lower(s)
+    s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")
     open(INDEX, "w").write(s)
