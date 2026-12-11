@@ -451,11 +451,11 @@ async function sendBudget(req, res, b, email, country, origin) {
       text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the budget calculator ("Email it to me")' +
         '\nTrip: ' + trip + '\nEstimate: ' + total + (loc ? ' (' + loc.total + ')' : '') + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
     }).catch(e => console.log(JSON.stringify({ ev: 'email_budget_copy', ok: false, code: e && e.code })));
-    console.log(JSON.stringify({ ev: 'email_budget', country, tips, ok: true }));
+    console.log(JSON.stringify({ ev: 'email_budget', country, cur: loc ? P.cu : 'JPY', tips, ok: true }));
     return res.status(200).json({ ok: true });
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
-    console.log(JSON.stringify({ ev: 'email_budget', country, ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    console.log(JSON.stringify({ ev: 'email_budget', country, cur: loc ? P.cu : 'JPY', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
