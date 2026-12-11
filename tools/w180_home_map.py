@@ -1,0 +1,532 @@
+"""
+w180: the home page's world map (11 Dec 2026, owner: "an interactive world map, with nodes for the locations we cover
+as destinations, and so the user clicks and goes to the relevant page", "the background and look of this page needs
+some overhaul"). PROTOTYPE on a preview branch until the owner says otherwise.
+
+What it does to public/index.html (between <!--ps-home-map:start--> and <!--ps-home-map:end-->, idempotent):
+- replaces the old hero (the particle mesh, "Plan. Book. Pack.", "200+ destinations", the FREE badge) with a night map:
+  every country we cover lit up with a dot; a tap opens a card with the country's drawn scene, its places, two quick
+  facts quoted from its guide (w172 COUNTRIES, which checks them against the guide) and its pages;
+- Japan, our biggest guide, opens a map of Japan with every place we have a page for (tools/home_map_places.json),
+  its articles and Pocket Guides, filters (cities, day trips, airports, Pocket Guides) and a zoom for crowded areas;
+- region buttons, a search box, a list of every destination as plain links (for readers without the map and for
+  search engines), and a Japan band of its six entry pages;
+- removes the particle script (it needed the old hero's canvas), moves the page to DM Sans (CLAUDE.md: the brand font;
+  the page had Plus Jakarta Sans and Instrument Serif) and a warm paper background, the top menu dark over the map.
+Writes public/images/scenes/<kind>.svg, each drawn scene (tools/hero_scene.py) as a small picture the cards load
+only when opened.
+Map shapes: tools/home_map_geo.json from tools/home_map_geo.mjs (Natural Earth, public domain, via world-atlas, ISC).
+Links carry ?src=home_map (map cards), home_list (the list) or home_jp (the Japan band); GA4 event home_map
+(action zoom, open, japan, link, search). Run: python3 tools/w180_home_map.py. Re-run after w172 changes a
+country, after a new Japan page (add it to home_map_places.json), and before w137, w175 and w177.
+"""
+import ast, html, json, os, re, sys
+
+ROOT = os.getcwd()
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import hero_scene  # noqa: E402
+
+INDEX = os.path.join(ROOT, "public", "index.html")
+SCENES = os.path.join(ROOT, "public", "images", "scenes")
+START, END = "<!--ps-home-map:start-->", "<!--ps-home-map:end-->"
+
+
+def die(msg):
+    sys.exit("w180: " + msg)
+
+
+def countries_cfg():
+    """w172's COUNTRIES without running w172 (it patches pages when run)."""
+    p = os.path.join(ROOT, "tools", "w172_country_look.py")
+    t = ast.parse(open(p).read())
+    n = [x for x in t.body if isinstance(x, ast.Assign) and getattr(x.targets[0], "id", "") == "COUNTRIES"][0]
+    g = {"__file__": p}
+    exec(compile(ast.Module(body=[x for x in t.body if x.end_lineno <= n.end_lineno], type_ignores=[]), p, "exec"), g)
+    return g["COUNTRIES"]
+
+
+JP_SCENE = {
+    "tokyo": "shibuya-scramble", "narita": "passport-arrival", "haneda": "passport-arrival", "kamakura": "kamakura-daibutsu",
+    "nikko": "nikko-shinkyo", "hakone": "hakone-ropeway", "fuji": "fuji-lake", "kusatsu": "kusatsu-yubatake",
+    "monkeys": "snow-monkeys", "hakuba": "alps-snow", "matsumoto": "matsumoto-night", "kamikochi": "kamikochi-kappabashi",
+    "alpine": "snow-wall", "takayama": "old-town-dusk", "shirakawago": "gassho-snow", "kanazawa": "tsuzumi-dusk",
+    "fukui": "dino-dome", "nagoya": "nagoya-castle-dusk", "kyoto": "inari-bamboo", "nara": "nara-deer-pagoda",
+    "osaka": "shinkansen-night", "kix": "passport-arrival", "arima": "arima-kinsen", "himeji": "himeji-white",
+    "kinosaki": "kinosaki-willow", "hiroshima": "dome-dawn", "miyajima": "torii", "fukuoka": "yatai",
+    "dazaifu": "plum-shrine", "beppu": "onsen", "kumamoto": "castle-dawn", "nagasaki": "harbour-night",
+    "ginzan": "ginzan-night", "hakodate": "hakodate-night", "sapporo": "snowfes-odori", "otaru": "otaru-canal",
+    "chitose": "passport-arrival", "okinawa": "okinawa-shisa",
+}
+# the area a Japan place belongs to, for the Japan filters
+DAYTRIP_TYPES = ("cities", "trips", "air", "pocket")
+REGION_OF = {"Europe": "europe", "Asia": "asia", "Middle East": "mideast", "Caucasus": "mideast",
+             "North America": "americas", "Central America": "americas", "Oceania": "oceania"}
+REGIONS = [("world", "World"), ("europe", "Europe"), ("asia", "Asia"), ("mideast", "Middle East"),
+           ("americas", "Americas"), ("oceania", "Oceania")]
+REGION_TITLE = {"europe": "Europe", "asia": "Asia", "mideast": "Middle East and the Caucasus",
+                "americas": "The Americas", "oceania": "Australia and New Zealand"}
+
+
+def write_scene(kind):
+    s = hero_scene.scene(kind)
+    i = s.index('<div class="ps-scene" aria-hidden="true">') + len('<div class="ps-scene" aria-hidden="true">')
+    s = s[i:]
+    assert s.endswith("</svg></div>"), kind
+    s = s[: -len("</div>")]
+    land_end = s.index("</svg>") + len("</svg>")
+    land, fg = s[:land_end], s[land_end:]
+    land = land.replace("<svg ", '<svg x="0" y="60" width="1000" height="200" ', 1)
+    fg = re.sub(r'^<svg viewBox="0 0 1000 200"', '<svg x="0" y="60" width="1000" height="200" viewBox="0 0 1000 200"', fg)
+    assert fg.startswith('<svg x="0" y="60"'), kind
+    out = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice">'
+           '<defs><linearGradient id="hmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0f23"/>'
+           '<stop offset=".6" stop-color="#1a1a3e"/><stop offset="1" stop-color="#33285a"/></linearGradient></defs>'
+           '<rect width="1000" height="260" fill="url(#hmSky)"/>' + land + fg + "</svg>")
+    os.makedirs(SCENES, exist_ok=True)
+    p = os.path.join(SCENES, kind + ".svg")
+    old = open(p).read() if os.path.exists(p) else None
+    if old != out:
+        open(p, "w").write(out)
+    return "/images/scenes/%s.svg" % kind
+
+
+def text(s):
+    """w172 strings carry entities; plain text for JSON."""
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def build():
+    places = json.load(open(os.path.join(ROOT, "tools", "home_map_places.json")))
+    geo = json.load(open(os.path.join(ROOT, "tools", "home_map_geo.json")))
+    C = countries_cfg()
+    world, japan = geo["world"], geo["japan"]
+
+    countries = []
+    for c in places["countries"]:
+        if c.get("japan"):
+            continue
+        g = C.get(c["guide"]) or die("no w172 entry for " + c["guide"])
+        for path, _ in c["pages"]:
+            if not os.path.exists(os.path.join(ROOT, "public", path.lstrip("/") + ".html")):
+                die("missing page " + path)
+        q = g["quick"][:2]
+        countries.append({
+            "k": c["key"], "iso": str(c["iso"]).zfill(3), "name": g["name"], "region": REGION_OF[g["region"]],
+            "places": text(g["places"]), "scene": write_scene(g["scene"]), "c": "#" + g["c2"],
+            "facts": [[text(x[1]), text(x[2]), c["guide"] and "/blog/%s#%s" % (c["guide"], x[3])] for x in q],
+            "pages": c["pages"], "dot": world["dots"][c["key"]],
+        })
+    jp_places = []
+    pocket = 0
+    for p in places["japan"]:
+        for path, _ in p["pages"]:
+            if not os.path.exists(os.path.join(ROOT, "public", path.lstrip("/") + ".html")):
+                die("missing page " + path)
+        types = []
+        if p.get("air"):
+            types.append("air")
+        elif p.get("big") or any("station-guide" in x[0] for x in p["pages"]):
+            types.append("cities")
+        else:
+            types.append("trips")
+        if any(x[0].endswith("-pocket") for x in p["pages"]):
+            types.append("pocket")
+            pocket += sum(1 for x in p["pages"] if x[0].endswith("-pocket"))
+        jp_places.append({"k": p["key"], "name": p["name"], "jp": p["jp"], "dot": japan["dots"][p["key"]],
+                          "big": bool(p.get("big")), "air": bool(p.get("air")), "t": types,
+                          "scene": write_scene(JP_SCENE[p["key"]]), "pages": p["pages"]})
+    jp_articles = len([f for f in os.listdir(os.path.join(ROOT, "public", "blog"))
+                       if f.endswith(".html") and 'data-country="japan"' in open(os.path.join(ROOT, "public", "blog", f)).read()])
+    n_countries = len(countries) + 1
+    if pocket != 17:
+        die("expected 17 Pocket Guides on the Japan map, found %d" % pocket)
+
+    # ---- the world map ----
+    cpaths = "".join('<path class="hm-c" data-k="%s" d="%s"/>' % (c["k"], world["countries"][c["iso"]])
+                     for c in countries if c["iso"] in world["countries"])
+    jpath = '<path class="hm-c hm-cjp" data-k="jp" d="%s"/>' % world["countries"]["392"]
+    dots = "".join(
+        '<g class="hm-dot" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="14"/>'
+        '<circle class="hm-pulse" r="5"/><circle class="hm-core" r="3.4"/></g></g>' % (c["k"], c["dot"][0], c["dot"][1])
+        for c in countries)
+    jx, jy = world["dots"]["jp"]
+    jdot = ('<g class="hm-dot hm-djp" data-k="jp" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="22"/>'
+            '<circle class="hm-pulse" r="9"/><circle class="hm-core" r="5.5"/>'
+            '<g class="hm-jlab"><rect x="-128" y="-38" width="118" height="24" rx="12"/><text x="-118" y="-21">Japan · %d guides</text></g></g></g>'
+            % (jx, jy, jp_articles))
+    wsvg = ('<svg id="hmWorld" class="hm-svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid meet" role="img" '
+            'aria-label="World map: the %d countries with PackSmart guides are lit up">'
+            '<path class="hm-rest" d="%s"/>%s%s<g class="hm-dots">%s%s</g></svg>'
+            % (world["w"], world["h"], n_countries, world["rest"], cpaths, jpath, dots, jdot))
+
+    # ---- the Japan map ----
+    ib = japan["inset"]
+    jdots = "".join(
+        '<g class="hm-dot hm-jd%s%s" data-k="%s" data-t="%s" transform="translate(%s %s)"><g class="hm-ds">'
+        '<circle class="hm-hit" r="13"/><circle class="hm-core" r="%s"/>%s'
+        '<text class="hm-pl" x="9" y="4">%s</text></g></g>'
+        % (" hm-big" if p["big"] else "", " hm-air" if p["air"] else "", p["k"], " ".join(p["t"]), p["dot"][0], p["dot"][1],
+           "5" if p["big"] else "3.6",
+           '<circle class="hm-pulse" r="7"/>' if p["big"] else "", html.escape(p["name"]))
+        for p in sorted(jp_places, key=lambda p: p["big"]))
+    jsvg = ('<svg id="hmJapan" class="hm-svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid meet" role="img" '
+            'aria-label="Map of Japan with the %d places we have guides for" hidden>'
+            '<path class="hm-near" d="%s"/><path class="hm-jland" d="%s"/>'
+            '<rect class="hm-inset" x="%s" y="%s" width="%s" height="%s" rx="10"/>'
+            '<text class="hm-insetl" x="%s" y="%s">Okinawa</text><path class="hm-jland" d="%s"/>'
+            '<g class="hm-dots">%s</g></svg>'
+            % (japan["w"], japan["h"], len(jp_places), japan["near"], japan["land"], ib[0][0], ib[0][1],
+               ib[1][0] - ib[0][0], ib[1][1] - ib[0][1], ib[0][0] + 10, ib[0][1] + 18, japan["oki"], jdots))
+
+    # region boxes from the dots (world units)
+    boxes = {"world": [0, 0, world["w"], world["h"]]}
+    for r in REGION_TITLE:
+        pts = [c["dot"] for c in countries if c["region"] == r]
+        x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+        y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+        pad = max(28, 0.18 * max(x1 - x0, y1 - y0))
+        boxes[r] = [round(x0 - pad, 1), round(y0 - pad, 1), round(x1 - x0 + 2 * pad, 1), round(y1 - y0 + 2 * pad, 1)]
+
+    data = {"countries": countries, "japan": jp_places, "boxes": boxes, "jbox": world["japanBox"],
+            "jsize": [japan["w"], japan["h"]], "wsize": [world["w"], world["h"]]}
+
+    chips = "".join('<button type="button" class="hm-chip%s" data-r="%s">%s</button>' % (" on" if k == "world" else "", k, v)
+                    for k, v in REGIONS)
+    chips += '<button type="button" class="hm-chip hm-chipjp" data-r="japan"><span aria-hidden="true">●</span> Japan</button>'
+    jchips = "".join('<button type="button" class="hm-chip%s" data-f="%s">%s</button>' % (" on" if k == "all" else "", k, v)
+                     for k, v in [("all", "All"), ("cities", "Cities"), ("trips", "Day trips"), ("air", "Airports"),
+                                  ("pocket", "Pocket Guides")])
+
+    # the plain list
+    groups = []
+    for r, title in REGION_TITLE.items():
+        items = "".join('<li><a href="%s?src=home_list">%s</a></li>' % (c["pages"][0][0], html.escape(c["name"]))
+                        for c in sorted((c for c in countries if c["region"] == r), key=lambda c: c["name"]))
+        groups.append('<div class="hm-lg"><h3>%s</h3><ul>%s</ul></div>' % (title, items))
+    jp_list = ('<div class="hm-lg hm-lgjp"><h3>Japan</h3><ul><li><a href="/japan?src=home_list">The Japan hub</a></li>'
+               '<li><a href="/pocket-guides?src=home_list">Pocket Guides</a></li>'
+               '<li><a href="/blog/japan-itinerary-10-14-days?src=home_list">10 and 14-day itinerary</a></li>'
+               '<li><a href="/blog/japan-7-day-itinerary-budget?src=home_list">7-day itinerary</a></li></ul></div>')
+    extra = ('<div class="hm-lg"><h3>Packing lists</h3><ul>'
+             '<li><a href="/blog/europe-travel-packing-list?src=home_list">Europe packing list</a></li>'
+             '<li><a href="/blog/winter-travel-packing-list?src=home_list">Winter packing list</a></li>'
+             '<li><a href="/blog/carry-on-packing-list?src=home_list">Carry-on packing list</a></li>'
+             '<li><a href="/blog/international-travel-checklist?src=home_list">Trip checklist</a></li></ul></div>')
+    for p in ["blog/winter-travel-packing-list", "blog/carry-on-packing-list", "blog/international-travel-checklist",
+              "pocket-guides", "japan", "japan-budget", "blog/japan-cherry-blossoms-2027",
+              "blog/do-i-need-a-visa-for-japan", "japan-phrasebook"]:
+        if not os.path.exists(os.path.join(ROOT, "public", p + ".html")):
+            die("missing page /" + p)
+
+    jp_tiles = [
+        ("/japan", "route-stops", "Start here", "The Japan hub", "Every guide, by place and season"),
+        ("/pocket-guides", "shibuya-scramble", "Works offline", "Pocket Guides", "17 airports and stations, no app"),
+        ("/japan-budget", "shinkansen-night", "In yen", "Trip cost calculator", "Your trip, priced item by item"),
+        ("/blog/japan-cherry-blossoms-2027", "sakura-river", "Spring 2027", "Cherry blossoms", "When they bloom, city by city"),
+        ("/blog/do-i-need-a-visa-for-japan", "passport-arrival", "Check in a minute", "Do I need a visa?", "Your passport and where you live"),
+        ("/japan-phrasebook", "genkan", "Tap to hear", "Japanese with Fuku", "The words you need, one lesson at a time"),
+    ]
+    tiles = "".join(
+        '<a class="hm-jt" href="%s?src=home_jp"><img src="%s" alt="" loading="lazy" width="1000" height="260">'
+        '<span class="hm-jtk">%s</span><b>%s</b><span>%s</span></a>' % (h, write_scene(s), k, t, d)
+        for h, s, k, t, d in jp_tiles)
+
+    block = (START + '<section class="hm" id="heroSection" aria-labelledby="hmTitle"><div class="hm-in">'
+             '<div class="hm-top"><div class="hm-head">'
+             '<p class="hm-kick">%d countries &middot; %d Japan guides &middot; %d Pocket Guides</p>'
+             '<h1 id="hmTitle">Where to next?</h1>'
+             '<p class="hm-sub">Tap a country for its packing list, itinerary and what to know before you go.</p></div>'
+             '<form class="hm-search" role="search" autocomplete="off"><label for="hmQ">Find a place</label>'
+             '<input id="hmQ" type="search" placeholder="A country, or a city in Japan" aria-controls="hmSug" aria-autocomplete="list">'
+             '<ul id="hmSug" role="listbox" hidden></ul></form></div>'
+             '<div class="hm-chips" id="hmChips" role="group" aria-label="Zoom the map">%s</div>'
+             '<div class="hm-stage" id="hmStage">%s%s'
+             '<div class="hm-jbar" id="hmJbar" hidden><button type="button" class="hm-back" id="hmBack">&larr; World</button>'
+             '<div class="hm-jt1"><b>Japan</b> <span lang="ja">日本</span></div>'
+             '<div class="hm-chips hm-jf" role="group" aria-label="Show on the map">%s</div>'
+             '<a class="hm-hub" href="/japan?src=home_map">Open the Japan hub &rarr;</a></div>'
+             '<button type="button" class="hm-out" id="hmOut" hidden>Zoom out</button>'
+             '<div class="hm-tip" id="hmTip" hidden></div>'
+             '<aside class="hm-card" id="hmCard" hidden aria-live="polite"></aside></div>'
+             '<p class="hm-hint" id="hmHint">Japan is our biggest guide: tap it for %d places, from the airports to the snow monkeys.</p>'
+             '</div></section>'
+             '<section class="hm-jp" id="japan-start" aria-labelledby="hmJpT"><div class="hm-wrap">'
+             '<p class="hm-eye">Going to Japan?</p><h2 id="hmJpT">Six places to start</h2><div class="hm-jts">%s</div></div></section>'
+             '<section class="hm-list" id="destinations" aria-labelledby="hmListT"><div class="hm-wrap">'
+             '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
+             % (n_countries, jp_articles, pocket, chips, wsvg, jsvg, jchips, len(jp_places), tiles, jp_list,
+                "".join(groups), extra)
+             + '<script id="hm-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+             + "<style id=\"hm-css\">" + CSS + "</style><script id=\"hm-js\">" + JS + "</script>" + END)
+    return block
+
+
+CSS = r"""
+:root{--font-display:'DM Sans',sans-serif;--font-body:'DM Sans',sans-serif;--bg:#f7f2ea;--hm-ink:#0f0f23;--hm-sea:#13142e;--hm-land:#2c2f5e;--hm-lit:#e9d8a6}
+html,body{background:#f7f2ea}
+.mesh-bg{display:none}
+.hm,.hm-jp,.hm-list{position:relative;z-index:1}
+body{font-family:'DM Sans',sans-serif}
+.nav,.nav.scrolled{background:rgba(15,15,35,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.hm [hidden],.hm-card[hidden]{display:none!important}
+.nav .nav-brand,.nav .nav-links>a:not(.nav-cta-btn),.nav .nav-links .nav-dd-top{color:#fff}
+.nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
+.mobile-menu-btn span{background:#fff}
+@media (max-width:1024px){.nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}}
+.hm{background:radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:96px max(4vw,16px) 28px;position:relative;overflow:hidden}
+.hm-in{max-width:1240px;margin:0 auto;position:relative}
+.hm-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hm-head{min-width:0;max-width:640px}
+.hm-kick{margin:0 0 10px;font-size:.85rem;font-weight:700;letter-spacing:.02em;color:#5ee6cc}
+.hm h1{font-family:'DM Sans',sans-serif;font-size:clamp(2.3rem,5.4vw,3.6rem);line-height:1.02;letter-spacing:-.03em;margin:0;font-weight:700;color:#fff}
+.hm-sub{margin:12px 0 0;font-size:1.08rem;line-height:1.5;color:#c9cbe6;max-width:34em}
+.hm-search{position:relative;flex:0 1 340px;min-width:0}
+.hm-search label{display:block;font-size:.8rem;font-weight:700;color:#c9cbe6;margin-bottom:6px}
+.hm-search input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;outline:none}
+.hm-search input::placeholder{color:#9ea1c8}
+.hm-search input:focus{border-color:#00C9A7;background:rgba(255,255,255,.12)}
+#hmSug{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:30;max-height:300px;overflow:auto}
+#hmSug li{padding:9px 12px;border-radius:9px;color:#0f0f23;cursor:pointer;font-size:.95rem;display:flex;justify-content:space-between;gap:10px}
+#hmSug li small{color:#6c757d}
+#hmSug li[aria-selected=true],#hmSug li:hover{background:#e9faf5}
+.hm-chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.hm-chip{font:inherit;font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#dfe1f5;cursor:pointer}
+.hm-chip:hover{border-color:#5ee6cc;color:#fff}
+.hm-chip.on{background:#00C9A7;border-color:#00C9A7;color:#0f0f23}
+.hm-chipjp{border-color:rgba(233,69,96,.7);color:#fff}.hm-chipjp span{color:#E94560}
+.hm-chipjp.on{background:#E94560;border-color:#E94560;color:#fff}.hm-chipjp.on span{color:#fff}
+.hm-stage{position:relative;width:100%;aspect-ratio:1000/496;max-height:calc(100vh - 300px);min-height:340px;border-radius:22px;background:radial-gradient(80% 70% at 50% 45%,#1b1d44 0%,#12132b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;touch-action:manipulation}
+.hm-stage.is-jp{aspect-ratio:auto;height:min(78vh,720px)}
+.hm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hm-svg[hidden]{display:none}
+#hmJapan:not([hidden]){animation:hmFade .4s ease-out}@keyframes hmFade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.hm-rest{fill:#2c2f5e;stroke:#3a3e74;stroke-width:.4}
+.hm-c{fill:#e9d8a6;opacity:.9;stroke:#13142e;stroke-width:.5;cursor:pointer;transition:fill .2s,opacity .2s}
+.hm-c:hover,.hm-c.sel{fill:#ffe9a8;opacity:1}
+.hm-cjp{fill:#E94560;opacity:1}.hm-cjp:hover{fill:#ff6b84}
+.hm-dot{cursor:pointer}
+.hm-hit{fill:transparent}
+.hm-core{fill:#00C9A7;stroke:#0f0f23;stroke-width:1.2}
+.hm-pulse{fill:#00C9A7;opacity:.5;transform-box:fill-box;transform-origin:center;animation:hmP 2.6s ease-out infinite}
+.hm-dot:nth-child(3n) .hm-pulse{animation-delay:.9s}.hm-dot:nth-child(3n+1) .hm-pulse{animation-delay:1.7s}
+@keyframes hmP{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(3.2);opacity:0}}
+.hm-dot:hover .hm-core,.hm-dot.sel .hm-core{fill:#fff}
+.hm-djp .hm-core{fill:#E94560;stroke:#fff;stroke-width:1.6}.hm-djp .hm-pulse{fill:#E94560}
+.hm-jlab rect{fill:#E94560}.hm-jlab text{fill:#fff;font:700 12px 'DM Sans',sans-serif}
+.hm-near{fill:#23254f;stroke:#30336a;stroke-width:.6}
+.hm-jland{fill:#e9d8a6;stroke:#13142e;stroke-width:.6}
+.hm-inset{fill:none;stroke:rgba(255,255,255,.25);stroke-dasharray:4 4}
+.hm-insetl{fill:#9ea1c8;font:600 11px 'DM Sans',sans-serif}
+.hm-jd .hm-core{fill:#00C9A7;stroke:#13142e;stroke-width:1.2}
+.hm-jd.hm-big .hm-core{fill:#E94560;stroke:#fff;stroke-width:1.4}.hm-jd.hm-big .hm-pulse{fill:#E94560}
+.hm-jd.hm-air .hm-core{fill:#fff;stroke:#00C9A7;stroke-width:2}
+.hm-pl{font:600 11px 'DM Sans',sans-serif;fill:#fff;paint-order:stroke;stroke:#13142e;stroke-width:3px;stroke-linejoin:round;opacity:0;pointer-events:none;transition:opacity .15s}
+.hm-jd.hm-big .hm-pl{opacity:1;font-weight:700;font-size:12.5px}
+.hm-jd:hover .hm-pl,.hm-jd.sel .hm-pl,.hm-zoomed .hm-pl{opacity:1}
+.hm-jd.off{display:none}
+.hm-jd.sel .hm-core{fill:#fff}
+.hm-jbar{position:absolute;left:14px;top:14px;right:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:5;pointer-events:none}
+.hm-jbar>*{pointer-events:auto}
+.hm-back,.hm-out{font:inherit;font-size:.88rem;font-weight:700;padding:8px 14px;border-radius:999px;border:0;background:#fff;color:#0f0f23;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hm-out{position:absolute;right:14px;bottom:14px;z-index:5}
+.hm-jt1{font-size:1.1rem;color:#fff}.hm-jt1 span{color:#E94560;margin-left:4px}
+.hm-jf{margin:0}
+.hm-jf .hm-chip{background:rgba(19,20,46,.75);padding:6px 12px;font-size:.82rem}
+.hm-jf .hm-chip.on{background:#00C9A7}
+.hm-hub{margin-left:auto;color:#5ee6cc;font-weight:700;font-size:.9rem;text-decoration:none;background:rgba(19,20,46,.75);padding:7px 12px;border-radius:999px}
+.hm-hub:hover{color:#fff}
+.hm-tip{position:absolute;z-index:6;pointer-events:none;background:#fff;color:#0f0f23;font-size:.82rem;font-weight:700;padding:5px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap;transform:translate(-50%,-130%)}
+.hm-card{position:absolute;right:14px;bottom:14px;width:340px;max-height:calc(100% - 28px);overflow:auto;background:#fff;color:#212529;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:8;animation:hmIn .22s ease-out}
+.hm-stage.is-jp .hm-card{top:64px;bottom:auto;max-height:calc(100% - 78px)}
+@keyframes hmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hm-card img{display:block;width:100%;height:112px;object-fit:cover;background:#1a1a3e}
+.hm-cb{padding:14px 18px 18px}
+.hm-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(15,15,35,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.hm-ck{font-size:.75rem;font-weight:700;color:#00a68a;margin:0}
+.hm-card h3{font-size:1.45rem;line-height:1.1;letter-spacing:-.02em;margin:2px 0 4px;color:#0f0f23}
+.hm-card h3 span{color:#E94560;font-weight:600;font-size:1rem;margin-left:6px}
+.hm-cp{font-size:.9rem;color:#6c757d;margin:0 0 10px;line-height:1.4}
+.hm-facts{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+.hm-facts li{font-size:.88rem;line-height:1.4;background:#f7f2ea;border-radius:10px;padding:8px 10px}
+.hm-facts b{display:block;font-size:.74rem;color:#6c757d;font-weight:700}
+.hm-facts a{color:#212529;text-decoration:none}
+.hm-links{display:grid;gap:6px}
+.hm-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#0f0f23;color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
+.hm-links a:hover{background:#00C9A7;color:#0f0f23}
+.hm-links a.pg{background:#e9faf5;color:#0f0f23}
+.hm-links a.pg small{font-weight:600;color:#00a68a}
+.hm-links a.pg:hover{background:#00C9A7}
+.hm-hint{margin:12px 0 0;font-size:.92rem;color:#c9cbe6}
+.hm-wrap{max-width:1240px;margin:0 auto}
+.hm-jp{background:#f7f2ea;padding:56px max(4vw,16px) 24px}
+.hm-eye{color:#E94560;font-weight:700;font-size:.85rem;margin:0 0 4px}
+.hm-jp h2,.hm-list h2{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 20px;color:#0f0f23}
+.hm-jts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hm-jt{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#212529;box-shadow:0 1px 0 rgba(15,15,35,.06),0 8px 24px rgba(15,15,35,.06);transition:transform .15s}
+.hm-jt:hover{transform:translateY(-2px)}
+.hm-jt img{width:100%;height:96px;object-fit:cover;display:block;background:#1a1a3e}
+.hm-jtk{font-size:.74rem;font-weight:700;color:#00a68a;padding:12px 16px 0}
+.hm-jt b{font-size:1.12rem;color:#0f0f23;padding:2px 16px 0;letter-spacing:-.01em}
+.hm-jt>span:last-child{font-size:.9rem;color:#6c757d;padding:2px 16px 14px}
+.hm-list{background:#f7f2ea;padding:36px max(4vw,16px) 56px}
+.hm-lgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}
+.hm-lg h3{font-size:.95rem;font-weight:700;color:#0f0f23;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #0f0f23}
+.hm-lgjp h3{border-color:#E94560}
+.hm-lg ul{list-style:none;margin:0;padding:0;columns:2;column-gap:14px}
+.hm-lg li{margin:0 0 6px;break-inside:avoid}
+.hm-lg a{color:#212529;text-decoration:none;font-size:.95rem}
+.hm-lg a:hover{color:#00a68a;text-decoration:underline}
+.section,.blog-feature,.form-section,.section-cloud,.section-teal{background-color:transparent}
+@media (max-width:900px){.hm-jts{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-lgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+.hm{padding:86px 16px 22px}
+.hm-search{flex:1 1 100%}
+.hm-chips{flex-wrap:nowrap;overflow-x:auto;margin:16px -16px 10px;padding:0 16px;scrollbar-width:none}
+.hm-chips::-webkit-scrollbar{display:none}
+.hm-chip{flex:0 0 auto}
+.hm-stage{aspect-ratio:auto;height:62vw;min-height:230px;border-radius:16px}
+.hm-stage.is-jp{height:min(116vw,640px)}
+.hm-jbar{left:10px;right:10px;top:10px;gap:8px}
+.hm-jt1{display:none}
+.hm-jf{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.hm-hub{font-size:.82rem}
+.hm-card{position:fixed;left:8px;right:8px;bottom:8px;top:auto!important;width:auto;max-height:72vh;border-radius:20px;z-index:200}
+.hm-card img{height:96px}
+.hm-jts{grid-template-columns:1fr 1fr;gap:10px}
+.hm-jt img{height:70px}
+.hm-jt b{font-size:1rem;padding:2px 12px 0}.hm-jtk{padding:10px 12px 0}.hm-jt>span:last-child{font-size:.84rem;padding:2px 12px 12px}
+.hm-lgs{grid-template-columns:1fr 1fr;gap:18px}
+.hm-lg ul{columns:1}
+}
+@media (prefers-reduced-motion:reduce){.hm-pulse{animation:none;opacity:0}.hm-card{animation:none}}
+"""
+
+JS = r"""
+(function(){
+var D=JSON.parse(document.getElementById('hm-data').textContent);
+var stage=document.getElementById('hmStage'),W=document.getElementById('hmWorld'),J=document.getElementById('hmJapan');
+var card=document.getElementById('hmCard'),tip=document.getElementById('hmTip'),jbar=document.getElementById('hmJbar');
+var outB=document.getElementById('hmOut'),chips=document.getElementById('hmChips'),hint=document.getElementById('hmHint');
+var C={},P={};D.countries.forEach(function(c){C[c.k]=c});D.japan.forEach(function(p){P[p.k]=p});
+function ga(a,p){try{if(window.gtag)gtag('event','home_map',{action:a,place:p||''})}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function src(h){return h+(h.indexOf('?')<0?'?':'&')+'src=home_map'}
+var mode='world',vb={},base={world:[0,0,D.wsize[0],D.wsize[1]],japan:[0,0,D.jsize[0],D.jsize[1]]};
+function svg(){return mode=='japan'?J:W}
+function fitBox(b){var r=stage.clientWidth/Math.max(1,stage.clientHeight),x=b[0],y=b[1],w=b[2],h=b[3];
+ if(w/h<r){var nw=h*r;x-=(nw-w)/2;w=nw}else{var nh=w/r;y-=(nh-h)/2;h=nh}return [x,y,w,h]}
+function apply(s,b){s.setAttribute('viewBox',b.map(function(v){return v.toFixed(1)}).join(' '));
+ var k=b[2]/Math.max(1,stage.clientWidth);var ds=s.querySelectorAll('.hm-ds');for(var i=0;i<ds.length;i++)ds[i].setAttribute('transform','scale('+k.toFixed(3)+')');
+ s.__vb=b}
+var anim;
+function zoomTo(b,s,ms,done){s=s||svg();var to=fitBox(b),from=s.__vb||to;cancelAnimationFrame(anim);
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)ms=0;
+ var t0=performance.now();ms=ms==null?650:ms;
+ (function step(t){var u=ms?Math.min(1,(t-t0)/ms):1;u=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  apply(s,from.map(function(v,i){return v+(to[i]-v)*u}));if(u<1)anim=requestAnimationFrame(step);else if(done)done()})(t0)}
+function zoomed(){var s=svg(),b=s.__vb,bb=base[mode];return b&&b[2]<bb[2]*0.8}
+function setOut(){outB.hidden=!zoomed();J.classList.toggle('hm-zoomed',mode=='japan'&&zoomed())}
+function chip(r){var b=chips.querySelectorAll('.hm-chip');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-r')==r)}
+function region(r){closeCard();if(r=='japan'){toJapan();return}
+ if(mode=='japan')toWorld(true);chip(r);zoomTo(D.boxes[r],W,null,setOut);ga('zoom',r)}
+function sel(k){var a=stage.querySelectorAll('.sel');for(var i=0;i<a.length;i++)a[i].classList.remove('sel');
+ if(!k)return;var q=stage.querySelectorAll('[data-k="'+k+'"]');for(i=0;i<q.length;i++)q[i].classList.add('sel')}
+function closeCard(){card.hidden=true;card.innerHTML='';sel(null)}
+function links(pages){return '<div class="hm-links">'+pages.map(function(p){var pg=/-pocket$/.test(p[0]);
+ return '<a href="'+esc(src(p[0]))+'" class="'+(pg?'pg':'')+'" data-p="'+esc(p[0])+'"><span>'+esc(p[1])+'</span>'+(pg?'<small>works offline</small>':'<span aria-hidden="true">&rarr;</span>')+'</a>'}).join('')+'</div>'}
+function show(htmlStr,k){card.innerHTML='<button type="button" class="hm-x" aria-label="Close">&times;</button>'+htmlStr;card.hidden=false;sel(k);
+ card.querySelector('.hm-x').onclick=closeCard;card.scrollTop=0}
+function openCountry(k){var c=C[k];if(!c)return;
+ show('<img src="'+c.scene+'" alt="" width="1000" height="260"><div class="hm-cb"><p class="hm-ck">'+esc(({europe:'Europe',asia:'Asia',mideast:'Middle East',americas:'The Americas',oceania:'Oceania'})[c.region])+'</p>'
+ +'<h3>'+esc(c.name)+'</h3><p class="hm-cp">'+esc(c.places)+'</p><ul class="hm-facts">'
+ +c.facts.map(function(f){return '<li><a href="'+esc(src(f[2]))+'"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</a></li>'}).join('')+'</ul>'+links(c.pages)+'</div>',k);ga('open',k)}
+function openPlace(k){var p=P[k];if(!p)return;
+ show('<img src="'+p.scene+'" alt="" width="1000" height="260"><div class="hm-cb"><p class="hm-ck">Japan</p><h3>'+esc(p.name)+'<span lang="ja">'+esc(p.jp)+'</span></h3>'
+ +'<p class="hm-cp">'+(p.pages.length==1?'Our guide':p.pages.length+' guides')+' for '+esc(p.name)+'.</p>'+links(p.pages)+'</div>',k);ga('open','jp-'+k)}
+function toJapan(){closeCard();chip('japan');hint.hidden=true;var jb=D.jbox,b=[jb[0][0]-20,jb[0][1]-20,jb[1][0]-jb[0][0]+40,jb[1][1]-jb[0][1]+40];
+ mode='world';zoomTo(b,W,550,function(){mode='japan';W.setAttribute('hidden','');J.removeAttribute('hidden');stage.classList.add('is-jp');jbar.hidden=false;
+  requestAnimationFrame(function(){apply(J,fitBox(base.japan));setOut()})});ga('japan','')}
+function toWorld(quiet){closeCard();mode='world';J.setAttribute('hidden','');W.removeAttribute('hidden');stage.classList.remove('is-jp');jbar.hidden=true;hint.hidden=false;
+ requestAnimationFrame(function(){if(!quiet){chip('world');zoomTo(base.world,W,500,setOut)}else apply(W,W.__vb||fitBox(base.world))})}
+document.getElementById('hmBack').onclick=function(){toWorld()};
+outB.onclick=function(){closeCard();if(mode=='japan')zoomTo(base.japan,J,450,setOut);else{chip('world');zoomTo(base.world,W,450,setOut)}};
+chips.addEventListener('click',function(e){var b=e.target.closest('.hm-chip');if(b)region(b.getAttribute('data-r'))});
+jbar.addEventListener('click',function(e){var b=e.target.closest('.hm-chip');if(!b)return;var f=b.getAttribute('data-f');
+ var all=jbar.querySelectorAll('.hm-chip');for(var i=0;i<all.length;i++)all[i].classList.toggle('on',all[i]==b);
+ var d=J.querySelectorAll('.hm-jd');for(i=0;i<d.length;i++){var t=d[i].getAttribute('data-t').split(' ');d[i].classList.toggle('off',f!='all'&&t.indexOf(f)<0)}
+ closeCard();ga('filter',f)});
+// a tap: one dot opens its card; several dots close together zoom in first
+function px(s,pt){var b=s.__vb,k=stage.clientWidth/b[2];return [(pt[0]-b[0])*k,(pt[1]-b[1])*k]}
+function near(s,e){var r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,list=mode=='japan'?D.japan.filter(function(p){var g=J.querySelector('[data-k="'+p.k+'"]');return !g.classList.contains('off')}):D.countries.concat([{k:'jp',dot:jdot()}]);
+ return list.map(function(p){var q=px(s,p.dot);return {k:p.k,d:Math.hypot(q[0]-x,q[1]-y),dot:p.dot}}).filter(function(o){return o.d<24}).sort(function(a,b){return a.d-b.d})}
+function jdot(){var g=W.querySelector('.hm-djp').getAttribute('transform').match(/[\d.]+/g);return [+g[0],+g[1]]}
+stage.addEventListener('click',function(e){if(e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;var s=svg(),n=near(s,e);
+ var el=e.target.closest('[data-k]'),k=el&&el.getAttribute('data-k');
+ if(n.length>1&&n[1].d-n[0].d<10){var xs=n.map(function(o){return o.dot[0]}),ys=n.map(function(o){return o.dot[1]});
+  var cx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2,sp=Math.max(Math.max.apply(0,xs)-Math.min.apply(0,xs),Math.max.apply(0,ys)-Math.min.apply(0,ys),mode=='japan'?40:30)*2.4;
+  closeCard();zoomTo([cx-sp/2,cy-sp/2,sp,sp],s,null,setOut);ga('zoom','tap');return}
+ if(n.length)k=n[0].k;if(!k){closeCard();return}
+ if(k=='jp'){toJapan();return}if(mode=='japan')openPlace(k);else openCountry(k)});
+// hover label on wide screens
+var fine=window.matchMedia&&matchMedia('(hover: hover)').matches;
+stage.addEventListener('mousemove',function(e){if(!fine)return;var el=e.target.closest('[data-k]');if(!el||mode=='japan'){tip.hidden=true;return}
+ var k=el.getAttribute('data-k');if(k=='jp'||!C[k]){tip.hidden=true;return}var r=stage.getBoundingClientRect();
+ tip.textContent=C[k].name;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.hidden=false});
+stage.addEventListener('mouseleave',function(){tip.hidden=true});
+card.addEventListener('click',function(e){var a=e.target.closest('a');if(a)ga('link',a.getAttribute('data-p')||a.getAttribute('href'))});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!card.hidden)closeCard()});
+// search
+var q=document.getElementById('hmQ'),sug=document.getElementById('hmSug'),items=[],cur=-1;
+var all=D.countries.map(function(c){return {n:c.name,s:c.places,go:function(){region(c.region);setTimeout(function(){openCountry(c.k)},700)}}})
+ .concat([{n:'Japan',s:'Our biggest guide',go:toJapan}])
+ .concat(D.japan.map(function(p){return {n:p.name,s:'Japan',go:function(){if(mode!='japan'){toJapan();setTimeout(function(){openPlace(p.k)},900)}else openPlace(p.k)}}}));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function render(){var v=norm(q.value.trim());cur=-1;if(!v){sug.hidden=true;return}
+ function rank(o){var n=norm(o.n);return n.indexOf(v)==0?0:n.indexOf(' '+v)>=0?1:n.indexOf(v)>=0?2:3}
+ items=all.filter(function(o){return rank(o)<3||norm(o.s).indexOf(v)>=0}).sort(function(a,b){return rank(a)-rank(b)}).slice(0,7);
+ if(!items.length){sug.innerHTML='<li aria-disabled="true">No guide yet for that place</li>';sug.hidden=false;return}
+ sug.innerHTML=items.map(function(o,i){return '<li role="option" data-i="'+i+'">'+esc(o.n)+'<small>'+esc(o.s.split(' · ').slice(0,2).join(', '))+'</small></li>'}).join('');sug.hidden=false}
+function pick(i){var o=items[i];if(!o)return;sug.hidden=true;q.value=o.n;q.blur();stage.scrollIntoView({behavior:'smooth',block:'center'});o.go();ga('search',o.n)}
+q.addEventListener('input',render);
+q.addEventListener('keydown',function(e){var li=sug.querySelectorAll('li[role=option]');if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(!li.length)return;cur=(cur+(e.key=='ArrowDown'?1:-1)+li.length)%li.length;for(var i=0;i<li.length;i++)li[i].setAttribute('aria-selected',i==cur)}else if(e.key=='Enter'){e.preventDefault();pick(cur<0?0:cur)}else if(e.key=='Escape')sug.hidden=true});
+sug.addEventListener('mousedown',function(e){var li=e.target.closest('li[data-i]');if(li){e.preventDefault();pick(+li.getAttribute('data-i'))}});
+q.closest('form').addEventListener('submit',function(e){e.preventDefault();pick(0)});
+q.addEventListener('blur',function(){setTimeout(function(){sug.hidden=true},150)});
+function init(){apply(W,fitBox(base.world));apply(J,fitBox(base.japan))}
+init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var s=svg();apply(s,fitBox(s.__vb&&zoomed()?s.__vb:base[mode]));setOut()},120)});
+})();
+"""
+
+PARTICLE_START = "<script>\n// ===== INTERACTIVE PARTICLE MESH ====="
+FONTS_OLD = "family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap"
+FONTS_NEW = "family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+
+
+def main():
+    s = open(INDEX).read()
+    block = build()
+    if START in s:
+        i, j = s.index(START), s.index(END) + len(END)
+        s = s[:i] + block + s[j:]
+    else:
+        m = re.search(r'<section class="hero" id="heroSection">.*?</section>', s, re.S)
+        if not m or s.count('<section class="hero" id="heroSection">') != 1:
+            die("old hero not found exactly once")
+        s = s[:m.start()] + block + s[m.end():]
+        # the particle mesh script drew on the old hero's canvas
+        if s.count(PARTICLE_START) != 1:
+            die("particle script not found exactly once")
+        i = s.index(PARTICLE_START)
+        j = s.index("</script>", i) + len("</script>")
+        s = s[:i] + s[j:]
+        if s.count(FONTS_OLD) != 2:
+            die("font links not found")
+        s = s.replace(FONTS_OLD, FONTS_NEW)
+    if "heroCanvas" in s:
+        die("heroCanvas still referenced")
+    open(INDEX, "w").write(s)
+    print("w180 done: %d bytes in the map block" % len(block))
+
+
+if __name__ == "__main__":
+    main()
