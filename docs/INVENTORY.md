@@ -240,6 +240,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w175_meta_pixel.py` | w175: the Meta pixel on the site's pages, for measuring and retargeting our Facebook and Instagram ads (11 Dec 2026, owner: |
 | `w176_sakura_email.py` | w176: "Email me the bloom table" on the cherry blossom article (11 Dec 2026, B178, owner: "I need leads"; the Meta and |
 | `w177_landed_signal.py` | w177: the "landed" signal on our ad landing pages (11 Dec 2026, B179, owner: "yes, build the landed signal"). |
+| `w178_404_page.py` | w178: build public/404.html, our "page not found" page, with the site's own top menu and footer (11 Dec 2026, B184). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
@@ -252,6 +253,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `tours_card.py` | The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (Japan) and w170 (beyond Japan). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
 | `wide_boxes.py` | Wide-screen layouts for the partner boxes (airport transfer, eSIM, car hire, travel insurance, travel SIM, day tours). |
+| `404_body.html` | data file read by the scripts above |
 | `about_eval.mjs` | data file read by the scripts above |
 | `budget_examples.json` | data file read by the scripts above |
 | `budget_examples.mjs` | data file read by the scripts above |
