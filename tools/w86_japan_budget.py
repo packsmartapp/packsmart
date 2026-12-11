@@ -1593,6 +1593,12 @@ assert _rule, "email-chat.js: the budget query rule changed"
 _keys = [x.split(":")[0] for x in re.search(r"var S=\{([^}]*)\}", PAGE).group(1).split(",")] + re.findall(r"(\w+):'[a-z]+'", re.search(r"SEL=\{([^}]*)\}", PAGE).group(1))
 assert all(re.fullmatch(r"[a-z][a-z0-9]{0,%s}" % _rule.group(2), k) for k in _keys), "a planner key the budget email rejects"
 assert len(_keys) <= int(_rule.group(3)) + 1, "more planner keys (%d) than the budget email accepts" % len(_keys)
+# the budget email shows the reader's currency at the page's own round rates (11 Dec 2026, B183): BUDGET_CUR there must
+# match DATA here, and the page must still put cu= in the budget's address
+_bc = re.search(r"const BUDGET_CUR = \{ USD: \['US\$', ([\d.]+),.*?INR: \['\\u20b9', ([\d.]+),.*?PHP: \['\\u20b1', ([\d.]+),.*?IDR: \['Rp', 1 / ([\d.]+),", _em)
+assert _bc, "email-chat.js: BUDGET_CUR changed"
+assert [float(x) for x in _bc.groups()] == [float(DATA[k]) for k in ("usdJpy", "inrJpy", "phpJpy", "idrPerJpy")], "email-chat.js BUDGET_CUR rates differ from DATA: " + str(_bc.groups())
+assert "q.push('cu='+CUR)" in PAGE, "the planner no longer puts cu= in the budget address (the email reads it)"
 FROM_HTML = "".join('<optgroup label="' + g + '">' + "".join('<option value="' + c + '">' + n + "</option>" for c, n in cs) + "</optgroup>" for g, cs in FROM)
 LINKS_OUT = {k: v for k, v in LINKS.items() if TOURS_ON or not k.startswith("tours")}
 

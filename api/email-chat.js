@@ -370,6 +370,19 @@ function budgetGuidesHtml(SITE, keys) {
     '<a href="' + SITE + '/pocket-guides?src=budget_email" style="color:#0a8f78;font-weight:bold;">All ' + Object.keys(GM_GUIDES).length + ' Pocket Guides &rarr;</a></p>';
 }
 
+// The reader's currency in the budget email (11 Dec 2026, B183): the planner puts cu=INR, PHP, IDR or USD in the budget's
+// address when the reader sees that currency (an ad's src or the time zone); the email shows it under the yen, at the
+// same round rates the page states. w86 fails if these differ from its DATA. [symbol, yen per unit, rounding step, label]
+const BUDGET_CUR = { USD: ['US$', 155, 100, '\u00a5155 = US$1'], INR: ['\u20b9', 1.8, 1000, '\u00a51.8 = \u20b91'], PHP: ['\u20b1', 2.7, 1000, '\u00a52.7 = \u20b11'], IDR: ['Rp', 1 / 106, 100000, '\u00a51 = Rp106'] };
+export function budgetLocal(cu, lo, hi) {
+  const c = BUDGET_CUR[cu];
+  if (!c) return null;
+  const r = v => Math.max(c[2], Math.round(v / c[1] / c[2]) * c[2]);
+  const f = v => v.toLocaleString(cu === 'INR' ? 'en-IN' : 'en-US');
+  const a = r(lo), z = r(hi);
+  return { total: 'About ' + c[0] + f(a) + (z > a ? '\u2013' + f(z) : ''), rate: 'at about ' + c[3] };
+}
+
 async function sendBudget(req, res, b, email, country, origin) {
   const q = String(b.q || '');
   // the planner's keys and up to 200 of them; w86 asserts its own keys fit this rule
@@ -387,6 +400,7 @@ async function sendBudget(req, res, b, email, country, origin) {
   const open = SITE + '/japan-budget?' + q + '&src=budget_email';
   const yen = v => '¥' + v.toLocaleString('en-US');
   const total = yen(lo) + (hi > lo ? '–' + yen(hi).slice(1) : '');
+  const loc = budgetLocal(P.cu, lo, hi);   // null for yen readers: the email stays as it was
   const ad = n('ad') + n('tn'), ch = n('ch'), inf = n('in'), ppl = ad + ch + inf;
   const CITIES = [['nt', 'Tokyo'], ['nk', 'Kyoto'], ['no', 'Osaka'], ['nhr', 'Hiroshima'], ['nf', 'Fukuoka'], ['nh', 'Hokkaido'], ['nng', 'Nagoya'], ['nkz', 'Kanazawa'], ['nty', 'Takayama'], ['nhk', 'Hakuba']];   // the planner's cities (w86 CK)
   const areas = CITIES.filter(a => n(a[0])).map(a => n(a[0]) + ' in ' + a[1]);
@@ -411,6 +425,7 @@ async function sendBudget(req, res, b, email, country, origin) {
     '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(trip) + '</p>' +
     '<div style="background:#0f0f23;border-radius:14px;padding:18px 16px;color:#ffffff;">' +
     '<div style="font-size:13px;color:#bfc6d6;">Your estimated budget</div><div style="font-size:28px;font-weight:bold;color:#00C9A7;margin:4px 0;">' + total + '</div>' +
+    (loc ? '<div style="font-size:18px;font-weight:bold;color:#ffffff;margin:0 0 6px;">' + esc(loc.total) + ' <span style="font-size:13px;font-weight:normal;color:#bfc6d6;">(' + esc(loc.rate) + '; you pay in yen in Japan)</span></div>' : '') +
     '<div style="font-size:13px;color:#bfc6d6;">About ' + yen(Math.round(lo / Math.max(1, ppl))) + ' per person, for the costs priced on the page. Prices from official pages where we have them, rounded.</div></div>' +
     '<p style="text-align:center;margin:22px 0 10px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open your budget</a></p>' +
     '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 22px;">The full breakdown, and you can change anything. Fares and prices may have moved since.</p>' +
@@ -421,20 +436,20 @@ async function sendBudget(req, res, b, email, country, origin) {
     askLine(SITE, 'budget_email') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
-  const text = 'Your Japan trip budget\n' + trip + '\n\nYour estimated budget: ' + total + '\n\nOpen your budget: ' + open + '\n\nTo book:\n' +
+  const text = 'Your Japan trip budget\n' + trip + '\n\nYour estimated budget: ' + total + (loc ? '\n' + loc.total + ' (' + loc.rate + '; you pay in yen in Japan)' : '') + '\n\nOpen your budget: ' + open + '\n\nTo book:\n' +
     (plain.length ? plain.map(t => '- ' + t).join('\n') + '\n' : '') + BUDGET_LINKS.filter(l => want.includes(l[0])).map(l => '- ' + (l[0].includes('-') ? l[2] : l[1]) + ': ' + l[3]).join('\n') +
     (pg.length ? '\n\nYour Pocket Guides (no app, works offline; add each to your Home Screen, open it once while online, wait for "Ready offline"):\n' + pg.map(k => '- ' + GM_GUIDES[k].name + ': ' + SITE + '/' + k + '-pocket?src=budget_email').join('\n') + '\n- All Pocket Guides: ' + SITE + '/pocket-guides?src=budget_email' : '') +
     '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/japan?src=budget_email#ask';
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'budget' }), to: email, subject: 'Your Japan trip budget: ' + total, html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'budget' }), to: email, subject: 'Your Japan trip budget: ' + (loc ? loc.total.replace('About', 'about') : total), html, text });
     step = 'copy';   // the reader's email is out: a failed copy to hello@ is logged, never shown to the reader as a failure
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
       subject: '[Packy signup] budget only | Japan | from the budget calculator',
       text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the budget calculator ("Email it to me")' +
-        '\nTrip: ' + trip + '\nEstimate: ' + total + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+        '\nTrip: ' + trip + '\nEstimate: ' + total + (loc ? ' (' + loc.total + ')' : '') + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
     }).catch(e => console.log(JSON.stringify({ ev: 'email_budget_copy', ok: false, code: e && e.code })));
     console.log(JSON.stringify({ ev: 'email_budget', country, tips, ok: true }));
     return res.status(200).json({ ok: true });
