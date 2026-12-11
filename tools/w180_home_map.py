@@ -117,7 +117,7 @@ def build():
             "k": c["key"], "iso": str(c["iso"]).zfill(3), "name": g["name"], "region": REGION_OF[g["region"]],
             "places": text(g["places"]), "scene": write_scene(g["scene"]), "c": "#" + g["c2"],
             "facts": [[text(x[1]), text(x[2]), c["guide"] and "/blog/%s#%s" % (c["guide"], x[3])] for x in q],
-            "pages": c["pages"], "dot": world["dots"][c["key"]],
+            "pages": c["pages"], "dot": world["dots"][c["key"]], "ll": [c["lon"], c["lat"]],
         })
     jp_places = []
     pocket = 0
@@ -193,7 +193,8 @@ def build():
         boxes[r] = [round(x0 - pad, 1), round(y0 - pad, 1), round(x1 - x0 + 2 * pad, 1), round(y1 - y0 + 2 * pad, 1)]
 
     data = {"countries": countries, "japan": jp_places, "boxes": boxes, "jbox": world["japanBox"],
-            "jsize": [japan["w"], japan["h"]], "wsize": [world["w"], world["h"]]}
+            "jsize": [japan["w"], japan["h"]], "wsize": [world["w"], world["h"]],
+            "jll": next([c["lon"], c["lat"]] for c in places["countries"] if c.get("japan"))}
 
     chips = "".join('<button type="button" class="hm-chip%s" data-r="%s">%s</button>' % (" on" if k == "world" else "", k, v)
                     for k, v in REGIONS)
@@ -253,7 +254,7 @@ def build():
              '<button type="button" class="hm-out" id="hmOut" hidden>Zoom out</button>'
              '<div class="hm-tip" id="hmTip" hidden></div>'
              '<aside class="hm-card" id="hmCard" hidden aria-live="polite"></aside></div>'
-             '<p class="hm-hint" id="hmHint">Japan is our biggest guide: tap it for %d places, from the airports to the snow monkeys.</p>'
+             '<p class="hm-hint" id="hmHint">Japan is our biggest guide: tap it for %d places, from the airports to the snow monkeys.<span id="hmSpinTip"> Drag the map sideways to turn the world.</span></p>'
              '</div></section>'
              '<section class="hm-jp" id="japan-start" aria-labelledby="hmJpT"><div class="hm-wrap">'
              '<p class="hm-eye">Going to Japan?</p><h2 id="hmJpT">Six places to start</h2><div class="hm-jts">%s</div></div></section>'
@@ -261,7 +262,7 @@ def build():
              '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
              % (n_countries, jp_articles, pocket, chips, jchips, len(jp_places), tiles, jp_list,
                 "".join(groups), extra)
-             + "<style id=\"hm-css\">" + CSS + LOWER_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
+             + "<style id=\"hm-css\">" + CSS + LOWER_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data)).replace("__SPINJS__", spin_js()).replace("__SPINDATA__", spin_data())
              + "</script>" + END)
     return block
 
@@ -273,6 +274,30 @@ def map_url(wsvg, jsvg, data):
     if not os.path.exists(p) or open(p).read() != body:
         open(p, "w").write(body)
     return "/home-map.json?v=" + hashlib.sha1(body.encode()).hexdigest()[:10]
+
+
+def _write(name, body):
+    p = os.path.join(ROOT, "public", name)
+    if not os.path.exists(p) or open(p).read() != body:
+        open(p, "w").write(body)
+    return "/%s?v=%s" % (name, hashlib.sha1(body.encode()).hexdigest()[:10])
+
+
+def spin_js():
+    """The map-turning code's libraries (d3-array, d3-geo, topojson-client; ISC), loaded only once the map shows."""
+    v = os.path.join(ROOT, "tools", "vendor")
+    parts = [open(os.path.join(v, f)).read().strip() for f in ("d3-array.min.js", "d3-geo.min.js", "topojson-client.min.js")]
+    return _write("home-spin.js", "/* PackSmart home map: d3-array, d3-geo and topojson-client, ISC licence (see each line below). */\n"
+                  + "\n".join(parts) + "\n")
+
+
+def spin_data():
+    """The world's countries as longitude and latitude (Natural Earth via world-atlas 110m), no Antarctica, no names."""
+    t = json.load(open(os.path.join(ROOT, "tools", "vendor", "countries-110m.json")))
+    t["objects"] = {"countries": {"type": "GeometryCollection", "geometries": [
+        {k: g[k] for k in ("type", "arcs", "id") if k in g}
+        for g in t["objects"]["countries"]["geometries"] if g.get("id") != "010"]}}
+    return _write("home-spin.json", json.dumps(t, separators=(",", ":")))
 
 
 CSS = r"""
@@ -314,6 +339,10 @@ body{font-family:'DM Sans',sans-serif}
 .hm-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#9ea1c8;font-size:.95rem;padding:16px;text-align:center}
 .hm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hm-svg[hidden]{display:none}
+.hm-stage:not(.is-jp){touch-action:pan-y}
+.hm-stage:not(.is-jp) #hmWorld{cursor:grab}
+.hm-stage.hm-drag,.hm-stage.hm-drag *{cursor:grabbing!important}
+.hm-stage.hm-drag .hm-c{transition:none}
 #hmJapan:not([hidden]){animation:hmFade .4s ease-out}@keyframes hmFade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .hm-rest{fill:#2c2f5e;stroke:#3a3e74;stroke-width:.4}
 .hm-c{fill:#e9d8a6;opacity:.9;stroke:#13142e;stroke-width:.5;cursor:pointer;transition:fill .2s,opacity .2s}
@@ -433,6 +462,24 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function src(h){return h+(h.indexOf('?')<0?'?':'&')+'src=home_map'}
 var mode='world',vb={},base={world:[0,0,D.wsize[0],D.wsize[1]],japan:[0,0,D.jsize[0],D.jsize[1]]};
 function svg(){return mode=='japan'?J:W}
+var SP={l:0,ready:false,load:null,co:0,draw:function(){}};
+function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function spinLoad(){if(SP.load)return SP.load;
+ SP.load=loadJs('__SPINJS__').then(function(){return fetch('__SPINDATA__')}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){
+  var T=window.topojson,G=window.d3;if(!T||!G||!G.geoNaturalEarth1)throw 0;
+  var all=T.feature(t,t.objects.countries).features,by={};all.forEach(function(f){by[f.id]=f});
+  var proj=G.geoNaturalEarth1().rotate([-10,0]).fitExtent([[4,4],[D.wsize[0]-4,520]],{type:'FeatureCollection',features:all}),path=G.geoPath(proj).digits(1);
+  var cov={'392':1};D.countries.forEach(function(c){cov[c.iso]=1});
+  var rest=T.merge(t,t.objects.countries.geometries.filter(function(g){return !cov[g.id]})),restEl=W.querySelector('.hm-rest');
+  var shapes=[].map.call(W.querySelectorAll('path.hm-c'),function(p){var k=p.getAttribute('data-k');return [p,by[k=='jp'?'392':C[k].iso]]}).filter(function(a){return a[1]});
+  var dots=[].map.call(W.querySelectorAll('.hm-dot'),function(g){var k=g.getAttribute('data-k');return [g,k=='jp'?{ll:D.jll}:C[k]]});
+  SP.draw=function(l){SP.l=l;proj.rotate([-10+l,0]);restEl.setAttribute('d',path(rest)||'');
+   for(var i=0;i<shapes.length;i++)shapes[i][0].setAttribute('d',path(shapes[i][1])||'');
+   for(i=0;i<dots.length;i++){var o=dots[i][1],q=proj(o.ll);if(o.dot)o.dot=[+q[0].toFixed(1),+q[1].toFixed(1)];dots[i][0].setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')')}
+   if(jl&&W.__vb)jl.setAttribute('transform',px(W,proj(D.jll))[0]<150?'translate(138 0)':'')};
+  var jl=W.querySelector('.hm-jlab');
+  SP.ready=true}).catch(function(){SP.load=null});
+ return SP.load}
 function fitBox(b){var r=stage.clientWidth/Math.max(1,stage.clientHeight),x=b[0],y=b[1],w=b[2],h=b[3];
  if(w/h<r){var nw=h*r;x-=(nw-w)/2;w=nw}else{var nh=w/r;y-=(nh-h)/2;h=nh}return [x,y,w,h]}
 function apply(s,b){s.setAttribute('viewBox',b.map(function(v){return v.toFixed(1)}).join(' '));
@@ -440,10 +487,11 @@ function apply(s,b){s.setAttribute('viewBox',b.map(function(v){return v.toFixed(
  s.__vb=b}
 var anim;
 function zoomTo(b,s,ms,done){s=s||svg();var to=fitBox(b),from=s.__vb||to;cancelAnimationFrame(anim);
+ var l0=(s==W&&SP.ready)?SP.l:0;cancelAnimationFrame(SP.co);
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)ms=0;
  var t0=performance.now();ms=ms==null?650:ms;
  (function step(t){var u=ms?Math.min(1,(t-t0)/ms):1;u=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-  apply(s,from.map(function(v,i){return v+(to[i]-v)*u}));if(u<1)anim=requestAnimationFrame(step);else if(done)done()})(t0)}
+  apply(s,from.map(function(v,i){return v+(to[i]-v)*u}));if(l0)SP.draw(l0*(1-u));if(u<1)anim=requestAnimationFrame(step);else if(done)done()})(t0)}
 function zoomed(){var s=svg(),b=s.__vb,bb=base[mode];return b&&b[2]<bb[2]*0.8}
 function setOut(){outB.hidden=!zoomed();J.classList.toggle('hm-zoomed',mode=='japan'&&zoomed())}
 function chip(r){var b=chips.querySelectorAll('.hm-chip');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-r')==r)}
@@ -480,7 +528,7 @@ function px(s,pt){var b=s.__vb,k=stage.clientWidth/b[2];return [(pt[0]-b[0])*k,(
 function near(s,e){var r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,list=mode=='japan'?D.japan.filter(function(p){var g=J.querySelector('[data-k="'+p.k+'"]');return !g.classList.contains('off')}):D.countries.concat([{k:'jp',dot:jdot()}]);
  return list.map(function(p){var q=px(s,p.dot);return {k:p.k,d:Math.hypot(q[0]-x,q[1]-y),dot:p.dot}}).filter(function(o){return o.d<24}).sort(function(a,b){return a.d-b.d})}
 function jdot(){var g=W.querySelector('.hm-djp').getAttribute('transform').match(/[\d.]+/g);return [+g[0],+g[1]]}
-stage.addEventListener('click',function(e){if(e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;var s=svg(),n=near(s,e);
+stage.addEventListener('click',function(e){if(moved){moved=false;return}if(e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;var s=svg(),n=near(s,e);
  var el=e.target.closest('[data-k]'),k=el&&el.getAttribute('data-k');
  if(n.length>1&&n[1].d-n[0].d<10){var xs=n.map(function(o){return o.dot[0]}),ys=n.map(function(o){return o.dot[1]});
   var cx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2,sp=Math.max(Math.max.apply(0,xs)-Math.min.apply(0,xs),Math.max.apply(0,ys)-Math.min.apply(0,ys),mode=='japan'?40:30)*2.4;
@@ -489,6 +537,24 @@ stage.addEventListener('click',function(e){if(e.target.closest('.hm-card,.hm-jba
  if(k=='jp'){toJapan();return}if(mode=='japan')openPlace(k);else openCountry(k)});
 // hover label on wide screens
 var fine=window.matchMedia&&matchMedia('(hover: hover)').matches;
+// drag the world map sideways: the map stays flat and the world turns under it (owner, 11 Dec 2026)
+if(!fine){var stip=document.getElementById('hmSpinTip');if(stip)stip.textContent=' Swipe the map sideways to turn the world.'}
+var dr=null,moved=false,spun=false,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function deg(){return (W.__vb?W.__vb[2]:D.wsize[0])/Math.max(1,stage.clientWidth)*360/(D.wsize[0]-8)}
+stage.addEventListener('pointerdown',function(e){moved=false;if(mode!='world'||(e.button&&e.button>0)||e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;
+ spinLoad();cancelAnimationFrame(SP.co);dr={x:e.clientX,y:e.clientY,lx:e.clientX,t:performance.now(),v:0,id:e.pointerId,go:false}});
+stage.addEventListener('pointermove',function(e){if(!dr||e.pointerId!=dr.id)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+ if(!dr.go){if(Math.abs(dx)<7)return;if(Math.abs(dy)>Math.abs(dx)){dr=null;return}
+  dr.go=true;moved=true;tip.hidden=true;stage.classList.add('hm-drag');try{stage.setPointerCapture(e.pointerId)}catch(x){}}
+ var now=performance.now(),d=(e.clientX-dr.lx)*deg();dr.lx=e.clientX;dr.v=d/Math.max(8,now-dr.t);dr.t=now;if(SP.ready)spinBy(d)});
+function endDrag(e){if(!dr||e.pointerId!=dr.id)return;var d=dr;dr=null;if(!d.go)return;stage.classList.remove('hm-drag');
+ if(performance.now()-d.t<90&&!calm)coast(d.v);if(!spun){spun=true;ga('spin','')}}
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+stage.addEventListener('pointerover',function(){if(mode=='world')spinLoad()},{once:true});
+setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){spinLoad()})},3000);
+var pend=0,raf=0;
+function spinBy(d){pend+=d;if(!raf)raf=requestAnimationFrame(function(){raf=0;var l=SP.l+pend;pend=0;l=((l+180)%360+360)%360-180;SP.draw(l)})}
+function coast(v){var t0=performance.now();(function f(t){var dt=Math.min(40,t-t0);t0=t;v*=Math.pow(.993,dt);if(Math.abs(v)<.004||mode!='world')return;spinBy(v*dt);SP.co=requestAnimationFrame(f)})(t0)}
 stage.addEventListener('mousemove',function(e){if(!fine)return;var el=e.target.closest('[data-k]');if(!el||mode=='japan'){tip.hidden=true;return}
  var k=el.getAttribute('data-k');if(k=='jp'||!C[k]){tip.hidden=true;return}var r=stage.getBoundingClientRect();
  tip.textContent=C[k].name;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.hidden=false});
