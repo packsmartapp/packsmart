@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 10 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 11 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -235,6 +235,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w173_japan_tile_icons.py` | w173: drawn icons on the "What do you need first?" tiles of the Japan articles (9 Dec 2026, owner: "these icons look |
 | `w174_table_scroll.py` | w174: tables swipe sideways on phones (10 Dec 2026, owner: "some places the tables is not swipe-able"). |
 | `w175_commons_photos.py` | w175: replacement photos from Wikimedia Commons (B35, step 2 of the 23 Nov 2026 photo fix). |
+| `w175_meta_pixel.py` | w175: the Meta pixel on the site's pages, for measuring and retargeting our Facebook and Instagram ads (11 Dec 2026, owner: |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
@@ -251,6 +252,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `budget_examples.json` | data file read by the scripts above |
 | `budget_examples.mjs` | data file read by the scripts above |
 | `inbound_eval.mjs` | data file read by the scripts above |
+| `meta_pixel.json` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
 | `recheck_dates.json` | data file read by the scripts above |

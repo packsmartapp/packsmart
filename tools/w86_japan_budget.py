@@ -32,6 +32,8 @@ Tickets (Overseas Purchase) page named, no seller named), LEGOLAND Japan (lj; pr
 the sandbox: from 4,900 / 3,700 yen, up to the visitor bureau's seasonal top; 3 to 18 at the child price), Nagoya Castle (nc; the keep closed) and the SCMAGLEV and Railway
 Park (mg). Facts only from docs/research/nagoya-sources.md (read 2 Dec 2026). Also: api/email-chat.js (the city in the
 budget email), api/ask.js and api/_offers.js (Packy's budget button prefills Nagoya and the four cards).
+Ad visitors (11 Dec 2026, B176): a paid visit (gclid, utm_medium paid, our src=ads_... or the Google ad's src=gads_...) skips the
+"How it works" pop-up, and an "Email me my budget" button after the example trips opens the email box.
 Writes public/japan-budget.html. Run after w85 and before w72:  python3 tools/w86_japan_budget.py
 """
 import json, os, re, sys
@@ -726,7 +728,8 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .ext td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.ext tr:nth-child(even) td{background:#f8fcfb}
 .ext td b{display:block;color:var(--dark)}.ext td small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
 .ext a.exv{color:var(--dark);font-weight:800;text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:3px;white-space:nowrap}
-.exn{font-size:.8rem;color:var(--muted)}.exc{white-space:nowrap}
+.exn{font-size:.8rem;color:var(--muted)}
+.exmail{margin:16px 0 0;padding:14px 16px;background:#f0faf7;border-left:3px solid var(--primary);border-radius:0 12px 12px 0}.exmail p{margin:0 0 10px}.exbtn{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:11px 18px;cursor:pointer;min-height:44px}.exc{white-space:nowrap}
 .exq details{border-bottom:1px solid var(--line);padding:10px 0}.exq summary{cursor:pointer;font-weight:800;color:var(--dark);font-size:.95rem}
 .exq details p{margin:8px 0 2px;font-size:.92rem}
 @media(max-width:600px){.ext thead{display:none}.ext,.ext tbody,.ext tr,.ext td{display:block;width:auto}.ext tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
@@ -858,13 +861,13 @@ var CUR='JPY',CURS={JPY:['¥',1,1],USD:['$',D.usdJpy,1],INR:['₹',D.inrJpy,10]}
 function abt(n){var cc=CURS[CUR],rd=CUR==='USD'?100:1000;return y(Math.round(n/cc[1]/rd)*rd*cc[1]);}
 function y(n){var c=CURS[CUR],v=n/c[1];v=Math.round(v/c[2])*c[2];return c[0]+Math.round(v).toLocaleString(CUR==='INR'?'en-IN':'en-US');}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-var INTRO=null;function introOn(){if(INTRO!==null)return INTRO;var seen=false;try{seen=localStorage.getItem('budgetIntro')==='1';}catch(e){}INTRO=!seen&&!/[?&](nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|ad|ch|dn|ds|fr|hs|fs|cr)=/.test(location.search);return INTRO;}
+var INTRO=null;function introOn(){if(INTRO!==null)return INTRO;var seen=false;try{seen=localStorage.getItem('budgetIntro')==='1';}catch(e){}INTRO=!seen&&!(ATTR&&ATTR.paid)&&!/[?&](nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|ad|ch|dn|ds|fr|hs|fs|cr)=/.test(location.search);return INTRO;}
 function introDone(){INTRO=false;try{localStorage.setItem('budgetIntro','1');}catch(e){}}
 /* where this visitor came from (owner, 29 Nov 2026: the Google Search ad test). The landing ?src= (sanitised to [a-z0-9_-],
    40 chars) and whether it was a paid click (gclid/gbraid/wbraid, or utm_medium cpc) are kept for 30 days in localStorage
    'psAttr', so a reader who comes back later still counts. A paid visit is not overwritten by our own internal ?src= links.
    Our own ad codes (src=ads_..., e.g. ads_ph-art_sakura from w166 when an ad reader comes on from the cherry blossom page) count as paid too (8 Dec 2026). */
-var ATTR=(function(){var q,src='',paid=false,a=null;try{q=new URLSearchParams(location.search);src=(q.get('src')||q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);paid=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||/^(cpc|ppc|paid)$/i.test(q.get('utm_medium')||'')||/^ads_/.test(src);}catch(e){}
+var ATTR=(function(){var q,src='',paid=false,a=null;try{q=new URLSearchParams(location.search);src=(q.get('src')||q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);paid=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||/^(cpc|ppc|paid)$/i.test(q.get('utm_medium')||'')||/^g?ads_/.test(src);}catch(e){}
  try{a=JSON.parse(localStorage.getItem('psAttr')||'null');}catch(e){}
  if(a&&!(Date.now()-a.t<30*864e5))a=null;
  if(paid||(src&&!(a&&a.paid))){a={src:src||(a&&a.src)||'',paid:paid?1:0,t:Date.now()};try{localStorage.setItem('psAttr',JSON.stringify(a));}catch(e){}}
@@ -1514,6 +1517,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('introov
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dr]');if(!b)return;var v=Math.max(0,Math.min(MAX.cr,S.cr+(+b.getAttribute('data-dr'))));setS('cr',v);calc();track('drive_days',String(v));});
 $('help').addEventListener('click',function(){track('intro','reopen');introShow(true);});
 if(introOn())introShow(true);
+(function(){var x=$('exmail');if(!x)return;x.addEventListener('click',function(){track('share','ex_email');closeReview();TAB='book';FIL='';items();setTimeout(function(){$('keep').scrollIntoView({behavior:'smooth',block:'center'});var f=$('emaddr');if(f&&!SENT)f.focus({preventScroll:true});},80);});})();
 $('tshare').addEventListener('click',function(){track('share','tray_email');closeReview();if(TAB!=='book')$('rgo').click();setTimeout(function(){$('keep').scrollIntoView({behavior:'smooth',block:'center'});var f=$('emaddr');if(f&&!SENT)f.focus({preventScroll:true});},80);});
 $('review').addEventListener('click',function(){if(TAB==='review')$('rgo').click();else openReview();});
 function drUI(){var n=$('drn');if(!n)return;n.textContent=S.cr?S.cr+' day'+(S.cr>1?'s':''):'No car';var c=carCls(),rc=rCars(),t=carCost(S.cr);$('drsub').textContent=S.cr?c[1]+(rc>1?' × '+rc+' cars':'')+': '+(t[0]===t[1]?y(t[0]):y(t[0])+'–'+y(t[1]).replace(/^[¥$₹]/,''))+' for '+S.cr+' day'+(S.cr>1?'s':''):'Add days, then pick a car below';[].forEach.call(document.querySelectorAll('[data-dr="-1"]'),function(b){b.disabled=!S.cr;});}
@@ -1625,7 +1629,7 @@ else:
         '<div class="exw"><table class="ext"><thead><tr><th>Trip</th><th>Budget</th><th>Mid-range</th><th>Comfort</th></tr></thead><tbody>%s</tbody></table></div>'
         '<p class="exn">Budget: business hotels, convenience stores and casual chains. Mid-range: 3-star hotels, a caf&eacute; lunch and an izakaya dinner. '
         'Comfort: 4-star hotels and sit-down sushi, wagyu or kaiseki dinners. Worked out on %s with the prices in the calculator; rupees and dollars at the round rates above.</p>'
-        '<h3>How we price this</h3><div class="exq">%s</div></section>') % (
+        '<div class="exmail"><p><b>Want this for your own trip?</b> Set your nights, cities and style above, then send the budget to yourself: your total, every booking link, and a link that reopens it.</p><button type="button" class="exbtn" id="exmail">Email me my budget</button></div><h3>How we price this</h3><div class="exq">%s</div></section>') % (
         _jp(t2["lo"]), _jp(t2["hi"]), _inr(t2["lo"]), _inr(t2["hi"]), _usd(t2["lo"]), _usd(t2["hi"]), rows, EX["computed"], _faq_html)
 PAGE = PAGE.replace("%%EXAMPLES%%", EX_HTML + "<!-- budget-data-hash:%s -->" % DATA_HASH).replace("%%FAQLD%%", FAQ_LD)
 html = (PAGE.replace("%%TOURS%%", "true" if TOURS_ON else "false").replace("%%DATA%%", json.dumps(DATA, ensure_ascii=False))
