@@ -38,6 +38,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_japan_words.js`
 - `api/_offers.js`
 - `api/_packy_png.js`
+- `api/_plan_sig.js`
 - `api/_reply.js`
 - `api/_sakura_mail.js`
 - `api/_visa.js`

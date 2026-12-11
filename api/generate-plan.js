@@ -1,3 +1,5 @@
+import { tripOf, signPlan } from './_plan_sig.js';
+
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -241,7 +243,8 @@ Compare prices across hundreds of airlines and hotels worldwide.
     // plan and the travel essentials instead of an error. Nothing in it is a destination fact that could be wrong.
     const fallback = (why) => {
         console.log(JSON.stringify({ ev: 'plan_fallback', why: String(why || '').slice(0, 160), dest: destination.slice(0, 60) }));
-        return res.status(200).json({ success: true, fallback: true, plan: starterPlan(destination, startDate, endDate, adults, kids, travelMode) + affiliateSection });
+        const plan = starterPlan(destination, startDate, endDate, adults, kids, travelMode) + affiliateSection, trip = tripOf(input);
+        return res.status(200).json({ success: true, fallback: true, plan, trip, sig: signPlan(trip, plan) });   // sig: "Email me this plan" (_plan_sig.js)
     };
     if (!API_KEY) return fallback('no key');
 
@@ -266,7 +269,8 @@ Compare prices across hundreds of airlines and hotels worldwide.
             let plan = data.candidates[0].content.parts[0].text;
 
             plan += affiliateSection;
-            return res.status(200).json({ success: true, plan });
+            const trip = tripOf(input);
+            return res.status(200).json({ success: true, plan, trip, sig: signPlan(trip, plan) });   // sig: "Email me this plan" (_plan_sig.js)
         }
 
         return fallback('empty answer');

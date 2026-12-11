@@ -22,6 +22,7 @@ import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE } from 
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
 import { ROWS as SK_ROWS, MEANS as SK_MEANS, PLAN as SK_PLAN, FORECAST as SK_FORECAST, CHECKED as SK_CHECKED, onDates as skDates } from './_sakura_mail.js';
+import { tripOf as planTrip, planOk } from './_plan_sig.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -128,6 +129,7 @@ export default async function handler(req, res) {
   const b = req.body || {};
   const email = String(b.email || '').trim().toLowerCase();
   if (!/^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(email)) return res.status(400).json({ ok: false, error: 'Please check your email address.' });
+  if (b.kind === 'plan') return sendPlan(req, res, b, email, origin);   // any destination, so before the Packy country check
   const country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
   if (!country) return res.status(400).json({ ok: false, error: 'Not available.' });
   // step 2 in the chat: the traveller said "yes" to trip tips (and maybe picked a trip month) after the chat was sent.
@@ -911,6 +913,92 @@ async function sendVisa(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_visa', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me this plan" on the home page trip planner (kind: 'plan', 11 Dec 2026, B186, D58: a reader may email themselves
+// what they made). The plan is the planner's AI text as it came back from api/generate-plan.js; it is sent only when its
+// signature matches (api/_plan_sig.js), so the text and the trip details are ours, not the request's. Our own and partner
+// links are kept, any other link is shown as its text (D59). 3 an hour per address. No trip-tips question: the tips list
+// is about Japan, and a plan can be for anywhere.
+const PL_MODE = { flight: 'Flying', car: 'Road trip', bus: 'By bus', train: 'By train', boat: 'By boat' };
+function planInline(t, SITE) {
+  return md(t, SITE).replace(/^<p style="margin:6px 0;">([\s\S]*)<\/p>$/, '$1')
+    .replace(/(rel="nofollow noopener sponsored"[^>]*>[^<]*<\/a>)/g, '$1 <span style="font-size:12px;color:#8a93a6;">(partner link)</span>')
+    .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>').replace(/(^|[\s(])_([^_\s][^_]*?)_(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
+}
+export function planHtml(plan, SITE) {
+  let out = '', list = false;
+  const close = () => { if (list) { out += '</ul>'; list = false; } };
+  for (const raw of String(plan).split('\n')) {
+    const l = raw.replace(/\s+$/, '');
+    if (!l.trim() || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { close(); continue; }
+    const h = l.match(/^\s*#{1,6}\s+(.*)/);
+    if (h) { close(); out += '<h2 style="font-size:18px;color:#0f0f23;margin:26px 0 8px;padding-top:14px;border-top:1px solid #e9e2d6;">' + planInline(h[1].replace(/\*\*/g, ''), SITE) + '</h2>'; continue; }
+    const li = l.match(/^(\s*)(?:[-*•]|\d+[.)])\s+(.*)/) || l.match(/^(\s*)(☐|☑|✅)\s*(.*)/);
+    if (li) {
+      const text = li[3] !== undefined ? li[2] + ' ' + li[3] : li[2], deep = li[1].length >= 2;
+      if (!list) { out += '<ul style="margin:6px 0 10px 18px;padding:0;">'; list = true; }
+      out += '<li style="margin:4px 0;line-height:1.5;' + (deep ? 'margin-left:18px;list-style:circle;' : '') + '">' + planInline(text, SITE) + '</li>'; continue;
+    }
+    close(); out += '<p style="margin:8px 0;line-height:1.55;">' + planInline(l.trim(), SITE) + '</p>';
+  }
+  close(); return out;
+}
+async function sendPlan(req, res, b, email, origin) {
+  const plan = String(b.plan || ''), trip = planTrip({ destination: b.trip && b.trip.d, startDate: b.trip && b.trip.s, endDate: b.trip && b.trip.e, adults: b.trip && b.trip.a, kids: b.trip && b.trip.k, travelMode: b.trip && b.trip.m });
+  if (!plan || plan.length > 60000 || !trip.d || !planOk(trip, plan, b.sig)) {
+    console.log(JSON.stringify({ ev: 'email_plan', ok: false, step: 'sig', len: plan.length }));
+    return res.status(400).json({ ok: false, error: 'Sorry, this plan cannot be emailed. Please make it again and try once more.' });
+  }
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('plan-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_plan_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed a plan to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('plan-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const day = x => { const [y, m, d] = x.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const fmt = (x, y) => day(x).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+  const bits = [];
+  if (trip.s && trip.e && trip.e >= trip.s) { const n = Math.round((day(trip.e) - day(trip.s)) / 864e5) + 1; bits.push(fmt(trip.s) + ' – ' + fmt(trip.e, 1), n + (n === 1 ? ' day' : ' days')); }
+  const a = +trip.a || 0, k = +trip.k || 0;
+  if (a) bits.push(a + (a === 1 ? ' adult' : ' adults') + (k ? ', ' + k + (k === 1 ? ' kid' : ' kids') : ''));
+  if (PL_MODE[trip.m]) bits.push(PL_MODE[trip.m]);
+  const head = 'Your trip plan: ' + trip.d, sub = bits.join(' · ');
+  const again = SITE + '/?src=plan_email#plan', friend = SITE + '/?src=plan_email_fwd#plan';
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f7f2ea;font-family:Arial,Helvetica,sans-serif;color:#2b2f38;"><div style="max-width:620px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 14px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<div style="background:#0f0f23;border-radius:18px;padding:22px 22px 20px;color:#ffffff;">' +
+    '<p style="margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#7ff0db;">Your trip plan</p>' +
+    '<h1 style="margin:0 0 6px;font-size:28px;line-height:1.15;color:#ffffff;">' + esc(trip.d) + '</h1>' +
+    (sub ? '<p style="margin:0;font-size:15px;color:#c9cbe0;">' + esc(sub) + '</p>' : '') + '</div>' +
+    '<div style="background:#ffffff;border:1px solid #ece5d9;border-radius:18px;padding:6px 22px 20px;margin-top:14px;font-size:15px;">' + planHtml(plan, SITE) + '</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:18px;"><tr>' +
+    '<td width="50%" style="padding-right:6px;"><a href="' + esc(again) + '" style="display:block;background:#0f0f23;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 12px;border-radius:14px;text-align:center;">&#10133; Plan another trip</a></td>' +
+    '<td width="50%" style="padding-left:6px;"><a href="' + esc(friend) + '" style="display:block;background:#00C9A7;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 12px;border-radius:14px;text-align:center;">&#9992;&#65039; Send the planner to a friend</a></td></tr></table>' +
+    '<p style="text-align:center;color:#5a6378;font-size:13px;margin:8px 0 0;">Know someone planning a trip? Forward them the second link. No sign-up.</p>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:22px;">This plan was written by AI from the details you entered, so check opening times, prices and entry rules before you book. Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your trip plan on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy#plan-email-privacy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + (sub ? '\n' + sub : '') + '\n\n' + plan.replace(/\n{3,}/g, '\n\n') + '\n\nPlan another trip: ' + again + '\nSend the planner to a friend: ' + friend +
+    '\n\nThis plan was written by AI from the details you entered, so check opening times, prices and entry rules before you book. You received this because you asked for your trip plan on packsmartapp.com.';
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'plan', d: trip.d }), to: email, subject: head, html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] trip plan only | from the home page planner',
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (the planner does not ask)\nFrom: the home page trip planner ("Email me this plan")' +
+        '\nTrip: ' + trip.d + (sub ? ' | ' + sub : '') + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_plan_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_plan', ok: true, len: plan.length }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_plan', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }

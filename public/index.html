@@ -1638,6 +1638,7 @@ async function handleSubmit(e) {
         if (json.success) {
             gtag('event', json.fallback ? 'generate_plan_fallback' : 'generate_plan', { event_category: 'engagement', destination: data.destination, trip_type: data.tripType, budget: data.budget });
             document.getElementById('resDest').textContent = data.destination;
+            window.PV_SIG = json.sig ? { sig: json.sig, trip: json.trip } : null;   // Email me this plan (home_plan_view.py)
             document.getElementById('resBody').innerHTML = mdToHtml(json.plan);
             // Save plan to localStorage for persistence
             try { localStorage.setItem('ps_plan', JSON.stringify({ dest: data.destination, html: document.getElementById('resBody').innerHTML, ts: Date.now() })); } catch(e) {}
@@ -1993,7 +1994,34 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-pn{display:flex;justify-content:space-between;gap:10px}
 .pv-pn button{border:1px solid #e3dccf;background:#fff;border-radius:999px;padding:10px 16px;font:700 .9rem 'DM Sans',sans-serif;color:#0f0f23;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pv-pn button[hidden]{display:none}
-.pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:12px;border:1px solid #ece5d9}
+.pv-nx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.pv-nx-l{background:#fff;border:1px solid #ece5d9;border-radius:22px;padding:22px 24px;min-width:0}
+.pv-hi{display:flex;gap:14px;align-items:center;margin:0 0 16px}
+.pv-hi img{width:48px;height:48px;border-radius:14px;flex:0 0 auto;box-shadow:0 4px 12px rgba(15,15,35,.12)}
+.pv-hi p{margin:0;font-size:1rem;line-height:1.45;color:#3b4050}.pv-hi b{display:block;font-size:1.2rem;color:#0f0f23;letter-spacing:-.01em}
+.pv-mail{display:flex;gap:8px}
+.pv-mail input{flex:1;min-width:0;border:1.5px solid #ddd5c7;border-radius:999px;padding:12px 18px;font:500 1rem 'DM Sans',sans-serif;background:#fbf8f3;color:#0f0f23}
+.pv-mail input:focus{outline:none;border-color:#00C9A7;background:#fff;box-shadow:0 0 0 3px rgba(0,201,167,.18)}
+.pv-mailb{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#E94560;color:#fff;padding:12px 20px;font:700 .98rem 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(233,69,96,.28)}
+.pv-mailb:hover{background:#d63a54}.pv-mailb:disabled{opacity:.7;cursor:wait}
+.pv-mail-s{margin:10px 0 0;font-size:.9rem;color:#3b4050;min-height:0}.pv-mail-s:empty{display:none}
+.pv-mail-s.pv-good{color:#00806b;font-weight:600}.pv-mail-s.pv-bad{color:#c0283f}
+.pv-small{margin:10px 0 0;font-size:.8rem;color:#6b7080}.pv-small a{color:#6b7080}
+.pv-more{margin-top:14px;border-top:1px dashed #e6dfd3;padding-top:12px}
+.pv-more summary{cursor:pointer;font-weight:700;font-size:.88rem;color:#5f6470;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.pv-more summary::-webkit-details-marker{display:none}.pv-more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.pv-more[open] summary::after{transform:rotate(225deg)}
+.pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pv-nx-r{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pv-big{flex:1;display:flex;align-items:center;gap:14px;text-align:left;border-radius:22px;padding:18px 20px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .15s;min-width:0}
+.pv-big:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,15,35,.14)}
+.pv-again{background:#0f0f23;color:#fff;border:1px solid #0f0f23}
+.pv-friend{background:#fff4d6;color:#0f0f23;border:1px solid #f3dfa4}
+.pv-bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.1)}
+.pv-friend .pv-bi{background:#fff}
+.pv-bi svg{width:34px;height:34px}
+.pv-bt{min-width:0}.pv-bt b{display:block;font-size:1.05rem;line-height:1.25}.pv-bt small{display:block;font-size:.84rem;margin-top:3px;opacity:.78;line-height:1.35}
+.pv-fr{display:flex;gap:8px;flex-wrap:wrap}.pv-fr[hidden]{display:none}.pv-fr a{text-decoration:none}
 .pv-act{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3dccf;background:#fbf8f3;border-radius:999px;padding:9px 14px;font:700 .86rem 'DM Sans',sans-serif;color:#0f0f23;cursor:pointer}
 .pv-act:hover{border-color:#00C9A7}
 .pv-act.pv-pri{background:#00C9A7;border-color:#00C9A7;color:#fff}
@@ -2013,12 +2041,13 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-tabbed .result-card-header{padding:18px 18px 4px}.pv-tabbed .result-card-body,.pv-tabbed .result-card.open .result-card-body{padding:8px 18px 20px}
 .pv-on .result-card-title{font-size:1.3rem}.pv-grps,.pv-facts{grid-template-columns:1fr}.pv-row{gap:10px}
 .pv-steps li{font-size:0;gap:0;justify-content:center}.pv-steps li span{font-size:.78rem}.pv-steps li.on{font-size:.8rem;gap:7px;flex:2.2;justify-content:flex-start}
-.pv-acts{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;box-shadow:0 8px 24px rgba(15,15,35,.12)}.pv-acts::-webkit-scrollbar{display:none}
-.pv-act{flex:0 0 auto}.pv-acts .pv-sp{display:none}.pv-tabs{top:56px}}
+.pv-mail{flex-direction:column}.pv-mailb{justify-content:center;padding:14px 20px}.pv-nx-l{padding:20px 18px}
+.pv-big{padding:16px}.pv-tabs{top:56px}}
+@media (max-width:860px){.pv-nx{grid-template-columns:1fr}}
 @media print{.pv-tabs,.pv-foot,.pv-fx,.pv-chips{display:none!important}.pv-top{display:block;background:#fff;color:#000;min-height:0}.pv-top-p{display:none}
 .pv-top h2,.pv-meta-l{color:#000}.pv-tabbed .result-card,.pv-tabbed .pv-intro{display:block!important}
 .pv-days{display:block}.pv-day{margin-bottom:10px;break-inside:avoid}.pv-grps,.pv-facts{display:block}.pv-grp,.pv-fact{margin-bottom:8px;break-inside:avoid}}
-</style><script src="/home-plan.js?v=f96c915f5e" defer></script><!--pv:end-->
+</style><script src="/home-plan.js?v=7fab9c7572" defer></script><!--pv:end-->
 <script src="packsmart-phase1.js?v=2545b8fe3e" defer></script>
 <script src="packsmart-widgets.js?v=5b8884e4c9" defer></script>
 </body>

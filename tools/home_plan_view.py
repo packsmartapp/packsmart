@@ -154,6 +154,20 @@ def patch_js(name, pairs):
     return hashlib.sha1(s.encode()).hexdigest()[:10]
 
 
+def privacy():
+    """A clause in the privacy policy for "Email me this plan" (id plan-email-privacy), in the sentence that lists the
+    other emails a reader can send themselves."""
+    p = os.path.join(PUB, "privacy-policy.html")
+    t = open(p).read()
+    if 'id="plan-email-privacy"' in t:
+        return
+    a = 'or our <span id="winter-email-privacy"></span>winter packing list to email you your list,'
+    if t.count(a) != 1:
+        die("privacy policy: the winter list sentence changed")
+    t = t.replace(a, a + ' or our <span id="plan-email-privacy"></span>trip planner to email you your trip plan,')
+    open(p, "w").write(t)
+
+
 def apply(s, write_scene, dests):
     import tile_icons
     icons = {k: tile_icons.DRAW[v] for k, v in ICON_OF.items()}
@@ -180,6 +194,13 @@ def apply(s, write_scene, dests):
                '<script src="packsmart-phase1.js?v=%s" defer></script>' % v1, s)
     s = re.sub(r'<script src="packsmart-widgets\.js(\?v=[0-9a-f]+)?" defer></script>',
                '<script src="packsmart-widgets.js?v=%s" defer></script>' % v2, s)
+    # 3b. the planner keeps the plan's signature for "Email me this plan" (api/_plan_sig.js)
+    if "window.PV_SIG" not in s:
+        a = "document.getElementById('resBody').innerHTML = mdToHtml(json.plan);"
+        if s.count(a) != 1:
+            die("handleSubmit: the plan line changed")
+        s = s.replace(a, "window.PV_SIG = json.sig ? { sig: json.sig, trip: json.trip } : null;   // Email me this plan (home_plan_view.py)\n            " + a)
+    privacy()
     # 4. the plan view: style and script, just before the two old scripts
     js = (JS.replace("__ICONS__", json.dumps(icons)).replace("__DESTS__", json.dumps(dests, ensure_ascii=False)))
     open(os.path.join(PUB, "home-plan.js"), "w").write(js)
@@ -317,7 +338,34 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-pn{display:flex;justify-content:space-between;gap:10px}
 .pv-pn button{border:1px solid #e3dccf;background:#fff;border-radius:999px;padding:10px 16px;font:700 .9rem 'DM Sans',sans-serif;color:#0f0f23;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pv-pn button[hidden]{display:none}
-.pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:12px;border:1px solid #ece5d9}
+.pv-nx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.pv-nx-l{background:#fff;border:1px solid #ece5d9;border-radius:22px;padding:22px 24px;min-width:0}
+.pv-hi{display:flex;gap:14px;align-items:center;margin:0 0 16px}
+.pv-hi img{width:48px;height:48px;border-radius:14px;flex:0 0 auto;box-shadow:0 4px 12px rgba(15,15,35,.12)}
+.pv-hi p{margin:0;font-size:1rem;line-height:1.45;color:#3b4050}.pv-hi b{display:block;font-size:1.2rem;color:#0f0f23;letter-spacing:-.01em}
+.pv-mail{display:flex;gap:8px}
+.pv-mail input{flex:1;min-width:0;border:1.5px solid #ddd5c7;border-radius:999px;padding:12px 18px;font:500 1rem 'DM Sans',sans-serif;background:#fbf8f3;color:#0f0f23}
+.pv-mail input:focus{outline:none;border-color:#00C9A7;background:#fff;box-shadow:0 0 0 3px rgba(0,201,167,.18)}
+.pv-mailb{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#E94560;color:#fff;padding:12px 20px;font:700 .98rem 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(233,69,96,.28)}
+.pv-mailb:hover{background:#d63a54}.pv-mailb:disabled{opacity:.7;cursor:wait}
+.pv-mail-s{margin:10px 0 0;font-size:.9rem;color:#3b4050;min-height:0}.pv-mail-s:empty{display:none}
+.pv-mail-s.pv-good{color:#00806b;font-weight:600}.pv-mail-s.pv-bad{color:#c0283f}
+.pv-small{margin:10px 0 0;font-size:.8rem;color:#6b7080}.pv-small a{color:#6b7080}
+.pv-more{margin-top:14px;border-top:1px dashed #e6dfd3;padding-top:12px}
+.pv-more summary{cursor:pointer;font-weight:700;font-size:.88rem;color:#5f6470;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.pv-more summary::-webkit-details-marker{display:none}.pv-more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.pv-more[open] summary::after{transform:rotate(225deg)}
+.pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pv-nx-r{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pv-big{flex:1;display:flex;align-items:center;gap:14px;text-align:left;border-radius:22px;padding:18px 20px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .15s;min-width:0}
+.pv-big:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,15,35,.14)}
+.pv-again{background:#0f0f23;color:#fff;border:1px solid #0f0f23}
+.pv-friend{background:#fff4d6;color:#0f0f23;border:1px solid #f3dfa4}
+.pv-bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.1)}
+.pv-friend .pv-bi{background:#fff}
+.pv-bi svg{width:34px;height:34px}
+.pv-bt{min-width:0}.pv-bt b{display:block;font-size:1.05rem;line-height:1.25}.pv-bt small{display:block;font-size:.84rem;margin-top:3px;opacity:.78;line-height:1.35}
+.pv-fr{display:flex;gap:8px;flex-wrap:wrap}.pv-fr[hidden]{display:none}.pv-fr a{text-decoration:none}
 .pv-act{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3dccf;background:#fbf8f3;border-radius:999px;padding:9px 14px;font:700 .86rem 'DM Sans',sans-serif;color:#0f0f23;cursor:pointer}
 .pv-act:hover{border-color:#00C9A7}
 .pv-act.pv-pri{background:#00C9A7;border-color:#00C9A7;color:#fff}
@@ -337,8 +385,9 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-tabbed .result-card-header{padding:18px 18px 4px}.pv-tabbed .result-card-body,.pv-tabbed .result-card.open .result-card-body{padding:8px 18px 20px}
 .pv-on .result-card-title{font-size:1.3rem}.pv-grps,.pv-facts{grid-template-columns:1fr}.pv-row{gap:10px}
 .pv-steps li{font-size:0;gap:0;justify-content:center}.pv-steps li span{font-size:.78rem}.pv-steps li.on{font-size:.8rem;gap:7px;flex:2.2;justify-content:flex-start}
-.pv-acts{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;box-shadow:0 8px 24px rgba(15,15,35,.12)}.pv-acts::-webkit-scrollbar{display:none}
-.pv-act{flex:0 0 auto}.pv-acts .pv-sp{display:none}.pv-tabs{top:56px}}
+.pv-mail{flex-direction:column}.pv-mailb{justify-content:center;padding:14px 20px}.pv-nx-l{padding:20px 18px}
+.pv-big{padding:16px}.pv-tabs{top:56px}}
+@media (max-width:860px){.pv-nx{grid-template-columns:1fr}}
 @media print{.pv-tabs,.pv-foot,.pv-fx,.pv-chips{display:none!important}.pv-top{display:block;background:#fff;color:#000;min-height:0}.pv-top-p{display:none}
 .pv-top h2,.pv-meta-l{color:#000}.pv-tabbed .result-card,.pv-tabbed .pv-intro{display:block!important}
 .pv-days{display:block}.pv-day{margin-bottom:10px;break-inside:avoid}.pv-grps,.pv-facts{display:block}.pv-grp,.pv-fact{margin-bottom:8px;break-inside:avoid}}
@@ -349,6 +398,7 @@ JS = r"""
 'use strict';
 window.PS_PLAN_V2=true;
 var IC=__ICONS__,DESTS=__DESTS__;
+var SV={mail:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',plus:'<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#00C9A7"/><path d="M16 9v14M9 16h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',send:'<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#FFD166"/><path d="M8 15.5l15-6.5-4.5 15-3.5-5.5z" fill="#fff" stroke="#0f0f23" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 18.5l8-9.5" stroke="#0f0f23" stroke-width="1.8"/></svg>'};
 var KINDS=[['start',/starter plan/i,'Start here'],['pack',/packing/i,'Packing'],['days',/day[- ]by[- ]day|itinerary/i,'Day by day'],['brief',/briefing/i,'Briefing'],
 ['custom',/custom|etiquette/i,'Customs'],['do',/activit|things to do/i,'Things to do'],['stay',/hotel|accommodation|where to stay/i,'Stays'],
 ['travel',/travel day/i,'Travel day'],['remind',/reminder|timeline|week before/i,'Reminders'],['safe',/safety|health/i,'Safety'],
@@ -435,6 +485,7 @@ window.mdToHtml=function(md){
   var p=parse(md),mode=(document.querySelector('.mode-btn.active')||{dataset:{}}).dataset.v||'';
   var meta='<div class="pv-meta" hidden data-dest="'+esc(val('destination'))+'" data-start="'+esc(val('startDate'))+'" data-end="'+esc(val('endDate'))+'" data-ad="'+esc(val('adults'))+'" data-kid="'+esc(val('kids'))+'" data-mode="'+esc(mode)+'"></div>';
   document.body.classList.add('pv-has-plan');
+  var sg=window.PV_SIG;window.PV_SIG=null;try{if(sg&&sg.sig)localStorage.setItem('pv_md',JSON.stringify({md:md,sig:sg.sig,trip:sg.trip,ts:Date.now()}));else localStorage.removeItem('pv_md');}catch(e){}
   return meta+(p.intro.length?'<div class="pv-intro">'+blocks(tree(p.intro))+'</div>':'')+p.secs.map(card).join('');
 };
 
@@ -515,27 +566,64 @@ function counts(){
     if(!all.length){if(i)i.remove();return;}var n=c.el.querySelectorAll('.pv-chk input:checked').length;
     if(!i){i=el('i');c.tab.appendChild(i);}i.textContent=n+'/'+all.length;});
 }
+/* "Email me this plan" (api/email-chat.js kind 'plan'): only a plan this browser got from the planner, with its signature */
+function kept(){try{var k=JSON.parse(localStorage.getItem('pv_md')||'null');return k&&k.sig&&Date.now()-k.ts<864e5?k:null;}catch(e){return null;}}
+function mail(e){
+  e.preventDefault();var f=e.target,inp=f.querySelector('input'),btn=f.querySelector('button'),st=foot.querySelector('.pv-mail-s'),k=kept();
+  st.className='pv-mail-s';
+  if(!inp.checkValidity()||!inp.value.trim()){st.textContent='Please check your email address.';st.classList.add('pv-bad');inp.focus();return;}
+  if(!k){st.textContent='Please make this plan again, then you can email it to yourself.';st.classList.add('pv-bad');return;}
+  btn.disabled=true;st.textContent='Sending…';
+  fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'plan',email:inp.value.trim(),plan:k.md,sig:k.sig,trip:k.trip})})
+    .then(function(r){return r.json().catch(function(){return {ok:false};});})
+    .then(function(j){if(j&&j.ok){st.textContent='Sent to '+inp.value.trim()+'. If it is not there in a few minutes, look in spam or promotions.';st.classList.add('pv-good');
+        try{gtag('event','plan_email',{step:'sent'});}catch(x){}try{if(window.fbq)fbq('trackCustom','EmailSent',{kind:'plan'});}catch(x){}}
+      else{st.textContent=(j&&j.error)||'Sorry, the email could not be sent. Please try again later.';st.classList.add('pv-bad');}})
+    .catch(function(){st.textContent='Sorry, the email could not be sent. Please try again later.';st.classList.add('pv-bad');})
+    .then(function(){btn.disabled=false;});
+}
+/* "Send the planner to a friend": the empty planner, never this plan */
+function FRIEND_URL(){var o=location.origin;return (/^https:\/\/(www\.packsmartapp\.com|packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app)$/.test(o)?o:'https://www.packsmartapp.com')+'/?src=planner_friend#plan';}
+var FRIEND_TXT='I planned my trip on PackSmart. Tell it where you are going and it makes a day-by-day plan in about a minute. No sign-up.';
+function copyTxt(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say(ok);},function(){say('Copy this: '+t);});else say('Copy this: '+t);}
+function friend(){
+  var u=FRIEND_URL(),box=foot.querySelector('.pv-fr');
+  if(navigator.share){navigator.share({title:'PackSmart trip planner',text:FRIEND_TXT,url:u}).then(function(){try{gtag('event','plan_friend',{via:'sheet'});}catch(x){}},function(){});return;}
+  var wa=box.querySelector('.pv-wa');wa.href='https://wa.me/?text='+encodeURIComponent(FRIEND_TXT+' '+u);
+  wa.onclick=function(){try{gtag('event','plan_friend',{via:'wa'});}catch(x){}};
+  box.hidden=!box.hidden;
+}
 function build(){
   if(!top){
     top=el('div','pv-top');fxBox();tabs=el('div','pv-tabs');
     tabs.innerHTML='<div class="pv-tabrow" role="tablist" aria-label="Parts of your plan"></div><div class="pv-dnav"><button type="button" class="pv-da pv-dl" aria-label="Previous day">‹</button><div class="pv-drow"></div><button type="button" class="pv-da pv-dr" aria-label="Next day">›</button></div>';
     foot=el('div','pv-foot');
     foot.innerHTML='<div class="pv-pn"><button type="button" class="pv-prev"></button><span></span><button type="button" class="pv-next2"></button></div>'+
-      '<div class="pv-acts" role="group" aria-label="Keep your plan">'+
-      '<button type="button" class="pv-act pv-pri" data-a="save">Save trip</button><button type="button" class="pv-act" data-a="share">Share link</button>'+
-      '<button type="button" class="pv-act pv-wa" data-a="wa">WhatsApp</button><button type="button" class="pv-act" data-a="cal">Add to calendar</button>'+
-      '<button type="button" class="pv-act" data-a="print">Print or PDF</button><button type="button" class="pv-act" data-a="dl">Download</button>'+
-      '<button type="button" class="pv-act" data-a="copy">Copy</button><span class="pv-sp"></span>'+
-      '<button type="button" class="pv-act pv-ghost" data-a="edit">Change details</button><button type="button" class="pv-act pv-ghost" data-a="new">Plan another trip</button></div>'+
-      '<p class="pv-note">Your plan stays on this page for a day. Save trip keeps it in this browser; Share link gives you a link to keep.</p>';
+      '<div class="pv-nx">'+
+      '<div class="pv-nx-l"><div class="pv-hi"><img src="/favicon-v2-192.png" alt="" width="48" height="48"><p><b class="pv-hi-t">Your plan is ready.</b> Want it in your inbox, so it is with you on the trip?</p></div>'+
+      '<form class="pv-mail" novalidate><label class="pv-sr" for="pvMail">Your email address</label><input id="pvMail" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>'+
+      '<button type="submit" class="pv-mailb">'+SV.mail+'<span>Email me this plan</span></button></form>'+
+      '<p class="pv-mail-s" role="status" aria-live="polite"></p>'+
+      '<p class="pv-small">One email with this plan. We don\'t add you to anything. <a href="/privacy-policy#plan-email-privacy">Privacy</a></p>'+
+      '<details class="pv-more"><summary>More: calendar, print, download</summary><div class="pv-acts">'+
+      '<button type="button" class="pv-act" data-a="cal">Add to calendar</button><button type="button" class="pv-act" data-a="print">Print or PDF</button>'+
+      '<button type="button" class="pv-act" data-a="dl">Download</button><button type="button" class="pv-act" data-a="copy">Copy text</button>'+
+      '<button type="button" class="pv-act" data-a="edit">Change details</button></div></details></div>'+
+      '<div class="pv-nx-r">'+
+      '<button type="button" class="pv-big pv-again" data-a="new"><span class="pv-bi">'+SV.plus+'</span><span class="pv-bt"><b>Plan another trip</b><small>A new plan for you, in about a minute</small></span></button>'+
+      '<button type="button" class="pv-big pv-friend" data-a="friend"><span class="pv-bi">'+SV.send+'</span><span class="pv-bt"><b>Send the planner to a friend</b><small>An empty planner for their own trip. No sign-up.</small></span></button>'+
+      '<div class="pv-fr" hidden><a class="pv-act pv-wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="pv-act" data-a="frcopy">Copy link</button></div>'+
+      '</div></div>';
     B.parentNode.insertBefore(top,B);B.parentNode.insertBefore(fx,B);B.parentNode.insertBefore(tabs,B);B.parentNode.insertBefore(foot,B.nextSibling);
     foot.querySelector('.pv-prev').onclick=function(){act(cur-1,1);};foot.querySelector('.pv-next2').onclick=function(){act(cur+1,1);};
-    foot.querySelector('.pv-acts').addEventListener('click',function(e){var b=e.target.closest('.pv-act');if(!b)return;var a=b.dataset.a,T=window.psTrip||{};
+    foot.querySelector('.pv-mail').addEventListener('submit',mail);
+    foot.querySelector('.pv-more').addEventListener('toggle',function(){if(this.open)try{gtag('event','plan_action',{action:'more'});}catch(x){}});
+    foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,T=window.psTrip||{};
       try{gtag('event','plan_action',{action:a});}catch(x){}
-      if(a==='save'){if(T.save)T.save();else say('One moment, try again');}
-      else if(a==='share'){if(T.share)T.share();else say('One moment, try again');}
+      if(a==='friend')friend();
+      else if(a==='frcopy')copyTxt(FRIEND_URL(),'Link copied');
       else if(a==='cal'){if(T.cal)T.cal();}
-      else if(a==='wa')shareWhatsApp();else if(a==='print')printPlan();else if(a==='dl')downloadPlan();
+      else if(a==='print')printPlan();else if(a==='dl')downloadPlan();
       else if(a==='copy'){var t=B.innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say('Plan copied');},function(){copyPlan();});else copyPlan();}
       else if(a==='edit')back(false);else if(a==='new')back(true);});
     tabs.querySelector('.pv-tabrow').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){act(cur+1,1);list[cur].tab.focus();}else if(e.key==='ArrowLeft'){act(cur-1,1);list[cur].tab.focus();}});
@@ -544,6 +632,7 @@ function build(){
   var cards=[].slice.call(B.children).filter(function(c){return c.classList.contains('result-card');});
   if(!cards.length){R.classList.remove('pv-on');B.classList.remove('pv-tabbed');return;}
   R.classList.add('pv-on');B.classList.add('pv-tabbed');header();
+  var dn=(document.getElementById('resDest').textContent||'').trim().split(',')[0];foot.querySelector('.pv-hi-t').textContent=dn?'Your '+dn+' plan is ready.':'Your plan is ready.';
   var row=tabs.querySelector('.pv-tabrow');row.innerHTML='';
   list=cards.map(function(c,i){var t=(c.querySelector('.result-card-title')||{}).textContent||'',k=c.dataset.pv||kindOf(t)[0],label=kindOf(t)[2];
     KINDS.forEach(function(x){if(x[0]===k)label=x[2];});c.classList.add('open');
@@ -556,7 +645,7 @@ function build(){
 }
 function back(reset){
   R.style.display='none';document.body.classList.remove('pv-has-plan');
-  if(reset){try{localStorage.removeItem('ps_plan');}catch(e){}['destination','startDate','endDate'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});}
+  if(reset){try{localStorage.removeItem('ps_plan');localStorage.removeItem('pv_md');}catch(e){}['destination','startDate','endDate'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});}
   if(!reset){var m=B.querySelector('.pv-meta');if(m){var d=m.dataset,f={destination:d.dest,startDate:d.start,endDate:d.end,adults:d.ad,kids:d.kid};
     Object.keys(f).forEach(function(id){var e=document.getElementById(id);if(e&&!e.value&&f[id])e.value=f[id];});}}
   if(window.pvStep)window.pvStep(1,reset);
