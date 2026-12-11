@@ -17,7 +17,9 @@ Where the line goes (the place a reader decides how to travel):
 Destinations were checked on 9 Dec 2026: each URL returned 200 and the page title named that country's tours. The UK guide
 links the partner's England page (no UK or Great Britain page), the Bali pages its Bali page (/v/islands-bali), the solo
 guide its solo travel groups page (/s/solo). Not on Dubai, Maldives, Singapore, Malaysia (short or resort stays) or the
-minimalist packing guide.
+minimalist packing guide. Since 11 Dec 2026 also the Costa Rica and Europe packing lists, the Baku guide (Azerbaijan),
+and three Japan city pages: the Osaka travel guide (Osaka), the Kyoto travel guide (Japan, kicker Kyoto) and the Hakodate
+guide (Hokkaido), after their day trips or before "Plan the trip". No Okinawa card (the partner has no Okinawa tours).
 
 Idempotent (marker ps-tours-line; a line found away from its anchor is moved there); asserting: aborts without writing if
 an anchor is missing or not unique.
@@ -63,17 +65,26 @@ PAGES = [
     ("vietnam-travel-packing-guide", "vietnam-india", "d/vietnam", "Vietnam", "budget"),
     ("bali-travel-packing-guide", "bali-india", "v/islands-bali", "Bali", "budget"),
     ("female-solo-travel-guide", "solo", "s/solo", "solo", "after:Best Destinations"),
+    # 11 Dec 2026, owner ("this kind of packages will do well"): seven more pages, each destination page checked that day
+    # (Costa Rica 55 tours, Azerbaijan 19, Europe, Osaka 86, Hokkaido 17; the partner has no Kyoto page, so Kyoto links its
+    # Japan page, whose tours visit Kyoto; no Okinawa page either, and its Japan tours do not go there, so no Okinawa card)
+    ("costa-rica-packing-list", "costarica", "d/costa-rica", "Costa Rica", "budget"),
+    ("baku-travel-packing-guide", "baku", "d/azerbaijan", "Azerbaijan", "budget"),
+    ("europe-travel-packing-list", "europe", "d/europe", "Europe", "after:City-Specific Packing Tips"),
+    ("osaka-travel-guide", "osaka", "d/osaka", "Osaka", "after:Day trips from Osaka"),
+    ("kyoto-travel-guide", "kyoto", "srp/d-japan", "Japan", "after:Day trips from Kyoto", "Kyoto"),
+    ("hakodate-guide", "hakodate", "v/islands-hokkaido", "Hokkaido", "after:Help on the spot"),
 ]
 H2 = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S)
 
 
-def make(tag, path, country, route):
+def make(tag, path, country, route, kicker=None):
     url = TR % (path, "ps-%s-tours" % tag)
     if country == "solo":
         return tours_card.card("tours-solo", url, "Solo travellers", "Rather travel with a small group?",
                                "Small-group tours for solo travellers: a set route you book once. Check what each tour includes.",
                                "Compare tours for solo travellers", icon="solo")
-    return tours_card.card("tours-%s" % tag, url, route or country, "Rather not book every train and hotel yourself?",
+    return tours_card.card("tours-%s" % tag, url, route or kicker or country, "Rather not book every train and hotel yourself?",
                            "Compare guided multi-day %s tours: a set route you book once. Check what each tour includes." % country,
                            "Compare %s tours" % country)
 
@@ -108,11 +119,11 @@ def anchor_pos(s, kind, rel):
 
 
 out, done = {}, []
-for slug, tag, path, country, kind in PAGES:
+for slug, tag, path, country, kind, *kick in PAGES:
     rel = slug + ".html"
     fp = os.path.join(BLOG, rel)
     s = open(fp, encoding="utf-8").read()
-    new = make(tag, path, country, route_of(s) if kind == "route" else None)
+    new = make(tag, path, country, route_of(s) if kind == "route" else None, kick[0] if kick else None)
     orig = s
     sp = tours_card.span(s, "tours-%s" % tag)   # the card, or the one-line version it replaces
     if sp:
