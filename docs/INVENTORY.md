@@ -241,6 +241,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w176_sakura_email.py` | w176: "Email me the bloom table" on the cherry blossom article (11 Dec 2026, B178, owner: "I need leads"; the Meta and |
 | `w177_landed_signal.py` | w177: the "landed" signal on our ad landing pages (11 Dec 2026, B179, owner: "yes, build the landed signal"). |
 | `w178_404_page.py` | w178: build public/404.html, our "page not found" page, with the site's own top menu and footer (11 Dec 2026, B184). |
+| `w179_placement_script.py` | w179: the GA4 placement script on every article with partner blocks (11 Dec 2026, B185, owner: "add the script"). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
