@@ -18,7 +18,7 @@
       "due": "2026-12-15",
       "what": "First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association)",
       "where": "/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md",
-      "how": "D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week."
+      "how": "D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; then (B178) send the one promised email to the MailerLite subscribers tagged sakura (door sakura: they said yes to the forecast on the cherry blossom page), with the owner's OK; if none is out yet, move this date on by a week."
     },
     {
       "due": "2026-12-31",

@@ -11,7 +11,7 @@ import { randomBytes, createHmac, timingSafeEqual } from 'crypto';
 export const REPLY_TO = () => process.env.PACKY_REPLY_TO || 'hello@packsmartapp.com';
 export const REPLIES_ON = () => /^packy@/i.test(process.env.PACKY_REPLY_TO || '');
 
-const KINDS = ['chat', 'words', 'budget', 'checklist', 'winter', 'guide', 'visa', 'reply'];
+const KINDS = ['chat', 'words', 'budget', 'checklist', 'winter', 'guide', 'visa', 'sakura', 'reply'];
 const clean = (v, n = 40) => String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9\/-]/g, '').slice(0, n);
 
 export function tokenFor(ctx) {
@@ -60,6 +60,7 @@ export function askContext(c, names) {
   } else if (c.k === 'budget') { out.prev = 'About my Japan trip budget.'; out.about = 'your Japan trip budget';
   } else if (c.k === 'checklist') { out.prev = 'About my trip checklist' + (c.d ? ' for ' + c.d : '') + '.'; out.about = 'your trip checklist';
   } else if (c.k === 'winter') { out.prev = 'About my winter packing list for Japan.'; out.about = 'your winter packing list';
+  } else if (c.k === 'sakura') { out.prev = 'About the cherry blossoms in Japan in spring 2027.'; out.about = 'your cherry blossom bloom table';
   } else if (c.k === 'words') { out.prev = 'About Japanese words for travellers.'; out.about = 'your Japanese words';
   } else if (c.k === 'chat' || c.k === 'reply') {
     if (c.t === 'visa') {

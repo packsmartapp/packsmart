@@ -21,6 +21,7 @@ import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from '.
 import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE } from './_guide_mail.js';
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
+import { ROWS as SK_ROWS, MEANS as SK_MEANS, PLAN as SK_PLAN, FORECAST as SK_FORECAST, CHECKED as SK_CHECKED, onDates as skDates } from './_sakura_mail.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -137,9 +138,9 @@ export default async function handler(req, res) {
     const ip2 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (limited('tips:' + ip2, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
     const gk = /^guide-([a-z-]+)$/.exec(String(b.from || '')), guide = gk && GM_GUIDES[gk[1]] ? gk[1] : '';
-    const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : b.from === 'visa' ? 'visa' : 'packy';
+    const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : b.from === 'visa' ? 'visa' : b.from === 'sakura' ? 'sakura' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
-    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? ['visa'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? ['visa'] : door === 'sakura' ? ['sakura'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
     // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
     // even when they first joined through Packy (MailerLite keeps the first door)
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
@@ -151,8 +152,8 @@ export default async function handler(req, res) {
       try {
         const t = nodemailer.createTransport({ host: 'smtp.hostinger.com', port: 465, secure: true, auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD } });
         await t.sendMail({ from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
-          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : b.from === 'visa' ? ' | from the visa check' : guide ? ' | from the ' + GM_GUIDES[guide].title : ''),
-          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (' + (guide ? 'ticked "Yes please" when emailing themselves the ' + GM_GUIDES[guide].title : 'tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : b.from === 'visa' ? 'visa check was' : 'chat was') + ' emailed') + ')\nTrip month: ' + (trip2 || 'not sure') +
+          subject: '[Packy signup] TRIP TIPS: YES | ' + COUNTRIES[country] + (trip2 ? ' | trip ' + trip2 : '') + (b.from === 'words' ? ' | from the cat\'s word card' : b.from === 'budget' ? ' | from the budget calculator' : b.from === 'checklist' ? ' | from the travel checklist' : b.from === 'visa' ? ' | from the visa check' : b.from === 'sakura' ? ' | from the cherry blossom page (wants the 2027 forecast)' : guide ? ' | from the ' + GM_GUIDES[guide].title : ''),
+          text: 'Email: ' + email + '\nTrip tips (marketing consent): YES (' + (guide ? 'ticked "Yes please" when emailing themselves the ' + GM_GUIDES[guide].title : 'tapped "Yes please" after the ' + (b.from === 'words' ? 'cat\'s words were' : b.from === 'budget' ? 'budget was' : b.from === 'checklist' ? 'checklist was' : b.from === 'visa' ? 'visa check was' : b.from === 'sakura' ? 'bloom table was' : 'chat was') + ' emailed') + ')\nTrip month: ' + (trip2 || 'not sure') +
             '\nCountry: ' + COUNTRIES[country] + '\nTopics: ' + (topics.join(', ') || '-') + '\nMailerLite: ' + ml + '\nTime (UTC): ' + new Date().toISOString() +
             (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
         noted = true;
@@ -168,6 +169,7 @@ export default async function handler(req, res) {
   if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
   if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
   if (b.kind === 'visa') return sendVisa(req, res, b, email, origin);
+  if (b.kind === 'sakura') return sendSakura(req, res, b, email, origin);
   const items = (Array.isArray(b.items) ? b.items : []).slice(-10)
     .map(x => ({ q: String((x && x.q) || '').slice(0, 300), a: String((x && x.a) || '').slice(0, 4000), o: knownOffer(x && x.offer), g: guideOk(x && x.guide) }))
     .filter(x => x.q && x.a);
@@ -601,6 +603,84 @@ async function sendWinter(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_winter', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me the bloom table" on the cherry blossom article (kind: 'sakura', 11 Dec 2026, B178, D58). Only the reader's
+// tracker dates (?sk=) come from the request, checked against a fixed pattern; every fact comes from api/_sakura_mail.js,
+// which w176 checks against the page. The partner step is separate and labelled. 3 an hour per address.
+// The 2027 forecast is a separate yes (update, from 'sakura'): it adds the reader to the trip-tips list, tagged sakura.
+const SK_SW = 'ari---newsletter---sakura-email---dec-2026';
+const SK_AR = slug => 'https://tours.arigatojapan.co.jp/tour/' + slug + '?rfsn=9424402.1c37c6&subid=sakura-email';
+const SK_NEXT = [   // [what, why, button, link]
+  ['Cherry blossom tours with a local guide', 'Spring 2027 hanami walks in Tokyo (Yanaka by day, Nakameguro in the evening), Kyoto and Osaka.', 'See the cherry blossom tours', SK_AR('yanaka-hanami'),
+    [['Nakameguro evening, Tokyo', SK_AR('nakameguro-evening-hanami')], ['Demachiyanagi, Kyoto', SK_AR('kyoto-evening-hanami')], ['Daytime, Osaka', SK_AR('osaka-cherry-blossom-daytime')]]],
+  ['Mobile data from the moment you land', 'An eSIM is set up on your phone before you fly.', 'See eSIM plans for Japan', 'https://airalo.tpo.lu/Clb3c83S'],
+  ['Travel medical insurance', 'JNTO: "It is strongly recommended that all travelers to Japan get travel insurance."', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + SK_SW + '&utm_campaign=' + SK_SW + '&utm_source=26492686&utm_medium=Ambassador']];
+async function sendSakura(req, res, b, email, origin) {
+  const you = skDates(b.sk);
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('sakura-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_sakura_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed the bloom table to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('sakura-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const open = SITE + '/blog/japan-cherry-blossoms-2027?src=sakura_email' + (you ? '&sk=' + you.a + '_' + you.b : '') + '#when';
+  const head = 'Your cherry blossom dates for Japan, spring 2027';
+  const youLine = !you ? '' : you.hit.length ? 'On ' + you.when + ', the blossoms usually bloom in ' + (you.hit.length < 2 ? you.hit[0] : you.hit.slice(0, -1).join(', ') + ' and ' + you.hit[you.hit.length - 1]) + '.'
+    : 'On ' + you.when + ', none of the 12 cities in our tracker is usually in bloom: see the table for the nearest dates.';
+  const th = 'padding:8px 6px;font-size:11px;color:#ffffff;background:#00C9A7;text-align:left;', td = 'padding:7px 6px;border-top:1px solid #e3e8ec;font-size:14px;color:#0f0f23;';
+  const table = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:10px;border-collapse:separate;overflow:hidden;">' +
+    '<tr><td style="' + th + '">City</td><td style="' + th + '">First bloom<br>(average)</td><td style="' + th + '">Full bloom<br>(average)</td><td style="' + th + '">First bloom 2026</td><td style="' + th + '">Full bloom 2026</td></tr>' +
+    SK_ROWS.map(r => '<tr><td style="' + td + 'font-weight:bold;">' + esc(r[0]) + '</td>' + r.slice(1).map((c, i) => '<td style="' + td + (i > 1 ? 'color:#5a6378;' : '') + '">' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table>';
+  const bullets = list => '<ul style="padding-left:18px;margin:8px 0 0;">' + list.map(x => '<li style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#3b4256;"><b style="color:#0f0f23;">' + esc(x[0]) + '</b> ' + esc(x[1]) + '</li>').join('') + '</ul>';
+  const h2 = t => '<h2 style="font-size:17px;color:#0f0f23;margin:26px 0 4px;">' + esc(t) + '</h2>';
+  const NX = SK_NEXT.filter(x => !(/arigatojapan/.test(x[3]) && new Date() > new Date('2027-04-20T00:00:00Z')));   // the hanami tours stop selling (w120)
+  const next = NX.map(x => '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">' + esc(x[0]) + '</div>' +
+    '<div style="font-size:14px;color:#3b4256;line-height:1.45;margin:2px 0 6px;">' + esc(x[1]) + '</div>' +
+    '<a href="' + esc(x[3]) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(x[2]) + '</a> <span style="font-size:12px;color:#8a93a6;">(partner link)</span>' +
+    (x[4] ? '<div style="font-size:13px;margin-top:6px;">' + x[4].map(t => '<a href="' + esc(t[1]) + '" style="color:#0a8f78;">' + esc(t[0]) + '</a>').join(' · ') + '</div>' : '') +
+    (/safetywing\.com/.test(x[3]) ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('');
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#fdf5f7;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#127800;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 6px;">The usual bloom dates in 14 cities, last year&rsquo;s, and what to book early. From the Japan Meteorological Agency (JMA) and JNTO, checked ' + esc(SK_CHECKED) + '.</p>' +
+    (youLine ? '<p style="background:#ffffff;border-left:4px solid #E94560;padding:10px 12px;font-size:15px;color:#0f0f23;margin:14px 0 0;"><b>' + esc(youLine) + '</b> Usual dates: every year moves.</p>' : '') +
+    '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open the bloom tracker</a></p>' +
+    '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 18px;">Pick your dates there to see where they usually bloom; JMA&rsquo;s 2027 dates appear as it reports them.</p>' +
+    h2('When they bloom: 14 cities') + '<p style="font-size:13px;color:#5a6378;margin:0 0 8px;">JMA&rsquo;s averages for 1991 to 2020, and the dates it recorded in 2026.</p>' + table + bullets(SK_MEANS) +
+    h2('Plan for it') + bullets(SK_PLAN) +
+    h2('The 2027 forecast') + bullets(SK_FORECAST) +
+    h2('Before you book') + '<p style="font-size:14px;line-height:1.5;color:#3b4256;margin:6px 0 0;"><b style="color:#0f0f23;">Do you need a visa?</b> It depends on your passport. <a href="' + SITE + '/blog/do-i-need-a-visa-for-japan?src=sakura_email" style="color:#0a8f78;font-weight:bold;">Check yours in 10 seconds</a>.</p>' +
+    '<p style="font-size:14px;line-height:1.5;color:#3b4256;margin:8px 0 0;"><b style="color:#0f0f23;">Airports and stations, offline:</b> our Pocket Guides keep exits, trains, ATMs and help on your phone. No app, works offline. <a href="' + SITE + '/pocket-guides?src=sakura_email" style="color:#0a8f78;font-weight:bold;">See the Pocket Guides</a>.</p>' +
+    h2('Next for your trip') + '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + next + '</table>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for the bloom table on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const tl = list => list.map(x => '- ' + x[0] + ' ' + x[1]).join('\n');
+  const text = head + '\nFrom the Japan Meteorological Agency (JMA) and JNTO, checked ' + SK_CHECKED + '.\n' + (youLine ? '\n' + youLine + ' Usual dates: every year moves.\n' : '') +
+    '\nOpen the bloom tracker: ' + open + '\n\nWHEN THEY BLOOM (JMA averages 1991-2020 / 2026)\n' +
+    SK_ROWS.map(r => r[0] + ': first ' + r[1] + ', full ' + r[2] + ' (2026: ' + r[3] + ', ' + r[4] + ')').join('\n') + '\n' + tl(SK_MEANS) +
+    '\n\nPLAN FOR IT\n' + tl(SK_PLAN) + '\n\nTHE 2027 FORECAST\n' + tl(SK_FORECAST) +
+    '\n\nDo you need a visa? ' + SITE + '/blog/do-i-need-a-visa-for-japan?src=sakura_email\nPocket Guides: ' + SITE + '/pocket-guides?src=sakura_email\n\nNEXT FOR YOUR TRIP (partner links)\n' +
+    NX.map(x => x[0] + ': ' + x[3] + (x[4] ? '\n' + x[4].map(t => '  ' + t[0] + ': ' + t[1]).join('\n') : '') + (/safetywing\.com/.test(x[3]) ? '\n' + SW_REWARD : '')).join('\n');
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'sakura' }), to: email, subject: head, html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] bloom table only | from the cherry blossom page',
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): not yet (the 2027 forecast is a separate yes after this email)\nFrom: the cherry blossom page ("Email me the bloom table")' +
+        '\nDates: ' + (you ? you.when : 'none picked') + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_sakura_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_sakura', dates: !!you, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_sakura', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
