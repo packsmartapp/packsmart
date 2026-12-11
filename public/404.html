@@ -5,101 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="/favicon-v2.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png">
 <meta name="robots" content="noindex">
 <title>Page not found | PackSmart</title>
-<meta name="description" content="That page is not here. Here is where it may be, and the main PackSmart pages.">
+<meta name="description" content="That page is not here. Here is where it may be, a search of our guides and the main PackSmart pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0C4Z7VVGPE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0C4Z7VVGPE');</script>
 <style>
-/* Our own "page not found" page (11 Dec 2026, B184, owner: Vercel's black 404 "looks odd"). Vercel serves public/404.html
-   for any address with no page, keeping the 404 status (no redirect: a blanket redirect to the home page is a soft 404 to
-   Google and loses what the reader wanted). Hand-made, the look of /go. The script guesses the page from the address
-   (sitemap.xml plus the pages left out of it), keeps ?src= on every link and sends GA4 page_404 {path, guess}. */
+/* Our own "page not found" page for the whole site (11 Dec 2026, B184, owner: Vercel's black 404 "looks odd"; "this is
+   not limited to Japan"). Vercel serves public/404.html for any address with no page, keeping the 404 status (no
+   redirect: a blanket redirect to the home page is a soft 404 to Google and loses what the reader wanted; pages that
+   moved get their own 301 in vercel.json). Hand-made. The script guesses the page from the address (sitemap.xml plus
+   EXTRA, the pages left out of it), searches the same list as the reader types, puts the Japan row first when the
+   address is about Japan, keeps ?src= on every link and sends GA4 page_404 {path, guess} and page_404_search. */
 :root{--primary:#00C9A7;--accent:#E94560;--dark:#0f0f23;--navy:#1a1a3e;--paper:#fbf7f2;--text:#24243a;--muted:#5d5d74}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--text);min-height:100vh}
 .top{background:linear-gradient(160deg,var(--dark),var(--navy) 70%,#2c2c62);color:#fff;text-align:center;padding:28px 16px 64px;position:relative;overflow:hidden}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36px;background:var(--paper);border-radius:50% 50% 0 0/100% 100% 0 0}
-.petal{position:absolute;width:9px;height:9px;border-radius:9px 0;background:#f6c6d6;opacity:.75}
+.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--primary);opacity:.45}
 .logo{width:64px;height:64px;border-radius:18px;background:#fff;padding:6px;display:block;margin:0 auto 12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 h1{font-size:1.65rem;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
 .lead{margin:0 auto;max-width:30em;color:#d7d7ee;font-size:1rem;line-height:1.45}
 .lead code{color:#fff;background:rgba(255,255,255,.12);border-radius:6px;padding:1px 6px;word-break:break-all;font-size:.92em}
-main{max-width:520px;margin:-40px auto 0;padding:0 16px 28px;position:relative;z-index:1}
+main{max-width:560px;margin:-40px auto 0;padding:0 16px 28px;position:relative;z-index:1;display:flex;flex-direction:column}
 h2{font-size:1rem;margin:22px 4px 10px;color:var(--dark)}
 .btn{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #ece4da;border-radius:18px;padding:10px 14px 10px 10px;margin:0 0 12px;text-decoration:none;color:var(--text);box-shadow:0 4px 14px rgba(15,15,35,.07);min-height:76px}
 .btn:active{transform:scale(.98)}
-.guess .btn{border-color:#9fe3d5;background:linear-gradient(150deg,#ffffff,#effbf8)}
-.thumb{flex:0 0 56px;width:56px;height:56px;border-radius:14px;overflow:hidden;display:grid;place-items:center}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.t-sakura{background:linear-gradient(150deg,#fff0f4,#fdd7e3)}
-.t-visa{background:linear-gradient(150deg,#eef0ff,#d9ddf7)}
-.t-budget{background:linear-gradient(150deg,#fff4d6,#ffe1a3)}
-.t-fuku{background:linear-gradient(150deg,#16c4a5,#1c8fd6)}
-.t-page{background:linear-gradient(150deg,#e9fbf7,#d3f5ee)}
+.hl .btn{border-color:#9fe3d5;background:linear-gradient(150deg,#ffffff,#effbf8)}
+.thumb{flex:0 0 56px;width:56px;height:56px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,#e9fbf7,#d3f5ee)}
+.t-warm{background:linear-gradient(150deg,#fff4d6,#ffe1a3)}
+.t-blue{background:linear-gradient(150deg,#eef0ff,#d9ddf7)}
+.t-pink{background:linear-gradient(150deg,#fff0f4,#fdd7e3)}
 .txt{flex:1;min-width:0}
 .txt b{display:block;font-size:1.05rem;line-height:1.2;margin-bottom:3px}
 .txt span{display:block;font-size:.88rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
 .arrow{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
-.more{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
-.more a{flex:1 1 140px;text-align:center;background:#fff;border:1.5px solid #ece4da;border-radius:999px;padding:11px 12px;color:var(--dark);font-weight:700;text-decoration:none;font-size:.95rem}
+.search{position:relative;margin:4px 0 2px}
+.search input{width:100%;font:inherit;font-size:1rem;padding:14px 16px 14px 46px;border:1.5px solid #d8d0c4;border-radius:999px;background:#fff;color:var(--text)}
+.search input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,201,167,.2)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+#results{margin-top:12px}
+.none{color:var(--muted);font-size:.92rem;margin:6px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1.5px solid #ece4da;border-radius:999px;padding:11px 12px;color:var(--dark);font-weight:700;text-decoration:none;font-size:.93rem}
+.chips a.jp{border-color:#f3a3bb}
 footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px 16px 40px}
 footer a{color:var(--muted)}
 </style>
 </head>
 <body>
 <header class="top">
-  <i class="petal" style="left:8%;top:22%;transform:rotate(20deg)"></i><i class="petal" style="left:86%;top:16%;transform:rotate(-30deg)"></i><i class="petal" style="left:94%;top:88%;transform:rotate(60deg)"></i><i class="petal" style="left:5%;top:78%;transform:rotate(-10deg)"></i>
+  <i class="dot" style="left:8%;top:24%"></i><i class="dot" style="left:88%;top:16%"></i><i class="dot" style="left:93%;top:84%"></i><i class="dot" style="left:5%;top:76%"></i>
   <a href="/" data-keep><img class="logo" src="/favicon-v2-192.png" alt="PackSmart home" width="64" height="64"></a>
   <h1>We can't find that page</h1>
   <p class="lead" id="lead">The link may be old or mistyped. Here is where it may be.</p>
 </header>
 <main>
-  <section class="guess" id="guess" hidden>
+  <section class="hl" id="guess" hidden>
     <h2>Did you mean</h2>
     <div id="guesses"></div>
   </section>
-  <h2>Popular for Japan</h2>
-  <a class="btn" data-keep href="/blog/japan-cherry-blossoms-2027#when">
-    <span class="thumb t-sakura"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M32 58V34M32 42l-8-7M32 38l9-8" stroke="#5a3a4a" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="22" cy="27" r="11" fill="#f7b9cc"/><circle cx="40" cy="22" r="12" fill="#f3a3bb"/><circle cx="31" cy="15" r="9" fill="#fbd3df"/><circle cx="45" cy="34" r="8" fill="#fbd3df"/><circle cx="17" cy="39" r="6" fill="#f3a3bb"/></svg></span>
-    <span class="txt"><b>Cherry blossom dates</b><span>When they bloom in 14 cities</span></span>
-    <span class="arrow" aria-hidden="true">›</span>
-  </a>
-  <a class="btn" data-keep href="/blog/do-i-need-a-visa-for-japan">
-    <span class="thumb t-visa"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><rect x="14" y="8" width="36" height="48" rx="4" fill="#1a1a3e"/><circle cx="32" cy="27" r="8" fill="none" stroke="#f5d07a" stroke-width="2"/><path d="M24 27h16M32 19c-3 4-3 12 0 16M32 19c3 4 3 12 0 16" stroke="#f5d07a" stroke-width="1.5" fill="none"/><rect x="23" y="42" width="18" height="2.5" rx="1" fill="#f5d07a"/><circle cx="48" cy="48" r="9" fill="#fff" stroke="#E94560" stroke-width="2.5"/><path d="M44 48l3 3 5-6" stroke="#00C9A7" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>
-    <span class="txt"><b>Do I need a visa?</b><span>Check your passport in two taps</span></span>
-    <span class="arrow" aria-hidden="true">›</span>
-  </a>
-  <a class="btn" data-keep href="/japan-budget">
-    <span class="thumb t-budget"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><rect x="6" y="16" width="52" height="32" rx="5" fill="#fff" stroke="#0f0f23" stroke-width="2.5"/><path d="M42 16v32" stroke="#0f0f23" stroke-width="2" stroke-dasharray="3 3"/><text x="24" y="39" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="20" fill="#E94560">¥</text><circle cx="50" cy="32" r="3" fill="#00C9A7"/></svg></span>
-    <span class="txt"><b>What will my trip cost?</b><span>Hotels, food, trains and sights, in your currency</span></span>
-    <span class="arrow" aria-hidden="true">›</span>
-  </a>
-  <a class="btn" data-keep href="/pocket-guides">
-    <span class="thumb"><img src="/images/narita-icon-v2-192.png" alt="" width="56" height="56"></span>
-    <span class="txt"><b>Pocket Guides</b><span>17 airports and stations. No app, works offline</span></span>
-    <span class="arrow" aria-hidden="true">›</span>
-  </a>
-  <a class="btn" data-keep href="/japan-phrasebook">
-    <span class="thumb t-fuku"><img src="/images/phrasebook-fuku2-icon-192.png" alt="" width="56" height="56"></span>
-    <span class="txt"><b>Japanese with Fuku</b><span>Short lessons from our lucky cat</span></span>
-    <span class="arrow" aria-hidden="true">›</span>
-  </a>
-  <a class="btn" data-keep href="/japan#ask">
-    <span class="thumb" style="background:#fff"><img src="/favicon-v2-192.png" alt="" width="56" height="56"></span>
-    <span class="txt"><b>Ask Packy</b><span>Ask us about your trip. Answers from official sources</span></span>
-    <span class="arrow" aria-hidden="true">›</span>
-  </a>
-  <h2>Everything else</h2>
-  <div class="more">
-    <a data-keep href="/japan">Japan hub</a>
-    <a data-keep href="/blog">All travel guides</a>
-    <a data-keep href="/">Home</a>
-  </div>
+  <section>
+    <h2><label for="q">Search our guides</label></h2>
+    <div class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#5d5d74" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="#5d5d74" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="A country, city or airport" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="hl" id="results"></div>
+  </section>
+  <section id="popular">
+    <h2>Popular on PackSmart</h2>
+    <a class="btn" data-keep href="/#plan">
+      <span class="thumb t-warm"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="6" fill="#fff" stroke="#0f0f23" stroke-width="2.5"/><path d="M10 26h44" stroke="#0f0f23" stroke-width="2.5"/><path d="M22 9v10M42 9v10" stroke="#0f0f23" stroke-width="2.5" stroke-linecap="round"/><path d="M21 38l5 5 10-11" stroke="#00C9A7" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="txt"><b>Plan my trip</b><span>A day-by-day plan for where you are going</span></span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="btn" data-keep href="/blog">
+      <span class="thumb t-blue"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="#fff" stroke="#1a1a3e" stroke-width="2.5"/><path d="M11 32h42M32 11c-8 7-8 35 0 42M32 11c8 7 8 35 0 42" stroke="#1a1a3e" stroke-width="2" fill="none"/><path d="M45 18c4 1 6 6 3 8s-6 0-6 3 3 5 0 7" stroke="#00C9A7" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>
+      <span class="txt"><b>Destination guides</b><span>Packing, visas, costs and itineraries, country by country</span></span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="btn" data-keep href="/travel-essentials#packing">
+      <span class="thumb t-pink"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><rect x="12" y="20" width="40" height="32" rx="6" fill="#fff" stroke="#0f0f23" stroke-width="2.5"/><path d="M24 20v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6" fill="none" stroke="#0f0f23" stroke-width="2.5"/><path d="M12 33h40" stroke="#E94560" stroke-width="3"/><circle cx="22" cy="55" r="2.5" fill="#0f0f23"/><circle cx="42" cy="55" r="2.5" fill="#0f0f23"/></svg></span>
+      <span class="txt"><b>Packing lists</b><span>What to pack for winter, beaches, carry-on and more</span></span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="btn" data-keep href="/travel-essentials">
+      <span class="thumb"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="5" fill="#fff" stroke="#0f0f23" stroke-width="2.5"/><path d="M22 24l3 3 6-6M22 36l3 3 6-6M22 48l3 3 6-6" stroke="#00C9A7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 25h9M35 37h9M35 49h9" stroke="#0f0f23" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="txt"><b>Travel Essentials</b><span>Insurance, eSIMs, flights and the trip checklist</span></span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+  </section>
+  <section id="japan">
+    <h2>Going to Japan?</h2>
+    <div class="chips">
+      <a class="jp" data-keep href="/japan">Japan hub</a>
+      <a class="jp" data-keep href="/blog/japan-cherry-blossoms-2027#when">Cherry blossom dates</a>
+      <a class="jp" data-keep href="/blog/do-i-need-a-visa-for-japan">Visa check</a>
+      <a class="jp" data-keep href="/japan-budget">Trip cost calculator</a>
+      <a class="jp" data-keep href="/pocket-guides">Pocket Guides</a>
+      <a class="jp" data-keep href="/japan-phrasebook">Japanese with Fuku</a>
+      <a class="jp" data-keep href="/japan#ask">Ask Packy</a>
+    </div>
+  </section>
+  <section>
+    <div class="chips" style="margin-top:22px"><a data-keep href="/">PackSmart home</a></div>
+  </section>
 </main>
-<footer>© PackSmart · <a href="/privacy-policy">Privacy</a> · <a href="/contact">Contact</a></footer>
+<footer>© PackSmart · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy</a></footer>
 <script>
 (function(){
   var path=location.pathname, src='';
@@ -107,34 +122,49 @@ footer a{color:var(--muted)}
   function keep(h){if(!src)return h;var k=h.indexOf('#'),b=k<0?h:h.slice(0,k),x=k<0?'':h.slice(k);return b+(b.indexOf('?')<0?'?':'&')+'src='+encodeURIComponent(src)+x;}
   var ks=document.querySelectorAll('a[data-keep]');for(var i=0;i<ks.length;i++)ks[i].setAttribute('href',keep(ks[i].getAttribute('href')));
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  var shown=decodeURIComponent(path).slice(0,80);
+  var shown='';try{shown=decodeURIComponent(path);}catch(e){shown=path;}shown=shown.slice(0,80);
   document.getElementById('lead').innerHTML='There is no page at <code>'+esc(shown)+'</code>. The link may be old or mistyped. Here is where it may be.';
-  // pages left out of the sitemap on purpose (noindex or app-like), with their names
-  var EXTRA={'/go':'Japan trip tools','/pocket-guides':'Pocket Guides','/japan-budget':'Japan trip cost calculator','/japan-phrasebook':'Japanese with Fuku','/japan':'Japan travel hub'};
+  // pages left out of the sitemap on purpose (noindex or app-like), with their names; a new noindex page goes here
+  var EXTRA={'/go':'Japan trip tools','/pocket-guides':'Pocket Guides','/japan-budget':'Japan trip cost calculator','/japan-phrasebook':'Japanese with Fuku','/japan':'Japan travel hub','/travel-essentials':'Travel Essentials'};
   ['haneda:Haneda Airport','narita:Narita Airport','kix:Kansai Airport','new-chitose:New Chitose Airport','tokyo:Tokyo Station','shinjuku:Shinjuku Station','shibuya:Shibuya Station','ueno:Ueno Station','kyoto:Kyoto Station','osaka:Shin-Osaka and Umeda','sapporo:Sapporo Station','hiroshima:Hiroshima Station','hakata:Hakata Station','kanazawa:Kanazawa Station','takayama:Takayama Station','nagoya:Nagoya Station','miyajima:Miyajima'].forEach(function(p){var a=p.split(':');EXTRA['/'+a[0]+'-pocket']=a[1]+' Pocket Guide';});
-  var STOP={html:1,htm:1,www:1,blog:1,the:1,and:1,to:1,a:1,of:1,in:1,for:1,amp:1,index:1,php:1};
+  var STOP={html:1,htm:1,www:1,blog:1,the:1,and:1,to:1,a:1,of:1,in:1,for:1,amp:1,index:1,php:1,guide:1,guides:1};
   function words(s){return s.toLowerCase().replace(/\.html?$/,'').split(/[^a-z0-9]+/).filter(function(w){return w&&!STOP[w];});}
   function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=n;i++)d[i]=i;for(i=1;i<=m;i++){var p=d[0];d[0]=i;for(j=1;j<=n;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[n];}
-  function near(a,b){if(a===b)return 1;if(a.length>=4&&b.length>=4&&(a.indexOf(b)===0||b.indexOf(a)===0))return .8;var l=Math.max(a.length,b.length);return l>=5&&lev(a,b)<=Math.floor(l/4)?.7:0;}
+  function near(a,b){if(a===b)return 1;if(a.length>=3&&b.length>=4&&b.indexOf(a)===0)return .8;if(a.length>=4&&b.length>=4&&a.indexOf(b)===0)return .8;var l=Math.max(a.length,b.length);return l>=5&&lev(a,b)<=Math.floor(l/4)?.7:0;}
   function title(u){if(EXTRA[u])return EXTRA[u];var s=u.split('/').pop();if(!s)return 'PackSmart home';s=s.replace(/-/g,' ');return s.charAt(0).toUpperCase()+s.slice(1);}
-  var asked=words(path);
-  function rank(urls){
+  var SYN={swiss:'switzerland',holland:'netherlands',america:'usa',us:'usa',england:'uk',britain:'uk',london:'uk',paris:'france',rome:'italy',bangkok:'thailand',bali:'bali',hanoi:'vietnam',kl:'malaysia',seoul:'korea',sydney:'australia',tokio:'tokyo',nippon:'japan',sakura:'cherry'};
+  function rank(urls,asked,max,need){
     if(!asked.length)return [];
-    return urls.map(function(u){var w=words(u),hit=0;asked.forEach(function(q){var best=0;w.forEach(function(x){best=Math.max(best,near(q,x));});hit+=best;});
-      return {u:u,s:hit-0.08*Math.max(0,w.length-asked.length)};}).filter(function(r){return r.s>=0.7;})
-      .sort(function(a,b){return b.s-a.s||a.u.length-b.u.length;}).slice(0,3);
+    asked=asked.map(function(w){return SYN[w]||w;});
+    return urls.map(function(u){var own=words(u),w=own.concat(words(EXTRA[u]||'')),hit=0;asked.forEach(function(q){var best=0;w.forEach(function(x){best=Math.max(best,near(q,x));});hit+=best;});
+      return {u:u,h:hit,s:hit-0.08*Math.max(0,own.length-asked.length)};}).filter(function(r){return r.h>=need-0.01;})
+      .sort(function(a,b){return b.s-a.s||a.u.length-b.u.length;}).slice(0,max);
   }
-  function show(list){
-    var g=document.getElementById('guesses');
-    g.innerHTML=list.map(function(r){return '<a class="btn" href="'+esc(keep(r.u))+'"><span class="thumb t-page" aria-hidden="true"><svg viewBox="0 0 64 64" width="38" height="38"><path d="M18 8h20l10 10v38H18z" fill="#fff" stroke="#0f0f23" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 8v10h10" fill="none" stroke="#0f0f23" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30h18M24 37h18M24 44h12" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"/></svg></span><span class="txt"><b>'+esc(title(r.u))+'</b><span>packsmartapp.com'+esc(r.u)+'</span></span><span class="arrow" aria-hidden="true">›</span></a>';}).join('');
+  var ICON='<span class="thumb" aria-hidden="true"><svg viewBox="0 0 64 64" width="38" height="38"><path d="M18 8h20l10 10v38H18z" fill="#fff" stroke="#0f0f23" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 8v10h10" fill="none" stroke="#0f0f23" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30h18M24 37h18M24 44h12" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"/></svg></span>';
+  function cards(list){return list.map(function(r){return '<a class="btn" href="'+esc(keep(r.u))+'">'+ICON+'<span class="txt"><b>'+esc(title(r.u))+'</b><span>packsmartapp.com'+esc(r.u)+'</span></span><span class="arrow" aria-hidden="true">›</span></a>';}).join('');}
+  var URLS=Object.keys(EXTRA), asked=words(path);
+  // an address about Japan puts the Japan row first
+  var JP=/^(japan|tokyo|kyoto|osaka|narita|haneda|kix|kansai|sakura|cherry|hokkaido|sapporo|hiroshima|fukuoka|hakata|nagoya|nara|okinawa|fuji|shinjuku|shibuya|ueno|asakusa|onsen|pocket|fuku|packy|go)$/;
+  if(asked.some(function(w){return JP.test(w);})){var m=document.querySelector('main');m.insertBefore(document.getElementById('japan'),document.getElementById('popular'));}
+  function guess(){
+    var list=rank(URLS.filter(function(u){return u!==path;}),asked,3,Math.min(1.4,0.7*asked.length));
+    document.getElementById('guesses').innerHTML=cards(list);
     if(list.length)document.getElementById('guess').hidden=false;
     try{gtag('event','page_404',{path:path.slice(0,100),guess:list.length?list[0].u:'none'});}catch(e){}
   }
+  var q=document.getElementById('q'),out=document.getElementById('results'),tq=0,sent='';
+  q.addEventListener('input',function(){
+    var w=words(q.value);
+    if(!q.value.trim()){out.innerHTML='';return;}
+    var list=rank(URLS,w,6,0.7);
+    out.innerHTML=list.length?cards(list):'<p class="none">Nothing found for that. Try a country or city, or see all destination guides below.</p>';
+    clearTimeout(tq);tq=setTimeout(function(){var v=q.value.trim().toLowerCase().slice(0,60);if(v&&v!==sent){sent=v;try{gtag('event','page_404_search',{term:v,found:list.length});}catch(e){}}},1500);
+  });
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=out.querySelector('a');if(a){e.preventDefault();location.href=a.getAttribute('href');}}});
   fetch('/sitemap.xml').then(function(r){return r.ok?r.text():'';}).then(function(x){
-    var urls=(x.match(/<loc>[^<]+<\/loc>/g)||[]).map(function(l){return l.slice(5,-6).replace(/^https?:\/\/[^\/]+/,'')||'/';});
-    Object.keys(EXTRA).forEach(function(u){if(urls.indexOf(u)<0)urls.push(u);});
-    show(rank(urls.filter(function(u){return u!==path;})));
-  }).catch(function(){show(rank(Object.keys(EXTRA)));});
+    (x.match(/<loc>[^<]+<\/loc>/g)||[]).forEach(function(l){var u=l.slice(5,-6).replace(/^https?:\/\/[^\/]+/,'')||'/';if(URLS.indexOf(u)<0)URLS.push(u);});
+    guess();
+  }).catch(guess);
 })();
 </script>
 </body>
