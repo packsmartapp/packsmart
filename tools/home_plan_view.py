@@ -351,18 +351,17 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-mail-s{margin:10px 0 0;font-size:.9rem;color:#3b4050;min-height:0}.pv-mail-s:empty{display:none}
 .pv-mail-s.pv-good{color:#00806b;font-weight:600}.pv-mail-s.pv-bad{color:#c0283f}
 .pv-small{margin:10px 0 0;font-size:.8rem;color:#6b7080}.pv-small a{color:#6b7080}
-.pv-more{margin-top:14px;border-top:1px dashed #e6dfd3;padding-top:12px}
-.pv-more summary{cursor:pointer;font-weight:700;font-size:.88rem;color:#5f6470;list-style:none;display:inline-flex;align-items:center;gap:6px}
-.pv-more summary::-webkit-details-marker{display:none}.pv-more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-.pv-more[open] summary::after{transform:rotate(225deg)}
+.pv-edit{margin-top:14px;border:0;background:none;padding:0;font:700 .88rem 'DM Sans',sans-serif;color:#5f6470;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pv-edit:hover{color:#0f0f23}
 .pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .pv-nx-r{display:flex;flex-direction:column;gap:12px;min-width:0}
 .pv-big{flex:1;display:flex;align-items:center;gap:14px;text-align:left;border-radius:22px;padding:18px 20px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .15s;min-width:0}
 .pv-big:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,15,35,.14)}
 .pv-again{background:#0f0f23;color:#fff;border:1px solid #0f0f23}
-.pv-friend{background:#fff4d6;color:#0f0f23;border:1px solid #f3dfa4}
+.pv-friend{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-10 104 C 60 96 90 40 150 52 S 230 30 270 8' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2.5' stroke-dasharray='2 9' stroke-linecap='round'/%3E%3Ccircle cx='218' cy='34' r='3' fill='%23FFD166'/%3E%3Ccircle cx='60' cy='22' r='2' fill='%23ffffff' fill-opacity='.5'/%3E%3Ccircle cx='238' cy='96' r='2.5' fill='%23ffffff' fill-opacity='.45'/%3E%3C/svg%3E") right 10px top 10px/120px 56px no-repeat,linear-gradient(135deg,#00b896 0,#008f78 55%,#00705f 100%);color:#fff;border:1px solid #008f78;box-shadow:0 8px 22px rgba(0,143,120,.28)}
+.pv-friend:hover{box-shadow:0 12px 28px rgba(0,143,120,.38)}
+.pv-friend .pv-bt small{opacity:.92}
 .pv-bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.1)}
-.pv-friend .pv-bi{background:#fff}
+.pv-friend .pv-bi{background:rgba(255,255,255,.18)}
 .pv-bi svg{width:34px;height:34px}
 .pv-bt{min-width:0}.pv-bt b{display:block;font-size:1.05rem;line-height:1.25}.pv-bt small{display:block;font-size:.84rem;margin-top:3px;opacity:.78;line-height:1.35}
 .pv-fr{display:flex;gap:8px;flex-wrap:wrap}.pv-fr[hidden]{display:none}.pv-fr a{text-decoration:none}
@@ -386,7 +385,7 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-on .result-card-title{font-size:1.3rem}.pv-grps,.pv-facts{grid-template-columns:1fr}.pv-row{gap:10px}
 .pv-steps li{font-size:0;gap:0;justify-content:center}.pv-steps li span{font-size:.78rem}.pv-steps li.on{font-size:.8rem;gap:7px;flex:2.2;justify-content:flex-start}
 .pv-mail{flex-direction:column}.pv-mailb{justify-content:center;padding:14px 20px}.pv-nx-l{padding:20px 18px}
-.pv-big{padding:16px}.pv-tabs{top:56px}}
+.pv-big{padding:16px}.pv-friend{background:linear-gradient(135deg,#00b896 0,#008f78 55%,#00705f 100%)}.pv-tabs{top:56px}}
 @media (max-width:860px){.pv-nx{grid-template-columns:1fr}}
 @media print{.pv-tabs,.pv-foot,.pv-fx,.pv-chips{display:none!important}.pv-top{display:block;background:#fff;color:#000;min-height:0}.pv-top-p{display:none}
 .pv-top h2,.pv-meta-l{color:#000}.pv-tabbed .result-card,.pv-tabbed .pv-intro{display:block!important}
@@ -605,10 +604,7 @@ function build(){
       '<button type="submit" class="pv-mailb">'+SV.mail+'<span>Email me this plan</span></button></form>'+
       '<p class="pv-mail-s" role="status" aria-live="polite"></p>'+
       '<p class="pv-small">One email with this plan. We don\'t add you to anything. <a href="/privacy-policy#plan-email-privacy">Privacy</a></p>'+
-      '<details class="pv-more"><summary>More: calendar, print, download</summary><div class="pv-acts">'+
-      '<button type="button" class="pv-act" data-a="cal">Add to calendar</button><button type="button" class="pv-act" data-a="print">Print or PDF</button>'+
-      '<button type="button" class="pv-act" data-a="dl">Download</button><button type="button" class="pv-act" data-a="copy">Copy text</button>'+
-      '<button type="button" class="pv-act" data-a="edit">Change details</button></div></details></div>'+
+      '<button type="button" class="pv-edit" data-a="edit">Change details</button></div>'+
       '<div class="pv-nx-r">'+
       '<button type="button" class="pv-big pv-again" data-a="new"><span class="pv-bi">'+SV.plus+'</span><span class="pv-bt"><b>Plan another trip</b><small>A new plan for you, in about a minute</small></span></button>'+
       '<button type="button" class="pv-big pv-friend" data-a="friend"><span class="pv-bi">'+SV.send+'</span><span class="pv-bt"><b>Send the planner to a friend</b><small>An empty planner for their own trip. No sign-up.</small></span></button>'+
@@ -617,14 +613,10 @@ function build(){
     B.parentNode.insertBefore(top,B);B.parentNode.insertBefore(fx,B);B.parentNode.insertBefore(tabs,B);B.parentNode.insertBefore(foot,B.nextSibling);
     foot.querySelector('.pv-prev').onclick=function(){act(cur-1,1);};foot.querySelector('.pv-next2').onclick=function(){act(cur+1,1);};
     foot.querySelector('.pv-mail').addEventListener('submit',mail);
-    foot.querySelector('.pv-more').addEventListener('toggle',function(){if(this.open)try{gtag('event','plan_action',{action:'more'});}catch(x){}});
-    foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,T=window.psTrip||{};
+    foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
       try{gtag('event','plan_action',{action:a});}catch(x){}
       if(a==='friend')friend();
       else if(a==='frcopy')copyTxt(FRIEND_URL(),'Link copied');
-      else if(a==='cal'){if(T.cal)T.cal();}
-      else if(a==='print')printPlan();else if(a==='dl')downloadPlan();
-      else if(a==='copy'){var t=B.innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say('Plan copied');},function(){copyPlan();});else copyPlan();}
       else if(a==='edit')back(false);else if(a==='new')back(true);});
     tabs.querySelector('.pv-tabrow').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){act(cur+1,1);list[cur].tab.focus();}else if(e.key==='ArrowLeft'){act(cur-1,1);list[cur].tab.focus();}});
     B.addEventListener('change',function(e){var x=e.target;if(!x.matches||!x.matches('.pv-chk input'))return;x.toggleAttribute('checked',x.checked);counts();save();});

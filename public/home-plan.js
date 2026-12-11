@@ -210,10 +210,7 @@ function build(){
       '<button type="submit" class="pv-mailb">'+SV.mail+'<span>Email me this plan</span></button></form>'+
       '<p class="pv-mail-s" role="status" aria-live="polite"></p>'+
       '<p class="pv-small">One email with this plan. We don\'t add you to anything. <a href="/privacy-policy#plan-email-privacy">Privacy</a></p>'+
-      '<details class="pv-more"><summary>More: calendar, print, download</summary><div class="pv-acts">'+
-      '<button type="button" class="pv-act" data-a="cal">Add to calendar</button><button type="button" class="pv-act" data-a="print">Print or PDF</button>'+
-      '<button type="button" class="pv-act" data-a="dl">Download</button><button type="button" class="pv-act" data-a="copy">Copy text</button>'+
-      '<button type="button" class="pv-act" data-a="edit">Change details</button></div></details></div>'+
+      '<button type="button" class="pv-edit" data-a="edit">Change details</button></div>'+
       '<div class="pv-nx-r">'+
       '<button type="button" class="pv-big pv-again" data-a="new"><span class="pv-bi">'+SV.plus+'</span><span class="pv-bt"><b>Plan another trip</b><small>A new plan for you, in about a minute</small></span></button>'+
       '<button type="button" class="pv-big pv-friend" data-a="friend"><span class="pv-bi">'+SV.send+'</span><span class="pv-bt"><b>Send the planner to a friend</b><small>An empty planner for their own trip. No sign-up.</small></span></button>'+
@@ -222,14 +219,10 @@ function build(){
     B.parentNode.insertBefore(top,B);B.parentNode.insertBefore(fx,B);B.parentNode.insertBefore(tabs,B);B.parentNode.insertBefore(foot,B.nextSibling);
     foot.querySelector('.pv-prev').onclick=function(){act(cur-1,1);};foot.querySelector('.pv-next2').onclick=function(){act(cur+1,1);};
     foot.querySelector('.pv-mail').addEventListener('submit',mail);
-    foot.querySelector('.pv-more').addEventListener('toggle',function(){if(this.open)try{gtag('event','plan_action',{action:'more'});}catch(x){}});
-    foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,T=window.psTrip||{};
+    foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
       try{gtag('event','plan_action',{action:a});}catch(x){}
       if(a==='friend')friend();
       else if(a==='frcopy')copyTxt(FRIEND_URL(),'Link copied');
-      else if(a==='cal'){if(T.cal)T.cal();}
-      else if(a==='print')printPlan();else if(a==='dl')downloadPlan();
-      else if(a==='copy'){var t=B.innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say('Plan copied');},function(){copyPlan();});else copyPlan();}
       else if(a==='edit')back(false);else if(a==='new')back(true);});
     tabs.querySelector('.pv-tabrow').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){act(cur+1,1);list[cur].tab.focus();}else if(e.key==='ArrowLeft'){act(cur-1,1);list[cur].tab.focus();}});
     B.addEventListener('change',function(e){var x=e.target;if(!x.matches||!x.matches('.pv-chk input'))return;x.toggleAttribute('checked',x.checked);counts();save();});
