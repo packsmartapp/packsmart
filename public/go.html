@@ -43,6 +43,10 @@ main{max-width:520px;margin:-40px auto 0;padding:0 16px 28px;position:relative;z
 .t-visa{background:linear-gradient(150deg,#eef0ff,#d9ddf7)}
 .t-budget{background:linear-gradient(150deg,#fff4d6,#ffe1a3)}
 .t-fuku{background:linear-gradient(150deg,#16c4a5,#1c8fd6)}
+.t-packy{background:#fff}
+.t-packy img{width:54px;height:54px}
+.btn.ask{background:linear-gradient(150deg,#e9fbf7,#d3f5ee);border-color:#9fe3d5}
+.btn.ask .arrow{background:var(--primary)}
 .txt{flex:1;min-width:0}
 .txt b{display:block;font-size:1.08rem;line-height:1.2;margin-bottom:3px}
 .txt span{display:block;font-size:.9rem;color:var(--muted);line-height:1.35}
@@ -52,7 +56,7 @@ main{max-width:520px;margin:-40px auto 0;padding:0 16px 28px;position:relative;z
 .social{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
 .social a{width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid #ece4da;display:grid;place-items:center}
 .social svg{width:18px;height:18px;fill:var(--dark)}
-footer{text-align:center;font-size:.8rem;color:var(--muted);padding:6px 16px 26px}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:6px 16px 96px}
 footer a{color:var(--muted)}
 </style>
 </head>
@@ -84,6 +88,11 @@ footer a{color:var(--muted)}
     <span class="txt"><b>Learn Japanese with Fuku</b><span>Short lessons, tap to hear each word</span></span>
     <span class="arrow" aria-hidden="true">›</span>
   </a>
+  <a class="btn ask" data-go="packy" href="/japan#ask">
+    <span class="thumb t-packy"><img src="/favicon-v2-192.png" alt="" width="64" height="64"></span>
+    <span class="txt"><b>Ask Packy anything</b><span>Trains, money, weather, packing. Answers from official sources</span></span>
+    <span class="arrow" aria-hidden="true">›</span>
+  </a>
   <a class="hub" data-go="hub" href="/japan">Everything for your Japan trip →</a>
   <p class="note">Pocket Guides for airports and stations work offline too.</p>
   <div class="social" aria-label="Follow PackSmart">
@@ -105,9 +114,11 @@ footer a{color:var(--muted)}
   for(var i=0;i<as.length;i++){(function(a){
     var h=a.getAttribute('href'),k=h.indexOf('#'),base=k<0?h:h.slice(0,k),hash=k<0?'':h.slice(k);
     a.setAttribute('href',base+(base.indexOf('?')<0?'?':'&')+'src='+encodeURIComponent(out)+hash);
-    a.addEventListener('click',function(){try{gtag('event','go_click',{to:a.getAttribute('data-go'),src:out,transport_type:'beacon'});}catch(e){}});
+    a.addEventListener('click',function(ev){try{gtag('event','go_click',{to:a.getAttribute('data-go'),src:out,transport_type:'beacon'});}catch(e){}
+      if(a.getAttribute('data-go')==='packy'&&window.Packy){ev.preventDefault();window.Packy.open();}});
   })(as[i]);}
 })();
 </script>
+<script src="/packy.js?v=8c60b45ff4" data-country="japan" data-topic="japan" data-hide-when=".btn.ask" defer></script>
 </body>
 </html>

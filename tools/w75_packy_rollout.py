@@ -22,6 +22,7 @@ PUB = os.path.join(ROOT, "public")
 PAGES = {  # page: (country, topic, extra attributes)
     # no data-hide-when="#ask": hiding the button while the hub's Ask box was on screen looked like Packy vanishing (25 Nov)
     "japan.html": ("japan", "japan", ""),
+    "go.html": ("japan", "japan", ' data-hide-when=".btn.ask"'),   # 11 Dec 2026: the /go link menu for social profiles; its "Ask Packy" card opens the pop-up
     "blog/japan-travel-packing-guide.html": ("japan", "japan", ' data-starters="guide"'),
     "blog/sapporo-station-guide.html": ("japan", "sapporo", ""),
     "blog/new-chitose-airport-guide.html": ("japan", "new-chitose", ""),
