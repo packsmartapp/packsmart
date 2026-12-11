@@ -182,10 +182,22 @@ function mail(e){
   fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'plan',email:inp.value.trim(),plan:k.md,sig:k.sig,trip:k.trip})})
     .then(function(r){return r.json().catch(function(){return {ok:false};});})
     .then(function(j){if(j&&j.ok){st.textContent='Sent to '+inp.value.trim()+'. If it is not there in a few minutes, look in spam or promotions.';st.classList.add('pv-good');
+        var y=foot.querySelector('.pv-yes');if(y.dataset.to!==inp.value.trim()){y.dataset.to=inp.value.trim();y.classList.remove('pv-done');y.querySelector('.pv-yes-s').textContent='';y.querySelector('.pv-yesb').disabled=false;}y.hidden=false;
         try{gtag('event','plan_email',{step:'sent'});}catch(x){}try{if(window.fbq)fbq('trackCustom','EmailSent',{kind:'plan'});}catch(x){}}
       else{st.textContent=(j&&j.error)||'Sorry, the email could not be sent. Please try again later.';st.classList.add('pv-bad');}})
     .catch(function(){st.textContent='Sorry, the email could not be sent. Please try again later.';st.classList.add('pv-bad');})
     .then(function(){btn.disabled=false;});
+}
+/* "Want reminders for this trip? Yes please": a separate yes after the plan email (D58); MailerLite "Trip planner · reminders" */
+function yes(){
+  var y=foot.querySelector('.pv-yes'),btn=y.querySelector('.pv-yesb'),st=y.querySelector('.pv-yes-s'),k=kept();if(!k||!y.dataset.to)return;
+  btn.disabled=true;st.className='pv-yes-s';st.textContent='One moment…';
+  fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'plan',update:true,tips:true,email:y.dataset.to,plan:k.md,sig:k.sig,trip:k.trip})})
+    .then(function(r){return r.json().catch(function(){return {ok:false};});})
+    .then(function(j){if(j&&j.ok){y.classList.add('pv-done');st.textContent='Done. We will email you before you leave'+(k.trip&&k.trip.d?' for '+k.trip.d.split(',')[0]:'')+'.';
+        try{gtag('event','plan_tips_yes');}catch(x){}try{if(window.fbq)fbq('track','Lead',{content_name:'plan'});}catch(x){}}
+      else{btn.disabled=false;st.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';st.classList.add('pv-bad');}})
+    .catch(function(){btn.disabled=false;st.textContent='Sorry, that did not work. Please try again.';st.classList.add('pv-bad');});
 }
 /* "Send the planner to a friend": the empty planner, never this plan */
 function FRIEND_URL(){var o=location.origin;return (/^https:\/\/(www\.packsmartapp\.com|packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app)$/.test(o)?o:'https://www.packsmartapp.com')+'/?src=planner_friend#plan';}
@@ -209,6 +221,8 @@ function build(){
       '<form class="pv-mail" novalidate><label class="pv-sr" for="pvMail">Your email address</label><input id="pvMail" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>'+
       '<button type="submit" class="pv-mailb">'+SV.mail+'<span>Email me this plan</span></button></form>'+
       '<p class="pv-mail-s" role="status" aria-live="polite"></p>'+
+      '<div class="pv-yes" hidden><p><b>Want reminders for this trip?</b> A few short emails before you leave, timed to your dates. Stop them any time.</p>'+
+      '<button type="button" class="pv-yesb">Yes please</button><p class="pv-yes-s" role="status" aria-live="polite"></p></div>'+
       '<p class="pv-small">One email with this plan. We don\'t add you to anything. <a href="/privacy-policy#plan-email-privacy">Privacy</a></p>'+
       '<button type="button" class="pv-edit" data-a="edit">Change details</button></div>'+
       '<div class="pv-nx-r">'+
@@ -218,7 +232,7 @@ function build(){
       '</div></div>';
     B.parentNode.insertBefore(top,B);B.parentNode.insertBefore(fx,B);B.parentNode.insertBefore(tabs,B);B.parentNode.insertBefore(foot,B.nextSibling);
     foot.querySelector('.pv-prev').onclick=function(){act(cur-1,1);};foot.querySelector('.pv-next2').onclick=function(){act(cur+1,1);};
-    foot.querySelector('.pv-mail').addEventListener('submit',mail);
+    foot.querySelector('.pv-mail').addEventListener('submit',mail);foot.querySelector('.pv-yesb').addEventListener('click',yes);
     foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
       try{gtag('event','plan_action',{action:a});}catch(x){}
       if(a==='friend')friend();

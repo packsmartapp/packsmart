@@ -168,6 +168,19 @@ def privacy():
     open(p, "w").write(t)
 
 
+def privacy_reminders():
+    """The trip planner's "Yes please" to reminders: what goes to MailerLite (id plan-reminders-privacy)."""
+    p = os.path.join(PUB, "privacy-policy.html")
+    t = open(p).read()
+    if 'id="plan-reminders-privacy"' in t:
+        return
+    a = "whether children travel) to MailerLite"
+    if t.count(a) != 1:
+        die("privacy policy: the MailerLite sentence changed")
+    t = t.replace(a, 'whether children travel; <span id="plan-reminders-privacy"></span>from the trip planner, when you say yes to reminders for your trip, the place and dates you entered, so the reminders arrive before you leave) to MailerLite')
+    open(p, "w").write(t)
+
+
 def apply(s, write_scene, dests):
     import tile_icons
     icons = {k: tile_icons.DRAW[v] for k, v in ICON_OF.items()}
@@ -201,6 +214,7 @@ def apply(s, write_scene, dests):
             die("handleSubmit: the plan line changed")
         s = s.replace(a, "window.PV_SIG = json.sig ? { sig: json.sig, trip: json.trip } : null;   // Email me this plan (home_plan_view.py)\n            " + a)
     privacy()
+    privacy_reminders()
     # 4. the plan view: style and script, just before the two old scripts
     js = (JS.replace("__ICONS__", json.dumps(icons)).replace("__DESTS__", json.dumps(dests, ensure_ascii=False)))
     open(os.path.join(PUB, "home-plan.js"), "w").write(js)
@@ -350,6 +364,11 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-mailb:hover{background:#d63a54}.pv-mailb:disabled{opacity:.7;cursor:wait}
 .pv-mail-s{margin:10px 0 0;font-size:.9rem;color:#3b4050;min-height:0}.pv-mail-s:empty{display:none}
 .pv-mail-s.pv-good{color:#00806b;font-weight:600}.pv-mail-s.pv-bad{color:#c0283f}
+.pv-yes{margin:14px 0 0;background:#eafaf6;border:1px solid #bfeee3;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pv-yes[hidden]{display:none}.pv-yes>p:first-child{margin:0;flex:1 1 260px;font-size:.93rem;line-height:1.45;color:#2b2f38}.pv-yes b{color:#0f0f23}
+.pv-yesb{border:0;border-radius:999px;background:#0f0f23;color:#fff;padding:10px 20px;font:700 .92rem 'DM Sans',sans-serif;cursor:pointer}.pv-yesb:disabled{opacity:.6;cursor:default}
+.pv-yes-s{margin:0;flex-basis:100%;font-size:.88rem;color:#3b4050}.pv-yes-s:empty{display:none}.pv-yes-s.pv-bad{color:#c0283f}
+.pv-yes.pv-done .pv-yesb{display:none}.pv-yes.pv-done .pv-yes-s{color:#00806b;font-weight:700}
 .pv-small{margin:10px 0 0;font-size:.8rem;color:#6b7080}.pv-small a{color:#6b7080}
 .pv-edit{margin-top:14px;border:0;background:none;padding:0;font:700 .88rem 'DM Sans',sans-serif;color:#5f6470;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pv-edit:hover{color:#0f0f23}
 .pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
@@ -576,10 +595,22 @@ function mail(e){
   fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'plan',email:inp.value.trim(),plan:k.md,sig:k.sig,trip:k.trip})})
     .then(function(r){return r.json().catch(function(){return {ok:false};});})
     .then(function(j){if(j&&j.ok){st.textContent='Sent to '+inp.value.trim()+'. If it is not there in a few minutes, look in spam or promotions.';st.classList.add('pv-good');
+        var y=foot.querySelector('.pv-yes');if(y.dataset.to!==inp.value.trim()){y.dataset.to=inp.value.trim();y.classList.remove('pv-done');y.querySelector('.pv-yes-s').textContent='';y.querySelector('.pv-yesb').disabled=false;}y.hidden=false;
         try{gtag('event','plan_email',{step:'sent'});}catch(x){}try{if(window.fbq)fbq('trackCustom','EmailSent',{kind:'plan'});}catch(x){}}
       else{st.textContent=(j&&j.error)||'Sorry, the email could not be sent. Please try again later.';st.classList.add('pv-bad');}})
     .catch(function(){st.textContent='Sorry, the email could not be sent. Please try again later.';st.classList.add('pv-bad');})
     .then(function(){btn.disabled=false;});
+}
+/* "Want reminders for this trip? Yes please": a separate yes after the plan email (D58); MailerLite "Trip planner · reminders" */
+function yes(){
+  var y=foot.querySelector('.pv-yes'),btn=y.querySelector('.pv-yesb'),st=y.querySelector('.pv-yes-s'),k=kept();if(!k||!y.dataset.to)return;
+  btn.disabled=true;st.className='pv-yes-s';st.textContent='One moment…';
+  fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'plan',update:true,tips:true,email:y.dataset.to,plan:k.md,sig:k.sig,trip:k.trip})})
+    .then(function(r){return r.json().catch(function(){return {ok:false};});})
+    .then(function(j){if(j&&j.ok){y.classList.add('pv-done');st.textContent='Done. We will email you before you leave'+(k.trip&&k.trip.d?' for '+k.trip.d.split(',')[0]:'')+'.';
+        try{gtag('event','plan_tips_yes');}catch(x){}try{if(window.fbq)fbq('track','Lead',{content_name:'plan'});}catch(x){}}
+      else{btn.disabled=false;st.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';st.classList.add('pv-bad');}})
+    .catch(function(){btn.disabled=false;st.textContent='Sorry, that did not work. Please try again.';st.classList.add('pv-bad');});
 }
 /* "Send the planner to a friend": the empty planner, never this plan */
 function FRIEND_URL(){var o=location.origin;return (/^https:\/\/(www\.packsmartapp\.com|packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app)$/.test(o)?o:'https://www.packsmartapp.com')+'/?src=planner_friend#plan';}
@@ -603,6 +634,8 @@ function build(){
       '<form class="pv-mail" novalidate><label class="pv-sr" for="pvMail">Your email address</label><input id="pvMail" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required>'+
       '<button type="submit" class="pv-mailb">'+SV.mail+'<span>Email me this plan</span></button></form>'+
       '<p class="pv-mail-s" role="status" aria-live="polite"></p>'+
+      '<div class="pv-yes" hidden><p><b>Want reminders for this trip?</b> A few short emails before you leave, timed to your dates. Stop them any time.</p>'+
+      '<button type="button" class="pv-yesb">Yes please</button><p class="pv-yes-s" role="status" aria-live="polite"></p></div>'+
       '<p class="pv-small">One email with this plan. We don\'t add you to anything. <a href="/privacy-policy#plan-email-privacy">Privacy</a></p>'+
       '<button type="button" class="pv-edit" data-a="edit">Change details</button></div>'+
       '<div class="pv-nx-r">'+
@@ -612,7 +645,7 @@ function build(){
       '</div></div>';
     B.parentNode.insertBefore(top,B);B.parentNode.insertBefore(fx,B);B.parentNode.insertBefore(tabs,B);B.parentNode.insertBefore(foot,B.nextSibling);
     foot.querySelector('.pv-prev').onclick=function(){act(cur-1,1);};foot.querySelector('.pv-next2').onclick=function(){act(cur+1,1);};
-    foot.querySelector('.pv-mail').addEventListener('submit',mail);
+    foot.querySelector('.pv-mail').addEventListener('submit',mail);foot.querySelector('.pv-yesb').addEventListener('click',yes);
     foot.querySelector('.pv-nx').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
       try{gtag('event','plan_action',{action:a});}catch(x){}
       if(a==='friend')friend();

@@ -129,7 +129,7 @@ export default async function handler(req, res) {
   const b = req.body || {};
   const email = String(b.email || '').trim().toLowerCase();
   if (!/^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(email)) return res.status(400).json({ ok: false, error: 'Please check your email address.' });
-  if (b.kind === 'plan') return sendPlan(req, res, b, email, origin);   // any destination, so before the Packy country check
+  if (b.kind === 'plan') return b.update === true ? planTips(req, res, b, email) : sendPlan(req, res, b, email, origin);   // any destination, so before the Packy country check
   const country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
   if (!country) return res.status(400).json({ ok: false, error: 'Not available.' });
   // step 2 in the chat: the traveller said "yes" to trip tips (and maybe picked a trip month) after the chat was sent.
@@ -1001,4 +1001,42 @@ async function sendPlan(req, res, b, email, origin) {
     console.log(JSON.stringify({ ev: 'email_plan', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
+}
+
+// "Want reminders for this trip? Yes please" after the plan email (11 Dec 2026, owner, D58: only this separate yes adds
+// anyone to a list). The place and dates come from the signed plan, never from the request alone. The reader joins
+// MailerLite's "Trip planner · reminders" group with plan_dest, trip_start and trip_end (their own fields, so a Japan
+// trip-tips reader's destination is not overwritten); the group's automation times the reminders from trip_start.
+const PLAN_GROUP = '206569226918429727';
+async function planTips(req, res, b, email) {
+  const plan = String(b.plan || ''), trip = planTrip({ destination: b.trip && b.trip.d, startDate: b.trip && b.trip.s, endDate: b.trip && b.trip.e, adults: b.trip && b.trip.a, kids: b.trip && b.trip.k, travelMode: b.trip && b.trip.m });
+  if (b.tips !== true || !trip.d || !planOk(trip, plan, b.sig)) return res.status(400).json({ ok: false, error: 'Sorry, that did not work. Please make the plan again.' });
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (limited('tips:' + ip, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
+  let ml = 'off';
+  const key = process.env.MAILERLITE_API_KEY;
+  if (key) {
+    const H = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Accept: 'application/json' };
+    try {
+      let old = {};
+      const g = await fetch(ML + '/subscribers/' + encodeURIComponent(email), { headers: H });
+      if (g.ok) old = ((await g.json()).data || {}).fields || {};
+      const fields = { plan_dest: trip.d, trip_start: trip.s || null, trip_end: trip.e || null, door: old.door || 'plan' };
+      const r = await fetch(ML + '/subscribers', { method: 'POST', headers: H, body: JSON.stringify({ email, fields, groups: [PLAN_GROUP], resubscribe: true }) });
+      ml = r.ok ? 'added' : 'failed ' + r.status;
+    } catch (e) { ml = 'failed'; }
+  }
+  let noted = false;
+  if (process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
+    try {
+      await SMTP().sendMail({ from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+        subject: '[Packy signup] TRIP REMINDERS: YES | ' + trip.d + (trip.s ? ' | leaves ' + trip.s : '') + ' | from the trip planner',
+        text: 'Email: ' + email + '\nTrip reminders (marketing consent): YES (tapped "Yes please" after the trip plan was emailed)\nTrip: ' + trip.d + '\nDates: ' + (trip.s || '?') + ' to ' + (trip.e || '?') +
+          '\nMailerLite: ' + ml + '\nTime (UTC): ' + new Date().toISOString() + (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
+      noted = true;
+    } catch (e) { /* logged below */ }
+  }
+  console.log(JSON.stringify({ ev: 'email_tips', door: 'plan', ml, noted }));
+  if (ml === 'added' || noted) return res.status(200).json({ ok: true });
+  return res.status(502).json({ ok: false, error: 'Sorry, that did not work. Please try again.' });
 }
