@@ -309,9 +309,6 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   valid at Ghibli Museum, Mitaka, and vice versa." (Source: Ghibli Park, What is Ghibli Park?,
   https://ghibli-park.jp/en/about/ , and Tickets (Overseas Purchase), https://ghibli-park.jp/en/ticket/ , read
   2 Dec 2026)
-- CLOSED NOW: "Ghibli Park and Rotunda Kazegaoka ... will be closed for maintenance from November 30th through December
-  8th, 2026 ... We look forward to welcoming you again from December 9th." (Source: Ghibli Park, notice of 24 Nov 2026,
-  https://ghibli-park.jp/en/info/info20261124.html , read 2 Dec 2026)
 - Earthquake notice: "Due to an earthquake that occurred early this morning, Expo 2005 Aichi Commemorative Park, where
   Ghibli Park is located, is closed" (8 Nov 2026); the park later "opened following safety checks". (Source: Ghibli
   Park, https://ghibli-park.jp/en/info/info20261108.html and .../info20261108-2.html , read 2 Dec 2026)
@@ -323,10 +320,14 @@ in `takayama-sources.md`; Shinkansen fares are in `japan-prices-sources.md`. The
   read 2 Dec 2026)
 - Tickets: "Advanced reservations are required." "Advanced reservation specific to the date of entry is required."
   "Please note that park tickets cannot be purchased at any area of Ghibli Park." Day passes (overseas purchase) go on
-  sale "two months in advance, on the 10th at 2 p.m. (Japan time)"; next: "Reservations for February 2027 go on sale
-  December 10th 2026 at 2 p.m. (Japan time)". Official overseas sellers linked from the page: "LAWSON TICKET" and
+  sale "two months in advance, on the 10th at 2 p.m. (Japan time)"; February 2027 went on sale
+  "Thursday December 10th 2026 at 2 p.m.". Official overseas sellers linked from the page: "LAWSON TICKET" and
   "Klook". Domestic purchase: Japanese-only page. (Source: Ghibli Park, Tickets (Overseas Purchase),
   https://ghibli-park.jp/en/ticket/ , read 2 Dec 2026)
+- Fake websites: the home page's What's New, 10 Dec 2026: "Warning: Please be aware of fake websites of Ghibli Park".
+  (Source: Ghibli Park, https://ghibli-park.jp/en/ , read 11 Dec 2026). On 11 Dec 2026 the ticket page still showed the
+  February line and no March 2027 sale date (by the rule it would be the 10th two months ahead; not yet posted). The maintenance closure of 30 Nov to 8 Dec 2026
+  (notice of 24 Nov 2026) is over; removed from the pages on 11 Dec 2026.
 - O-Sanpo Day Pass Premium (all five areas, all buildings): adults 7,300 yen weekdays / 7,800 yen weekends and
   holidays; children (4-12) 3,650 / 3,900 yen; 0-3 free; "a service charge will be applied when tickets are issued".
   O-Sanpo Day Pass Standard (Grand Warehouse, Mononoke Village, Valley of Witches): adults 3,300 / 3,800 yen, children

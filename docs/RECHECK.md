@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 10 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 11 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -10,10 +10,11 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (12)
+## Next 30 days (13)
 
 - **15 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; if none is out yet, move this date on by a week.
 - **15 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
+- **21 Dec 2026**, Ghibli Park: the March 2027 ticket sale date (not posted on 11 Dec 2026; by the rule, the 10th two months ahead). The Nagoya guide and Pocket Guide say 'the park had not posted the March 2027 sale date' (/blog/nagoya-station-guide, /nagoya-pocket). Re-read ghibli-park.jp/en/ticket/; once posted, put the date in tools/w123_nagoya_station_page.py (FAQ, tickets list, Pocket Guide heroline and ticket sheet) and docs/research/nagoya-sources.md, then patch the two pages and run w74 + packy_eval
 - **21 Dec 2026**, Kyoto travel guide: the December 2026 Amanohashidate Viewland closure (15-17 Dec), lift stop (14-18 Dec), Kasamatsu Park closure (18 Dec) and the Ine sightseeing express bus 'daily until 20 December 2026' expire (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Take the dated December lines out of w41 and the page (or replace with any new notices from amanohashidate.jp and tankai.jp); update docs/research/amanohashidate-sources.md
 - **31 Dec 2026**, Luggage storage label '30% off until 31 Dec' ends (pages with the luggage storage block (dated labels in the page code)). Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own).
 - **31 Dec 2026**, Tours partner's commission boost ends (any copy or placement chosen for the boost). Check nothing on the site still relies on it (CLAUDE.md, Facts that expire).
@@ -57,11 +58,11 @@ Nothing.
 - **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide (/blog/japan-travel-packing-guide). Oldest 'checked' date 24 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/japan-travel-packing-guide-from-india (/blog/japan-travel-packing-guide-from-india). Oldest 'checked' date 24 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/new-chitose-airport-guide (/blog/new-chitose-airport-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
-- **23 Feb 2027**, Dated facts on /blog/sapporo-station-guide (/blog/sapporo-station-guide). Oldest 'checked' date 24 Nov 2026 (2 dated facts). Fix in the generator that owns the page.
+- **23 Feb 2027**, Dated facts on /blog/sapporo-station-guide (/blog/sapporo-station-guide). Oldest 'checked' date 24 Nov 2026 (3 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /blog/winter-travel-packing-list (/blog/winter-travel-packing-list). Oldest 'checked' date 24 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /japan (/japan). Oldest 'checked' date 24 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /japan-budget (/japan-budget). Oldest 'checked' date 24 Nov 2026 (6 dated facts). Fix in the generator that owns the page.
-- **23 Feb 2027**, Dated facts on /new-chitose-pocket (/new-chitose-pocket). Oldest 'checked' date 24 Nov 2026 (8 dated facts). Fix in the generator that owns the page.
+- **23 Feb 2027**, Dated facts on /new-chitose-pocket (/new-chitose-pocket). Oldest 'checked' date 24 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
 - **23 Feb 2027**, Dated facts on /sapporo-pocket (/sapporo-pocket). Oldest 'checked' date 24 Nov 2026 (12 dated facts). Fix in the generator that owns the page.
 - **24 Feb 2027**, Re-read the official sources in docs/research/kansai-sources.md (docs/research/kansai-sources.md). Last read 25 Nov 2026. Update facts and dates, then re-run the page's generator and w74.
 - **25 Feb 2027**, Canada: IRCC's Ebola measures (visas and eTAs of residents of the DR Congo, South Sudan and Uganda suspended) end 25 Feb 2027 unless extended (/blog/canada-travel-packing-guide (warning box in the visa section), docs/research/canada-entry-notes.md). Read IRCC's 'Ebola disease: Temporary immigration measures' page; remove the box if the measures ended, or change the date.
@@ -121,7 +122,6 @@ Nothing.
 - **3 Mar 2027**, Re-read the official sources in docs/research/japan-family-dietary-sources.md (docs/research/japan-family-dietary-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/japan-safety-sources.md (docs/research/japan-safety-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/kyoto-sights-sources.md (docs/research/kyoto-sights-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
-- **3 Mar 2027**, Re-read the official sources in docs/research/nagoya-sources.md (docs/research/nagoya-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/nara-sights-sources.md (docs/research/nara-sights-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/osaka-kyoto-food-sources.md (docs/research/osaka-kyoto-food-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/osaka-sights-sources.md (docs/research/osaka-sights-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -136,7 +136,6 @@ Nothing.
 - **3 Mar 2027**, Dated facts on /nagoya-pocket (/nagoya-pocket). Oldest 'checked' date 2 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **4 Mar 2027**, Re-read the official sources in docs/research/hiroshima-castle-shukkeien-sources.md (docs/research/hiroshima-castle-shukkeien-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **4 Mar 2027**, Re-read the official sources in docs/research/japan-everyday-sources.md (docs/research/japan-everyday-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
-- **4 Mar 2027**, Re-read the official sources in docs/research/sapporo-sources.md (docs/research/sapporo-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **4 Mar 2027**, Re-read the official sources in docs/research/toyama-sources.md (docs/research/toyama-sources.md). Last read 3 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **4 Mar 2027**, Dated facts on /blog/europe-travel-packing-list (/blog/europe-travel-packing-list). Oldest 'checked' date 3 Dec 2026 (4 dated facts). Fix in the generator that owns the page.
 - **4 Mar 2027**, Dated facts on /blog/japan-7-day-itinerary-budget (/blog/japan-7-day-itinerary-budget). Oldest 'checked' date 3 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
@@ -263,6 +262,8 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/usa-travel-packing-guide (/blog/usa-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (9 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/vietnam-10-day-itinerary-mid-range (/blog/vietnam-10-day-itinerary-mid-range). Oldest 'checked' date 10 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **11 Mar 2027**, Dated facts on /blog/vietnam-travel-packing-guide (/blog/vietnam-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
+- **12 Mar 2027**, Re-read the official sources in docs/research/nagoya-sources.md (docs/research/nagoya-sources.md). Last read 11 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **12 Mar 2027**, Re-read the official sources in docs/research/sapporo-sources.md (docs/research/sapporo-sources.md). Last read 11 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.

@@ -13596,9 +13596,8 @@ export default [
 },
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
-"x": "- CLOSED NOW: \"Ghibli Park and Rotunda Kazegaoka ... will be closed for maintenance from November 30th through December\n  8th, 2026 ... We look forward to welcoming you again from December 9th.\" (Source: Ghibli Park, notice of 24 Nov 2026,\n  https://ghibli-park.jp/en/info/info20261124.html , read 2 Dec 2026)\n- Earthquake notice: \"Due to an earthquake that occurred early this morning, Expo 2005 Aichi Commemorative Park, where\n  Ghibli Park is located, is closed\" (8 Nov 2026); the park later \"opened following safety checks\". (Source: Ghibli\n  Park, https://ghibli-park.jp/en/info/info20261108.html and .../info20261108-2.html , read 2 Dec 2026)",
+"x": "- Earthquake notice: \"Due to an earthquake that occurred early this morning, Expo 2005 Aichi Commemorative Park, where\n  Ghibli Park is located, is closed\" (8 Nov 2026); the park later \"opened following safety checks\". (Source: Ghibli\n  Park, https://ghibli-park.jp/en/info/info20261108.html and .../info20261108-2.html , read 2 Dec 2026)",
 "u": [
-"https://ghibli-park.jp/en/info/info20261124.html",
 "https://ghibli-park.jp/en/info/info20261108.html"
 ]
 },
@@ -13611,9 +13610,16 @@ export default [
 },
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
-"x": "- Tickets: \"Advanced reservations are required.\" \"Advanced reservation specific to the date of entry is required.\"\n  \"Please note that park tickets cannot be purchased at any area of Ghibli Park.\" Day passes (overseas purchase) go on\n  sale \"two months in advance, on the 10th at 2 p.m. (Japan time)\"; next: \"Reservations for February 2027 go on sale\n  December 10th 2026 at 2 p.m. (Japan time)\". Official overseas sellers linked from the page: \"LAWSON TICKET\" and\n  \"Klook\". Domestic purchase: Japanese-only page. (Source: Ghibli Park, Tickets (Overseas Purchase),\n  https://ghibli-park.jp/en/ticket/ , read 2 Dec 2026)",
+"x": "- Tickets: \"Advanced reservations are required.\" \"Advanced reservation specific to the date of entry is required.\"\n  \"Please note that park tickets cannot be purchased at any area of Ghibli Park.\" Day passes (overseas purchase) go on\n  sale \"two months in advance, on the 10th at 2 p.m. (Japan time)\"; February 2027 went on sale\n  \"Thursday December 10th 2026 at 2 p.m.\". Official overseas sellers linked from the page: \"LAWSON TICKET\" and\n  \"Klook\". Domestic purchase: Japanese-only page. (Source: Ghibli Park, Tickets (Overseas Purchase),\n  https://ghibli-park.jp/en/ticket/ , read 2 Dec 2026)",
 "u": [
 "https://ghibli-park.jp/en/ticket/"
+]
+},
+{
+"t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
+"x": "- Fake websites: the home page's What's New, 10 Dec 2026: \"Warning: Please be aware of fake websites of Ghibli Park\".\n  (Source: Ghibli Park, https://ghibli-park.jp/en/ , read 11 Dec 2026). On 11 Dec 2026 the ticket page still showed the\n  February line and no March 2027 sale date (by the rule it would be the 10th two months ahead; not yet posted). The maintenance closure of 30 Nov to 8 Dec 2026\n  (notice of 24 Nov 2026) is over; removed from the pages on 11 Dec 2026.",
+"u": [
+"https://ghibli-park.jp/en/"
 ]
 },
 {
@@ -16850,11 +16856,17 @@ export default [
 },
 {
 "t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > New Chitose Airport, official site > Buses (airport's bus page)",
-"x": "- Ski bus and Furano timetables are only linked out (https://www.nisekobus.co.jp/timetable/ and\n- Winter timetable: the airport page links Chuo Bus; Chuo Bus still showed \"■2026年4月1日更新（夏ダイヤ）\" (summer timetable) on\n  24 Nov 2026 (https://www.chuo-bus.co.jp/airport/?ope=sap). No winter timetable posted yet.\n- Information Center: \"Bus ticket sales（Ticket-vending machine・Excluding some routes）\" at \"International Terminal Building 1F: Main Entrance Lobby\".\n- Phone numbers on the floor PDF: Hokkaido Chuo Bus Counter 0123-46-5666, Hokuto Kotsu 0123-45-6000, Donan Bus 0123-46-5701.",
+"x": "- Ski bus and Furano timetables are only linked out (https://www.nisekobus.co.jp/timetable/ and\n- Winter timetable: the airport page links Chuo Bus; Chuo Bus still showed \"■2026年4月1日更新（夏ダイヤ）\" (summer timetable) on\n  24 Nov 2026 (https://www.chuo-bus.co.jp/airport/?ope=sap). No winter timetable posted yet.\n- Re-read 11 Dec 2026 (https://www.chuo-bus.co.jp/feature/airport/): the new \"Sapporo city-centre\" routes are now the\n  timetable. Sapporo Ekimae to the airport 5:25 to 18:15, 68 buses; from the airport, the ANA stop 8:40 to 22:55 (72),\n  JAL stop 8:42 to 22:37, International Terminal 8:46 to 22:59; the hotels loop from the ANA stop 12:30 to 19:30 (11).\n  The summer timetable lines were removed from the pages on 11 Dec 2026.\n- Information Center: \"Bus ticket sales（Ticket-vending machine・Excluding some routes）\" at \"International Terminal Building 1F: Main Entrance Lobby\".",
 "u": [
 "https://www.nisekobus.co.jp/timetable/",
-"https://www.chuo-bus.co.jp/airport/?ope=sap"
+"https://www.chuo-bus.co.jp/airport/?ope=sap",
+"https://www.chuo-bus.co.jp/feature/airport/"
 ]
+},
+{
+"t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > New Chitose Airport, official site > Buses (airport's bus page)",
+"x": "- Phone numbers on the floor PDF: Hokkaido Chuo Bus Counter 0123-46-5666, Hokuto Kotsu 0123-45-6000, Donan Bus 0123-46-5701.",
+"u": []
 },
 {
 "t": "sapporo > New Chitose Airport (CTS) and Sapporo Station: sources and facts (research for the CTS and Sapporo guides) > New Chitose Airport, official site > Information",

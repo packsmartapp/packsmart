@@ -332,6 +332,12 @@
       "what": "Japan from-India guide: JR Pass 7-day 50,000 and 14-day 80,000 yen in the budget section and the cost FAQ (JAPAN RAIL PASS official site, checked 3 December 2026)",
       "where": "/blog/japan-travel-packing-guide-from-india",
       "how": "Re-read japanrailpass.net's price page; update docs/research/japan-prices-sources.md and the page's budget list and both FAQ copies"
+    },
+    {
+      "due": "2026-12-21",
+      "what": "Ghibli Park: the March 2027 ticket sale date (not posted on 11 Dec 2026; by the rule, the 10th two months ahead). The Nagoya guide and Pocket Guide say 'the park had not posted the March 2027 sale date'",
+      "where": "/blog/nagoya-station-guide, /nagoya-pocket",
+      "how": "Re-read ghibli-park.jp/en/ticket/; once posted, put the date in tools/w123_nagoya_station_page.py (FAQ, tickets list, Pocket Guide heroline and ticket sheet) and docs/research/nagoya-sources.md, then patch the two pages and run w74 + packy_eval"
     }
   ]
 }

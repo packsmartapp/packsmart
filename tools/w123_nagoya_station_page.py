@@ -23,7 +23,7 @@ Park; Nagoya Castle; Inuyama Castle; the Port of Nagoya Public Aquarium; JR Cent
 Toyota museums and Toyota Motor Corporation; the Nagoya Convention & Visitors Bureau; MAFF; JMA; the Nagoya International
 Center; Aichi Prefecture; read 2 December 2026), with 110, 119 and the Japan Visitor Hotline from
 docs/research/japan-basics-sources.md. The note's flags are followed: Ghibli Park leads the sights, with its ticket rules,
-the sale rule and the dated February 2027 sale, the scheduled closures and the maintenance closure to 8 December 2026;
+the sale rule and the dated February 2027 sale, the scheduled closures (the maintenance closure to 8 December 2026 and its dated lines were removed on 11 December 2026);
 its official ticket page is NAMED, and its overseas sellers are not named or linked; no reopening year for Nagoya
 Castle's keep; the Toyota plant tours are suspended; the Port of Nagoya Public Aquarium is open; the Inuyama Castle
 veranda works of January and February 2027; the visitor bureau's phone numbers are never copied (its Travel Tips page
@@ -219,7 +219,7 @@ def esc(s):
 FAQ = [
     ("How do I get Ghibli Park tickets?",
      "Only in advance, for a set date: Ghibli Park says park tickets cannot be bought at the park. Tickets for overseas buyers go on sale two months "
-     "ahead, on the 10th of the month at 2 p.m. Japan time; the park says February 2027 tickets go on sale on 10 December 2026 at 2 p.m. Japan time. "
+     "ahead, on the 10th of the month at 2 p.m. Japan time; February 2027 tickets went on sale on 10 December 2026; the park had not posted the March 2027 sale date when we checked on 11 December 2026. "
      "Tickets are in one name, everyone in the group enters with that person, and you bring your passport. There are no refunds or changes, and "
      "resale is prohibited. Buy through the park's own ticket page for overseas purchase, which lists its official sellers."),
     ("How do I get from Nagoya Station to Ghibli Park?",
@@ -227,7 +227,7 @@ FAQ = [
      "diagram; the park is just outside Exit 2. On the park's opening days a bus also runs from the Meitetsu Bus Center at Nagoya Station, 4th floor, "
      "stand 24. There is no parking for Ghibli Park."),
     ("Is Ghibli Park open now?",
-     "It is closed for maintenance from 30 November to 8 December 2026 and welcomes visitors again from 9 December. It is also closed on Tuesdays (and "
+     "It is closed on Tuesdays (and "
      "on 24 February 2027, a Wednesday after a holiday) and from 28 December 2026 to 3 January 2027. Hours: weekdays 10:00 to 17:00, weekends and "
      "holidays 9:00 to 17:00. The park says dates and hours can change and it may close without notice in bad weather."),
     ("Is Nagoya Castle open?",
@@ -489,7 +489,7 @@ QUICK = """<div class="ps-card" id="quick">
 <ul>
 <li><strong>Two sides:</strong> the <strong>Sakura-dori side</strong> (east: the towers, the subway Higashiyama Line, Meitetsu and Kintetsu) and the <strong>Taiko-dori side</strong> (west: the <strong>Shinkansen gates</strong>, JR buses, taxis and the Aonami Line). The central concourse joins them.</li>
 <li><strong>Shinkansen:</strong> tracks 14 and 15 for Tokyo, 16 and 17 for Kyoto and Shin-Osaka. About 1 hour 35 minutes to Tokyo and 34 minutes to Kyoto by Nozomi. <strong>Every Nozomi seat is reserved from 25 December 2026 to 5 January 2027.</strong></li>
-<li><strong>Ghibli Park:</strong> tickets only in advance, for a date, in one name, no refunds. Closed for maintenance until 8 December 2026, and on Tuesdays. Subway to Fujigaoka, then the Linimo.</li>
+<li><strong>Ghibli Park:</strong> tickets only in advance, for a date, in one name, no refunds. Closed on Tuesdays. Subway to Fujigaoka, then the Linimo.</li>
 <li><strong>From Centrair Airport:</strong> Meitetsu to Meitetsu Nagoya, about 29 minutes on the μSKY (an extra seat ticket) or 38 minutes on a limited express.</li>
 <li><strong>Bags:</strong> coin lockers at several points on JR&rsquo;s map; no staffed counter confirmed. Ghibli Park takes no large bags or suitcases.</li>
 <li><strong>Nagoya Castle:</strong> the main keep is closed; the Hommaru Palace is open.</li>
@@ -626,13 +626,13 @@ __JB__
 GHIBLI = """<h2 id="ghibli">Ghibli Park: tickets, closed days, getting there</h2>
 <p>Ghibli Park: &ldquo;Ghibli Park is a park that represents the world of Studio Ghibli, and the five areas are spread out across the massive grounds of Expo 2005 Aichi Commemorative Park (Moricoro Park).&rdquo; The five areas are Ghibli&rsquo;s Grand Warehouse (indoors), Hill of Youth, Dondoko Forest (with Satsuki and Mei&rsquo;s House), Mononoke Village and Valley of Witches. It is not the Ghibli Museum in Mitaka, Tokyo: &ldquo;Ghibli Park tickets are not valid at Ghibli Museum, Mitaka, and vice versa.&rdquo;</p>
 
-<div class="ps-warn"><strong class="h">Closed for maintenance until 8 December 2026</strong>
-<p>Ghibli Park: the park and Rotunda Kazegaoka &ldquo;will be closed for maintenance from November 30th through December 8th, 2026 ... We look forward to welcoming you again from December 9th.&rdquo;</p></div>
+<div class="ps-warn"><strong class="h">Beware of fake ticket sites</strong>
+<p>Ghibli Park&rsquo;s notice of 10 December 2026: &ldquo;Please be aware of fake websites of Ghibli Park.&rdquo; Buy only through the park&rsquo;s own ticket page and the official sellers it lists.</p></div>
 
 <h3>Tickets: in advance only</h3>
 <ul>
 <li>&ldquo;Advanced reservation specific to the date of entry is required.&rdquo; &ldquo;Please note that park tickets cannot be purchased at any area of Ghibli Park.&rdquo;</li>
-<li><strong>When they go on sale:</strong> day passes for overseas buyers go on sale &ldquo;two months in advance, on the 10th at 2 p.m. (Japan time)&rdquo;. The park says: <strong>&ldquo;Reservations for February 2027 go on sale December 10th 2026 at 2 p.m. (Japan time).&rdquo;</strong></li>
+<li><strong>When they go on sale:</strong> day passes for overseas buyers go on sale &ldquo;two months in advance, on the 10th at 2 p.m. (Japan time)&rdquo;. February 2027 tickets went on sale on 10 December 2026; the park had not posted the March 2027 sale date when we checked on 11 December 2026.</li>
 <li><strong>Two kinds of day pass:</strong> the <strong>O-Sanpo Day Pass Premium</strong> (all five areas and the buildings inside them) and the <strong>O-Sanpo Day Pass Standard</strong> (the Grand Warehouse, Mononoke Village and Valley of Witches). Prices differ on weekdays and at weekends; the park&rsquo;s ticket page gives them, with a service charge on top.</li>
 <li><strong>The rules:</strong> each ticket type can be bought &ldquo;once per month&rdquo;, up to six tickets. Tickets are in one name, and &ldquo;All members of your party must enter each area at the same time as the person whose name is on the tickets.&rdquo; &ldquo;Please bring your passport.&rdquo; No refunds or changes to the date, time, ticket type or number of tickets; resale and buying as a gift are &ldquo;strictly prohibited&rdquo;. No discounted tickets.</li>
 <li><strong>Where to buy:</strong> Ghibli Park&rsquo;s own &ldquo;Tickets (Overseas Purchase)&rdquo; page, which lists the park&rsquo;s official sellers. Tickets cannot be bought by phone. The domestic sales page is in Japanese only.</li>
@@ -644,7 +644,7 @@ GHIBLI = """<h2 id="ghibli">Ghibli Park: tickets, closed days, getting there</h2
 <div class="ps-scroll"><table class="checklist-table">
 <thead><tr><th>Month</th><th>Closed (park calendar)</th></tr></thead>
 <tbody>
-<tr><td><strong>December 2026</strong></td><td>1 to 8 (maintenance), 15, 22, 28 to 31</td></tr>
+<tr><td><strong>December 2026</strong></td><td>15, 22, 28 to 31</td></tr>
 <tr><td><strong>January 2027</strong></td><td>1 to 3, 5, 12, 19, 26</td></tr>
 <tr><td><strong>February 2027</strong></td><td>2, 9, 16, 24</td></tr>
 <tr><td><strong>March 2027</strong></td><td>2, 9, 16, 23, 30</td></tr>
@@ -1718,9 +1718,9 @@ POCKET_HTML = """<!DOCTYPE html>
 <p class="hint">Follow the departure boards on the day.</p>
 </section>
 <section class="panel" id="p-sights" role="tabpanel" aria-labelledby="t-sights" hidden>
-<div class="heroline"><span class="big2">10th</span><span><b>Ghibli Park tickets: on sale the 10th, 2 p.m. Japan time,</b><br>two months ahead. Feb 2027 tickets: 10 Dec 2026.</span></div>
+<div class="heroline"><span class="big2">10th</span><span><b>Ghibli Park tickets: on sale the 10th, 2 p.m. Japan time,</b><br>two months ahead. Feb 2027 on sale since 10 Dec.</span></div>
 <ul class="lastl">
-<li class="hot"><span class="tm">9 Dec</span><span class="wh"><b>Ghibli Park reopens</b>Closed for maintenance 30 Nov to 8 Dec 2026; closed Tuesdays</span></li>
+<li class="hot"><span class="tm">Tue</span><span class="wh"><b>Ghibli Park closed on Tuesdays</b>And 28 Dec to 3 Jan; tickets only in advance</span></li>
 <li><span class="tm">9:00</span><span class="wh"><b>Nagoya Castle opens</b>To 16:30. Keep closed; Hommaru Palace open</span></li>
 <li><span class="tm">24&nbsp;min</span><span class="wh"><b>LEGOLAND and the SCMaglev museum</b>Aonami Line to Kinjo-futo</span></li>
 <li><span class="tm">25&nbsp;min</span><span class="wh"><b>Inuyama Castle</b>Meitetsu to Inuyama, then 20 min on foot</span></li>
@@ -2024,7 +2024,7 @@ POCKET_HTML = """<!DOCTYPE html>
   /* Sights tab */
   function ghibliTixHTML(){
     return '<p class="n2"><b>Ghibli Park tickets: in advance only</b>, for a set date. None at the park, none by phone.</p>'
-      +'<ul class="pl"><li><b>On sale</b> two months ahead, on the <b>10th at 2 p.m. Japan time</b>. February 2027 tickets: <b>10 Dec 2026, 2 p.m.</b></li>'
+      +'<ul class="pl"><li><b>On sale</b> two months ahead, on the <b>10th at 2 p.m. Japan time</b>. February 2027 tickets: <b>on sale since 10 Dec 2026</b></li>'
       +'<li>Premium (all five areas, all buildings) or Standard (Grand Warehouse, Mononoke Village, Valley of Witches).</li>'
       +'<li>In one name: everyone enters with that person. <b>Bring your passport.</b></li>'
       +'<li>No refunds or changes; no resale. Once a month per ticket type, up to six tickets.</li>'
@@ -2039,8 +2039,8 @@ POCKET_HTML = """<!DOCTYPE html>
       +src('Ghibli Park and Linimo')+more('#ghibli');
   }
   function ghibliDaysHTML(){
-    return '<p class="n2"><b>Ghibli Park closed days</b>: Tuesdays, 28 Dec to 3 Jan, and maintenance <b>30 Nov to 8 Dec 2026</b>.</p>'
-      +'<ul class="pl"><li>Dec 2026: 1&ndash;8, 15, 22, 28&ndash;31. Jan 2027: 1&ndash;3, 5, 12, 19, 26. Feb: 2, 9, 16, 24. Mar: 2, 9, 16, 23, 30.</li>'
+    return '<p class="n2"><b>Ghibli Park closed days</b>: Tuesdays, 28 Dec to 3 Jan.</p>'
+      +'<ul class="pl"><li>Dec 2026: 15, 22, 28&ndash;31. Jan 2027: 1&ndash;3, 5, 12, 19, 26. Feb: 2, 9, 16, 24. Mar: 2, 9, 16, 23, 30.</li>'
       +'<li>Weekdays 10:00 to 17:00; weekends and holidays 9:00 to 17:00. Grand Warehouse entry times 9:00 to 14:00; last entry to other areas 16:30.</li>'
       +'<li>It may close without notice in bad weather. Help line +81 50 3626 2455.</li></ul>'
       +src('Ghibli Park')+more('#ghibli');

@@ -677,7 +677,7 @@ AIRPORT = """<h2 id="airport">To New Chitose Airport: the Airport Train</h2>
 <li><strong>Luggage.</strong> Within 250 cm in total (2 m at most in length), up to 2 items, each up to 30 kg.</li>
 <li><strong>Passport-reader ticket machines.</strong> JR has posted a notice (8 October 2026) with important notes on its ticket machines with passport readers at Sapporo and New Chitose Airport stations. We did not read it, so check it on JR&rsquo;s English home page.</li>
 <li><strong>Live train information.</strong> Check JR Hokkaido&rsquo;s <a href="https://www3.jrhokkaido.co.jp/webunkou/index_en.html" target="_blank" rel="noopener noreferrer">Train Operation Information (English)</a>, or its <a href="https://www3.jrhokkaido.co.jp/webunkou/stationlist_en.html" target="_blank" rel="noopener noreferrer">information for each station</a>, which also shows that day&rsquo;s departures. JR&rsquo;s guide to it describes delays of 5 minutes or more by station (5:00 to 25:00), a map of cancellations and delays of 30 minutes or more by line, including the Chitose Line (Sapporo, New Chitose Airport, Tomakomai), 5:00 to 24:00, and train locations with delays of 1 minute or more (5:00 to 25:00).</li>
-<li><strong>By bus instead.</strong> From 11 December 2026 the airport bus leaves the Sapporo Station stop (Sapporo Ekimae) from 5:25 to 18:15, 68 a day, and takes about 77 minutes. No booking needed. The bus companies show the stop on their route map. Until 10 December the summer timetable applies.</li>
+<li><strong>By bus instead.</strong> The airport bus leaves the Sapporo Station stop (Sapporo Ekimae) from 5:25 to 18:15, 68 a day, and takes about 77 minutes (Hokkaido Chuo Bus and Hokuto Kotsu, checked 11 December 2026). No booking needed. The bus companies show the stop on their route map.</li>
 <li><strong>At the airport.</strong> The train arrives at B1F under the Domestic Terminal. For an international flight, go up to 2F and walk the 2F corridor: the 3F passage is closed until about the end of June 2027.</li>
 </ul>
 <p>More detail: our <a href="/blog/new-chitose-airport-guide">New Chitose Airport guide</a> covers the terminals, the corridor, buses, money and what to do in snow.</p>
@@ -1739,7 +1739,7 @@ POCKET_HTML = """<!DOCTYPE html>
       +'<li><b>Luggage:</b> within 250 cm in total, up to 2 items, each up to 30 kg.</li>'
       +'<li>To the airport: first 5:50, last 22:25 (a local train, at the airport 23:12). JR timetable, 24 Nov 2026.</li>'
       +'<li>Rail passes for visitors (Sapporo area passes, Hokkaido Rail Pass) cover the Airport Train. Show your passport to buy one; put only the pass in the gate and take it back.</li>'
-      +'<li><b>Bus instead:</b> from 11 Dec, Sapporo Station stop 5:25 to 18:15, about 77 min, no booking.</li>'
+      +'<li><b>Bus instead:</b> Sapporo Station stop 5:25 to 18:15, about 77 min, no booking.</li>'
       +'<li><b>At the airport:</b> you arrive at B1F under the Domestic Terminal. International flight: walk the 2F corridor (3F closed).</li></ul>'
       +'<p class="sm">Source: JR Hokkaido and New Chitose Airport, checked 24 November 2026.</p>'+more('#airport');
   }

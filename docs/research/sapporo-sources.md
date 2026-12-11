@@ -230,6 +230,10 @@ Source: https://www.hokkaido-airports.com/en/new-chitose/access/bus/ [cts/access
   http://www.hokkaidoubus-newstar.jp/furano); both hosts refused the sandbox. Times, fares and dates are a gap.
 - Winter timetable: the airport page links Chuo Bus; Chuo Bus still showed "■2026年4月1日更新（夏ダイヤ）" (summer timetable) on
   24 Nov 2026 (https://www.chuo-bus.co.jp/airport/?ope=sap). No winter timetable posted yet.
+- Re-read 11 Dec 2026 (https://www.chuo-bus.co.jp/feature/airport/): the new "Sapporo city-centre" routes are now the
+  timetable. Sapporo Ekimae to the airport 5:25 to 18:15, 68 buses; from the airport, the ANA stop 8:40 to 22:55 (72),
+  JAL stop 8:42 to 22:37, International Terminal 8:46 to 22:59; the hotels loop from the ANA stop 12:30 to 19:30 (11).
+  The summer timetable lines were removed from the pages on 11 Dec 2026.
 - Information Center: "Bus ticket sales（Ticket-vending machine・Excluding some routes）" at "International Terminal Building 1F: Main Entrance Lobby".
 - Phone numbers on the floor PDF: Hokkaido Chuo Bus Counter 0123-46-5666, Hokuto Kotsu 0123-45-6000, Donan Bus 0123-46-5701.
 
