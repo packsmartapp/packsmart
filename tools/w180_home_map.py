@@ -256,7 +256,7 @@ def build():
              '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
              % (n_countries, jp_articles, pocket, chips, jchips, len(jp_places), tiles, jp_list,
                 "".join(groups), extra)
-             + "<style id=\"hm-css\">" + CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
+             + "<style id=\"hm-css\">" + CSS + LOWER_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
              + "</script>" + END)
     return block
 
@@ -513,7 +513,147 @@ init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=se
 })();
 """
 
+
+# ---- the lower sections in the new look (owner, 11 Dec 2026: "now redo the lower sections in the new look") ----
+LOWER = "<!--ps-home-lower-->"
+INCLUDES = [
+    ("suitcase", "Packing checklist", "By the weather, with what your destination needs"),
+    ("sun", "Weather", "The forecast for your dates"),
+    ("passport", "Destination briefing", "Visa, money, plugs, time zone, emergency numbers"),
+    ("manners", "Local customs", "Tipping, dress codes, common scams"),
+    ("landmark", "Things to do", "Well-known sights and quieter places"),
+    ("calendar", "Reminders", "Three days before, the day before, travel day"),
+    ("help", "Safety and health", "Water, vaccinations, travel insurance"),
+    ("money", "Budget tips", "Daily costs and ways to save"),
+]
+
+
+def sub1(s, pat, rep, what, flags=re.S):
+    n = len(re.findall(pat, s, flags))
+    if n != 1:
+        die("lower: %s found %d times" % (what, n))
+    return re.sub(pat, lambda m: rep, s, count=1, flags=flags)
+
+
+def lower(s):
+    import tile_icons
+    if LOWER in s:
+        return s
+    ic = lambda k: '<span class="hp-ic" aria-hidden="true">' + tile_icons.DRAW[k] + "</span>"
+    # 1. the trip plan: heading, what it includes (from How it works and What you get), the form beside it
+    inc = "".join("<li>%s<b>%s</b><span>%s</span></li>" % (ic(k), t, d) for k, t, d in INCLUDES)
+    head = (LOWER + '<span id="how"></span><span id="features"></span>'
+            '<p class="hp-eye">Trip plan</p><h2 class="hp-title">Or let us draft your whole trip</h2>'
+            '<p class="hp-lead">Tell us where, when and who is going. You get one plan with all of this, to save, '
+            'print or send on WhatsApp. No sign-up.</p><ul class="hp-inc">%s</ul>' % inc)
+    m = re.search(r'(<section class="form-section" id="plan">\s*<div class="container")( style="text-align:center;")?>(.*?)'
+                  r'<p class="reveal"[^>]*>Free · No signup · Ready in seconds</p>', s, re.S)
+    if not m or "Where are you" not in m.group(3):
+        die("lower: plan header not found")
+    s = s[:m.start()] + m.group(1) + ' class="hp-head">' + head + s[m.end():]
+    s = s.replace('<div class="container" class="hp-head">', '<div class="container hp-head">', 1)
+    # 2. the guides: the map and the list now cover destinations, so this keeps itineraries and travel tips
+    esim = re.search(r'\s*<a href="/blog/best-esim-international-travel-comparison" class="guide-card">.*?</a>', s, re.S)
+    if not esim:
+        die("lower: eSIM card not found")
+    esim = esim.group(0)
+    s = sub1(s, r'\s*<!-- DESTINATIONS -->.*?(?=\s*<!-- ITINERARIES -->)', "", "destinations panel")
+    s = sub1(s, r'<button class="guides-tab-btn active" data-guidetab="destinations">Destinations</button>\s*'
+                r'<button class="guides-tab-btn" data-guidetab="itineraries">',
+             '<button class="guides-tab-btn active" data-guidetab="itineraries">', "tab buttons")
+    s = sub1(s, r'<div class="guides-tab-panel" id="guidetab-itineraries">',
+             '<div class="guides-tab-panel active" id="guidetab-itineraries">', "itineraries panel")
+    m = re.search(r'<div class="guides-tab-panel" id="guidetab-tips">\s*<div class="guides-card-row">', s)
+    if not m:
+        die("lower: tips row not found")
+    s = s[:m.end()] + esim + s[m.end():]
+    m = re.search(r'(<section class="blog-feature reveal" id="guides")[^>]*>\s*<div[^>]*>\s*<div[^>]*>\s*'
+                  r'<div class="section-label"[^>]*>[^<]*</div>\s*<h2[^>]*>.*?</h2>\s*<p[^>]*>.*?</p>\s*</div>', s, re.S)
+    if not m:
+        die("lower: guides header not found")
+    s = (s[:m.start()] + '<section class="blog-feature hp-guides" id="guides"><div class="hm-wrap">'
+         '<div class="hp-ghead"><p class="hp-eye">Ready-made</p><h2 class="hp-title">Routes and packing lists</h2>'
+         '<p class="hp-lead">Day-by-day itineraries, packing lists and travel tips.</p></div>' + s[m.end():])
+    s = sub1(s, r'Browse All 50\+ Guides &rarr;', "Browse every guide &rarr;", "browse button")
+    # 3. booking: drawn icons, no LIVE badges, no numbers we cannot check, the tours card marked as a partner link
+    m = re.search(r'<!-- BOOK YOUR TRIP -->\s*<section[^>]*id="book">.*?</section>', s, re.S)
+    if not m:
+        die("lower: booking section not found")
+    old = m.group(0)
+    gyg = re.search(r'<a href="(https://www\.getyourguide\.com/[^"]+)"', old)
+    if not gyg:
+        die("lower: tours link not found")
+    disc = re.search(r'<p[^>]*>PackSmart may earn a commission.*?</p>', old, re.S)
+    if not disc:
+        die("lower: disclosure line not found")
+    book = ('<!-- BOOK YOUR TRIP --><section class="hp-book" id="book"><div class="hm-wrap">'
+            '<p class="hp-eye">Book</p><h2 class="hp-title">Flights, stays and tours</h2>'
+            '<p class="hp-lead">Search on PackSmart, then book with the provider you choose.</p><div class="hp-bk">'
+            '<a href="/flights" class="hp-bc">%s<b>Flights</b><span>Search fares for your dates.</span><i>Search flights &rarr;</i></a>'
+            '<a href="/flights#hotels" class="hp-bc">%s<b>Hotels</b><span>Hotels, hostels and apartments for your dates.</span><i>Search hotels &rarr;</i></a>'
+            '<a href="%s" target="_blank" rel="nofollow noopener sponsored" class="hp-bc">%s<b>Tours and activities</b>'
+            '<span>Tours, day trips and tickets.</span><i>Explore activities &rarr; <small>(partner link)</small></i></a>'
+            '</div><p class="hp-disc">%s</p></div></section>'
+            % (ic("plane"), ic("house"), gyg.group(1), ic("ticket"),
+               re.sub(r"^<p[^>]*>|</p>$", "", disc.group(0)).replace(' style="color:var(--action);text-decoration:underline;"', "")))
+    s = s[:m.start()] + book + s[m.end():]
+    # 4. How it works and What you get now live in the trip plan's list
+    s = sub1(s, r'\s*<!-- HOW IT WORKS -->\s*<section class="section section-cloud" id="how">.*?</section>', "", "how it works")
+    s = sub1(s, r'\s*<!-- FEATURES -->\s*<section class="section section-teal" id="features">.*?</section>', "", "features")
+    return s
+
+
+LOWER_CSS = r"""
+.hp-eye{color:#E94560;font-weight:700;font-size:.85rem;margin:0 0 4px;letter-spacing:0;text-transform:none}
+.hp-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 10px;color:#0f0f23;font-weight:700}
+.hp-lead{color:#4a4f5c;font-size:1.02rem;line-height:1.55;margin:0 0 20px;max-width:36em}
+.hp-ic{display:inline-block;width:40px;height:40px;flex:0 0 40px}
+.hp-ic svg{display:block;width:100%;height:100%}
+#plan.form-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:start;max-width:1240px;margin:0 auto;padding:72px max(4vw,16px);background:transparent}
+#plan>.hp-head{max-width:none;margin:0;padding:0;text-align:left;position:sticky;top:96px}
+#plan .form-wrapper{max-width:none;margin:0;opacity:1;transform:none}
+.form-card{border-radius:22px;border:1px solid #e7dfd2;box-shadow:0 1px 0 rgba(15,15,35,.04),0 18px 44px rgba(15,15,35,.08);padding:2.2rem}
+.form-card::before{display:none}
+.field label{font-weight:700;letter-spacing:0;color:#0f0f23}
+.field input,.field select,.field textarea{background:#fbf8f3;border-color:#e7dfd2}
+.pill-btn{background:#fbf8f3;border-color:#e7dfd2}
+.pill-btn.active,.pill-btn.active:hover{background:#0f0f23;border-color:#0f0f23;color:#fff}
+.hp-inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp-inc li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;background:#fff;border:1px solid #ece4d8;border-radius:14px;padding:10px 12px}
+.hp-inc .hp-ic{grid-row:span 2}
+.hp-inc b{font-size:.95rem;color:#0f0f23;line-height:1.2}
+.hp-inc li>span:last-child{font-size:.84rem;color:#6c757d;line-height:1.35}
+.hp-guides{background:transparent!important;padding:56px max(4vw,16px)!important;opacity:1!important;transform:none!important}
+.hp-ghead{margin-bottom:18px}
+.hp-guides .guides-tab-row{justify-content:flex-start}
+.hp-guides .guides-tab-btn{background:#fff;border-color:#e7dfd2;color:#4a4f5c}
+.hp-guides .guides-tab-btn.active{background:#0f0f23;border-color:#0f0f23;color:#fff}
+.hp-guides .guide-card{border:0;border-radius:16px;box-shadow:0 1px 0 rgba(15,15,35,.06),0 8px 24px rgba(15,15,35,.06)}
+.hp-guides .guide-card .gc-tag{background:transparent;color:#00a68a;padding:0;font-size:.72rem;text-transform:none;letter-spacing:0}
+.hp-guides .guide-card h3{font-weight:700;color:#0f0f23}
+.hp-guides .guide-card .gc-link,.hp-guides .guides-view-all a{color:#0f0f23}
+.hp-guides .guides-view-all{text-align:left}
+.hp-guides a[href="/blog"][style]{border-color:#0f0f23!important;color:#0f0f23!important}
+.hp-book{position:relative;z-index:1;background:radial-gradient(120% 90% at 30% 0%,#24275a 0%,#13142e 60%,#0b0b1d 100%);color:#fff;padding:64px max(4vw,16px)}
+.hp-book .hp-title{color:#fff}.hp-book .hp-lead{color:#c9cbe6}.hp-book .hp-eye{color:#5ee6cc}
+.hp-bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hp-bc{display:flex;flex-direction:column;gap:6px;background:#fff;color:#212529;border-radius:18px;padding:20px;text-decoration:none;transition:transform .15s}
+.hp-bc:hover{transform:translateY(-2px)}
+.hp-bc .hp-ic{width:52px;height:52px;margin-bottom:4px}
+.hp-bc b{font-size:1.2rem;color:#0f0f23}
+.hp-bc span{font-size:.92rem;color:#6c757d;line-height:1.45;flex:1}
+.hp-bc i{font-style:normal;font-weight:700;color:#00a68a;font-size:.92rem}
+.hp-bc i small{font-weight:500;color:#6c757d}
+.hp-disc{font-size:.8rem;color:#9ea1c8;margin:16px 0 0}
+.hp-disc a{color:#5ee6cc}
+.footer{background:#efe8dc;position:relative;z-index:1}
+.footer .footer-col a,.footer .footer-brand p{color:#4a4f5a}.footer .footer-col h4{color:#2b2f38}.footer .footer-bottom span{color:#5f6470}.footer .footer-col a:hover{color:#00a68a}
+@media (max-width:900px){#plan.form-section{grid-template-columns:1fr;gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
+@media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{grid-template-columns:1fr 1fr;gap:8px}.hp-inc li{padding:9px 10px;column-gap:9px;grid-template-columns:30px minmax(0,1fr)}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
+"""
+
 PARTICLE_START = "<script>\n// ===== INTERACTIVE PARTICLE MESH ====="
+PARTICLE_END = "    init(); animate();\n})();\n"
 FONTS_OLD = "family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap"
 FONTS_NEW = "family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
 
@@ -529,15 +669,19 @@ def main():
         if not m or s.count('<section class="hero" id="heroSection">') != 1:
             die("old hero not found exactly once")
         s = s[:m.start()] + block + s[m.end():]
-        # the particle mesh script drew on the old hero's canvas
-        if s.count(PARTICLE_START) != 1:
+        # the particle mesh drew on the old hero's canvas. Only its function goes: the same <script> holds the
+        # trip planner (nav, menu, form, handleSubmit), which stays.
+        if s.count(PARTICLE_START) != 1 or s.count(PARTICLE_END) != 1:
             die("particle script not found exactly once")
-        i = s.index(PARTICLE_START)
-        j = s.index("</script>", i) + len("</script>")
+        i = s.index(PARTICLE_START) + len("<script>\n")
+        j = s.index(PARTICLE_END) + len(PARTICLE_END)
+        if "handleSubmit" in s[i:j] or "</script>" in s[i:j]:
+            die("particle cut would remove more than the particle mesh")
         s = s[:i] + s[j:]
         if s.count(FONTS_OLD) != 2:
             die("font links not found")
         s = s.replace(FONTS_OLD, FONTS_NEW)
+    s = lower(s)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")
     open(INDEX, "w").write(s)

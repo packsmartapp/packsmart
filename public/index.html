@@ -1089,6 +1089,53 @@ body{font-family:'DM Sans',sans-serif}
 .hm-lg ul{columns:1}
 }
 @media (prefers-reduced-motion:reduce){.hm-pulse{animation:none;opacity:0}.hm-card{animation:none}}
+
+.hp-eye{color:#E94560;font-weight:700;font-size:.85rem;margin:0 0 4px;letter-spacing:0;text-transform:none}
+.hp-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,3.4vw,2.4rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 10px;color:#0f0f23;font-weight:700}
+.hp-lead{color:#4a4f5c;font-size:1.02rem;line-height:1.55;margin:0 0 20px;max-width:36em}
+.hp-ic{display:inline-block;width:40px;height:40px;flex:0 0 40px}
+.hp-ic svg{display:block;width:100%;height:100%}
+#plan.form-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:start;max-width:1240px;margin:0 auto;padding:72px max(4vw,16px);background:transparent}
+#plan>.hp-head{max-width:none;margin:0;padding:0;text-align:left;position:sticky;top:96px}
+#plan .form-wrapper{max-width:none;margin:0;opacity:1;transform:none}
+.form-card{border-radius:22px;border:1px solid #e7dfd2;box-shadow:0 1px 0 rgba(15,15,35,.04),0 18px 44px rgba(15,15,35,.08);padding:2.2rem}
+.form-card::before{display:none}
+.field label{font-weight:700;letter-spacing:0;color:#0f0f23}
+.field input,.field select,.field textarea{background:#fbf8f3;border-color:#e7dfd2}
+.pill-btn{background:#fbf8f3;border-color:#e7dfd2}
+.pill-btn.active,.pill-btn.active:hover{background:#0f0f23;border-color:#0f0f23;color:#fff}
+.hp-inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp-inc li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;background:#fff;border:1px solid #ece4d8;border-radius:14px;padding:10px 12px}
+.hp-inc .hp-ic{grid-row:span 2}
+.hp-inc b{font-size:.95rem;color:#0f0f23;line-height:1.2}
+.hp-inc li>span:last-child{font-size:.84rem;color:#6c757d;line-height:1.35}
+.hp-guides{background:transparent!important;padding:56px max(4vw,16px)!important;opacity:1!important;transform:none!important}
+.hp-ghead{margin-bottom:18px}
+.hp-guides .guides-tab-row{justify-content:flex-start}
+.hp-guides .guides-tab-btn{background:#fff;border-color:#e7dfd2;color:#4a4f5c}
+.hp-guides .guides-tab-btn.active{background:#0f0f23;border-color:#0f0f23;color:#fff}
+.hp-guides .guide-card{border:0;border-radius:16px;box-shadow:0 1px 0 rgba(15,15,35,.06),0 8px 24px rgba(15,15,35,.06)}
+.hp-guides .guide-card .gc-tag{background:transparent;color:#00a68a;padding:0;font-size:.72rem;text-transform:none;letter-spacing:0}
+.hp-guides .guide-card h3{font-weight:700;color:#0f0f23}
+.hp-guides .guide-card .gc-link,.hp-guides .guides-view-all a{color:#0f0f23}
+.hp-guides .guides-view-all{text-align:left}
+.hp-guides a[href="/blog"][style]{border-color:#0f0f23!important;color:#0f0f23!important}
+.hp-book{position:relative;z-index:1;background:radial-gradient(120% 90% at 30% 0%,#24275a 0%,#13142e 60%,#0b0b1d 100%);color:#fff;padding:64px max(4vw,16px)}
+.hp-book .hp-title{color:#fff}.hp-book .hp-lead{color:#c9cbe6}.hp-book .hp-eye{color:#5ee6cc}
+.hp-bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hp-bc{display:flex;flex-direction:column;gap:6px;background:#fff;color:#212529;border-radius:18px;padding:20px;text-decoration:none;transition:transform .15s}
+.hp-bc:hover{transform:translateY(-2px)}
+.hp-bc .hp-ic{width:52px;height:52px;margin-bottom:4px}
+.hp-bc b{font-size:1.2rem;color:#0f0f23}
+.hp-bc span{font-size:.92rem;color:#6c757d;line-height:1.45;flex:1}
+.hp-bc i{font-style:normal;font-weight:700;color:#00a68a;font-size:.92rem}
+.hp-bc i small{font-weight:500;color:#6c757d}
+.hp-disc{font-size:.8rem;color:#9ea1c8;margin:16px 0 0}
+.hp-disc a{color:#5ee6cc}
+.footer{background:#efe8dc;position:relative;z-index:1}
+.footer .footer-col a,.footer .footer-brand p{color:#4a4f5a}.footer .footer-col h4{color:#2b2f38}.footer .footer-bottom span{color:#5f6470}.footer .footer-col a:hover{color:#00a68a}
+@media (max-width:900px){#plan.form-section{grid-template-columns:1fr;gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
+@media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{grid-template-columns:1fr 1fr;gap:8px}.hp-inc li{padding:9px 10px;column-gap:9px;grid-template-columns:30px minmax(0,1fr)}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
 </style><script id="hm-js">
 (function(){
 var st0=document.getElementById('hmStage'),ld=document.getElementById('hmLoad');
@@ -1193,19 +1240,7 @@ init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=se
 
 <!-- PLAN FORM -->
 <section class="form-section" id="plan">
-    <div class="container" style="text-align:center;">
-        <div class="section-label reveal">Start Planning</div>
-        <div class="section-title reveal">Where are you <em style="font-family:var(--font-display);font-style:italic;">going?</em></div>
-        <p class="reveal" style="color:var(--text-secondary);font-size:0.95rem;line-height:1.7;max-width:560px;margin:0.8rem auto 0;">Tell us your destination and dates — we'll build you a <strong style="color:var(--text);">personalized travel plan</strong> with everything you need to pack smart and travel confident.</p>
-        <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:1.2rem auto 0;max-width:640px;">
-            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-tint);color:var(--action);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:20px;">🌤️ Weather Forecast</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-tint);color:var(--action);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:20px;">🧳 Packing Checklist</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-tint);color:var(--action);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:20px;">🛂 Visa &amp; Entry Info</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-tint);color:var(--action);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:20px;">💱 Currency Guide</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-tint);color:var(--action);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:20px;">🙏 Cultural Tips</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-tint);color:var(--action);font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:20px;">⚠️ Safety &amp; Scam Alerts</span>
-        </div>
-        <p class="reveal" style="color:var(--text-secondary);font-size:0.8rem;margin:1rem auto 0;opacity:0.7;">Free · No signup · Ready in seconds</p>
+    <div class="container hp-head"><!--ps-home-lower--><span id="how"></span><span id="features"></span><p class="hp-eye">Trip plan</p><h2 class="hp-title">Or let us draft your whole trip</h2><p class="hp-lead">Tell us where, when and who is going. You get one plan with all of this, to save, print or send on WhatsApp. No sign-up.</p><ul class="hp-inc"><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M24 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="10" y="18" width="44" height="34" rx="6" fill="#e9a77a" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 18v34M42 18v34" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="56" r="2.5" fill="#1f2937"/><circle cx="44" cy="56" r="2.5" fill="#1f2937"/></svg></span><b>Packing checklist</b><span>By the weather, with what your destination needs</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="11" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M49.0 32.0L57.0 32.0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.0 44.0L49.7 49.7" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32.0 49.0L32.0 57.0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.0 44.0L14.3 49.7" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.0 32.0L7.0 32.0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M20.0 20.0L14.3 14.3" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32.0 15.0L32.0 7.0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.0 20.0L49.7 14.3" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Weather</b><span>The forecast for your dates</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="15" y="8" width="34" height="48" rx="5" fill="#3f6fb8" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="27" r="9" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 27h18M32 18c-4 5-4 13 0 18M32 18c4 5 4 13 0 18" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 45h16" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Destination briefing</b><span>Visa, money, plugs, time zone, emergency numbers</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M8 14h48v28H30l-12 10v-10H8z" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 24h28M18 32h18" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Local customs</b><span>Tipping, dress codes, common scams</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M8 22L32 8l24 14z" fill="#e9a77a" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 22h40M10 54h44M12 48h40" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 26v20M28 26v20M36 26v20M46 26v20" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Things to do</b><span>Well-known sights and quieter places</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="10" y="14" width="44" height="40" rx="5" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 26h44" fill="none" stroke="#1f2937" stroke-width="3"/><path d="M10 14h44v12H10z" fill="#e94560" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 8v10M42 8v10" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 36h6M30 36h6M40 36h4M20 45h6M30 45h6" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Reminders</b><span>Three days before, the day before, travel day</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="22" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="32" r="22" fill="none" stroke="#e94560" stroke-width="9" stroke-dasharray="11.5 11.5"/><circle cx="32" cy="32" r="22" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="32" r="10" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Safety and health</b><span>Water, vaccinations, travel insurance</span></li><li><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><ellipse cx="26" cy="46" rx="16" ry="6" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 38v8M42 38v8" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="38" rx="16" ry="6" fill="#f7d878" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44" cy="22" r="13" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 15v14M40 18h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Budget tips</b><span>Daily costs and ways to save</span></li></ul>
     </div>
     <div class="form-wrapper reveal">
         <div class="form-card">
@@ -1341,129 +1376,16 @@ init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=se
     .guides-view-all a:hover { text-decoration: underline; }
     @media (max-width: 600px) { .guide-card { flex: 0 0 240px; } .guides-tab-btn { font-size: 0.78rem; padding: 7px 14px; } }
 </style>
-<section class="blog-feature reveal" id="guides" style="position:relative;z-index:1;padding:50px 2rem;">
-    <div style="max-width:1100px;margin:0 auto;">
-        <div style="text-align:center;margin-bottom:1.8rem;">
-            <div class="section-label" style="display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--action);background:var(--teal-tint);padding:6px 16px;border-radius:20px;margin-bottom:1rem;">Travel Guides</div>
-            <h2 style="font-family:var(--font-display);font-size:2.5rem;color:var(--text);margin-bottom:0.5rem;">Explore Our <em style="font-style:italic;">Travel Guides</em></h2>
-            <p style="color:var(--text-secondary);font-size:1rem;max-width:550px;margin:0 auto;">Expert packing lists, day-by-day itineraries, and travel tips for the most popular destinations</p>
-        </div>
+<section class="blog-feature hp-guides" id="guides"><div class="hm-wrap"><div class="hp-ghead"><p class="hp-eye">Ready-made</p><h2 class="hp-title">Routes and packing lists</h2><p class="hp-lead">Day-by-day itineraries, packing lists and travel tips.</p></div>
 
         <!-- Tabs -->
         <div class="guides-tab-row">
-            <button class="guides-tab-btn active" data-guidetab="destinations">Destinations</button>
-            <button class="guides-tab-btn" data-guidetab="itineraries">Itineraries</button>
+            <button class="guides-tab-btn active" data-guidetab="itineraries">Itineraries</button>
             <button class="guides-tab-btn" data-guidetab="tips">Travel Tips</button>
         </div>
 
-        <!-- DESTINATIONS -->
-        <div class="guides-tab-panel active" id="guidetab-destinations">
-            <div class="guides-card-row">
-                <a href="/blog/germany-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Germany — Berlin and Bavaria travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Most Read</span>
-                        <h3>Germany Packing List 2026: What to Pack by Month</h3>
-                        <p class="gc-desc">Berlin, Munich, Hamburg, Cologne. Month-by-month packing, Christmas markets, trains and budget.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/france-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="France — Eiffel Tower at sunset" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>France Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">Paris, Nice, Lyon, Marseille. TGV trains, dining etiquette, and seasonal packing.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/switzerland-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Switzerland — Alpine mountains" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>Switzerland Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">Zurich, Lucerne, Interlaken, Zermatt. Alpine packing and Swiss Travel Pass.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/portugal-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Portugal — Lisbon travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>Portugal Packing List 2026: Lisbon, Porto &amp; Algarve</h3>
-                        <p class="gc-desc">Hills, cobblestones and coast. What to wear by season, getting around and budget.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/japan-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Japan — cherry blossoms and Mount Fuji" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>Japan Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">Visa rules, JR Pass, what to pack for Tokyo, Kyoto, Osaka — complete checklist.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/best-esim-international-travel-comparison" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Best travel eSIM comparison" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Travel Tech</span>
-                        <h3>Best eSIM for International Travel 2026</h3>
-                        <p class="gc-desc">Yesim vs Airalo vs Saily: price, coverage and privacy, and which eSIM suits your trip.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/uk-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="UK — London travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>UK Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">London, Edinburgh, Manchester. ETA and visa rules, seasonal packing, city guides and budget.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/usa-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="USA — travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>USA Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">NYC, LA, San Francisco. Visa and ESTA rules, tipping culture, voltage and budget tips.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/south-korea-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="South Korea — Seoul travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>South Korea Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">Seoul, Busan, Jeju. K-ETA rules, seasonal packing, K-drama locations and etiquette.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/australia-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Australia — travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>Australia Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">Sydney, Melbourne, Great Barrier Reef. Visa rules, biosecurity, seasonal packing and budget.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-                <a href="/blog/canada-travel-packing-guide" class="guide-card">
-                    <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Canada — travel guide" loading="lazy">
-                    <div class="guide-card-body">
-                        <span class="gc-tag">Destination Guide</span>
-                        <h3>Canada Travel &amp; Packing Guide 2026</h3>
-                        <p class="gc-desc">Vancouver, Toronto, Banff. eTA and visa rules, extreme-cold packing and city guides.</p>
-                        <span class="gc-link">Read guide &rarr;</span>
-                    </div>
-                </a>
-            </div>
-            <div class="guides-view-all"><a href="/blog">View all 20+ destination guides &rarr;</a></div>
-        </div>
-
         <!-- ITINERARIES -->
-        <div class="guides-tab-panel" id="guidetab-itineraries">
+        <div class="guides-tab-panel active" id="guidetab-itineraries">
             <div class="guides-card-row">
                 <a href="/blog/vietnam-10-day-itinerary-mid-range" class="guide-card">
                     <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Vietnam — Ha Long Bay" loading="lazy">
@@ -1535,6 +1457,15 @@ init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=se
         <!-- TRAVEL TIPS -->
         <div class="guides-tab-panel" id="guidetab-tips">
             <div class="guides-card-row">
+                <a href="/blog/best-esim-international-travel-comparison" class="guide-card">
+                    <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Best travel eSIM comparison" loading="lazy">
+                    <div class="guide-card-body">
+                        <span class="gc-tag">Travel Tech</span>
+                        <h3>Best eSIM for International Travel 2026</h3>
+                        <p class="gc-desc">Yesim vs Airalo vs Saily: price, coverage and privacy, and which eSIM suits your trip.</p>
+                        <span class="gc-link">Read guide &rarr;</span>
+                    </div>
+                </a>
                 <a href="/blog/female-solo-travel-guide" class="guide-card">
                     <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=600&h=340&fit=crop&auto=format&q=75" width="600" height="340" alt="Female solo traveler with backpack" loading="lazy">
                     <div class="guide-card-body">
@@ -1576,7 +1507,7 @@ init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=se
         </div>
 
         <div style="text-align:center;margin-top:1.2rem;">
-            <a href="/blog" style="display:inline-block;padding:12px 32px;border:2px solid var(--action);color:var(--action);border-radius:50px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;">Browse All 50+ Guides &rarr;</a>
+            <a href="/blog" style="display:inline-block;padding:12px 32px;border:2px solid var(--action);color:var(--action);border-radius:50px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;">Browse every guide &rarr;</a>
         </div>
     </div>
 </section>
@@ -1592,110 +1523,7 @@ document.querySelectorAll('.guides-tab-btn').forEach(function(btn){
 });
 </script>
 
-<!-- BOOK YOUR TRIP -->
-<section class="section reveal" style="position:relative;z-index:1;padding:50px 2rem;" id="book">
-    <div class="container">
-        <div style="text-align:center;margin-bottom:1rem;"><div class="section-label reveal" style="display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--action);background:var(--teal-tint);padding:6px 16px;border-radius:20px;">Book Your Trip</div></div>
-        <div style="font-family:var(--font-display);font-size:2.5rem;text-align:center;margin-bottom:0.5rem;">Plan it here, <em style="font-style:italic;color:var(--action);">book</em> it here</div>
-        <div style="text-align:center;color:var(--text-secondary);font-size:1rem;max-width:550px;margin:0 auto 2.5rem;">Search and compare on PackSmart, then book securely with the travel provider you choose.</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto;">
-            <a href="/flights" class="reveal reveal-delay-1" style="background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;text-decoration:none;color:var(--text);transition:transform 0.2s,box-shadow 0.2s;display:block;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                <div style="font-size:2.5rem;margin-bottom:1rem;">✈️</div>
-                <span style="display:inline-block;background:var(--teal-tint);color:var(--action);font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Live</span>
-                <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Flights</h3>
-                <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem;">Compare prices across 100+ airlines worldwide. Find the best fares for your dates.</p>
-                <span style="color:var(--action);font-weight:600;font-size:0.85rem;">Search flights &rarr;</span>
-            </a>
-            <a href="/flights#hotels" class="reveal reveal-delay-2" style="background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;text-decoration:none;color:var(--text);transition:transform 0.2s,box-shadow 0.2s;display:block;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                <div style="font-size:2.5rem;margin-bottom:1rem;">🏨</div>
-                <span style="display:inline-block;background:var(--teal-tint);color:var(--action);font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Live</span>
-                <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Hotels</h3>
-                <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem;">1.4 million+ places to stay worldwide — hotels, hostels, apartments, and more.</p>
-                <span style="color:var(--action);font-weight:600;font-size:0.85rem;">Search hotels &rarr;</span>
-            </a>
-            <a href="https://www.getyourguide.com/?partner_id=D7IXONS&cmp=ps-home" target="_blank" rel="nofollow noopener sponsored" class="reveal reveal-delay-3" style="background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;text-decoration:none;color:var(--text);transition:transform 0.2s,box-shadow 0.2s;display:block;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                <div style="font-size:2.5rem;margin-bottom:1rem;">🎡</div>
-                <span style="display:inline-block;background:var(--teal-tint);color:var(--action);font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Live</span>
-                <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Tours &amp; Activities</h3>
-                <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem;">Book tours, day trips, and experiences worldwide.</p>
-                <span style="color:var(--action);font-weight:600;font-size:0.85rem;">Explore activities &rarr;</span>
-            </a>
-        </div>
-        <p style="text-align:center;font-size:0.75rem;color:var(--text-secondary);margin-top:1.5rem;opacity:0.7;">PackSmart may earn a commission at no extra cost to you. <a href="/affiliate-disclosure" style="color:var(--action);text-decoration:underline;">Affiliate disclosure</a></p>
-    </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section section-cloud" id="how">
-    <div class="container">
-        <div class="section-label reveal">How It Works</div>
-        <div class="section-title reveal">Three steps to <em style="font-family:var(--font-display);font-style:italic;">perfect</em> preparation</div>
-        <div class="section-desc reveal">No sign-up. No downloads. Just tell us about your trip and we handle the rest.</div>
-        <div class="steps-row">
-            <div class="step reveal reveal-delay-1">
-                <div class="step-num">01</div>
-                <h3>Describe Your Trip</h3>
-                <p>Enter your destination, dates, group size, trip style, and budget. Takes 30 seconds.</p>
-            </div>
-            <div class="step reveal reveal-delay-2">
-                <div class="step-num">02</div>
-                <h3>We Generate Your Plan</h3>
-                <p>PackSmart creates a comprehensive, personalized travel preparation package tailored to your exact trip.</p>
-            </div>
-            <div class="step reveal reveal-delay-3">
-                <div class="step-num">03</div>
-                <h3>Pack & Go</h3>
-                <p>Print or save your plan. Check off items as you pack. Travel with confidence knowing you haven't missed a thing.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FEATURES -->
-<section class="section section-teal" id="features">
-    <div class="container">
-        <div class="section-label reveal">What You Get</div>
-        <div class="section-title reveal">Everything in <em style="font-family:var(--font-display);font-style:italic;">one</em> plan</div>
-        <div class="section-desc reveal">Every plan includes seven comprehensive sections, personalized to your destination, dates, and travel style.</div>
-        <div class="bento-grid">
-            <div class="bento-card bento-wide reveal reveal-delay-1">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 12v3"/><path d="M3 12h18"/></svg></div>
-                <h3>Smart Packing Checklist</h3>
-                <p>Weather-appropriate, categorized by clothing, toiletries, electronics, and documents. Includes destination-specific items like reef-safe sunscreen for beach trips or modest clothing for temple visits.</p>
-            </div>
-            <div class="bento-card reveal reveal-delay-2">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                <h3>Destination Briefing</h3>
-                <p>Visa requirements, currency, language phrases, power plug types, time zones, emergency numbers, and eSIM options.</p>
-            </div>
-            <div class="bento-card reveal reveal-delay-1">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-                <h3>Local Customs</h3>
-                <p>Tipping etiquette, dress codes, common scams, cultural dos and don'ts, and food etiquette.</p>
-            </div>
-            <div class="bento-card bento-wide reveal reveal-delay-2">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></div>
-                <h3>Activities & Hidden Gems</h3>
-                <p>Not just the tourist checklist — discover off-the-beaten-path experiences, best times to visit popular spots, and family-friendly options. Real neighborhood names, real places.</p>
-            </div>
-            <div class="bento-card reveal reveal-delay-1">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-                <h3>Smart Timeline</h3>
-                <p>Reminders for 3 days before, 1 day before, and travel day. Wake-up time, carry essentials, airport tips.</p>
-            </div>
-            <div class="bento-card reveal reveal-delay-2">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                <h3>Safety & Health</h3>
-                <p>Areas to avoid, vaccinations, water safety, and travel insurance recommendations.</p>
-            </div>
-            <div class="bento-card reveal reveal-delay-3">
-                <div class="bento-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-                <h3>Budget Tips</h3>
-                <p>Daily cost estimates, money-saving hacks, and haggling customs specific to your destination.</p>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- BOOK YOUR TRIP --><section class="hp-book" id="book"><div class="hm-wrap"><p class="hp-eye">Book</p><h2 class="hp-title">Flights, stays and tours</h2><p class="hp-lead">Search on PackSmart, then book with the provider you choose.</p><div class="hp-bk"><a href="/flights" class="hp-bc"><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M30 8c3 0 4 3 4 6v12l20 12v5l-20-6v12l6 5v4l-10-3-10 3v-4l6-5V37l-20 6v-5l20-12V14c0-3 1-6 4-6z" fill="#9fc0e0" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Flights</b><span>Search fares for your dates.</span><i>Search flights &rarr;</i></a><a href="/flights#hotels" class="hp-bc"><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M10 30L32 12l22 18" fill="#e94560" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 28v26h36V28" fill="#f7e1b5" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 54V40h10v14" fill="#9fc0e0" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Hotels</b><span>Hotels, hostels and apartments for your dates.</span><i>Search hotels &rarr;</i></a><a href="https://www.getyourguide.com/?partner_id=D7IXONS&cmp=ps-home" target="_blank" rel="nofollow noopener sponsored" class="hp-bc"><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M8 20h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 20v24" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="3 4"/><path d="M16 30h16M16 36h10" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>Tours and activities</b><span>Tours, day trips and tickets.</span><i>Explore activities &rarr; <small>(partner link)</small></i></a></div><p class="hp-disc">PackSmart may earn a commission at no extra cost to you. <a href="/affiliate-disclosure">Affiliate disclosure</a></p></div></section>
 
 
 <script>
@@ -1779,7 +1607,309 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
+<script>
 
+// ===== NAV SCROLL =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+// ===== MOBILE MENU =====
+document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== PREFILL FROM PACKY (?dest=Japan#plan) =====
+try { var _d = (new URLSearchParams(location.search).get('dest') || '').replace(/[^A-Za-z ,.'-]/g, '').slice(0, 40); var _di = document.getElementById('destination'); if (_d && _di && !_di.value) _di.value = _d; } catch (e) {}
+// adults and children from the Japan budget calculator (?adults=2&kids=2)
+try { var _q = new URLSearchParams(location.search); [['adults', 1, 20], ['kids', 0, 10]].forEach(function (f) { var v = parseInt(_q.get(f[0]), 10), el = document.getElementById(f[0]); if (el && !isNaN(v)) { el.value = Math.max(f[1], Math.min(f[2], v)); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } }); var _ka = document.getElementById('kidsAgesField'), _k = document.getElementById('kids'); if (_ka && _k && parseInt(_k.value, 10) > 0) _ka.style.display = 'block'; } catch (e) {}
+// ===== KIDS FIELD TOGGLE =====
+document.getElementById('kids').addEventListener('input', e => {
+    document.getElementById('kidsAgesField').style.display = parseInt(e.target.value) > 0 ? 'block' : 'none';
+});
+
+// ===== TRIP TYPE PILLS (multi-select) =====
+document.querySelectorAll('.trip-btn').forEach(btn => btn.addEventListener('click', () => btn.classList.toggle('active')));
+
+// ===== TRAVEL MODE PILLS (single-select) =====
+document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mode = btn.dataset.v;
+    // Show/hide departure time (only for flights)
+    document.getElementById('depTimeField').style.display = mode === 'flight' ? '' : 'none';
+    // Show/hide route field (non-flight modes)
+    document.getElementById('routeField').style.display = mode !== 'flight' ? 'block' : 'none';
+}));
+
+// ===== FORM SUBMIT =====
+async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn'), spinner = document.getElementById('spinner'),
+          btnText = document.getElementById('btnText'), err = document.getElementById('formError');
+
+    const tripTypes = Array.from(document.querySelectorAll('.trip-btn.active')).map(b => b.dataset.v).join(', ');
+    const travelMode = document.querySelector('.mode-btn.active')?.dataset.v || 'flight';
+    const data = {
+        destination: document.getElementById('destination').value,
+        travelMode: travelMode,
+        route: document.getElementById('route')?.value || '',
+        startDate: document.getElementById('startDate').value,
+        endDate: document.getElementById('endDate').value,
+        departureTime: travelMode === 'flight' ? document.getElementById('departureTime').value : '',
+        adults: document.getElementById('adults').value,
+        kids: document.getElementById('kids').value,
+        kidsAges: document.getElementById('kidsAges').value,
+        tripType: tripTypes,
+        budget: document.getElementById('budget').value,
+        currency: document.getElementById('currency').value,
+        specialRequirements: document.getElementById('specialReqs').value
+    };
+    btn.disabled = true; spinner.style.display = 'block'; btnText.textContent = 'Generating your plan...'; err.style.display = 'none';
+    try {
+        const res = await fetch('/api/generate-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const json = await res.json();
+        if (json.success) {
+            gtag('event', json.fallback ? 'generate_plan_fallback' : 'generate_plan', { event_category: 'engagement', destination: data.destination, trip_type: data.tripType, budget: data.budget });
+            document.getElementById('resDest').textContent = data.destination;
+            document.getElementById('resBody').innerHTML = mdToHtml(json.plan);
+            // Save plan to localStorage for persistence
+            try { localStorage.setItem('ps_plan', JSON.stringify({ dest: data.destination, html: document.getElementById('resBody').innerHTML, ts: Date.now() })); } catch(e) {}
+            // Make checkboxes interactive
+            document.querySelectorAll('.checklist-item').forEach(function(li) {
+                var cb = li.querySelector('input[type="checkbox"]');
+                li.addEventListener('click', function(e) {
+                    if (e.target !== cb) { cb.checked = !cb.checked; }
+                    li.classList.toggle('checked', cb.checked);
+                });
+            });
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        } else throw new Error(json.error || 'Something went wrong.');
+    } catch (ex) { err.textContent = ex.message; err.style.display = 'block'; }
+    finally { btn.disabled = false; spinner.style.display = 'none'; btnText.textContent = 'Generate My Travel Plan'; }
+}
+
+function mdToHtml(md) {
+    // Step 1: inline formatting
+    var html = md
+        .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g,'<em>$1</em>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="nofollow noopener sponsored">$1</a>');
+
+    // Step 2: split into lines and classify each line
+    var lines = html.split('\n');
+    var sections = [];
+    var current = null;
+
+    for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim();
+        if (!line) continue; // skip blank lines entirely
+        if (/^#{1,2}\s+(.+)$/.test(line)) {
+            if (current) sections.push(current);
+            current = { title: line.replace(/^#{1,2}\s+/, ''), lines: [] };
+        } else {
+            if (!current) current = { title: '', lines: [] };
+            current.lines.push(line);
+        }
+    }
+    if (current) sections.push(current);
+
+    // Step 3: render each section
+    var chevronSvg = '<svg class="result-card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+    var out = '';
+
+    sections.forEach(function(sec, idx) {
+        // Process lines into HTML, grouping list items
+        var body = '';
+        var inList = false;
+        sec.lines.forEach(function(line) {
+            var isCheckbox = /^☐\s*(.+)$/.test(line);
+            var isBullet = /^[-*]\s+(.+)$/.test(line);
+            var isNumbered = /^\d+\.\s+(.+)$/.test(line);
+            var isH3 = /^###\s+(.+)$/.test(line);
+
+            if (isCheckbox || isBullet || isNumbered) {
+                if (!inList) { body += '<ul>'; inList = true; }
+                if (isCheckbox) {
+                    var text = line.replace(/^☐\s*/, '');
+                    body += '<li class="checklist-item"><input type="checkbox"><span>' + text + '</span></li>';
+                } else if (isBullet) {
+                    var text = line.replace(/^[-*]\s+/, '');
+                    // Check if it starts with ☐ after bullet
+                    if (/^☐/.test(text)) {
+                        text = text.replace(/^☐\s*/, '');
+                        body += '<li class="checklist-item"><input type="checkbox"><span>' + text + '</span></li>';
+                    } else {
+                        body += '<li class="checklist-item"><input type="checkbox"><span>' + text + '</span></li>';
+                    }
+                } else {
+                    var text = line.replace(/^\d+\.\s+/, '');
+                    body += '<li class="checklist-item"><input type="checkbox"><span>' + text + '</span></li>';
+                }
+            } else {
+                if (inList) { body += '</ul>'; inList = false; }
+                if (isH3) {
+                    body += '<h4>' + line.replace(/^###\s+/, '') + '</h4>';
+                } else {
+                    body += '<p>' + line + '</p>';
+                }
+            }
+        });
+        if (inList) body += '</ul>';
+
+        if (!sec.title) {
+            out += body;
+        } else {
+            var openClass = idx < 3 ? ' open' : '';
+            out += '<div class="result-card' + openClass + '">' +
+                '<div class="result-card-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
+                '<h3 class="result-card-title">' + sec.title + '</h3>' + chevronSvg +
+                '</div>' +
+                '<div class="result-card-body">' + body + '</div></div>';
+        }
+    });
+    return out;
+}
+function copyPlan() {
+    navigator.clipboard.writeText(document.getElementById('resBody').innerText)
+        .then(() => alert('Plan copied to clipboard!'))
+        .catch(() => {
+            // Fallback for mobile / older browsers
+            var ta = document.createElement('textarea');
+            ta.value = document.getElementById('resBody').innerText;
+            document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta);
+            alert('Plan copied to clipboard!');
+        });
+}
+function shareWhatsApp() {
+    const dest = document.getElementById('resDest').textContent;
+    const planText = document.getElementById('resBody').innerText;
+    const truncated = planText.substring(0, 2000);
+    const msg = `*PackSmart Travel Plan: ${dest}*\n\n${truncated}${planText.length > 2000 ? '\n\n... [Full plan at packsmartapp.com]' : ''}\n\n---\nGenerate your own free travel plan at packsmartapp.com`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+function printPlan() {
+    // Expand all accordion cards before printing, restore after
+    var cards = document.querySelectorAll('.result-card');
+    var wasClosed = [];
+    cards.forEach(function(c) {
+        if (!c.classList.contains('open')) { c.classList.add('open'); wasClosed.push(c); }
+    });
+    setTimeout(function() {
+        window.print();
+        // Restore closed state after print dialog
+        setTimeout(function() { wasClosed.forEach(function(c) { c.classList.remove('open'); }); }, 500);
+    }, 100);
+}
+function buildDownloadHtml(dest, body) {
+    var today = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<title>PackSmart — ' + dest + '</title>' +
+        '<link rel="preconnect" href="https://fonts.googleapis.com">' +
+        '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">' +
+        '<style>' +
+        '*{margin:0;padding:0;box-sizing:border-box}' +
+        'body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:#212529;background:#FDF0F2}' +
+        '.page{max-width:800px;margin:0 auto;padding:1.5rem}' +
+        /* Header bar */
+        '.brand-bar{background:#fff;border-bottom:1px solid #E9ECEF;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}' +
+        '.brand-logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.2rem;color:#212529;text-decoration:none}' +
+        '.brand-logo span{color:#00C9A7}' +
+        '.brand-url{font-size:0.82rem;color:#A1A1AA}' +
+        /* Title card */
+        '.title-card{background:#fff;border:1px solid #E9ECEF;border-radius:16px;padding:2rem;margin-bottom:1.5rem;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.05)}' +
+        '.title-card .label{display:inline-block;background:#F0FAF7;color:#00C9A7;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.8rem}' +
+        '.title-card h1{font-family:"Instrument Serif",Georgia,serif;font-size:1.8rem;font-weight:400;color:#212529;margin-bottom:0.3rem}' +
+        '.title-card h1 em{color:#00C9A7;font-style:italic}' +
+        '.title-card .date{font-size:0.82rem;color:#6C757D;margin-top:0.5rem}' +
+        /* Result cards */
+        '.result-card{background:#fff;border:1px solid #E9ECEF;border-radius:16px;margin-bottom:10px;overflow:hidden}' +
+        '.result-card-header{padding:1rem 1.4rem;background:#F0FAF7;border-bottom:1px solid #E9ECEF}' +
+        '.result-card-title{font-size:1.05rem;font-weight:700;color:#212529;margin:0}' +
+        '.result-card-chevron{display:none}' +
+        '.result-card-body{padding:1rem 1.4rem}' +
+        'h4{font-size:0.95rem;font-weight:700;margin:1.2rem 0 0.4rem;color:#212529}h4:first-child{margin-top:0}' +
+        'p{font-size:0.9rem;line-height:1.7;margin-bottom:0.4rem;color:#6C757D}' +
+        'ul{list-style:none;padding:0;margin:0 0 0.5rem}' +
+        'li{font-size:0.9rem;line-height:1.7;padding:3px 0;color:#6C757D}' +
+        'input[type=checkbox]{margin-right:8px;accent-color:#00C9A7}' +
+        'a{color:#00C9A7;font-weight:600;text-decoration:none}' +
+        'strong{color:#212529}' +
+        /* Footer */
+        '.dl-footer{margin-top:2rem;padding:1.5rem 0;border-top:2px solid #F0FAF7;text-align:center}' +
+        '.dl-footer .logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1rem;color:#212529;margin-bottom:0.4rem}' +
+        '.dl-footer .logo span{color:#00C9A7}' +
+        '.dl-footer p{font-size:0.8rem;color:#A1A1AA;line-height:1.6}' +
+        '.dl-footer a{color:#00C9A7;text-decoration:none;font-weight:600}' +
+        '.teal-line{width:60px;height:3px;background:#00C9A7;border-radius:3px;margin:0 auto 1rem}' +
+        '</style></head><body>' +
+        /* Header */
+        '<div class="brand-bar">' +
+        '<div class="brand-logo">Pack<span>Smart</span></div>' +
+        '<div class="brand-url">packsmartapp.com</div>' +
+        '</div>' +
+        '<div class="page">' +
+        /* Title card */
+        '<div class="title-card">' +
+        '<div class="label">Your Travel Plan</div>' +
+        '<h1>Trip to <em>' + dest + '</em></h1>' +
+        '<div class="date">Generated on ' + today + '</div>' +
+        '</div>' +
+        /* Plan body */
+        body +
+        /* Footer */
+        '<div class="dl-footer">' +
+        '<div class="teal-line"></div>' +
+        '<div class="logo">Pack<span>Smart</span></div>' +
+        '<p>Effortless travel preparation</p>' +
+        '<p style="margin-top:0.8rem"><a href="https://www.packsmartapp.com">www.packsmartapp.com</a></p>' +
+        '</div>' +
+        '</div>' +
+        '</body></html>';
+}
+function downloadPlan() {
+    var dest = document.getElementById('resDest').textContent;
+    var body = document.getElementById('resBody').innerHTML;
+    var html = buildDownloadHtml(dest, body);
+    var blob = new Blob([html], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'PackSmart-' + dest.replace(/[^a-zA-Z0-9]/g, '-') + '.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+function newPlan() {
+    document.getElementById('results').style.display='none';
+    try { localStorage.removeItem('ps_plan'); } catch(e) {}
+    document.getElementById('plan').scrollIntoView({behavior:'smooth'});
+}
+
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('startDate').min = today;
+document.getElementById('endDate').min = today;
+document.getElementById('startDate').addEventListener('change', e => document.getElementById('endDate').min = e.target.value);
+
+// Restore last plan from localStorage (persists across refresh)
+try {
+    var saved = JSON.parse(localStorage.getItem('ps_plan'));
+    if (saved && saved.html && (Date.now() - saved.ts < 86400000)) { // expires after 24h
+        document.getElementById('resDest').textContent = saved.dest;
+        document.getElementById('resBody').innerHTML = saved.html;
+        document.querySelectorAll('.checklist-item').forEach(function(li) {
+            var cb = li.querySelector('input[type="checkbox"]');
+            li.addEventListener('click', function(e) {
+                if (e.target !== cb) { cb.checked = !cb.checked; }
+                li.classList.toggle('checked', cb.checked);
+            });
+        });
+        document.getElementById('results').style.display = 'block';
+    }
+} catch(e) {}
+</script>
 <script src="packsmart-phase1.js" defer></script>
 <script src="packsmart-widgets.js" defer></script>
 </body>
