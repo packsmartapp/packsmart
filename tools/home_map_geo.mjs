@@ -31,6 +31,8 @@ for (const c of cfg.countries) {
 }
 // sea graticule outline (the projection's sphere), clipped to the map's height
 world.sphere = path({ type: 'Sphere' });
+// the latitude and longitude lines every 15 degrees (dawn look, 11 Dec 2026)
+world.grat = path(d3.geoGraticule().step([15, 15])());
 
 // ---- Japan ----
 const jp50 = topo.feature(w50, w50.objects.countries).features.find(f => f.id === '392');

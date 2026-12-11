@@ -1152,11 +1152,51 @@ body{font-family:'DM Sans',sans-serif}
 #plan .pv-form>.pv-step.on>.pv-nav{margin-top:auto;padding-top:14px}}
 @media (min-width:1200px){#plan.form-section{grid-template-columns:minmax(0,1fr) minmax(0,600px);column-gap:56px}}
 @media (max-width:900px){#plan.form-section{grid-template-columns:minmax(0,1fr);gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
+/* the dawn look (owner, 11 Dec 2026: "C, carry it through the whole page"): night at the top, sunrise behind the map,
+   a warm morning down the page, dusk over "Flights, stays and tours" */
+html,body{background:#fbf3ea}
+.hm{background:linear-gradient(180deg,#141538 0%,#211f55 26%,#3b2b6c 46%,#7b3f78 68%,#d9776f 88%,#f5b58e 100%)}
+.hm::before{content:"";position:absolute;left:50%;bottom:-180px;width:min(1100px,140vw);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,206,150,.55),rgba(255,170,120,.18) 55%,transparent);pointer-events:none}
+.hm-stage{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.hm-stage:not(.is-jp){overflow:hidden}
+.hm-stage.is-jp{background:radial-gradient(90% 80% at 50% 40%,#11607a 0%,#0b2545 100%);border-radius:22px;box-shadow:0 0 0 1px rgba(255,214,170,.5),0 20px 60px rgba(20,10,40,.35);overflow:hidden}
+.hm-sphere{fill:url(#hmSea);stroke:rgba(255,214,170,.85);stroke-width:1.4;filter:drop-shadow(0 0 18px rgba(255,170,120,.45))}
+.hm-grat{fill:none;stroke:rgba(255,255,255,.09);stroke-width:.5;pointer-events:none}
+.hm-rest{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.3);stroke-width:.4}
+.hm-c{fill:#fff6e6;opacity:1;stroke:#0b2545}
+.hm-c:hover,.hm-c.sel{fill:#ffd9a8}
+.hm-core{fill:#ff7a59;stroke:#fff}
+.hm-pulse{fill:#ff7a59}
+.hm-dot:hover .hm-core,.hm-dot.sel .hm-core{fill:#0b2545}
+.hm-djp .hm-core{fill:#E94560;stroke:#fff}
+.hm-near{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.25)}
+.hm-jland{fill:#fff6e6;stroke:#0b2545}
+.hm-jd .hm-core{fill:#ff7a59;stroke:#0b2545}
+.hm-jd.hm-air .hm-core{fill:#fff;stroke:#ff7a59}
+.hm-pl{stroke:#0b2545}
+.hm-insetl{fill:#ffd9b8}.hm-inset{stroke:rgba(255,214,170,.45)}
+.hm-hint{color:#3b1f33;font-weight:600;position:relative}
+.hm-jp{background:linear-gradient(180deg,#f5b58e 0%,#f9d3b3 30%,#fce8d6 70%,#fbf3ea 100%)}
+.hm-list{background:#fbf3ea}
+.hm-eye,.hp-eye{color:#d9445c}
+.hm-jp h2,.hm-list h2,.hp-title{color:#211f55}
+.hm-jt{box-shadow:0 1px 0 rgba(90,40,40,.06),0 10px 28px rgba(120,60,50,.12)}
+.hm-lg h3{color:#211f55;border-bottom-color:#211f55}
+.hm-lgjp h3{border-color:#E94560}
+.form-card{border-color:#f0dfcc;box-shadow:0 1px 0 rgba(90,40,40,.05),0 18px 44px rgba(120,60,50,.12)}
+.hp-inc li{border-color:#f0dfcc}
+.hp-guides{background:linear-gradient(180deg,#fbf3ea 0%,#fbf3ea 55%,#f9dcc2 100%)!important}
+.hp-guides .guide-card{box-shadow:0 1px 0 rgba(90,40,40,.06),0 10px 28px rgba(120,60,50,.12)}
+.hp-book{background:linear-gradient(180deg,#f9dcc2 0,#ef9a7a 46px,#b55a7a 96px,#6a3a78 150px,#3a2c6e 230px,#2a2463 55%,#141538 100%);padding-top:150px}
+.hp-book .hp-eye{color:#ffd9a8}
+.hp-book .hp-title{color:#fff}
+.footer{background:#fbf3ea}
+@media (max-width:700px){.hm::before{bottom:-120px;height:300px}section.hp-book{padding-top:150px}}
 @media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-16px;padding-right:16px}.hp-inc::-webkit-scrollbar{display:none}.hp-inc li{flex:0 0 auto;padding:8px 12px 8px 9px;column-gap:8px;grid-template-columns:30px auto}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
 </style><script id="hm-js">
 (function(){
 var st0=document.getElementById('hmStage'),ld=document.getElementById('hmLoad');
-function go(){fetch('/home-map.json?v=b16ba60564').then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){ld.textContent='The map did not load. Every destination is listed below.'})}
+function go(){fetch('/home-map.json?v=9ceff1eb26').then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){ld.textContent='The map did not load. Every destination is listed below.'})}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();
 function start(M){
 st0.insertAdjacentHTML('afterbegin',M.world+M.japan);ld.parentNode.removeChild(ld);
@@ -1179,9 +1219,10 @@ function spinLoad(){if(SP.load)return SP.load;
   var proj=G.geoNaturalEarth1().rotate([-10,0]).fitExtent([[4,4],[D.wsize[0]-4,520]],{type:'FeatureCollection',features:all}),path=G.geoPath(proj).digits(1);
   var cov={'392':1};D.countries.forEach(function(c){cov[c.iso]=1});
   var rest=T.merge(t,t.objects.countries.geometries.filter(function(g){return !cov[g.id]})),restEl=W.querySelector('.hm-rest');
+  var grat=G.geoGraticule().step([15,15])(),gratEl=W.querySelector('.hm-grat');
   var shapes=[].map.call(W.querySelectorAll('path.hm-c'),function(p){var k=p.getAttribute('data-k');return [p,by[k=='jp'?'392':C[k].iso]]}).filter(function(a){return a[1]});
   var dots=[].map.call(W.querySelectorAll('.hm-dot'),function(g){var k=g.getAttribute('data-k');return [g,k=='jp'?{ll:D.jll}:C[k]]});
-  SP.draw=function(l){SP.l=l;proj.rotate([-10+l,0]);restEl.setAttribute('d',path(rest)||'');
+  SP.draw=function(l){SP.l=l;proj.rotate([-10+l,0]);restEl.setAttribute('d',path(rest)||'');if(gratEl)gratEl.setAttribute('d',path(grat)||'');
    for(var i=0;i<shapes.length;i++)shapes[i][0].setAttribute('d',path(shapes[i][1])||'');
    for(i=0;i<dots.length;i++){var o=dots[i][1],q=proj(o.ll);if(o.dot)o.dot=[+q[0].toFixed(1),+q[1].toFixed(1)];dots[i][0].setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')')}
    if(jl&&W.__vb)jl.setAttribute('transform',px(W,proj(D.jll))[0]<150?'translate(138 0)':'')};
