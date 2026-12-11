@@ -30,12 +30,16 @@ export function strip(cur, dates) {
     const here = d === cur, done = cur != null && d > cur, past = dates && dates[i] === null;
     const col = here ? '#E94560' : done ? '#00C9A7' : '#ffffff', edge = here ? '#E94560' : done ? '#00C9A7' : '#c9d3dc';
     const lab = here ? '#E94560' : done ? '#0a8f78' : '#7a8496';
-    return '<td align="center" valign="top" width="20%" style="padding:0 2px;">' +
-      '<div style="width:16px;height:16px;border-radius:9px;margin:0 auto;background:' + col + ';border:2px solid ' + edge + ';"></div>' +
+    // the line is drawn as two half-segments beside each dot (no positioning, so it never runs through a dot)
+    const seg = show => '<td width="50%" valign="middle" style="padding:0;"><div style="height:0;font-size:0;line-height:0;border-top:2px solid ' + (show ? '#d3dce4' : 'transparent') + ';"></div></td>';
+    return '<td align="center" valign="top" width="20%" style="padding:0;">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' + seg(i > 0) +
+      '<td width="20" valign="middle" style="padding:0 3px;"><div style="width:16px;height:16px;border-radius:9px;margin:0 auto;background:' + col + ';border:2px solid ' + edge + ';"></div></td>' +
+      seg(i < STOPS.length - 1) + '</tr></table>' +
       '<div style="margin-top:6px;font-size:12px;font-weight:bold;color:' + lab + ';' + F + '">' + (d === 1 ? '1 day' : d + ' days') + '</div>' +
       (dates ? '<div style="font-size:11px;color:#7a8496;' + F + (past ? 'text-decoration:line-through;' : '') + '">' + (dates[i] || 'passed') + '</div>' : '') + '</td>';
   }).join('');
-  return '<div style="margin:2px 0 16px;"><div style="height:0;border-top:2px dashed #c9d3dc;margin:0 10%;position:relative;top:11px;"></div>' +
+  return '<div style="margin:2px 0 16px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' + cells + '</tr></table></div>';
 }
 
