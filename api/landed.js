@@ -4,7 +4,7 @@
 // GET or POST (navigator.sendBeacon) /api/landed?e=in|out&s=<src>&p=<page>[&ms=<open ms>&ga=0|1]
 // Nothing is stored and nothing identifies the visitor: one log line per call, read with Vercel's runtime logs
 // (query "ps-landed"). The page script is added by tools/w177_landed_signal.py.
-const PAGES = new Set(['japan-budget', 'japan', 'japan-7-day-itinerary-budget', 'japan-cherry-blossoms-2027',
+const PAGES = new Set(['go', 'japan-budget', 'japan', 'japan-7-day-itinerary-budget', 'japan-cherry-blossoms-2027',
   'do-i-need-a-visa-for-japan']);
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|google-read-aloud|mediapartners/i;
 const clean = (v, n) => String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, n);

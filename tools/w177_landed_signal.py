@@ -28,6 +28,7 @@ PAGES = {  # file -> page key (must be in PAGES in api/landed.js)
     "blog/japan-7-day-itinerary-budget.html": "japan-7-day-itinerary-budget",
     "blog/japan-cherry-blossoms-2027.html": "japan-cherry-blossoms-2027",
     "blog/do-i-need-a-visa-for-japan.html": "do-i-need-a-visa-for-japan",
+    "go.html": "go",   # 11 Dec 2026 (B182): the /go link menu, the social profiles' link
 }
 api = open(os.path.join(ROOT, "api", "landed.js"), encoding="utf-8").read()
 for key in PAGES.values():
@@ -65,7 +66,7 @@ for rel, key in PAGES.items():
 
 PRIV = os.path.join(PUB, "privacy-policy.html")
 pv = open(PRIV, encoding="utf-8").read()
-para = ('<p id="landed-privacy">When you open our trip cost calculator or one of our main Japan pages from a link that '
+para = ('<p id="landed-privacy">When you open our trip cost calculator or one of our main Japan pages (or our link page, /go) from a link that '
         'carries a source code (such as an ad or a link someone shared), the page tells our server that code, the page&rsquo;s '
         'name, how long the page was open and whether our analytics had loaded. Nothing is stored in your browser and nothing '
         'identifies you; we use it only to check that visitors from our ads and shared links reach the page.</p>')
