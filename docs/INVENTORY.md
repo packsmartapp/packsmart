@@ -48,6 +48,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/flight-price.js`
 - `api/generate-plan.js`
 - `api/inbound.js`
+- `api/landed.js`
 - `api/share-plan.js`
 - `api/subscribe.js`
 - `api/weather.js`
@@ -238,6 +239,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w175_commons_photos.py` | w175: replacement photos from Wikimedia Commons (B35, step 2 of the 23 Nov 2026 photo fix). |
 | `w175_meta_pixel.py` | w175: the Meta pixel on the site's pages, for measuring and retargeting our Facebook and Instagram ads (11 Dec 2026, owner: |
 | `w176_sakura_email.py` | w176: "Email me the bloom table" on the cherry blossom article (11 Dec 2026, B178, owner: "I need leads"; the Meta and |
+| `w177_landed_signal.py` | w177: the "landed" signal on our ad landing pages (11 Dec 2026, B179, owner: "yes, build the landed signal"). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |

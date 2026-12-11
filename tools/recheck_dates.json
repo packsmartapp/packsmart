@@ -338,6 +338,12 @@
       "what": "Ghibli Park: the March 2027 ticket sale date (not posted on 11 Dec 2026; by the rule, the 10th two months ahead). The Nagoya guide and Pocket Guide say 'the park had not posted the March 2027 sale date'",
       "where": "/blog/nagoya-station-guide, /nagoya-pocket",
       "how": "Re-read ghibli-park.jp/en/ticket/; once posted, put the date in tools/w123_nagoya_station_page.py (FAQ, tickets list, Pocket Guide heroline and ticket sheet) and docs/research/nagoya-sources.md, then patch the two pages and run w74 + packy_eval"
+    },
+    {
+      "due": "2026-12-18",
+      "what": "Read the ad landing beacon (B179): arrivals vs GA4 visits from the ads, and how fast they leave",
+      "where": "Vercel runtime logs (query \"ps-landed\"), the \"PackSmart leads\" sheet (gads_landings, ads tabs)",
+      "how": "Count ps-landed in/out lines per src and page (bot=0 only), compare with GA4 visits and Google Ads clicks for the same days; report what share leave before GA4 loads (ga=0) and decide: speed, keywords or landing page."
     }
   ]
 }
