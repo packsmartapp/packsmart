@@ -20,7 +20,7 @@ Links carry ?src=home_map (map cards), home_list (the list) or home_jp (the Japa
 (action zoom, open, japan, link, search). Run: python3 tools/w180_home_map.py. Re-run after w172 changes a
 country, after a new Japan page (add it to home_map_places.json), and before w137, w175 and w177.
 """
-import ast, html, json, os, re, sys
+import ast, hashlib, html, json, os, re, sys
 
 ROOT = os.getcwd()
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -240,7 +240,7 @@ def build():
              '<input id="hmQ" type="search" placeholder="A country, or a city in Japan" aria-controls="hmSug" aria-autocomplete="list">'
              '<ul id="hmSug" role="listbox" hidden></ul></form></div>'
              '<div class="hm-chips" id="hmChips" role="group" aria-label="Zoom the map">%s</div>'
-             '<div class="hm-stage" id="hmStage">%s%s'
+             '<div class="hm-stage" id="hmStage"><p class="hm-load" id="hmLoad">Loading the map&hellip;</p>'
              '<div class="hm-jbar" id="hmJbar" hidden><button type="button" class="hm-back" id="hmBack">&larr; World</button>'
              '<div class="hm-jt1"><b>Japan</b> <span lang="ja">日本</span></div>'
              '<div class="hm-chips hm-jf" role="group" aria-label="Show on the map">%s</div>'
@@ -254,11 +254,20 @@ def build():
              '<p class="hm-eye">Going to Japan?</p><h2 id="hmJpT">Six places to start</h2><div class="hm-jts">%s</div></div></section>'
              '<section class="hm-list" id="destinations" aria-labelledby="hmListT"><div class="hm-wrap">'
              '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
-             % (n_countries, jp_articles, pocket, chips, wsvg, jsvg, jchips, len(jp_places), tiles, jp_list,
+             % (n_countries, jp_articles, pocket, chips, jchips, len(jp_places), tiles, jp_list,
                 "".join(groups), extra)
-             + '<script id="hm-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
-             + "<style id=\"hm-css\">" + CSS + "</style><script id=\"hm-js\">" + JS + "</script>" + END)
+             + "<style id=\"hm-css\">" + CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
+             + "</script>" + END)
     return block
+
+
+def map_url(wsvg, jsvg, data):
+    """The map shapes and place data, loaded after the page's text (owner, 11 Dec 2026)."""
+    body = json.dumps({"world": wsvg, "japan": jsvg, "data": data}, ensure_ascii=False, separators=(",", ":"))
+    p = os.path.join(ROOT, "public", "home-map.json")
+    if not os.path.exists(p) or open(p).read() != body:
+        open(p, "w").write(body)
+    return "/home-map.json?v=" + hashlib.sha1(body.encode()).hexdigest()[:10]
 
 
 CSS = r"""
@@ -297,6 +306,7 @@ body{font-family:'DM Sans',sans-serif}
 .hm-chipjp.on{background:#E94560;border-color:#E94560;color:#fff}.hm-chipjp.on span{color:#fff}
 .hm-stage{position:relative;width:100%;aspect-ratio:1000/496;max-height:calc(100vh - 300px);min-height:340px;border-radius:22px;background:radial-gradient(80% 70% at 50% 45%,#1b1d44 0%,#12132b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;touch-action:manipulation}
 .hm-stage.is-jp{aspect-ratio:auto;height:min(78vh,720px)}
+.hm-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#9ea1c8;font-size:.95rem;padding:16px;text-align:center}
 .hm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hm-svg[hidden]{display:none}
 #hmJapan:not([hidden]){animation:hmFade .4s ease-out}@keyframes hmFade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
@@ -403,7 +413,12 @@ body{font-family:'DM Sans',sans-serif}
 
 JS = r"""
 (function(){
-var D=JSON.parse(document.getElementById('hm-data').textContent);
+var st0=document.getElementById('hmStage'),ld=document.getElementById('hmLoad');
+function go(){fetch('__MAPURL__').then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){ld.textContent='The map did not load. Every destination is listed below.'})}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();
+function start(M){
+st0.insertAdjacentHTML('afterbegin',M.world+M.japan);ld.parentNode.removeChild(ld);
+var D=M.data;
 var stage=document.getElementById('hmStage'),W=document.getElementById('hmWorld'),J=document.getElementById('hmJapan');
 var card=document.getElementById('hmCard'),tip=document.getElementById('hmTip'),jbar=document.getElementById('hmJbar');
 var outB=document.getElementById('hmOut'),chips=document.getElementById('hmChips'),hint=document.getElementById('hmHint');
@@ -494,6 +509,7 @@ q.closest('form').addEventListener('submit',function(e){e.preventDefault();pick(
 q.addEventListener('blur',function(){setTimeout(function(){sug.hidden=true},150)});
 function init(){apply(W,fitBox(base.world));apply(J,fitBox(base.japan))}
 init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var s=svg();apply(s,fitBox(s.__vb&&zoomed()?s.__vb:base[mode]));setOut()},120)});
+}
 })();
 """
 
