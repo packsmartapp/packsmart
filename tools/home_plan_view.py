@@ -72,7 +72,7 @@ def form(old):
         '<div class="pv-row"><div class="field"><label for="startDate">Leaving</label>' + start + '</div>'
         '<div class="field"><label for="endDate">Coming back</label>' + end + '</div></div>'
         '<p class="pv-nights" id="pvNights" aria-live="polite"></p>'
-        '<div class="pv-nav"><span></span><button type="button" class="pv-next" data-go="2">Next: who&rsquo;s going &rarr;</button></div>'
+        '<div class="pv-nav"><span class="pv-free">No sign-up. Ready in about a minute.</span><button type="button" class="pv-next" data-go="2">Next: who&rsquo;s going &rarr;</button></div>'
         '</fieldset>'
         '<fieldset class="pv-step" data-step="2"><legend class="pv-sr">Who&rsquo;s going</legend>'
         '<div class="pv-row"><div class="field"><label for="adults">Adults</label>' + adults + '</div>'
@@ -261,11 +261,11 @@ CSS = r"""
 .pv-q{border:1px solid #e3dccf;background:#fff;color:#3b3f48;border-radius:999px;padding:5px 12px;font:600 .8rem 'DM Sans',sans-serif;cursor:pointer}
 .pv-q:hover{border-color:#00C9A7;color:#00806b}
 .pv-nights{margin:-4px 0 14px;font-size:.88rem;color:#00806b;font-weight:600;min-height:1.2em}
-.pv-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.pv-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
 .pv-next{background:#0f0f23;color:#fff;border:0;border-radius:999px;padding:13px 22px;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer}
 .pv-next:hover{background:#23234a}
 .pv-back{background:none;border:0;color:#5f6470;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer;padding:10px 4px}
-.pv-free{font-size:.82rem;color:#6b7080}
+.pv-free{display:inline-flex;align-items:center;gap:7px;background:#e2f8f2;color:#05624f;border:1px solid #b3eadc;font-weight:700;font-size:.86rem;line-height:1.25;padding:7px 13px 7px 8px;border-radius:999px}.pv-free::before{content:"";flex:0 0 18px;height:18px;border-radius:50%;background:#00C9A7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.5L13 6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 .pv-form .submit-btn{margin-top:4px}
 /* the plan */
 #results{scroll-margin-top:64px}

@@ -527,7 +527,7 @@ INCLUDES = [
     ("passport", "Destination briefing", "Visa, money, plugs, time zone, emergency numbers"),
     ("manners", "Local customs", "Tipping, dress codes, common scams"),
     ("landmark", "Things to do", "Well-known sights and quieter places"),
-    ("calendar", "Reminders", "Three days before, the day before, travel day"),
+    ("calendar", "Reminders", "Short emails before you leave, if you want them"),
     ("help", "Safety and health", "Water, vaccinations, travel insurance"),
     ("money", "Budget tips", "Daily costs and ways to save"),
 ]
@@ -549,8 +549,8 @@ def lower(s):
     inc = "".join("<li>%s<b>%s</b><span>%s</span></li>" % (ic(k), t, d) for k, t, d in INCLUDES)
     head = (LOWER + '<span id="how"></span><span id="features"></span>'
             '<p class="hp-eye">Trip plan</p><h2 class="hp-title">Or let us draft your whole trip</h2>'
-            '<p class="hp-lead">Tell us where, when and who is going. You get one plan with all of this, to save, '
-            'print or send on WhatsApp. No sign-up.</p><ul class="hp-inc">%s</ul>' % inc)
+            '<p class="hp-lead">Tell us where, when and who is going. You get one plan with all of this, '
+            'and you can email it to yourself to keep. No sign-up.</p><ul class="hp-inc">%s</ul>' % inc)
     m = re.search(r'(<section class="form-section" id="plan">\s*<div class="container")( style="text-align:center;")?>(.*?)'
                   r'<p class="reveal"[^>]*>Free · No signup · Ready in seconds</p>', s, re.S)
     if not m or "Where are you" not in m.group(3):
@@ -624,7 +624,7 @@ LOWER_CSS = r"""
 .pill-btn{background:#fbf8f3;border-color:#e7dfd2}
 .pill-btn.active,.pill-btn.active:hover{background:#0f0f23;border-color:#0f0f23;color:#fff}
 .hp-inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hp-inc li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;background:#fff;border:1px solid #ece4d8;border-radius:14px;padding:10px 12px}
+.hp-inc li{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:2px;column-gap:12px;align-items:center;background:#fff;border:1px solid #ece4d8;border-radius:14px;padding:10px 12px}
 .hp-inc .hp-ic{grid-row:span 2}
 .hp-inc b{font-size:.95rem;color:#0f0f23;line-height:1.2}
 .hp-inc li>span:last-child{font-size:.84rem;color:#6c757d;line-height:1.35}
@@ -654,6 +654,18 @@ LOWER_CSS = r"""
 .footer{background:#efe8dc;position:relative;z-index:1}
 .footer .footer-col a,.footer .footer-brand p{color:#4a4f5a}.footer .footer-col h4{color:#2b2f38}.footer .footer-bottom span{color:#5f6470}.footer .footer-col a:hover{color:#00a68a}
 #plan>*{min-width:0}
+/* wide screens (owner, 11 Dec 2026: "alignment issues of the 2 boxes"): the heading spans the section, then the list and the form start on one line and end on one line */
+@media (min-width:901px){#plan.form-section{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;row-gap:0;align-items:start}
+#plan>.hp-head{display:contents}
+#plan>.hp-head>span[id]{position:absolute}
+#plan .hp-eye{grid-column:1/-1;grid-row:1}#plan .hp-title{grid-column:1/-1;grid-row:2}#plan .hp-lead{grid-column:1/-1;grid-row:3;max-width:44em;margin-bottom:26px}
+#plan .hp-inc{grid-column:1;grid-row:4;grid-auto-rows:1fr;align-self:stretch}
+#plan>.form-wrapper{grid-column:2;grid-row:4;align-self:stretch;display:flex;flex-direction:column}
+#plan>.form-wrapper>.form-card{flex:1;display:flex;flex-direction:column}
+#plan .form-card>.pv-form{flex:1;display:flex;flex-direction:column}
+#plan .pv-form>.pv-step.on{flex:1;display:flex;flex-direction:column}
+#plan .pv-form>.pv-step.on>.pv-nav{margin-top:auto;padding-top:14px}}
+@media (min-width:1200px){#plan.form-section{grid-template-columns:minmax(0,1fr) minmax(0,600px);column-gap:56px}}
 @media (max-width:900px){#plan.form-section{grid-template-columns:minmax(0,1fr);gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
 @media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-16px;padding-right:16px}.hp-inc::-webkit-scrollbar{display:none}.hp-inc li{flex:0 0 auto;padding:8px 12px 8px 9px;column-gap:8px;grid-template-columns:30px auto}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
 """
