@@ -34,6 +34,8 @@ Park (mg). Facts only from docs/research/nagoya-sources.md (read 2 Dec 2026). Al
 budget email), api/ask.js and api/_offers.js (Packy's budget button prefills Nagoya and the four cards).
 Ad visitors (11 Dec 2026, B176): a paid visit (gclid, utm_medium paid, our src=ads_... or the Google ad's src=gads_...) skips the
 "How it works" pop-up, and an "Email me my budget" button after the example trips opens the email box.
+11 Dec 2026 (B177): an ad visitor without a trip in the address gets a three-tap card above the planner (#quick: who, how
+long, style; each tap sets the planner), and the trip-tips offer after the email names the dated reminders, with a travel month.
 Writes public/japan-budget.html. Run after w85 and before w72:  python3 tools/w86_japan_budget.py
 """
 import json, os, re, sys
@@ -729,6 +731,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .ext td b{display:block;color:var(--dark)}.ext td small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
 .ext a.exv{color:var(--dark);font-weight:800;text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:3px;white-space:nowrap}
 .exn{font-size:.8rem;color:var(--muted)}
+.quick{margin:14px 0 0;padding:16px;background:#fff;border:2px solid #efe7d6;border-radius:20px}.qkk{margin:0;font-size:.8rem;font-weight:800;color:#b45309}.qkt{margin:2px 0 0;font-family:'Fredoka','Nunito',sans-serif;font-weight:700;font-size:2.1rem;line-height:1.1;color:#1e2433}.qkw{margin:4px 0 0;font-weight:700;color:#1e2433}.qks{margin:2px 0 4px;font-size:.85rem;color:#6b7280}.qkg{margin:12px 0 0}.qkl{margin:0 0 6px;font-size:.85rem;font-weight:800;color:#1e2433}.qkc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.qkc[data-qk=sty]{grid-template-columns:repeat(3,minmax(0,1fr))}.qkc button{min-height:48px;padding:6px 4px;border:2px solid #efe7d6;border-radius:12px;background:#fff;font:inherit;font-weight:800;font-size:.86rem;color:#1e2433;cursor:pointer;line-height:1.15}.qkc button small{display:block;font-weight:600;font-size:.7rem;color:#6b7280;margin-top:2px}.qkc button[aria-pressed=true]{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 2px #fde68a}.qkb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:16px 0 0}.qkall{border:0;background:none;font:inherit;font-weight:700;color:#0a8f78;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}.tipsq{margin-top:12px}.tipsq p{margin:0 0 8px;font-size:.9rem;color:var(--dark)}.tipsq label{display:block;font-weight:700;font-size:.85rem;margin:0 0 4px}.tipsq select{font:inherit;min-height:44px;padding:6px 10px;border:2px solid #efe7d6;border-radius:12px;background:#fff;max-width:100%}
 .exmail{margin:16px 0 0;padding:14px 16px;background:#f0faf7;border-left:3px solid var(--primary);border-radius:0 12px 12px 0}.exmail p{margin:0 0 10px}.exbtn{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:11px 18px;cursor:pointer;min-height:44px}.exc{white-space:nowrap}
 .exq details{border-bottom:1px solid var(--line);padding:10px 0}.exq summary{cursor:pointer;font-weight:800;color:var(--dark);font-size:.95rem}
 .exq details p{margin:8px 0 2px;font-size:.92rem}
@@ -784,6 +787,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
   <div class="sheet" id="whosheet" hidden></div><div class="sheet" id="fromsheet" hidden></div>
 </header>
 <main>
+  <section class="quick" id="quick" hidden aria-labelledby="qkt"><p class="qkk">Your Japan trip, in three taps</p><p class="qkt" id="qkt">&nbsp;</p><p class="qkw" id="qkw"></p><p class="qks" id="qks"></p><div class="qkg"><p class="qkl">Who is going?</p><div class="qkc" data-qk="who"></div></div><div class="qkg"><p class="qkl">How long?</p><div class="qkc" data-qk="len"></div></div><div class="qkg"><p class="qkl">Your style</p><div class="qkc" data-qk="sty"></div></div><div class="qkb"><button type="button" class="exbtn" id="qkmail">Email me my budget</button><button type="button" class="qkall" id="qkall">Change any item &rarr;</button></div></section>
   <section class="planner">
     <div class="mhead"><span class="memo" id="memo" aria-hidden="true"></span><h2 id="mtitle"></h2><span class="mcount" id="mcount"></span></div><p class="msub" id="msub"></p>
     <div class="filters"><div class="fchips" id="fchips"></div></div>
@@ -1080,7 +1084,7 @@ var LGL2={narita:'https://klook.tpo.lu/dc2ejBgY',haneda:'https://klook.tpo.lu/jm
   // each section shows its own lines and subtotal (from the line amounts); the summary card adds them up
   function grp(t,x){return x?'<div class="grp">'+t+'</div>'+x:'';}
   var all=G.exp+G.fly+G.stay+G.rail+G.move+G.pre,npn=(all.match(/class="np"/g)||[]).length;
-  var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};window.PS_TOT=TOT;
+  var tlo=sum+lo,thi=sum+hi,tv=y(tlo)+(thi>tlo?'–'+y(thi).replace(/^[¥$₹]/,''):'');TOT={lo:Math.round(tlo),hi:Math.round(thi),ppl:ppl,nights:nights};window.PS_TOT=TOT;if(window.qkR)window.qkR();
   h='<div class="rhead ihead"><span class="rico" aria-hidden="true">'+(window.__ICON||{}).bag+'</span><div><h2>Your trip, itemised</h2><p>Check each price, then book. Booking links are partner links: we may earn a commission, at no cost to you.</p></div></div>'+grp('Things to do',G.exp)+grp('Flights, hotel and food',G.fly+G.stay)+grp('Getting around',G.rail+G.move)+grp('Before you go',G.pre)+'<div class="rsum total" id="total"><p class="printsum">'+esc(summary())+'</p><div><span>👨‍👩‍👧‍👦 Who and how long</span><span>'+ppl+' '+(ppl>1?'people':'person')+' · '+nights+' night'+(nights>1?'s':'')+'</span></div>'+
     '<div><span>🙋 Per person</span><span>'+(thi>tlo?'about '+abt((tlo+thi)/2/Math.max(1,ppl)):y(tlo/Math.max(1,ppl)))+'</span></div>'+(npn?'<div class="soft"><span>Not priced yet</span><span>'+npn+' item'+(npn>1?'s':'')+'</span></div>':'')+
     '<div class="gt"><span>Estimated total</span><span>'+(thi>tlo?'About '+abt((tlo+thi)/2):tv)+'</span></div>'+(thi>tlo?'<p class="tnote">Likely between <b>'+tv+'</b>. Hotel and some other prices change with the season, so check the final price when you book.</p>':'')+(flyDone?'':'<p class="tnote nofly">✈️ <b>Flights are not included yet.</b> <a href="#mtabs" data-tabgo="flight">Pick your city</a> to add them.</p>')+(CUR!=='JPY'?'<p class="tnote">Rates: about ¥'+D.usdJpy+' = US$1, ¥'+D.inrJpy+' = ₹1</p>':'')+'</div>';
@@ -1119,11 +1123,11 @@ emf.addEventListener('submit',function(e){e.preventDefault();var addr=document.g
   if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;track('email','failed');return;}
   try{localStorage.setItem('packyEmail',addr);}catch(x){}SENT=addr;track('email','sent');ev('budget_email',{});
   var TY=[];try{TY=JSON.parse(localStorage.getItem('pkTipsYes')||'[]');}catch(x){}var said=TY.indexOf(addr.toLowerCase())>=0;
-  em.innerHTML='<p class="ok">Sent to <b>'+esc(addr)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p>'+(said?'<p class="ok" style="margin-top:10px">You already get our Japan trip tips at this address ✓</p>':'<p class="ok" id="tipsq" style="margin-top:10px">Would you like a few Japan trip tips before you go? Only for your trip, stop any time.</p><button type="button" class="tips" id="tipsyes">Yes please</button>');
-  if(!said)document.getElementById('tipsyes').addEventListener('click',function(){var t=this;t.disabled=true;post({update:true,tips:true,from:'budget',country:'japan',email:SENT,topics:topics()}).then(function(r){
+  em.innerHTML='<p class="ok">Sent to <b>'+esc(addr)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p>'+(said?'<p class="ok" style="margin-top:10px">You already get our Japan trip tips at this address ✓</p>':'<div class="tipsq" id="tipsq"><p><b>Want reminders for your trip?</b> Pick your travel month and we email you what to sort, and when: cash, IC card and data three weeks before it, your airport Pocket Guide one week before, and three last things as it starts. Plus a few Japan tips over the next week. Only for this trip; stop any time.</p><label for="tipsmo">When do you fly?</label><select id="tipsmo">'+tipMonths()+'</select></div><button type="button" class="tips" id="tipsyes">Yes, remind me</button>');
+  if(!said)document.getElementById('tipsyes').addEventListener('click',function(){var t=this;t.disabled=true;var mo=$('tipsmo'),tm=mo?mo.value:'',nw=new Date(),ny=nw.getFullYear()+'-'+('0'+(nw.getMonth()+1)).slice(-2),tl=tm>ny&&mo?mo.options[mo.selectedIndex].text:'';post({update:true,tips:true,from:'budget',country:'japan',email:SENT,topics:topics(),trip:tm}).then(function(r){if(r&&r.ok)ev('budget_tips_yes',{});
    if(r&&r.ok){try{TY.push(SENT.toLowerCase());localStorage.setItem('pkTipsYes',JSON.stringify(TY.slice(-5)));}catch(x){}}
    if(r&&r.ok){var tq=document.getElementById('tipsq');if(tq)tq.remove();}   // the question is answered: only the reply stays
-   t.outerHTML=r&&r.ok?'<p class="ok" style="margin-top:10px">Done. Your first Japan trip tip arrives tomorrow ✓</p>':'<p class="err">'+esc((r&&r.error)||'Sorry, that did not work. Please try again later.')+'</p>';track('tips',r&&r.ok?'yes':'failed');},function(){t.disabled=false;});});
+   t.outerHTML=r&&r.ok?'<p class="ok" style="margin-top:10px">Done. Your first Japan trip tip arrives tomorrow'+(tl?', and your reminders before '+esc(tl):'')+' ✓</p>':'<p class="err">'+esc((r&&r.error)||'Sorry, that did not work. Please try again later.')+'</p>';track('tips',r&&r.ok?'yes':'failed');},function(){t.disabled=false;});});
  },function(){btn.disabled=false;btn.textContent='Email me';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 // the floating total while the reader fills in the form; hidden once the full total is on screen
 var bar=document.getElementById('bar');  // the tray stays on screen, like the owner's reference
@@ -1517,6 +1521,26 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('introov
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dr]');if(!b)return;var v=Math.max(0,Math.min(MAX.cr,S.cr+(+b.getAttribute('data-dr'))));setS('cr',v);calc();track('drive_days',String(v));});
 $('help').addEventListener('click',function(){track('intro','reopen');introShow(true);});
 if(introOn())introShow(true);
+function tipMonths(){var d=new Date(),o='<option value="">Not sure yet</option>';for(var i=0;i<15;i++){var m=new Date(d.getFullYear(),d.getMonth()+i,1),v=m.getFullYear()+'-'+('0'+(m.getMonth()+1)).slice(-2);o+='<option value="'+v+'">'+m.toLocaleString('en-GB',{month:'long',year:'numeric'})+'</option>';}return o;}
+// ---- the short path for ad visitors (11 Dec 2026, B177): who, how long, style, their total and "Email me my budget" on the first screen.
+// Each tap sets the full planner below, so the total, the booking list and the email are the planner's own.
+(function(){var box=$('quick');if(!box)return;var on=(ATTR&&ATTR.paid)||/[?&]quick=1/.test(location.search);
+ if(!on||/[?&](ad|ch|nt|nk|no|nh|nf|nhr|hs|fs|st)=/.test(location.search))return;
+ var LEN={5:['5 nights','Tokyo, Kyoto',{nt:3,nk:2}],7:['1 week','+ Osaka',{nt:3,nk:2,no:2}],10:['10 nights','Tokyo, Kyoto, Osaka',{nt:4,nk:3,no:3}],13:['2 weeks','+ Hiroshima',{nt:5,nk:4,no:2,nhr:2}]},
+  WL={solo:'1 adult',couple:'2 adults',family:'2 + 2 kids',friends:'4 adults'},SL={budget:'Budget',mid:'Mid-range',comfort:'Comfort'},QK={who:'couple',len:'7',sty:'mid'};
+ function chips(){[].forEach.call(box.querySelectorAll('[data-qk]'),function(c){var g=c.getAttribute('data-qk'),o=g==='who'?Object.keys(WL).map(function(k){return [k,WHO[k][4],WL[k]];}):g==='len'?Object.keys(LEN).map(function(k){return [k,LEN[k][0],LEN[k][1]];}):Object.keys(SL).map(function(k){return [k,SL[k],''];});
+  c.innerHTML=o.map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(String(QK[g])===x[0])+'">'+esc(x[1])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</button>';}).join('');});}
+ function apply(g){if(g==='who')GROUPS().who.set(QK.who);
+  if(g==='len'){CK.forEach(function(k){setS(k,0);});var n=LEN[QK.len][2];Object.keys(n).forEach(function(k){setS(k,n[k]);});arr.value='narita';fire(arr);dep.value=(S.nk||S.no)?'kansai':'narita';dep.dataset.set='1';fire(dep);}
+  if(g==='sty'){var b=document.querySelector('#styles [data-sty="'+QK.sty+'"]');if(b)b.click();}
+  try{sync();}catch(e){}calc();}
+ window.qkR=function(){if(!TOT)return;$('qkt').textContent='About '+sy(TOT.lo,TOT.hi);
+  $('qkw').textContent=WHO[QK.who][4]+' · '+LEN[QK.len][0]+' · '+SL[QK.sty];
+  $('qks').textContent='Hotels, food, trains and more in Japan, from official prices.'+(FLYOK?' Flights included.':' Flights not included yet.');};
+ window.qkInit=function(){box.hidden=false;apply('who');apply('len');apply('sty');chips();ev('budget_quick',{step:'view'});};
+ box.addEventListener('click',function(e){var b=e.target.closest('[data-qk] button');if(!b)return;var g=b.parentNode.getAttribute('data-qk');QK[g]=b.getAttribute('data-v');apply(g);chips();ev('budget_quick',{step:'pick'});track('quick',g);});
+ $('qkmail').addEventListener('click',function(){ev('budget_quick',{step:'email'});var x=$('exmail');if(x)x.click();});
+ $('qkall').addEventListener('click',function(){track('quick','all');document.querySelector('.planner').scrollIntoView({behavior:'smooth',block:'start'});});})();
 (function(){var x=$('exmail');if(!x)return;x.addEventListener('click',function(){track('share','ex_email');closeReview();TAB='book';FIL='';items();setTimeout(function(){$('keep').scrollIntoView({behavior:'smooth',block:'center'});var f=$('emaddr');if(f&&!SENT)f.focus({preventScroll:true});},80);});})();
 $('tshare').addEventListener('click',function(){track('share','tray_email');closeReview();if(TAB!=='book')$('rgo').click();setTimeout(function(){$('keep').scrollIntoView({behavior:'smooth',block:'center'});var f=$('emaddr');if(f&&!SENT)f.focus({preventScroll:true});},80);});
 $('review').addEventListener('click',function(){if(TAB==='review')$('rgo').click();else openReview();});
@@ -1539,7 +1563,7 @@ function curBtns(){$('cur').innerHTML=[['JPY','JPY ¥'],['INR','INR ₹'],['USD'
 $('cur').addEventListener('click',function(e){var b=e.target.closest('[data-cur]');if(!b)return;CUR=b.getAttribute('data-cur');curBtns();track('currency',CUR);styleUI();});
 $('reset').addEventListener('click',function(){track('reset');location.href=location.pathname;});
 var tt=null;document.addEventListener('click',function(e){if(e.target.closest('.step,select')){clearTimeout(tt);tt=setTimeout(function(){track('change');},1500);}});
-applySeason();seasonUI();if(CURS[Q0.cu])CUR=Q0.cu;else{try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')CUR='INR';}catch(x){}}if(CUR==='INR')indiaFirst();curBtns();if(Q0.st&&(STY[Q0.st]||Q0.st==='x'))STYLE=Q0.st==='x'?'':Q0.st;styleBtns();styleUI();if(document.getElementById('from').value)fareUI();calc();track('open',Q0.src||'');
+applySeason();seasonUI();if(CURS[Q0.cu])CUR=Q0.cu;else if(/_in(-|$)/.test(ATTR.src||''))CUR='INR';else{try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')CUR='INR';}catch(x){}}if(CUR==='INR')indiaFirst();curBtns();if(Q0.st&&(STY[Q0.st]||Q0.st==='x'))STYLE=Q0.st==='x'?'':Q0.st;styleBtns();styleUI();if(document.getElementById('from').value)fareUI();calc();track('open',Q0.src||'');if(window.qkInit)window.qkInit();
 })();
 </script>
 </body>

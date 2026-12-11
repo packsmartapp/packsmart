@@ -6,9 +6,12 @@ w175: the Meta pixel on the site's pages, for measuring and retargeting our Face
 What it adds, before </head> of every page in public/*.html and public/blog/*.html (not the Pocket Guides, which must work
 offline, and not share.html), between <!-- ps-meta-pixel:start --> and <!-- ps-meta-pixel:end -->:
   - Meta's standard pixel code with the ID from tools/meta_pixel.json, PageView on every page;
-  - a "Lead" event when a reader sends themselves something by email (a successful POST to /api/email-chat that is not the
-    trip-tips follow-up: Packy's chat, the cat's words, the budget, the checklist, the winter list, the visa check, a guide).
-    Only the kind (budget, checklist, ...) goes with it, never the address or what was written;
+  - "Lead" when a reader says yes to our trip tips (a successful POST to /api/email-chat with update and tips: the
+    "Yes please" or "Yes, remind me" after an email), the real lead, since only that adds them to the list. Only where it came
+    from (budget, words, guide-narita, ...) goes with it;
+  - a custom "EmailSent" when a reader sends themselves something by email (a successful POST that is not that follow-up:
+    Packy's chat, the cat's words, the budget, the checklist, the winter list, the visa check, a guide), a step before the
+    lead. Only the kind (budget, checklist, ...) goes with it. Never the address or what was written, for either;
   - nothing at all for a browser set to a European time zone (Europe/...), where the law asks for consent first.
 And a paragraph in the privacy policy (id="meta-pixel-privacy") after the ad-tag paragraph.
 
@@ -31,7 +34,7 @@ START, END = "<!-- ps-meta-pixel:start -->", "<!-- ps-meta-pixel:end -->"
 BLOCK = START + """<script>(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(/^Europe\\//.test(tz))return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','%s');fbq('track','PageView');
-var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');if(bd.email&&!bd.update){var k=String(bd.kind||'chat').replace(/[^a-z_]/g,'').slice(0,20);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok)fbq('track','Lead',{content_name:k});}).catch(function(){});}}}catch(e){}return p;};})();</script>""" % pid + END
+var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();</script>""" % pid + END
 
 pages = [p for p in sorted(glob.glob(os.path.join(PUB, "*.html")) + glob.glob(os.path.join(PUB, "blog", "*.html")))
          if not p.endswith("-pocket.html") and os.path.basename(p) != "share.html"]
@@ -49,18 +52,22 @@ for p in pages:
 
 PRIV = os.path.join(PUB, "privacy-policy.html")
 pv = open(PRIV, encoding="utf-8").read()
-if 'id="meta-pixel-privacy"' not in pv:
+para = ('<p id="meta-pixel-privacy">Our pages load Meta&rsquo;s pixel, a small script from Meta (Facebook and Instagram), '
+            'except in browsers set to a European time zone. It tells Meta that a browser visited our pages and, when you send '
+            'yourself something from our site by email or say yes to our trip tips, that this happened and what kind of thing it '
+            'was (such as a budget or a checklist), never your email address or what you wrote. We use it to measure our Facebook and Instagram ads and to '
+            'show our ads again to people who visited. Meta&rsquo;s own privacy policy and cookies apply; you can control the ads '
+            'you see in your Facebook or Instagram ad settings.</p>')
+m = re.search(r'<p id="meta-pixel-privacy">.*?</p>', pv, flags=re.S)
+if m:
+    new = pv[:m.start()] + para + pv[m.end():]
+else:
     anchor = '<p id="adtag-privacy">'
     assert pv.count(anchor) == 1
     i = pv.index("</p>", pv.index(anchor)) + 4
-    para = ('\n    <p id="meta-pixel-privacy">Our pages load Meta&rsquo;s pixel, a small script from Meta (Facebook and Instagram), '
-            'except in browsers set to a European time zone. It tells Meta that a browser visited our pages and, when you send '
-            'yourself something from our site by email, that this happened and what kind of thing it was (such as a budget or a '
-            'checklist), never your email address or what you wrote. We use it to measure our Facebook and Instagram ads and to '
-            'show our ads again to people who visited. Meta&rsquo;s own privacy policy and cookies apply; you can control the ads '
-            'you see in your Facebook or Instagram ad settings.</p>')
-    pv = pv[:i] + para + pv[i:]
-    open(PRIV, "w", encoding="utf-8").write(pv); changed += 1
+    new = pv[:i] + "\n    " + para + pv[i:]
+if new != pv:
+    open(PRIV, "w", encoding="utf-8").write(new); changed += 1
 for p in pages:
     assert open(p, encoding="utf-8").read().count(START) == 1, p
 print("w175 done: %d files changed, pixel on %d pages." % (changed, len(pages)))
