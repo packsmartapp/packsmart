@@ -46,5 +46,12 @@ for (const [q, prev, ctx, intake, next, offer, map] of CASES) {
   await ask('Which area is good to stay in Kyoto?', 'How do I get from Narita to Ueno?', ctx, qs);
   if (!/TRAVELLER SO FAR: from the Philippines, family trip of 4|TRAVELLER SO FAR: from the Philippines/.test(prompt)) { bad++; log0('FAIL older questions: traveller so far ' + (/TRAVELLER SO FAR[^\n]*/.exec(prompt) || [''])[0]); }
   CASES.push(1, 2); }
+// Okinawa (11 Dec 2026, owner): a package tour question about Okinawa gets the tours button and the "check whether a
+// tour includes Okinawa" line; a package question about Kyoto does not
+{ const o = await ask('Are there package tours to Okinawa?');
+  if (!/OKINAWA: the traveller is going to Okinawa/.test(prompt) || !(o.offer && /tourradar\.com/.test(o.offer.url))) { bad++; log0('FAIL okinawa tours: ' + JSON.stringify(o.offer)); }
+  await ask('Is there a package tour that covers Kyoto?');
+  if (/OKINAWA: the traveller/.test(prompt)) { bad++; log0('FAIL okinawa line on a Kyoto question'); }
+  CASES.push(4, 5); }
 log0(bad ? bad + ' wrong' : CASES.length + '/' + CASES.length + ' trip questions right');
 process.exit(bad ? 1 : 0);
