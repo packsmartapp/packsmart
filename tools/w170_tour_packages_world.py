@@ -78,13 +78,64 @@ PAGES = [
     # owner, 11 Dec 2026: "add the tours card to Okinawa anyway". The partner has no Okinawa page and its Japan tours
     # visit places like Tokyo and Kyoto, so the card links its Japan page and says so in its own sentence
     ("okinawa-guide", "okinawa", "srp/d-japan", "Japan", "after:Help on the spot", "Okinawa"),
+    # 11 Dec 2026, owner: "add the tours card to more Japan pages". 24 day-trip, route and planning articles (not the
+    # station and airport guides: readers there need exits and trains), each with the partner's closest page, checked
+    # that day (title and its "visiting places like ..." line): Mount Fuji (41 tours; Tokyo and Hakone), Kansai (56;
+    # Kyoto and Osaka), Kyushu (15; Fukuoka and Kumamoto), Takayama (6; Takayama and Tokyo), Matsumoto (19; Tokyo and
+    # Matsumoto), Nagano (6; Tokyo and Nagano), Sapporo (15; Sapporo and Noboribetsu), Hokkaido (17; Sapporo and
+    # Asahikawa), Central Japan (97; Tokyo and Kyoto), Kanto (34; Tokyo and Hakone), Japan (Tokyo and Kyoto). Where the
+    # page's own place is not in the partner's line, the card says to check whether a tour includes it (CHECK below).
+    # The card sits before "Plan the trip" (or "Plan the day" / "Plan the rest of the trip"), else before "Sources".
+    ("mt-fuji-day-trip", "fuji", "v/mountain-mount-fuji", "Mt Fuji", "before:Plan the"),
+    ("hakone-day-trip", "hakone", "v/mountain-mount-fuji", "Mt Fuji", "before:Plan the", "Hakone"),
+    ("nara-day-trip", "nara", "v/region-kansai", "Kansai", "before:Plan the", "Nara"),
+    ("fushimi-inari-arashiyama", "inari", "v/region-kansai", "Kansai", "before:Plan the", "Kyoto"),
+    ("himeji-castle-day-trip", "himeji", "v/region-kansai", "Kansai", "before:Plan the", "Himeji"),
+    ("hiroshima-to-miyajima", "miyajima", "srp/d-japan", "Japan", "before:Sources", "Hiroshima and Miyajima"),
+    ("hiroshima-peace-park", "peacepark", "srp/d-japan", "Japan", "before:Sources", "Hiroshima"),
+    ("osaka-to-hiroshima", "osakahiroshima", "srp/d-japan", "Japan", "before:Sources", "Osaka &rarr; Hiroshima"),
+    ("kumamoto", "kumamoto", "v/islands-kyushu", "Kyushu", "before:Plan the", "Kumamoto"),
+    ("nagasaki-day-trip", "nagasaki", "v/islands-kyushu", "Kyushu", "before:Sources", "Nagasaki"),
+    ("beppu-hells", "beppu", "v/islands-kyushu", "Kyushu", "before:Sources", "Beppu"),
+    ("osaka-to-fukuoka", "osakafukuoka", "v/islands-kyushu", "Kyushu", "before:Sources", "Osaka &rarr; Fukuoka"),
+    ("shirakawa-go", "shirakawago", "d/takayama", "Takayama", "before:Plan the", "Shirakawa-go"),
+    ("matsumoto-castle", "matsumoto", "d/matsumoto", "Matsumoto", "before:Plan the"),
+    ("kamikochi-spring", "kamikochi", "d/matsumoto", "Matsumoto", "before:Plan the", "Kamikochi"),
+    ("tateyama-kurobe-alpine-route", "alpine", "v/region-central-japan", "Central Japan", "before:Plan the", "Alpine Route"),
+    ("jigokudani-snow-monkey-park", "monkeys", "d/nagano", "Nagano", "before:Plan the", "Snow monkeys"),
+    ("otaru-day-trip", "otaru", "v/islands-hokkaido", "Hokkaido", "before:Plan the", "Otaru"),
+    ("sapporo-snow-festival", "snowfes", "d/sapporo", "Sapporo", "before:Plan the", "Snow Festival"),
+    ("kamakura-day-trip", "kamakura", "v/region-kanto", "Tokyo and Kanto", "before:Plan the", "Kamakura"),
+    ("nikko-day-trip", "nikko", "v/region-kanto", "Tokyo and Kanto", "before:Plan the", "Nikko"),
+    ("asakusa-senso-ji", "asakusa", "srp/d-japan", "Japan", "before:Plan the", "Tokyo"),
+    ("japan-etiquette", "etiquette", "srp/d-japan", "Japan", "before:Plan the"),
+    ("japan-onsen-guide", "onsen", "srp/d-japan", "Japan", "before:Plan the", "Onsen"),
 ]
+# the partner's own "visiting places like ..." line for its page, and the place a reader should check for
+LIKE = {"v/mountain-mount-fuji": "Tokyo and Hakone", "v/region-kansai": "Kyoto and Osaka", "srp/d-japan": "Tokyo and Kyoto",
+        "v/islands-kyushu": "Fukuoka and Kumamoto", "d/takayama": "Takayama and Tokyo", "d/matsumoto": "Tokyo and Matsumoto",
+        "d/nagano": "Tokyo and Nagano", "d/sapporo": "Sapporo and Noboribetsu", "v/islands-hokkaido": "Sapporo and Asahikawa",
+        "v/region-central-japan": "Tokyo and Kyoto", "v/region-kanto": "Tokyo and Hakone"}
+CHECK = {"nara": "Nara", "himeji": "Himeji", "miyajima": "Hiroshima and Miyajima", "peacepark": "Hiroshima",
+         "osakahiroshima": "Hiroshima", "nagasaki": "Nagasaki", "beppu": "Beppu", "shirakawago": "Shirakawa-go",
+         "kamikochi": "Kamikochi", "alpine": "the Alpine Route", "monkeys": "the Snow Monkey Park", "otaru": "Otaru",
+         "kamakura": "Kamakura", "nikko": "Nikko", "onsen": "a night at an onsen town"}
+NAMED = {"hakone", "inari", "kumamoto", "osakafukuoka", "asakusa", "matsumoto"}   # the partner's line names the place
 # a card's own sentence where the default would promise more than the partner's page shows
 SENTENCE = {
+    "snowfes": "Compare guided multi-day Sapporo tours: a set route you book once. They visit places like Sapporo and "
+               "Noboribetsu, so check that a tour's dates fall in the festival week.",
     # in the partner's own words: its Japan page lists tours "visiting places like Tokyo and Kyoto" (checked 11 Dec 2026)
     "okinawa": "Compare guided multi-day Japan tours: a set route you book once. They visit places like Tokyo and Kyoto, "
                "so check whether a tour includes Okinawa.",
 }
+for _slug, _tag, _path, _c, _k, *_ in PAGES:
+    if _tag in CHECK:
+        SENTENCE[_tag] = ("Compare guided multi-day %s tours: a set route you book once. They visit places like %s, so check "
+                          "whether a tour includes %s." % (_c, LIKE[_path], CHECK[_tag]))
+    elif _tag in NAMED:
+        SENTENCE[_tag] = ("Compare guided multi-day %s tours: a set route you book once. They visit places like %s. "
+                          "Check what each tour includes." % (_c, LIKE[_path]))
 H2 = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S)
 
 
@@ -120,6 +171,12 @@ def anchor_pos(s, kind, rel):
         if hits:
             return heads[hits[0]][0]
         sys.exit("w170: %s: no budget heading, nothing written" % rel)
+    elif kind.startswith("before:"):
+        start = kind.split(":", 1)[1]
+        hits = [i for i, (_, t) in enumerate(heads) if t.startswith(start)]
+        if len(hits) != 1:
+            sys.exit("w170: %s: heading %r found %d times, nothing written" % (rel, start, len(hits)))
+        return heads[hits[0]][0]
     else:
         start = kind.split(":", 1)[1]
         hits = [i for i, (_, t) in enumerate(heads) if t.startswith(start)]
