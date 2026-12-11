@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0C4Z7VVGPE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-0C4Z7VVGPE");
+</script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="/favicon-v2.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png">
+<meta name="robots" content="max-image-preview:large">
+    <title>Travel Quiz: A Quick One Before You Fly | PackSmart</title>
+    <meta name="description" content="A quick travel quiz from Packy, with the answer in the official source&#x27;s own words.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://www.packsmartapp.com/travel-quiz">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Travel Quiz: A Quick One Before You Fly | PackSmart">
+    <meta property="og:description" content="A quick travel quiz from Packy, with the answer in the official source&#x27;s own words.">
+    <meta property="og:url" content="https://www.packsmartapp.com/travel-quiz">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PackSmart">
+    <meta property="og:image" content="https://www.packsmartapp.com/og-default.png">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Travel Quiz: A Quick One Before You Fly | PackSmart">
+    <meta name="twitter:description" content="A quick travel quiz from Packy, with the answer in the official source&#x27;s own words.">
+    <meta name="twitter:image" content="https://www.packsmartapp.com/og-default.png">
+    <!-- Pinterest -->
+    <meta name="pinterest-rich-pin" content="true">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --action: #00C9A7;
+            --action-hover: #00B396;
+            --accent: #E94560;
+            --bg: #FDF0F2;
+            --bg-card: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --border: #E9ECEF;
+            --teal-tint: #F0FAF7;
+            --rose-tint: #FDF0F2;
+            --text: #212529;
+            --text-secondary: #6C757D;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-display: 'Instrument Serif', serif;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.05);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.07);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.8; }
+
+        /* NAV */
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 3rem; height: 72px; display: flex; align-items: center; justify-content: space-between; background: transparent; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .nav.scrolled { background: rgba(253,240,242,0.88); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid #eee; }
+        .nav-brand { font-weight: 800; font-size: 1.2rem; color: #333; text-decoration: none; letter-spacing: -0.3px; }
+        .nav-brand em { font-style: normal; color: #00C9A7; }
+        .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+        .nav-links a { font-size: 0.875rem; font-weight: 500; color: #6C757D; text-decoration: none; transition: color 0.2s; position: relative; }
+        .nav-links a:hover { color: #00C9A7; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1.5px; background: #00C9A7; transform: scaleX(0); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-cta-btn { font-size: 0.85rem !important; font-weight: 600 !important; color: #fff !important; background: #00C9A7; padding: 9px 22px; border-radius: 50px; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important; }
+        .nav-cta-btn::after { display: none !important; }
+        .nav-cta-btn:hover { background: #00b396 !important; transform: translateY(-1px); }
+
+        /* HERO */
+        .about-hero { padding: 8rem 2rem 4rem; text-align: center; max-width: 800px; margin: 0 auto; }
+        .about-hero .tag { display: inline-block; background: var(--teal-tint); color: var(--action); font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+        .about-hero h1 { font-family: var(--font-display); font-size: 3rem; line-height: 1.15; margin-bottom: 1rem; }
+        .about-hero h1 em { color: var(--action); }
+        .about-hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+        /* SECTIONS */
+        .section { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; }
+        .section h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 1rem; }
+        .section h2 em { color: var(--action); font-style: italic; }
+        .section p { font-size: 1.02rem; color: var(--text-secondary); margin-bottom: 1.2rem; }
+
+        /* FEATURES GRID */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .feature-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .feature-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+        .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.6; }
+
+        /* STATS */
+        .stats-row { display: flex; justify-content: center; gap: 3rem; margin: 2.5rem 0; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat .number { font-family: var(--font-display); font-size: 2.5rem; color: var(--action); display: block; }
+        .stat .label { font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
+
+        /* CTA */
+        .cta-section { background: linear-gradient(135deg, var(--action), var(--action-hover)); border-radius: 18px; padding: 3rem 2rem; text-align: center; max-width: 700px; margin: 2rem auto 3rem; color: #fff; }
+        .cta-section h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
+        .cta-section p { opacity: 0.95; margin-bottom: 1.2rem; }
+        .cta-section a { display: inline-block; background: #fff; color: var(--action); font-weight: 700; padding: 0.8rem 2rem; border-radius: 10px; text-decoration: none; transition: transform 0.2s; }
+        .cta-section a:hover { transform: scale(1.05); }
+
+        /* FOOTER */
+        .footer { padding: 60px 2rem 40px; background: rgba(248,249,250,0.75); border-top: 1px solid #eee; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+        .footer-logo { font-weight: 800; font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .footer-logo em { color: var(--action); font-style: normal; }
+
+        .footer-col h4 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #666; margin-bottom: 1.2rem; }
+        .footer-col a { display: block; font-size: 0.88rem; color: #999; text-decoration: none; margin-bottom: 0.7rem; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--action); }
+        .footer-brand-col p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+        .footer-bottom { max-width: 1100px; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .footer-bottom span { font-size: 0.8rem; color: #999; }
+
+        /* MOBILE */
+        .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; width: 32px; height: 32px; position: relative; }
+        .mobile-menu-btn span { position: absolute; left: 4px; width: 24px; height: 1.5px; background: #333; border-radius: 2px; transition: 0.3s; }
+        .mobile-menu-btn span:nth-child(1) { top: 10px; }
+        .mobile-menu-btn span:nth-child(2) { top: 16px; }
+        .mobile-menu-btn span:nth-child(3) { top: 22px; }
+        @media (max-width: 768px) {
+            .nav { padding: 0 1.5rem; }
+            .nav-links { display: none; }
+            .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); padding: 2rem; gap: 1.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+            .mobile-menu-btn { display: block; }
+            .about-hero h1 { font-size: 2.2rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .stats-row { gap: 1.5rem; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
+<style id="ps-menu-css">
+.nav-dd{position:relative;display:inline-flex;align-items:center}
+.nav-dd-c{font-size:.7em;margin-left:2px;display:inline-block;transition:transform .15s}
+.nav-dd:hover .nav-dd-c,.nav-dd:focus-within .nav-dd-c{transform:rotate(180deg)}
+.nav-dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:14px;z-index:1000}
+.nav-dd-menu:before{content:"";position:absolute;inset:14px 0 0;background:#fff;border:1px solid #BFEDE3;border-radius:14px;box-shadow:0 14px 34px rgba(15,15,35,.14);z-index:-1}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex;flex-direction:column;min-width:200px;padding:22px 10px 10px}
+.nav-links .nav-dd-menu a{color:#0f0f23!important;font-weight:600;padding:8px 10px;border-radius:10px;white-space:nowrap}
+.nav-links .nav-dd-menu a:hover{background:#E6FAF5;color:#0a8f78!important}
+.nav-links .nav-dd-menu a::after{display:none}
+.nav-links .nav-dd-menu a.nav-dd-all{color:#0a8f78!important;font-weight:800;border-top:1px solid #E6EEF0;border-radius:0 0 10px 10px;margin-top:4px}
+/* the open phone menu is a white panel: dark links even before the page scrolls (white-on-white bug before 25 Nov) */
+.nav-links.open a:not(.nav-cta-btn){color:#333!important}
+.nav-links.open .nav-dd-menu a.nav-dd-all{color:#0a8f78!important}
+.nav-links.open .nav-dd{flex-direction:column;align-items:center}
+.nav-links.open .nav-dd-c{display:none}
+.nav-links.open .nav-dd-menu{display:flex;flex-direction:column;align-items:center;position:static;transform:none;padding:6px 0 0;min-width:0;gap:2px}
+.nav-links.open .nav-dd-menu:before{display:none}
+.nav-links.open .nav-dd-menu a{padding:6px 0;font-weight:500}
+.nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
+</style>
+<style id="ps-kofi-css">.ps-kofi{max-width:760px;margin:0 auto 28px;padding:0 16px;text-align:center;font-size:.92rem;line-height:1.5;color:#6C757D}.ps-kofi a{color:#0a8f78;font-weight:700;text-decoration:underline;text-underline-offset:2px}</style>
+<style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}@media(max-width:600px){.footer-inner>.footer-brand-col{grid-column:1/-1}.footer-brand-col .ps-social .ps-social-l{flex-basis:100%}}</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="quiz-css">
+.qz{max-width:620px;margin:0 auto;padding:7.5rem 1rem 3rem;font-family:'DM Sans',sans-serif;color:#2b3242}
+.qz-k{display:flex;align-items:center;gap:10px;margin:0 0 12px}.qz-k img{width:44px;height:44px;border-radius:12px}
+.qz-k b{display:block;color:#0f0f23}.qz-k small{color:#5a6378}
+.qz-card{background:#fff;border:2px solid #1e2433;border-radius:22px;padding:22px 18px;box-shadow:0 4px 0 #1e2433}
+.qz h1{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.25;color:#0f0f23;margin:0 0 16px}
+.qz-a{display:block;width:100%;text-align:left;font:inherit;font-size:1.05rem;font-weight:700;color:#0f0f23;background:#f4faf8;
+ border:2px solid #d9e2e8;border-radius:16px;padding:14px 16px;margin:0 0 10px;cursor:pointer}
+.qz-a:hover,.qz-a:focus-visible{border-color:#00C9A7}
+.qz-a.ok{background:#e6faf5;border-color:#00C9A7}.qz-a.no{background:#fff1f4;border-color:#E94560}
+.qz-a .m{float:right;font-weight:700}.qz-a[disabled]{cursor:default;opacity:1}
+.qz-x{display:none;margin:14px 0 0;padding:14px 16px;border-radius:14px;background:#fff8e6;border:2px solid #facc15;line-height:1.6}
+.qz-x.on{display:block}.qz-x .v{font-weight:700;font-size:1.1rem;color:#0f0f23;margin:0 0 4px}
+.qz-x .s{font-size:.82rem;color:#5a6378;margin:8px 0 0}
+.qz-n{margin:22px 0 0}.qz-n h2{font-size:1.05rem;color:#0f0f23;margin:0 0 10px}
+.qz-n a{display:block;text-decoration:none;font-weight:700;color:#0f0f23;background:#fff;border:2px solid #e3e8ec;border-radius:14px;
+ padding:13px 16px;margin:0 0 8px}.qz-n a:hover,.qz-n a:focus-visible{border-color:#00C9A7}
+.qz-n a.p{background:#E94560;border-color:#E94560;color:#fff;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <a href="/" class="nav-brand">Pack<em>Smart</em></a>
+    <div class="nav-links" id="navLinks">
+        <!-- ps-menu -->
+        <a href="/japan" class="nav-jp"><span aria-hidden="true">🇯🇵</span> Japan</a>
+        <div class="nav-dd"><a href="/blog" class="nav-dd-top">Destinations <span class="nav-dd-c" aria-hidden="true">▾</span></a><div class="nav-dd-menu" aria-label="Featured destinations"><a href="/blog/germany-travel-packing-guide"><span aria-hidden="true">🇩🇪</span> Germany</a><a href="/blog/france-travel-packing-guide"><span aria-hidden="true">🇫🇷</span> France</a><a href="/blog" class="nav-dd-all">All destinations &rarr;</a></div></div>
+        <a href="/travel-essentials#packing">Packing Lists</a>
+        <a href="/travel-essentials">Travel Essentials</a>
+        <a href="/#plan" class="nav-cta-btn">Plan My Trip</a>
+        <!-- /ps-menu -->
+    </div>
+    <button class="mobile-menu-btn" id="menuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<main class="qz">
+<div class="qz-k"><img src="/images/email/packy-112.png" alt="" width="44" height="44"><div><b>Packy&rsquo;s travel quiz</b><small>your travel buddy at PackSmart</small></div></div>
+<div class="qz-card"><h1 id="qzq"></h1><div id="qza"></div><div class="qz-x" id="qzx" aria-live="polite"><p class="v" id="qzv"></p><p id="qzt"></p><p class="s" id="qzs"></p></div></div>
+<section class="qz-n"><h2>Keep going</h2>
+<a id="qzm" href="#"></a>
+<a href="/blog/winter-travel-packing-list?src=quiz">Build your winter packing list</a>
+<a class="p" href="/?src=quiz#plan">&#9992;&#65039; Plan another trip</a></section>
+</main>
+<script>
+(function(){var Q={"powerbank": {"q": "Where does your power bank go when you fly?", "a": [["a", "In my carry-on", true, "Right. The FAA&rsquo;s rule: &ldquo;Spare (uninstalled) lithium ion and lithium metal batteries, including power banks and cell phone battery charging cases, must be carried in carry-on baggage only.&rdquo; If your cabin bag gets checked at the gate, take the power bank out and keep it with you."], ["b", "In my checked bag", false, "That&rsquo;s the one place it can&rsquo;t go."], ["c", "Either is fine", false, "Not for power banks."]], "s": "Source: FAA (US Federal Aviation Administration), PackSafe page on lithium batteries, checked 11 December 2026. Many airlines set stricter limits on how many you can carry, so check yours.", "m": ["/blog/international-travel-checklist", "Open the full trip checklist"], "l": "Not quite. The right answer: "}},P=new URLSearchParams(location.search),k=Q[P.get('q')]?P.get('q'):"powerbank",q=Q[k],src=(P.get('src')||'site').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
+function $(i){return document.getElementById(i);}
+$('qzq').innerHTML=q.q;$('qzm').innerHTML=q.m[1];$('qzm').href=q.m[0]+'?src=quiz';
+var box=$('qza');q.a.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='qz-a';b.setAttribute('data-a',a[0]);b.innerHTML=a[1];box.appendChild(b);});
+function pick(key,fromEmail){var hit=null;[].forEach.call(box.children,function(b){var a=q.a.filter(function(x){return x[0]===b.getAttribute('data-a');})[0];b.disabled=true;
+  if(a[2]){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="m">&#10003;</span>');}
+  if(a[0]===key){hit=a;if(!a[2]){b.classList.add('no');b.insertAdjacentHTML('beforeend','<span class="m">&#10007;</span>');}}});
+ if(!hit)return;var right=q.a.filter(function(x){return x[2];})[0];
+ $('qzv').innerHTML=hit[2]?'You got it! &#127881;':q.l+right[1].charAt(0).toLowerCase()+right[1].slice(1)+'.';
+ $('qzt').innerHTML=hit[2]?hit[3]:hit[3]+' '+right[3].replace(/^Right\. /,'');$('qzs').innerHTML=q.s;$('qzx').classList.add('on');
+ try{if(typeof gtag==='function')gtag('event','quiz_answer',{q:k,a:key,right:hit[2]?'yes':'no',src:src,from:fromEmail?'email':'page'});}catch(e){}}
+box.addEventListener('click',function(e){var b=e.target.closest('.qz-a');if(b&&!b.disabled)pick(b.getAttribute('data-a'),false);});
+var a=P.get('a');if(a&&q.a.some(function(x){return x[0]===a;}))pick(a,true);})();
+</script>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand-col">
+            <div class="footer-logo">Pack<em>Smart</em></div>
+            <p>Effortless travel preparation. Get personalized packing lists, visa info, and local tips for any destination in the world.</p><!-- ps-social --><div class="ps-social"><span class="ps-social-l">Follow PackSmart</span><a href="https://www.instagram.com/packsmart_app/" target="_blank" rel="me noopener" aria-label="PackSmart on Instagram" data-social="instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/packsmartapp" target="_blank" rel="me noopener" aria-label="PackSmart on Facebook" data-social="facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 10h8"/></svg></a><a href="https://x.com/packsmartapp" target="_blank" rel="me noopener" aria-label="PackSmart on X" data-social="x"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20"/></svg></a><a href="https://www.youtube.com/@packsmartapp" target="_blank" rel="me noopener" aria-label="PackSmart on YouTube" data-social="youtube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.pinterest.com/packsmartapp/" target="_blank" rel="me noopener" aria-label="PackSmart on Pinterest" data-social="pinterest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M10.5 20l2-8.5M10 12.2c-.7-2.6 1-5 3.4-5 2.2 0 3.6 1.6 3.4 3.8-.2 2.5-1.8 4.2-3.6 4.2-1 0-1.6-.6-1.6-.6"/></svg></a><script>(function(){var r=document.currentScript.parentNode;r.addEventListener("click",function(e){var a=e.target.closest("a[data-social]");if(a&&typeof gtag==="function"){gtag("event","social_click",{network:a.getAttribute("data-social"),page:location.pathname});}});})();</script></div><!-- /ps-social -->
+        </div>
+        <div class="footer-col">
+            <h4>Product</h4>
+            <a href="/#how">How It Works</a>
+            <a href="/#features">Features</a>
+            <a href="/#plan">Plan a Trip</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="/about">About</a>
+            <a href="flights.html">Flights & Hotels</a>
+        <a href="/blog">Destinations</a><a href="/travel-essentials">Travel Essentials</a>
+        <a href="/contact">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 PackSmart. All rights reserved.</span>
+        <span>Made for travelers.</span>
+    </div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Scroll event for nav background
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('nav');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
+</body>
+</html>

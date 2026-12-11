@@ -177,7 +177,7 @@ def privacy_reminders():
     a = "whether children travel) to MailerLite"
     if t.count(a) != 1:
         die("privacy policy: the MailerLite sentence changed")
-    t = t.replace(a, 'whether children travel; <span id="plan-reminders-privacy"></span>from the trip planner, when you say yes to reminders for your trip, the place and dates you entered, so the reminders arrive before you leave) to MailerLite')
+    t = t.replace(a, 'whether children travel; <span id="plan-reminders-privacy"></span>from the trip planner, when you say yes to reminders for your trip, the place and dates you entered and which of our guides fits that place, so the reminders arrive before you leave) to MailerLite')
     open(p, "w").write(t)
 
 
@@ -218,6 +218,15 @@ def apply(s, write_scene, dests):
     # 4. the plan view: style and script, just before the two old scripts
     js = (JS.replace("__ICONS__", json.dumps(icons)).replace("__DESTS__", json.dumps(dests, ensure_ascii=False)))
     open(os.path.join(PUB, "home-plan.js"), "w").write(js)
+    # 4b. the same places for the server: the reminder emails link our guide for the reader's place (api/_plan_dests.js)
+    api = ("// Built by tools/home_plan_view.py (w180) from the home page's places. Do not edit by hand.\n"
+           "// [keywords, label, path]: the plan header's guide, also linked in the trip reminder emails.\n"
+           "export const DESTS = " + json.dumps([[d[0], d[2], d[3]] for d in dests], ensure_ascii=False) + ";\n\n"
+           "export function findDest(t) {\n  t = String(t || '').toLowerCase();\n"
+           "  for (const d of DESTS) for (const k of d[0]) {\n"
+           "    if (new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '([^a-z]|$)').test(t)) return { label: d[1], path: d[2] };\n"
+           "  }\n  return null;\n}\n")
+    open(os.path.join(ROOT, "api", "_plan_dests.js"), "w").write(api)
     v = hashlib.sha1(js.encode()).hexdigest()[:10]
     block = (PV_START + "<style id=\"pv-css\">" + CSS + "</style>"
              '<script src="/home-plan.js?v=%s" defer></script>' % v + PV_END)

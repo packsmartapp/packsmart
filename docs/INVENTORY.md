@@ -38,6 +38,8 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_japan_words.js`
 - `api/_offers.js`
 - `api/_packy_png.js`
+- `api/_plan_dests.js`
+- `api/_plan_mail.js`
 - `api/_plan_sig.js`
 - `api/_reply.js`
 - `api/_sakura_mail.js`
@@ -244,6 +246,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w178_404_page.py` | w178: build public/404.html, our "page not found" page, with the site's own top menu and footer (11 Dec 2026, B184). |
 | `w179_placement_script.py` | w179: the GA4 placement script on every article with partner blocks (11 Dec 2026, B185, owner: "add the script"). |
 | `w180_home_map.py` | w180: the home page's world map (11 Dec 2026, owner: "an interactive world map, with nodes for the locations we cover |
+| `w181_travel_quiz.py` | w181: /travel-quiz, the answer page for the one-question quiz in the trip planner's reminder emails (B186, 11 Dec 2026, |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
@@ -267,6 +270,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `inbound_eval.mjs` | data file read by the scripts above |
 | `meta_pixel.json` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
+| `plan_reminders.mjs` | data file read by the scripts above |
 | `pocket_guides.json` | data file read by the scripts above |
 | `recheck_dates.json` | data file read by the scripts above |
 | `sakura_2027.json` | data file read by the scripts above |
@@ -278,7 +282,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (19):** `404.html`, `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`
+**Top-level pages (20):** `404.html`, `about.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `travel-essentials.html`, `travel-quiz.html`
 
 **Pocket Guides (17):** `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.

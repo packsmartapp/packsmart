@@ -19843,6 +19843,16 @@ export default [
 "u": []
 },
 {
+"t": "travel quiz > Travel quiz: sources (the trip reminder emails' quiz, /travel-quiz)",
+"x": "Facts for the one-question quizzes in the trip planner's reminder emails (B186). General flying rules only, never one\ncountry's entry rules. Each answer is quoted from the official page; airlines may set stricter rules, so the page says\nso. Named in plain text, never linked (D59).",
+"u": []
+},
+{
+"t": "travel quiz > Travel quiz: sources (the trip reminder emails' quiz, /travel-quiz) > 1. Power banks (question `powerbank`)",
+"x": "Source: FAA (US Federal Aviation Administration), PackSafe page \"Lithium Batteries\", read 11 December 2026.\n- \"Spare (uninstalled) lithium ion and lithium metal batteries, including power banks and cell phone battery charging\n  cases, must be carried in carry-on baggage only.\"\n- \"When a carry-on bag is checked at the gate or at planeside, all spare lithium batteries and power banks must be\n  removed from the bag and kept with the passenger in the aircraft cabin.\"\n- \"Many airlines, both domestic and international, may have stricter quantity and Wh limits to include how many power\n  banks/portable chargers each passenger is allowed to travel with, regardless of Wh capacity.\"\n\nUsed for: the 5-days-before reminder's quiz; the 1-day reminder's power bank line.",
+"u": []
+},
+{
 "t": "ueno > Ueno Station: sources and facts (research for the Ueno guide, B42) > What to see around Ueno: the main sights, in short (from the sections below)",
 "x": "- Things to do and places to visit around Ueno, as covered in these notes: Ueno Park, \"known for cherry blossoms and\n  Shinobazu Pond\", about 1,200 cherry trees and lotus on the pond in late July, 2 minutes' walk from JR Ueno; open 5:00\n  to 23:00. (Sources: Tokyo Metropolitan Park Association and Tokyo Metropolitan Government, Bureau of Construction,\n  as below)",
 "u": []

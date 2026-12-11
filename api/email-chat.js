@@ -23,6 +23,8 @@ import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
 import { ROWS as SK_ROWS, MEANS as SK_MEANS, PLAN as SK_PLAN, FORECAST as SK_FORECAST, CHECKED as SK_CHECKED, onDates as skDates } from './_sakura_mail.js';
 import { tripOf as planTrip, planOk } from './_plan_sig.js';
+import { findDest as planDest } from './_plan_dests.js';
+import { welcomeEmail as planWelcome, SITE as PM_SITE } from './_plan_mail.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -1006,13 +1008,18 @@ async function sendPlan(req, res, b, email, origin) {
 // "Want reminders for this trip? Yes please" after the plan email (11 Dec 2026, owner, D58: only this separate yes adds
 // anyone to a list). The place and dates come from the signed plan, never from the request alone. The reader joins
 // MailerLite's "Trip planner · reminders" group with plan_dest, trip_start and trip_end (their own fields, so a Japan
-// trip-tips reader's destination is not overwritten); the group's automation times the reminders from trip_start.
+// trip-tips reader's destination is not overwritten), plus plan_guide and plan_guide_name (our guide for the place,
+// from api/_plan_dests.js, else the guides page); five automations time the reminders from trip_start (14, 7, 5, 3
+// and 1 days before; api/_plan_mail.js). The reader also gets "You're set" at once from us (B186, owner: "reduce the
+// gaps"), with the dates of the reminders still ahead and, under a week before the trip, the must-dos.
 const PLAN_GROUP = '206569226918429727';
 async function planTips(req, res, b, email) {
   const plan = String(b.plan || ''), trip = planTrip({ destination: b.trip && b.trip.d, startDate: b.trip && b.trip.s, endDate: b.trip && b.trip.e, adults: b.trip && b.trip.a, kids: b.trip && b.trip.k, travelMode: b.trip && b.trip.m });
   if (b.tips !== true || !trip.d || !planOk(trip, plan, b.sig)) return res.status(400).json({ ok: false, error: 'Sorry, that did not work. Please make the plan again.' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (limited('tips:' + ip, TIPS_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many requests for now. Please try again later.' });
+  const g0 = planDest(trip.d);
+  const guide = g0 ? { url: PM_SITE + g0.path + '?src=plan_remind', name: g0.label } : { url: PM_SITE + '/blog?src=plan_remind', name: 'Our travel guides' };
   let ml = 'off';
   const key = process.env.MAILERLITE_API_KEY;
   if (key) {
@@ -1021,22 +1028,29 @@ async function planTips(req, res, b, email) {
       let old = {};
       const g = await fetch(ML + '/subscribers/' + encodeURIComponent(email), { headers: H });
       if (g.ok) old = ((await g.json()).data || {}).fields || {};
-      const fields = { plan_dest: trip.d, trip_start: trip.s || null, trip_end: trip.e || null, door: old.door || 'plan' };
+      const fields = { plan_dest: trip.d, trip_start: trip.s || null, trip_end: trip.e || null, plan_guide: guide.url, plan_guide_name: guide.name, door: old.door || 'plan' };
       const r = await fetch(ML + '/subscribers', { method: 'POST', headers: H, body: JSON.stringify({ email, fields, groups: [PLAN_GROUP], resubscribe: true }) });
       ml = r.ok ? 'added' : 'failed ' + r.status;
     } catch (e) { ml = 'failed'; }
   }
-  let noted = false;
+  let noted = false, welcomed = false;
   if (process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
+    if (ml === 'added') {
+      try {
+        const w = planWelcome(trip, guide, new Date().toISOString().slice(0, 10), 'mailto:hello@packsmartapp.com?subject=' + encodeURIComponent('Stop my trip reminders'));
+        await SMTP().sendMail({ from: '"Packy from PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'plan', d: trip.d }), to: email, subject: w.subject, html: w.html, text: w.text });
+        welcomed = true;
+      } catch (e) { /* logged below */ }
+    }
     try {
       await SMTP().sendMail({ from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
         subject: '[Packy signup] TRIP REMINDERS: YES | ' + trip.d + (trip.s ? ' | leaves ' + trip.s : '') + ' | from the trip planner',
         text: 'Email: ' + email + '\nTrip reminders (marketing consent): YES (tapped "Yes please" after the trip plan was emailed)\nTrip: ' + trip.d + '\nDates: ' + (trip.s || '?') + ' to ' + (trip.e || '?') +
-          '\nMailerLite: ' + ml + '\nTime (UTC): ' + new Date().toISOString() + (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
+          '\nMailerLite: ' + ml + '\nYou\'re set email: ' + (welcomed ? 'sent' : 'not sent') + '\nGuide: ' + guide.name + '\nTime (UTC): ' + new Date().toISOString() + (ml === 'added' ? '' : '\n\nNot in MailerLite yet: add this subscriber by hand or ask Claude to import it.') });
       noted = true;
     } catch (e) { /* logged below */ }
   }
-  console.log(JSON.stringify({ ev: 'email_tips', door: 'plan', ml, noted }));
+  console.log(JSON.stringify({ ev: 'email_tips', door: 'plan', ml, noted, welcomed }));
   if (ml === 'added' || noted) return res.status(200).json({ ok: true });
   return res.status(502).json({ ok: false, error: 'Sorry, that did not work. Please try again.' });
 }
