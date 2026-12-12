@@ -55,12 +55,12 @@ def _hand(x, y, s, skin, pose="palm", rot=0):
     return g + '</g>'
 
 
-def bust(hx, hy, s, skin, shirt, hair, hairdo="short", tilt=0, phone=None, hand=None, glasses=False, eyes="open", flash=0):
+def bust(hx, hy, s, skin, shirt, hair, hairdo="short", tilt=0, phone=None, hand=None, glasses=False, eyes="open", flash=0, look=1):
     """A close-up selfie figure (owner, 12 Dec 2026: "faces closer pls - a little more realistic"): head and shoulders,
     head centre (hx, hy), a simple drawn face (eyes, brows, a smile, rosy cheeks; a cartoon, nobody real). phone: (x, y)
     where the selfie taker holds the phone up at arm's length, its back to us with the camera lens and a flash now and
-    then (owner: "they are not taking selfies with their phone"); a soft closed smile (owner: the open mouth looked
-    like "zombies"). hand: (x, y, pose,
+    then (owner: "they are not taking selfies with their phone"); open eyes with whites looking up at the phone and a
+    big happy smile with teeth (owner, twice: the earlier faces looked "like zombies"). hand: (x, y, pose,
     rot) for a raised hand ("palm" holding up the tower, "peace")."""
     def P(v): return v * s
     dk = _shade(skin, .84)
@@ -100,7 +100,7 @@ def bust(hx, hy, s, skin, shirt, hair, hairdo="short", tilt=0, phone=None, hand=
     # the head, tilted
     g += '<g transform="rotate(%s %.1f %.1f)">' % (tilt, hx, hy + P(30))
     for side in (-1, 1):
-        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (hx + side * P(26), hy + P(3), P(5), P(7.5), dk)
+        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (hx + side * P(26), hy + P(3), P(5), P(7.5), _shade(skin, .93))
     g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
           % (hx - P(27), hy - P(4), hx - P(28), hy - P(44), hx + P(28), hy - P(44), hx + P(27), hy - P(4),
              hx + P(26), hy + P(24), hx + P(12), hy + P(33), hx, hy + P(33), skin))
@@ -115,22 +115,31 @@ def bust(hx, hy, s, skin, shirt, hair, hairdo="short", tilt=0, phone=None, hand=
               '<path d="M%.1f %.1f l%.1f %.1f" stroke="#fff" stroke-opacity=".45" stroke-width="%.1f" stroke-linecap="round"/>'
               % (hx - P(20), hy - P(4), P(15), P(10), P(4), hx + P(5), hy - P(4), P(15), P(10), P(4),
                  hx - P(5), hy - P(1), hx + P(5), hy - P(1), P(2), hx - P(17), hy - P(1), P(4), P(-1.5), P(1.4)))
-    elif eyes == "happy":
+    elif eyes == "happy":  # closed, smiling eyes
         for side in (-1, 1):
             g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f 0" stroke="#2a1d17" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-                  % (hx + side * P(10) - P(4), hy + P(2), P(4), P(-5), P(8), P(2.2)))
-    else:
+                  % (hx + side * P(10) - P(4.5), hy + P(2.5), P(4.5), P(-5.5), P(9), P(2.4)))
+    else:  # open eyes with whites, looking up at the phone (look: -1 to our left, 1 to our right)
         for side in (-1, 1):
-            g += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#2a1d17"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>'
-                  % (hx + side * P(10), hy + P(1), P(2.4), P(3), hx + side * P(10) + P(.8), hy, P(.9)))
+            ex = hx + side * P(10)
+            g += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff"/>'
+                  '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#3b2a20"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>'
+                  '<path d="M%.1f %.1f q%.1f %.1f %.1f 0" stroke="#2a1d17" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+                  % (ex, hy + P(1), P(4.6), P(5), ex + look * P(1.6), hy - P(.4), P(3), ex + look * P(1.6) + P(1), hy - P(1.4), P(1),
+                     ex - P(5), hy - P(.6), P(5), P(-4.6), P(10), P(1.6)))
     if not glasses:
         for side in (-1, 1):
             g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-                  % (hx + side * P(5), hy - P(7), side * P(5), P(-3), side * P(10), P(-.5), _shade(hair, .9), P(2)))
+                  % (hx + side * P(5), hy - P(9), side * P(5), P(-3.5), side * P(10), P(-1), _shade(hair, .9), P(2.2)))
     g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-          % (hx + P(1), hy + P(6), P(2.4), P(4), P(-.6), P(6.5), dk, P(1.4)))
-    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="#a24452" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-          % (hx - P(7), hy + P(18), hx, hy + P(23.5), hx + P(7), hy + P(18), P(2.4)))
+          % (hx + P(1), hy + P(7), P(2.2), P(3.5), P(-.8), P(5.5), dk, P(1.4)))
+    # a big happy open smile: teeth, a pink tongue
+    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="#7d2635"/>'
+          '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="#fff"/>'
+          '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#f28b95"/>'
+          % (hx - P(11), hy + P(14), hx, hy + P(16.5), hx + P(11), hy + P(14), hx, hy + P(34), hx - P(11), hy + P(14),
+             hx - P(10), hy + P(14.6), hx, hy + P(17), hx + P(10), hy + P(14.6), hx + P(8.6), hy + P(18),
+             hx, hy + P(19.6), hx - P(8.6), hy + P(18), hx, hy + P(27.5), P(5), P(3)))
     # hair on top
     if hairdo == "cap":
         g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
