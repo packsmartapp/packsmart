@@ -521,15 +521,8 @@ CSS = """<style id="tp-css">
 .tp-box h2{font-size:1.2rem;margin:0 0 10px;letter-spacing:-.01em}
 .tp-box ul{margin:0;padding-left:20px;line-height:1.6;color:#333}
 .tp-box a{color:#00866f;font-weight:700}
-.tp-sec{padding:44px 0 40px;scroll-margin-top:80px;position:relative;isolation:isolate}
-.tp-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tp-pat),linear-gradient(170deg,var(--tp-a),var(--tp-b))}
-.tp-sec h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 20px;display:flex;align-items:center;gap:14px}
-.tp-sec h2::after{content:"";flex:1;max-width:340px;height:18px;background:var(--tp-route) left center/auto 18px no-repeat}
-.tp-sec .tp-card{box-shadow:0 1px 0 rgba(15,15,35,.04),0 10px 24px -18px var(--tp-c);transition:transform .2s,box-shadow .2s}
-.tp-sec .tp-card:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(15,15,35,.04),0 18px 30px -16px var(--tp-c)}
-@media (max-width:600px){.tp-sec h2::after{display:none}}
-@media (prefers-reduced-motion:reduce){.tp-sec .tp-card{transition:none}.tp-sec .tp-card:hover{transform:none}}
-%%REGION_CSS%%
+.tp-sec{padding:36px 0 8px;scroll-margin-top:80px}
+.tp-sec h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 16px}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
 .tp-pic{display:block;width:calc(100% + 36px);max-width:none;height:auto;aspect-ratio:7/3;margin:-18px -18px 8px;background:#1a1a3e;transition:transform .4s ease}
@@ -561,52 +554,6 @@ CSS = """<style id="tp-css">
 @media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%);mask-image:linear-gradient(to bottom,transparent,#000 18%)}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{left:calc(71% + 16px)}.tp-cast.on .tp-scoot{animation-name:tpRideP}@keyframes tpRideP{from{transform:translateX(calc(29vw + 50px)) scale(.7)}to{transform:scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
-
-def _svg_url(svg):
-    return 'url("data:image/svg+xml,%s")' % svg.replace("#", "%23").replace('"', "'").replace("<", "%3C").replace(">", "%3E")
-
-
-# each region its own light band and faint pattern (owner, 12 Dec 2026: "rest of the page background looks dull"; B221)
-REGION_LOOK = {
-    # seigaiha waves, sakura pink
-    "japan": ("#fdeef1", "#f7eef8", "#e78ba0",
-              "<svg xmlns='http://www.w3.org/2000/svg' width='56' height='28'><g fill='none' stroke='#e7a3b3' stroke-opacity='.28' "
-              "stroke-width='1.2'>" + "".join("<circle cx='%s' cy='%s' r='%s'/>" % (x, y, r) for x, y in ((28, 28), (0, 14), (56, 14), (0, 42), (56, 42))
-                                                for r in (26, 19, 12, 5)) + "</g></svg>"),
-    # cobblestone fans, terracotta
-    "europe": ("#fcefe3", "#f8e9da", "#d9875a",
-               "<svg xmlns='http://www.w3.org/2000/svg' width='48' height='24'><g fill='none' stroke='#dca883' stroke-opacity='.45' "
-               "stroke-width='1.2'>" + "".join("<path d='M%s 24 a%s %s 0 0 1 %s 0'/>" % (cx - r, r, r, 2 * r) for cx in (0, 24, 48)
-                                                 for r in (12, 8, 4)) + "</g></svg>"),
-    # a lattice of small lotus diamonds, jade
-    "asia": ("#e7f6f1", "#eef7ea", "#3fae8f",
-             "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><g fill='none' stroke='#86cbb6' stroke-opacity='.5' "
-             "stroke-width='1.1'><path d='M18 2 L34 18 L18 34 L2 18 Z'/><path d='M18 11 q4 7 0 14 q-4 -7 0 -14 Z'/></g></svg>"),
-    # eight-point stars, sunset orange
-    "americas": ("#fff1e2", "#fde8d8", "#ee8a4a",
-                 "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><g fill='none' stroke='#f0ad7c' stroke-opacity='.5' "
-                 "stroke-width='1.1'><path d='M22 10 L25 19 L34 22 L25 25 L22 34 L19 25 L10 22 L19 19 Z'/>"
-                 "<rect x='16' y='16' width='12' height='12' transform='rotate(45 22 22)'/></g></svg>"),
-    # rolling waves, sea blue
-    "oceania": ("#e6f2fb", "#e6f6f4", "#3f93c9",
-                "<svg xmlns='http://www.w3.org/2000/svg' width='60' height='22'><g fill='none' stroke='#8ec3e3' stroke-opacity='.55' "
-                "stroke-width='1.3'><path d='M0 8 q7.5 -6 15 0 t15 0 t15 0 t15 0'/><path d='M0 18 q7.5 -6 15 0 t15 0 t15 0 t15 0' "
-                "stroke-opacity='.3'/></g></svg>"),
-}
-
-
-def region_css():
-    out = ""
-    for key, (a, b, c, pat) in REGION_LOOK.items():
-        route = ("<svg xmlns='http://www.w3.org/2000/svg' width='340' height='18'><path d='M2 12 Q120 -2 300 9' fill='none' "
-                 "stroke='%s' stroke-width='1.6' stroke-dasharray='5 5' stroke-linecap='round'/><path d='M318 8 l-14 -5 l2 4 l-6 1 "
-                 "l-2 -2 l-2 1 l2 3 l-2 3 l2 1 l2 -2 l6 1 l-2 4 z' fill='%s'/></svg>" % (c, c))
-        out += ("#%s{--tp-a:%s;--tp-b:%s;--tp-c:%s;--tp-pat:%s;--tp-route:%s}\n" % (key, a, b, c + "88", _svg_url(pat), _svg_url(route)))
-    return out
-
-
-CSS = CSS.replace("%%REGION_CSS%%", region_css())
-
 
 
 # a tour group walking along the foot of the hero (12 Dec 2026, B208, owner: "some character of this page, maybe some
