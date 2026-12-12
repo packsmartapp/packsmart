@@ -830,6 +830,27 @@ background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rg
 #plan .hp-eye{order:1}#plan .hp-title{order:2}#plan .hp-lead{order:3}#plan .hp-promise{order:4;margin-bottom:20px}
 #plan>.form-wrapper{order:5}#plan .hp-inc{order:6;margin-top:20px}#plan .hp-inc::before{display:none}}
 @media (max-width:700px){.hp-promise{gap:6px}.hp-promise li{font-size:.84rem;padding:6px 11px 6px 7px}.hp-promise li::before{flex-basis:16px;height:16px;background-size:16px}}
+/* Book section lift (owner, 12 Dec 2026: "needs a little lift in design... may be glass effect, some elements in the
+   background"): frosted glass cards on the night band, a drawn flight route, a faint globe and stars behind them */
+.hp-book{overflow:hidden;isolation:isolate}
+.hp-book>.hm-wrap{position:relative;z-index:1}
+.hp-bk-deco{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.hp-bk-deco .tw{animation:hpTw 3.6s ease-in-out infinite}.hp-bk-deco .tw:nth-of-type(2n){animation-delay:1.4s}.hp-bk-deco .tw:nth-of-type(3n){animation-delay:2.3s}
+@keyframes hpTw{0%,100%{opacity:.25}50%{opacity:.9}}
+.hp-bk-deco .hp-route{stroke-dasharray:2 11;animation:hpFly 30s linear infinite}
+@keyframes hpFly{to{stroke-dashoffset:-260}}
+@media (prefers-reduced-motion:reduce){.hp-bk-deco .tw,.hp-bk-deco .hp-route{animation:none}}
+.hp-bc{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 48px -26px rgba(0,0,0,.7);color:#fff;transition:transform .18s,border-color .18s,box-shadow .18s}
+.hp-bc::before{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-80px;border-radius:50%;background:var(--bc-glow,rgba(0,201,167,.35));filter:blur(36px);opacity:.75;z-index:-1;transition:opacity .18s}
+.hp-bc:nth-child(1){--bc-glow:rgba(125,183,255,.42)}.hp-bc:nth-child(2){--bc-glow:rgba(233,69,96,.38)}
+.hp-bc:nth-child(3){--bc-glow:rgba(242,190,60,.38)}.hp-bc:nth-child(4){--bc-glow:rgba(0,201,167,.4)}
+.hp-bc:hover,.hp-bc:focus-visible{transform:translateY(-3px);border-color:rgba(94,230,204,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 4px rgba(0,201,167,.14),0 28px 52px -24px rgba(0,0,0,.75)}
+.hp-bc:hover::before{opacity:1}
+.hp-bc .hp-ic{background:#fff;border-radius:14px;padding:8px;box-sizing:border-box;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.hp-bc b{color:#fff}.hp-bc span{color:#cfd1ea}.hp-bc i{color:#5ee6cc}
+@media (max-width:700px){.hp-bc .hp-ic{padding:6px;border-radius:12px}.hp-bk-deco{display:none}}
 """
 
 PARTICLE_START = "<script>\n// ===== INTERACTIVE PARTICLE MESH ====="
@@ -856,6 +877,17 @@ def book_activities(s):
     return re.sub(pat, lambda m: '<a href="/activities?src=home_book" class="hp-bc">' + m.group(1)
                   + '<b>Attractions</b><span>Tours, day trips and tickets.</span>'
                   '<i>Explore attractions &rarr;</i></a>', s, count=1, flags=re.S)
+
+HP_BK_DECO = '<svg class="hp-bk-deco" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="hp-globe" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2"><circle cx="1060" cy="70" r="190"/><ellipse cx="1060" cy="70" rx="80" ry="190"/><ellipse cx="1060" cy="70" rx="150" ry="190"/><path d="M870 70h380M890 -20h340M890 160h340M930 230h260"/></g><path class="hp-route" d="M20 250C260 240 420 110 700 110S1010 200 1160 60" fill="none" stroke="rgba(94,230,204,.55)" stroke-width="2.4" stroke-linecap="round"/><path class="hp-arc2" d="M-20 120C200 40 420 30 560 60" fill="none" stroke="rgba(233,69,96,.3)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 10"/><circle class="hp-dot" cx="20" cy="250" r="6" fill="#5ee6cc"/><circle class="hp-dot" cx="20" cy="250" r="13" fill="none" stroke="rgba(94,230,204,.4)" stroke-width="2"/><g class="hp-plane" transform="translate(1160 60) rotate(-35)"><path d="M-16 0h26l10-4c3 0 3 8 0 8l-10-4M-2 0l-10-12h6l12 12M-2 0l-10 12h6l12-12M-14 0l-5-6h4l5 6" fill="#5ee6cc" stroke="#5ee6cc" stroke-width="2" stroke-linejoin="round"/></g><g fill="#fff"><circle class="tw" cx="120" cy="60" r="1.6"/><circle class="tw" cx="330" cy="40" r="1.2"/><circle class="tw" cx="520" cy="80" r="1.8"/><circle class="tw" cx="610" cy="30" r="1.2"/><circle class="tw" cx="820" cy="60" r="1.5"/><circle class="tw" cx="250" cy="200" r="1.1"/><circle class="tw" cx="960" cy="300" r="1.4"/><circle class="tw" cx="1130" cy="380" r="1.6"/><circle class="tw" cx="420" cy="380" r="1.2"/><circle class="tw" cx="760" cy="400" r="1.5"/><circle class="tw" cx="60" cy="150" r="1.3"/></g></svg>'
+
+def book_deco(s):
+    """Book section lift (owner, 12 Dec 2026): a drawn flight route, a faint globe and stars behind the glass cards.
+    Runs on every build (the markup is built once by lower()); replaces its own SVG so edits here take effect."""
+    s = re.sub(r'<svg class="hp-bk-deco".*?</svg>', '', s, flags=re.S)
+    tag = '<section class="hp-book" id="book">'
+    if s.count(tag) != 1:
+        die("book: section tag not found once")
+    return s.replace(tag, tag + HP_BK_DECO)
 
 def book_packages(s):
     """B256 (owner, 12 Dec 2026: "This can be Package tours also - just like the top navigation"): the Book section's
@@ -910,6 +942,7 @@ def main():
     s = book_activities(s)
     s = book_hotels(s)
     s = book_packages(s)
+    s = book_deco(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")
