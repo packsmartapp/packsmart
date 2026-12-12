@@ -813,6 +813,13 @@ function topicsOf(qs) {
   const text = (Array.isArray(qs) ? qs : []).slice(-10).map(q => String(q || '').slice(0, 300)).join(' \n ');
   return TOPIC_TAGS.filter(([, rx]) => rx.test(text)).map(([tag]) => tag);
 }
+// MailerLite's own reason for a refusal, for the log and the hello@ note (never the address: anything with an @ is cut)
+async function mlWhy(r) {
+  let m = '';
+  try { const j = await r.json(); m = String(j.message || '') + (j.errors ? ' ' + JSON.stringify(j.errors) : ''); } catch (e) { /* no body */ }
+  m = m.replace(/\S*@\S*/g, '[address]').replace(/\s+/g, ' ').trim().slice(0, 160);
+  return 'failed ' + r.status + (m ? ': ' + m : '');
+}
 async function mlAdd({ email, country, door, trip, topics }) {
   const key = process.env.MAILERLITE_API_KEY, group = ML_GROUPS[country];
   if (!key || !group) return 'off';
@@ -826,7 +833,7 @@ async function mlAdd({ email, country, door, trip, topics }) {
     const fields = { destination: COUNTRIES[country], door: old.door || door, topics: tags || null };
     if (trip) fields.trip_month = trip + '-01';
     const r = await fetch(ML + '/subscribers', { method: 'POST', headers: H, body: JSON.stringify({ email, fields, groups: [group], resubscribe: true }) });
-    return r.ok ? 'added' : 'failed ' + r.status;
+    return r.ok ? 'added' : await mlWhy(r);
   } catch (e) {
     return 'failed';
   }
@@ -1030,7 +1037,7 @@ async function planTips(req, res, b, email) {
       if (g.ok) old = ((await g.json()).data || {}).fields || {};
       const fields = { plan_dest: trip.d, trip_start: trip.s || null, trip_end: trip.e || null, plan_guide: guide.url, plan_guide_name: guide.name, door: old.door || 'plan' };
       const r = await fetch(ML + '/subscribers', { method: 'POST', headers: H, body: JSON.stringify({ email, fields, groups: [PLAN_GROUP], resubscribe: true }) });
-      ml = r.ok ? 'added' : 'failed ' + r.status;
+      ml = r.ok ? 'added' : await mlWhy(r);
     } catch (e) { ml = 'failed'; }
   }
   let noted = false, welcomed = false;
