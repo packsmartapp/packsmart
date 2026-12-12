@@ -291,8 +291,9 @@ CSS = """<style id="tp-css">
 .tp-path{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 46px),linear-gradient(#8a7562,#5f5044);box-shadow:inset 0 2px 0 rgba(255,255,255,.18)}
 .tp-cast{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}.tp-cast.on{opacity:1}
 .tp-local{position:absolute;bottom:12px;height:118px;transform-origin:50% 100%}
-.tp-scoot{left:0;width:80px;height:92px;margin-left:0;bottom:8px;animation:tpScoot 34s linear infinite;animation-delay:-6s}
-@keyframes tpScoot{0%{transform:translateX(calc(100vw + 40px))}62%,100%{transform:translateX(-120px)}}
+.tp-scoot{left:calc(71% + 30px);width:80px;height:92px;margin-left:0;bottom:8px}
+.tp-cast.on .tp-scoot{animation:tpRide 3.5s cubic-bezier(.15,.55,.3,1) both}.tp-cast .tp-scoot.parked{animation:none}
+@keyframes tpRide{from{transform:translateX(calc(29vw + 60px))}to{transform:none}}
 .tp-local svg,.tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
 .tp-gw{opacity:0}
 .greet .tp-afg{opacity:0}
@@ -314,7 +315,7 @@ CSS = """<style id="tp-css">
 .tp-walk{position:absolute;left:0;bottom:6px;width:370px;height:118px;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
 .tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes tpWalk{from{transform:translateX(-390px)}to{transform:translateX(calc(100vw + 20px))}}
-@media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:24%}.tp-scn,.tp-cast{transition:none}.tp-scoot{display:none}}
+@media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:24%}.tp-scn,.tp-cast{transition:none}.tp-cast .tp-scoot{animation:none}}
 .tp-hero .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:center}
 .tp-kick{color:#5ee6cc;font-weight:700;font-size:.92rem;margin:0 0 10px}
 .tp-hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
@@ -363,7 +364,7 @@ CSS = """<style id="tp-css">
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{animation-name:tpScootP;animation-duration:26s}@keyframes tpScootP{0%{transform:translateX(calc(100vw + 40px)) scale(.7)}62%,100%{transform:translateX(-120px) scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{left:calc(71% + 16px)}.tp-cast.on .tp-scoot{animation-name:tpRideP}@keyframes tpRideP{from{transform:translateX(calc(29vw + 50px)) scale(.7)}to{transform:scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
 
@@ -543,8 +544,8 @@ CASTS = (  # one per BAND place: (left, kind, scale, colours, hair) or ("scooter
     (("13%", "local-balloons", .92, dict(skin="#f0c9a5", shirt="#4a78c2", pants="#4a3f55", hair="#b9b4b0"), "bun"),
      ("71%", "local-cart", .97, dict(skin="#e0b48f", shirt="#6f8f4e", pants="#3d4a5c", hair="#3a2a22"), "short"),
      ("scooter", "#3fa7d6", "#e8b14a", "#8d5a3b", "#e94560")),
-    (("13%", "local-flowers", .93, dict(skin="#e0b48f", shirt="#c0504d", pants="#4a3f55", hair="#6b4226"), "pony"),
-     ("71%", "local-balloons", .98, dict(skin="#c68d65", shirt="#3d6fb6", pants="#3d4a5c", hair="#2b2026"), "short"),
+    (("13%", "local-balloons", .98, dict(skin="#c68d65", shirt="#3d6fb6", pants="#3d4a5c", hair="#2b2026"), "short"),
+     ("71%", "local-flowers", .93, dict(skin="#e0b48f", shirt="#c0504d", pants="#4a3f55", hair="#6b4226"), "pony"),
      ("scooter", "#e94560", "#f3efe6", "#f0c9a5", "#f2c94c")),
     (("13%", "local-cart", .95, dict(skin="#b07a55", shirt="#f3efe6", pants="#2f3550", hair="#3a2a22"), "short"),
      ("71%", "local-flowers", .97, dict(skin="#c68d65", shirt="#3fa7d6", pants="#f3efe6", hair="#2b2026"), "short")),
@@ -560,7 +561,9 @@ CASTS = (  # one per BAND place: (left, kind, scale, colours, hair) or ("scooter
 
 
 def scooter_svg(body, shirt, skin, helmet):
-    """A local riding a scooter along the promenade, facing left (towards the oncoming group), feet line y=88."""
+    """A local on a scooter, facing left. It rides in from the right edge and stops at the stall on the right to buy
+    something (owner, 12 Dec 2026: "he may crash into the tourists... he may stop at the first local buying flowers/
+    food items"; B214); it never rides towards the group, and is already parked if the group is near the right."""
     wheel = ('<g transform="translate(%d 81)"><circle r="7" fill="#2b2733"/><circle r="2.4" fill="#cfd6e4"/>'
              '<line x1="-5" y1="0" x2="5" y2="0" stroke="#cfd6e4" stroke-width="1"><animateTransform attributeName="transform" '
              'type="rotate" values="0;-360" dur=".5s" repeatCount="indefinite"/></line></g>')
@@ -614,9 +617,12 @@ def walkers():
             '<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 370 118" focusable="false">%s</svg></div>'
             '<script>(function(){try{var h=document.currentScript.parentNode,w=h.querySelector(".tp-walk"),'
             'v=w.querySelector("svg"),L=[].slice.call(h.querySelectorAll(".tp-scn")),c=h.querySelector(".tp-place"),C=h.querySelectorAll(".tp-cast"),'
-            'S=%s,i=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){[].forEach.call(h.querySelectorAll("svg"),function(s){s.pauseAnimations()});L[0].style.backgroundImage="url(%s)";return}'
+            'S=%s,i=0;function ride(e){var s=e.querySelector(".tp-scoot");if(!s)return;var q=s.querySelector("svg"),'
+            'r=v.getBoundingClientRect();if(r.right>innerWidth*.6){s.classList.add("parked");q.pauseAnimations();return}'
+            's.classList.remove("parked");q.unpauseAnimations();setTimeout(function(){q.pauseAnimations()},3500)}'
+            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){[].forEach.call(h.querySelectorAll("svg"),function(s){s.pauseAnimations()});L[0].style.backgroundImage="url(%s)";return}ride(C[0]);'
             'function go(){var a=L[0],b=L[1];b.style.backgroundImage="url("+S[i][0]+")";b.classList.add("on");'
-            'a.classList.remove("on");L.reverse();[].forEach.call(C,function(e,k){e.classList.toggle("on",k==i)});c.classList.add("out");setTimeout(function(){c.textContent=S[i][1];'
+            'a.classList.remove("on");L.reverse();[].forEach.call(C,function(e,k){if(k==i)ride(e);e.classList.toggle("on",k==i)});c.classList.add("out");setTimeout(function(){c.textContent=S[i][1];'
             'c.classList.remove("out")},500);w.classList.add("stop");v.pauseAnimations();h.classList.add("react");'
             'setTimeout(function(){h.classList.remove("react");w.classList.remove("stop");v.unpauseAnimations()},2400)}'
             'setInterval(function(){if(document.hidden)return;i=(i+1)%%S.length;var m=new Image();m.onload=go;'
@@ -624,9 +630,8 @@ def walkers():
             'function hi(p){p.classList.add("greet");n++;setTimeout(function(){w.classList.add("greet")},500);'
             'setTimeout(function(){p.classList.remove("greet")},3000);setTimeout(function(){if(!--n)w.classList.remove("greet")},3400)}'
             'setInterval(function(){if(document.hidden)return;var r=v.getBoundingClientRect();[].forEach.call(h.querySelectorAll(".tp-cast.on .tp-local"),function(p){'
-            'var q=p.getBoundingClientRect(),x=q.left+q.width/2;if(p.classList.contains("tp-scoot")){'
-            'if(!p.d&&x>r.left&&x<r.right-r.width*.3){p.d=1;hi(p)}if(x<r.left-60||x>r.right+60)p.d=0}'
-            'else{if(!p.d&&r.right>x-50&&r.right<x+20){p.d=1;hi(p)}if(r.left>x+30||r.right<x-120)p.d=0}})},150)}catch(e){}})();</script>'
+            'var q=p.getBoundingClientRect(),x=q.left+q.width/2;'
+            'if(!p.d&&r.right>x-50&&r.right<x+20){p.d=1;hi(p)}if(r.left>x+30||r.right<x-120)p.d=0})},150)}catch(e){}})();</script>'
             % (band[0][0], locals_html(), esc(band[0][1]), group_svg(), json.dumps(band),
                "/images/tours/pano-still-%s.svg?v=%s" % (BAND[0][0], IMG_V["pano-still-" + BAND[0][0]])))
 
