@@ -743,6 +743,17 @@ background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rg
 @media (min-width:701px) and (max-width:1199px){section#plan.form-section{padding:44px 28px 40px}}
 @media (max-width:700px){section#plan.form-section{width:calc(100% - 20px);margin:28px auto;padding:32px 16px 28px;border-radius:24px}}
 @media (max-width:700px){.hp-drops{width:calc(100% - 20px)}.hp-drops i:nth-child(1){width:170px;height:73px;left:-14px;top:12px}.hp-drops i:nth-child(2){width:84px;height:114px;right:8%;top:-34px}.hp-drops i:nth-child(3){display:none}}
+/* the finished plan in the same glass panel, the boarding pass, passport and tag still tucked behind it (owner, 12 Dec 2026: "the box translucent thing we did earlier has disappeared here"); the planner hides when a plan shows, so the drops line up with this panel instead. No blur on phones: the flying planes behind would make a tall blurred panel redraw every frame */
+section#results.results-section.pv-on{box-sizing:border-box;width:calc(100% - 2*max(4vw,16px));margin:48px auto;padding:48px 40px 44px;border-radius:32px;position:relative;isolation:isolate;z-index:1;
+background:radial-gradient(70% 30% at 22% -6%,rgba(255,255,255,.6) 0,rgba(255,255,255,.3) 58%,rgba(255,255,255,0) 60%),linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,.3) 60%,rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.9);
+box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -14px 36px rgba(255,255,255,.35),0 34px 70px -28px rgba(15,15,35,.28),0 10px 22px -12px rgba(15,15,35,.14)}
+section#results.results-section.pv-on::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(233,69,96,.45));
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pv-has-plan .pv-tabs{background:rgba(250,247,241,.94);border-radius:16px;padding-left:6px;padding-right:6px}
+@media (min-width:701px){section#results.results-section.pv-on{-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}}
+@media (min-width:701px) and (max-width:1199px){section#results.results-section.pv-on{padding:40px 24px 36px}}
+@media (max-width:700px){section#results.results-section.pv-on{width:calc(100% - 20px);margin:28px auto;padding:26px 12px 26px;border-radius:24px;background:rgba(255,255,255,.62)}}
 .hp-guides{background:radial-gradient(420px 230px at 97% 40%,rgba(242,177,52,.18),transparent),radial-gradient(380px 220px at 2% 60%,rgba(233,69,96,.1),transparent)!important}
 .hp-book{background:radial-gradient(40% 70% at 100% 0%,rgba(0,201,167,.2),transparent 70%),radial-gradient(36% 70% at 0% 100%,rgba(233,69,96,.18),transparent 70%),radial-gradient(120% 90% at 30% 0%,#24275a 0%,#13142e 60%,#0b0b1d 100%)}
 .hm-jt,.hp-inc li,.form-card,.hp-guides .guide-card{position:relative}
