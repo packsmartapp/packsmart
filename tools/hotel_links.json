@@ -21,7 +21,8 @@
  },
  "tokyo": {
   "url": "https://www.trip.com/t/e4IyfbKsLX2",
-  "tag": "budget-hotels-tokyo (shared with the budget calculator)"
+  "tag": "budget-hotels-tokyo (shared with the budget calculator)",
+  "alt": "https://www.trip.com/t/EcsTc1Ml6U2 (owner: Tokyo; the general Japan link on 8 itineraries and the calculator's fallback)"
  },
  "kyoto": {
   "url": "https://www.trip.com/t/4JsycAMsLX2",
@@ -42,5 +43,21 @@
  "fukuoka": {
   "url": "https://www.trip.com/t/3hasj7GSNX2",
   "tag": "(shared with the budget calculator)"
+ },
+ "kathmandu": {
+  "url": "https://www.trip.com/t/SzfV4lpl6U2",
+  "tag": "(older link, also on the Nepal guide)"
+ },
+ "maldives": {
+  "url": "https://www.trip.com/t/XS7B59dl6U2",
+  "tag": "(older link, also on the Maldives guide; owner: Male)"
+ },
+ "dubai": {
+  "url": "https://www.trip.com/t/dbKGYook6U2",
+  "tag": "(older link, also on the Dubai guide)"
+ },
+ "shanghai": {
+  "url": "https://www.trip.com/t/NVfWYFhk6U2",
+  "tag": "(older link, also on the China guide)"
  }
 }
