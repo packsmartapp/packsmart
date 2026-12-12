@@ -681,8 +681,8 @@ def lower(s):
             '<a href="/activities?src=home_book" class="hp-bc">%s<b>Attractions</b>'
             '<span>Tours, day trips and tickets.</span><i>Explore attractions &rarr;</i></a>'
             # guided multi-day tour packages: our own page, /tours (w187, B202, owner 12 Dec 2026)
-            '<a href="/tours?src=home_book" class="hp-bc">%s<b>Tour packages</b>'
-            '<span>Guided multi-day tours you book as one trip.</span><i>Compare packages &rarr;</i></a>'
+            '<a href="/tours?src=home_book" class="hp-bc">%s<b>Package tours</b>'
+            '<span>Guided multi-day tours you book as one trip. Flights there are usually extra.</span><i>Compare package tours &rarr;</i></a>'
             '</div><p class="hp-disc">%s</p></div></section>'
             % (ic("plane"), ic("house"), ic("ticket"), ic("bus"),
                re.sub(r"^<p[^>]*>|</p>$", "", disc.group(0)).replace(' style="color:var(--action);text-decoration:underline;"', "")))
@@ -857,6 +857,19 @@ def book_activities(s):
                   + '<b>Attractions</b><span>Tours, day trips and tickets.</span>'
                   '<i>Explore attractions &rarr;</i></a>', s, count=1, flags=re.S)
 
+def book_packages(s):
+    """B256 (owner, 12 Dec 2026: "This can be Package tours also - just like the top navigation"): the Book section's
+    packages card is named like the menu, and says flights are usually extra (the tour site's own help page:
+    international flights are not included in the tour price). Runs on every build, since lower() runs once."""
+    old = '<b>Tour packages</b><span>Guided multi-day tours you book as one trip.</span><i>Compare packages &rarr;</i>'
+    new = ('<b>Package tours</b><span>Guided multi-day tours you book as one trip. Flights there are usually extra.</span>'
+           '<i>Compare package tours &rarr;</i>')
+    if new in s:
+        return s
+    if s.count(old) != 1:
+        die("book: packages card not found once")
+    return s.replace(old, new)
+
 def book_hotels(s):
     """B229: the Book section's Hotels card goes to /hotels, our own page of hotels by city (w191),
     instead of the hotel box on /flights. Runs on every build, since lower() runs once."""
@@ -896,6 +909,7 @@ def main():
     s = promise(s)
     s = book_activities(s)
     s = book_hotels(s)
+    s = book_packages(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")

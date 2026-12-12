@@ -468,6 +468,11 @@ FAQ = [
      "It depends on you. A package suits you if you would rather not book every train and hotel, like travelling with a "
      "group or are going somewhere for the first time. Planning it yourself gives you more freedom over the pace and the "
      "places. Our day-by-day itineraries and the free trip planner help with that."),
+    ("Are flights included?",
+     "Usually not. The tour site we link to says international flights are not included in the tour price, since "
+     "travellers join from many countries, so you book your own flights to the start city and home from the end city. "
+     "Some tours include flights within the trip, and a few include flights from home: check what is included on "
+     "each tour's page."),
     ("Does PackSmart run these tours?",
      "No. PackSmart does not run tours or take bookings. The buttons on this page are partner links to a site where you "
      "can compare tours from many operators and book with them. PackSmart may earn a commission at no extra cost to you."),
