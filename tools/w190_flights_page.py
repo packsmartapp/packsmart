@@ -112,7 +112,7 @@ FAQ = [
 ]
 
 CSS = """<style id="fl-css">
-.fl-search{padding:0 0 10px;margin-top:-150px;position:relative;z-index:2}
+.fl-search{padding:44px 0 10px;position:relative;z-index:2}
 .fl-box{background:#fff;border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -30px rgba(15,15,35,.55),0 10px 24px -16px rgba(15,15,35,.25)}
 .fl-box>p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
 /* the search as a boarding pass (owner, 12 Dec 2026: "make it look cooler"): a navy stub with the title and a barcode, a perforated tear line, the search below */
@@ -174,7 +174,8 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 #flCal{min-height:420px;padding:6px 4px 0}
 .fl-cal small{display:block;color:#777;font-size:.78rem;padding:4px 20px 14px}
 @media (max-width:760px){.fl-board{padding:16px 14px 14px}#flCal{min-height:380px;padding:4px 0 0}.fl-cal small{padding:4px 14px 12px}}
-@media (max-width:760px){.fl-search{margin-top:-170px}body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
+@media (max-width:760px){.fl-box{padding:14px 12px 12px}.fl-pass-box{padding:0}.fl-stub{padding:14px}.fl-bar{display:none}.fl-in{padding:10px 12px 14px}.fl-tear{margin:0 14px}.fl-tear::before{left:-26px}.fl-tear::after{right:-26px}}
+body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
 body.showing-results .fl-search{margin-top:0;padding-top:90px}
 </style>"""
 
