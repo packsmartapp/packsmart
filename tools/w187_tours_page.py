@@ -54,7 +54,7 @@ SCENES = {"japan": "sakura-river", "fuji": "fuji-lake", "kanto": "kamakura-daibu
           "korea": "kr-palace", "china": "cn-wall", "nepal": "np-stupa", "srilanka": "lk-sigiriya",
           "azerbaijan": "baku-flames", "usa": "us-nyc", "canada": "ca-lake", "mexico": "mexico-pyramid",
           "costarica": "cr-arenal", "australia": "au-harbour", "nz": "nz-fiord"}
-HERO_FAN = ("fuji", "greece", "thailand")   # the hero's three postcards
+HERO_FAN = ("greece", "fuji", "thailand")  # Fuji on the front card, its summit never covered   # the hero's three postcards
 # the places the walking group passes (B208): a wide crop of the same drawings, public/images/tours/pano-<key>.svg,
 # changing every 9 seconds behind the group; the group stops and reacts at each change
 BAND = (("fuji", "Mt Fuji, Japan"), ("italy", "Florence, Italy"), ("greece", "Santorini, Greece"),
@@ -220,7 +220,7 @@ def _monkey(col="#7a5232"):
 
 # owner, 12 Dec 2026 (B215): dolphins and a fish leaping in the bay, cows grazing (and mooing) on the Florence hills,
 # monkeys hopping by the palms in Thailand and one climbing a palm, windows switching on and off in New York
-EXTRAS["greece"] += (_dolphin(748, 120, 9, 0, .75) + _dolphin(770, 121, 9, .35, .65) + _dolphin(846, 119, 11, 4, .7) +
+EXTRAS["greece"] += (_dolphin(792, 121, 8, 0, 1.3, "#2c3e5e") + _dolphin(800, 122, 8, .45, 1.1, "#2c3e5e") + _dolphin(786, 121, 10, 4.5, 1.2, "#2c3e5e") +
                      _dolphin(760, 162, 6, 2, .45, "#c8d6e6"))
 EXTRAS["italy"] += (_cow(246, 109, moo=True) + _cow(270, 108, True, 2.2) + _cow(582, 109, False, 1.1) +
                     _cow(604, 108, True, 3.4, moo=True))
@@ -284,15 +284,15 @@ def _stars():
     out = []
     for k in range(90):
         x, y = r.uniform(-100, 1100), r.uniform(-246, -50)
-        rad = r.choice((.7, .8, 1, 1.2, 1.5))
-        lo, hi, d, b = r.uniform(.05, .2), 1, r.uniform(1.6, 4), r.uniform(0, 4)
+        rad = r.choice((.9, 1.1, 1.3, 1.6, 1.9))
+        lo, hi, d, b = 0, 1, r.uniform(1.2, 2.6), r.uniform(0, 3)
         out.append('<circle cx="%.0f" cy="%.0f" r="%s" fill="#fff6e0" opacity="%.2f"><animate attributeName="opacity" '
                    'values="%.2f;%.2f;%.2f" dur="%.1fs" begin="%.1fs" repeatCount="indefinite"/></circle>'
                    % (x, y, rad, lo, lo, hi, lo, d, b))
-    for k in range(8):  # a few bright stars that sparkle
-        x, y, d, b = r.uniform(-60, 1060), r.uniform(-236, -90), r.uniform(3, 5), r.uniform(0, 4)
-        out.append('<g transform="translate(%.0f %.0f)"><g><path d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1 Z" '
-                   'fill="#fff6e0"/><animateTransform attributeName="transform" type="scale" values=".25;1;.25" dur="%.1fs" '
+    for k in range(18):  # bright stars that sparkle
+        x, y, d, b = r.uniform(-60, 1060), r.uniform(-236, -80), r.uniform(1.6, 3), r.uniform(0, 3)
+        out.append('<g transform="translate(%.0f %.0f)"><g><path d="M0 -7 L1.2 -1.2 L7 0 L1.2 1.2 L0 7 L-1.2 1.2 L-7 0 L-1.2 -1.2 Z" '
+                   'fill="#fff6e0"/><animateTransform attributeName="transform" type="scale" values="0;1;0" dur="%.1fs" '
                    'begin="%.1fs" repeatCount="indefinite"/></g></g>' % (x, y, d, b))
     return '<g>%s</g>' % "".join(out)
 
@@ -319,8 +319,8 @@ def _sky_life(svg, key):
            'fill="url(#psSunGlow)"/></g></g><g>%s%s</g>' % (mv, cx, cy, mv, m.group(0)))
     clouds = ""
     if key != "fuji":
-        clouds = ('<g fill="#fbe3d0" opacity=".32"><animateTransform attributeName="transform" type="translate" '
-                  'values="0 0;90 0;0 0" dur="70s" repeatCount="indefinite"/><ellipse cx="120" cy="40" rx="66" ry="4.5"/>'
+        clouds = ('<g fill="#fbe3d0" opacity=".5"><animateTransform attributeName="transform" type="translate" '
+                  'values="-120 0;140 0;-120 0" dur="36s" repeatCount="indefinite"/><ellipse cx="120" cy="40" rx="66" ry="4.5"/>'
                   '<ellipse cx="170" cy="48" rx="40" ry="3.5"/><ellipse cx="560" cy="22" rx="74" ry="5"/>'
                   '<ellipse cx="610" cy="31" rx="44" ry="3.5"/><ellipse cx="930" cy="44" rx="60" ry="4"/></g>')
     svg = svg[:m.start()] + sun + clouds + svg[m.end():]
@@ -328,8 +328,8 @@ def _sky_life(svg, key):
         c = '<g fill="#fbe9e4" opacity=".45">'
         if svg.count(c) != 1:
             die("pano-fuji: the clouds were not found")
-        svg = svg.replace(c, c + '<animateTransform attributeName="transform" type="translate" values="0 0;90 0;0 0" '
-                          'dur="70s" repeatCount="indefinite"/>')
+        svg = svg.replace(c, c + '<animateTransform attributeName="transform" type="translate" values="-120 0;140 0;-120 0" '
+                          'dur="36s" repeatCount="indefinite"/>')
     return svg
 
 
@@ -499,6 +499,7 @@ CSS = """<style id="tp-css">
 @keyframes tpHop{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @keyframes tpWave{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
 .tp-walk{position:absolute;left:0;bottom:6px;width:370px;height:118px;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
+.tp-walk svg{overflow:visible}.tp-kr{transition:transform 1.1s cubic-bezier(.3,.6,.4,1)}.tp-walk.run .tp-kr{transform:translateX(300px)}
 .tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes tpWalk{from{transform:translateX(-390px)}to{transform:translateX(calc(100vw + 20px))}}
 @media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:24%}.tp-scn,.tp-cast{transition:none}.tp-cast .tp-scoot{animation:none}}
@@ -736,10 +737,13 @@ def _person(x, s, c, kind="", hair="short", delay=0.0, walk=True):
         front_arm = front_arm.replace('class="tp-af"', 'class="tp-afp"')
         front_arm += ('<line class="tp-pt" x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
                       % (top, P(14), top - P(14), c["shirt"], P(4.2)))
-    body = (back_arm + behind + leg(True, c["pants"]) + leg(False, c["pants"]) + torso + front + neck + hairback + face + extra
+    shadow = ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#0b0b1d" opacity=".32"/>'
+              % (-P(4) if walk else P(2), g + P(1), P(15), P(2.6)))
+    body = (shadow + back_arm + behind + leg(True, c["pants"]) + leg(False, c["pants"]) + torso + front + neck + hairback + face + extra
             + front_arm)
-    cls = ' class="tp-hop"' if kind == "kid" else ""
-    return '<g transform="translate(%d 0)"><g%s>%s</g></g>' % (x, cls, body)
+    if kind == "kid":
+        return '<g transform="translate(%d 0)"><g class="tp-kr"><g class="tp-hop">%s</g></g></g>' % (x, body)
+    return '<g transform="translate(%d 0)"><g>%s</g></g>' % (x, body)
 
 
 GROUP = [  # x, scale, colours, kind, hair, delay
@@ -747,7 +751,7 @@ GROUP = [  # x, scale, colours, kind, hair, delay
     (280, .96, dict(skin="#f0c9a5", shirt="#e8b14a", pants="#3a4f7a", hair="#6b4226"), "camera", "pony", .25),
     (235, .93, dict(skin="#8d5a3b", shirt="#e94560", pants="#2f3550", hair="#1d1719"), "point", "bun", .5),
     (190, 1.0, dict(skin="#e0b48f", shirt="#4a78c2", pants="#5b5048", hair="#2b2026", acc="#e07a2c"), "pack", "cap", .15),
-    (140, .97, dict(skin="#a86e4a", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719", acc="#f2c94c"), "case", "short", .4),
+    (140, .97, dict(skin="#a86e4a", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719", acc="#f2c94c"), "", "short", .4),
     (94, .66, dict(skin="#f0c9a5", shirt="#f28c38", pants="#3a4f7a", hair="#a8642a"), "kid", "pony", .1),
     # the small boy (owner, 12 Dec 2026)
     (70, .58, dict(skin="#a86e4a", shirt="#3fa7d6", pants="#c9a35f", hair="#1d1719"), "kid", "short", .3),
@@ -821,9 +825,10 @@ def locals_html():
                 continue
             left, k, sc, c, h = e
             vb = LOCAL_VB[k]
-            out += ('<div class="tp-local" style="left:%s;width:%spx;height:%spx;margin-left:-%spx"><svg viewBox="%s" '
+            out += ('<div class="tp-local%s" style="left:%s;width:%spx;height:%spx;margin-left:-%spx"><svg viewBox="%s" '
                     'focusable="false"><g transform="scale(-1 1)">%s</g></svg></div>'
-                    % (left, vb.split()[2], vb.split()[3], int(vb.split()[2]) // 2, vb,
+                    % (" tp-pull" if k in ("local-flowers", "local-busker") else "", left, vb.split()[2], vb.split()[3],
+                       int(vb.split()[2]) // 2, vb,
                        _person(0, sc, c, k, h, 0, walk=False)))
         out += "</div>"
     return out
@@ -847,7 +852,7 @@ def walkers():
             'setTimeout(function(){h.classList.remove("react");w.classList.remove("stop");v.unpauseAnimations()},2400)}'
             'setInterval(function(){if(document.hidden)return;i=(i+1)%%S.length;var m=new Image();m.onload=go;'
             'm.src=S[i][matchMedia("(min-width: 761px)").matches?2:0]},9000);var n=0;'
-            'function hi(p){p.classList.add("greet");n++;setTimeout(function(){w.classList.add("greet")},500);'
+            'function hi(p){if(p.classList.contains("tp-pull")&&!w.classList.contains("run")){w.classList.add("run");setTimeout(function(){w.classList.remove("run")},3800)}p.classList.add("greet");n++;setTimeout(function(){w.classList.add("greet")},500);'
             'setTimeout(function(){p.classList.remove("greet")},3000);setTimeout(function(){if(!--n)w.classList.remove("greet")},3400)}'
             'setInterval(function(){if(document.hidden)return;var r=v.getBoundingClientRect();[].forEach.call(h.querySelectorAll(".tp-cast.on .tp-local"),function(p){'
             'var q=p.getBoundingClientRect(),x=q.left+q.width/2;'
