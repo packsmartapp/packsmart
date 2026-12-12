@@ -255,7 +255,8 @@
 .nav,.nav.scrolled{background:rgba(15,15,35,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
 .nav .nav-brand,.nav .nav-links>a:not(.nav-cta-btn),.nav .nav-links .nav-dd-top{color:#fff}
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
-.nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
+/* the phone menu on the dark bar (owner, 12 Dec 2026, screen video: the page showed through it and its links were dark grey on navy): solid navy, no nested blur, white links */
+@media (max-width:1024px){.nav-links.open{background:#0f0f23!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:rgba(255,255,255,.08)}.nav-links.open a:not(.nav-cta-btn),.nav-links.open .nav-dd-top{color:#fff!important}.nav-links.open .nav-dd-menu a.nav-dd-all{color:#5ee6cc!important}}
 .mobile-menu-btn span{background:#fff}
 @media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%);mask-image:linear-gradient(to bottom,transparent,#000 18%)}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{left:calc(71% + 16px)}.tp-cast.on .tp-scoot{animation-name:tpRideP}@keyframes tpRideP{from{transform:translateX(calc(29vw + 50px)) scale(.7)}to{transform:scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>

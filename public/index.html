@@ -961,7 +961,8 @@ body{font-family:'DM Sans',sans-serif}
 .nav .nav-brand,.nav .nav-links>a:not(.nav-cta-btn),.nav .nav-links .nav-dd-top{color:#fff}
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:1024px){.nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}}
+/* the phone menu on the dark bar (owner, 12 Dec 2026, screen video: the page showed through it and its links were dark grey on navy): solid navy, no nested blur, white links */
+@media (max-width:1024px){.nav-links.open{background:#0f0f23!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:rgba(255,255,255,.08)}.nav-links.open a:not(.nav-cta-btn),.nav-links.open .nav-dd-top{color:#fff!important}.nav-links.open .nav-dd-menu a.nav-dd-all{color:#5ee6cc!important}}
 .hm{background:radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:96px max(4vw,16px) 28px;position:relative;overflow:hidden}
 .hm-in{max-width:1240px;margin:0 auto;position:relative}
 .hm-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
