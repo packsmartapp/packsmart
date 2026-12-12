@@ -68,12 +68,13 @@ def back(hx, hy, s, skin, shirt, hair, hairdo="short", arm=None, hug=None, pack=
     def P(v): return v * s
     g = '<g>'
     sx, sy = hx + P(46), hy + P(62)
-    if arm:  # the raised arm, behind the phone hand
+    if arm:  # the raised arm: one smooth line from the shoulder to the hand, sleeve then forearm, tapering
         px, py = arm
-        ex, ey = hx + P(66), hy + P(18)
-        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+        sx, sy = hx + P(40), hy + P(66)
+        mx, my = sx + (px - sx) * .42, sy + (py - sy) * .42
+        g += ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
               '<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              % (sx, sy, hx + P(66), hy + P(56), ex, ey, shirt, P(17), ex, ey, px, py, _shade(skin, .95), P(11)))
+              % (mx, my, px, py, _shade(skin, .95), P(10), sx, sy, mx, my, shirt, P(16)))
     if hairdo == "long":
         g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
               % (hx - P(29), hy, hx - P(34), hy - P(48), hx + P(34), hy - P(48), hx + P(29), hy, hx + P(30), hy + P(64),
@@ -157,8 +158,9 @@ def pisa():
              + "".join('<rect x="21" y="%d" width="18" height="1.4" fill="#c9b48a"/>' % (20 + k * 7) for k in range(6)) + '</g>')
     scr = _mini("#6f5aa0", tower, ((17, "#e94560", "#e0b48f"), (40, "#00C9A7", "#8d5a3b")))
     s += back(352, 150, .95, "#e0b48f", "#e94560", "#3a2a22", hairdo="bun")
-    s += ('<path d="M318 205 Q300 150 282 112" stroke="#e94560" stroke-width="15" fill="none" stroke-linecap="round"/>'
-          '<ellipse cx="280" cy="104" rx="8" ry="10" fill="#e0b48f"/>')  # the arm up to the tower, a palm under it
+    s += ('<path d="M310 214 L294 160" stroke="#e94560" stroke-width="15" stroke-linecap="round"/>'
+          '<path d="M294 160 L283 116" stroke="#dcae8a" stroke-width="9.5" stroke-linecap="round"/>'
+          '<ellipse cx="281" cy="106" rx="7" ry="9.5" fill="#e0b48f"/>')  # the arm up to the tower, a palm under it
     s += back(454, 146, 1.02, "#8d5a3b", "#00C9A7", "#1d1a20", hairdo="cap", arm=(524, 104))
     s += _phone(522, 64, 1.3, "#8d5a3b", scr, flash=7)
     return s
