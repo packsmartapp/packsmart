@@ -181,6 +181,7 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 .fl-hot .trip-m iframe{width:320px;height:320px;border:0;display:block}
 .fl-hbtn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:.95rem}
 .fl-hbtn:hover{background:#c9334d}
+.fl-hcity{margin:0;font-size:.9rem}.fl-hcity a{color:#00866f;font-weight:700}
 @media (max-width:760px){.fl-search{margin-top:-170px}.fl-hot .trip-d{display:none}.fl-hot .trip-m{display:block}.fl-box{padding:14px 12px 12px}.fl-pass-box{padding:0}.fl-stub{padding:14px}.fl-bar{display:none}.fl-in{padding:10px 12px 14px}.fl-tear{margin:0 14px}.fl-tear::before{left:-26px}.fl-tear::after{right:-26px}}
 body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
 body.showing-results .fl-search{margin-top:0;padding-top:90px}
@@ -360,7 +361,8 @@ def build_body(r):
             '<div class="trip-m"><iframe src="https://www.trip.com/partners/ad/S14608967?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=searchbox-hotels" '
             'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
             '<a class="fl-hbtn" href="https://www.trip.com/hotels/?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=flightspage-hotels" '
-            'target="_blank" rel="nofollow noopener sponsored">Search hotels &rarr; <small>(partner link)</small></a></div></div></section>'
+            'target="_blank" rel="nofollow noopener sponsored">Search hotels &rarr; <small>(partner link)</small></a>'
+            '<p class="fl-hcity"><a href="/hotels?src=flights">Or pick a city: hotels by city &rarr;</a></p></div></div></section>'
             '<section class="tp-fit fl-hide"><div class="tp-wrap"><div class="tp-box"><h2>Before you book</h2><ul>'
             '<li>check the total with bags and seats</li><li>check the entry and transit rules for every stop</li>'
             '<li>leave time between flights on separate tickets</li></ul></div></div></section>'

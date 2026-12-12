@@ -811,6 +811,18 @@ def book_activities(s):
                   + '<b>Tours and activities</b><span>Tours, day trips and tickets.</span>'
                   '<i>Explore activities &rarr;</i></a>', s, count=1, flags=re.S)
 
+def book_hotels(s):
+    """B229: the Book section's Hotels card goes to /hotels, our own page of hotels by city (w191),
+    instead of the hotel box on /flights. Runs on every build, since lower() runs once."""
+    if 'href="/hotels?src=home_book"' in s:
+        return s
+    pat = r'<a href="/flights#hotels" class="hp-bc">(<span class="hp-ic".*?</span>)<b>Hotels</b>.*?</a>'
+    if len(re.findall(pat, s, re.S)) != 1:
+        die("book: Hotels card not found once")
+    return re.sub(pat, lambda m: '<a href="/hotels?src=home_book" class="hp-bc">' + m.group(1)
+                  + '<b>Hotels</b><span>Hotels, hostels and apartments by city.</span>'
+                  '<i>Find hotels &rarr;</i></a>', s, count=1, flags=re.S)
+
 def main():
     s = open(INDEX).read()
     block = build()
@@ -836,6 +848,7 @@ def main():
         s = s.replace(FONTS_OLD, FONTS_NEW)
     s = lower(s)
     s = book_activities(s)
+    s = book_hotels(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")
