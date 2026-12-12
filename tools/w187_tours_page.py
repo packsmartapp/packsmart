@@ -116,8 +116,9 @@ def _rowboat(shirt, skin, hat=None, cargo=False):
         g += "".join('<circle cx="%s" cy="-2.6" r="1.6" fill="%s"/>' % (x, col)
                      for x, col in ((3, "#f2c94c"), (6, "#e94560"), (9, "#7cc36a"), (4.6, "#f28c38")))
     g += '<g transform="translate(-4 -1.5)">%s</g>' % _tiny(shirt, skin, hat, legs=False)
-    g += ('<line x1="-4" y1="-5.5" x2="-12" y2="2.5" stroke="#d9b77a" stroke-width="1.1" stroke-linecap="round">%s</line>'
-          % _swing(-4, -5.5, -18, 22, 1.8))
+    g += ('<g>%s<line x1="-4" y1="-5.5" x2="-12" y2="2.5" stroke="#d9b77a" stroke-width="1.1" stroke-linecap="round"/>'
+          '<line x1="-4" y1="-6.6" x2="-6.6" y2="-3" stroke="%s" stroke-width="1.3" stroke-linecap="round"/>'
+          '<circle cx="-6.8" cy="-2.7" r=".85" fill="%s"/></g>' % (_swing(-4, -5.5, -18, 22, 1.8), shirt, skin))
     return '<g transform="scale(1.6)">%s</g>' % g
 
 
@@ -174,6 +175,78 @@ EXTRAS = {
                   % (_drift(((0, 0), (420, 0), (0, 0)), 64), _tiny("#e94560", "#f0c9a5", legs=False),
                      _swing(0, -3, -30, 30, 1.2)) + '</g>'),
 }
+
+
+def _dolphin(x, y, dur, begin, big=1.0, col="#6f86a6"):
+    """A dolphin (or a fish, small) leaping out of the water at x,y and back in, with a splash at each end."""
+    span, h = 44 * big, 22 * big
+    body = ('<g transform="scale(%s)"><path d="M-8 0 q3 -4.5 10 -3.4 q3.5 .4 5.6 2.4 l-3.2 .6 q-3 2 -10 1.6 z" fill="%s"/>'
+            '<path d="M-1.5 -3.4 l1.6 -3 l1.2 3.2 z" fill="%s"/><path d="M-8 0 l-3.4 -2.6 l.8 2.6 l-.8 2.6 z" fill="%s"/></g>'
+            % (big, col, col, col))
+    t = '0;.55;.75;1'
+    out = ('<g transform="translate(%s %s)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" '
+           'keyTimes="0;.549;.55;.75;.751;1" dur="%ss" begin="%ss" repeatCount="indefinite"/><g>%s'
+           '<animateMotion path="M0 0 Q%s -%s %s 0" rotate="auto" keyPoints="0;0;1;1" keyTimes="%s" calcMode="linear" '
+           'dur="%ss" begin="%ss" repeatCount="indefinite"/></g></g>' % (x, y, dur, begin, body, span / 2, h * 2, span, t, dur, begin))
+    for sx, at in ((x, .55), (x + span, .75)):
+        out += ('<g opacity="0"><animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;%s;%s;%s;1" dur="%ss" '
+                'begin="%ss" repeatCount="indefinite"/><path d="M%s %s q-2 -5 -4 -2 M%s %s q0 -6 0 -6 M%s %s q2 -5 4 -2" '
+                'stroke="#ffffff" stroke-width=".9" fill="none" stroke-linecap="round"/></g>'
+                % (at - .001, at, at + .06, dur, begin, sx, y, sx, y - 1, sx, y))
+    return out
+
+
+def _cow(x, y, flip=False, begin=0, moo=False):
+    """A grazing cow on a hill: the head goes down to the grass and up again."""
+    c = ('<rect x="-6" y="-7" width="11" height="5" rx="1.8" fill="#f3efe6"/><circle cx="-3" cy="-5.4" r="1.4" fill="#2b2733"/>'
+         '<circle cx="1.6" cy="-4" r="1.1" fill="#2b2733"/>' +
+         "".join('<line x1="%s" y1="-2.4" x2="%s" y2="0" stroke="#2b2733" stroke-width=".9"/>' % (lx, lx) for lx in (-5, -3.4, 2.6, 4.2)) +
+         '<g><animateTransform attributeName="transform" type="rotate" values="0 4.6 -6;40 4.6 -6;40 4.6 -6;0 4.6 -6;0 4.6 -6" '
+         'keyTimes="0;.15;.55;.7;1" dur="7s" begin="%ss" repeatCount="indefinite"/><rect x="4" y="-8.4" width="3.8" height="3" rx="1.1" '
+         'fill="#f3efe6"/><circle cx="7.4" cy="-6.2" r=".9" fill="#e7b1a8"/><path d="M4.4 -8.4 l-.6 -1.2 M6 -8.4 l.4 -1.2" '
+         'stroke="#e8d8b0" stroke-width=".6"/></g>' % begin)
+    if moo:
+        c += ('<text x="2" y="-12" font-family="sans-serif" font-size="5.5" font-weight="700" fill="#ffffff" opacity="0">moo'
+              '<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.72;.76;.9;1" dur="9s" begin="%ss" '
+              'repeatCount="indefinite"/><animate attributeName="y" values="-12;-12;-12;-15;-16" keyTimes="0;.72;.76;.9;1" '
+              'dur="9s" begin="%ss" repeatCount="indefinite"/></text>' % (begin, begin))
+    return '<g transform="translate(%s %s) scale(%s1.25 1.25)">%s</g>' % (x, y, "-" if flip else "", c)
+
+
+def _monkey(col="#7a5232"):
+    return ('<path d="M-3 -2 q-5 -1 -4 -6" fill="none" stroke="%s" stroke-width=".9" stroke-linecap="round"/>'
+            '<ellipse cx="0" cy="-3" rx="2.6" ry="2.4" fill="%s"/><circle cx="2" cy="-6" r="1.8" fill="%s"/>'
+            '<circle cx="2.6" cy="-5.8" r="1" fill="#d9b48a"/>'
+            '<line x1="-1.4" y1="-1" x2="-2" y2="0" stroke="%s" stroke-width=".9"/><line x1="1.4" y1="-1" x2="2" y2="0" '
+            'stroke="%s" stroke-width=".9"/>' % (col, col, col, col, col))
+
+
+# owner, 12 Dec 2026 (B215): dolphins and a fish leaping in the bay, cows grazing (and mooing) on the Florence hills,
+# monkeys hopping by the palms in Thailand and one climbing a palm, windows switching on and off in New York
+EXTRAS["greece"] += (_dolphin(640, 152, 9, 0) + _dolphin(668, 156, 9, .35, .85) + _dolphin(860, 150, 11, 4) +
+                     _dolphin(760, 162, 6, 2, .45, "#c8d6e6"))
+EXTRAS["italy"] += (_cow(262, 112, moo=True) + _cow(290, 111, True, 2.2) + _cow(640, 111, False, 1.1) +
+                    _cow(668, 112, True, 3.4, moo=True))
+EXTRAS["thailand"] += (
+    '<g transform="translate(186 151) scale(1.4)"><g>%s<animateMotion path="M0 0 q5 -9 10 0 q5 -9 10 0 q5 -9 10 0 '
+    'q5 -9 10 0 l0 0 q-5 -9 -10 0 q-5 -9 -10 0 q-5 -9 -10 0 q-5 -9 -10 0" dur="9s" repeatCount="indefinite"/></g></g>'
+    % _monkey() +
+    '<g transform="translate(262 151) scale(1.3)"><g>%s<animateMotion path="M0 0 q4 -7 8 0 q4 -7 8 0 l0 0 q-4 -7 -8 0 '
+    'q-4 -7 -8 0" dur="6s" begin="1.5s" repeatCount="indefinite"/></g></g>' % _monkey("#8a6040") +
+    '<g transform="translate(371 155) scale(1.3)"><g>%s<animateMotion path="M0 0 L3 -30 L3 -30 L0 0" '
+    'keyTimes="0;.45;.6;1" keyPoints="0;.45;.55;1" calcMode="linear" dur="12s" repeatCount="indefinite"/></g></g>'
+    % _monkey("#6b4a2e"))
+EXTRAS["usa"] += "".join(
+    '<rect x="%s" y="%s" width="3.4" height="3.4" fill="#f6d98a" opacity="0"><animate attributeName="opacity" '
+    'values="0;0;.95;.95;0" keyTimes="0;%s;%s;%s;1" dur="%ss" begin="%ss" repeatCount="indefinite"/></rect>'
+    % (x, y, a, a + .02, b, d, bg)
+    for (x, y), a, b, d, bg in zip(((274, 138), (779, 85), (428, 144), (799, 120), (247, 141), (784, 109), (305, 144),
+                                    (676, 144), (664, 116), (384, 101), (320, 135), (700, 123), (771, 143), (262, 109),
+                                    (897, 127)),
+                                   (.1, .3, .5, .2, .6, .4, .15, .35, .55, .25, .45, .05, .65, .3, .5),
+                                   (.7, .9, .95, .8, .98, .85, .6, .9, .97, .75, .95, .5, .99, .8, .9),
+                                   (7, 9, 11, 8, 10, 13, 9, 12, 7, 10, 8, 11, 9, 12, 10),
+                                   (0, 1, 2, 3, 0.5, 1.5, 2.5, 4, 0, 2, 1, 3, 5, 0.7, 1.7)))
 
 
 def write_scenes():
