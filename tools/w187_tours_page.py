@@ -629,6 +629,38 @@ def _person(x, s, c, kind="", hair="short", delay=0.0, walk=True):
         front_arm += ('<g class="tp-gw"><line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" '
                       'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g>'
                       % (top, P(6), top - P(19), c["shirt"], P(4.2), P(6.6), top - P(21.5), P(2.3), c["skin"]))
+    if kind == "local-juggler":  # a street juggler: three balls looping over both hands, a hat on the ground for coins
+        def jarm(dx, dy, rot, begin):
+            return ('<g transform="translate(0 %.1f)"><g><animateTransform attributeName="transform" type="rotate" '
+                    'values="0;%d;0" dur=".6s" begin="%.1fs" repeatCount="indefinite"/><line x1="0" y1="0" x2="%.1f" y2="%.1f" '
+                    'stroke="%s" stroke-width="%.1f" stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g></g>'
+                    % (sh + P(2), rot, begin, P(dx), P(dy), c["shirt"], P(4.2), P(dx), P(dy), P(2.2), c["skin"]))
+        back_arm, front_arm = jarm(9, 12, -10, 0), jarm(13, 10, -10, .3)
+        jx, jy, rx, ry = P(11), sh - P(6), P(5), P(20)  # loops from the hands to above the head
+        loop = "M%.1f %.1f a%.1f %.1f 0 1 1 %.1f 0 a%.1f %.1f 0 1 1 -%.1f 0" % (jx - rx, jy, rx, ry, 2 * rx, rx, ry, 2 * rx)
+        front += "".join('<circle r="%.1f" fill="%s"><animateMotion path="%s" dur="1.2s" begin="-%.1fs" repeatCount="indefinite"/>'
+                         '</circle>' % (P(2.6), col, loop, k * .4) for k, col in enumerate(("#e94560", "#f2c94c", "#3fa7d6")))
+        front += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#2b2733"/><ellipse cx="%.1f" cy="%.1f" rx="%.1f" '
+                  'ry="%.1f" fill="#4a4038"/>' % (P(24), g - P(1.5), P(8), P(2), P(24), g - P(3), P(5), P(3.5)))
+    if kind == "local-busker":  # a busker playing guitar, notes drifting up, the open guitar case in front
+        gx, gy = P(5), hip - P(3)
+        back_arm = ('<line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+                    '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+                    % (sh + P(2), P(12), sh + P(14), c["shirt"], P(4.2), P(12), sh + P(14), P(21), sh + P(8), c["skin"], P(2.4)))
+        front += ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#5a3f2e" stroke-width="%.1f" stroke-linecap="round"/>'
+                  '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#c8813a" transform="rotate(-25 %.1f %.1f)"/>'
+                  '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#4a3020"/>'
+                  % (gx, gy, P(26), sh + P(6), P(2.2), gx, gy, P(9), P(7), gx, gy, gx + P(1), gy - P(1), P(2.2)))
+        front_arm = ('<g transform="translate(0 %.1f)"><g><animateTransform attributeName="transform" type="rotate" '
+                     'values="-38;-24;-38" dur=".45s" repeatCount="indefinite"/><line x1="0" y1="0" x2="0" y2="%.1f" stroke="%s" '
+                     'stroke-width="%.1f" stroke-linecap="round"/><circle cx="0" cy="%.1f" r="%.1f" fill="%s"/></g></g>'
+                     % (sh + P(2), P(18), c["shirt"], P(4.2), P(20.5), P(2.2), c["skin"]))
+        front += "".join('<text x="%.1f" y="%.1f" font-family="sans-serif" font-size="%.1f" fill="#ffffff" opacity="0">%s'
+                         '<animate attributeName="opacity" values="0;.9;0" dur="3s" begin="%.1fs" repeatCount="indefinite"/>'
+                         '<animate attributeName="y" values="%.1f;%.1f" dur="3s" begin="%.1fs" repeatCount="indefinite"/></text>'
+                         % (P(14 + k * 6), sh, P(9), n, k, sh, sh - P(26), k) for k, n in enumerate(("\u266a", "\u266b", "\u266a")))
+        front += ('<path d="M%.1f %.1f h%.1f l-%.1f %.1f h-%.1f z" fill="#2b2733"/><path d="M%.1f %.1f h%.1f l-%.1f %.1f h-%.1f z" '
+                  'fill="#a33a4a"/>' % (P(14), g - P(5), P(24), P(1.5), P(5), P(21), P(16), g - P(4.2), P(20), P(1), P(3.4), P(18)))
     if kind == "point":
         front_arm = front_arm.replace('class="tp-af"', 'class="tp-afp"')
         front_arm += ('<line class="tp-pt" x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
@@ -653,13 +685,14 @@ GROUP = [  # x, scale, colours, kind, hair, delay
 # locals at work on the promenade (owner, 12 Dec 2026: "make them do their regular jobs"), facing the group (mirrored);
 # each waves once, for 3 s, as the group's guide reaches them, and the travellers wave back (B211). Each place has its
 # own cast, which fades in and out with the place (owner: "the same locals cannot be in every scene"; B212).
-LOCAL_VB = {"local-balloons": "-34 -60 68 152", "local-flowers": "-42 -26 80 118", "local-cart": "-56 -26 80 118"}
+LOCAL_VB = {"local-balloons": "-34 -60 68 152", "local-juggler": "-34 -30 72 122", "local-busker": "-34 -26 76 118", "local-flowers": "-42 -26 80 118", "local-cart": "-56 -26 80 118"}
 CASTS = (  # one per BAND place: (left, kind, scale, colours, hair) or ("scooter", body, shirt, skin, helmet)
     # no cleaning jobs (owner, 12 Dec 2026: "remove any lady mopping, such a mood disaster for tourists"; B213)
     (("13%", "local-balloons", .92, dict(skin="#f0c9a5", shirt="#4a78c2", pants="#4a3f55", hair="#b9b4b0"), "bun"),
      ("71%", "local-cart", .97, dict(skin="#e0b48f", shirt="#6f8f4e", pants="#3d4a5c", hair="#3a2a22"), "short"),
      ("scooter", "#3fa7d6", "#e8b14a", "#8d5a3b", "#e94560")),
-    (("13%", "local-balloons", .98, dict(skin="#c68d65", shirt="#3d6fb6", pants="#3d4a5c", hair="#2b2026"), "short"),
+    # street performers instead of a third and fourth balloon seller (owner, 12 Dec 2026; B217)
+    (("13%", "local-juggler", .98, dict(skin="#c68d65", shirt="#e94560", pants="#3d4a5c", hair="#2b2026"), "short"),
      ("71%", "local-flowers", .93, dict(skin="#e0b48f", shirt="#c0504d", pants="#4a3f55", hair="#6b4226"), "pony"),
      ("scooter", "#e94560", "#f3efe6", "#f0c9a5", "#f2c94c")),
     (("13%", "local-cart", .95, dict(skin="#b07a55", shirt="#f3efe6", pants="#2f3550", hair="#3a2a22"), "short"),
@@ -668,7 +701,7 @@ CASTS = (  # one per BAND place: (left, kind, scale, colours, hair) or ("scooter
      ("71%", "local-flowers", .9, dict(skin="#8d5a3b", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719"), "bun"),
      ("scooter", "#f2c94c", "#3fa7d6", "#a86e4a", "#2b2733")),
     (("13%", "local-cart", .98, dict(skin="#5e3a26", shirt="#e94560", pants="#2f3550", hair="#1d1719", acc="#2b2733"), "cap"),
-     ("71%", "local-balloons", .92, dict(skin="#f0c9a5", shirt="#5fb07a", pants="#3a4f7a", hair="#a8642a"), "pony")),
+     ("71%", "local-busker", .95, dict(skin="#f0c9a5", shirt="#5fb07a", pants="#3a4f7a", hair="#a8642a"), "pony")),
     (("13%", "local-balloons", .93, dict(skin="#e0b48f", shirt="#f2c94c", pants="#3a4f7a", hair="#6b4226"), "pony"),
      ("71%", "local-cart", .97, dict(skin="#8d5a3b", shirt="#00a98c", pants="#4a4038", hair="#1d1719"), "short"),
      ("scooter", "#7cc36a", "#e94560", "#f0c9a5", "#3fa7d6")),
