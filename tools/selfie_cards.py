@@ -2,12 +2,13 @@
 some selfie kind of photos of people/characters - in front of pisa, or china wall, or london bridge", and "please have
 the subtle planes going through, some more firecrackers").
 
-card(key) returns a 560 x 240 SVG (the 7:3 postcard size of the /tours hero fan): our own drawings, faceless figures
-like the walking group (no faces, no real people), a landmark behind them at dusk. Keys: "selfie-pisa",
+card(key) returns a 560 x 240 SVG (the 7:3 postcard size of the /tours hero fan): our own drawings of a selfie taken
+at a landmark at dusk, the people close up with simple cartoon faces (owner, 12 Dec 2026: "faces closer pls - a little
+more realistic"; nobody real), the phone arm reaching out of the picture. Keys: "selfie-pisa",
 "selfie-wall", "selfie-london".
 
-SKY is extra SVG for the tall hero picture (w187 TALL_VB, sky y -246..-50): two or three small planes crossing slowly
-with a blinking light and a faint contrail, and a few fireworks that open now and then, kept to the top and right so
+SKY is extra SVG for the tall hero picture (w187 TALL_VB, sky y -246..-50): seven of the page background's small teal
+and pink planes with their dotted trails, on parallel lanes so they never cross, and a few fireworks that open now and then, kept to the top and right so
 they open at the sides of the sky, clear of the headline and the postcards. Used by w187 for the hero of /tours, /activities, /hotels and
 /flights.
 """
@@ -32,82 +33,119 @@ def _cloud(x, y, w, op=".45"):
             % (op, x, y, w, x + w * .6, y + 7, w * .6))
 
 
-def figure(x, y, s, skin, shirt, pants, hair, left="hip", hairdo="short", flash=0.0, right="phone"):
-    """A faceless figure facing us, feet at (x, y), about 92*s tall. The right arm (our right) holds a phone up for a
-    selfie. left: "push" (palm up and out to our left, holding up the tower), "peace", "wave", "hip", "hug".
-    right: "phone" (the selfie), "hip", or "shoulder" (an arm round the friend on our right)."""
-    def P(v): return v * s
-    hip, sh, hc = y - P(40), y - P(66), y - P(78)
-    g = '<g>'
-    # legs and shoes
-    for dx in (-5.5, 5.5):
-        g += ('<path d="M%.1f %.1f l%.1f 0 l%.1f %.1f l%.1f 0 z" fill="%s"/>' % (x + P(dx) - P(4), hip, P(8), -P(.5) if dx < 0 else P(.5),
-              P(38), -P(7), pants))
-        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#2b2733"/>' % (x + P(dx), y - P(1), P(5.5), P(2.4))
-    # torso
-    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>'
-          % (x - P(11), sh + P(2), x, sh - P(3), x + P(11), sh + P(2), x + P(9), hip + P(2), x - P(9), hip + P(2), shirt))
-    if right == "hip":
-        g += ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-              % (x + P(9), sh + P(3), x + P(17), sh + P(16), x + P(9), hip, shirt, P(5.5)))
-    elif right == "shoulder":
-        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              % (x + P(9), sh + P(3), x + P(24), sh - P(6), x + P(42), sh + P(1), shirt, P(5.5)))
-    # right arm up to the phone
-    ax, ay = x + P(30), sh - P(42)
-    if right == "phone":
-      g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-          % (x + P(9), sh + P(3), x + P(28), sh - P(6), ax, ay + P(4), shirt, P(5.5)))
-      g += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (ax, ay + P(3), P(3), skin)
-      g += ('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#1d1d2e" transform="rotate(-12 %.1f %.1f)"/>'
-          '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#7c8fb8"/>'
-          % (ax - P(5), ay - P(9), P(10), P(16), P(2), ax, ay, ax - P(1.6), ay - P(5), P(1.3)))
-    if flash and right == "phone":
-        g += ('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" opacity="0"><animate attributeName="opacity" '
-              'values="0;0;.95;0;0" keyTimes="0;.9;.92;.96;1" dur="%ss" repeatCount="indefinite"/></circle>'
-              % (ax + P(1.5), ay - P(5), P(7), flash))
-    # left arm
-    sx, sy = x - P(9), sh + P(3)
-    if left == "push":
-        ex, ey = x - P(34), sh - P(30)
-        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>'
-              % (sx, sy, x - P(30), sh - P(2), ex, ey, shirt, P(5.5), ex - P(1), ey - P(2), P(3.6), P(2.4), skin))
-    elif left == "peace":
-        ex, ey = x - P(20), sh - P(26)
-        g += ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-              '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
-              '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              % (sx, sy, x - P(22), sh + P(10), ex, ey + P(3), shirt, P(5.5), ex, ey + P(2), P(3), skin,
-                 ex - P(1), ey, ex - P(4), ey - P(8), skin, P(1.8), ex + P(1), ey, ex + P(2.5), ey - P(8.5), skin, P(1.8)))
-    elif left == "wave":
-        ex, ey = x - P(24), sh - P(34)
-        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
-              % (sx, sy, x - P(26), sh + P(2), ex, ey, shirt, P(5.5), ex, ey - P(1), P(3.2), skin))
-    elif left == "hug":  # an arm round the friend on our left
-        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              % (sx, sy, x - P(18), sh - P(4), x - P(32), sh + P(2), shirt, P(5.5)))
-    else:
-        g += ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-              % (sx, sy, x - P(17), sh + P(16), x - P(9), hip, shirt, P(5.5)))
-    # neck, head and hair (no face)
-    g += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x - P(2.2), hc + P(6), P(4.4), P(6), skin)
-    if hairdo == "long":
-        g += ('<path d="M%.1f %.1f q0 %.1f %.1f %.1f h%.1f q%.1f -%.1f %.1f -%.1f z" fill="%s"/>'
-              % (x - P(9), hc - P(2), P(16), P(2), P(18), P(14), P(2), P(2), P(2), P(18), hair))
-    g += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (x, hc, P(8.6), skin)
-    if hairdo == "cap":
-        g += ('<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 z" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>'
-              % (x - P(8.8), hc - P(1.5), P(8.8), P(8.8), P(17.6), hair, x - P(4), hc - P(2.6), P(15), P(2.4), P(1.2), hair))
-    elif hairdo == "bun":
-        g += ('<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 q-%.1f -%.1f -%.1f 0 z" fill="%s"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
-              % (x - P(8.8), hc - P(.5), P(8.8), P(8.8), P(17.6), P(8.8), P(4), P(17.6), hair, x, hc - P(10), P(4.2), hair))
-    else:
-        g += ('<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 q-%.1f -%.1f -%.1f 0 z" fill="%s"/>'
-              % (x - P(8.8), hc - P(.5), P(8.8), P(8.8), P(17.6), P(8.8), P(4.5), P(17.6), hair))
+def _shade(hexc, f=.82):
+    h = hexc.lstrip("#")
+    return "#%02x%02x%02x" % tuple(int(int(h[i:i + 2], 16) * f) for i in (0, 2, 4))
+
+
+def _hand(x, y, s, skin, pose="palm", rot=0):
+    """A hand at (x, y): "palm" (open, fingers up), "peace" (two fingers up)."""
+    sk, dk = skin, _shade(skin, .8)
+    g = '<g transform="rotate(%s %.1f %.1f)">' % (rot, x, y)
+    g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (x, y, 7 * s, 8 * s, sk)
+    fingers = ((-5, 9), (-1.7, 11), (1.7, 11), (5, 9)) if pose == "palm" else ((-2.4, 13), (2.4, 13))
+    for dx, ln in fingers:
+        g += ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+              % (x + dx * s, y - 3 * s, x + dx * 1.25 * s, y - (3 + ln) * s, sk, 3.4 * s))
+    if pose == "peace":
+        g += '<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>' % (
+            x - 6 * s, y - 2 * s, 4 * s, 3 * s, 9 * s, 2 * s, dk, 1.2 * s)
+    g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+          % (x + 6 * s, y + 2 * s, 5 * s, -3 * s, 6 * s, -9 * s, sk, 3.4 * s))  # thumb
     return g + '</g>'
+
+
+def bust(hx, hy, s, skin, shirt, hair, hairdo="short", tilt=0, arm=None, hand=None, glasses=False, eyes="open"):
+    """A close-up selfie figure (owner, 12 Dec 2026: "faces closer pls - a little more realistic"): head and shoulders,
+    head centre (hx, hy), a simple drawn face (eyes, brows, a smile, rosy cheeks; a cartoon, nobody real). arm: a point
+    off the card the selfie arm reaches to (the phone is out of the picture, as in a real selfie). hand: (x, y, pose,
+    rot) for a raised hand ("palm" holding up the tower, "peace")."""
+    def P(v): return v * s
+    dk = _shade(skin, .84)
+    g = '<g>'
+    # the raised arm goes behind the body
+    if hand:
+        x2, y2, pose, rot = hand
+        ex, ey = (hx - P(40) + x2) / 2 - P(6), (hy + P(60) + y2) / 2 + P(10)
+        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+              % (hx - P(40), hy + P(62), ex - P(6), ey + P(8), ex, ey, shirt, P(15)))
+        g += ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+              % (ex, ey, x2, y2 + P(6), skin, P(10)))
+        g += _hand(x2, y2, s, skin, pose, rot)
+    # long hair behind the head
+    if hairdo == "long":
+        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s" transform="rotate(%s %.1f %.1f)"/>'
+              % (hx - P(31), hy, hx - P(36), hy - P(50), hx + P(36), hy - P(50), hx + P(31), hy, hx + P(34), hy + P(52),
+                 hx, hy + P(60), hx - P(34), hy + P(52), hair, tilt, hx, hy + P(30)))
+    # shoulders and chest, cut off by the bottom of the card
+    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+          % (hx - P(70), hy + P(150), hx - P(70), hy + P(80), hx - P(58), hy + P(52), hx - P(20), hy + P(46),
+             hx, hy + P(44), hx + P(20), hy + P(46), hx + P(58), hy + P(52), hx + P(70), hy + P(80), hx + P(70), hy + P(150), shirt))
+    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" opacity=".5"/>'
+          % (hx - P(40), hy + P(150), hx - P(44), hy + P(100), hx - P(30), hy + P(70), _shade(shirt, .8), P(2)))
+    # the selfie arm, reaching out of the card to the phone
+    if arm:
+        ax, ay = arm
+        mx, my = hx + P(56) + (ax - hx - P(56)) * .45, hy + P(66) + (ay - hy - P(66)) * .45
+        g += ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+              '<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+              % (hx + P(52), hy + P(62), mx, my, shirt, P(19), mx, my, ax, ay, skin, P(14)))
+    # neck, with a shadow under the chin, and the collar
+    g += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (hx - P(10), hy + P(18), P(20), P(30), skin)
+    g += '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>' % (hx - P(10), hy + P(24), hx, hy + P(34), hx + P(10), hy + P(24), dk)
+    g += ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linejoin="round"/>'
+          % (hx - P(14), hy + P(45), hx, hy + P(60), hx + P(14), hy + P(45), _shade(shirt, .75), P(3)))
+    # the head, tilted
+    g += '<g transform="rotate(%s %.1f %.1f)">' % (tilt, hx, hy + P(30))
+    for side in (-1, 1):
+        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (hx + side * P(26), hy + P(3), P(5), P(7.5), dk)
+    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+          % (hx - P(27), hy - P(4), hx - P(28), hy - P(44), hx + P(28), hy - P(44), hx + P(27), hy - P(4),
+             hx + P(26), hy + P(24), hx + P(12), hy + P(33), hx, hy + P(33), skin))
+    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+          % (hx - P(27), hy - P(4), hx - P(26), hy + P(24), hx - P(12), hy + P(33), hx, hy + P(33), skin))
+    # cheeks, eyes, brows, nose and a smile
+    for side in (-1, 1):
+        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#f07c7c" opacity=".32"/>' % (hx + side * P(15), hy + P(13), P(5.5), P(3.6))
+    if glasses:
+        g += ('<g fill="#1d1d2e"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/></g>'
+              '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#1d1d2e" stroke-width="%.1f"/>'
+              '<path d="M%.1f %.1f l%.1f %.1f" stroke="#fff" stroke-opacity=".45" stroke-width="%.1f" stroke-linecap="round"/>'
+              % (hx - P(20), hy - P(4), P(15), P(10), P(4), hx + P(5), hy - P(4), P(15), P(10), P(4),
+                 hx - P(5), hy - P(1), hx + P(5), hy - P(1), P(2), hx - P(17), hy - P(1), P(4), P(-1.5), P(1.4)))
+    elif eyes == "happy":
+        for side in (-1, 1):
+            g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f 0" stroke="#2a1d17" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+                  % (hx + side * P(10) - P(4), hy + P(2), P(4), P(-5), P(8), P(2.2)))
+    else:
+        for side in (-1, 1):
+            g += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#2a1d17"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>'
+                  % (hx + side * P(10), hy + P(1), P(2.7), P(3.6), hx + side * P(10) + P(1), hy - P(.4), P(1)))
+    if not glasses:
+        for side in (-1, 1):
+            g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+                  % (hx + side * P(5), hy - P(7), side * P(5), P(-3), side * P(10), P(-.5), _shade(hair, .9), P(2)))
+    g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+          % (hx + P(1), hy + P(5), P(3), P(5), P(-1), P(8), dk, P(1.8)))
+    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="#8c3341"/>'
+          '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="#fff" stroke-width="%.1f" fill="none"/>'
+          % (hx - P(9), hy + P(18), hx, hy + P(21), hx + P(9), hy + P(18), hx, hy + P(29), hx - P(9), hy + P(18),
+             hx - P(7.5), hy + P(19.4), hx, hy + P(22), hx + P(7.5), hy + P(19.4), P(2.2)))
+    # hair on top
+    if hairdo == "cap":
+        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+              '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
+              '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
+              % (hx - P(29), hy - P(10), hx - P(28), hy - P(48), hx + P(28), hy - P(48), hx + P(29), hy - P(10), hair,
+                 hx - P(30), hy - P(12), hx, hy - P(20), hx + P(30), hy - P(12), hx + P(40), hy - P(8),
+                 hx, hy - P(15), hx - P(34), hy - P(6), _shade(hair, .8), hx, hy - P(37), P(3), _shade(hair, .8)))
+    else:
+        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
+              % (hx - P(28), hy + P(2), hx - P(32), hy - P(46), hx + P(32), hy - P(46), hx + P(28), hy + P(2),
+                 hx + P(22), hy - P(20), hx + P(2), hy - P(18), hx - P(14), hy - P(22), hx - P(28), hy + P(2), hair))
+        if hairdo == "bun":
+            g += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (hx + P(4), hy - P(38), P(11), hair)
+    return g + '</g></g>'
 
 
 def pisa():
@@ -131,9 +169,9 @@ def pisa():
     t += "".join('<rect x="%d" y="27" width="4.5" height="10" rx="2.2" fill="#bfa97c"/>' % (x0 + 15 + a * 8) for a in range(4))
     t += '<rect x="%d" y="190" width="%d" height="10" fill="#e4d6b6"/></g>' % (x0 - 6, wt + 12)
     s += t
-    # holding the tower up, and taking the photo of it
-    s += figure(318, 232, 1.15, "#e0b48f", "#e94560", "#2f3e66", "#3a2a22", left="push", hairdo="bun", right="hip")
-    s += figure(420, 236, 1.25, "#8d5a3b", "#00C9A7", "#3b3b4f", "#1d1a20", left="peace", hairdo="cap", flash=7)
+    # a close-up selfie: one friend "holds up" the tower with a raised palm, the other takes the photo
+    s += bust(348, 142, .95, "#e0b48f", "#e94560", "#3a2a22", hairdo="bun", tilt=-6, hand=(268, 96, "palm", -70))
+    s += bust(462, 134, 1.08, "#8d5a3b", "#00C9A7", "#1d1a20", hairdo="cap", tilt=5, arm=(590, 262), eyes="happy")
     return s
 
 
@@ -154,10 +192,9 @@ def wall():
         s += "".join('<rect x="%d" y="%d" width="4" height="4" fill="#bda57a"/>' % (tx - 11 + k * 6, ty - 30) for k in range(4))
     # mist
     s += '<rect x="0" y="176" width="%d" height="10" fill="#e9e2f2" opacity=".18"/>' % W
-    # a walker taking a selfie on the wall
-    s += ('<path d="M360 240 Q430 196 560 202 V240z" fill="#c9b38a"/><path d="M360 240 Q430 196 560 202" stroke="#a88f66" '
-          'stroke-width="4" fill="none"/>')
-    s += figure(444, 236, 1.3, "#f0c9a5", "#f2c94c", "#4a5a7a", "#2a1d17", left="wave", hairdo="long", flash=8)
+    # a hiker's selfie on the wall: close up, a peace sign, the phone out of the picture
+    s += bust(430, 124, 1.12, "#f0c9a5", "#f2c94c", "#2a1d17", hairdo="long", tilt=-5, arm=(590, 258),
+              hand=(366, 92, "peace", -12), glasses=True)
     return s
 
 
@@ -184,11 +221,10 @@ def london():
                   % (cx - 3, stone, cx - 3, cx, cx + 3))
         b += '<rect x="%d" y="100" width="12" height="30" rx="6" fill="#8a7b5c"/><rect x="%d" y="140" width="22" height="20" rx="3" fill="#a3916a"/>' % (tx + 14, tx + 9)
         b += '<rect x="%d" y="72" width="8" height="12" rx="4" fill="#ffd98f" opacity=".85"/>' % (tx + 16)
-    s += b
-    # the embankment wall and two friends taking a selfie
-    s += '<rect x="290" y="206" width="270" height="34" fill="#6d6a7e"/><rect x="290" y="204" width="270" height="5" fill="#8b88a0"/>'
-    s += figure(400, 240, 1.2, "#c68d65", "#3fa7d6", "#2f3e66", "#2a1d17", left="hip", hairdo="short", right="shoulder")
-    s += figure(472, 240, 1.25, "#f0c9a5", "#e94560", "#3b3b4f", "#8a4a2a", left="peace", hairdo="long", flash=6)
+    s += '<g transform="translate(-86 0)">%s</g>' % b + '<rect x="470" y="160" width="90" height="10" fill="%s"/>' % blue
+    # two friends cheek to cheek, the bridge behind them
+    s += bust(392, 146, .98, "#c68d65", "#3fa7d6", "#2a1d17", hairdo="short", tilt=9, eyes="happy")
+    s += bust(462, 138, 1.04, "#f0c9a5", "#e94560", "#8a4a2a", hairdo="long", tilt=-7, arm=(592, 262))
     return s
 
 
@@ -204,17 +240,21 @@ KEYS = ("selfie-pisa", "selfie-wall", "selfie-london")
 
 
 # ---- the hero sky: planes and fireworks (tall picture units: x -100..1100, sky y -246..-50) ----
-def _plane(y, dur, begin, rev=False, scale=1.0):
-    """A small airliner crossing the sky, nav light blinking, a faint contrail behind it."""
-    p = ('<g transform="scale(%s)"><path d="M-30 0 L-24 -2 L14 -2 Q22 -2 24 0 Q22 2 14 2 L-24 2 Z" fill="#e8e6f5"/>'
-         '<path d="M-4 0 L-14 11 L-8 11 L6 1 Z M-4 0 L-14 -11 L-8 -11 L6 -1 Z" fill="#cfcce4"/>'
-         '<path d="M-24 0 L-30 -7 L-26 -7 L-20 -1 Z" fill="#cfcce4"/>'
-         '<circle cx="-14" cy="11" r="1.4" fill="#ff6b6b"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></circle>'
-         '<line x1="-34" y1="0" x2="-150" y2="0" stroke="#e8e6f5" stroke-opacity=".22" stroke-width="2" stroke-dasharray="6 5"/></g>' % scale)
-    a, b = (1200, -200) if rev else (-200, 1200)
-    flip = ' transform="scale(-1 1)"' if rev else ""
-    return ('<g opacity=".7"><g><animateTransform attributeName="transform" type="translate" values="%s %s;%s %s" '
-            'dur="%ss" begin="%ss" repeatCount="indefinite"/><g%s>%s</g></g></g>' % (a, y, b, y - 30, dur, begin, flip, p))
+# the page background's planes (w187 .tp-fly: the teal and the pink one, each with a dotted trail), brighter for the night sky
+PLANE_D = ('<path d="M-9 0 L6 -1.6 L9 0 L6 1.6 Z"/><path d="M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z"/>'
+           '<path d="M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z"/>')
+SLOPE = -0.04  # every lane climbs the same gentle slope, so no two paths ever meet (owner: two of them were "colliding")
+
+
+def _plane(y, col, dur, begin, rev=False, scale=1.5):
+    """A small plane on its own lane y = y0 + SLOPE * (x - 550), y0 its height mid-sky: teal ones fly left to right, pink ones right to left; the lanes
+    are parallel, so whichever way and however fast they go, they never cross."""
+    trail = "".join('<circle cx="%.1f" cy="0" r="1.25" fill-opacity="%.2f"/>' % (-12 - k * 7, .5 - k * .06) for k in range(8))
+    ang = math.degrees(math.atan(SLOPE)) + (180 if rev else 0)
+    a, b = (1250, -150) if rev else (-150, 1250)
+    return ('<g fill="%s" opacity=".85"><g><animateTransform attributeName="transform" type="translate" values="%s %.1f;%s %.1f" '
+            'dur="%ss" begin="%ss" repeatCount="indefinite"/><g transform="rotate(%.2f) scale(%s)">%s<g fill-opacity=".95">%s</g></g></g></g>'
+            % (col, a, y + SLOPE * (a - 550), b, y + SLOPE * (b - 550), dur, begin, ang, scale, trail, PLANE_D))
 
 
 def _burst(x, y, col, dur, begin, r=26):
@@ -232,8 +272,12 @@ def _burst(x, y, col, dur, begin, r=26):
             % (kt, dur, begin, x, y + 90, x, y + 10, col, x, y, kt, dur, begin, col, col, rays, sparks, kt, dur, begin))
 
 
+TEAL, PINK = "#2fe0c0", "#ff6f8c"
 SKY = ('<g class="ps-sky-life">' +
-       _plane(-212, 46, 0) + _plane(-150, 58, 21, rev=True, scale=.8) + _plane(-232, 70, 38, scale=.65) +
+       # seven lanes 25 units apart; negative begins put some planes in the sky from the first second
+       _plane(-216, TEAL, 52, -8) + _plane(-191, PINK, 64, -30, rev=True) + _plane(-166, TEAL, 70, -45, scale=1.3) +
+       _plane(-141, PINK, 58, -12, rev=True, scale=1.4) + _plane(-116, TEAL, 61, -26) +
+       _plane(-91, PINK, 75, -55, rev=True, scale=1.3) + _plane(-66, TEAL, 80, -5, scale=1.3) +
        # the headline covers the left of the sky and the postcards its right, so the fireworks open at the edges
        _burst(1020, -205, "#ffd98f", 8, .5) + _burst(-30, -190, "#f7a8c0", 10, 3) + _burst(1050, -120, "#9fe6d6", 11, 5.5) +
        _burst(-50, -105, "#c7b6ff", 12, 8) + _burst(985, -160, "#ffb37a", 13, 10.5, r=20) + '</g>')
