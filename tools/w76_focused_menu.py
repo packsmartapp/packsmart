@@ -22,15 +22,21 @@ ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
 FEATURED = [("🇩🇪", "Germany", "/blog/germany-travel-packing-guide"), ("🇫🇷", "France", "/blog/france-travel-packing-guide")]
 
+# 12 Dec 2026 (B255, owner: "the new and real focus are the trip planner, flights, tours, packages, hotels"): the booking
+# pages come to the top and the reading pages go into one "Guides" dropdown. Japan stays (the hub and the Pocket Guides).
+GUIDES = [("Destination guides", "/blog"), ("Itineraries", "/#guides"), ("Packing lists", "/travel-essentials#packing"),
+          ("Pocket Guides", "/pocket-guides"), ("Travel Essentials", "/travel-essentials")]
 MENU = ('<!-- ps-menu -->\n'
         '        <a href="/japan" class="nav-jp"><span aria-hidden="true">🇯🇵</span> Japan</a>\n'
-        '        <div class="nav-dd"><a href="/blog" class="nav-dd-top">Destinations <span class="nav-dd-c" aria-hidden="true">▾</span></a>'
-        '<div class="nav-dd-menu" aria-label="Featured destinations">'
-        + "".join('<a href="%s"><span aria-hidden="true">%s</span> %s</a>' % (u, f, n) for f, n, u in FEATURED)
-        + '<a href="/blog" class="nav-dd-all">All destinations &rarr;</a></div></div>\n'
-        '        <a href="/travel-essentials#packing">Packing Lists</a>\n'
-        '        <a href="/travel-essentials">Travel Essentials</a>\n'
-        '        <a href="/#plan" class="nav-cta-btn">Plan My Trip</a>\n'
+        '        <a href="/flights">Flights</a>\n'
+        '        <a href="/hotels">Hotels</a>\n'
+        '        <a href="/activities">Things to do</a>\n'
+        '        <a href="/tours">Package tours</a>\n'
+        '        <div class="nav-dd"><a href="/blog" class="nav-dd-top">Guides <span class="nav-dd-c" aria-hidden="true">▾</span></a>'
+        '<div class="nav-dd-menu" aria-label="Guides">'
+        + "".join('<a href="%s">%s</a>' % (u, n) for n, u in GUIDES)
+        + '</div></div>\n'
+        '        <a href="/#plan" class="nav-cta-btn">Plan my trip</a>\n'
         '        <!-- /ps-menu -->')
 
 CSS = """<style id="ps-menu-css">
@@ -53,6 +59,13 @@ CSS = """<style id="ps-menu-css">
 .nav-links.open .nav-dd-menu:before{display:none}
 .nav-links.open .nav-dd-menu a{padding:6px 0;font-weight:500}
 .nav-links.open .nav-dd-menu a.nav-dd-all{border:0;margin:0}
+/* the phone menu (B255): Plan my trip first; "Guides" as a small heading over its five links */
+.nav-links.open .nav-cta-btn{order:-1;margin-bottom:8px}
+.nav-links.open .nav-dd-top{font-size:.72rem!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.1em;color:#8a8f99!important;margin-top:6px;padding-top:12px!important;border-top:1px solid rgba(138,143,153,.3);min-width:160px;text-align:center}
+.nav-links.open .nav-dd-top::after{display:none}
+/* six links and the button on one line from laptops down to the phone menu (B255): tighter from 1280 px down */
+@media (min-width:769px) and (max-width:1280px){.nav-links{gap:18px!important}.nav-links>a,.nav-links .nav-dd-top{font-size:.9rem!important}.nav-links .nav-cta-btn{padding:9px 16px!important}}
+@media (min-width:769px) and (max-width:1050px){.nav-links{gap:12px!important}.nav-links>a,.nav-links .nav-dd-top{font-size:.84rem!important}}
 </style>
 """
 
