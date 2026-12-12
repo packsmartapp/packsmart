@@ -86,7 +86,7 @@ ORDER = {
     "LON": "TYO BKK DXB ROM BCN LIS ATH ZRH NYC YTO",
     "NYC": "TYO LON PAR ROM BCN LIS CUN SJO MEX YTO",
 }
-HERO_FAN = ("england", "bali", "kanto")
+HERO_FAN = ("selfie-pisa", "selfie-wall", "selfie-london")  # selfies at Pisa, the Great Wall and Tower Bridge (owner, 12 Dec 2026)
 # the flight partner's price calendar widget (Travelpayouts widgets, promo 4041), Sub ID "flightscal" after the marker,
 # our colours, round trip 7 to 14 days; __O__ and __D__ are filled in by the page's script
 CAL = ("https://tp.media/content?currency=usd&trs=508747&shmarker=711400.flightscal&searchUrl=www.aviasales.com%2Fsearch"

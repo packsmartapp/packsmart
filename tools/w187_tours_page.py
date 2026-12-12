@@ -298,6 +298,8 @@ def _stars():
 
 
 STARS = _stars()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import selfie_cards as SC  # noqa: E402
 
 SUN_GLOW = ('<defs><radialGradient id="psSunGlow"><stop offset="0" stop-color="#ffd59a" stop-opacity=".75"/>'
             '<stop offset=".45" stop-color="#ffb37a" stop-opacity=".28"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>'
@@ -380,7 +382,8 @@ def write_scenes():
         tall = svg.replace('viewBox="-100 -40 1200 240"', 'viewBox="%s"' % TALL_VB, 1)
         if tall == svg:
             die("pano-%s: the band viewBox was not found" % key)
-        tall = tall[:tall.rindex("</svg>")] + STARS + "</svg>\n"
+        # planes crossing and fireworks now and then in the sky (owner, 12 Dec 2026; tools/selfie_cards.py)
+        tall = tall[:tall.rindex("</svg>")] + STARS + SC.SKY + "</svg>\n"
         for name, body in (("pano-tall-" + key, tall),) + ((("pano-tall-still-" + key,
                            still.replace('viewBox="-100 -40 1200 240"', 'viewBox="%s"' % TALL_VB, 1)),) if key == BAND[0][0] else ()):
             IMG_V[name] = hashlib.sha1(body.encode("utf-8")).hexdigest()[:8]
@@ -390,6 +393,14 @@ def write_scenes():
                 n += 1
         IMG_V["pano-" + key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
         f = os.path.join(IMG_DIR, "pano-%s.svg" % key)
+        if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
+            open(f, "w", encoding="utf-8").write(svg)
+            n += 1
+    # selfie postcards for the hero fans (owner, 12 Dec 2026): our own drawings, faceless figures
+    for key in SC.KEYS:
+        svg = SC.card(key)
+        IMG_V[key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
+        f = os.path.join(IMG_DIR, key + ".svg")
         if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
             open(f, "w", encoding="utf-8").write(svg)
             n += 1
