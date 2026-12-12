@@ -53,6 +53,7 @@ GROUPS = [
         ("singapore", "Singapore", [("Singapore", "singapore")]),
         ("malaysia", "Malaysia", [("Kuala Lumpur", "kualalumpur")]),
         ("bali", "Bali", [("Bali", "bali")]),
+        ("korea", "South Korea", [("Seoul", "seoul")]),
         ("china", "China", [("Shanghai", "shanghai")]),
         ("nepal", "Nepal", [("Kathmandu", "kathmandu")]),
         ("maldives", "Maldives", [("Male", "maldives")]),
