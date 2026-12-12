@@ -119,8 +119,8 @@ ONEOFFS = [
  ("vietnam-10-day-itinerary-mid-range.html", ">Book Cu Chi Tunnels &amp; Mekong Delta tours</a> on GetYourGuide &mdash; hotel pickup and English guides included.", ">Book Cu Chi Tunnels &amp; Mekong Delta tours</a> (partner link)."),
  ("vietnam-10-day-itinerary-mid-range.html", "<tr><td>GetYourGuide</td><td>Book tours, cruises, and activities</td>", "<tr><td>Tour booking app</td><td>Book tours, cruises, and activities</td>"),
  ("vietnam-travel-packing-guide.html", "rel=\"nofollow noopener sponsored\">12Go Asia</a>).", "rel=\"nofollow noopener sponsored\">partner link</a>)."),
- ("flights.html", "Search and compare hotel deals from Trip.com — great prices worldwide.", "Search and compare hotel prices."),
- ("index.html", "Book tours, day trips, and experiences worldwide. Best price guarantee by GetYourGuide.", "Book tours, day trips, and experiences worldwide."),
+ # flights.html's hotel line went with its hotel box (w190 rebuilds the page; hotels are on /hotels, w191, B229).
+ # index.html's old tours card text went when w180 rebuilt the Book section (the Attractions card, B226, B255).
 ]
 
 NAMES = r"Airalo|GetYourGuide|Get Your Guide|Welcome Pickups|DiscoverCars|EconomyBookings|Radical Storage|Klook|KKday|Yesim|12Go|Trip\.com|Travelpayouts|Tiqets|Japan Bullet Train|Sakura Mobile|Arigato Travel"
