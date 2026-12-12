@@ -990,6 +990,12 @@ body{font-family:'DM Sans',sans-serif}
 .hm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the ocean: a deeper sea blue than the page and a soft light that moves slowly across (no wave marks: three kinds tried and dropped by the owner, 12 Dec 2026) (owner, 12 Dec 2026: "the oceans can have a slightly different color and animated - subtle") */
 .hm-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 50% 50%,rgba(70,170,230,.16),transparent 70%);animation:hmLight 18s ease-in-out infinite alternate;will-change:transform}
+.hm-sh{fill:none;stroke:#7cc8f0;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.hm-sh1{stroke-width:19px;stroke-opacity:.065}.hm-sh2{stroke-width:10px;stroke-opacity:.09}.hm-sh3{stroke-width:4.5px;stroke-opacity:.12}
+.hm-shal{animation:hmShal 7s ease-in-out infinite alternate}
+@keyframes hmShal{from{opacity:.7}to{opacity:1}}
+@media (max-width:700px){.hm-sh1{stroke-width:9px}.hm-sh2{stroke-width:5px}.hm-sh3{stroke-width:2.4px}}
+@media (prefers-reduced-motion:reduce){.hm-shal{animation:none}}
 @keyframes hmLight{from{transform:translate(-28%,-8%)}to{transform:translate(28%,10%)}}
 @media (prefers-reduced-motion:reduce){.hm-stage::after{animation:none}}
 .hm-svg[hidden]{display:none}
@@ -1232,6 +1238,12 @@ var SP={l:0,co:0,cl:[],ready:true};
  while(W.firstChild)wg.appendChild(W.firstChild);pan.appendChild(wg);
  [-D.wsize[0],D.wsize[0]].forEach(function(x){var u=document.createElementNS(NS,'use');u.setAttribute('href','#hmWorldG');u.setAttribute('x',x);u.setAttribute('aria-hidden','true');u.style.display='none';pan.appendChild(u);SP.cl.push(u)});
  W.appendChild(pan);SP.pan=pan})();
+/* shallow water along every coast (owner, 12 Dec 2026, option B): three soft bands drawn from the land's own outlines, behind the land, inside the drag group so they slide and wrap with the map */
+(function(){var NS='http://www.w3.org/2000/svg',g=document.getElementById('hmWorldG');if(!g)return;
+ var d=[].map.call(g.querySelectorAll('.hm-rest,.hm-c'),function(p){return p.getAttribute('d')||'';}).join(' ');if(!d)return;
+ var sh=document.createElementNS(NS,'g');sh.setAttribute('class','hm-shal');sh.setAttribute('aria-hidden','true');
+ [1,2,3].forEach(function(i){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','hm-sh hm-sh'+i);sh.appendChild(p);});
+ g.insertBefore(sh,g.firstChild);})();
 var jl=W.querySelector('.hm-jlab');
 SP.draw=function(o){SP.l=o;SP.pan.setAttribute('transform',o?'translate('+o.toFixed(1)+' 0)':'');
  for(var i=0;i<SP.cl.length;i++)SP.cl[i].style.display=o?'':'none';
