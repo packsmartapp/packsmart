@@ -8,9 +8,10 @@ buttons; each button is the owner's own Trip.com tracked link for that city's ho
 already carry, and the six Japan cities share the budget calculator's links, owner's choice). This sandbox cannot
 open trip.com/t/ links (Trip.com shows a "verify" page), so the city of each link is the owner's word.
 
-A search box at the top: the hotel search widgets /flights has always had (Trip.com's S14633845 on wide screens,
-S14608967 on phones) and, under them, a plain button to Trip.com's hotel search with trip_sub1=hotelspage-search, for
-browsers that hide the widgets (content blockers; seen on the owner's iPad on /flights).
+A search box at the top, "Search hotels anywhere": the hotel search widgets /flights has always had (Trip.com's
+S14633845 on wide screens, S14608967 on phones). A plain button to Trip.com's hotel search (trip_sub1=hotelspage-search)
+sits under them, hidden; a script shows it only when the browser hides the widgets (content blockers; seen on the
+owner's iPad on /flights). Owner, 12 Dec 2026: the button is not wanted when the search box shows.
 
 A city is added by adding its link to tools/hotel_links.json and its button to GROUPS. Our own words only (D47): no
 partner names, "partner links" said in the hero and the disclosure line, rel="nofollow noopener sponsored". No prices.
@@ -81,7 +82,7 @@ HERO_FAN = ("france", "kansai", "bali")
 FAQ = [
     ("How do I see prices for my dates?",
      "Tap a city: the hotel list opens on a partner site, where you set your dates and the number of guests to see "
-     "prices and availability. Or use the search box at the top of this page for any place."),
+     "prices and availability. Or use the search box at the top of this page to search anywhere."),
     ("Does PackSmart take hotel bookings?",
      "No. PackSmart does not sell rooms or take bookings. The city buttons and the search box are partner links: "
      "PackSmart may earn a commission at no extra cost to you. You book with the provider."),
@@ -147,24 +148,28 @@ def card(key, name, cities, links):
 
 
 def build_body(links):
-    jump = '<li><a href="#search">Search any place</a></li>' + "".join(
+    jump = '<li><a href="#search">Search hotels anywhere</a></li>' + "".join(
         '<li><a href="#%s">%s</a></li>' % (k, esc(n)) for k, n, _ in GROUPS)
     secs = "".join('<section class="tp-sec" id="%s"><div class="tp-wrap"><h2>%s</h2><div class="tp-grid">%s</div></div></section>'
                    % (k, esc(n), "".join(card(*c, links) for c in cards)) for k, n, cards in GROUPS)
-    search = ('<section class="tp-sec ho-search" id="search"><div class="tp-wrap"><h2>Search any place</h2>'
+    search = ('<section class="tp-sec ho-search" id="search"><div class="tp-wrap"><h2>Search hotels anywhere</h2>'
               '<div class="ho-box" data-ps-placement="hotelspage-search"><p>Search and compare hotel prices for your dates.</p>'
               '<div class="trip-d"><iframe src="https://www.trip.com/partners/ad/S14633845?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=hotelspage-search" '
               'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
               '<div class="trip-m"><iframe src="https://www.trip.com/partners/ad/S14608967?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=hotelspage-search" '
               'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
-              '<a class="ho-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Search hotels &rarr; '
-              '<small>(partner link)</small></a></div></div></section>' % SEARCH)
+              '<a class="ho-btn" id="hoBtn" hidden href="%s" target="_blank" rel="nofollow noopener sponsored">Search hotels &rarr; '
+              '<small>(partner link)</small></a></div></div></section>'
+              # the button shows only when the browser hides the search box (content blockers, seen on an iPad)
+              '<script>setTimeout(function(){var f=document.querySelectorAll(".ho-box iframe"),v=0;'
+              'for(var i=0;i<f.length;i++){if(f[i].offsetHeight>0)v=1}'
+              'if(!v){var b=document.getElementById("hoBtn");if(b)b.hidden=false}},3000)</script>' % SEARCH)
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
     return ('<main class="tp"><div class="tp-fly" aria-hidden="true"></div>'
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Hotels</p>'
             '<h1>Hotels by city, wherever you are going</h1>'
             '<p class="tp-lead">Pick a city to see its hotels, hostels and apartments, then set your dates for prices. '
-            'Going somewhere else? Search any place below.</p>'
+            'Going somewhere else? Search hotels anywhere below.</p>'
             '<ul class="tp-jump">%s</ul><p class="tp-note">The city buttons and the search box are partner links: '
             'PackSmart may earn a commission at no extra cost to you.</p></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
             '%s%s'
