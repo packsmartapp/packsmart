@@ -441,34 +441,25 @@ def _person(x, s, c, kind="", hair="short", delay=0.0, walk=True):
                      '<circle class="tp-flash" cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>') % (
             sh + P(2), P(8), sh + P(14), c["shirt"], P(4.2), P(6), sh + P(10), P(8), P(6), P(1.5),
             P(15), sh + P(13), P(9))
-    if kind in ("", "pack", "kid", "local-sweep", "local-mop"):
+    if kind in ("", "pack", "kid", "local-balloons"):
         front_arm = front_arm.replace('class="tp-af"', 'class="tp-af tp-afg"')
         front_arm += ('<g class="tp-gw"><line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" '
                       'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g>'
                       % (top, P(6), top - P(19), c["shirt"], P(4.2), P(6.6), top - P(21.5), P(2.3), c["skin"]))
-    if kind in ("local-sweep", "local-mop"):  # sweeping or mopping: the back arm pushes the broom or mop to and fro
-        front += ('<path d="M%.1f %.1f h%.1f l%.1f %.1f h-%.1f z" fill="#f3efe6"/>'
-                  % (-P(1), sh + P(10), P(7), P(.5), P(24), P(8.5)))
-        back_arm = ('<g transform="translate(0 %.1f)"><g><animateTransform attributeName="transform" type="rotate" '
-                    'values="-8;26;-8" dur="1.5s" repeatCount="indefinite"/>'
-                    '<line x1="0" y1="0" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+    if kind == "local-balloons":  # a balloon seller: the back arm holds up a bunch of balloons that bob in the breeze
+        hx, hy = P(4), sh - P(8)
+        back_arm = ('<line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
                     '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
-                    '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b08850" stroke-width="%.1f" stroke-linecap="round"/>'
-                    '%s</g></g>') % (
-            sh + P(2), P(7), P(19), c["shirt"], P(4.2), P(7.5), P(21), P(2.3), c["skin"],
-            -P(4), P(10), P(22), P(56), P(1.8),
-            '<path d="M%.1f %.1f l%.1f %.1f l-%.1f %.1f l-%.1f -%.1f z" fill="#d9b45a"/>'
-            % (P(19), P(52), P(9), P(9), P(3), P(3), P(10), P(4)) if kind == "local-sweep" else
-            '<path d="M%.1f %.1f l-%.1f %.1f M%.1f %.1f l0 %.1f M%.1f %.1f l%.1f %.1f M%.1f %.1f l%.1f %.1f" stroke="#ece6d6" '
-            'stroke-width="%.1f" stroke-linecap="round"/>'
-            % (P(22), P(56), P(4), P(6), P(22), P(56), P(7), P(22), P(56), P(4), P(6), P(22), P(56), P(8), P(3), P(2)))
-        if kind == "local-mop":  # a bucket and a wet shine on the stones
-            front += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#ffffff" opacity=".18"/>'
-                      '<path d="M%.1f %.1f h%.1f l-%.1f %.1f h-%.1f z" fill="#3fa7d6"/>'
-                      '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#2f6f8f"/>'
-                      '<path d="M%.1f %.1f q%.1f -%.1f %.1f 0" fill="none" stroke="#2b2733" stroke-width="%.1f"/>'
-                      % (P(16), g, P(16), P(2.4), P(24), g - P(14), P(14), P(1.5), P(14), P(11),
-                         P(23.5), g - P(15), P(15), P(2.4), P(1), P(25), g - P(14), P(6), P(7), P(11), P(1)))
+                    % (sh + P(2), hx, hy, c["shirt"], P(4.2), hx, hy, P(2.2), c["skin"]))
+        for k, (dx, dy, col) in enumerate(((-8, -40, "#e94560"), (3, -46, "#f2c94c"), (12, -38, "#3fa7d6"),
+                                           (-1, -33, "#7cc36a"), (8, -52, "#c06cc8"))):
+            bx, by = hx + P(dx), hy + P(dy)
+            back_arm += ('<g><animateTransform attributeName="transform" type="rotate" values="-5 %.1f %.1f;5 %.1f %.1f;-5 %.1f %.1f" '
+                         'dur="%.1fs" repeatCount="indefinite"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#e8e4f2" '
+                         'stroke-width="%.1f"/><ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>'
+                         '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#ffffff" opacity=".35"/></g>'
+                         % (hx, hy, hx, hy, hx, hy, 2.4 + k * .3, hx, hy, bx, by + P(6), P(.6), bx, by, P(5), P(6), col,
+                            bx - P(1.6), by - P(2), P(1.3), P(2)))
     if kind == "local-flowers":  # a flower stall: two buckets of flowers, holding a bunch out to passers-by
         tt = g - P(22)  # a wooden crate, buckets of flowers on it
         front += ('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#a0703f"/>'
@@ -546,24 +537,24 @@ GROUP = [  # x, scale, colours, kind, hair, delay
 # locals at work on the promenade (owner, 12 Dec 2026: "make them do their regular jobs"), facing the group (mirrored);
 # each waves once, for 3 s, as the group's guide reaches them, and the travellers wave back (B211). Each place has its
 # own cast, which fades in and out with the place (owner: "the same locals cannot be in every scene"; B212).
-LOCAL_VB = {"local-sweep": "-34 -26 68 118", "local-mop": "-40 -26 76 118", "local-flowers": "-42 -26 80 118",
-            "local-cart": "-56 -26 80 118"}
+LOCAL_VB = {"local-balloons": "-34 -60 68 152", "local-flowers": "-42 -26 80 118", "local-cart": "-56 -26 80 118"}
 CASTS = (  # one per BAND place: (left, kind, scale, colours, hair) or ("scooter", body, shirt, skin, helmet)
-    (("13%", "local-mop", .92, dict(skin="#f0c9a5", shirt="#4a78c2", pants="#4a3f55", hair="#b9b4b0"), "bun"),
+    # no cleaning jobs (owner, 12 Dec 2026: "remove any lady mopping, such a mood disaster for tourists"; B213)
+    (("13%", "local-balloons", .92, dict(skin="#f0c9a5", shirt="#4a78c2", pants="#4a3f55", hair="#b9b4b0"), "bun"),
      ("71%", "local-cart", .97, dict(skin="#e0b48f", shirt="#6f8f4e", pants="#3d4a5c", hair="#3a2a22"), "short"),
      ("scooter", "#3fa7d6", "#e8b14a", "#8d5a3b", "#e94560")),
     (("13%", "local-flowers", .93, dict(skin="#e0b48f", shirt="#c0504d", pants="#4a3f55", hair="#6b4226"), "pony"),
-     ("71%", "local-sweep", .98, dict(skin="#c68d65", shirt="#3d6fb6", pants="#3d4a5c", hair="#2b2026"), "short"),
+     ("71%", "local-balloons", .98, dict(skin="#c68d65", shirt="#3d6fb6", pants="#3d4a5c", hair="#2b2026"), "short"),
      ("scooter", "#e94560", "#f3efe6", "#f0c9a5", "#f2c94c")),
-    (("13%", "local-sweep", .9, dict(skin="#b07a55", shirt="#2b2733", pants="#2b2733", hair="#b9b4b0"), "bun"),
+    (("13%", "local-cart", .95, dict(skin="#b07a55", shirt="#f3efe6", pants="#2f3550", hair="#3a2a22"), "short"),
      ("71%", "local-flowers", .97, dict(skin="#c68d65", shirt="#3fa7d6", pants="#f3efe6", hair="#2b2026"), "short")),
     (("13%", "local-cart", .95, dict(skin="#a86e4a", shirt="#f28c38", pants="#3d4a5c", hair="#1d1719"), "short"),
-     ("71%", "local-mop", .9, dict(skin="#8d5a3b", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719"), "bun"),
+     ("71%", "local-flowers", .9, dict(skin="#8d5a3b", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719"), "bun"),
      ("scooter", "#f2c94c", "#3fa7d6", "#a86e4a", "#2b2733")),
     (("13%", "local-cart", .98, dict(skin="#5e3a26", shirt="#e94560", pants="#2f3550", hair="#1d1719", acc="#2b2733"), "cap"),
-     ("71%", "local-flowers", .92, dict(skin="#f0c9a5", shirt="#5fb07a", pants="#3a4f7a", hair="#a8642a"), "pony")),
-    (("13%", "local-mop", .93, dict(skin="#e0b48f", shirt="#f2c94c", pants="#3a4f7a", hair="#6b4226"), "pony"),
-     ("71%", "local-sweep", .97, dict(skin="#8d5a3b", shirt="#00a98c", pants="#4a4038", hair="#1d1719"), "short"),
+     ("71%", "local-balloons", .92, dict(skin="#f0c9a5", shirt="#5fb07a", pants="#3a4f7a", hair="#a8642a"), "pony")),
+    (("13%", "local-balloons", .93, dict(skin="#e0b48f", shirt="#f2c94c", pants="#3a4f7a", hair="#6b4226"), "pony"),
+     ("71%", "local-cart", .97, dict(skin="#8d5a3b", shirt="#00a98c", pants="#4a4038", hair="#1d1719"), "short"),
      ("scooter", "#7cc36a", "#e94560", "#f0c9a5", "#3fa7d6")),
 )
 
@@ -608,9 +599,10 @@ def locals_html():
                 continue
             left, k, sc, c, h = e
             vb = LOCAL_VB[k]
-            out += ('<div class="tp-local" style="left:%s;width:%spx;margin-left:-%spx"><svg viewBox="%s" focusable="false">'
-                    '<g transform="scale(-1 1)">%s</g></svg></div>'
-                    % (left, vb.split()[2], int(vb.split()[2]) // 2, vb, _person(0, sc, c, k, h, 0, walk=False)))
+            out += ('<div class="tp-local" style="left:%s;width:%spx;height:%spx;margin-left:-%spx"><svg viewBox="%s" '
+                    'focusable="false"><g transform="scale(-1 1)">%s</g></svg></div>'
+                    % (left, vb.split()[2], vb.split()[3], int(vb.split()[2]) // 2, vb,
+                       _person(0, sc, c, k, h, 0, walk=False)))
         out += "</div>"
     return out
 
