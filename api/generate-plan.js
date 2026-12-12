@@ -233,9 +233,9 @@ Skip the line tickets, guided tours, and unique local experiences.
 Pre-book reliable airport pickups in 350+ destinations worldwide.
 [👉 Book on Welcome Pickups](https://tp.media/r?marker=711400&trs=508747&p=8919&u=https%3A%2F%2Fwelcomepickups.com&campaign_id=627) — Trusted drivers, fixed prices
 
-**✈️ Search Flights & Hotels**
-Compare prices across hundreds of airlines and hotels worldwide.
-[👉 Search on PackSmart](https://www.packsmartapp.com/flights.html) — Results from 100+ providers
+**✈️ Search Flights**
+Compare fares across hundreds of airlines, with a price calendar for the cheapest dates.
+[👉 Search flights on PackSmart](https://www.packsmartapp.com/flights) — Popular routes and the cheapest dates
 
 *Prices and availability may vary. Some links are affiliate links — we may earn a small commission at no extra cost to you. This helps keep PackSmart free!*`;
 
