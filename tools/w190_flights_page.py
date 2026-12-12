@@ -114,37 +114,74 @@ FAQ = [
 CSS = """<style id="fl-css">
 .fl-search{padding:0 0 10px;margin-top:-150px;position:relative;z-index:2}
 .fl-box{background:#fff;border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -30px rgba(15,15,35,.55),0 10px 24px -16px rgba(15,15,35,.25)}
-.fl-box h2{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}
 .fl-box>p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+/* the search as a boarding pass (owner, 12 Dec 2026: "make it look cooler"): a navy stub with the title and a barcode, a perforated tear line, the search below */
+.fl-pass-box{padding:0;overflow:visible}
+.fl-stub{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:20px 20px 0 0;color:#fff;background:radial-gradient(60% 140% at 100% 0%,rgba(0,201,167,.35),transparent 60%),linear-gradient(120deg,#13142e,#24275a)}
+.fl-stub .fl-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.fl-stub .fl-ic svg{width:24px;height:18px;fill:#5ee6cc;transform:rotate(-20deg)}
+.fl-stub h2{margin:0;font-size:1.3rem;letter-spacing:-.01em;color:#fff}
+.fl-stub small{display:block;color:#aeb3d1;font-size:.8rem;font-weight:500;margin-top:2px}
+.fl-bar{margin-left:auto;flex:none;width:150px;height:38px;opacity:.8;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 13px)}
+.fl-tear{position:relative;height:0;border-top:2px dashed #d9d4ea;margin:0 22px}
+.fl-tear::before,.fl-tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(15,15,35,.06)}
+.fl-tear::before{left:-34px}.fl-tear::after{right:-34px}
+.fl-in{padding:12px 20px 16px}
+.fl-in>p.fl-tip{margin:0 0 6px;color:var(--muted);font-size:.85rem}
 #tpwl-search{min-height:120px}
 #tpwl-tickets{min-height:0}
 .fl-disc{font-size:.8rem;color:#6b7080;margin:12px 0 0;line-height:1.5}
 .fl-disc a,.tp-faq a{color:#00866f;font-weight:700}
-.fl-from{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-.fl-from button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 15px;border-radius:999px;border:1.5px solid #E94560;background:rgba(255,255,255,.6);color:#c42e4a;cursor:pointer;line-height:1.2}
+.fl-from{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.fl-from button,.fl-to button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 15px;border-radius:999px;border:1.5px solid #E94560;background:rgba(255,255,255,.6);color:#c42e4a;cursor:pointer;line-height:1.2}
 .fl-from button:hover{background:#fff}
 .fl-from button[aria-pressed="true"]{background:#E94560;color:#fff}
 .fl-lab{font-weight:700;margin:0 0 10px;color:var(--ink)}
+.fl-note{margin:0 0 18px;color:var(--muted);font-size:.85rem}
 .fl-panel h3.fl-ph{font-size:1.05rem;margin:0 0 12px;color:var(--muted);font-weight:700}
-a.tp-card.fl-rt{color:inherit;text-decoration:none}
-a.tp-card.fl-rt h3{display:flex;align-items:baseline;gap:6px}
-.fl-rt .fl-arr{color:#E94560}
-.fl-rt .fl-go{margin-top:auto;padding-top:8px;color:#c42e4a;font-weight:700;font-size:.92rem}
+/* the route cards as boarding passes (owner: "can you make look cooler?"): the drawing, a live fare tag, then the airport codes with a flight path, a tear line and the call */
+a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
+.fl-rt .tp-pic{margin-bottom:0}
+.fl-fare{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:var(--ink);font-weight:700;font-size:.82rem;line-height:1.15;padding:6px 10px;border-radius:12px;box-shadow:0 8px 18px -8px rgba(15,15,35,.55);text-align:right}
+.fl-fare b{display:block;font-size:1.05rem;color:#c42e4a;letter-spacing:-.01em}
+.fl-fare[hidden]{display:none}
+.fl-pass{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.fl-pass>div{min-width:0}
+.fl-pass b{display:block;font-size:1.55rem;letter-spacing:.04em;line-height:1;font-variant-numeric:tabular-nums}
+.fl-pass small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-pass .fl-r{text-align:right}
+.fl-path{flex:1;position:relative;height:16px;min-width:40px}
+.fl-path::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted rgba(233,69,96,.55)}
+.fl-path svg{position:absolute;left:50%;top:0;width:22px;height:16px;margin-left:-11px;fill:#E94560;transition:transform .5s ease}
+.fl-rt:hover .fl-path svg{transform:translateX(18px)}
+.fl-rt h3{font-size:1.05rem;margin:0}
+.fl-rt p.fl-c{margin:2px 0 0;font-size:.86rem}
+.fl-rt .fl-go{margin-top:auto;padding-top:10px;border-top:2px dashed rgba(15,15,35,.12);color:#c42e4a;font-weight:700;font-size:.92rem}
+.fl-rt .fl-sp{flex:1;min-height:10px}
 .fl-rt:hover .fl-go{text-decoration:underline}
-.fl-hot .fl-box{display:flex;flex-direction:column;align-items:center;gap:10px}
+/* the price calendar under a departure board (owner: "make it look cooler"): the route in big codes, destination chips */
+.fl-cal{margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -30px rgba(15,15,35,.5)}
+.fl-board{color:#fff;padding:18px 20px 16px;background:radial-gradient(50% 120% at 100% 0%,rgba(233,69,96,.28),transparent 60%),linear-gradient(120deg,#13142e,#24275a)}
+.fl-board .fl-k{color:#5ee6cc;font-weight:700;font-size:.85rem;margin:0 0 6px}
+.fl-board h3{margin:0;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fl-board h3 span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 10px}
+.fl-board h3 svg{width:30px;height:22px;fill:#E94560}
+.fl-board p{margin:10px 0 0;color:#c9cce6;font-size:.9rem;line-height:1.45}
+.fl-to{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.fl-to button{border-color:rgba(255,255,255,.35);background:transparent;color:#fff;font-size:.86rem;padding:7px 12px}
+.fl-to button:hover{background:rgba(255,255,255,.1)}
+.fl-to button[aria-pressed="true"]{background:#00C9A7;border-color:#00C9A7;color:#0f0f23}
+#flCal{min-height:420px;padding:6px 4px 0}
+.fl-cal small{display:block;color:#777;font-size:.78rem;padding:4px 20px 14px}
+@media (max-width:760px){.fl-board{padding:16px 14px 14px}#flCal{min-height:380px;padding:4px 0 0}.fl-cal small{padding:4px 14px 12px}}
+.fl-hot .fl-box{display:flex;flex-direction:column;align-items:center;gap:12px}
 .fl-hot .trip-d{width:100%;overflow:hidden;border-radius:10px}
 .fl-hot .trip-d iframe{width:100%;height:200px;border:0;display:block}
 .fl-hot .trip-m{display:none;width:320px;max-width:100%;overflow:hidden;border-radius:10px}
 .fl-hot .trip-m iframe{width:320px;height:320px;border:0;display:block}
-@media (max-width:760px){.fl-search{margin-top:-170px}.fl-hot .trip-d{display:none}.fl-hot .trip-m{display:block}.fl-box{padding:14px 12px 12px}}
-.fl-cal{margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 20px 14px;box-shadow:0 18px 40px -28px rgba(15,15,35,.4)}
-.fl-cal h3{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}
-.fl-cal>p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.45}
-.fl-cal label{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin:0 0 6px}
-.fl-cal select{font:inherit;font-weight:700;padding:8px 34px 8px 12px;border-radius:999px;border:1.5px solid #00C9A7;background:#fff;color:var(--ink);max-width:100%}
-#flCal{min-height:420px;margin:0 -8px}
-.fl-cal small{display:block;color:#777;font-size:.78rem;margin-top:6px}
-@media (max-width:760px){.fl-cal{padding:16px 12px 12px}#flCal{min-height:380px;margin:0 -6px}}
+.fl-hbtn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:.95rem}
+.fl-hbtn:hover{background:#c9334d}
+@media (max-width:760px){.fl-search{margin-top:-170px}.fl-hot .trip-d{display:none}.fl-hot .trip-m{display:block}.fl-box{padding:14px 12px 12px}.fl-pass-box{padding:0}.fl-stub{padding:14px}.fl-bar{display:none}.fl-in{padding:10px 12px 14px}.fl-tear{margin:0 14px}.fl-tear::before{left:-26px}.fl-tear::after{right:-26px}}
 body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
 body.showing-results .fl-search{margin-top:0;padding-top:90px}
 </style>"""
@@ -165,26 +202,52 @@ JS = """<script>
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-o'), true); }); });
   // the price calendar: one route at a time, the destinations of the place picked above; loads when it comes near the screen
-  var sel = document.getElementById('flTo'), box = document.getElementById('flCal'), from = '', seen = false;
+  var tos = document.getElementById('flTo'), box = document.getElementById('flCal'), from = '', to = '', seen = false;
+  var bo = document.getElementById('flBo'), bd = document.getElementById('flBd');
   function draw() {
-    if (!seen || !from || !sel.value) return;
+    if (bo) { bo.textContent = from; bd.textContent = to; }
+    if (!seen || !from || !to) return;
     box.innerHTML = '';
     var sc = document.createElement('script');
     sc.async = true; sc.charset = 'utf-8';
-    sc.src = CAL.replace('__O__', from).replace('__D__', sel.value);
+    sc.src = CAL.replace('__O__', from).replace('__D__', to);
     box.appendChild(sc);
   }
+  function setTo(d) {
+    to = d;
+    tos.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === d ? 'true' : 'false'); });
+  }
   function fill(code) {
-    from = code; var keep = sel.value; sel.innerHTML = '';
+    from = code; var keep = to; tos.innerHTML = '';
+    var first = '';
     document.querySelectorAll('.fl-panel[data-o="' + code + '"] .fl-rt').forEach(function (a) {
-      var o = document.createElement('option'); o.value = a.getAttribute('data-d'); o.textContent = a.querySelector('h3').textContent; sel.appendChild(o);
+      var d = a.getAttribute('data-d'), li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-d', d); b.textContent = a.querySelector('.fl-r small').textContent;
+      b.addEventListener('click', function () { setTo(d); draw(); if (typeof gtag === 'function') gtag('event', 'flights_calendar', { from: from, to: d }); });
+      li.appendChild(b); tos.appendChild(li); if (!first) first = d;
     });
-    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+    setTo(keep && tos.querySelector('button[data-d="' + keep + '"]') ? keep : first);
     draw();
   }
-  if (sel && box) {
-    var p0 = pick; pick = function (code, track) { var ok = p0(code, track); if (ok) fill(code); return ok; };
-    sel.addEventListener('change', function () { draw(); if (typeof gtag === 'function') gtag('event', 'flights_calendar', { from: from, to: sel.value }); });
+  // live "from" fares on the route cards (api/route-fares.js), once per departure city; the cards work without them
+  var fares = {};
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function showFares(code, f) {
+    document.querySelectorAll('.fl-panel[data-o="' + code + '"] .fl-fare').forEach(function (el) {
+      var v = f[el.getAttribute('data-d')];
+      if (v) { el.innerHTML = 'from<b></b>'; el.querySelector('b').textContent = money(v); el.hidden = false; }
+    });
+  }
+  function loadFares(code) {
+    if (fares[code]) return;
+    fares[code] = 1;
+    fetch('/api/route-fares?from=' + code).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.ok && j.fares) { showFares(code, j.fares); var n = document.getElementById('flNote'); if (n) n.hidden = false; }
+    }).catch(function () {});
+  }
+  var p0 = pick;
+  pick = function (code, track) { var ok = p0(code, track); if (ok) { loadFares(code); if (tos && box) fill(code); } return ok; };
+  if (tos && box) {
     var go = function () { if (!seen) { seen = true; draw(); } };
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '400px' }); io.observe(box); } else go();
   }
@@ -213,13 +276,35 @@ def routes():
     return r
 
 
+PLANE = ('<svg viewBox="-11 -8 22 16"><path d="M-9 0 L6 -1.6 L9 0 L6 1.6 Z"/><path d="M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z"/>'
+         '<path d="M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z"/></svg>')
+
+
 def route_card(o, oname, d, link):
     name, scene, country = TO[d]
     if scene not in T.IMG_V:
         die("no drawn scene for " + scene)
     return ('<a class="tp-card fl-rt" data-d="%s" href="%s" target="_blank" rel="nofollow noopener sponsored">%s'
-            '<h3>%s</h3><p>%s, from %s</p><span class="fl-go">See the cheapest dates &rarr;</span></a>'
-            % (d, link, T.pic(scene), esc(name), esc(country), esc(oname)))
+            '<span class="fl-fare" data-d="%s" hidden></span>'
+            '<div class="fl-pass"><div><b>%s</b><small>%s</small></div><span class="fl-path" aria-hidden="true">%s</span>'
+            '<div class="fl-r"><b>%s</b><small>%s</small></div></div>'
+            '<h3>%s</h3><p class="fl-c">%s</p><span class="fl-sp"></span><span class="fl-go">See the cheapest dates &rarr;</span></a>'
+            % (d, link, T.pic(scene), d, o, esc(oname), PLANE, d, esc(name), esc(name) + ", " + esc(country),
+               "Return flights from " + esc(oname)))
+
+
+def write_api_routes(r):
+    by = {}
+    for k in sorted(r):
+        o, d = k.split("-")
+        by.setdefault(o, []).append(d)
+    js = ("// Written by tools/w190_flights_page.py from tools/flight_routes.json: the routes on /flights, the only ones\n"
+          "// api/route-fares.js answers for. Do not edit by hand.\n"
+          "export const ROUTES = " + json.dumps(by, sort_keys=True) + ";\n")
+    f = os.path.join(ROOT, "api", "_flight_routes.js")
+    if not os.path.exists(f) or open(f, encoding="utf-8").read() != js:
+        open(f, "w", encoding="utf-8").write(js)
+        print("w190: wrote api/_flight_routes.js")
 
 
 def build_body(r):
@@ -250,25 +335,32 @@ def build_body(r):
             '<li><a href="/activities?src=flights">Tours and activities</a></li></ul>'
             '<p class="tp-note">The search, the route cards and the hotel search are partner links: PackSmart may earn a '
             'commission at no extra cost to you.</p></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
-            '<section class="fl-search"><div class="tp-wrap"><div class="fl-box" data-ps-placement="flightspage-search">'
-            '<h2>Search flights</h2><p>Change the language and currency inside the search.</p>'
+            '<section class="fl-search"><div class="tp-wrap"><div class="fl-box fl-pass-box" data-ps-placement="flightspage-search">'
+            '<div class="fl-stub"><span class="fl-ic" aria-hidden="true">__PLANE__</span><div><h2>Search flights</h2>'
+            '<small>Any route, any dates</small></div><span class="fl-bar" aria-hidden="true"></span></div>'
+            '<div class="fl-tear" aria-hidden="true"></div><div class="fl-in">'
+            '<p class="fl-tip">Change the language and currency inside the search.</p>'
             '<div id="tpwl-search"></div><div id="tpwl-tickets"></div>'
             '<p class="fl-disc">PackSmart is not a travel agency. The flight search is run by a partner: when you pick a '
             'result, you book on the airline&rsquo;s or booking site&rsquo;s own page, under its terms. Fares change '
-            'often. <a href="/terms">Full terms</a></p></div></div></section>'
+            'often. <a href="/terms">Full terms</a></p></div></div></div></section>'
             '<section class="tp-sec fl-hide" id="routes"><div class="tp-wrap"><h2>Popular routes</h2>'
-            '<p class="fl-lab">Where do you fly from?</p><ul class="fl-from" id="flFrom">%s</ul>%s'
-            '<div class="fl-cal" id="calendar" data-ps-placement="flightspage-calendar"><h3>Price calendar</h3>'
+            '<p class="fl-lab">Where do you fly from?</p><ul class="fl-from" id="flFrom">%s</ul>'
+            '<p class="fl-note" id="flNote" hidden>&ldquo;From&rdquo; fares are the lowest return fares found in recent '
+            'searches, in US dollars. They change often; the dates and the final fare are on the partner&rsquo;s page.</p>%s'
+            '<div class="fl-cal" id="calendar" data-ps-placement="flightspage-calendar"><div class="fl-board">'
+            '<p class="fl-k">Price calendar</p><h3 aria-live="polite"><span id="flBo">DEL</span>__PLANE__<span id="flBd">TYO</span></h3>'
             '<p>Fares found for each month and day, for a round trip of 7 to 14 days. Tap a month to see its days, '
-            'then a day to search it (partner search).</p>'
-            '<label for="flTo">To</label> <select id="flTo" aria-label="Destination"></select>'
+            'then a day to search it (partner search).</p><ul class="fl-to" id="flTo" aria-label="Destination"></ul></div>'
             '<div id="flCal"></div><small>Fares come from recent searches and change often.</small></div></div></section>'
             '<section class="tp-sec fl-hot fl-hide" id="hotels"><div class="tp-wrap"><h2>Hotels</h2>'
             '<div class="fl-box" data-ps-placement="flightspage-hotels"><p>Search and compare hotel prices for your dates.</p>'
             '<div class="trip-d"><iframe src="https://www.trip.com/partners/ad/S14633845?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=searchbox-hotels" '
             'id="S14633845" title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
             '<div class="trip-m"><iframe src="https://www.trip.com/partners/ad/S14608967?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=searchbox-hotels" '
-            'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div></div></div></section>'
+            'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
+            '<a class="fl-hbtn" href="https://www.trip.com/hotels/?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=flightspage-hotels" '
+            'target="_blank" rel="nofollow noopener sponsored">Search hotels &rarr; <small>(partner link)</small></a></div></div></section>'
             '<section class="tp-fit fl-hide"><div class="tp-wrap"><div class="tp-box"><h2>Before you book</h2><ul>'
             '<li>check the total with bags and seats</li><li>check the entry and transit rules for every stop</li>'
             '<li>leave time between flights on separate tickets</li></ul></div></div></section>'
@@ -276,7 +368,7 @@ def build_body(r):
             '<p class="tp-disc">The flight search, the route cards and the hotel search are partner links: PackSmart may '
             'earn a commission at no extra cost to you. <a href="/affiliate-disclosure">Affiliate disclosure</a></p>'
             '</div></section></main>\n'
-            % ("".join(T.pic(k, "tp-pc", False) for k in HERO_FAN), chips, panels, faq))
+            % ("".join(T.pic(k, "tp-pc", False) for k in HERO_FAN), chips, panels, faq)).replace("__PLANE__", PLANE)
 
 
 def jsonld():
@@ -292,6 +384,7 @@ def main():
     T.write_scenes()
     W.write_extra_scenes()
     r = routes()
+    write_api_routes(r)
     about = open(os.path.join(PUB, "about.html"), encoding="utf-8").read()
     i_hero, i_foot = about.find("<!-- HERO -->"), about.find('<footer class="footer">')
     if i_hero < 0 or i_foot < i_hero:

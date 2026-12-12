@@ -32,6 +32,7 @@ This page says what exists and where. It does not repeat file contents, because 
 
 - `api/_about.js`
 - `api/_checklist.js`
+- `api/_flight_routes.js`
 - `api/_guide_mail.js`
 - `api/_japan_kb.js`
 - `api/_japan_lessons.js`
@@ -52,6 +53,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/generate-plan.js`
 - `api/inbound.js`
 - `api/landed.js`
+- `api/route-fares.js`
 - `api/share-plan.js`
 - `api/subscribe.js`
 - `api/weather.js`
