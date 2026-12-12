@@ -230,7 +230,7 @@ def _monkey(col="#7a5232"):
 EXTRAS["greece"] += (_dolphin(610, 118, 9, 0, .5) + _dolphin(628, 119, 9, .35, .42) + _dolphin(880, 117, 11, 4, .45) +
                      _dolphin(760, 162, 6, 2, .45, "#c8d6e6"))
 EXTRAS["italy"] += (_cow(246, 109, moo=True) + _cow(270, 108, True, 2.2) + _cow(582, 109, False, 1.1) +
-                    _cow(604, 108, True, 3.4, moo=True) + _cow(706, 109, False, 5))
+                    _cow(604, 108, True, 3.4, moo=True))
 EXTRAS["thailand"] += (
     '<g transform="translate(186 151) scale(1.4)"><g>%s<animateMotion path="M0 0 q5 -9 10 0 q5 -9 10 0 q5 -9 10 0 '
     'q5 -9 10 0 l0 0 q-5 -9 -10 0 q-5 -9 -10 0 q-5 -9 -10 0 q-5 -9 -10 0" dur="9s" repeatCount="indefinite"/></g></g>'
