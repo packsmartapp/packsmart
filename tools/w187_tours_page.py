@@ -83,6 +83,99 @@ def scene_svg(kind, vb="220 -40 560 240"):
             '<rect x="-700" y="-300" width="2400" height="600" fill="url(#tsBg)"/>' + land + fg + '</svg>\n')
 
 
+# locals at work inside the band's places (owner, 12 Dec 2026: "make them do their regular jobs - riding a scooter,
+# or rowing a boat in the lake, or a trekker up a mountain, or someone from the roof drying their clothes").
+# Tiny figures in the pano pictures only (not the cards), in the pictures' own units (x -100..1100, y -40..200; the
+# promenade hides y > 176). SVG animation; pano-still-<key>.svg is the same picture without them, for reduced motion.
+def _tiny(shirt, skin="#c68d65", hat=None, legs=True):
+    """A distant figure, feet at 0,0, about 9 units tall."""
+    f = ('<line x1="0" y1="0" x2="0" y2="-3.2" stroke="#2b2733" stroke-width="1.6" stroke-linecap="round"/>' if legs else "")
+    f += ('<line x1="0" y1="-3.4" x2="0" y2="-6.6" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>'
+          '<circle cx="0" cy="-8.4" r="1.5" fill="%s"/>' % (shirt, skin))
+    if hat == "cone":
+        f += '<path d="M-3.6 -8.6 L0 -11.6 L3.6 -8.6 z" fill="#e3cf94"/>'
+    elif hat == "helmet":
+        f += '<path d="M-1.7 -8.8 a1.7 1.7 0 0 1 3.4 0 z" fill="#f2c94c"/>'
+    return f
+
+
+def _swing(cx, cy, a, b, dur, begin=0):
+    return ('<animateTransform attributeName="transform" type="rotate" values="%s %s %s;%s %s %s;%s %s %s" '
+            'dur="%ss" begin="%ss" repeatCount="indefinite"/>' % (a, cx, cy, b, cx, cy, a, cx, cy, dur, begin))
+
+
+def _drift(pts, dur):
+    return ('<animateTransform attributeName="transform" type="translate" values="%s" dur="%ss" '
+            'repeatCount="indefinite"/>' % (";".join("%s %s" % p for p in pts), dur))
+
+
+def _rowboat(shirt, skin, hat=None, cargo=False):
+    """A small boat seen side on, the rower's oar sweeping. Origin at the waterline."""
+    g = '<path d="M-13 -1.5 h26 l-3.5 4 h-19 z" fill="#6b4a2e"/>'
+    if cargo:
+        g += "".join('<circle cx="%s" cy="-2.6" r="1.6" fill="%s"/>' % (x, col)
+                     for x, col in ((3, "#f2c94c"), (6, "#e94560"), (9, "#7cc36a"), (4.6, "#f28c38")))
+    g += '<g transform="translate(-4 -1.5)">%s</g>' % _tiny(shirt, skin, hat, legs=False)
+    g += ('<line x1="-4" y1="-5.5" x2="-12" y2="2.5" stroke="#d9b77a" stroke-width="1.1" stroke-linecap="round">%s</line>'
+          % _swing(-4, -5.5, -18, 22, 1.8))
+    return '<g transform="scale(1.6)">%s</g>' % g
+
+
+EXTRAS = {
+    # a rower drifting across the lake, a trekker on a zigzag trail up the mountain
+    "fuji": ('<g transform="translate(230 168)"><g>%s<g>%s</g></g></g>'
+             % (_drift(((0, 0), (300, 0), (0, 0)), 80), _rowboat("#e94560", "#e0b48f", "cone")) +
+             '<path d="M250 142 L320 126 L300 120 L362 104 L345 98 L398 84" fill="none" stroke="#e8e4f2" '
+             'stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 2"/>'
+             '<g><g transform="scale(1.4)">%s</g>%s</g>' % (_tiny("#f28c38", "#c68d65", "helmet") +
+                                     '<rect x="-3.2" y="-7" width="2" height="3.4" rx=".6" fill="#3d6fb6"/>'
+                                     '<line x1="1.6" y1="-4.5" x2="2.6" y2="0" stroke="#d9b77a" stroke-width=".7"/>',
+                                     '<animateMotion dur="48s" repeatCount="indefinite" '
+                                     'path="M250 142 L320 126 L300 120 L362 104 L345 98 L398 84"/>')),
+    # washing pegged on a line between two windows, a sculler on the Arno
+    "italy": ('<line x1="598" y1="131" x2="650" y2="133" stroke="#f3efe6" stroke-width=".6"/>' +
+              "".join('<g transform="translate(%s %s)"><path d="M-3 0 h6 v%s h-6 z" fill="%s">%s</path></g>'
+                      % (x, 131.4 + (x - 598) * .04, h, col, _swing(0, 0, -6, 6, 2.4, b))
+                      for x, h, col, b in ((604, 7, "#e94560", 0), (614, 5, "#f2c94c", .4), (624, 8, "#4a78c2", .8),
+                                           (634, 5, "#ffffff", .2), (643, 6, "#7cc36a", .6))) +
+              '<g transform="translate(150 166)"><g>%s<g>%s</g></g></g>'
+              % (_drift(((0, 0), (640, 0)), 60), '<g transform="scale(1.5)"><path d="M-16 -.5 h32 l-3 2 h-26 z" fill="#f3efe6"/>'
+                 '<g transform="translate(0 -.5)">%s</g><line x1="-8" y1="-.5" x2="8" y2="-.5" stroke="#d9b77a" '
+                 'stroke-width=".9">%s</line>' % (_tiny("#3d6fb6", "#f0c9a5", legs=False), _swing(0, -.5, -20, 20, 1.4)) + '</g>')),
+    # someone on a flat roof hanging out the washing, a fisherman rowing in the bay
+    "greece": ('<g transform="translate(452 70) scale(1.5) translate(-552 -68)">' '<line x1="541" y1="60" x2="541" y2="68" stroke="#8a7562" stroke-width=".8"/>'
+               '<line x1="566" y1="60" x2="566" y2="68" stroke="#8a7562" stroke-width=".8"/>'
+               '<line x1="541" y1="60.5" x2="566" y2="60.5" stroke="#8a7562" stroke-width=".5"/>' +
+               "".join('<g transform="translate(%s 60.8)"><path d="M-2.4 0 h4.8 v%s h-4.8 z" fill="%s">%s</path></g>'
+                       % (x, h, col, _swing(0, 0, -8, 8, 2.2, b))
+                       for x, h, col, b in ((545, 5, "#3d6fb6", 0), (551, 4, "#e94560", .5), (557, 5.5, "#ffffff", .3))) +
+               '<g transform="translate(561 68)">%s<line x1="0" y1="-6" x2="-2" y2="-9.5" stroke="#c0504d" '
+               'stroke-width="1.2" stroke-linecap="round">%s</line></g>'
+               % (_tiny("#c0504d", "#b07a55"), _swing(0, -6, -25, 15, 1.6)) + '</g>' +
+               '<g transform="translate(700 158)"><g>%s<g>%s</g></g></g>'
+               % (_drift(((0, 0), (150, -4), (0, 0)), 56), _rowboat("#3d6fb6", "#a86e4a"))),
+    # a floating-market boat with fruit, paddled along the water
+    "thailand": ('<g transform="translate(280 158)"><g>%s<g>%s</g></g></g>'
+                 % (_drift(((0, 0), (300, 0), (0, 0)), 64), _rowboat("#2f6f8f", "#a86e4a", "cone", cargo=True))),
+    # a window cleaner riding a cradle up and down a tower, a kayaker on the river
+    "usa": ('<line x1="548" y1="62" x2="548" y2="150" stroke="#cfd6e4" stroke-opacity=".5" stroke-width=".4"/>'
+            '<line x1="570" y1="62" x2="570" y2="150" stroke="#cfd6e4" stroke-opacity=".5" stroke-width=".4"/>'
+            '<g><g>%s<g transform="scale(1.5)"><rect x="-9" y="0" width="18" height="2.4" fill="#f2c94c"/><line x1="-9" y1="-5" x2="9" y2="-5" '
+            'stroke="#f2c94c" stroke-width=".7"/><g transform="translate(-2 0)">%s</g><line x1="1" y1="-6" x2="5" y2="-8" '
+            'stroke="#4a78c2" stroke-width="1" stroke-linecap="round">%s</line></g></g></g>'
+            % (_drift(((559, 76), (559, 138), (559, 76)), 30), _tiny("#4a78c2", "#e0b48f", "helmet"),
+               _swing(1, -6, -30, 30, .9)) +
+            '<g transform="translate(220 168)"><g>%s<g transform="scale(1.6)"><path d="M-10 -1 h20 l-2 2 h-16 z" fill="#e94560"/><g>%s</g>'
+            '<line x1="-7" y1="-6" x2="7" y2="0" stroke="#d9b77a" stroke-width=".9">%s</line></g></g>'
+            % (_drift(((0, 0), (360, 0), (0, 0)), 60), _tiny("#f2c94c", "#8d5a3b", legs=False), _swing(0, -3, -30, 30, 1.2)) + '</g>'),
+    # a kayaker paddling across the harbour
+    "australia": ('<g transform="translate(240 170)"><g>%s<g transform="scale(1.6)"><path d="M-10 -1 h20 l-2 2 h-16 z" fill="#f2c94c"/><g>%s</g>'
+                  '<line x1="-7" y1="-6" x2="7" y2="0" stroke="#d9b77a" stroke-width=".9">%s</line></g></g>'
+                  % (_drift(((0, 0), (420, 0), (0, 0)), 64), _tiny("#e94560", "#f0c9a5", legs=False),
+                     _swing(0, -3, -30, 30, 1.2)) + '</g>'),
+}
+
+
 def write_scenes():
     os.makedirs(IMG_DIR, exist_ok=True)
     n = 0
@@ -94,7 +187,22 @@ def write_scenes():
             open(f, "w", encoding="utf-8").write(svg)
             n += 1
     for key, _ in BAND:
-        svg = scene_svg(SCENES[key], "-100 -40 1200 240")
+        still = scene_svg(SCENES[key], "-100 -40 1200 240")
+        if key == "italy":  # the scene's parked scooter sits under the promenade; only its handlebar would show
+            v0 = still.find('<g transform="translate(560 196)">')
+            if v0 < 0:
+                die("pano-italy: the parked scooter was not found")
+            still = still[:v0] + still[still.index("</g>", still.index('fill="#fff4c8"', v0)) + 4:]
+        if key not in EXTRAS:
+            die("no locals at work for the band place %s (EXTRAS)" % key)
+        svg = still[:still.rindex("</svg>")] + EXTRAS[key] + "</svg>\n"
+        IMG_V["pano-still-" + key] = hashlib.sha1(still.encode("utf-8")).hexdigest()[:8]
+        f = os.path.join(IMG_DIR, "pano-still-%s.svg" % key)
+        if key != BAND[0][0]:  # only the first place is shown with reduced motion
+            pass
+        elif not os.path.exists(f) or open(f, encoding="utf-8").read() != still:
+            open(f, "w", encoding="utf-8").write(still)
+            n += 1
         IMG_V["pano-" + key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
         f = os.path.join(IMG_DIR, "pano-%s.svg" % key)
         if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
@@ -181,7 +289,9 @@ CSS = """<style id="tp-css">
 .tp-scn{position:absolute;inset:0;background-size:cover;background-position:center bottom;opacity:0;transition:opacity 1.4s ease}
 .tp-scn.on{opacity:.9}
 .tp-path{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 46px),linear-gradient(#8a7562,#5f5044);box-shadow:inset 0 2px 0 rgba(255,255,255,.18)}
-.tp-local{position:absolute;bottom:12px;width:44px;height:118px;margin-left:-22px}
+.tp-local{position:absolute;bottom:12px;height:118px;transform-origin:50% 100%}
+.tp-scoot{left:0;width:80px;height:92px;margin-left:0;bottom:8px;animation:tpScoot 34s linear infinite;animation-delay:-6s}
+@keyframes tpScoot{0%{transform:translateX(calc(100vw + 40px))}62%,100%{transform:translateX(-120px)}}
 .tp-local svg,.tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
 .tp-gw{opacity:0}
 .greet .tp-afg{opacity:0}
@@ -203,7 +313,7 @@ CSS = """<style id="tp-css">
 .tp-walk{position:absolute;left:0;bottom:6px;width:370px;height:118px;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
 .tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes tpWalk{from{transform:translateX(-390px)}to{transform:translateX(calc(100vw + 20px))}}
-@media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:auto;right:6%}.tp-scn{transition:none}}
+@media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:24%}.tp-scn{transition:none}.tp-scoot{display:none}}
 .tp-hero .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:center}
 .tp-kick{color:#5ee6cc;font-weight:700;font-size:.92rem;margin:0 0 10px}
 .tp-hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
@@ -252,7 +362,7 @@ CSS = """<style id="tp-css">
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{width:31px;height:83px;margin-left:-15px;bottom:8px}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{animation-name:tpScootP;animation-duration:26s}@keyframes tpScootP{0%{transform:translateX(calc(100vw + 40px)) scale(.7)}62%,100%{transform:translateX(-120px) scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
 
@@ -330,18 +440,50 @@ def _person(x, s, c, kind="", hair="short", delay=0.0, walk=True):
                      '<circle class="tp-flash" cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>') % (
             sh + P(2), P(8), sh + P(14), c["shirt"], P(4.2), P(6), sh + P(10), P(8), P(6), P(1.5),
             P(15), sh + P(13), P(9))
-    if kind in ("", "pack", "kid") or kind.startswith("local"):
+    if kind in ("", "pack", "kid", "local-sweep"):
         front_arm = front_arm.replace('class="tp-af"', 'class="tp-af tp-afg"')
         front_arm += ('<g class="tp-gw"><line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" '
                       'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g>'
                       % (top, P(6), top - P(19), c["shirt"], P(4.2), P(6.6), top - P(21.5), P(2.3), c["skin"]))
-    if kind == "local-apron":
+    if kind == "local-sweep":  # sweeping the promenade: the back arm pushes a broom to and fro
         front += ('<path d="M%.1f %.1f h%.1f l%.1f %.1f h-%.1f z" fill="#f3efe6"/>'
                   % (-P(1), sh + P(10), P(7), P(.5), P(24), P(8.5)))
-    if kind == "local-bag":
-        back_arm += ('<path d="M-%.1f %.1f h%.1f l%.1f %.1f h-%.1f z" fill="#c8a165"/>'
-                     '<path d="M-%.1f %.1f q%.1f -%.1f %.1f 0" fill="none" stroke="#8a6a3a" stroke-width="%.1f"/>'
-                     % (P(5), sh + P(23), P(10), P(1), P(12), P(12), P(3), sh + P(23), P(3), P(5), P(6), P(1)))
+        back_arm = ('<g transform="translate(0 %.1f)"><g><animateTransform attributeName="transform" type="rotate" '
+                    'values="-8;26;-8" dur="1.5s" repeatCount="indefinite"/>'
+                    '<line x1="0" y1="0" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+                    '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
+                    '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b08850" stroke-width="%.1f" stroke-linecap="round"/>'
+                    '<path d="M%.1f %.1f l%.1f %.1f l-%.1f %.1f l-%.1f -%.1f z" fill="#d9b45a"/></g></g>') % (
+            sh + P(2), P(7), P(19), c["shirt"], P(4.2), P(7.5), P(21), P(2.3), c["skin"],
+            -P(4), P(10), P(22), P(56), P(1.8), P(19), P(52), P(9), P(9), P(3), P(3), P(10), P(4))
+    if kind == "local-cart":  # a snack cart: stirring the pot, steam rising, a striped umbrella
+        cx0, cx1, ct = P(12), P(50), g - P(40)
+        behind = ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#8a7562" stroke-width="%.1f"/>'
+                  '<path d="M%.1f %.1f q%.1f -%.1f %.1f 0 z" fill="#e94560"/>'
+                  '<path d="M%.1f %.1f q%.1f -%.1f %.1f 0 z" fill="#ffffff" opacity=".85"/>'
+                  % ((cx0 + cx1) / 2, ct, (cx0 + cx1) / 2, ct - P(46), P(1.4),
+                     cx0 - P(8), ct - P(44), (cx1 - cx0 + P(16)) / 2, P(16), cx1 - cx0 + P(16),
+                     (cx0 + cx1) / 2 - P(5), ct - P(44), P(5), P(15.5), P(10)))
+        front += ('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#c8813a"/>'
+                  '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#f2c94c"/>'
+                  '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#4a4038"/>'
+                  '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#2b2733"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#2b2733"/>'
+                  % (cx0, ct, cx1 - cx0, P(26), P(2), cx0, ct + P(8), cx1 - cx0, P(3),
+                     cx0 + P(8), ct - P(7), P(14), P(7), P(2), cx0 + P(7), g - P(6), P(6), cx1 - P(7), g - P(6), P(6)))
+        front += "".join('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" opacity="0">'
+                         '<animate attributeName="cy" values="%.1f;%.1f" dur="2.4s" begin="%.1fs" repeatCount="indefinite"/>'
+                         '<animate attributeName="opacity" values="0;.7;0" dur="2.4s" begin="%.1fs" repeatCount="indefinite"/>'
+                         '</circle>' % (cx0 + P(12 + k * 4), ct - P(8), P(2.6), ct - P(8), ct - P(30), k * .8, k * .8)
+                         for k in range(3))
+        front_arm = ('<g class="tp-af tp-afg" transform="translate(0 %.1f)"><g><animateTransform attributeName="transform" '
+                     'type="rotate" values="-70;-50;-70" dur="1.2s" repeatCount="indefinite"/>'
+                     '<line x1="0" y1="0" x2="0" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+                     '<circle cx="0" cy="%.1f" r="%.1f" fill="%s"/>'
+                     '<line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b08850" stroke-width="%.1f"/></g></g>'
+                     % (sh + P(2), P(20), c["shirt"], P(4.2), P(22.5), P(2.2), c["skin"], P(22), P(6), P(30), P(1.4)))
+        front_arm += ('<g class="tp-gw"><line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" '
+                      'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g>'
+                      % (top, P(6), top - P(19), c["shirt"], P(4.2), P(6.6), top - P(21.5), P(2.3), c["skin"]))
     if kind == "point":
         front_arm = front_arm.replace('class="tp-af"', 'class="tp-afp"')
         front_arm += ('<line class="tp-pt" x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
@@ -363,9 +505,35 @@ GROUP = [  # x, scale, colours, kind, hair, delay
     (70, .58, dict(skin="#a86e4a", shirt="#3fa7d6", pants="#c9a35f", hair="#1d1719"), "kid", "short", .3),
     (34, .98, dict(skin="#c68d65", shirt="#5fb07a", pants="#4a4038", hair="#2b2026"), "", "short", .35),
 ]
-# locals who wave at the group as it passes (owner, 12 Dec 2026): standing, facing the group (mirrored)
-LOCALS = (("14%", .92, dict(skin="#b07a55", shirt="#c0504d", pants="#4a3f55", hair="#b9b4b0"), "local-apron", "bun"),
-          ("70%", .97, dict(skin="#e0b48f", shirt="#6f8f4e", pants="#3d4a5c", hair="#3a2a22"), "local-bag", "short"))
+# locals at work on the promenade (owner, 12 Dec 2026: "make them do their regular jobs"), facing the group (mirrored);
+# each waves once, for 3 s, as the group's guide reaches them, and the travellers wave back (B211)
+LOCALS = (("13%", "-34 -26 68 118", .92, dict(skin="#b07a55", shirt="#c0504d", pants="#4a3f55", hair="#b9b4b0"),
+           "local-sweep", "bun"),
+          ("71%", "-56 -26 80 118", .97, dict(skin="#e0b48f", shirt="#6f8f4e", pants="#3d4a5c", hair="#3a2a22"),
+           "local-cart", "short"))
+
+
+def scooter_svg():
+    """A local riding a scooter along the promenade, facing left (towards the oncoming group), feet line y=88."""
+    wheel = ('<g transform="translate(%d 81)"><circle r="7" fill="#2b2733"/><circle r="2.4" fill="#cfd6e4"/>'
+             '<line x1="-5" y1="0" x2="5" y2="0" stroke="#cfd6e4" stroke-width="1"><animateTransform attributeName="transform" '
+             'type="rotate" values="0;-360" dur=".5s" repeatCount="indefinite"/></line></g>')
+    return ('<svg viewBox="-40 0 80 92" focusable="false">' + wheel % -24 + wheel % 22 +
+            '<path d="M6 80 Q8 61 26 63 Q35 66 32 80 Z" fill="#3fa7d6"/><path d="M-18 80 h28 v-4 h-28z" fill="#2f6f8f"/>'
+            '<path d="M-20 80 L-27 53 L-21 51 L-13 78 Z" fill="#3fa7d6"/><line x1="-24" y1="53" x2="-23" y2="43" '
+            'stroke="#4a4038" stroke-width="2"/><line x1="-27" y1="43" x2="-18" y2="43" stroke="#2b2733" stroke-width="2.2" '
+            'stroke-linecap="round"/><circle cx="-25.5" cy="49" r="2.2" fill="#fff4b8"/><path d="M4 62 h22 q2 -5 -2 -6 h-18 z" '
+            'fill="#2b2733"/>'
+            '<g class="tp-gw"><line x1="9" y1="37" x2="15" y2="19" stroke="#e8b14a" stroke-width="4" stroke-linecap="round"/>'
+            '<circle cx="15.5" cy="16.5" r="2.3" fill="#8d5a3b"/></g>'
+            '<line x1="14" y1="58" x2="-3" y2="59" stroke="#3a4f7a" stroke-width="6" stroke-linecap="round"/>'
+            '<line x1="-3" y1="59" x2="-8" y2="75" stroke="#3a4f7a" stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M-12 78 q0 -4 5 -4 h3 v4 z" fill="#2b2733"/>'
+            '<line x1="14" y1="57" x2="8" y2="38" stroke="#e8b14a" stroke-width="11" stroke-linecap="round"/>'
+            '<rect x="3.6" y="30" width="3.6" height="5" fill="#8d5a3b"/><circle cx="5" cy="27" r="6" fill="#8d5a3b"/>'
+            '<path d="M-1.6 27.5 a6.6 6.6 0 0 1 13.2 0 z" fill="#e94560"/>'
+            '<line x1="7" y1="39" x2="-19" y2="43" stroke="#e8b14a" stroke-width="4" stroke-linecap="round"/>'
+            '<circle cx="-20" cy="43" r="2.2" fill="#8d5a3b"/></svg>')
 
 
 def group_svg():
@@ -373,9 +541,10 @@ def group_svg():
 
 
 def locals_html():
-    return "".join('<div class="tp-local" style="left:%s"><svg viewBox="-22 -26 44 118" focusable="false">'
-                   '<g transform="scale(-1 1)">%s</g></svg></div>' % (left, _person(0, sc, c, k, h, 0, walk=False))
-                   for left, sc, c, k, h in LOCALS)
+    return "".join('<div class="tp-local" style="left:%s;width:%spx;margin-left:-%spx"><svg viewBox="%s" focusable="false">'
+                   '<g transform="scale(-1 1)">%s</g></svg></div>'
+                   % (left, vb.split()[2], int(vb.split()[2]) // 2, vb, _person(0, sc, c, k, h, 0, walk=False))
+                   for left, vb, sc, c, k, h in LOCALS) + '<div class="tp-local tp-scoot">%s</div>' % scooter_svg()
 
 
 def walkers():
@@ -385,17 +554,21 @@ def walkers():
             '<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 370 118" focusable="false">%s</svg></div>'
             '<script>(function(){try{var h=document.currentScript.parentNode,w=h.querySelector(".tp-walk"),'
             'v=w.querySelector("svg"),L=[].slice.call(h.querySelectorAll(".tp-scn")),c=h.querySelector(".tp-place"),'
-            'S=%s,i=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.pauseAnimations();return}'
+            'S=%s,i=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){[].forEach.call(h.querySelectorAll("svg"),function(s){s.pauseAnimations()});L[0].style.backgroundImage="url(%s)";return}'
             'function go(){var a=L[0],b=L[1];b.style.backgroundImage="url("+S[i][0]+")";b.classList.add("on");'
             'a.classList.remove("on");L.reverse();c.classList.add("out");setTimeout(function(){c.textContent=S[i][1];'
             'c.classList.remove("out")},500);w.classList.add("stop");v.pauseAnimations();h.classList.add("react");'
             'setTimeout(function(){h.classList.remove("react");w.classList.remove("stop");v.unpauseAnimations()},2400)}'
             'setInterval(function(){if(document.hidden)return;i=(i+1)%%S.length;var m=new Image();m.onload=go;'
-            'm.src=S[i][0]},9000);var P=[].slice.call(h.querySelectorAll(".tp-local"));setInterval(function(){'
-            'if(document.hidden)return;var r=v.getBoundingClientRect(),n=0;P.forEach(function(p){var q=p.getBoundingClientRect(),'
-            'x=q.left+q.width/2,on=x>r.left-r.width*.15&&x<r.right+r.width*.35;p.classList.toggle("greet",on);if(on)n++});'
-            'w.classList.toggle("greet",n>0)},200)}catch(e){}})();</script>'
-            % (band[0][0], locals_html(), esc(band[0][1]), group_svg(), json.dumps(band)))
+            'm.src=S[i][0]},9000);var P=[].slice.call(h.querySelectorAll(".tp-local")),n=0;'
+            'function hi(p){p.classList.add("greet");n++;setTimeout(function(){w.classList.add("greet")},500);'
+            'setTimeout(function(){p.classList.remove("greet")},3000);setTimeout(function(){if(!--n)w.classList.remove("greet")},3400)}'
+            'setInterval(function(){if(document.hidden)return;var r=v.getBoundingClientRect();P.forEach(function(p){'
+            'var q=p.getBoundingClientRect(),x=q.left+q.width/2;if(p.classList.contains("tp-scoot")){'
+            'if(!p.d&&x>r.left&&x<r.right-r.width*.3){p.d=1;hi(p)}if(x<r.left-60||x>r.right+60)p.d=0}'
+            'else{if(!p.d&&r.right>x-50&&r.right<x+20){p.d=1;hi(p)}if(r.left>x+30||r.right<x-120)p.d=0}})},150)}catch(e){}})();</script>'
+            % (band[0][0], locals_html(), esc(band[0][1]), group_svg(), json.dumps(band),
+               "/images/tours/pano-still-%s.svg?v=%s" % (BAND[0][0], IMG_V["pano-still-" + BAND[0][0]])))
 
 
 def die(msg):
