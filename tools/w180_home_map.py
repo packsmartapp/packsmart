@@ -707,7 +707,15 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .hm-in{z-index:1}
 .hm-jp{background:radial-gradient(420px 230px at 96% 48%,rgba(0,201,167,.16),transparent),radial-gradient(360px 200px at 2% 60%,rgba(242,177,52,.18),transparent)}
 .hm-list{background:radial-gradient(380px 200px at 3% 45%,rgba(233,69,96,.1),transparent),radial-gradient(420px 210px at 97% 55%,rgba(0,201,167,.12),transparent)}
-#plan.form-section{background:transparent}
+/* the planner in a frosted glass panel (owner, 12 Dec 2026: "translucent curved box"; the lead form) */
+section#plan.form-section{position:relative;box-sizing:border-box;width:calc(100% - 2*max(4vw,16px));margin:48px auto;padding:56px 48px 52px;border-radius:32px;
+background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
+border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 rgba(15,15,35,.03),0 30px 80px -20px rgba(15,15,35,.16)}
+section#plan.form-section::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(233,69,96,.45));
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (min-width:701px) and (max-width:1199px){section#plan.form-section{padding:44px 28px 40px}}
+@media (max-width:700px){section#plan.form-section{width:calc(100% - 20px);margin:28px auto;padding:32px 16px 28px;border-radius:24px}}
 .hp-guides{background:radial-gradient(420px 230px at 97% 40%,rgba(242,177,52,.18),transparent),radial-gradient(380px 220px at 2% 60%,rgba(233,69,96,.1),transparent)!important}
 .hp-book{background:radial-gradient(40% 70% at 100% 0%,rgba(0,201,167,.2),transparent 70%),radial-gradient(36% 70% at 0% 100%,rgba(233,69,96,.18),transparent 70%),radial-gradient(120% 90% at 30% 0%,#24275a 0%,#13142e 60%,#0b0b1d 100%)}
 .hm-jt,.hp-inc li,.form-card,.hp-guides .guide-card{position:relative}
