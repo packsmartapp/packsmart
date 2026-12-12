@@ -851,6 +851,14 @@ background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rg
 .hp-bc .hp-ic{background:#fff;border-radius:14px;padding:8px;box-sizing:border-box;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
 .hp-bc b{color:#fff}.hp-bc span{color:#cfd1ea}.hp-bc i{color:#5ee6cc}
 @media (max-width:700px){.hp-bc .hp-ic{padding:6px;border-radius:12px}.hp-bk-deco{display:none}}
+.hp-book .hp-bc .hp-ic.hp-ic2{width:62px;height:62px;padding:12px;border-radius:19px;margin-bottom:10px;background:linear-gradient(145deg,var(--t1),var(--t2));
+  box-shadow:0 14px 30px -10px var(--t3),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .2s;flex:0 0 auto}
+.hp-book .hp-bc .hp-ic.hp-ic2 svg{display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.hp-ic-flights{--t1:#6aa8ff;--t2:#2f63e0;--t3:rgba(64,120,255,.75)}.hp-ic-hotels{--t1:#ff8fa0;--t2:#e23d5c;--t3:rgba(233,69,96,.7)}
+.hp-ic-activities{--t1:#ffd45e;--t2:#f0901a;--t3:rgba(242,160,40,.7)}.hp-ic-tours{--t1:#3ff0cd;--t2:#00a68a;--t3:rgba(0,201,167,.7)}
+.hp-bc:hover .hp-ic.hp-ic2,.hp-bc:focus-visible .hp-ic.hp-ic2{transform:rotate(-6deg) scale(1.07)}
+@media (prefers-reduced-motion:reduce){.hp-bc:hover .hp-ic.hp-ic2{transform:none}}
+@media (max-width:700px){.hp-book .hp-bc .hp-ic.hp-ic2{width:48px;height:48px;padding:9px;border-radius:15px;margin:0}.hp-bc{grid-template-columns:48px minmax(0,1fr)}}
 """
 
 PARTICLE_START = "<script>\n// ===== INTERACTIVE PARTICLE MESH ====="
@@ -879,6 +887,23 @@ def book_activities(s):
                   '<i>Explore attractions &rarr;</i></a>', s, count=1, flags=re.S)
 
 HP_BK_DECO = '<svg class="hp-bk-deco" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="hp-globe" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2"><circle cx="1060" cy="70" r="190"/><ellipse cx="1060" cy="70" rx="80" ry="190"/><ellipse cx="1060" cy="70" rx="150" ry="190"/><path d="M870 70h380M890 -20h340M890 160h340M930 230h260"/></g><path class="hp-route" d="M20 250C260 240 420 110 700 110S1010 200 1160 60" fill="none" stroke="rgba(94,230,204,.55)" stroke-width="2.4" stroke-linecap="round"/><path class="hp-arc2" d="M-20 120C200 30 440 10 630 38" fill="none" stroke="rgba(233,69,96,.3)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 10"/><circle class="hp-dot" cx="20" cy="250" r="6" fill="#5ee6cc"/><circle class="hp-dot" cx="20" cy="250" r="13" fill="none" stroke="rgba(94,230,204,.4)" stroke-width="2"/><g class="hp-plane" transform="translate(1160 60) rotate(-43)"><path d="M14 0C14-1.6 12-2.4 10-2.4H3L-5-13H-9L-4-2.4H-11L-14-6.5H-17L-15 0L-17 6.5H-14L-11 2.4H-4L-9 13H-5L3 2.4H10C12 2.4 14 1.6 14 0Z" fill="#5ee6cc"/></g><path class="hp-arc3" d="M710 396H840" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 7"/><g class="hp-stop hp-s-hotel" transform="translate(650 40) scale(.8)"><circle r="19" fill="rgba(240,110,130,.12)" stroke="rgba(240,110,130,.55)" stroke-width="1.3"/><g fill="none" stroke="rgb(240,110,130)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M-6.5 9V-9.5H6.5V9M-10.5 9H10.5M-3 -12H3"/><g fill="rgb(240,110,130)" stroke="none"><rect x="-4.6" y="-7" width="2.4" height="2.2" rx=".4"/><rect x="-1.2" y="-7" width="2.4" height="2.2" rx=".4"/><rect x="2.2" y="-7" width="2.4" height="2.2" rx=".4"/><rect x="-4.6" y="-3" width="2.4" height="2.2" rx=".4"/><rect x="-1.2" y="-3" width="2.4" height="2.2" rx=".4"/><rect x="2.2" y="-3" width="2.4" height="2.2" rx=".4"/></g><path d="M-9 2H9L7.4 4.6H-7.4Z" fill="rgba(240,110,130,.45)"/><path d="M-1.9 9V5.8H1.9V9"/></g></g><g class="hp-stop hp-s-ticket" transform="translate(690 396) scale(.8)"><circle r="19" fill="rgba(242,195,80,.12)" stroke="rgba(242,195,80,.55)" stroke-width="1.3"/><g fill="none" stroke="rgb(242,195,80)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M-10-6H10V-2A2 2 0 0 0 10 2V6H-10V2A2 2 0 0 0-10-2Z"/><path d="M3-6V6" stroke-dasharray="2 2"/></g></g><g class="hp-stop hp-s-bus" transform="translate(860 396) scale(.8)"><circle r="19" fill="rgba(94,230,204,.12)" stroke="rgba(94,230,204,.55)" stroke-width="1.3"/><g fill="none" stroke="rgb(94,230,204)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M-8.5-8H8.5V5.5H-8.5ZM-8.5-1.5H8.5"/><circle cx="-4.5" cy="8.3" r="1.6"/><circle cx="4.5" cy="8.3" r="1.6"/></g></g><g fill="#fff"><circle class="tw" cx="120" cy="60" r="1.6"/><circle class="tw" cx="330" cy="40" r="1.2"/><circle class="tw" cx="520" cy="80" r="1.8"/><circle class="tw" cx="610" cy="30" r="1.2"/><circle class="tw" cx="820" cy="60" r="1.5"/><circle class="tw" cx="250" cy="200" r="1.1"/><circle class="tw" cx="960" cy="300" r="1.4"/><circle class="tw" cx="1130" cy="380" r="1.6"/><circle class="tw" cx="420" cy="380" r="1.2"/><circle class="tw" cx="760" cy="400" r="1.5"/><circle class="tw" cx="60" cy="150" r="1.3"/></g></svg>'
+
+HP_BK_ICONS = {'flights': '<svg viewBox="-20 -20 40 40" width="100%" height="100%" aria-hidden="true" focusable="false"><g transform="rotate(-45) scale(1.2)"><path d="M14 0C14-1.6 12-2.4 10-2.4H3L-5-13H-9L-4-2.4H-11L-14-6.5H-17L-15 0L-17 6.5H-14L-11 2.4H-4L-9 13H-5L3 2.4H10C12 2.4 14 1.6 14 0Z" fill="#fff"/></g></svg>', 'hotels': '<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="14" y="2.5" width="12" height="4.5" rx="1.2" fill="#fff"/><path d="M10 34V8.5H30V34" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="13.2" y="12" width="3.6" height="3.4" rx=".7" fill="#fff"/><rect x="18.2" y="12" width="3.6" height="3.4" rx=".7" fill="#fff"/><rect x="23.2" y="12" width="3.6" height="3.4" rx=".7" fill="#fff"/><rect x="13.2" y="18" width="3.6" height="3.4" rx=".7" fill="#fff"/><rect x="18.2" y="18" width="3.6" height="3.4" rx=".7" fill="#fff"/><rect x="23.2" y="18" width="3.6" height="3.4" rx=".7" fill="#fff"/><path d="M6.5 24.5H33.5L30.5 28.8H9.5Z" fill="#fff"/><path d="M17.3 34V30.6H22.7V34" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 34.5H36" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>', 'activities': '<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" focusable="false"><g transform="rotate(-12 20 20)"><path d="M5 11H35V16.5A3.5 3.5 0 0 0 35 23.5V29H5V23.5A3.5 3.5 0 0 0 5 16.5Z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M26.5 12.5V27.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.2 3.2"/><path d="M15.5 14.6L17.1 18 20.8 18.4 18 20.9 18.8 24.5 15.5 22.7 12.2 24.5 13 20.9 10.2 18.4 13.9 18Z" fill="#fff"/></g></svg>', 'tours': '<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="5" y="8" width="30" height="21" rx="5" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2.6"/><rect x="9" y="12" width="6" height="6" rx="1.3" fill="#fff"/><rect x="17" y="12" width="6" height="6" rx="1.3" fill="#fff"/><rect x="25" y="12" width="6" height="6" rx="1.3" fill="#fff"/><path d="M5 22.5H35" stroke="#fff" stroke-width="2.2"/><circle cx="12.5" cy="30.5" r="3.6" fill="#fff"/><circle cx="27.5" cy="30.5" r="3.6" fill="#fff"/><path d="M14 5.5H26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'}
+
+def book_icons(s):
+    """Book section icons with more impact (owner, 12 Dec 2026: "i mean these icons... can you give me more impact?"):
+    each card's icon becomes a white drawing on a tile in the card's own colour. Runs on every build; rewrites only the
+    four icon spans inside the Book section, matched by each card's link."""
+    i = s.index('<section class="hp-book" id="book">'); j = s.index('</section>', i)
+    sec = s[i:j]
+    for key, href in (("flights", "/flights"), ("hotels", "/hotels?src=home_book"),
+                      ("activities", "/activities?src=home_book"), ("tours", "/tours?src=home_book")):
+        pat = r'(<a href="%s" class="hp-bc">)<span class="hp-ic[^"]*" aria-hidden="true">.*?</svg></span>' % re.escape(href)
+        if len(re.findall(pat, sec, re.S)) != 1:
+            die("book: icon for %s not found once" % key)
+        sec = re.sub(pat, lambda m: m.group(1) + '<span class="hp-ic hp-ic2 hp-ic-%s" aria-hidden="true">%s</span>'
+                     % (key, HP_BK_ICONS[key]), sec, count=1, flags=re.S)
+    return s[:i] + sec + s[j:]
 
 def book_deco(s):
     """Book section lift (owner, 12 Dec 2026): a drawn flight route, a faint globe and stars behind the glass cards.
@@ -943,6 +968,7 @@ def main():
     s = book_hotels(s)
     s = book_packages(s)
     s = book_deco(s)
+    s = book_icons(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")
