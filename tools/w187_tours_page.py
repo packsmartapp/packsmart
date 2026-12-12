@@ -282,6 +282,26 @@ EXTRAS["usa"] += "".join(
                                    (0, 1, 2, 3, 0.5, 1.5, 2.5, 4, 0, 2, 1, 3, 5, 0.7, 1.7)))
 
 
+TALL_VB = "-100 -250 1200 450"
+
+
+def _stars():
+    import random
+    r = random.Random(7)  # fixed, so the file only changes when this code does
+    out = []
+    for k in range(70):
+        x, y = r.uniform(-100, 1100), r.uniform(-246, -58)
+        rad = r.choice((.6, .7, .8, 1, 1.2))
+        lo, hi, d, b = r.uniform(.15, .35), r.uniform(.7, 1), r.uniform(2.5, 6), r.uniform(0, 5)
+        out.append('<circle cx="%.0f" cy="%.0f" r="%s" fill="#fff6e0" opacity="%.2f"><animate attributeName="opacity" '
+                   'values="%.2f;%.2f;%.2f" dur="%.1fs" begin="%.1fs" repeatCount="indefinite"/></circle>'
+                   % (x, y, rad, lo, lo, hi, lo, d, b))
+    return '<g>%s</g>' % "".join(out)
+
+
+STARS = _stars()
+
+
 def write_scenes():
     os.makedirs(IMG_DIR, exist_ok=True)
     n = 0
@@ -318,6 +338,19 @@ def write_scenes():
         elif not os.path.exists(f) or open(f, encoding="utf-8").read() != still:
             open(f, "w", encoding="utf-8").write(still)
             n += 1
+        # wide screens (B218, owner: "this part can be used for extension of the sky"): the same picture with the sky
+        # carried up behind the headline, twinkling stars in its dark top, so tall landmarks are never cut off
+        tall = svg.replace('viewBox="-100 -40 1200 240"', 'viewBox="%s"' % TALL_VB, 1)
+        if tall == svg:
+            die("pano-%s: the band viewBox was not found" % key)
+        tall = tall[:tall.rindex("</svg>")] + STARS + "</svg>\n"
+        for name, body in (("pano-tall-" + key, tall),) + ((("pano-tall-still-" + key,
+                           still.replace('viewBox="-100 -40 1200 240"', 'viewBox="%s"' % TALL_VB, 1)),) if key == BAND[0][0] else ()):
+            IMG_V[name] = hashlib.sha1(body.encode("utf-8")).hexdigest()[:8]
+            f = os.path.join(IMG_DIR, name + ".svg")
+            if not os.path.exists(f) or open(f, encoding="utf-8").read() != body:
+                open(f, "w", encoding="utf-8").write(body)
+                n += 1
         IMG_V["pano-" + key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
         f = os.path.join(IMG_DIR, "pano-%s.svg" % key)
         if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
@@ -401,7 +434,8 @@ CSS = """<style id="tp-css">
 .tp-hero{position:relative;overflow:hidden;background:radial-gradient(45% 60% at 92% 0%,rgba(0,201,167,.22),transparent 70%),radial-gradient(40% 55% at 0% 100%,rgba(233,69,96,.2),transparent 70%),radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:120px 0 250px}
 .tp-hero>.tp-wrap{position:relative;z-index:1}
 .tp-band{position:absolute;left:0;right:0;bottom:0;height:250px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 42%);mask-image:linear-gradient(to bottom,transparent,#000 42%)}
-.tp-scn{position:absolute;inset:0;background-size:cover;background-position:center bottom;opacity:0;transition:opacity 1.4s ease}
+.tp-scn{position:absolute;inset:0;background-size:cover;background-position:center bottom;opacity:0;transition:opacity 1.4s ease;background-image:var(--s)}
+@media (min-width:761px){.tp-hero{padding-bottom:max(250px,calc(16vw + 40px))}.tp-band{top:0;height:auto;-webkit-mask-image:none;mask-image:none}.tp-scn{background-image:var(--t);background-size:100% auto;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%);-webkit-mask-size:100% 37.5vw;mask-size:100% 37.5vw;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}}
 .tp-scn.on{opacity:.9}
 .tp-path{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 46px),linear-gradient(#8a7562,#5f5044);box-shadow:inset 0 2px 0 rgba(255,255,255,.18)}
 .tp-cast{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}.tp-cast.on{opacity:1}
@@ -759,8 +793,9 @@ def locals_html():
 
 
 def walkers():
-    band = [("/images/tours/pano-%s.svg?v=%s" % (k, IMG_V["pano-" + k]), label) for k, label in BAND]
-    return ('<div class="tp-band" aria-hidden="true"><div class="tp-scn on" style="background-image:url(%s)"></div>'
+    band = [("/images/tours/pano-%s.svg?v=%s" % (k, IMG_V["pano-" + k]), label,
+             "/images/tours/pano-tall-%s.svg?v=%s" % (k, IMG_V["pano-tall-" + k])) for k, label in BAND]
+    return ('<div class="tp-band" aria-hidden="true"><div class="tp-scn on" style="--s:url(%s);--t:url(%s)"></div>'
             '<div class="tp-scn"></div><div class="tp-path"></div>%s<span class="tp-place">%s</span></div>'
             '<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 370 118" focusable="false">%s</svg></div>'
             '<script>(function(){try{var h=document.currentScript.parentNode,w=h.querySelector(".tp-walk"),'
@@ -768,20 +803,21 @@ def walkers():
             'S=%s,i=0;function ride(e){var s=e.querySelector(".tp-scoot");if(!s)return;var q=s.querySelector("svg"),'
             'r=v.getBoundingClientRect();if(r.right>innerWidth*.6){s.classList.add("parked");q.pauseAnimations();return}'
             's.classList.remove("parked");q.unpauseAnimations();setTimeout(function(){q.pauseAnimations()},3500)}'
-            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){[].forEach.call(h.querySelectorAll("svg"),function(s){s.pauseAnimations()});L[0].style.backgroundImage="url(%s)";return}ride(C[0]);'
-            'function go(){var a=L[0],b=L[1];b.style.backgroundImage="url("+S[i][0]+")";b.classList.add("on");'
+            'if(matchMedia("(prefers-reduced-motion: reduce)").matches){[].forEach.call(h.querySelectorAll("svg"),function(s){s.pauseAnimations()});L[0].style.setProperty("--s","url(%s)");L[0].style.setProperty("--t","url(%s)");return}ride(C[0]);'
+            'function go(){var a=L[0],b=L[1];b.style.setProperty("--s","url("+S[i][0]+")");b.style.setProperty("--t","url("+S[i][2]+")");b.classList.add("on");'
             'a.classList.remove("on");L.reverse();[].forEach.call(C,function(e,k){if(k==i)ride(e);e.classList.toggle("on",k==i)});c.classList.add("out");setTimeout(function(){c.textContent=S[i][1];'
             'c.classList.remove("out")},500);w.classList.add("stop");v.pauseAnimations();h.classList.add("react");'
             'setTimeout(function(){h.classList.remove("react");w.classList.remove("stop");v.unpauseAnimations()},2400)}'
             'setInterval(function(){if(document.hidden)return;i=(i+1)%%S.length;var m=new Image();m.onload=go;'
-            'm.src=S[i][0]},9000);var n=0;'
+            'm.src=S[i][matchMedia("(min-width: 761px)").matches?2:0]},9000);var n=0;'
             'function hi(p){p.classList.add("greet");n++;setTimeout(function(){w.classList.add("greet")},500);'
             'setTimeout(function(){p.classList.remove("greet")},3000);setTimeout(function(){if(!--n)w.classList.remove("greet")},3400)}'
             'setInterval(function(){if(document.hidden)return;var r=v.getBoundingClientRect();[].forEach.call(h.querySelectorAll(".tp-cast.on .tp-local"),function(p){'
             'var q=p.getBoundingClientRect(),x=q.left+q.width/2;'
             'if(!p.d&&r.right>x-50&&r.right<x+20){p.d=1;hi(p)}if(r.left>x+30||r.right<x-120)p.d=0})},150)}catch(e){}})();</script>'
-            % (band[0][0], locals_html(), esc(band[0][1]), group_svg(), json.dumps(band),
-               "/images/tours/pano-still-%s.svg?v=%s" % (BAND[0][0], IMG_V["pano-still-" + BAND[0][0]])))
+            % (band[0][0], band[0][2], locals_html(), esc(band[0][1]), group_svg(), json.dumps(band),
+               "/images/tours/pano-still-%s.svg?v=%s" % (BAND[0][0], IMG_V["pano-still-" + BAND[0][0]]),
+               "/images/tours/pano-tall-still-%s.svg?v=%s" % (BAND[0][0], IMG_V["pano-tall-still-" + BAND[0][0]])))
 
 
 def die(msg):
