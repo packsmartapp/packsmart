@@ -8,7 +8,8 @@ destinations already linked from our guides (w168 Japan, w170 beyond Japan; each
 gets a fourth card, "Tour packages", to this page; the day-tours card stays.
 
 D80: our own cards, not the partner's widget (its photos show faces; checked again 12 Dec 2026). D47: no partner name in
-our words; each button says "(partner link)". No prices, tour counts or claims about what tours include (they go
+our words; the page says once, under the hero and again at the foot, that the "Compare tours" buttons are partner links
+(owner, 12 Dec 2026, B206: a label on every card was a distraction; the same once-per-page exception as /japan-budget). No prices, tour counts or claims about what tours include (they go
 stale and differ by tour): "check what each tour includes". "Visits places like ..." only where the partner's own
 page says so (LIKE in w170). Every partner link carries the ambassador tag and utm_campaign ps-tourspage-<key>, so the
 partner's report shows this page's bookings apart from the guides' cards. Each card has data-ps-placement
@@ -95,11 +96,11 @@ def pic(key, cls="tp-pic", lazy=True):
 # key, name on the card, partner path, "visits places like" (the partner's own line, w170 LIKE) or "", our guide (href, label)
 GROUPS = [
     ("japan", "Japan", [
-        ("japan", "Japan", "srp/d-japan", "Tokyo and Kyoto", ("/japan", "Our Japan hub")),
-        ("fuji", "Mt Fuji", "v/mountain-mount-fuji", "Tokyo and Hakone", ("/blog/mt-fuji-day-trip", "Mt Fuji day trips")),
+        ("japan", "Japan", "srp/d-japan", "Tokyo and Kyoto", ("/japan", "Japan hub")),
+        ("fuji", "Mt Fuji", "v/mountain-mount-fuji", "Tokyo and Hakone", ("/blog/mt-fuji-day-trip", "Mt Fuji day trip guide")),
         ("kanto", "Tokyo and Kanto", "v/region-kanto", "Tokyo and Hakone", ("/blog/kamakura-day-trip", "Kamakura day trip")),
         ("kansai", "Kyoto, Osaka and Kansai", "v/region-kansai", "Kyoto and Osaka", ("/blog/kyoto-travel-guide", "Kyoto travel guide")),
-        ("central", "Central Japan", "v/region-central-japan", "Tokyo and Kyoto", ("/blog/tateyama-kurobe-alpine-route", "The Alpine Route")),
+        ("central", "Central Japan", "v/region-central-japan", "Tokyo and Kyoto", ("/blog/tateyama-kurobe-alpine-route", "Alpine Route guide")),
         ("hokkaido", "Hokkaido", "v/islands-hokkaido", "Sapporo and Asahikawa", ("/blog/hakodate-guide", "Hakodate guide")),
         ("kyushu", "Kyushu", "v/islands-kyushu", "Fukuoka and Kumamoto", ("/blog/hakata-station-guide", "Hakata Station guide")),
     ]),
@@ -135,7 +136,7 @@ GROUPS = [
         ("nz", "New Zealand", "d/new-zealand", "", ("/blog/new-zealand-travel-packing-guide", "New Zealand guide")),
     ]),
 ]
-SOLO = ("solo", "Travelling alone?", "s/solo", ("/blog/female-solo-travel-guide", "Our solo travel guide"))
+SOLO = ("solo", "Travelling alone?", "s/solo", ("/blog/female-solo-travel-guide", "solo travel guide"))
 
 FAQ = [
     ("What is a guided multi-day tour?",
@@ -188,8 +189,9 @@ CSS = """<style id="tp-css">
 .tp-btn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.92rem;line-height:1.2}
 .tp-btn:hover{background:#c9334d}
 .tp-card small{color:#777;font-size:.78rem}
-.tp-card .tp-own{font-size:.88rem;color:#00866f;font-weight:700;text-decoration:none}
-.tp-card .tp-own:hover{text-decoration:underline}
+.tp-card .tp-own{font-size:.82rem;color:#6b7280;font-weight:500;text-decoration:none;margin-top:2px}
+.tp-card .tp-own:hover{color:#00866f;text-decoration:underline}
+.tp-note{font-size:.84rem;color:#aeb3d1;margin:14px 0 0}
 .tp-solo{margin:36px 0 0}
 .tp-solo .tp-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;background:linear-gradient(135deg,#f0faf7,#fff8ec);border-color:#bfeee2}
 .tp-solo .tp-card>div{flex:1 1 320px;min-width:0}
@@ -227,7 +229,7 @@ def card(key, name, path, like, guide):
         die("no drawn scene for card " + key)
     return ('<div class="tp-card" data-ps-placement="tourspage-%s">%s<h3>%s</h3><p>%s</p><div class="tp-go">'
             '<a class="tp-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Compare tours &rarr;</a>'
-            '<small>(partner link)</small></div><a class="tp-own" href="%s?src=tours">%s &rarr;</a></div>'
+            '</div><a class="tp-own" href="%s?src=tours">Read our %s &rarr;</a></div>'
             % (key, pic(key), esc(name), esc(sent), TR % (path, key), guide[0], esc(guide[1])))
 
 
@@ -239,7 +241,7 @@ def build_body():
     solo = ('<section class="tp-solo"><div class="tp-wrap"><div class="tp-card" data-ps-placement="tourspage-%s">'
             '<div><h3>%s</h3><p>Small-group tours for solo travellers, so you have company on the road.</p></div>'
             '<div class="tp-go"><a class="tp-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Compare solo tours &rarr;</a>'
-            '<small>(partner link)</small><a class="tp-own" href="%s?src=tours">%s &rarr;</a></div></div></div></section>'
+            '<a class="tp-own" href="%s?src=tours">Read our %s &rarr;</a></div></div></div></section>'
             % (sk, esc(st), TR % (sp, sk), sg[0], esc(sg[1])))
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
     return ('<main class="tp">'
@@ -247,7 +249,8 @@ def build_body():
             '<h1>Rather book one trip than plan every train and hotel?</h1>'
             '<p class="tp-lead">Compare guided multi-day tours: a set route you book once, with a guide and much of the '
             'transport and stays arranged. Pick a place below, and read our free guide for it before you go.</p>'
-            '<ul class="tp-jump">%s</ul></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
+            '<ul class="tp-jump">%s</ul><p class="tp-note">The &ldquo;Compare tours&rdquo; buttons are partner links: '
+            'PackSmart may earn a commission at no extra cost to you.</p></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
             '<section class="tp-fit"><div class="tp-wrap">'
             '<div class="tp-box"><h2>A package suits you if</h2><ul><li>you would rather not book every train and hotel</li>'
             '<li>you like travelling with a group and a guide</li><li>it is your first time in that country</li></ul></div>'
