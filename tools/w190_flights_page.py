@@ -13,6 +13,10 @@ What is on it:
   Every route was opened in a browser on 12 Dec 2026 and showed fares; routes that did not (Mumbai-Seoul, Kuala Lumpur-
   Bangkok, Manila-Sapporo, Jakarta-Osaka) are not used. To add a route: open the route page, check it shows "Cheapest
   tickets" with fares, make the link through the API with sub ID "flights", add it to both json files.
+- a price calendar under the route cards (#calendar, owner 12 Dec 2026: "yes, add the price calendar"): the flight
+  partner's calendar widget (tp.media, promo 4041, Sub ID "flightscal" after the marker) for one route, the place picked
+  above and a destination from its cards; it loads only when it comes near the screen, and redraws on a new choice
+  (GA4 flights_calendar). A day opens the partner's search for those dates, tracked.
 - "Hotels" (#hotels, the home page's Hotels card lands here): the hotel search widgets the page always had (Trip.com's
   own programme, D46), until hotel pages by city exist.
 
@@ -83,6 +87,12 @@ ORDER = {
     "NYC": "TYO LON PAR ROM BCN LIS CUN SJO MEX YTO",
 }
 HERO_FAN = ("england", "bali", "kanto")
+# the flight partner's price calendar widget (Travelpayouts widgets, promo 4041), Sub ID "flightscal" after the marker,
+# our colours, round trip 7 to 14 days; __O__ and __D__ are filled in by the page's script
+CAL = ("https://tp.media/content?currency=usd&trs=508747&shmarker=711400.flightscal&searchUrl=www.aviasales.com%2Fsearch"
+       "&locale=en&powered_by=false&origin=__O__&destination=__D__&one_way=false&only_direct=false&period=year"
+       "&range=7%2C14&primary=%2300C9A7&color_background=%23ffffff&dark=%230f0f23&light=%23FFFFFF&achieve=%23E94560"
+       "&promo_id=4041&campaign_id=100")
 
 FAQ = [
     ("What does this page do?",
@@ -127,6 +137,14 @@ a.tp-card.fl-rt h3{display:flex;align-items:baseline;gap:6px}
 .fl-hot .trip-m{display:none;width:320px;max-width:100%;overflow:hidden;border-radius:10px}
 .fl-hot .trip-m iframe{width:320px;height:320px;border:0;display:block}
 @media (max-width:760px){.fl-search{margin-top:-170px}.fl-hot .trip-d{display:none}.fl-hot .trip-m{display:block}.fl-box{padding:14px 12px 12px}}
+.fl-cal{margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 20px 14px;box-shadow:0 18px 40px -28px rgba(15,15,35,.4)}
+.fl-cal h3{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}
+.fl-cal>p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.fl-cal label{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin:0 0 6px}
+.fl-cal select{font:inherit;font-weight:700;padding:8px 34px 8px 12px;border-radius:999px;border:1.5px solid #00C9A7;background:#fff;color:var(--ink);max-width:100%}
+#flCal{min-height:420px;margin:0 -8px}
+.fl-cal small{display:block;color:#777;font-size:.78rem;margin-top:6px}
+@media (max-width:760px){.fl-cal{padding:16px 12px 12px}#flCal{min-height:380px;margin:0 -6px}}
 body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
 body.showing-results .fl-search{margin-top:0;padding-top:90px}
 </style>"""
@@ -134,7 +152,7 @@ body.showing-results .fl-search{margin-top:0;padding-top:90px}
 JS = """<script>
 (function(){
   if (location.search.indexOf('flightSearch') > -1) document.body.classList.add('showing-results');
-  var tz = %s, bar = document.getElementById('flFrom');
+  var tz = __TZ__, CAL = __CAL__, bar = document.getElementById('flFrom');
   if (!bar) return;
   var btns = bar.querySelectorAll('button'), panels = document.querySelectorAll('.fl-panel');
   function pick(code, track) {
@@ -146,6 +164,30 @@ JS = """<script>
     return true;
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-o'), true); }); });
+  // the price calendar: one route at a time, the destinations of the place picked above; loads when it comes near the screen
+  var sel = document.getElementById('flTo'), box = document.getElementById('flCal'), from = '', seen = false;
+  function draw() {
+    if (!seen || !from || !sel.value) return;
+    box.innerHTML = '';
+    var sc = document.createElement('script');
+    sc.async = true; sc.charset = 'utf-8';
+    sc.src = CAL.replace('__O__', from).replace('__D__', sel.value);
+    box.appendChild(sc);
+  }
+  function fill(code) {
+    from = code; var keep = sel.value; sel.innerHTML = '';
+    document.querySelectorAll('.fl-panel[data-o="' + code + '"] .fl-rt').forEach(function (a) {
+      var o = document.createElement('option'); o.value = a.getAttribute('data-d'); o.textContent = a.querySelector('h3').textContent; sel.appendChild(o);
+    });
+    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+    draw();
+  }
+  if (sel && box) {
+    var p0 = pick; pick = function (code, track) { var ok = p0(code, track); if (ok) fill(code); return ok; };
+    sel.addEventListener('change', function () { draw(); if (typeof gtag === 'function') gtag('event', 'flights_calendar', { from: from, to: sel.value }); });
+    var go = function () { if (!seen) { seen = true; draw(); } };
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '400px' }); io.observe(box); } else go();
+  }
   var q = (new URLSearchParams(location.search).get('from') || '').toUpperCase(), z = '';
   try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   if (!(q && pick(q)) && !(tz[z] && pick(tz[z]))) pick(btns[0].getAttribute('data-o'));
@@ -175,9 +217,9 @@ def route_card(o, oname, d, link):
     name, scene, country = TO[d]
     if scene not in T.IMG_V:
         die("no drawn scene for " + scene)
-    return ('<a class="tp-card fl-rt" href="%s" target="_blank" rel="nofollow noopener sponsored">%s'
+    return ('<a class="tp-card fl-rt" data-d="%s" href="%s" target="_blank" rel="nofollow noopener sponsored">%s'
             '<h3>%s</h3><p>%s, from %s</p><span class="fl-go">See the cheapest dates &rarr;</span></a>'
-            % (link, T.pic(scene), esc(name), esc(country), esc(oname)))
+            % (d, link, T.pic(scene), esc(name), esc(country), esc(oname)))
 
 
 def build_body(r):
@@ -215,7 +257,12 @@ def build_body(r):
             'result, you book on the airline&rsquo;s or booking site&rsquo;s own page, under its terms. Fares change '
             'often. <a href="/terms">Full terms</a></p></div></div></section>'
             '<section class="tp-sec fl-hide" id="routes"><div class="tp-wrap"><h2>Popular routes</h2>'
-            '<p class="fl-lab">Where do you fly from?</p><ul class="fl-from" id="flFrom">%s</ul>%s</div></section>'
+            '<p class="fl-lab">Where do you fly from?</p><ul class="fl-from" id="flFrom">%s</ul>%s'
+            '<div class="fl-cal" id="calendar" data-ps-placement="flightspage-calendar"><h3>Price calendar</h3>'
+            '<p>Fares found for each month and day, for a round trip of 7 to 14 days. Tap a month to see its days, '
+            'then a day to search it (partner search).</p>'
+            '<label for="flTo">To</label> <select id="flTo" aria-label="Destination"></select>'
+            '<div id="flCal"></div><small>Fares come from recent searches and change often.</small></div></div></section>'
             '<section class="tp-sec fl-hot fl-hide" id="hotels"><div class="tp-wrap"><h2>Hotels</h2>'
             '<div class="fl-box" data-ps-placement="flightspage-hotels"><p>Search and compare hotel prices for your dates.</p>'
             '<div class="trip-d"><iframe src="https://www.trip.com/partners/ad/S14633845?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=searchbox-hotels" '
@@ -269,7 +316,7 @@ def main():
         die("about.html: </head> or </body> not found once")
     head = head.replace("</head>", WL + T.FONTS + T.CSS + CSS + jsonld() + "</head>", 1)
     tz = {z: o for o, _, zs in FROM for z in zs}
-    tail = tail.replace("</body>", JS % json.dumps(tz) + T.placement_script().rstrip() + "\n</body>", 1)
+    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__CAL__", json.dumps(CAL)) + T.placement_script().rstrip() + "\n</body>", 1)
     page = head + build_body(r) + tail
     if page.count('id="nav"') != 1 or page.count('<footer class="footer">') != 1:
         die("flights.html: menu or footer not found exactly once")
