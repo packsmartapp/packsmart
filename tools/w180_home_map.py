@@ -254,16 +254,33 @@ def build():
              '<div class="hm-tip" id="hmTip" hidden></div>'
              '<aside class="hm-card" id="hmCard" hidden aria-live="polite"></aside></div>'
              '<p class="hm-hint" id="hmHint">Japan is our biggest guide: tap it for %d places, from the airports to the snow monkeys.<span id="hmSpinTip"> Drag the map sideways to turn the world.</span></p>'
+             '<button type="button" class="ht-btn" id="hmTour">Take the 30-second tour with Packy</button>'
+             '<script src="/home-tour.js?v=%s" defer></script>'
              '</div></section>'
              '<section class="hm-jp" id="japan-start" aria-labelledby="hmJpT"><div class="hm-wrap">'
              '<p class="hm-eye">Going to Japan?</p><h2 id="hmJpT">Six places to start</h2><div class="hm-jts">%s</div></div></section>'
              '<section class="hm-list" id="destinations" aria-labelledby="hmListT"><div class="hm-wrap">'
              '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
-             % (n_countries, jp_articles, pocket, chips, jchips, len(jp_places), tiles, jp_list,
+             % (n_countries, jp_articles, pocket, chips, jchips, len(jp_places), tour_v(), tiles, jp_list,
                 "".join(groups), extra)
-             + "<style id=\"hm-css\">" + CSS + LOWER_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
+             + "<style id=\"hm-css\">" + CSS + LOWER_CSS + TOUR_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
              + "</script>" + END)
     return block
+
+
+# Packy's tour button (B200): the tour itself is the hand-written public/home-tour.js, loaded with ?v=<hash>
+TOUR_CSS = (".ht-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:42px;padding:6px 16px 6px 6px;border-radius:999px;"
+            "border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:700 .92rem/1 'DM Sans',sans-serif;cursor:pointer;transition:background .2s}"
+            ".ht-btn:hover,.ht-btn:focus-visible{background:rgba(255,255,255,.16)}"
+            ".ht-btn svg{width:30px;height:30px;flex:0 0 30px;background:#fff;border-radius:9px}"
+            ".ht-btn:not(:has(svg)){padding-left:16px}")
+
+
+def tour_v():
+    p = os.path.join(ROOT, "public", "home-tour.js")
+    if not os.path.exists(p):
+        die("public/home-tour.js missing")
+    return hashlib.sha1(open(p, "rb").read()).hexdigest()[:10]
 
 
 def map_url(wsvg, jsvg, data):
