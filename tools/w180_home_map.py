@@ -588,6 +588,9 @@ def lower(s):
     if not m or "Where are you" not in m.group(3):
         die("lower: plan header not found")
     s = s[:m.start()] + m.group(1) + ' class="hp-head">' + head + s[m.end():]
+    # coloured drops behind the glass panel, so it reads as see-through (owner, 12 Dec 2026: "doesnt look translucent")
+    s = sub1(s, r'<section class="form-section" id="plan">',
+             '<div class="hp-drops" aria-hidden="true"><i></i><i></i><i></i></div>\n<section class="form-section" id="plan">', "plan drops")
     s = s.replace('<div class="container" class="hp-head">', '<div class="container hp-head">', 1)
     # 2. the guides: the map and the list now cover destinations, so this keeps itineraries and travel tips
     esim = re.search(r'\s*<a href="/blog/best-esim-international-travel-comparison" class="guide-card">.*?</a>', s, re.S)
@@ -709,11 +712,16 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .hm-list{background:radial-gradient(380px 200px at 3% 45%,rgba(233,69,96,.1),transparent),radial-gradient(420px 210px at 97% 55%,rgba(0,201,167,.12),transparent)}
 /* the planner in a frosted glass panel (owner, 12 Dec 2026: "translucent curved box"; the lead form) */
 section#plan.form-section{position:relative;isolation:isolate;box-sizing:border-box;width:calc(100% - 2*max(4vw,16px));margin:48px auto;padding:56px 48px 52px;border-radius:32px;
-background:radial-gradient(70% 46% at 22% -10%,rgba(255,255,255,.7) 0,rgba(255,255,255,.32) 58%,rgba(255,255,255,0) 60%),linear-gradient(165deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 60%,rgba(255,255,255,.18));
--webkit-backdrop-filter:blur(5px) saturate(1.6) brightness(1.03);backdrop-filter:blur(5px) saturate(1.6) brightness(1.03);border:1px solid rgba(255,255,255,.9);
+z-index:1;background:radial-gradient(70% 46% at 22% -10%,rgba(255,255,255,.55) 0,rgba(255,255,255,.22) 58%,rgba(255,255,255,0) 60%),linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 60%,rgba(255,255,255,.1));
+-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.9);
 box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -14px 36px rgba(255,255,255,.4),inset 14px 0 30px rgba(255,255,255,.22),inset -14px 0 30px rgba(255,255,255,.22),0 34px 70px -28px rgba(15,15,35,.28),0 10px 22px -12px rgba(15,15,35,.14)}
 section#plan.form-section::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
-background:radial-gradient(40% 50% at 0% 100%,rgba(0,201,167,.14),transparent 70%),radial-gradient(38% 46% at 100% 0%,rgba(233,69,96,.1),transparent 70%),radial-gradient(30% 40% at 100% 100%,rgba(242,177,52,.12),transparent 70%)}
+background:radial-gradient(40% 50% at 0% 100%,rgba(0,201,167,.1),transparent 70%),radial-gradient(30% 40% at 100% 100%,rgba(242,177,52,.1),transparent 70%)}
+.hp-drops{position:relative;height:0;width:calc(100% - 2*max(4vw,16px));max-width:1240px;margin:0 auto;z-index:0;pointer-events:none}
+.hp-drops i{position:absolute;border-radius:50%}
+.hp-drops i:nth-child(1){width:300px;height:300px;left:-90px;top:-20px;background:radial-gradient(circle at 35% 30%,#7ff3de 0,#00C9A7 45%,#00a58a 100%)}
+.hp-drops i:nth-child(2){width:230px;height:230px;right:calc(6px - max(4vw,16px));top:230px;background:radial-gradient(circle at 35% 30%,#ff9aaa 0,#E94560 50%,#c62f4b 100%)}
+.hp-drops i:nth-child(3){width:150px;height:150px;left:46%;top:-24px;background:radial-gradient(circle at 35% 30%,#ffe29a 0,#f2b134 55%,#d99410 100%)}
 #plan .hp-inc li{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -10px rgba(15,15,35,.18)}
 #plan .form-card{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #fff,0 18px 40px -18px rgba(15,15,35,.25)}
 section#plan.form-section::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
@@ -721,6 +729,7 @@ background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rg
 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @media (min-width:701px) and (max-width:1199px){section#plan.form-section{padding:44px 28px 40px}}
 @media (max-width:700px){section#plan.form-section{width:calc(100% - 20px);margin:28px auto;padding:32px 16px 28px;border-radius:24px}}
+@media (max-width:700px){.hp-drops{width:calc(100% - 20px)}.hp-drops i:nth-child(1){width:170px;height:170px;left:-10px;top:-2px}.hp-drops i:nth-child(2){width:140px;height:140px;right:-10px;top:330px}.hp-drops i:nth-child(3){width:90px;height:90px;left:auto;right:18%;top:-8px}}
 .hp-guides{background:radial-gradient(420px 230px at 97% 40%,rgba(242,177,52,.18),transparent),radial-gradient(380px 220px at 2% 60%,rgba(233,69,96,.1),transparent)!important}
 .hp-book{background:radial-gradient(40% 70% at 100% 0%,rgba(0,201,167,.2),transparent 70%),radial-gradient(36% 70% at 0% 100%,rgba(233,69,96,.18),transparent 70%),radial-gradient(120% 90% at 30% 0%,#24275a 0%,#13142e 60%,#0b0b1d 100%)}
 .hm-jt,.hp-inc li,.form-card,.hp-guides .guide-card{position:relative}
