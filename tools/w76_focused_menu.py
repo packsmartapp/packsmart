@@ -29,7 +29,7 @@ GUIDES = [("Japan guides", "/japan"), ("Destination guides", "/blog"), ("Itinera
 MENU = ('<!-- ps-menu -->\n'
         '        <a href="/flights">Flights</a>\n'
         '        <a href="/hotels">Hotels</a>\n'
-        '        <a href="/activities">Things to do</a>\n'
+        '        <a href="/activities">Attractions</a>\n'
         '        <a href="/tours">Package tours</a>\n'
         '        <div class="nav-dd"><a href="/blog" class="nav-dd-top">Guides <span class="nav-dd-c" aria-hidden="true">▾</span></a>'
         '<div class="nav-dd-menu" aria-label="Guides">'
