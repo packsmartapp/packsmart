@@ -2,9 +2,9 @@
 some selfie kind of photos of people/characters - in front of pisa, or china wall, or london bridge", and "please have
 the subtle planes going through, some more firecrackers").
 
-card(key) returns a 560 x 240 SVG (the 7:3 postcard size of the /tours hero fan): our own drawings of a selfie taken
-at a landmark at dusk, the people close up with simple cartoon faces (owner, 12 Dec 2026: "faces closer pls - a little
-more realistic"; nobody real), the phone arm reaching out of the picture. Keys: "selfie-pisa",
+card(key) returns a 560 x 240 SVG (the 7:3 postcard size of the /tours hero fan): our own drawings of travellers at a
+landmark at dusk, seen over the shoulder (owner, 12 Dec 2026, after close-up faces looked "like zombies"): their backs
+and heads close to us, a phone held up with its screen toward us showing the landmark and their small smiling selfie. Keys: "selfie-pisa",
 "selfie-wall", "selfie-london".
 
 SKY is extra SVG for the tall hero picture (w187 TALL_VB, sky y -246..-50): three of the page background's small teal
@@ -38,140 +38,96 @@ def _shade(hexc, f=.82):
     return "#%02x%02x%02x" % tuple(int(int(h[i:i + 2], 16) * f) for i in (0, 2, 4))
 
 
-def _hand(x, y, s, skin, pose="palm", rot=0):
-    """A hand at (x, y): "palm" (open, fingers up), "peace" (two fingers up)."""
-    sk, dk = skin, _shade(skin, .8)
-    g = '<g transform="rotate(%s %.1f %.1f)">' % (rot, x, y)
-    g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (x, y, 7 * s, 8 * s, sk)
-    fingers = ((-5, 9), (-1.7, 11), (1.7, 11), (5, 9)) if pose == "palm" else ((-2.4, 13), (2.4, 13))
-    for dx, ln in fingers:
-        g += ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              % (x + dx * s, y - 3 * s, x + dx * 1.25 * s, y - (3 + ln) * s, sk, 3.4 * s))
-    if pose == "peace":
-        g += '<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>' % (
-            x - 6 * s, y - 2 * s, 4 * s, 3 * s, 9 * s, 2 * s, dk, 1.2 * s)
-    g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-          % (x + 6 * s, y + 2 * s, 5 * s, -3 * s, 6 * s, -9 * s, sk, 3.4 * s))  # thumb
-    return g + '</g>'
+def _phone(px, py, s, skin, screen, flash=0):
+    """A phone held up in portrait, its screen toward us showing `screen` (SVG drawn in a 60 x 100 box), a hand
+    round its lower half (seen from behind: the back of the hand, fingertips on the far edge)."""
+    w, h = 30 * s, 52 * s
+    x, y = px - w / 2, py - h / 2
+    g = ('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#1d1d2e"/>'
+         '<svg x="%.1f" y="%.1f" width="%.1f" height="%.1f" viewBox="0 0 60 100" preserveAspectRatio="none">%s'
+         '<circle cx="30" cy="92" r="4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/></svg>'
+         % (x, y, w, h, 4.5 * s, x + 2 * s, y + 2.4 * s, w - 4 * s, h - 4.8 * s, screen))
+    if flash:  # the screen blinks white now and then, as the photo is taken
+        g += ('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#fff" opacity="0"><animate attributeName="opacity" '
+              'values="0;0;.75;0;0" keyTimes="0;.9;.92;.97;1" dur="%ss" repeatCount="indefinite"/></rect>'
+              % (x + 2 * s, y + 2.4 * s, w - 4 * s, h - 4.8 * s, 3 * s, flash))
+    # the hand holds the phone from below: a fist under its bottom edge, fingertips curled on its near side
+    dk = _shade(skin, .85)
+    g += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (px + 2 * s, y + h + 4 * s, w * .38, 8 * s, skin))
+    for k in range(3):
+        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"/>' % (
+            x + 1 * s, y + h - (3 + k * 6) * s, 3.4 * s, 3 * s, skin, dk, .8 * s)
+    return g
 
 
-def bust(hx, hy, s, skin, shirt, hair, hairdo="short", tilt=0, phone=None, hand=None, glasses=False, eyes="open", flash=0, look=1):
-    """A close-up selfie figure (owner, 12 Dec 2026: "faces closer pls - a little more realistic"): head and shoulders,
-    head centre (hx, hy), a simple drawn face (eyes, brows, a smile, rosy cheeks; a cartoon, nobody real). phone: (x, y)
-    where the selfie taker holds the phone up at arm's length, its back to us with the camera lens and a flash now and
-    then (owner: "they are not taking selfies with their phone"); open eyes with whites looking up at the phone and a
-    big happy smile with teeth (owner, twice: the earlier faces looked "like zombies"). hand: (x, y, pose,
-    rot) for a raised hand ("palm" holding up the tower, "peace")."""
+def back(hx, hy, s, skin, shirt, hair, hairdo="short", arm=None, hug=None, pack=None):
+    """A traveller seen from behind (owner, 12 Dec 2026: the close-up faces and hands looked "like zombies", then chose
+    "over-the-shoulder"): shoulders, the back of the head and its hair, ears. arm: (px, py) the hand holding the phone
+    up there (the phone itself is drawn by _phone, after); hug: x of the friend's far shoulder for an arm round them;
+    pack: colour of backpack straps."""
     def P(v): return v * s
-    dk = _shade(skin, .84)
     g = '<g>'
-    # the raised arm goes behind the body
-    if hand:
-        x2, y2, pose, rot = hand
-        ex, ey = (hx - P(40) + x2) / 2 - P(6), (hy + P(60) + y2) / 2 + P(10)
-        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              % (hx - P(40), hy + P(62), ex - P(6), ey + P(8), ex, ey, shirt, P(15)))
-        g += ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              % (ex, ey, x2, y2 + P(6), skin, P(10)))
-        g += _hand(x2, y2, s, skin, pose, rot)
-    # long hair behind the head
-    if hairdo == "long":
-        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s" transform="rotate(%s %.1f %.1f)"/>'
-              % (hx - P(31), hy, hx - P(36), hy - P(50), hx + P(36), hy - P(50), hx + P(31), hy, hx + P(34), hy + P(52),
-                 hx, hy + P(60), hx - P(34), hy + P(52), hair, tilt, hx, hy + P(30)))
-    # shoulders and chest, cut off by the bottom of the card
-    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
-          % (hx - P(70), hy + P(150), hx - P(70), hy + P(80), hx - P(58), hy + P(52), hx - P(20), hy + P(46),
-             hx, hy + P(44), hx + P(20), hy + P(46), hx + P(58), hy + P(52), hx + P(70), hy + P(80), hx + P(70), hy + P(150), shirt))
-    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" opacity=".5"/>'
-          % (hx - P(40), hy + P(150), hx - P(44), hy + P(100), hx - P(30), hy + P(70), _shade(shirt, .8), P(2)))
-    # the selfie arm: up and out to the phone held above the shoulder
-    if phone:
-        px, py = phone
-        ex, ey = px + P(16), hy + P(30)
+    sx, sy = hx + P(46), hy + P(62)
+    if arm:  # the raised arm, behind the phone hand
+        px, py = arm
+        ex, ey = hx + P(66), hy + P(18)
         g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
               '<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              % (hx + P(48), hy + P(62), hx + P(70), hy + P(56), ex, ey, shirt, P(16), ex, ey, px + P(2), py + P(12), skin, P(11)))
-    # neck, with a shadow under the chin, and the collar
-    g += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (hx - P(10), hy + P(18), P(20), P(30), skin)
-    g += '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>' % (hx - P(10), hy + P(24), hx, hy + P(34), hx + P(10), hy + P(24), dk)
-    g += ('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linejoin="round"/>'
-          % (hx - P(14), hy + P(45), hx, hy + P(60), hx + P(14), hy + P(45), _shade(shirt, .75), P(3)))
-    # the head, tilted
-    g += '<g transform="rotate(%s %.1f %.1f)">' % (tilt, hx, hy + P(30))
+              % (sx, sy, hx + P(66), hy + P(56), ex, ey, shirt, P(17), ex, ey, px, py, _shade(skin, .95), P(11)))
+    if hairdo == "long":
+        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
+              % (hx - P(29), hy, hx - P(34), hy - P(48), hx + P(34), hy - P(48), hx + P(29), hy, hx + P(30), hy + P(64),
+                 hx, hy + P(70), hx - P(30), hy + P(64), _shade(hair, .9)))
+    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+          % (hx - P(70), hy + P(150), hx - P(70), hy + P(80), hx - P(58), hy + P(50), hx - P(18), hy + P(44),
+             hx, hy + P(42), hx + P(18), hy + P(44), hx + P(58), hy + P(50), hx + P(70), hy + P(80), hx + P(70), hy + P(150), shirt))
+    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" opacity=".45"/>'
+          % (hx, hy + P(58), hx + P(3), hy + P(110), hx - P(2), hy + P(150), _shade(shirt, .8), P(2)))  # the back seam
+    if pack:
+        for side in (-1, 1):
+            g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+                  % (hx + side * P(22), hy + P(46), hx + side * P(30), hy + P(70), hx + side * P(26), hy + P(150), pack, P(8)))
+        g += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (hx - P(34), hy + P(96), P(68), P(70), P(12), pack)
+    if hug:  # an arm across the friend's shoulders
+        g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
+              % (hx - P(40), hy + P(58), (hx + hug) / 2, hy + P(44), hug, hy + P(58), shirt, P(15)))
+    # neck, ears and the back of the head
+    g += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (hx - P(10), hy + P(14), P(20), P(32), P(6), _shade(skin, .9))
     for side in (-1, 1):
-        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (hx + side * P(26), hy + P(3), P(5), P(7.5), _shade(skin, .93))
-    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
-          % (hx - P(27), hy - P(4), hx - P(28), hy - P(44), hx + P(28), hy - P(44), hx + P(27), hy - P(4),
-             hx + P(26), hy + P(24), hx + P(12), hy + P(33), hx, hy + P(33), skin))
-    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
-          % (hx - P(27), hy - P(4), hx - P(26), hy + P(24), hx - P(12), hy + P(33), hx, hy + P(33), skin))
-    # cheeks, eyes, brows, nose and a smile
-    for side in (-1, 1):
-        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#f07c7c" opacity=".32"/>' % (hx + side * P(15), hy + P(13), P(5.5), P(3.6))
-    if glasses:
-        g += ('<g fill="#1d1d2e"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/></g>'
-              '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#1d1d2e" stroke-width="%.1f"/>'
-              '<path d="M%.1f %.1f l%.1f %.1f" stroke="#fff" stroke-opacity=".45" stroke-width="%.1f" stroke-linecap="round"/>'
-              % (hx - P(20), hy - P(4), P(15), P(10), P(4), hx + P(5), hy - P(4), P(15), P(10), P(4),
-                 hx - P(5), hy - P(1), hx + P(5), hy - P(1), P(2), hx - P(17), hy - P(1), P(4), P(-1.5), P(1.4)))
-    elif eyes == "happy":  # closed, smiling eyes
-        for side in (-1, 1):
-            g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f 0" stroke="#2a1d17" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-                  % (hx + side * P(10) - P(4.5), hy + P(2.5), P(4.5), P(-5.5), P(9), P(2.4)))
-    else:  # open eyes with whites, looking up at the phone (look: -1 to our left, 1 to our right)
-        for side in (-1, 1):
-            ex = hx + side * P(10)
-            g += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff"/>'
-                  '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#3b2a20"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>'
-                  '<path d="M%.1f %.1f q%.1f %.1f %.1f 0" stroke="#2a1d17" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-                  % (ex, hy + P(1), P(4.6), P(5), ex + look * P(1.6), hy - P(.4), P(3), ex + look * P(1.6) + P(1), hy - P(1.4), P(1),
-                     ex - P(5), hy - P(.6), P(5), P(-4.6), P(10), P(1.6)))
-    if not glasses:
-        for side in (-1, 1):
-            g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-                  % (hx + side * P(5), hy - P(9), side * P(5), P(-3.5), side * P(10), P(-1), _shade(hair, .9), P(2.2)))
-    g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-          % (hx + P(1), hy + P(7), P(2.2), P(3.5), P(-.8), P(5.5), dk, P(1.4)))
-    # a big happy open smile: teeth, a pink tongue
-    g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="#7d2635"/>'
-          '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="#fff"/>'
-          '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#f28b95"/>'
-          % (hx - P(11), hy + P(14), hx, hy + P(16.5), hx + P(11), hy + P(14), hx, hy + P(34), hx - P(11), hy + P(14),
-             hx - P(10), hy + P(14.6), hx, hy + P(17), hx + P(10), hy + P(14.6), hx + P(8.6), hy + P(18),
-             hx, hy + P(19.6), hx - P(8.6), hy + P(18), hx, hy + P(27.5), P(5), P(3)))
-    # hair on top
-    if hairdo == "cap":
-        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
-              '<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
-              '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
-              % (hx - P(29), hy - P(10), hx - P(28), hy - P(48), hx + P(28), hy - P(48), hx + P(29), hy - P(10), hair,
-                 hx - P(30), hy - P(12), hx, hy - P(20), hx + P(30), hy - P(12), hx + P(40), hy - P(8),
-                 hx, hy - P(15), hx - P(34), hy - P(6), _shade(hair, .8), hx, hy - P(37), P(3), _shade(hair, .8)))
-    else:
+        g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (hx + side * P(26), hy + P(3), P(5), P(7.5), skin)
+    g += '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>' % (hx, hy, P(27), P(31), skin)
+    if hairdo == "long":
+        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
+              % (hx - P(28), hy + P(4), hx - P(32), hy - P(44), hx + P(32), hy - P(44), hx + P(28), hy + P(4),
+                 hx + P(27), hy + P(52), hx, hy + P(58), hx - P(27), hy + P(52), hair))
+    else:  # short hair covers the back of the head down to the nape
         g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
-              % (hx - P(28), hy + P(2), hx - P(32), hy - P(46), hx + P(32), hy - P(46), hx + P(28), hy + P(2),
-                 hx + P(22), hy - P(20), hx + P(2), hy - P(18), hx - P(14), hy - P(22), hx - P(28), hy + P(2), hair))
-        if hairdo == "bun":
-            g += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (hx + P(4), hy - P(38), P(11), hair)
-    g += '</g>'
-    # the hand and the phone, in front of everything
-    if phone:
-        px, py = phone
-        g += ('<g transform="rotate(-10 %.1f %.1f)"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#1d1d2e"/>'
-              '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#34344a"/>'
-              '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#7c8fb8"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="#7c8fb8"/>'
-              % (px, py, px - P(9), py - P(16), P(18), P(32), P(3.5), px - P(7), py - P(14), P(9), P(9), P(2.5),
-                 px - P(4.5), py - P(11.5), P(1.6), px - P(4.5), py - P(7.5), P(1.6)))
-        if flash:
-            g += ('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff" opacity="0"><animate attributeName="opacity" '
-                  'values="0;0;.95;0;0" keyTimes="0;.9;.92;.96;1" dur="%ss" repeatCount="indefinite"/></circle>'
-                  % (px - P(4.5), py - P(9.5), P(8), flash))
-        g += '</g>'
-        g += ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/>'
-              '<path d="M%.1f %.1f q%.1f %.1f 0 %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
-              % (px + P(1), py + P(9), P(7.5), P(8), skin, px - P(9), py - P(4), P(-4), P(4), P(8), skin, P(3.4)))
+              % (hx - P(27.5), hy + P(6), hx - P(32), hy - P(44), hx + P(32), hy - P(44), hx + P(27.5), hy + P(6),
+                 hx + P(16), hy + P(26), hx, hy + P(25), hx - P(16), hy + P(26), hx - P(27.5), hy + P(6), hair))
+        g += ('<path d="M%.1f %.1f q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" opacity=".5"/>'
+              % (hx - P(6), hy - P(24), P(4), P(14), P(2), P(36), _shade(hair, .7), P(1.6)))
+    if hairdo == "bun":
+        g += '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/><path d="M%.1f %.1f h%.1f" stroke="%s" stroke-width="%.1f"/>' % (
+            hx, hy - P(26), P(12), hair, hx - P(8), hy - P(16), P(16), _shade(hair, .7), P(2.4))
+    if hairdo == "cap":  # a cap from behind: the band and the opening over the nape
+        cap = "#1d1d2e"
+        g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+              '<path d="M%.1f %.1f q%.1f %.1f %.1f 0" fill="%s"/>'
+              '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#e94560"/>'
+              % (hx - P(30), hy - P(4), hx - P(30), hy - P(50), hx + P(30), hy - P(50), hx + P(30), hy - P(4), cap,
+                 hx - P(9), hy - P(4), P(9), P(-10), P(18), hair, hx - P(7), hy - P(7), P(14), P(3), P(1.5)))
     return g + '</g>'
+
+
+def _mini(sky, land, people):
+    """The picture on a phone screen (60 x 100): a sky, the landmark, and the travellers as small smiling heads."""
+    g = '<rect width="60" height="100" fill="%s"/><rect y="55" width="60" height="45" fill="%s" opacity=".9"/>%s' % (sky, _shade(sky, 1.25), land)
+    for hx, col, skin in people:
+        g += ('<path d="M%s 100 q0 -14 9 -14 q9 0 9 14 z" fill="%s"/><circle cx="%s" cy="78" r="7" fill="%s"/>'
+              '<path d="M%s 79 q3 3 6 0" stroke="#5a2a2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+              '<circle cx="%s" cy="76" r=".9" fill="#2a1d17"/><circle cx="%s" cy="76" r=".9" fill="#2a1d17"/>'
+              % (hx - 9, col, hx, skin, hx - 3, hx - 2.5, hx + 2.5))
+    return g
 
 
 def pisa():
@@ -196,8 +152,15 @@ def pisa():
     t += '<rect x="%d" y="190" width="%d" height="10" fill="#e4d6b6"/></g>' % (x0 - 6, wt + 12)
     s += t
     # a close-up selfie: one friend "holds up" the tower with a raised palm, the other takes the photo
-    s += bust(348, 142, .95, "#e0b48f", "#e94560", "#3a2a22", hairdo="bun", tilt=-6, hand=(268, 96, "palm", -70))
-    s += bust(456, 140, 1.02, "#8d5a3b", "#00C9A7", "#1d1a20", hairdo="cap", tilt=5, phone=(528, 66), flash=7)
+    # seen from behind: one friend "holds up" the tower, the other takes the picture, the tower on the phone's screen
+    tower = ('<g transform="rotate(6 30 60)"><rect x="22" y="14" width="16" height="50" fill="#f1e6cf"/>'
+             + "".join('<rect x="21" y="%d" width="18" height="1.4" fill="#c9b48a"/>' % (20 + k * 7) for k in range(6)) + '</g>')
+    scr = _mini("#6f5aa0", tower, ((17, "#e94560", "#e0b48f"), (40, "#00C9A7", "#8d5a3b")))
+    s += back(352, 150, .95, "#e0b48f", "#e94560", "#3a2a22", hairdo="bun")
+    s += ('<path d="M318 205 Q300 150 282 112" stroke="#e94560" stroke-width="15" fill="none" stroke-linecap="round"/>'
+          '<ellipse cx="280" cy="104" rx="8" ry="10" fill="#e0b48f"/>')  # the arm up to the tower, a palm under it
+    s += back(454, 146, 1.02, "#8d5a3b", "#00C9A7", "#1d1a20", hairdo="cap", arm=(524, 104))
+    s += _phone(522, 64, 1.3, "#8d5a3b", scr, flash=7)
     return s
 
 
@@ -219,8 +182,11 @@ def wall():
     # mist
     s += '<rect x="0" y="176" width="%d" height="10" fill="#e9e2f2" opacity=".18"/>' % W
     # a hiker's selfie on the wall: close up, a peace sign, the phone out of the picture
-    s += bust(430, 128, 1.06, "#f0c9a5", "#f2c94c", "#2a1d17", hairdo="long", tilt=-5, phone=(508, 58), flash=8,
-              hand=(366, 92, "peace", -12), glasses=True)
+    # a hiker seen from behind, backpack on, the wall and a smiling selfie on the phone's screen
+    wallm = '<path d="M0 62 Q15 48 30 56 T60 48" stroke="#c9b38a" stroke-width="5" fill="none"/><rect x="38" y="40" width="8" height="10" fill="#bda57a"/>'
+    scr = _mini("#5d5d9c", wallm, ((30, "#f2c94c", "#f0c9a5"),))
+    s += back(430, 136, 1.06, "#f0c9a5", "#f2c94c", "#2a1d17", hairdo="long", arm=(510, 98), pack="#3f6b55")
+    s += _phone(508, 58, 1.3, "#f0c9a5", scr, flash=8)
     return s
 
 
@@ -249,8 +215,13 @@ def london():
         b += '<rect x="%d" y="72" width="8" height="12" rx="4" fill="#ffd98f" opacity=".85"/>' % (tx + 16)
     s += '<g transform="translate(-86 0)">%s</g>' % b + '<rect x="470" y="160" width="90" height="10" fill="%s"/>' % blue
     # two friends cheek to cheek, the bridge behind them
-    s += bust(390, 148, .96, "#c68d65", "#3fa7d6", "#2a1d17", hairdo="short", tilt=9)
-    s += bust(458, 142, 1.0, "#f0c9a5", "#e94560", "#8a4a2a", hairdo="long", tilt=-7, phone=(530, 62), flash=6)
+    bridge = ('<rect x="8" y="26" width="9" height="34" fill="#ddd1b6"/><rect x="43" y="26" width="9" height="34" fill="#ddd1b6"/>'
+              '<rect x="17" y="30" width="26" height="3" fill="#5b84c4"/><rect x="0" y="50" width="60" height="3" fill="#5b84c4"/>'
+              '<path d="M8 26 l4.5 -7 l4.5 7 z M43 26 l4.5 -7 l4.5 7 z" fill="#4a5a8a"/>')
+    scr = _mini("#5a5296", bridge, ((19, "#3fa7d6", "#c68d65"), (40, "#e94560", "#f0c9a5")))
+    s += back(392, 152, .96, "#c68d65", "#3fa7d6", "#2a1d17", hairdo="short")
+    s += back(462, 146, 1.0, "#f0c9a5", "#e94560", "#8a4a2a", hairdo="long", arm=(530, 102), hug=352)
+    s += _phone(528, 62, 1.3, "#f0c9a5", scr, flash=6)
     return s
 
 
