@@ -5,8 +5,9 @@ What is on it:
 - the flight search the page always had: the partner's white-label search (tpwdg.com/wl_web/main.js?wl_id=15248, marker
   711400), its results under it (#tpwl-tickets); when the address carries ?flightSearch= the page shows only the search
   and its results, as before;
-- "Popular routes": pick where you fly from (Delhi, Mumbai, Bengaluru, Manila, Jakarta, Singapore, Kuala Lumpur, London,
-  New York; the visitor's time zone or ?from=<code> picks one first), then a card per place we write about. Each card is a
+- "Popular routes": pick where you fly from (London, New York, Singapore, Kuala Lumpur, Manila, Jakarta, Delhi, Mumbai,
+  Bengaluru; ?from=<code> or the visitor's time zone picks one first, a zone with no exact match by its region (REGION),
+  anything else London), then a card per place we write about. Each card is a
   tracked short link (Travelpayouts links API, sub ID "flights") to the flight partner's route page
   aviasales.com/?origin=<IATA>&destination=<IATA>, which shows the cheapest dates for that route with no dates to type.
   The links are in tools/flight_routes.json (made once; also listed in tools/tp_subid_links.json so w121 leaves them).
@@ -41,22 +42,27 @@ OUT = os.path.join(PUB, "flights.html")
 URL = "https://www.packsmartapp.com/flights"
 ROUTES = os.path.join(ROOT, "tools", "flight_routes.json")
 TITLE = "Flights: Search Fares and Popular Routes | PackSmart"
-DESC = ("Search flights, or start from a popular route from India, the Philippines, Indonesia, Singapore, Malaysia, "
-        "London or New York and see the cheapest dates.")
+DESC = ("Search flights, or start from a popular route from London, New York, Singapore, Malaysia, the Philippines, "
+        "Indonesia or India and see the cheapest dates.")
 WL = '<script type="module" src="https://tpwdg.com/wl_web/main.js?wl_id=15248"></script>\n'
 
 # where you fly from: code, name, the time zones that pick it first
 FROM = [
+    ("LON", "London", ["Europe/London", "Europe/Dublin"]),
+    ("NYC", "New York", ["America/New_York", "America/Toronto"]),
+    ("SIN", "Singapore", ["Asia/Singapore"]),
+    ("KUL", "Kuala Lumpur", ["Asia/Kuala_Lumpur", "Asia/Kuching"]),
+    ("MNL", "Manila", ["Asia/Manila"]),
+    ("CGK", "Jakarta", ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"]),
     ("DEL", "Delhi", ["Asia/Kolkata", "Asia/Calcutta"]),
     ("BOM", "Mumbai", []),
     ("BLR", "Bengaluru", []),
-    ("MNL", "Manila", ["Asia/Manila"]),
-    ("CGK", "Jakarta", ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"]),
-    ("SIN", "Singapore", ["Asia/Singapore"]),
-    ("KUL", "Kuala Lumpur", ["Asia/Kuala_Lumpur", "Asia/Kuching"]),
-    ("LON", "London", ["Europe/London", "Europe/Dublin"]),
-    ("NYC", "New York", ["America/New_York", "America/Toronto"]),
 ]
+# a time zone with no exact match: its region picks the nearest place we have; anything else gets the first (London)
+# (owner, 12 Dec 2026: "why is this mostly India focussed" -- every unmatched visitor used to land on Delhi)
+REGION = [("Europe/", "LON"), ("Africa/", "LON"), ("Atlantic/", "LON"), ("America/", "NYC"),
+          ("Australia/", "SIN"), ("Pacific/", "SIN"), ("Asia/", "SIN")]
+
 # destination code: name on the card, its drawn scene, a line under it
 TO = {
     "TYO": ("Tokyo", "kanto", "Japan"), "OSA": ("Osaka", "kansai", "Japan"), "SPK": ("Sapporo", "hokkaido", "Japan"),
@@ -183,7 +189,7 @@ body.showing-results .fl-search{margin-top:0;padding-top:90px}
 JS = """<script>
 (function(){
   if (location.search.indexOf('flightSearch') > -1) document.body.classList.add('showing-results');
-  var tz = __TZ__, CAL = __CAL__, bar = document.getElementById('flFrom');
+  var tz = __TZ__, rg = __RG__, CAL = __CAL__, bar = document.getElementById('flFrom');
   if (!bar) return;
   var btns = bar.querySelectorAll('button'), panels = document.querySelectorAll('.fl-panel');
   function pick(code, track) {
@@ -247,7 +253,9 @@ JS = """<script>
   }
   var q = (new URLSearchParams(location.search).get('from') || '').toUpperCase(), z = '';
   try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  if (!(q && pick(q)) && !(tz[z] && pick(tz[z]))) pick(btns[0].getAttribute('data-o'));
+  var r = tz[z] || '';
+  if (!r) for (var i = 0; i < rg.length; i++) if (z.indexOf(rg[i][0]) === 0) { r = rg[i][1]; break; }
+  if (!(q && pick(q)) && !(r && pick(r))) pick(btns[0].getAttribute('data-o'));
 })();
 </script>
 """
@@ -396,7 +404,7 @@ def main():
         die("about.html: </head> or </body> not found once")
     head = head.replace("</head>", WL + T.FONTS + T.CSS + CSS + jsonld() + "</head>", 1)
     tz = {z: o for o, _, zs in FROM for z in zs}
-    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__CAL__", json.dumps(CAL)) + T.placement_script().rstrip() + "\n</body>", 1)
+    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CAL__", json.dumps(CAL)) + T.placement_script().rstrip() + "\n</body>", 1)
     page = head + build_body(r) + tail
     if page.count('id="nav"') != 1 or page.count('<footer class="footer">') != 1:
         die("flights.html: menu or footer not found exactly once")
