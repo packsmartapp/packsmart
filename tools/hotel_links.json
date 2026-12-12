@@ -59,5 +59,29 @@
  "shanghai": {
   "url": "https://www.trip.com/t/NVfWYFhk6U2",
   "tag": "(older link, also on the China guide)"
+ },
+ "sydney": {
+  "url": "https://www.trip.com/t/vUu3NRek6U2",
+  "tag": "(older link, also on the Australia guide)"
+ },
+ "london": {
+  "url": "https://www.trip.com/t/Lww1Sblj6U2",
+  "tag": "(older link, also on the UK guide)"
+ },
+ "zurich": {
+  "url": "https://www.trip.com/t/vcWbcbkj6U2",
+  "tag": "(older link, also on the Switzerland guide)"
+ },
+ "rome": {
+  "url": "https://www.trip.com/t/QymeZqij6U2",
+  "tag": "(older link, also on the Italy guide)"
+ },
+ "athens": {
+  "url": "https://www.trip.com/t/1yKcBlfj6U2",
+  "tag": "(older link, also on the Greece guide)"
+ },
+ "berlin": {
+  "url": "https://www.trip.com/t/pobZxbej6U2",
+  "tag": "(older link, also on the Germany guide)"
  }
 }
