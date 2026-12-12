@@ -60,6 +60,34 @@ def _phone(px, py, s, skin, screen, flash=0):
     return g
 
 
+def _raised(hx, hy, s, shirt, skin, px, py, side=1):
+    """An arm raised to (px, py) on one side (1 our right, -1 our left), seen from behind (owner, 12 Dec 2026: "focus
+    on the shoulder"): the sleeve is one shape that grows out of the whole shoulder, from the top of the shoulder near
+    the neck to the armpit, and tapers to the elbow; the forearm goes on from under it to the hand. Drawn over the
+    torso in the same colour, so the shoulder rises into the arm with no seam."""
+    def P(v): return v * s
+    sx, sy = hx + side * P(46), hy + P(62)
+    dx, dy = px - sx, py - sy
+    ln = math.hypot(dx, dy)
+    ux, uy = dx / ln, dy / ln
+    nx, ny = -uy, ux
+    if nx * side < 0:
+        nx, ny = -nx, -ny                       # n points away from the head
+    mx, my = sx + ux * ln * .46, sy + uy * ln * .46   # the sleeve ends a little before the elbow
+    ax, ay = hx + side * P(26), hy + P(46)        # the top of the shoulder, beside the neck
+    bx, by = hx + side * P(64), hy + P(96)        # the armpit, on the outside of the back
+    w = P(8.5)
+    o1x, o1y, i1x, i1y = mx + nx * w, my + ny * w, mx - nx * w, my - ny * w
+    g = ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+         % (mx - ux * P(4), my - uy * P(4), px, py, _shade(skin, .95), P(10.5)))
+    g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="%s"/>'
+          % (bx, by, bx + nx * P(4), by - P(30), o1x - ux * P(30), o1y - uy * P(30), o1x, o1y, i1x, i1y,
+             i1x - ux * P(26), i1y - uy * P(26), ax + side * P(8), ay - P(6), ax, ay, shirt))
+    g += ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+          % (o1x, o1y, i1x, i1y, _shade(shirt, .85), P(2.2)))  # the cuff
+    return g
+
+
 def back(hx, hy, s, skin, shirt, hair, hairdo="short", arm=None, hug=None, pack=None):
     """A traveller seen from behind (owner, 12 Dec 2026: the close-up faces and hands looked "like zombies", then chose
     "over-the-shoulder"): shoulders, the back of the head and its hair, ears. arm: (px, py) the hand holding the phone
@@ -68,13 +96,6 @@ def back(hx, hy, s, skin, shirt, hair, hairdo="short", arm=None, hug=None, pack=
     def P(v): return v * s
     g = '<g>'
     sx, sy = hx + P(46), hy + P(62)
-    if arm:  # the raised arm: one smooth line from the shoulder to the hand, sleeve then forearm, tapering
-        px, py = arm
-        sx, sy = hx + P(40), hy + P(66)
-        mx, my = sx + (px - sx) * .42, sy + (py - sy) * .42
-        g += ('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              '<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-              % (mx, my, px, py, _shade(skin, .95), P(10), sx, sy, mx, my, shirt, P(16)))
     if hairdo == "long":
         g += ('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f Q%.1f %.1f %.1f %.1f Z" fill="%s"/>'
               % (hx - P(29), hy, hx - P(34), hy - P(48), hx + P(34), hy - P(48), hx + P(29), hy, hx + P(30), hy + P(64),
@@ -84,6 +105,8 @@ def back(hx, hy, s, skin, shirt, hair, hairdo="short", arm=None, hug=None, pack=
              hx, hy + P(42), hx + P(18), hy + P(44), hx + P(58), hy + P(50), hx + P(70), hy + P(80), hx + P(70), hy + P(150), shirt))
     g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" opacity=".45"/>'
           % (hx, hy + P(58), hx + P(3), hy + P(110), hx - P(2), hy + P(150), _shade(shirt, .8), P(2)))  # the back seam
+    if arm:
+        g += _raised(hx, hy, s, shirt, skin, arm[0], arm[1], 1)
     if pack:
         for side in (-1, 1):
             g += ('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke="%s" stroke-width="%.1f" fill="none" stroke-linecap="round"/>'
@@ -158,9 +181,8 @@ def pisa():
              + "".join('<rect x="21" y="%d" width="18" height="1.4" fill="#c9b48a"/>' % (20 + k * 7) for k in range(6)) + '</g>')
     scr = _mini("#6f5aa0", tower, ((17, "#e94560", "#e0b48f"), (40, "#00C9A7", "#8d5a3b")))
     s += back(352, 150, .95, "#e0b48f", "#e94560", "#3a2a22", hairdo="bun")
-    s += ('<path d="M310 214 L294 160" stroke="#e94560" stroke-width="15" stroke-linecap="round"/>'
-          '<path d="M294 160 L283 116" stroke="#dcae8a" stroke-width="9.5" stroke-linecap="round"/>'
-          '<ellipse cx="281" cy="106" rx="7" ry="9.5" fill="#e0b48f"/>')  # the arm up to the tower, a palm under it
+    s += _raised(352, 150, .95, "#e94560", "#e0b48f", 282, 112, -1)
+    s += '<ellipse cx="281" cy="106" rx="7" ry="9.5" fill="#e0b48f"/>'  # a palm under the tower
     s += back(454, 146, 1.02, "#8d5a3b", "#00C9A7", "#1d1a20", hairdo="cap", arm=(524, 104))
     s += _phone(522, 64, 1.3, "#8d5a3b", scr, flash=7)
     return s
