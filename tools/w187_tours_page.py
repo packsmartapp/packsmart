@@ -21,6 +21,7 @@ Run after w76 and w128 (and after any change to about.html's menu or footer), th
 Idempotent: the output depends only on about.html, w179's script and the lists below.
 """
 import ast
+import hashlib
 import html
 import os
 import re
@@ -37,6 +38,59 @@ TR = ("https://www.tourradar.com/%s?utm_source=partner-traveller-1471305&amp;utm
       "&amp;utm_campaign=ps-tourspage-%s")
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" '
          'rel="stylesheet">\n')
+
+# a drawn scene for each card (12 Dec 2026, B204, owner: "put the drawn scenes on preview"): our own drawings from
+# tools/hero_scene.py, the same ones the guides' heroes use, cropped to a 7:3 card picture and written to
+# public/images/tours/<key>.svg (an <img>, so the scenes' gradient ids never clash and they load lazily). No faces, no
+# partner photos (D80; the partner was asked for a media kit, 12 Dec 2026). Swap a key's file for a photo here later.
+SCENES = {"japan": "sakura-river", "fuji": "fuji-lake", "kanto": "kamakura-daibutsu", "kansai": "inari-bamboo",
+          "central": "gassho-snow", "hokkaido": "otaru-canal", "kyushu": "yatai", "europe": "europe-rail",
+          "italy": "florence-dusk", "spain": "seville-sunset", "france": "paris-evening", "portugal": "lisbon-tram",
+          "greece": "santorini-sunset", "switzerland": "alpine-village", "germany": "xmas-market",
+          "england": "london-dusk", "thailand": "thai-temple", "vietnam": "hoian-halong", "bali": "bali-terraces",
+          "korea": "kr-palace", "china": "cn-wall", "nepal": "np-stupa", "srilanka": "lk-sigiriya",
+          "azerbaijan": "baku-flames", "usa": "us-nyc", "canada": "ca-lake", "mexico": "mexico-pyramid",
+          "costarica": "cr-arenal", "australia": "au-harbour", "nz": "nz-fiord"}
+HERO_FAN = ("fuji", "greece", "thailand")   # the hero's three postcards
+IMG_DIR = os.path.join(PUB, "images", "tours")
+IMG_V = {}
+
+
+def scene_svg(kind):
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import hero_scene
+    s = hero_scene.scene(kind)
+    i = s.find('<svg viewBox="0 0 1200 200"')
+    j = s.find('<svg viewBox="0 0 1000 200"')
+    if i < 0 or j < i:
+        die("hero_scene %s: the two layers were not found" % kind)
+    land = s[i:s.index("</svg>", i) + 6].replace(
+        '<svg viewBox="0 0 1200 200"', '<svg x="-100" y="0" width="1200" height="200" viewBox="0 0 1200 200"', 1)
+    fg = s[s.index(">", j) + 1:s.rindex("</svg>")]
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 -40 560 240" preserveAspectRatio="xMidYMax slice">'
+            '<defs><linearGradient id="tsBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0f23"/>'
+            '<stop offset=".6" stop-color="#1a1a3e"/><stop offset="1" stop-color="#33285a"/></linearGradient></defs>'
+            '<rect x="-700" y="-300" width="2400" height="600" fill="url(#tsBg)"/>' + land + fg + '</svg>\n')
+
+
+def write_scenes():
+    os.makedirs(IMG_DIR, exist_ok=True)
+    n = 0
+    for key, kind in SCENES.items():
+        svg = scene_svg(kind)
+        IMG_V[key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
+        f = os.path.join(IMG_DIR, key + ".svg")
+        if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
+            open(f, "w", encoding="utf-8").write(svg)
+            n += 1
+    if n:
+        print("w187: wrote %d scene pictures in public/images/tours/" % n)
+
+
+def pic(key, cls="tp-pic", lazy=True):
+    return ('<img class="%s" src="/images/tours/%s.svg?v=%s" alt="" width="560" height="240"%s decoding="async">'
+            % (cls, key, IMG_V[key], ' loading="lazy"' if lazy else ""))
+
 
 # key, name on the card, partner path, "visits places like" (the partner's own line, w170 LIKE) or "", our guide (href, label)
 GROUPS = [
@@ -100,24 +154,19 @@ FAQ = [
      "Whether travel insurance is included differs by tour, so check before you book."),
 ]
 
-BUS = ('<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="10" y="12" '
-       'width="44" height="36" rx="6" fill="#7ad3b8" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>'
-       '<path d="M10 30h44" fill="none" stroke="#1f2937" stroke-width="3"/><rect x="16" y="18" width="14" height="8" '
-       'fill="#fff" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round"/><rect x="34" y="18" width="14" height="8" '
-       'fill="#fff" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 40h6M42 40h6" fill="none" '
-       'stroke="#1f2937" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="50" r="5" fill="#f2c94c" '
-       'stroke="#1f2937" stroke-width="3"/><circle cx="44" cy="50" r="5" fill="#f2c94c" stroke="#1f2937" stroke-width="3"/>'
-       '</svg>')
-
 CSS = """<style id="tp-css">
 .tp{--ink:#0f0f23;--muted:#5b6170;--line:#e6e1d6;--paper:#f7f2ea;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
 .tp-wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .tp-hero{background:radial-gradient(45% 60% at 92% 0%,rgba(0,201,167,.22),transparent 70%),radial-gradient(40% 55% at 0% 100%,rgba(233,69,96,.2),transparent 70%),radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:120px 0 48px}
-.tp-hero .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:32px;align-items:center}
+.tp-hero .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:center}
 .tp-kick{color:#5ee6cc;font-weight:700;font-size:.92rem;margin:0 0 10px}
 .tp-hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
 .tp-hero p.tp-lead{font-size:1.1rem;line-height:1.55;color:#d9dcef;max-width:640px;margin:0}
-.tp-bus{width:180px;height:180px;padding:28px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);justify-self:end}
+.tp-fan{position:relative;height:300px}
+.tp-pc{position:absolute;width:250px;height:auto;aspect-ratio:7/3;border:7px solid #fff;border-bottom-width:22px;border-radius:6px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);background:#1a1a3e}
+.tp-pc:nth-child(1){left:0;top:24px;transform:rotate(-7deg)}
+.tp-pc:nth-child(2){right:0;top:0;transform:rotate(5deg)}
+.tp-pc:nth-child(3){left:70px;top:150px;transform:rotate(-1deg);z-index:1}
 .tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .tp-jump a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
 .tp-jump a:hover{background:rgba(255,255,255,.12)}
@@ -130,7 +179,9 @@ CSS = """<style id="tp-css">
 .tp-sec{padding:36px 0 8px;scroll-margin-top:80px}
 .tp-sec h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 16px}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.tp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
+.tp-pic{display:block;width:calc(100% + 36px);max-width:none;height:auto;aspect-ratio:7/3;margin:-18px -18px 8px;background:#1a1a3e;transition:transform .4s ease}
+.tp-card:hover .tp-pic{transform:scale(1.03)}
 .tp-card h3{font-size:1.15rem;margin:0;letter-spacing:-.01em}
 .tp-card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.45}
 .tp-card .tp-go{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
@@ -154,7 +205,7 @@ CSS = """<style id="tp-css">
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:760px){.tp-hero{padding:96px 0 36px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-bus{display:none}.tp-fit .tp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.tp-hero{padding:96px 0 36px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
 
@@ -172,10 +223,12 @@ def card(key, name, path, like, guide):
     sent = ("Guided tours that visit places like %s." % like) if like else ("Guided multi-day tours in %s." % name)
     if key == "europe":
         sent = "Guided multi-day tours across several European countries."
-    return ('<div class="tp-card" data-ps-placement="tourspage-%s"><h3>%s</h3><p>%s</p><div class="tp-go">'
+    if key not in SCENES:
+        die("no drawn scene for card " + key)
+    return ('<div class="tp-card" data-ps-placement="tourspage-%s">%s<h3>%s</h3><p>%s</p><div class="tp-go">'
             '<a class="tp-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Compare tours &rarr;</a>'
             '<small>(partner link)</small></div><a class="tp-own" href="%s?src=tours">%s &rarr;</a></div>'
-            % (key, esc(name), esc(sent), TR % (path, key), guide[0], esc(guide[1])))
+            % (key, pic(key), esc(name), esc(sent), TR % (path, key), guide[0], esc(guide[1])))
 
 
 def build_body():
@@ -194,7 +247,7 @@ def build_body():
             '<h1>Rather book one trip than plan every train and hotel?</h1>'
             '<p class="tp-lead">Compare guided multi-day tours: a set route you book once, with a guide and much of the '
             'transport and stays arranged. Pick a place below, and read our free guide for it before you go.</p>'
-            '<ul class="tp-jump">%s</ul></div><div class="tp-bus" aria-hidden="true">%s</div></div></section>'
+            '<ul class="tp-jump">%s</ul></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
             '<section class="tp-fit"><div class="tp-wrap">'
             '<div class="tp-box"><h2>A package suits you if</h2><ul><li>you would rather not book every train and hotel</li>'
             '<li>you like travelling with a group and a guide</li><li>it is your first time in that country</li></ul></div>'
@@ -206,7 +259,7 @@ def build_body():
             '<p class="tp-disc">The &ldquo;Compare tours&rdquo; buttons are partner links: PackSmart may earn a commission at '
             'no extra cost to you. Prices, dates and what each tour includes are on the tour pages. '
             '<a href="/affiliate-disclosure">Affiliate disclosure</a></p></div></section>'
-            '</main>\n' % (jump, BUS, secs, solo, faq))
+            '</main>\n' % (jump, "".join(pic(k, "tp-pc", False) for k in HERO_FAN), secs, solo, faq))
 
 
 def jsonld():
@@ -233,6 +286,7 @@ def main():
             href = c[4][0]
             if href.startswith("/blog/") and not os.path.exists(os.path.join(PUB, href[1:] + ".html")):
                 die("guide link to a missing page: " + href)
+    write_scenes()
     about = open(os.path.join(PUB, "about.html"), encoding="utf-8").read()
     i_hero, i_foot = about.find("<!-- HERO -->"), about.find('<footer class="footer">')
     if i_hero < 0 or i_foot < i_hero:
