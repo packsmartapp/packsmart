@@ -23,6 +23,7 @@ Idempotent: the output depends only on about.html, w179's script and the lists b
 """
 import ast
 import hashlib
+import json
 import html
 import os
 import re
@@ -54,6 +55,10 @@ SCENES = {"japan": "sakura-river", "fuji": "fuji-lake", "kanto": "kamakura-daibu
           "costarica": "cr-arenal", "australia": "au-harbour", "nz": "nz-fiord"}
 HERO_FAN = ("fuji", "greece", "thailand")   # the hero's three postcards
 IMG_DIR = os.path.join(PUB, "images", "tours")
+# two facts per card from the partner's own destination pages (B207): start cities and top travel styles, saved by
+# tools/w188_tour_facts.py in tools/tour_facts.json (re-read every three months); no ratings, prices or counts
+FACTS_F = os.path.join(ROOT, "tools", "tour_facts.json")
+FACTS = {}
 IMG_V = {}
 
 
@@ -190,6 +195,8 @@ CSS = """<style id="tp-css">
 .tp-btn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.92rem;line-height:1.2}
 .tp-btn:hover{background:#c9334d}
 .tp-card small{color:#777;font-size:.78rem}
+.tp-tags{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tp-tags li{font-size:.76rem;font-weight:700;color:#0b6b5a;background:#e8f8f3;border:1px solid #c4ede1;border-radius:999px;padding:3px 9px;line-height:1.3}
 .tp-note{font-size:.84rem;color:#aeb3d1;margin:14px 0 0}
 .tp-solo{margin:36px 0 0}
 .tp-solo .tp-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;background:linear-gradient(135deg,#f0faf7,#fff8ec);border-color:#bfeee2}
@@ -224,12 +231,27 @@ def card(key, name, path, like, guide):
     sent = ("Guided tours that visit places like %s." % like) if like else ("Guided multi-day tours in %s." % name)
     if key == "europe":
         sent = "Guided multi-day tours across several European countries."
+    f = FACTS["cards"].get(key)
+    if f is None or f.get("path") != path:
+        die("tour_facts.json has no facts for %s (%s): run w188" % (key, path))
+    if f["starts"] and not like:
+        st = f["starts"]
+        sent = "Tours often start in %s." % (st[0] if len(st) == 1 else ", ".join(st[:-1]) + " or " + st[-1])
+    # a lone style tells a reader nothing ("City & Culture" on two Japan pages), so two or more, else none
+    tags = "".join("<li>%s</li>" % esc(t) for t in f["styles"]) if len(f["styles"]) > 1 else ""
+    sent_html = "<p>%s</p>" % esc(sent) + ('<ul class="tp-tags" aria-label="Popular travel styles">%s</ul>' % tags if tags else "")
     if key not in SCENES:
         die("no drawn scene for card " + key)
-    return ('<div class="tp-card" data-ps-placement="tourspage-%s">%s<h3>%s</h3><p>%s</p><div class="tp-go">'
+    return ('<div class="tp-card" data-ps-placement="tourspage-%s">%s<h3>%s</h3>%s<div class="tp-go">'
             '<a class="tp-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Compare tours &rarr;</a>'
             '</div></div>'
-            % (key, pic(key), esc(name), esc(sent), TR % (path, key)))
+            % (key, pic(key), esc(name), sent_html, TR % (path, key)))
+
+
+def nice_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return "%d %s %d" % (d, ("January February March April May June July August September October November "
+                             "December").split()[m - 1], y)
 
 
 def build_body():
@@ -259,9 +281,10 @@ def build_body():
             '</div></section>%s%s'
             '<section class="tp-faq"><div class="tp-wrap"><h2>Good to know</h2>%s'
             '<p class="tp-disc">The &ldquo;Compare tours&rdquo; buttons are partner links: PackSmart may earn a commission at '
-            'no extra cost to you. Prices, dates and what each tour includes are on the tour pages. '
+            'no extra cost to you. Prices, dates and what each tour includes are on the tour pages. Start cities and '
+            'travel styles are from the partner\u2019s own destination pages, checked %s. '
             '<a href="/affiliate-disclosure">Affiliate disclosure</a></p></div></section>'
-            '</main>\n' % (jump, "".join(pic(k, "tp-pc", False) for k in HERO_FAN), secs, solo, faq))
+            '</main>\n' % (jump, "".join(pic(k, "tp-pc", False) for k in HERO_FAN), secs, solo, faq, nice_date(FACTS["checked"])))
 
 
 def jsonld():
@@ -289,6 +312,9 @@ def main():
             if href.startswith("/blog/") and not os.path.exists(os.path.join(PUB, href[1:] + ".html")):
                 die("guide link to a missing page: " + href)
     write_scenes()
+    if not os.path.exists(FACTS_F):
+        die("tools/tour_facts.json is missing: run w188")
+    FACTS.update(json.load(open(FACTS_F, encoding="utf-8")))
     about = open(os.path.join(PUB, "about.html"), encoding="utf-8").read()
     i_hero, i_foot = about.find("<!-- HERO -->"), about.find('<footer class="footer">')
     if i_hero < 0 or i_foot < i_hero:

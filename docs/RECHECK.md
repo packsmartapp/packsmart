@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 11 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 12 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -27,7 +27,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (246)
+## Later (250)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -265,6 +265,10 @@ Nothing.
 - **11 Mar 2027**, Dated facts on /blog/vietnam-travel-packing-guide (/blog/vietnam-travel-packing-guide). Oldest 'checked' date 10 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **12 Mar 2027**, Re-read the official sources in docs/research/nagoya-sources.md (docs/research/nagoya-sources.md). Last read 11 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **12 Mar 2027**, Re-read the official sources in docs/research/sapporo-sources.md (docs/research/sapporo-sources.md). Last read 11 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **12 Mar 2027**, Re-read the official sources in docs/research/travel-quiz-sources.md (docs/research/travel-quiz-sources.md). Last read 11 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **12 Mar 2027**, Dated facts on /travel-quiz (/travel-quiz). Oldest 'checked' date 11 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **13 Mar 2027**, Tour facts on /tours (start cities and travel styles) (public/tours.html (tools/tour_facts.json)). Run python3 tools/w188_tour_facts.py, read the changes it prints, then python3 tools/w187_tours_page.py (B207).
+- **13 Mar 2027**, Dated facts on /tours (/tours). Oldest 'checked' date 12 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.

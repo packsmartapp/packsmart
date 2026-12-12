@@ -344,6 +344,13 @@
       "what": "Read the ad landing beacon (B179): arrivals vs GA4 visits from the ads, and how fast they leave",
       "where": "Vercel runtime logs (query \"ps-landed\"), the \"PackSmart leads\" sheet (gads_landings, ads tabs)",
       "how": "Count ps-landed in/out lines per src and page (bot=0 only), compare with GA4 visits and Google Ads clicks for the same days; report what share leave before GA4 loads (ga=0) and decide: speed, keywords or landing page."
+    },
+    {
+      "every_days": 91,
+      "from": "2026-12-12",
+      "what": "Tour facts on /tours (start cities and travel styles)",
+      "where": "public/tours.html (tools/tour_facts.json)",
+      "how": "Run python3 tools/w188_tour_facts.py, read the changes it prints, then python3 tools/w187_tours_page.py (B207)."
     }
   ]
 }

@@ -1,0 +1,332 @@
+{
+ "_about": "Written by tools/w188_tour_facts.py from the partner's own destination pages; read by w187. Only the start cities and the top travel styles each page lists.",
+ "checked": "2026-12-12",
+ "cards": {
+  "japan": {
+   "path": "srp/d-japan",
+   "starts": [],
+   "styles": []
+  },
+  "fuji": {
+   "path": "v/mountain-mount-fuji",
+   "starts": [],
+   "styles": []
+  },
+  "kanto": {
+   "path": "v/region-kanto",
+   "starts": [],
+   "styles": []
+  },
+  "kansai": {
+   "path": "v/region-kansai",
+   "starts": [],
+   "styles": [
+    "City & Culture"
+   ]
+  },
+  "central": {
+   "path": "v/region-central-japan",
+   "starts": [],
+   "styles": [
+    "City & Culture"
+   ]
+  },
+  "hokkaido": {
+   "path": "v/islands-hokkaido",
+   "starts": [],
+   "styles": []
+  },
+  "kyushu": {
+   "path": "v/islands-kyushu",
+   "starts": [],
+   "styles": []
+  },
+  "europe": {
+   "path": "d/europe",
+   "starts": [
+    "Athens",
+    "Istanbul",
+    "Rome"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders",
+    "River Cruise"
+   ]
+  },
+  "italy": {
+   "path": "d/italy",
+   "starts": [
+    "Rome",
+    "Naples",
+    "Venice"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders",
+    "Hiking & Trekking"
+   ]
+  },
+  "spain": {
+   "path": "d/spain",
+   "starts": [
+    "Madrid",
+    "Barcelona",
+    "Malaga"
+   ],
+   "styles": [
+    "City & Culture",
+    "Hiking & Trekking",
+    "Ancient Wonders"
+   ]
+  },
+  "france": {
+   "path": "d/france",
+   "starts": [
+    "Paris",
+    "Lyon",
+    "Bordeaux"
+   ],
+   "styles": [
+    "River Cruise",
+    "City & Culture",
+    "Bicycle"
+   ]
+  },
+  "portugal": {
+   "path": "d/portugal",
+   "starts": [
+    "Lisbon",
+    "Porto",
+    "Madrid"
+   ],
+   "styles": [
+    "City & Culture",
+    "Hiking & Trekking",
+    "Bicycle"
+   ]
+  },
+  "greece": {
+   "path": "d/greece",
+   "starts": [
+    "Athens",
+    "Heraklion",
+    "Thessaloniki"
+   ],
+   "styles": [
+    "Ancient Wonders",
+    "City & Culture",
+    "Island Hopping"
+   ]
+  },
+  "switzerland": {
+   "path": "d/switzerland",
+   "starts": [
+    "Zurich",
+    "Paris",
+    "Geneva"
+   ],
+   "styles": [
+    "City & Culture",
+    "Hiking & Trekking",
+    "Ancient Wonders"
+   ]
+  },
+  "germany": {
+   "path": "d/germany",
+   "starts": [
+    "Munich",
+    "Basel",
+    "Frankfurt-am-Main"
+   ],
+   "styles": [
+    "River Cruise",
+    "City & Culture",
+    "Ancient Wonders"
+   ]
+  },
+  "england": {
+   "path": "d/england",
+   "starts": [
+    "London",
+    "Edinburgh"
+   ],
+   "styles": [
+    "City & Culture",
+    "Hiking & Trekking",
+    "Ancient Wonders"
+   ]
+  },
+  "thailand": {
+   "path": "d/thailand",
+   "starts": [
+    "Bangkok",
+    "Chiang Mai",
+    "Phuket"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders",
+    "Island Hopping"
+   ]
+  },
+  "vietnam": {
+   "path": "d/vietnam",
+   "starts": [
+    "Hanoi",
+    "Ho Chi Minh City",
+    "Da Nang"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders",
+    "Adventure & Adrenaline"
+   ]
+  },
+  "bali": {
+   "path": "v/islands-bali",
+   "starts": [],
+   "styles": [
+    "City & Culture",
+    "Island Hopping",
+    "Nature & Wildlife"
+   ]
+  },
+  "korea": {
+   "path": "d/south-korea",
+   "starts": [
+    "Seoul",
+    "Incheon"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders"
+   ]
+  },
+  "china": {
+   "path": "d/china",
+   "starts": [
+    "Beijing",
+    "Shanghai",
+    "Lhasa"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders",
+    "Adventure & Adrenaline"
+   ]
+  },
+  "nepal": {
+   "path": "d/nepal",
+   "starts": [
+    "Kathmandu",
+    "Pokhara",
+    "Lukla"
+   ],
+   "styles": [
+    "Hiking & Trekking",
+    "Adventure & Adrenaline",
+    "City & Culture"
+   ]
+  },
+  "srilanka": {
+   "path": "d/sri-lanka",
+   "starts": [
+    "Colombo",
+    "Negombo"
+   ],
+   "styles": [
+    "City & Culture",
+    "Ancient Wonders",
+    "Safari"
+   ]
+  },
+  "azerbaijan": {
+   "path": "d/azerbaijan",
+   "starts": [],
+   "styles": []
+  },
+  "usa": {
+   "path": "d/usa",
+   "starts": [
+    "Las Vegas",
+    "Los Angeles",
+    "New York City"
+   ],
+   "styles": [
+    "City & Culture",
+    "Nature & Wildlife",
+    "Hiking & Trekking"
+   ]
+  },
+  "canada": {
+   "path": "d/canada",
+   "starts": [
+    "Vancouver",
+    "Calgary",
+    "Halifax"
+   ],
+   "styles": [
+    "City & Culture",
+    "Nature & Wildlife",
+    "Adventure & Adrenaline"
+   ]
+  },
+  "mexico": {
+   "path": "d/mexico",
+   "starts": [
+    "Mexico City",
+    "Cancun",
+    "Tuxtla Gutierrez"
+   ],
+   "styles": [
+    "Ancient Wonders",
+    "City & Culture",
+    "Adventure & Adrenaline"
+   ]
+  },
+  "costarica": {
+   "path": "d/costa-rica",
+   "starts": [
+    "San Jose",
+    "Liberia"
+   ],
+   "styles": [
+    "Nature & Wildlife",
+    "Adventure & Adrenaline",
+    "Ancient Wonders"
+   ]
+  },
+  "australia": {
+   "path": "d/australia",
+   "starts": [
+    "Sydney",
+    "Perth",
+    "Melbourne"
+   ],
+   "styles": [
+    "Nature & Wildlife",
+    "City & Culture",
+    "Ancient Wonders"
+   ]
+  },
+  "nz": {
+   "path": "d/new-zealand",
+   "starts": [
+    "Auckland",
+    "Christchurch",
+    "Queenstown"
+   ],
+   "styles": [
+    "City & Culture",
+    "Nature & Wildlife",
+    "Adventure & Adrenaline"
+   ]
+  },
+  "solo": {
+   "path": "s/solo",
+   "starts": [],
+   "styles": []
+  }
+ }
+}
