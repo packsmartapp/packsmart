@@ -180,7 +180,14 @@ CSS = """<style id="tp-css">
 .tp-band{position:absolute;left:0;right:0;bottom:0;height:250px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 42%);mask-image:linear-gradient(to bottom,transparent,#000 42%)}
 .tp-scn{position:absolute;inset:0;background-size:cover;background-position:center bottom;opacity:0;transition:opacity 1.4s ease}
 .tp-scn.on{opacity:.9}
-.tp-place{position:absolute;right:max(4vw,16px);bottom:12px;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);background:rgba(15,15,35,.45);padding:4px 10px;border-radius:999px;transition:opacity .5s}
+.tp-path{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 46px),linear-gradient(#8a7562,#5f5044);box-shadow:inset 0 2px 0 rgba(255,255,255,.18)}
+.tp-local{position:absolute;bottom:12px;width:44px;height:118px;margin-left:-22px}
+.tp-local svg,.tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
+.tp-gw{opacity:0}
+.greet .tp-afg{opacity:0}
+.greet .tp-gw{opacity:1;transform-box:fill-box;transform-origin:0 100%;animation:tpGw .32s ease-in-out infinite alternate}
+@keyframes tpGw{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.tp-place{position:absolute;right:max(4vw,16px);bottom:38px;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);background:rgba(15,15,35,.45);padding:4px 10px;border-radius:999px;transition:opacity .5s}
 .tp-place.out{opacity:0}
 .tp-flash,.tp-pt{opacity:0}
 .react .tp-flash{animation:tpFlash 1.2s ease-out .3s 1}
@@ -193,9 +200,9 @@ CSS = """<style id="tp-css">
 @keyframes tpFlash{0%{opacity:0}8%{opacity:.95}40%{opacity:0}100%{opacity:0}}
 @keyframes tpHop{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @keyframes tpWave{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
-.tp-walk{position:absolute;left:0;bottom:6px;width:340px;height:118px;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
+.tp-walk{position:absolute;left:0;bottom:6px;width:370px;height:118px;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
 .tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
-@keyframes tpWalk{from{transform:translateX(-360px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes tpWalk{from{transform:translateX(-390px)}to{transform:translateX(calc(100vw + 20px))}}
 @media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:auto;right:6%}.tp-scn{transition:none}}
 .tp-hero .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:center}
 .tp-kick{color:#5ee6cc;font-weight:700;font-size:.92rem;margin:0 0 10px}
@@ -245,7 +252,7 @@ CSS = """<style id="tp-css">
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-walk{width:238px;height:83px;animation-duration:45s}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{width:31px;height:83px;margin-left:-15px;bottom:8px}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
 
@@ -260,13 +267,17 @@ CSS = """<style id="tp-css">
 SHOE = "#2b2733"
 
 
-def _person(x, s, c, kind="", hair="short", delay=0.0):
-    """One walker, side view facing right, feet on y=88. c: skin, shirt, pants, hair (colours). No face."""
+def _person(x, s, c, kind="", hair="short", delay=0.0, walk=True):
+    """One figure, side view facing right, feet on y=88. c: skin, shirt, pants, hair (colours). No face.
+    walk=False: standing (the locals). Kinds "", "pack" and the locals have a hidden raised arm (tp-gw) that waves
+    when the group passes a local (class greet), in place of the hanging arm (tp-afg)."""
     def P(v): return v * s
     g = 88
     hip = g - P(38); sh = g - P(62); hc = g - P(70)
 
     def swing(rev, deg):
+        if not walk:
+            return ""
         a, b = (deg, -deg) if rev else (-deg, deg)
         return ('<animateTransform attributeName="transform" type="rotate" values="%d;%d;%d" keyTimes="0;.5;1" '
                 'calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1s" begin="-%.2fs" repeatCount="indefinite"/>'
@@ -319,35 +330,59 @@ def _person(x, s, c, kind="", hair="short", delay=0.0):
                      '<circle class="tp-flash" cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>') % (
             sh + P(2), P(8), sh + P(14), c["shirt"], P(4.2), P(6), sh + P(10), P(8), P(6), P(1.5),
             P(15), sh + P(13), P(9))
+    if kind in ("", "pack", "kid") or kind.startswith("local"):
+        front_arm = front_arm.replace('class="tp-af"', 'class="tp-af tp-afg"')
+        front_arm += ('<g class="tp-gw"><line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" '
+                      'stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/></g>'
+                      % (top, P(6), top - P(19), c["shirt"], P(4.2), P(6.6), top - P(21.5), P(2.3), c["skin"]))
+    if kind == "local-apron":
+        front += ('<path d="M%.1f %.1f h%.1f l%.1f %.1f h-%.1f z" fill="#f3efe6"/>'
+                  % (-P(1), sh + P(10), P(7), P(.5), P(24), P(8.5)))
+    if kind == "local-bag":
+        back_arm += ('<path d="M-%.1f %.1f h%.1f l%.1f %.1f h-%.1f z" fill="#c8a165"/>'
+                     '<path d="M-%.1f %.1f q%.1f -%.1f %.1f 0" fill="none" stroke="#8a6a3a" stroke-width="%.1f"/>'
+                     % (P(5), sh + P(23), P(10), P(1), P(12), P(12), P(3), sh + P(23), P(3), P(5), P(6), P(1)))
     if kind == "point":
         front_arm = front_arm.replace('class="tp-af"', 'class="tp-afp"')
         front_arm += ('<line class="tp-pt" x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
                       % (top, P(14), top - P(14), c["shirt"], P(4.2)))
-    body = (back_arm + behind + leg(True, c["pants"]) + leg(False, c["pants"]) + torso + neck + hairback + face + extra + front_arm)
+    body = (back_arm + behind + leg(True, c["pants"]) + leg(False, c["pants"]) + torso + front + neck + hairback + face + extra
+            + front_arm)
     cls = ' class="tp-hop"' if kind == "kid" else ""
     return '<g transform="translate(%d 0)"><g%s>%s</g></g>' % (x, cls, body)
 
 
 GROUP = [  # x, scale, colours, kind, hair, delay
-    (300, 1.0, dict(skin="#c68d65", shirt="#00a98c", pants="#3d4a5c", hair="#2b2026"), "guide", "short", 0),
-    (250, .96, dict(skin="#f0c9a5", shirt="#e8b14a", pants="#3a4f7a", hair="#6b4226"), "camera", "pony", .25),
-    (205, .93, dict(skin="#8d5a3b", shirt="#e94560", pants="#2f3550", hair="#1d1719"), "point", "bun", .5),
-    (160, 1.0, dict(skin="#e0b48f", shirt="#4a78c2", pants="#5b5048", hair="#2b2026", acc="#e07a2c"), "pack", "cap", .15),
-    (110, .97, dict(skin="#a86e4a", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719", acc="#f2c94c"), "case", "short", .4),
-    (62, .66, dict(skin="#f0c9a5", shirt="#f28c38", pants="#3a4f7a", hair="#a8642a"), "kid", "pony", .1),
-    (30, .98, dict(skin="#c68d65", shirt="#5fb07a", pants="#4a4038", hair="#2b2026"), "", "short", .35),
+    (330, 1.0, dict(skin="#c68d65", shirt="#00a98c", pants="#3d4a5c", hair="#2b2026"), "guide", "short", 0),
+    (280, .96, dict(skin="#f0c9a5", shirt="#e8b14a", pants="#3a4f7a", hair="#6b4226"), "camera", "pony", .25),
+    (235, .93, dict(skin="#8d5a3b", shirt="#e94560", pants="#2f3550", hair="#1d1719"), "point", "bun", .5),
+    (190, 1.0, dict(skin="#e0b48f", shirt="#4a78c2", pants="#5b5048", hair="#2b2026", acc="#e07a2c"), "pack", "cap", .15),
+    (140, .97, dict(skin="#a86e4a", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719", acc="#f2c94c"), "case", "short", .4),
+    (94, .66, dict(skin="#f0c9a5", shirt="#f28c38", pants="#3a4f7a", hair="#a8642a"), "kid", "pony", .1),
+    # the small boy (owner, 12 Dec 2026)
+    (70, .58, dict(skin="#a86e4a", shirt="#3fa7d6", pants="#c9a35f", hair="#1d1719"), "kid", "short", .3),
+    (34, .98, dict(skin="#c68d65", shirt="#5fb07a", pants="#4a4038", hair="#2b2026"), "", "short", .35),
 ]
+# locals who wave at the group as it passes (owner, 12 Dec 2026): standing, facing the group (mirrored)
+LOCALS = (("14%", .92, dict(skin="#b07a55", shirt="#c0504d", pants="#4a3f55", hair="#b9b4b0"), "local-apron", "bun"),
+          ("70%", .97, dict(skin="#e0b48f", shirt="#6f8f4e", pants="#3d4a5c", hair="#3a2a22"), "local-bag", "short"))
 
 
 def group_svg():
     return "".join(_person(x, sc, c, k, h, d) for x, sc, c, k, h, d in GROUP)
 
 
+def locals_html():
+    return "".join('<div class="tp-local" style="left:%s"><svg viewBox="-22 -26 44 118" focusable="false">'
+                   '<g transform="scale(-1 1)">%s</g></svg></div>' % (left, _person(0, sc, c, k, h, 0, walk=False))
+                   for left, sc, c, k, h in LOCALS)
+
+
 def walkers():
     band = [("/images/tours/pano-%s.svg?v=%s" % (k, IMG_V["pano-" + k]), label) for k, label in BAND]
     return ('<div class="tp-band" aria-hidden="true"><div class="tp-scn on" style="background-image:url(%s)"></div>'
-            '<div class="tp-scn"></div><span class="tp-place">%s</span></div>'
-            '<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 340 118" focusable="false">%s</svg></div>'
+            '<div class="tp-scn"></div><div class="tp-path"></div>%s<span class="tp-place">%s</span></div>'
+            '<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 370 118" focusable="false">%s</svg></div>'
             '<script>(function(){try{var h=document.currentScript.parentNode,w=h.querySelector(".tp-walk"),'
             'v=w.querySelector("svg"),L=[].slice.call(h.querySelectorAll(".tp-scn")),c=h.querySelector(".tp-place"),'
             'S=%s,i=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.pauseAnimations();return}'
@@ -356,8 +391,11 @@ def walkers():
             'c.classList.remove("out")},500);w.classList.add("stop");v.pauseAnimations();h.classList.add("react");'
             'setTimeout(function(){h.classList.remove("react");w.classList.remove("stop");v.unpauseAnimations()},2400)}'
             'setInterval(function(){if(document.hidden)return;i=(i+1)%%S.length;var m=new Image();m.onload=go;'
-            'm.src=S[i][0]},9000)}catch(e){}})();</script>'
-            % (band[0][0], esc(band[0][1]), group_svg(), json.dumps(band)))
+            'm.src=S[i][0]},9000);var P=[].slice.call(h.querySelectorAll(".tp-local"));setInterval(function(){'
+            'if(document.hidden)return;var r=v.getBoundingClientRect(),n=0;P.forEach(function(p){var q=p.getBoundingClientRect(),'
+            'x=q.left+q.width/2,on=x>r.left-r.width*.15&&x<r.right+r.width*.35;p.classList.toggle("greet",on);if(on)n++});'
+            'w.classList.toggle("greet",n>0)},200)}catch(e){}})();</script>'
+            % (band[0][0], locals_html(), esc(band[0][1]), group_svg(), json.dumps(band)))
 
 
 def die(msg):
