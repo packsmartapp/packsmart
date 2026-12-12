@@ -345,7 +345,7 @@ def build_body(r):
             '<p class="tp-lead">Search your route and dates below, or start from a popular route: each one shows the '
             'cheapest dates found for it, before you choose yours.</p>'
             '<ul class="tp-jump"><li><a href="#routes">Popular routes</a></li>'
-            '<li><a href="/hotels?src=flights">Hotels</a></li><li><a href="/activities?src=flights">Tours and activities</a></li></ul>'
+            '<li><a href="/hotels?src=flights">Hotels</a></li><li><a href="/activities?src=flights">Attractions</a></li></ul>'
             '<p class="tp-note">The search and the route cards are partner links: PackSmart may earn a '
             'commission at no extra cost to you.</p></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
             '<section class="fl-search"><div class="tp-wrap"><div class="fl-box fl-pass-box" data-ps-placement="flightspage-search">'

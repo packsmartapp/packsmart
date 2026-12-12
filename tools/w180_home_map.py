@@ -678,8 +678,8 @@ def lower(s):
             '<a href="/flights#hotels" class="hp-bc">%s<b>Hotels</b><span>Hotels, hostels and apartments for your dates.</span><i>Search hotels &rarr;</i></a>'
             # tours, day trips and tickets: our own page, /activities (w189, B226, owner 12 Dec 2026), instead of the
             # partner's bare homepage
-            '<a href="/activities?src=home_book" class="hp-bc">%s<b>Tours and activities</b>'
-            '<span>Tours, day trips and tickets.</span><i>Explore activities &rarr;</i></a>'
+            '<a href="/activities?src=home_book" class="hp-bc">%s<b>Attractions</b>'
+            '<span>Tours, day trips and tickets.</span><i>Explore attractions &rarr;</i></a>'
             # guided multi-day tour packages: our own page, /tours (w187, B202, owner 12 Dec 2026)
             '<a href="/tours?src=home_book" class="hp-bc">%s<b>Tour packages</b>'
             '<span>Guided multi-day tours you book as one trip.</span><i>Compare packages &rarr;</i></a>'
@@ -843,14 +843,19 @@ def book_activities(s):
     """B226: the Book section's Tours and activities card goes to /activities, our own page,
     instead of a partner homepage. Runs on every build, since lower() runs once."""
     if 'href="/activities?src=home_book"' in s:
+        # B255 (owner, 12 Dec 2026: "here also you need to make it Attractions"): the card's name follows the menu.
+        old = '<b>Tours and activities</b><span>Tours, day trips and tickets.</span><i>Explore activities &rarr;</i>'
+        if old in s:
+            assert s.count(old) == 1, "book: old activities card text not found once"
+            s = s.replace(old, '<b>Attractions</b><span>Tours, day trips and tickets.</span><i>Explore attractions &rarr;</i>')
         return s
     pat = (r'<a href="https://www\.getyourguide\.com/\?partner_id=D7IXONS&cmp=ps-home" [^>]*class="hp-bc">'
            r'(<span class="hp-ic".*?</span>)<b>Tours and activities</b>.*?</a>')
     if len(re.findall(pat, s, re.S)) != 1:
         die("book: Tours and activities card not found once")
     return re.sub(pat, lambda m: '<a href="/activities?src=home_book" class="hp-bc">' + m.group(1)
-                  + '<b>Tours and activities</b><span>Tours, day trips and tickets.</span>'
-                  '<i>Explore activities &rarr;</i></a>', s, count=1, flags=re.S)
+                  + '<b>Attractions</b><span>Tours, day trips and tickets.</span>'
+                  '<i>Explore attractions &rarr;</i></a>', s, count=1, flags=re.S)
 
 def book_hotels(s):
     """B229: the Book section's Hotels card goes to /hotels, our own page of hotels by city (w191),
