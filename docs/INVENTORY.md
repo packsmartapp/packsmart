@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 11 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 12 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -25,9 +25,6 @@ This page says what exists and where. It does not repeat file contents, because 
 - `add-schema.sh`
 - `package-lock.json`
 - `package.json`
-- `spin-1280.png`
-- `spin-360.png`
-- `spin-390.png`
 - `vercel.json`
 - `.gitignore`
 
@@ -296,7 +293,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Images:** 333 files in `public/images/`; site icons and logos in `public/`.
 
-**Other public files:** `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-spin.js`, `home-spin.json`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
+**Other public files:** `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 
 ## How to save everything to disk
 

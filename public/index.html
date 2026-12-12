@@ -1152,51 +1152,11 @@ body{font-family:'DM Sans',sans-serif}
 #plan .pv-form>.pv-step.on>.pv-nav{margin-top:auto;padding-top:14px}}
 @media (min-width:1200px){#plan.form-section{grid-template-columns:minmax(0,1fr) minmax(0,600px);column-gap:56px}}
 @media (max-width:900px){#plan.form-section{grid-template-columns:minmax(0,1fr);gap:28px}#plan>.hp-head{position:static}.hp-bk{grid-template-columns:1fr}}
-/* the dawn look (owner, 11 Dec 2026: "C, carry it through the whole page"): night at the top, sunrise behind the map,
-   a warm morning down the page, dusk over "Flights, stays and tours" */
-html,body{background:#fbf3ea}
-.hm{background:linear-gradient(180deg,#141538 0%,#211f55 26%,#3b2b6c 46%,#7b3f78 68%,#d9776f 88%,#f5b58e 100%)}
-.hm::before{content:"";position:absolute;left:50%;bottom:-180px;width:min(1100px,140vw);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,206,150,.55),rgba(255,170,120,.18) 55%,transparent);pointer-events:none}
-.hm-stage{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
-.hm-stage:not(.is-jp){overflow:hidden}
-.hm-stage.is-jp{background:radial-gradient(90% 80% at 50% 40%,#11607a 0%,#0b2545 100%);border-radius:22px;box-shadow:0 0 0 1px rgba(255,214,170,.5),0 20px 60px rgba(20,10,40,.35);overflow:hidden}
-.hm-sphere{fill:url(#hmSea);stroke:rgba(255,214,170,.85);stroke-width:1.4;filter:drop-shadow(0 0 18px rgba(255,170,120,.45))}
-.hm-grat{fill:none;stroke:rgba(255,255,255,.09);stroke-width:.5;pointer-events:none}
-.hm-rest{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.3);stroke-width:.4}
-.hm-c{fill:#fff6e6;opacity:1;stroke:#0b2545}
-.hm-c:hover,.hm-c.sel{fill:#ffd9a8}
-.hm-core{fill:#ff7a59;stroke:#fff}
-.hm-pulse{fill:#ff7a59}
-.hm-dot:hover .hm-core,.hm-dot.sel .hm-core{fill:#0b2545}
-.hm-djp .hm-core{fill:#E94560;stroke:#fff}
-.hm-near{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.25)}
-.hm-jland{fill:#fff6e6;stroke:#0b2545}
-.hm-jd .hm-core{fill:#ff7a59;stroke:#0b2545}
-.hm-jd.hm-air .hm-core{fill:#fff;stroke:#ff7a59}
-.hm-pl{stroke:#0b2545}
-.hm-insetl{fill:#ffd9b8}.hm-inset{stroke:rgba(255,214,170,.45)}
-.hm-hint{color:#3b1f33;font-weight:600;position:relative}
-.hm-jp{background:linear-gradient(180deg,#f5b58e 0%,#f9d3b3 30%,#fce8d6 70%,#fbf3ea 100%)}
-.hm-list{background:#fbf3ea}
-.hm-eye,.hp-eye{color:#d9445c}
-.hm-jp h2,.hm-list h2,.hp-title{color:#211f55}
-.hm-jt{box-shadow:0 1px 0 rgba(90,40,40,.06),0 10px 28px rgba(120,60,50,.12)}
-.hm-lg h3{color:#211f55;border-bottom-color:#211f55}
-.hm-lgjp h3{border-color:#E94560}
-.form-card{border-color:#f0dfcc;box-shadow:0 1px 0 rgba(90,40,40,.05),0 18px 44px rgba(120,60,50,.12)}
-.hp-inc li{border-color:#f0dfcc}
-.hp-guides{background:linear-gradient(180deg,#fbf3ea 0%,#fbf3ea 55%,#f9dcc2 100%)!important}
-.hp-guides .guide-card{box-shadow:0 1px 0 rgba(90,40,40,.06),0 10px 28px rgba(120,60,50,.12)}
-.hp-book{background:linear-gradient(180deg,#f9dcc2 0,#ef9a7a 46px,#b55a7a 96px,#6a3a78 150px,#3a2c6e 230px,#2a2463 55%,#141538 100%);padding-top:150px}
-.hp-book .hp-eye{color:#ffd9a8}
-.hp-book .hp-title{color:#fff}
-.footer{background:#fbf3ea}
-@media (max-width:700px){.hm::before{bottom:-120px;height:300px}section.hp-book{padding-top:150px}}
 @media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-16px;padding-right:16px}.hp-inc::-webkit-scrollbar{display:none}.hp-inc li{flex:0 0 auto;padding:8px 12px 8px 9px;column-gap:8px;grid-template-columns:30px auto}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
 </style><script id="hm-js">
 (function(){
 var st0=document.getElementById('hmStage'),ld=document.getElementById('hmLoad');
-function go(){fetch('/home-map.json?v=9ceff1eb26').then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){ld.textContent='The map did not load. Every destination is listed below.'})}
+function go(){fetch('/home-map.json?v=36a7e3a7bb').then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){ld.textContent='The map did not load. Every destination is listed below.'})}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();
 function start(M){
 st0.insertAdjacentHTML('afterbegin',M.world+M.japan);ld.parentNode.removeChild(ld);
@@ -1210,25 +1170,16 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function src(h){return h+(h.indexOf('?')<0?'?':'&')+'src=home_map'}
 var mode='world',vb={},base={world:[0,0,D.wsize[0],D.wsize[1]],japan:[0,0,D.jsize[0],D.jsize[1]]};
 function svg(){return mode=='japan'?J:W}
-var SP={l:0,ready:false,load:null,co:0,draw:function(){}};
-function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-function spinLoad(){if(SP.load)return SP.load;
- SP.load=loadJs('/home-spin.js?v=36fdc53733').then(function(){return fetch('/home-spin.json?v=0f680935e8')}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){
-  var T=window.topojson,G=window.d3;if(!T||!G||!G.geoNaturalEarth1)throw 0;
-  var all=T.feature(t,t.objects.countries).features,by={};all.forEach(function(f){by[f.id]=f});
-  var proj=G.geoNaturalEarth1().rotate([-10,0]).fitExtent([[4,4],[D.wsize[0]-4,520]],{type:'FeatureCollection',features:all}),path=G.geoPath(proj).digits(1);
-  var cov={'392':1};D.countries.forEach(function(c){cov[c.iso]=1});
-  var rest=T.merge(t,t.objects.countries.geometries.filter(function(g){return !cov[g.id]})),restEl=W.querySelector('.hm-rest');
-  var grat=G.geoGraticule().step([15,15])(),gratEl=W.querySelector('.hm-grat');
-  var shapes=[].map.call(W.querySelectorAll('path.hm-c'),function(p){var k=p.getAttribute('data-k');return [p,by[k=='jp'?'392':C[k].iso]]}).filter(function(a){return a[1]});
-  var dots=[].map.call(W.querySelectorAll('.hm-dot'),function(g){var k=g.getAttribute('data-k');return [g,k=='jp'?{ll:D.jll}:C[k]]});
-  SP.draw=function(l){SP.l=l;proj.rotate([-10+l,0]);restEl.setAttribute('d',path(rest)||'');if(gratEl)gratEl.setAttribute('d',path(grat)||'');
-   for(var i=0;i<shapes.length;i++)shapes[i][0].setAttribute('d',path(shapes[i][1])||'');
-   for(i=0;i<dots.length;i++){var o=dots[i][1],q=proj(o.ll);if(o.dot)o.dot=[+q[0].toFixed(1),+q[1].toFixed(1)];dots[i][0].setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')')}
-   if(jl&&W.__vb)jl.setAttribute('transform',px(W,proj(D.jll))[0]<150?'translate(138 0)':'')};
-  var jl=W.querySelector('.hm-jlab');
-  SP.ready=true}).catch(function(){SP.load=null});
- return SP.load}
+// the world slides sideways and wraps round (owner, 12 Dec 2026: the turning globe bent the continents; flat shapes only)
+var SP={l:0,co:0,cl:[],ready:true};
+(function(){var NS='http://www.w3.org/2000/svg',pan=document.createElementNS(NS,'g'),wg=document.createElementNS(NS,'g');wg.id='hmWorldG';
+ while(W.firstChild)wg.appendChild(W.firstChild);pan.appendChild(wg);
+ [-D.wsize[0],D.wsize[0]].forEach(function(x){var u=document.createElementNS(NS,'use');u.setAttribute('href','#hmWorldG');u.setAttribute('x',x);u.setAttribute('aria-hidden','true');u.style.display='none';pan.appendChild(u);SP.cl.push(u)});
+ W.appendChild(pan);SP.pan=pan})();
+var jl=W.querySelector('.hm-jlab');
+SP.draw=function(o){SP.l=o;SP.pan.setAttribute('transform',o?'translate('+o.toFixed(1)+' 0)':'');
+ for(var i=0;i<SP.cl.length;i++)SP.cl[i].style.display=o?'':'none';
+ if(jl&&W.__vb){var b=W.__vb,Ww=D.wsize[0],x=jdot()[0]+o;x-=Ww*Math.floor((x-b[0])/Ww);jl.setAttribute('transform',px(W,[x,0])[0]<150?'translate(138 0)':'')}};
 function fitBox(b){var r=stage.clientWidth/Math.max(1,stage.clientHeight),x=b[0],y=b[1],w=b[2],h=b[3];
  if(w/h<r){var nw=h*r;x-=(nw-w)/2;w=nw}else{var nh=w/r;y-=(nh-h)/2;h=nh}return [x,y,w,h]}
 function apply(s,b){s.setAttribute('viewBox',b.map(function(v){return v.toFixed(1)}).join(' '));
@@ -1275,7 +1226,8 @@ jbar.addEventListener('click',function(e){var b=e.target.closest('.hm-chip');if(
 // a tap: one dot opens its card; several dots close together zoom in first
 function px(s,pt){var b=s.__vb,k=stage.clientWidth/b[2];return [(pt[0]-b[0])*k,(pt[1]-b[1])*k]}
 function near(s,e){var r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,list=mode=='japan'?D.japan.filter(function(p){var g=J.querySelector('[data-k="'+p.k+'"]');return !g.classList.contains('off')}):D.countries.concat([{k:'jp',dot:jdot()}]);
- return list.map(function(p){var q=px(s,p.dot);return {k:p.k,d:Math.hypot(q[0]-x,q[1]-y),dot:p.dot}}).filter(function(o){return o.d<24}).sort(function(a,b){return a.d-b.d})}
+ return list.map(function(p){var dt=p.dot;if(mode!='japan'&&SP.l){var b=s.__vb,Ww=D.wsize[0],pw=b[0]+x*b[2]/stage.clientWidth,dx=dt[0]+SP.l;dx+=Ww*Math.round((pw-dx)/Ww);dt=[dx,dt[1]]}
+  var q=px(s,dt);return {k:p.k,d:Math.hypot(q[0]-x,q[1]-y),dot:p.dot}}).filter(function(o){return o.d<24}).sort(function(a,b){return a.d-b.d})}
 function jdot(){var g=W.querySelector('.hm-djp').getAttribute('transform').match(/[\d.]+/g);return [+g[0],+g[1]]}
 stage.addEventListener('click',function(e){if(moved){moved=false;return}if(e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;var s=svg(),n=near(s,e);
  var el=e.target.closest('[data-k]'),k=el&&el.getAttribute('data-k');
@@ -1286,12 +1238,12 @@ stage.addEventListener('click',function(e){if(moved){moved=false;return}if(e.tar
  if(k=='jp'){toJapan();return}if(mode=='japan')openPlace(k);else openCountry(k)});
 // hover label on wide screens
 var fine=window.matchMedia&&matchMedia('(hover: hover)').matches;
-// drag the world map sideways: the map stays flat and the world turns under it (owner, 11 Dec 2026)
+// drag the world map sideways: it slides and wraps round (owner, 11 and 12 Dec 2026)
 if(!fine){var stip=document.getElementById('hmSpinTip');if(stip)stip.textContent=' Swipe the map sideways to turn the world.'}
 var dr=null,moved=false,spun=false,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function deg(){return (W.__vb?W.__vb[2]:D.wsize[0])/Math.max(1,stage.clientWidth)*360/(D.wsize[0]-8)}
+function deg(){return (W.__vb?W.__vb[2]:D.wsize[0])/Math.max(1,stage.clientWidth)}
 stage.addEventListener('pointerdown',function(e){moved=false;if(mode!='world'||(e.button&&e.button>0)||e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;
- spinLoad();cancelAnimationFrame(SP.co);dr={x:e.clientX,y:e.clientY,lx:e.clientX,t:performance.now(),v:0,id:e.pointerId,go:false}});
+ cancelAnimationFrame(SP.co);dr={x:e.clientX,y:e.clientY,lx:e.clientX,t:performance.now(),v:0,id:e.pointerId,go:false}});
 stage.addEventListener('pointermove',function(e){if(!dr||e.pointerId!=dr.id)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
  if(!dr.go){if(Math.abs(dx)<7)return;if(Math.abs(dy)>Math.abs(dx)){dr=null;return}
   dr.go=true;moved=true;tip.hidden=true;stage.classList.add('hm-drag');try{stage.setPointerCapture(e.pointerId)}catch(x){}}
@@ -1299,13 +1251,11 @@ stage.addEventListener('pointermove',function(e){if(!dr||e.pointerId!=dr.id)retu
 function endDrag(e){if(!dr||e.pointerId!=dr.id)return;var d=dr;dr=null;if(!d.go)return;stage.classList.remove('hm-drag');
  if(performance.now()-d.t<90&&!calm)coast(d.v);if(!spun){spun=true;ga('spin','')}}
 stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
-stage.addEventListener('pointerover',function(){if(mode=='world')spinLoad()},{once:true});
-setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){spinLoad()})},3000);
 var pend=0,raf=0;
-function spinBy(d){pend+=d;if(!raf)raf=requestAnimationFrame(function(){raf=0;var l=SP.l+pend;pend=0;l=((l+180)%360+360)%360-180;SP.draw(l)})}
-function coast(v){var t0=performance.now();(function f(t){var dt=Math.min(40,t-t0);t0=t;v*=Math.pow(.993,dt);if(Math.abs(v)<.004||mode!='world')return;spinBy(v*dt);SP.co=requestAnimationFrame(f)})(t0)}
-stage.addEventListener('mousemove',function(e){if(!fine)return;var el=e.target.closest('[data-k]');if(!el||mode=='japan'){tip.hidden=true;return}
- var k=el.getAttribute('data-k');if(k=='jp'||!C[k]){tip.hidden=true;return}var r=stage.getBoundingClientRect();
+function spinBy(d){pend+=d;if(!raf)raf=requestAnimationFrame(function(){raf=0;var l=SP.l+pend;pend=0;var h=D.wsize[0]/2;l=((l+h)%(2*h)+2*h)%(2*h)-h;SP.draw(l)})}
+function coast(v){var t0=performance.now();(function f(t){var dt=Math.min(40,t-t0);t0=t;v*=Math.pow(.993,dt);if(Math.abs(v)<.01||mode!='world')return;spinBy(v*dt);SP.co=requestAnimationFrame(f)})(t0)}
+stage.addEventListener('mousemove',function(e){if(!fine||dr&&dr.go)return;var el=e.target.closest('[data-k]');if(mode=='japan'){tip.hidden=true;return}
+ var n=near(W,e),k=n.length?n[0].k:el&&el.getAttribute('data-k');if(!k){tip.hidden=true;return}if(k=='jp'||!C[k]){tip.hidden=true;return}var r=stage.getBoundingClientRect();
  tip.textContent=C[k].name;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.hidden=false});
 stage.addEventListener('mouseleave',function(){tip.hidden=true});
 card.addEventListener('click',function(e){var a=e.target.closest('a');if(a)ga('link',a.getAttribute('data-p')||a.getAttribute('href'))});
