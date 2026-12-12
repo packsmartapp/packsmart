@@ -3,7 +3,7 @@ The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (
 
 A card instead of a text line, because the line got lost in the copy (owner). A drawn icon in the planner's style (bus,
 or a person for the solo guide), the route or country as a small kicker, a bold question, one sentence, a red button and
-"(partner link)". No photo yet: the partner's tour photos belong to the tour operators and often show people, and Unsplash
+"(partner link)", then a quiet line to our own /tours page (B203). No photo yet: the partner's tour photos belong to the tour operators and often show people, and Unsplash
 could not be searched from the sandbox; when the partner sends a media kit, a photo goes at the top of this card here.
 
 Everything is inline styles (no page CSS needed); flex-wrap puts the icon above the text on a phone (text basis 340px). The card ends with a
@@ -32,7 +32,10 @@ def card(place, url, kicker, question, sentence, button, icon="bus"):
         '<a href="%s" target="_blank" rel="nofollow noopener sponsored" style="display:inline-block;background:#E94560;color:#fff;'
         'font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:0.92rem;line-height:1.3;">%s&nbsp;&rarr;</a>'
         ' <small style="display:inline-block;margin-left:6px;color:#777;font-size:0.78rem;">(partner link)</small>'
-        '</div></div>%s\n' % (place, ICONS[icon], kicker, question, sentence, url, button, END))
+        # every place on one page of ours (owner, 12 Dec 2026, B203): /tours (w187), src card_<placement>
+        '<a href="/tours?src=card_%s" style="display:block;margin:10px 0 0;font-size:0.86rem;font-weight:700;color:#00866f;'
+        'text-decoration:none;">See tour packages for other places&nbsp;&rarr;</a>'
+        '</div></div>%s\n' % (place, ICONS[icon], kicker, question, sentence, url, button, place, END))
 
 
 def span(s, place):
