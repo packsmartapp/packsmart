@@ -113,6 +113,7 @@ FAQ = [
 
 CSS = """<style id="fl-css">
 .fl-search{padding:44px 0 10px;position:relative;z-index:2}
+.tp-box ul{list-style:disc outside}  /* the flight search widget loads a page-wide reset (@layer isolation) that drops list bullets */
 .fl-box{background:#fff;border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -30px rgba(15,15,35,.55),0 10px 24px -16px rgba(15,15,35,.25)}
 .fl-box>p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
 /* the search as a boarding pass (owner, 12 Dec 2026: "make it look cooler"): a navy stub with the title and a barcode, a perforated tear line, the search below */
