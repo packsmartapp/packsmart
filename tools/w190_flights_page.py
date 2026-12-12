@@ -17,8 +17,8 @@ What is on it:
   partner's calendar widget (tp.media, promo 4041, Sub ID "flightscal" after the marker) for one route, the place picked
   above and a destination from its cards; it loads only when it comes near the screen, and redraws on a new choice
   (GA4 flights_calendar). A day opens the partner's search for those dates, tracked.
-- "Hotels" (#hotels, the home page's Hotels card lands here): the hotel search widgets the page always had (Trip.com's
-  own programme, D46), until hotel pages by city exist.
+- No hotel box since 12 Dec 2026 (owner: "not required now in flights page, as we have a dedicated hotels page"):
+  hotels live on /hotels (w191); the disclosure line links there.
 
 Our own words only (D47): no partner names, "partner links" said in the hero note and the disclosure line,
 rel="nofollow noopener sponsored". No prices.
@@ -42,7 +42,7 @@ URL = "https://www.packsmartapp.com/flights"
 ROUTES = os.path.join(ROOT, "tools", "flight_routes.json")
 TITLE = "Flights: Search Fares and Popular Routes | PackSmart"
 DESC = ("Search flights, or start from a popular route from India, the Philippines, Indonesia, Singapore, Malaysia, "
-        "London or New York and see the cheapest dates. Hotel search too.")
+        "London or New York and see the cheapest dates.")
 WL = '<script type="module" src="https://tpwdg.com/wl_web/main.js?wl_id=15248"></script>\n'
 
 # where you fly from: code, name, the time zones that pick it first
@@ -174,16 +174,7 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 #flCal{min-height:420px;padding:6px 4px 0}
 .fl-cal small{display:block;color:#777;font-size:.78rem;padding:4px 20px 14px}
 @media (max-width:760px){.fl-board{padding:16px 14px 14px}#flCal{min-height:380px;padding:4px 0 0}.fl-cal small{padding:4px 14px 12px}}
-.fl-hot .fl-box{display:flex;flex-direction:column;align-items:center;gap:12px}
-.fl-hot .trip-d{width:100%;overflow:hidden;border-radius:10px}
-.fl-hot .trip-d iframe{width:100%;height:200px;border:0;display:block}
-.fl-hot .trip-m{display:none;width:320px;max-width:100%;overflow:hidden;border-radius:10px}
-.fl-hot .trip-m iframe{width:320px;height:320px;border:0;display:block}
-.fl-hbtn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:.95rem}
-.fl-hbtn:hover{background:#c9334d}
-.fl-hcity{margin:0;font-size:.9rem}.fl-hcity a{color:#00866f;font-weight:700}
-@media (max-width:760px){.fl-search{margin-top:-170px}.fl-hot .trip-d{display:none}.fl-hot .trip-m{display:block}.fl-box{padding:14px 12px 12px}.fl-pass-box{padding:0}.fl-stub{padding:14px}.fl-bar{display:none}.fl-in{padding:10px 12px 14px}.fl-tear{margin:0 14px}.fl-tear::before{left:-26px}.fl-tear::after{right:-26px}}
-body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
+@media (max-width:760px){.fl-search{margin-top:-170px}body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
 body.showing-results .fl-search{margin-top:0;padding-top:90px}
 </style>"""
 
@@ -332,9 +323,9 @@ def build_body(r):
             '<h1>Find your flight, then the cheapest dates to fly</h1>'
             '<p class="tp-lead">Search your route and dates below, or start from a popular route: each one shows the '
             'cheapest dates found for it, before you choose yours.</p>'
-            '<ul class="tp-jump"><li><a href="#routes">Popular routes</a></li><li><a href="#hotels">Hotels</a></li>'
-            '<li><a href="/activities?src=flights">Tours and activities</a></li></ul>'
-            '<p class="tp-note">The search, the route cards and the hotel search are partner links: PackSmart may earn a '
+            '<ul class="tp-jump"><li><a href="#routes">Popular routes</a></li>'
+            '<li><a href="/hotels?src=flights">Hotels</a></li><li><a href="/activities?src=flights">Tours and activities</a></li></ul>'
+            '<p class="tp-note">The search and the route cards are partner links: PackSmart may earn a '
             'commission at no extra cost to you.</p></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
             '<section class="fl-search"><div class="tp-wrap"><div class="fl-box fl-pass-box" data-ps-placement="flightspage-search">'
             '<div class="fl-stub"><span class="fl-ic" aria-hidden="true">__PLANE__</span><div><h2>Search flights</h2>'
@@ -354,25 +345,13 @@ def build_body(r):
             '<p>Fares found for each month and day, for a round trip of 7 to 14 days. Tap a month to see its days, '
             'then a day to search it (partner search).</p><ul class="fl-to" id="flTo" aria-label="Destination"></ul></div>'
             '<div id="flCal"></div><small>Fares come from recent searches and change often.</small></div></div></section>'
-            '<section class="tp-sec fl-hot fl-hide" id="hotels"><div class="tp-wrap"><h2>Hotels</h2>'
-            '<div class="fl-box" data-ps-placement="flightspage-hotels"><p>Search and compare hotel prices for your dates.</p>'
-            '<div class="trip-d"><iframe src="https://www.trip.com/partners/ad/S14633845?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=searchbox-hotels" '
-            'id="S14633845" title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
-            '<div class="trip-m"><iframe src="https://www.trip.com/partners/ad/S14608967?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=searchbox-hotels" '
-            'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
-            '<a class="fl-hbtn" id="flHbtn" hidden href="https://www.trip.com/hotels/?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=flightspage-hotels" '
-            'target="_blank" rel="nofollow noopener sponsored">Search hotels &rarr; <small>(partner link)</small></a>'
-            '<p class="fl-hcity"><a href="/hotels?src=flights">Or pick a city: hotels by city &rarr;</a></p></div></div></section>'
-            # the button shows only when the browser hides the search box (content blockers; owner, 12 Dec 2026)
-            '<script>setTimeout(function(){var f=document.querySelectorAll(".fl-hot iframe"),v=0;'
-            'for(var i=0;i<f.length;i++){if(f[i].offsetHeight>0)v=1}'
-            'if(!v){var b=document.getElementById("flHbtn");if(b)b.hidden=false}},3000)</script>'
             '<section class="tp-fit fl-hide"><div class="tp-wrap"><div class="tp-box"><h2>Before you book</h2><ul>'
             '<li>check the total with bags and seats</li><li>check the entry and transit rules for every stop</li>'
             '<li>leave time between flights on separate tickets</li></ul></div></div></section>'
             '<section class="tp-faq fl-hide"><div class="tp-wrap"><h2>Good to know</h2>%s'
-            '<p class="tp-disc">The flight search, the route cards and the hotel search are partner links: PackSmart may '
-            'earn a commission at no extra cost to you. <a href="/affiliate-disclosure">Affiliate disclosure</a></p>'
+            '<p class="tp-disc">The flight search and the route cards are partner links: PackSmart may earn a commission at '
+            'no extra cost to you. Need a hotel too? <a href="/hotels?src=flights">Hotels by city</a>. '
+            '<a href="/affiliate-disclosure">Affiliate disclosure</a></p>'
             '</div></section></main>\n'
             % ("".join(T.pic(k, "tp-pc", False) for k in HERO_FAN), chips, panels, faq)).replace("__PLANE__", PLANE)
 
@@ -419,8 +398,8 @@ def main():
     page = head + build_body(r) + tail
     if page.count('id="nav"') != 1 or page.count('<footer class="footer">') != 1:
         die("flights.html: menu or footer not found exactly once")
-    for need in ('id="tpwl-search"', 'id="tpwl-tickets"', 'id="hotels"', "wl_id=15248", "S14633845", "S14608967"):
-        if page.count(need) != (2 if need == "S14633845" else 1):
+    for need in ('id="tpwl-search"', 'id="tpwl-tickets"', "wl_id=15248"):
+        if page.count(need) != 1:
             die("flights.html: %s not found the expected number of times" % need)
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if old != page:
