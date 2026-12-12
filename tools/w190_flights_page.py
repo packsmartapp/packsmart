@@ -5,8 +5,9 @@ What is on it:
 - the flight search the page always had: the partner's white-label search (tpwdg.com/wl_web/main.js?wl_id=15248, marker
   711400), its results under it (#tpwl-tickets); when the address carries ?flightSearch= the page shows only the search
   and its results, as before;
-- "Popular routes": pick where you fly from (London, New York, Singapore, Kuala Lumpur, Manila, Jakarta, Delhi, Mumbai,
-  Bengaluru; ?from=<code> or the visitor's time zone picks one first, a zone with no exact match by its region (REGION),
+- "Popular routes": pick where you fly from (London, Paris, New York, Toronto, Dubai, Singapore, Sydney, Kuala Lumpur,
+  Manila, Jakarta, Delhi, Mumbai, Bengaluru; Paris, Toronto, Dubai and Sydney added 12 Dec 2026, B239, their routes checked
+  in a browser that day (Sydney-Osaka and Toronto-San Jose showed no fares, not used); ?from=<code> or the visitor's time zone picks one first, a zone with no exact match by its region (REGION),
   anything else London), then a card per place we write about. Each card is a
   tracked short link (Travelpayouts links API, sub ID "flights") to the flight partner's route page
   aviasales.com/?origin=<IATA>&destination=<IATA>, which shows the cheapest dates for that route with no dates to type.
@@ -42,15 +43,21 @@ OUT = os.path.join(PUB, "flights.html")
 URL = "https://www.packsmartapp.com/flights"
 ROUTES = os.path.join(ROOT, "tools", "flight_routes.json")
 TITLE = "Flights: Search Fares and Popular Routes | PackSmart"
-DESC = ("Search flights, or start from a popular route from London, New York, Singapore, Malaysia, the Philippines, "
-        "Indonesia or India and see the cheapest dates.")
+DESC = ("Search flights, or start from a popular route from London, Paris, New York, Toronto, Dubai, Singapore, "
+        "Sydney, Asia or India and see the cheapest dates.")
 WL = '<script type="module" src="https://tpwdg.com/wl_web/main.js?wl_id=15248"></script>\n'
 
 # where you fly from: code, name, the time zones that pick it first
 FROM = [
     ("LON", "London", ["Europe/London", "Europe/Dublin"]),
-    ("NYC", "New York", ["America/New_York", "America/Toronto"]),
+    ("PAR", "Paris", ["Europe/Paris", "Europe/Brussels", "Europe/Luxembourg", "Europe/Monaco"]),
+    ("NYC", "New York", ["America/New_York"]),
+    ("YTO", "Toronto", ["America/Toronto", "America/Montreal", "America/Vancouver", "America/Edmonton", "America/Winnipeg",
+                        "America/Halifax", "America/St_Johns", "America/Regina"]),
+    ("DXB", "Dubai", ["Asia/Dubai", "Asia/Muscat", "Asia/Qatar", "Asia/Bahrain", "Asia/Kuwait", "Asia/Riyadh"]),
     ("SIN", "Singapore", ["Asia/Singapore"]),
+    ("SYD", "Sydney", ["Australia/Sydney", "Australia/Melbourne", "Australia/Brisbane", "Australia/Adelaide",
+                       "Australia/Perth", "Australia/Hobart", "Australia/Darwin", "Pacific/Auckland"]),
     ("KUL", "Kuala Lumpur", ["Asia/Kuala_Lumpur", "Asia/Kuching"]),
     ("MNL", "Manila", ["Asia/Manila"]),
     ("CGK", "Jakarta", ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"]),
@@ -61,7 +68,7 @@ FROM = [
 # a time zone with no exact match: its region picks the nearest place we have; anything else gets the first (London)
 # (owner, 12 Dec 2026: "why is this mostly India focussed" -- every unmatched visitor used to land on Delhi)
 REGION = [("Europe/", "LON"), ("Africa/", "LON"), ("Atlantic/", "LON"), ("America/", "NYC"),
-          ("Australia/", "SIN"), ("Pacific/", "SIN"), ("Asia/", "SIN")]
+          ("Australia/", "SYD"), ("Pacific/", "SYD"), ("Asia/", "SIN")]
 
 # destination code: name on the card, its drawn scene, a line under it
 TO = {
@@ -91,6 +98,10 @@ ORDER = {
     "KUL": "TYO OSA SPK SEL DPS SGN MLE LON",
     "LON": "TYO BKK DXB ROM BCN LIS ATH ZRH NYC YTO",
     "NYC": "TYO LON PAR ROM BCN LIS CUN SJO MEX YTO",
+    "PAR": "TYO OSA NYC BKK ROM LIS ATH BCN ZRH DXB MLE YTO",
+    "YTO": "TYO LON PAR ROM BCN LIS ATH CUN NYC SEL MEX",
+    "DXB": "TYO OSA LON PAR BKK DPS MLE GYD KTM CMB SIN SEL",
+    "SYD": "TYO BKK DPS SIN SEL HAN KUL SGN LON",
 }
 HERO_FAN = ("selfie-pisa", "selfie-wall", "selfie-london")  # selfies at Pisa, the Great Wall and Tower Bridge (owner, 12 Dec 2026)
 # the flight partner's price calendar widget (Travelpayouts widgets, promo 4041), Sub ID "flightscal" after the marker,
