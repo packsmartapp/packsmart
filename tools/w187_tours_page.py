@@ -516,7 +516,8 @@ CSS = """<style id="tp-css">
 .tp-jump a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
 .tp-jump a:hover{background:rgba(255,255,255,.12)}
 .tp-fit{padding:44px 0 8px}
-.tp-fit .tp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tp-fit .tp-wrap{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:761px){.tp-fit .tp-box ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:44px}}
 .tp-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
 .tp-box h2{font-size:1.2rem;margin:0 0 10px;letter-spacing:-.01em}
 .tp-box ul{margin:0;padding-left:20px;line-height:1.6;color:#333}
@@ -923,10 +924,7 @@ def build_body():
             '<section class="tp-fit"><div class="tp-wrap">'
             '<div class="tp-box"><h2>A package suits you if</h2><ul><li>you would rather not book every train and hotel</li>'
             '<li>you like travelling with a group and a guide</li><li>it is your first time in that country</li></ul></div>'
-            '<div class="tp-box"><h2>Rather plan it yourself?</h2><ul><li><a href="/?src=tours#plan">Draft a trip plan</a> for your dates</li>'
-            '<li><a href="/blog/japan-7-day-itinerary-budget?src=tours">Our 7-day Japan itinerary</a></li>'
-            '<li><a href="/blog?src=tours">All our itineraries and guides</a></li></ul></div>'
-            '</div></section>%s%s'
+                        '</div></section>%s%s'
             '<section class="tp-faq"><div class="tp-wrap"><h2>Good to know</h2>%s'
             '<p class="tp-disc">The &ldquo;Compare tours&rdquo; buttons are partner links: PackSmart may earn a commission at '
             'no extra cost to you. Prices, dates and what each tour includes are on the tour pages. Start cities and '
