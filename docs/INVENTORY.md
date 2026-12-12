@@ -253,7 +253,6 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `home_plan_view.py` | The home page's trip planner in the new look (11 Dec 2026, owner: "looking dated, and pushing the bottom content |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
-| `packy_voice.py` | Packy's voice for the home page tour (B201, 12 Dec 2026). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
