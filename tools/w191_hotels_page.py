@@ -72,10 +72,13 @@ GROUPS = [
     ]),
     ("americas", "The Americas", [
         ("usa", "USA", [("New York", "newyork")]),
+        ("canada", "Canada", [("Toronto", "toronto")]),
         ("mexico", "Mexico", [("Mexico City", "mexicocity")]),
+        ("costarica", "Costa Rica", [("Costa Rica", "costarica")]),
     ]),
-    ("oceania", "Australia", [
+    ("oceania", "Australia and New Zealand", [
         ("australia", "Australia", [("Sydney", "sydney")]),
+        ("nz", "New Zealand", [("Wellington", "wellington")]),
     ]),
 ]
 HERO_FAN = ("france", "kansai", "bali")

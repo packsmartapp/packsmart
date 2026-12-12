@@ -102,5 +102,17 @@
  "seoul": {
   "url": "https://www.trip.com/t/bpTM4unn6U2",
   "tag": "(older link, also on the South Korea guide; owner: Seoul)"
+ },
+ "toronto": {
+  "url": "https://www.trip.com/t/7B4F3Eqn6U2",
+  "tag": "(older link, also on the Canada guide; owner: Toronto)"
+ },
+ "wellington": {
+  "url": "https://www.trip.com/t/dIjSfRWn6U2",
+  "tag": "(older link, also on the New Zealand guide; owner: Wellington)"
+ },
+ "costarica": {
+  "url": "https://www.trip.com/t/ems6ae6o6U2",
+  "tag": "(older link, also on the Costa Rica packing list; owner: fine)"
  }
 }
