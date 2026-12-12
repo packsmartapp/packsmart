@@ -83,5 +83,21 @@
  "berlin": {
   "url": "https://www.trip.com/t/pobZxbej6U2",
   "tag": "(older link, also on the Germany guide)"
+ },
+ "paris": {
+  "url": "https://www.trip.com/t/M1kmtndj6U2",
+  "tag": "(older link, also on the France guide)"
+ },
+ "bali": {
+  "url": "https://www.trip.com/t/9gSKplbj6U2",
+  "tag": "(older link, also on the Bali guide)"
+ },
+ "lisbon": {
+  "url": "https://www.trip.com/t/klMsuXnB4U2",
+  "tag": "(older link, also on the Portugal guide)"
+ },
+ "kualalumpur": {
+  "url": "https://www.trip.com/t/tI3UTljB4U2",
+  "tag": "(older link, also on the Malaysia guide)"
  }
 }
