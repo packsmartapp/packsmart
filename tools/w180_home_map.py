@@ -708,9 +708,14 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .hm-jp{background:radial-gradient(420px 230px at 96% 48%,rgba(0,201,167,.16),transparent),radial-gradient(360px 200px at 2% 60%,rgba(242,177,52,.18),transparent)}
 .hm-list{background:radial-gradient(380px 200px at 3% 45%,rgba(233,69,96,.1),transparent),radial-gradient(420px 210px at 97% 55%,rgba(0,201,167,.12),transparent)}
 /* the planner in a frosted glass panel (owner, 12 Dec 2026: "translucent curved box"; the lead form) */
-section#plan.form-section{position:relative;box-sizing:border-box;width:calc(100% - 2*max(4vw,16px));margin:48px auto;padding:56px 48px 52px;border-radius:32px;
-background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
-border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 rgba(15,15,35,.03),0 30px 80px -20px rgba(15,15,35,.16)}
+section#plan.form-section{position:relative;isolation:isolate;box-sizing:border-box;width:calc(100% - 2*max(4vw,16px));margin:48px auto;padding:56px 48px 52px;border-radius:32px;
+background:radial-gradient(70% 46% at 22% -10%,rgba(255,255,255,.7) 0,rgba(255,255,255,.32) 58%,rgba(255,255,255,0) 60%),linear-gradient(165deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 60%,rgba(255,255,255,.18));
+-webkit-backdrop-filter:blur(5px) saturate(1.6) brightness(1.03);backdrop-filter:blur(5px) saturate(1.6) brightness(1.03);border:1px solid rgba(255,255,255,.9);
+box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -14px 36px rgba(255,255,255,.4),inset 14px 0 30px rgba(255,255,255,.22),inset -14px 0 30px rgba(255,255,255,.22),0 34px 70px -28px rgba(15,15,35,.28),0 10px 22px -12px rgba(15,15,35,.14)}
+section#plan.form-section::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+background:radial-gradient(40% 50% at 0% 100%,rgba(0,201,167,.14),transparent 70%),radial-gradient(38% 46% at 100% 0%,rgba(233,69,96,.1),transparent 70%),radial-gradient(30% 40% at 100% 100%,rgba(242,177,52,.12),transparent 70%)}
+#plan .hp-inc li{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -10px rgba(15,15,35,.18)}
+#plan .form-card{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #fff,0 18px 40px -18px rgba(15,15,35,.25)}
 section#plan.form-section::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
 background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(233,69,96,.45));
 -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
