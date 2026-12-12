@@ -554,14 +554,15 @@ CSS = """<style id="tp-css">
 .tp-solo .tp-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;background:linear-gradient(135deg,#f0faf7,#fff8ec);border-color:#bfeee2}
 .tp-solo .tp-card>div{flex:1 1 320px;min-width:0}
 /* tp-glass: the cards as frosted glass with a shine (owner, 12 Dec 2026: "can you make the boxes translucent and shiny?"), like the home planner's glass (B191): see-through white, a bright top edge, a soft highlight at the top left and a light that sweeps across on hover; the blur only from 761 px, so phones do not redraw 31 blurred cards while the planes fly behind */
-.tp-sec .tp-card,.tp-solo .tp-card{position:relative;isolation:isolate;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.5) 55%,rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -12px 28px rgba(255,255,255,.35),0 20px 40px -24px rgba(15,15,35,.34),0 6px 14px -10px rgba(15,15,35,.14)}
-.tp-sec .tp-card::after,.tp-solo .tp-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(60% 40% at 18% 0%,rgba(255,255,255,.55),transparent 70%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%) no-repeat -160% 0/60% 100%;transition:background-position .9s ease}
-.tp-sec .tp-card:hover::after,.tp-solo .tp-card:hover::after{background-position:0 0,260% 0}
-.tp-sec .tp-card::before,.tp-solo .tp-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,rgba(0,201,167,.5),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(233,69,96,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.tp-solo .tp-card{background:linear-gradient(135deg,rgba(232,250,245,.75),rgba(255,248,236,.6))}
-.tp-card .tp-tags li{background:rgba(232,248,243,.7);border-color:rgba(160,225,206,.8)}
-@media (min-width:761px){.tp-sec .tp-card,.tp-solo .tp-card{-webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4)}}
-@media (prefers-reduced-motion:reduce){.tp-sec .tp-card::after,.tp-solo .tp-card::after{transition:none}}
+.tp-sec .tp-card,.tp-solo .tp-card{position:relative;isolation:isolate;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.26) 50%,rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -18px 34px rgba(255,255,255,.4),inset 12px 0 26px rgba(255,255,255,.18),0 26px 46px -26px rgba(15,15,35,.42),0 8px 18px -12px rgba(15,15,35,.18)}
+.tp-sec .tp-card::after,.tp-solo .tp-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(128deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 34.4%),radial-gradient(70% 45% at 15% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(118deg,transparent 30%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.2) 53%,transparent 62%) no-repeat -160% 0/55% 100%;background-repeat:no-repeat;animation:tpShine 7s ease-in-out infinite}
+.tp-grid .tp-card:nth-child(3n+2)::after{animation-delay:1.4s}.tp-grid .tp-card:nth-child(3n)::after{animation-delay:2.8s}
+@keyframes tpShine{0%,62%{background-position:0 0,0 0,-160% 0}88%,100%{background-position:0 0,0 0,260% 0}}
+.tp-sec .tp-card::before,.tp-solo .tp-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,rgba(0,201,167,.75),rgba(255,255,255,.6) 30%,rgba(255,255,255,.2) 70%,rgba(233,69,96,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tp-solo .tp-card{background:linear-gradient(135deg,rgba(232,250,245,.6),rgba(255,248,236,.4))}
+.tp-card .tp-tags li{background:rgba(232,248,243,.6);border-color:rgba(160,225,206,.8)}
+@media (min-width:761px){.tp-sec .tp-card,.tp-solo .tp-card{-webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.5)}}
+@media (prefers-reduced-motion:reduce){.tp-sec .tp-card::after,.tp-solo .tp-card::after{animation:none}}
 .tp-faq{padding:44px 0 56px}
 .tp-faq h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;margin:0 0 14px}
 .tp-faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}
