@@ -94,6 +94,7 @@ def pic(key, cls="tp-pic", lazy=True):
 
 
 # key, name on the card, partner path, "visits places like" (the partner's own line, w170 LIKE) or "", our guide (href, label)
+# (our guide is no longer shown on the cards, owner 12 Dec 2026, B206; kept so main() still checks the pages exist)
 GROUPS = [
     ("japan", "Japan", [
         ("japan", "Japan", "srp/d-japan", "Tokyo and Kyoto", ("/japan", "Japan hub")),
@@ -189,8 +190,6 @@ CSS = """<style id="tp-css">
 .tp-btn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.92rem;line-height:1.2}
 .tp-btn:hover{background:#c9334d}
 .tp-card small{color:#777;font-size:.78rem}
-.tp-card .tp-own{font-size:.82rem;color:#6b7280;font-weight:500;text-decoration:none;margin-top:2px}
-.tp-card .tp-own:hover{color:#00866f;text-decoration:underline}
 .tp-note{font-size:.84rem;color:#aeb3d1;margin:14px 0 0}
 .tp-solo{margin:36px 0 0}
 .tp-solo .tp-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;background:linear-gradient(135deg,#f0faf7,#fff8ec);border-color:#bfeee2}
@@ -229,8 +228,8 @@ def card(key, name, path, like, guide):
         die("no drawn scene for card " + key)
     return ('<div class="tp-card" data-ps-placement="tourspage-%s">%s<h3>%s</h3><p>%s</p><div class="tp-go">'
             '<a class="tp-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Compare tours &rarr;</a>'
-            '</div><a class="tp-own" href="%s?src=tours">Read our %s &rarr;</a></div>'
-            % (key, pic(key), esc(name), esc(sent), TR % (path, key), guide[0], esc(guide[1])))
+            '</div></div>'
+            % (key, pic(key), esc(name), esc(sent), TR % (path, key)))
 
 
 def build_body():
@@ -241,14 +240,14 @@ def build_body():
     solo = ('<section class="tp-solo"><div class="tp-wrap"><div class="tp-card" data-ps-placement="tourspage-%s">'
             '<div><h3>%s</h3><p>Small-group tours for solo travellers, so you have company on the road.</p></div>'
             '<div class="tp-go"><a class="tp-btn" href="%s" target="_blank" rel="nofollow noopener sponsored">Compare solo tours &rarr;</a>'
-            '<a class="tp-own" href="%s?src=tours">Read our %s &rarr;</a></div></div></div></section>'
-            % (sk, esc(st), TR % (sp, sk), sg[0], esc(sg[1])))
+            '</div></div></div></section>'
+            % (sk, esc(st), TR % (sp, sk)))
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
     return ('<main class="tp">'
             '<section class="tp-hero"><div class="tp-wrap"><div><p class="tp-kick">Guided tour packages</p>'
             '<h1>Rather book one trip than plan every train and hotel?</h1>'
             '<p class="tp-lead">Compare guided multi-day tours: a set route you book once, with a guide and much of the '
-            'transport and stays arranged. Pick a place below, and read our free guide for it before you go.</p>'
+            'transport and stays arranged. Pick a place below to compare tours.</p>'
             '<ul class="tp-jump">%s</ul><p class="tp-note">The &ldquo;Compare tours&rdquo; buttons are partner links: '
             'PackSmart may earn a commission at no extra cost to you.</p></div><div class="tp-fan" aria-hidden="true">%s</div></div></section>'
             '<section class="tp-fit"><div class="tp-wrap">'
