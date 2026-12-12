@@ -664,8 +664,11 @@ def lower(s):
             '<a href="/flights#hotels" class="hp-bc">%s<b>Hotels</b><span>Hotels, hostels and apartments for your dates.</span><i>Search hotels &rarr;</i></a>'
             '<a href="%s" target="_blank" rel="nofollow noopener sponsored" class="hp-bc">%s<b>Tours and activities</b>'
             '<span>Tours, day trips and tickets.</span><i>Explore activities &rarr; <small>(partner link)</small></i></a>'
+            # guided multi-day tour packages: our own page, /tours (w187, B202, owner 12 Dec 2026)
+            '<a href="/tours?src=home_book" class="hp-bc">%s<b>Tour packages</b>'
+            '<span>Guided multi-day tours you book as one trip.</span><i>Compare packages &rarr;</i></a>'
             '</div><p class="hp-disc">%s</p></div></section>'
-            % (ic("plane"), ic("house"), gyg.group(1), ic("ticket"),
+            % (ic("plane"), ic("house"), gyg.group(1), ic("ticket"), ic("bus"),
                re.sub(r"^<p[^>]*>|</p>$", "", disc.group(0)).replace(' style="color:var(--action);text-decoration:underline;"', "")))
     s = s[:m.start()] + book + s[m.end():]
     # 4. How it works and What you get now live in the trip plan's list
@@ -707,7 +710,7 @@ LOWER_CSS = r"""
 .hp-guides a[href="/blog"][style]{border-color:#0f0f23!important;color:#0f0f23!important}
 .hp-book{position:relative;z-index:1;background:radial-gradient(120% 90% at 30% 0%,#24275a 0%,#13142e 60%,#0b0b1d 100%);color:#fff;padding:64px max(4vw,16px)}
 .hp-book .hp-title{color:#fff}.hp-book .hp-lead{color:#c9cbe6}.hp-book .hp-eye{color:#5ee6cc}
-.hp-bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hp-bk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media (max-width:1100px){.hp-bk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hp-bc{display:flex;flex-direction:column;gap:6px;background:#fff;color:#212529;border-radius:18px;padding:20px;text-decoration:none;transition:transform .15s}
 .hp-bc:hover{transform:translateY(-2px)}
 .hp-bc .hp-ic{width:52px;height:52px;margin-bottom:4px}
