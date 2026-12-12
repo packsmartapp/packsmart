@@ -34,7 +34,7 @@ import arigato_row as A  # noqa: E402  the Japan food and drink tours box
 ROOT, PUB = T.ROOT, T.PUB
 OUT = os.path.join(PUB, "activities.html")
 URL = "https://www.packsmartapp.com/activities"
-TITLE = "Tours and Activities: Day Trips, Tours and Tickets by Place | PackSmart"
+TITLE = "Attractions: Day Trips, Tours and Tickets by Place | PackSmart"
 DESC = ("Day trips, guided tours and tickets for Japan, Europe, Asia, the Americas, Australia and New Zealand. "
         "Pick a place and compare tours from local operators.")
 GYG = "https://www.getyourguide.com/s/?q=%s&amp;partner_id=D7IXONS&amp;cmp=ps-activitiespage-%s-%d"
@@ -175,7 +175,7 @@ def build_body():
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
     faq = faq.replace("our tour packages page.", 'our <a href="/tours?src=activities">tour packages page</a>.', 1)
     return ('<main class="tp"><div class="tp-fly" aria-hidden="true"></div>'
-            '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Tours and activities</p>'
+            '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Attractions</p>'
             '<h1>Day trips, tours and tickets, wherever you are going</h1>'
             '<p class="tp-lead">Pick a place, then a city: each button opens tours, day trips and tickets for it, run by '
             'local operators.</p>'
@@ -196,7 +196,7 @@ def jsonld():
     import json
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.packsmartapp.com/"},
-        {"@type": "ListItem", "position": 2, "name": "Tours and activities", "item": URL}]}
+        {"@type": "ListItem", "position": 2, "name": "Attractions", "item": URL}]}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in (crumbs, faq))
