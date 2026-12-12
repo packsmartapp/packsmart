@@ -100,15 +100,16 @@ CSS = """<style id="ho-css">
 .ho-city+.ho-city{background:rgba(255,255,255,.55);color:#c42e4a}
 .ho-city+.ho-city:hover{background:#fff;color:#a8243d}
 .tp-card p.ho-line{margin:0 0 2px}
-.ho-search{padding-top:0}
+.ho-search{padding-top:44px}
+.ho-sub{margin:-6px 0 16px;color:var(--muted);font-size:1rem;line-height:1.5}
 .ho-box{background:#fff;border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -30px rgba(15,15,35,.55),0 10px 24px -16px rgba(15,15,35,.25);display:flex;flex-direction:column;align-items:center;gap:12px}
-.ho-box>p{margin:0;color:var(--muted);font-size:.9rem;align-self:flex-start}
 .ho-box .trip-d{width:100%;overflow:hidden;border-radius:10px}
 .ho-box .trip-d iframe{width:100%;height:200px;border:0;display:block}
 .ho-box .trip-m{display:none;width:320px;max-width:100%;overflow:hidden;border-radius:10px}
 .ho-box .trip-m iframe{width:320px;height:320px;border:0;display:block}
 .ho-btn{display:inline-block;background:#E94560;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:.95rem}
 .ho-btn:hover{background:#c9334d}
+.ho-btn[hidden]{display:none}
 .ho-btn small{font-weight:500;opacity:.9}
 .tp-faq a{color:#00866f;font-weight:700}
 @media (max-width:760px){.ho-box .trip-d{display:none}.ho-box .trip-m{display:block}.ho-box{padding:14px 12px 12px}}
@@ -153,7 +154,8 @@ def build_body(links):
     secs = "".join('<section class="tp-sec" id="%s"><div class="tp-wrap"><h2>%s</h2><div class="tp-grid">%s</div></div></section>'
                    % (k, esc(n), "".join(card(*c, links) for c in cards)) for k, n, cards in GROUPS)
     search = ('<section class="tp-sec ho-search" id="search"><div class="tp-wrap"><h2>Search hotels anywhere</h2>'
-              '<div class="ho-box" data-ps-placement="hotelspage-search"><p>Search and compare hotel prices for your dates.</p>'
+              '<p class="ho-sub">Type a city, area or hotel, set your dates and compare prices.</p>'
+              '<div class="ho-box" data-ps-placement="hotelspage-search">'
               '<div class="trip-d"><iframe src="https://www.trip.com/partners/ad/S14633845?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=hotelspage-search" '
               'title="Hotel search (partner)" loading="lazy" scrolling="no"></iframe></div>'
               '<div class="trip-m"><iframe src="https://www.trip.com/partners/ad/S14608967?Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=hotelspage-search" '
