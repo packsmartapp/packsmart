@@ -23,11 +23,10 @@ PUB = os.path.join(ROOT, "public")
 FEATURED = [("🇩🇪", "Germany", "/blog/germany-travel-packing-guide"), ("🇫🇷", "France", "/blog/france-travel-packing-guide")]
 
 # 12 Dec 2026 (B255, owner: "the new and real focus are the trip planner, flights, tours, packages, hotels"): the booking
-# pages come to the top and the reading pages go into one "Guides" dropdown. Japan stays (the hub and the Pocket Guides).
-GUIDES = [("Destination guides", "/blog"), ("Itineraries", "/#guides"), ("Packing lists", "/travel-essentials#packing"),
+# pages come to the top and the reading pages go into one "Guides" dropdown. Japan is the first item in Guides (owner: "Japan need not be there").
+GUIDES = [("Japan guides", "/japan"), ("Destination guides", "/blog"), ("Itineraries", "/#guides"), ("Packing lists", "/travel-essentials#packing"),
           ("Pocket Guides", "/pocket-guides"), ("Travel Essentials", "/travel-essentials")]
 MENU = ('<!-- ps-menu -->\n'
-        '        <a href="/japan" class="nav-jp"><span aria-hidden="true">🇯🇵</span> Japan</a>\n'
         '        <a href="/flights">Flights</a>\n'
         '        <a href="/hotels">Hotels</a>\n'
         '        <a href="/activities">Things to do</a>\n'
