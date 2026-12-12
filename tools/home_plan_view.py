@@ -72,7 +72,7 @@ def form(old):
         '<div class="pv-row"><div class="field"><label for="startDate">Leaving</label>' + start + '</div>'
         '<div class="field"><label for="endDate">Coming back</label>' + end + '</div></div>'
         '<p class="pv-nights" id="pvNights" aria-live="polite"></p>'
-        '<div class="pv-nav"><span class="pv-free">No sign-up. Ready in about a minute.</span><button type="button" class="pv-next" data-go="2">Next: who&rsquo;s going &rarr;</button></div>'
+        '<div class="pv-nav"><button type="button" class="pv-next" data-go="2">Next: who&rsquo;s going &rarr;</button></div>'
         '</fieldset>'
         '<fieldset class="pv-step" data-step="2"><legend class="pv-sr">Who&rsquo;s going</legend>'
         '<div class="pv-row"><div class="field"><label for="adults">Adults</label>' + adults + '</div>'
@@ -89,8 +89,7 @@ def form(old):
         '<div class="field"><label>What do you enjoy? <span class="optional">(pick any)</span></label>' + trips + '</div>'
         '<div class="field"><label for="specialReqs">Anything we should know? <span class="optional">(optional)</span></label>' + reqs + '</div>'
         + submit + err +
-        '<div class="pv-nav pv-nav3"><button type="button" class="pv-back" data-go="2">&larr; Back</button>'
-        '<span class="pv-free">No sign-up. Ready in about a minute.</span></div>'
+        '<div class="pv-nav pv-nav3"><button type="button" class="pv-back" data-go="2">&larr; Back</button></div>'
         '</fieldset></form>')
 
 
@@ -191,6 +190,8 @@ def apply(s, write_scene, dests):
         if not m or s.count('id="travelForm"') != 1:
             die("travel form not found once")
         s = s[:m.start()] + form(m.group(0)) + s[m.end():]
+    # 1b. "No sign-up. Ready in about a minute." moved to the section's heading (w180, owner, 12 Dec 2026)
+    s = s.replace('<span class="pv-free">No sign-up. Ready in about a minute.</span>', '')
     # 2. the guide cards
     s = cards(s, write_scene, icons)
     if "images.unsplash.com" in re.sub(r"<!--.*?-->", "", s.split('id="guides"')[1].split("</section>")[0], flags=re.S):
@@ -361,8 +362,15 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-pn{display:flex;justify-content:space-between;gap:10px}
 .pv-pn button{border:1px solid #e3dccf;background:#fff;border-radius:999px;padding:10px 16px;font:700 .9rem 'DM Sans',sans-serif;color:#0f0f23;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pv-pn button[hidden]{display:none}
-.pv-nx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:stretch}
-.pv-nx-l{background:#fff;border:1px solid #ece5d9;border-radius:22px;padding:22px 24px;min-width:0}
+.pv-nx{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+/* the email card leads (owner, 12 Dec 2026: "the email me this plan is getting less priority") */
+.pv-nx-l{position:relative;overflow:hidden;background:radial-gradient(60% 120% at 100% 0%,rgba(0,201,167,.22),transparent 60%),radial-gradient(50% 110% at 0% 100%,rgba(233,69,96,.2),transparent 60%),#13142e;color:#fff;border:1px solid #13142e;border-radius:24px;padding:28px 32px;min-width:0;box-shadow:0 22px 44px -22px rgba(15,15,35,.55)}
+.pv-nx-l .pv-hi p{color:#c9cbe6}.pv-nx-l .pv-hi b{color:#fff;font-size:1.45rem}
+.pv-nx-l .pv-mail{max-width:680px}.pv-nx-l .pv-mail input{background:#fff;border-color:#fff;padding:15px 20px;font-size:1.05rem}
+.pv-nx-l .pv-mailb{padding:15px 24px;font-size:1.05rem;box-shadow:0 8px 22px rgba(233,69,96,.45)}
+.pv-nx-l .pv-small,.pv-nx-l .pv-small a{color:#9ea1c8}.pv-nx-l .pv-edit{color:#c9cbe6}.pv-nx-l .pv-edit:hover{color:#fff}
+.pv-nx-l .pv-mail-s{color:#e4e5f5}.pv-nx-l .pv-mail-s.pv-good{color:#5ee6cc}.pv-nx-l .pv-mail-s.pv-bad{color:#ff9fb0}
+.pv-chip.pv-mailc{background:#fff;border-color:#fff;color:#13142e}.pv-chip.pv-mailc:hover{background:#f1eee8}.pv-chip.pv-mailc svg{color:#E94560}
 .pv-hi{display:flex;gap:14px;align-items:center;margin:0 0 16px}
 .pv-hi img{width:48px;height:48px;border-radius:14px;flex:0 0 auto;box-shadow:0 4px 12px rgba(15,15,35,.12)}
 .pv-hi p{margin:0;font-size:1rem;line-height:1.45;color:#3b4050}.pv-hi b{display:block;font-size:1.2rem;color:#0f0f23;letter-spacing:-.01em}
@@ -381,16 +389,14 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-small{margin:10px 0 0;font-size:.8rem;color:#6b7080}.pv-small a{color:#6b7080}
 .pv-edit{margin-top:14px;border:0;background:none;padding:0;font:700 .88rem 'DM Sans',sans-serif;color:#5f6470;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pv-edit:hover{color:#0f0f23}
 .pv-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.pv-nx-r{display:flex;flex-direction:column;gap:12px;min-width:0}
-.pv-big{flex:1;display:flex;align-items:center;gap:14px;text-align:left;border-radius:22px;padding:18px 20px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .15s;min-width:0}
+.pv-nx-r{display:flex;flex-wrap:wrap;gap:12px;min-width:0}
+.pv-big{flex:1 1 280px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:12px 16px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform .15s,box-shadow .15s;min-width:0}
 .pv-big:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,15,35,.14)}
-.pv-again{background:#0f0f23;color:#fff;border:1px solid #0f0f23}
-.pv-friend{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120'%3E%3Cpath d='M-10 104 C 60 96 90 40 150 52 S 230 30 270 8' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2.5' stroke-dasharray='2 9' stroke-linecap='round'/%3E%3Ccircle cx='218' cy='34' r='3' fill='%23FFD166'/%3E%3Ccircle cx='60' cy='22' r='2' fill='%23ffffff' fill-opacity='.5'/%3E%3Ccircle cx='238' cy='96' r='2.5' fill='%23ffffff' fill-opacity='.45'/%3E%3C/svg%3E") right 10px top 10px/120px 56px no-repeat,linear-gradient(135deg,#00b896 0,#008f78 55%,#00705f 100%);color:#fff;border:1px solid #008f78;box-shadow:0 8px 22px rgba(0,143,120,.28)}
-.pv-friend:hover{box-shadow:0 12px 28px rgba(0,143,120,.38)}
-.pv-friend .pv-bt small{opacity:.92}
-.pv-bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.1)}
-.pv-friend .pv-bi{background:rgba(255,255,255,.18)}
-.pv-bi svg{width:34px;height:34px}
+.pv-again,.pv-friend{background:#fff;color:#0f0f23;border:1px solid #e3dccf;box-shadow:0 4px 12px -8px rgba(15,15,35,.2)}
+.pv-friend:hover,.pv-again:hover{border-color:#00C9A7}
+.pv-bi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:#13142e}
+.pv-friend .pv-bi{background:#00a68a}
+.pv-bi svg{width:24px;height:24px}
 .pv-bt{min-width:0}.pv-bt b{display:block;font-size:1.05rem;line-height:1.25}.pv-bt small{display:block;font-size:.84rem;margin-top:3px;opacity:.78;line-height:1.35}
 .pv-fr{display:flex;gap:8px;flex-wrap:wrap}.pv-fr[hidden]{display:none}.pv-fr a{text-decoration:none}
 .pv-act{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3dccf;background:#fbf8f3;border-radius:999px;padding:9px 14px;font:700 .86rem 'DM Sans',sans-serif;color:#0f0f23;cursor:pointer}
@@ -413,7 +419,7 @@ button.pv-chip,a.pv-chip{cursor:pointer}button.pv-chip:hover,a.pv-chip:hover{bac
 .pv-on .result-card-title{font-size:1.3rem}.pv-grps,.pv-facts{grid-template-columns:1fr}.pv-row{gap:10px}
 .pv-steps li{font-size:0;gap:0;justify-content:center}.pv-steps li span{font-size:.78rem}.pv-steps li.on{font-size:.8rem;gap:7px;flex:2.2;justify-content:flex-start}
 .pv-mail{flex-direction:column}.pv-mailb{justify-content:center;padding:14px 20px}.pv-nx-l{padding:20px 18px}
-.pv-big{padding:16px}.pv-friend{background:linear-gradient(135deg,#00b896 0,#008f78 55%,#00705f 100%)}.pv-tabs{top:56px}}
+.pv-big{padding:12px 14px}.pv-nx-l{padding:22px 18px}.pv-tabs{top:56px}}
 @media (max-width:860px){.pv-nx{grid-template-columns:1fr}}
 @media print{.pv-tabs,.pv-foot,.pv-fx,.pv-chips{display:none!important}.pv-top{display:block;background:#fff;color:#000;min-height:0}.pv-top-p{display:none}
 .pv-top h2,.pv-meta-l{color:#000}.pv-tabbed .result-card,.pv-tabbed .pv-intro{display:block!important}
@@ -539,6 +545,8 @@ function fmt(d,y){return d.toLocaleDateString('en-GB',y?{day:'numeric',month:'sh
 function findDest(t){t=(t||'').toLowerCase();for(var i=0;i<DESTS.length;i++)for(var j=0;j<DESTS[i][0].length;j++){var k=DESTS[i][0][j];
   if(new RegExp('(^|[^a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(t))return DESTS[i];}return null;}
 function save(){try{var s=JSON.parse(localStorage.getItem('ps_plan')||'null');if(s){s.html=B.innerHTML;localStorage.setItem('ps_plan',JSON.stringify(s));}}catch(e){}}
+/* a place typed in lower case shows capitalised ("london" -> "London"); anything else as typed */
+function capName(t){return t===t.toLowerCase()?t.replace(/(^|[\s,(\/-])([a-z])/g,function(m,x,y){return x+y.toUpperCase();}):t;}
 function header(){
   var m=B.querySelector('.pv-meta'),d=m?m.dataset:{},dest=(document.getElementById('resDest').textContent||d.dest||'').trim();
   var s=pd(d.start),e=pd(d.end),bits=[];
@@ -548,10 +556,13 @@ function header(){
   var hit=findDest(dest),chips='';
   if(s){var today=new Date();today.setHours(0,0,0,0);var g=Math.round((s-today)/864e5);
     if(g>1)chips+='<span class="pv-chip pv-hot">'+IC.days+'Leaves in '+g+' days</span>';else if(g===1)chips+='<span class="pv-chip pv-hot">'+IC.days+'Leaves tomorrow</span>';else if(g===0)chips+='<span class="pv-chip pv-hot">'+IC.days+'Leaves today</span>';}
+  chips+='<button type="button" class="pv-chip pv-mailc">'+SV.mail+'Email me this plan</button>';
   chips+='<span class="pv-chip pv-wx" hidden></span><button type="button" class="pv-chip pv-fxb">'+IC.money+'Money converter</button>';
   if(hit)chips+='<a class="pv-chip" href="'+hit[3]+'?src=plan">'+IC.book+'Our '+esc(hit[2])+' →</a>';
-  top.innerHTML='<div class="pv-top-t"><p class="pv-eye">Your trip plan</p><h2>'+esc(dest)+'</h2><p class="pv-meta-l">'+esc(bits.filter(Boolean).join(' · '))+'</p><div class="pv-chips">'+chips+'</div></div>'+
+  top.innerHTML='<div class="pv-top-t"><p class="pv-eye">Your trip plan</p><h2>'+esc(capName(dest))+'</h2><p class="pv-meta-l">'+esc(bits.filter(Boolean).join(' · '))+'</p><div class="pv-chips">'+chips+'</div></div>'+
     '<div class="pv-top-p'+(hit?'':' pv-none')+'">'+(hit?'<img src="'+hit[1]+'" alt="">':'')+'</div>';
+  top.querySelector('.pv-mailc').addEventListener('click',function(){try{gtag('event','plan_action',{action:'mailchip'});}catch(x){}
+    var c=foot.querySelector('.pv-nx-l');c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var i=document.getElementById('pvMail');if(i)i.focus({preventScroll:true});},450);});
   top.querySelector('.pv-fxb').addEventListener('click',function(){fx.classList.toggle('on');if(fx.classList.contains('on'))fx.querySelector('input').focus();});
   if(dest&&wxFor!==dest){wxFor=dest;fetch('/api/weather?city='+encodeURIComponent(dest.split(',')[0])).then(function(r){return r.json();}).then(function(j){
     if(!j||!j.success||!j.weather)return;var w=j.weather,t=(w.description||'').toLowerCase(),ic=/rain|drizzle|storm|shower/.test(t)?IC.umbrella:/snow|sleet/.test(t)?IC.snow:IC.sun;
@@ -678,7 +689,7 @@ function build(){
   var cards=[].slice.call(B.children).filter(function(c){return c.classList.contains('result-card');});
   if(!cards.length){R.classList.remove('pv-on');B.classList.remove('pv-tabbed');return;}
   R.classList.add('pv-on');B.classList.add('pv-tabbed');header();
-  var dn=(document.getElementById('resDest').textContent||'').trim().split(',')[0];foot.querySelector('.pv-hi-t').textContent=dn?'Your '+dn+' plan is ready.':'Your plan is ready.';
+  var dn=(document.getElementById('resDest').textContent||'').trim().split(',')[0];foot.querySelector('.pv-hi-t').textContent=dn?'Your '+capName(dn)+' plan is ready.':'Your plan is ready.';
   var row=tabs.querySelector('.pv-tabrow');row.innerHTML='';
   list=cards.map(function(c,i){var t=(c.querySelector('.result-card-title')||{}).textContent||'',k=c.dataset.pv||kindOf(t)[0],label=kindOf(t)[2];
     KINDS.forEach(function(x){if(x[0]===k)label=x[2];});c.classList.add('open');

@@ -585,6 +585,23 @@ init();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=se
 
 # ---- the lower sections in the new look (owner, 11 Dec 2026: "now redo the lower sections in the new look") ----
 LOWER = "<!--ps-home-lower-->"
+OLD_LEAD = ('<p class="hp-lead">Tell us where, when and who is going. You get one plan with all of this, '
+            'and you can email it to yourself to keep. No sign-up.</p>')
+# the planner's promise at the top, so the heading and the form are the focus (owner, 12 Dec 2026: "the input boxes need
+# more focus, and not the benefits", "ready in about a minute ... combined at the top")
+PROMISE = ('<p class="hp-lead">Tell us where, when and who is going. You get one plan for the whole trip.</p>'
+           '<ul class="hp-promise" aria-label="About the planner"><li>Ready in about a minute</li><li>No sign-up</li>'
+           '<li>Email it to yourself</li></ul>')
+
+
+def promise(s):
+    """Pages built before 12 Dec 2026 have the older lead: swap it (idempotent)."""
+    if 'class="hp-promise"' in s:
+        return s
+    if s.count(OLD_LEAD) != 1:
+        die("promise: the planner's lead not found once")
+    return s.replace(OLD_LEAD, PROMISE)
+
 INCLUDES = [
     ("suitcase", "Packing checklist", "By the weather, with what your destination needs"),
     ("sun", "Weather", "The forecast for your dates"),
@@ -613,8 +630,7 @@ def lower(s):
     inc = "".join("<li>%s<b>%s</b><span>%s</span></li>" % (ic(k), t, d) for k, t, d in INCLUDES)
     head = (LOWER + '<span id="how"></span><span id="features"></span>'
             '<p class="hp-eye">Trip plan</p><h2 class="hp-title">Or let us draft your whole trip</h2>'
-            '<p class="hp-lead">Tell us where, when and who is going. You get one plan with all of this, '
-            'and you can email it to yourself to keep. No sign-up.</p><ul class="hp-inc">%s</ul>' % inc)
+            '%s<ul class="hp-inc">%s</ul>' % (PROMISE, inc))
     m = re.search(r'(<section class="form-section" id="plan">\s*<div class="container")( style="text-align:center;")?>(.*?)'
                   r'<p class="reveal"[^>]*>Free · No signup · Ready in seconds</p>', s, re.S)
     if not m or "Where are you" not in m.group(3):
@@ -789,6 +805,31 @@ background:linear-gradient(135deg,rgba(0,201,167,.55),rgba(255,255,255,0) 35%,rg
 .hm-jt,.hp-inc li,.form-card,.hp-guides .guide-card{position:relative}
 @media (max-width:700px){html{background-size:300px 300px,400px 400px}.hm::before{display:none}}
 @media (max-width:700px){#plan.form-section{padding:48px 16px}.form-card{padding:1.4rem 1.1rem;border-radius:18px}.hp-inc{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-16px;padding-right:16px}.hp-inc::-webkit-scrollbar{display:none}.hp-inc li{flex:0 0 auto;padding:8px 12px 8px 9px;column-gap:8px;grid-template-columns:30px auto}.hp-inc .hp-ic{width:30px;height:30px;grid-row:auto}.hp-inc b{font-size:.86rem}.hp-inc li>span:last-child{display:none}.hp-guides{padding:40px 16px!important}.hp-book{padding:48px 16px}.hp-bc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.hp-bc .hp-ic{grid-row:span 3;width:44px;height:44px;margin:0}}
+/* the planner leads (owner, 12 Dec 2026: "the input boxes need more focus, and not the benefits on the left side", "ready in
+   about a minute ... combined at the top"): the promise under the heading, the form first and wider, what the plan includes
+   beside it as a quiet list */
+#plan>.hp-head>span[id]{position:absolute}
+#plan .hp-lead{margin-bottom:14px}
+.hp-promise{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hp-promise li{display:inline-flex;align-items:center;gap:8px;background:#e2f8f2;color:#05624f;border:1px solid #b3eadc;font-weight:700;font-size:.95rem;line-height:1.2;padding:8px 15px 8px 9px;border-radius:999px}
+.hp-promise li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:#00C9A7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.5L13 6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+#plan .form-card{background:#fff;border:2px solid #00C9A7;box-shadow:0 0 0 6px rgba(0,201,167,.12),0 26px 50px -22px rgba(15,15,35,.38)}
+#plan .pv-form input:not([type=checkbox]):not([type=radio]),#plan .pv-form select{min-height:52px;font-size:1.02rem}
+#plan .pv-form #destination{min-height:58px;font-size:1.15rem}
+#plan .hp-inc::before{content:"What your plan includes";grid-column:1/-1;font-weight:700;font-size:.85rem;color:#5f6470;margin:0 0 4px}
+#plan .hp-inc li{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#plan .hp-inc .hp-ic{width:34px;height:34px;flex-basis:34px}
+#plan .hp-inc b{font-size:.92rem}#plan .hp-inc li>span:last-child{font-size:.8rem}
+@media (min-width:901px){#plan.form-section{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#plan .hp-promise{grid-column:1/-1;grid-row:4}
+#plan>.form-wrapper{grid-column:1;grid-row:5}
+#plan .hp-inc{grid-column:2;grid-row:5;grid-template-columns:1fr 1fr;grid-auto-rows:auto;align-self:start;align-content:start;gap:6px 10px}
+#plan .hp-inc li{padding:8px 4px;grid-template-columns:34px minmax(0,1fr)}}
+@media (min-width:1200px){#plan.form-section{grid-template-columns:minmax(0,660px) minmax(0,1fr)}}
+@media (max-width:900px){#plan.form-section{row-gap:0}#plan>.hp-head{display:contents}
+#plan .hp-eye{order:1}#plan .hp-title{order:2}#plan .hp-lead{order:3}#plan .hp-promise{order:4;margin-bottom:20px}
+#plan>.form-wrapper{order:5}#plan .hp-inc{order:6;margin-top:20px}#plan .hp-inc::before{display:none}}
+@media (max-width:700px){.hp-promise{gap:6px}.hp-promise li{font-size:.84rem;padding:6px 11px 6px 7px}.hp-promise li::before{flex-basis:16px;height:16px;background-size:16px}}
 """
 
 PARTICLE_START = "<script>\n// ===== INTERACTIVE PARTICLE MESH ====="
@@ -847,6 +888,7 @@ def main():
             die("font links not found")
         s = s.replace(FONTS_OLD, FONTS_NEW)
     s = lower(s)
+    s = promise(s)
     s = book_activities(s)
     s = book_hotels(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)

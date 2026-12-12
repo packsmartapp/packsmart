@@ -137,7 +137,7 @@ Provide 3 tiers of accommodation:
 - **Mid-Range** — 1-2 specific real hotel names with neighborhood, approximate price per night
 - **Luxury** — 1-2 specific real hotel/resort names with neighborhood, approximate price per night
 - For each: mention neighborhood advantages, nearby transport, walkability
-- Include booking platform tips (which platform often has best prices for that destination)
+- Do NOT name any booking website or app (no Booking.com, Agoda, Expedia, Airbnb and so on); give booking tips instead: what to check (cancellation terms, the exact location, recent reviews) and when to book for the dates
 - Mention accommodation types popular in the destination (ryokans in Japan, riads in Morocco, etc.)
 
 ### Travel Day Guide

@@ -117,6 +117,8 @@ function fmt(d,y){return d.toLocaleDateString('en-GB',y?{day:'numeric',month:'sh
 function findDest(t){t=(t||'').toLowerCase();for(var i=0;i<DESTS.length;i++)for(var j=0;j<DESTS[i][0].length;j++){var k=DESTS[i][0][j];
   if(new RegExp('(^|[^a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(t))return DESTS[i];}return null;}
 function save(){try{var s=JSON.parse(localStorage.getItem('ps_plan')||'null');if(s){s.html=B.innerHTML;localStorage.setItem('ps_plan',JSON.stringify(s));}}catch(e){}}
+/* a place typed in lower case shows capitalised ("london" -> "London"); anything else as typed */
+function capName(t){return t===t.toLowerCase()?t.replace(/(^|[\s,(\/-])([a-z])/g,function(m,x,y){return x+y.toUpperCase();}):t;}
 function header(){
   var m=B.querySelector('.pv-meta'),d=m?m.dataset:{},dest=(document.getElementById('resDest').textContent||d.dest||'').trim();
   var s=pd(d.start),e=pd(d.end),bits=[];
@@ -126,10 +128,13 @@ function header(){
   var hit=findDest(dest),chips='';
   if(s){var today=new Date();today.setHours(0,0,0,0);var g=Math.round((s-today)/864e5);
     if(g>1)chips+='<span class="pv-chip pv-hot">'+IC.days+'Leaves in '+g+' days</span>';else if(g===1)chips+='<span class="pv-chip pv-hot">'+IC.days+'Leaves tomorrow</span>';else if(g===0)chips+='<span class="pv-chip pv-hot">'+IC.days+'Leaves today</span>';}
+  chips+='<button type="button" class="pv-chip pv-mailc">'+SV.mail+'Email me this plan</button>';
   chips+='<span class="pv-chip pv-wx" hidden></span><button type="button" class="pv-chip pv-fxb">'+IC.money+'Money converter</button>';
   if(hit)chips+='<a class="pv-chip" href="'+hit[3]+'?src=plan">'+IC.book+'Our '+esc(hit[2])+' →</a>';
-  top.innerHTML='<div class="pv-top-t"><p class="pv-eye">Your trip plan</p><h2>'+esc(dest)+'</h2><p class="pv-meta-l">'+esc(bits.filter(Boolean).join(' · '))+'</p><div class="pv-chips">'+chips+'</div></div>'+
+  top.innerHTML='<div class="pv-top-t"><p class="pv-eye">Your trip plan</p><h2>'+esc(capName(dest))+'</h2><p class="pv-meta-l">'+esc(bits.filter(Boolean).join(' · '))+'</p><div class="pv-chips">'+chips+'</div></div>'+
     '<div class="pv-top-p'+(hit?'':' pv-none')+'">'+(hit?'<img src="'+hit[1]+'" alt="">':'')+'</div>';
+  top.querySelector('.pv-mailc').addEventListener('click',function(){try{gtag('event','plan_action',{action:'mailchip'});}catch(x){}
+    var c=foot.querySelector('.pv-nx-l');c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var i=document.getElementById('pvMail');if(i)i.focus({preventScroll:true});},450);});
   top.querySelector('.pv-fxb').addEventListener('click',function(){fx.classList.toggle('on');if(fx.classList.contains('on'))fx.querySelector('input').focus();});
   if(dest&&wxFor!==dest){wxFor=dest;fetch('/api/weather?city='+encodeURIComponent(dest.split(',')[0])).then(function(r){return r.json();}).then(function(j){
     if(!j||!j.success||!j.weather)return;var w=j.weather,t=(w.description||'').toLowerCase(),ic=/rain|drizzle|storm|shower/.test(t)?IC.umbrella:/snow|sleet/.test(t)?IC.snow:IC.sun;
@@ -256,7 +261,7 @@ function build(){
   var cards=[].slice.call(B.children).filter(function(c){return c.classList.contains('result-card');});
   if(!cards.length){R.classList.remove('pv-on');B.classList.remove('pv-tabbed');return;}
   R.classList.add('pv-on');B.classList.add('pv-tabbed');header();
-  var dn=(document.getElementById('resDest').textContent||'').trim().split(',')[0];foot.querySelector('.pv-hi-t').textContent=dn?'Your '+dn+' plan is ready.':'Your plan is ready.';
+  var dn=(document.getElementById('resDest').textContent||'').trim().split(',')[0];foot.querySelector('.pv-hi-t').textContent=dn?'Your '+capName(dn)+' plan is ready.':'Your plan is ready.';
   var row=tabs.querySelector('.pv-tabrow');row.innerHTML='';
   list=cards.map(function(c,i){var t=(c.querySelector('.result-card-title')||{}).textContent||'',k=c.dataset.pv||kindOf(t)[0],label=kindOf(t)[2];
     KINDS.forEach(function(x){if(x[0]===k)label=x[2];});c.classList.add('open');
