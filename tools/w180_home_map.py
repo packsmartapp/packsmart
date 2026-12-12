@@ -314,9 +314,9 @@ body{font-family:'DM Sans',sans-serif}
 .hm-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#9ea1c8;font-size:.95rem;padding:16px;text-align:center}
 .hm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the ocean: a deeper sea blue than the page, slow drifting ripples and a light that moves across (owner, 12 Dec 2026: "the oceans can have a slightly different color and animated - subtle") */
-.hm-stage::before{content:"";position:absolute;left:-96px;top:-48px;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cg fill='none' stroke='%238fd8ff' stroke-opacity='.08' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M6 14 q6 -5 12 0 t12 0'/%3E%3Cpath d='M54 38 q6 -5 12 0 t12 0'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;animation:hmSea 26s linear infinite;will-change:transform}
+.hm-stage::before{content:"";position:absolute;left:-192px;top:-96px;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='96' viewBox='0 0 192 96'%3E%3Cg fill='none' stroke='%239fdcff' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M10 18 q6 -5 12 0 t12 0 t12 0 t12 0' stroke-opacity='.2'/%3E%3Cpath d='M118 30 q6 -5 12 0 t12 0' stroke-opacity='.14'/%3E%3Cpath d='M60 58 q6 -5 12 0 t12 0' stroke-opacity='.16'/%3E%3Cpath d='M132 80 q6 -5 12 0 t12 0 t12 0 t12 0' stroke-opacity='.18'/%3E%3Cpath d='M4 86 q6 -5 12 0 t12 0' stroke-opacity='.12'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;animation:hmSea 44s linear infinite;will-change:transform}
 .hm-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 50% 50%,rgba(70,170,230,.16),transparent 70%);animation:hmLight 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes hmSea{to{transform:translate(96px,48px)}}
+@keyframes hmSea{to{transform:translate(192px,96px)}}
 @keyframes hmLight{from{transform:translate(-28%,-8%)}to{transform:translate(28%,10%)}}
 @media (prefers-reduced-motion:reduce){.hm-stage::before,.hm-stage::after{animation:none}}
 .hm-svg[hidden]{display:none}
