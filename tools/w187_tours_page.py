@@ -161,15 +161,8 @@ EXTRAS = {
     # a floating-market boat with fruit, paddled along the water
     "thailand": ('<g transform="translate(280 158)"><g>%s<g>%s</g></g></g>'
                  % (_drift(((0, 0), (300, 0), (0, 0)), 64), _rowboat("#2f6f8f", "#a86e4a", "cone", cargo=True))),
-    # a window cleaner riding a cradle up and down a tower, a kayaker on the river
-    "usa": ('<line x1="548" y1="62" x2="548" y2="150" stroke="#cfd6e4" stroke-opacity=".5" stroke-width=".4"/>'
-            '<line x1="570" y1="62" x2="570" y2="150" stroke="#cfd6e4" stroke-opacity=".5" stroke-width=".4"/>'
-            '<g><g>%s<g transform="scale(1.5)"><rect x="-9" y="0" width="18" height="2.4" fill="#f2c94c"/><line x1="-9" y1="-5" x2="9" y2="-5" '
-            'stroke="#f2c94c" stroke-width=".7"/><g transform="translate(-2 0)">%s</g><line x1="1" y1="-6" x2="5" y2="-8" '
-            'stroke="#4a78c2" stroke-width="1" stroke-linecap="round">%s</line></g></g></g>'
-            % (_drift(((559, 76), (559, 138), (559, 76)), 30), _tiny("#4a78c2", "#e0b48f", "helmet"),
-               _swing(1, -6, -30, 30, .9)) +
-            '<g transform="translate(220 168)"><g>%s<g transform="scale(1.6)"><path d="M-10 -1 h20 l-2 2 h-16 z" fill="#e94560"/><g>%s</g>'
+    # a kayaker on the river (the window cleaner went, owner 12 Dec 2026: it made no sense)
+    "usa": ('<g transform="translate(220 168)"><g>%s<g transform="scale(1.6)"><path d="M-10 -1 h20 l-2 2 h-16 z" fill="#e94560"/><g>%s</g>'
             '<line x1="-7" y1="-6" x2="7" y2="0" stroke="#d9b77a" stroke-width=".9">%s</line></g></g>'
             % (_drift(((0, 0), (360, 0), (0, 0)), 60), _tiny("#f2c94c", "#8d5a3b", legs=False), _swing(0, -3, -30, 30, 1.2)) + '</g>'),
     # a kayaker paddling across the harbour
@@ -289,17 +282,55 @@ def _stars():
     import random
     r = random.Random(7)  # fixed, so the file only changes when this code does
     out = []
-    for k in range(70):
-        x, y = r.uniform(-100, 1100), r.uniform(-246, -58)
-        rad = r.choice((.6, .7, .8, 1, 1.2))
-        lo, hi, d, b = r.uniform(.15, .35), r.uniform(.7, 1), r.uniform(2.5, 6), r.uniform(0, 5)
+    for k in range(90):
+        x, y = r.uniform(-100, 1100), r.uniform(-246, -50)
+        rad = r.choice((.7, .8, 1, 1.2, 1.5))
+        lo, hi, d, b = r.uniform(.05, .2), 1, r.uniform(1.6, 4), r.uniform(0, 4)
         out.append('<circle cx="%.0f" cy="%.0f" r="%s" fill="#fff6e0" opacity="%.2f"><animate attributeName="opacity" '
                    'values="%.2f;%.2f;%.2f" dur="%.1fs" begin="%.1fs" repeatCount="indefinite"/></circle>'
                    % (x, y, rad, lo, lo, hi, lo, d, b))
+    for k in range(8):  # a few bright stars that sparkle
+        x, y, d, b = r.uniform(-60, 1060), r.uniform(-236, -90), r.uniform(3, 5), r.uniform(0, 4)
+        out.append('<g transform="translate(%.0f %.0f)"><g><path d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1 Z" '
+                   'fill="#fff6e0"/><animateTransform attributeName="transform" type="scale" values=".25;1;.25" dur="%.1fs" '
+                   'begin="%.1fs" repeatCount="indefinite"/></g></g>' % (x, y, d, b))
     return '<g>%s</g>' % "".join(out)
 
 
 STARS = _stars()
+
+SUN_GLOW = ('<defs><radialGradient id="psSunGlow"><stop offset="0" stop-color="#ffd59a" stop-opacity=".75"/>'
+            '<stop offset=".45" stop-color="#ffb37a" stop-opacity=".28"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>'
+            '</radialGradient></defs>')
+
+
+def _sky_life(svg, key):
+    """The sun rises and sinks a little, and its glow brightens the sky around it as it climbs; clouds drift."""
+    m = re.search(r'<circle cx="([\d.-]+)" cy="([\d.-]+)" r="60" fill="url\(#ps\w+Sun\)"/><circle [^>]*r="11" fill="#fff6e0"/>', svg)
+    if not m and key == "fuji":
+        m = re.search(r'<circle cx="(300)" cy="(104)" r="34" fill="#fbe3c4" opacity="\.25"/><circle [^>]*r="15"[^>]*/>', svg)
+    if not m:
+        die("pano-%s: the sun was not found" % key)
+    cx, cy = m.group(1), m.group(2)
+    mv = ('<animateTransform attributeName="transform" type="translate" values="0 12;0 -10;0 12" dur="20s" '
+          'calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>')
+    sun = (SUN_GLOW + '<g opacity=".5"><animate attributeName="opacity" values=".45;1;.45" dur="20s" calcMode="spline" '
+           'keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><g>%s<circle cx="%s" cy="%s" r="230" '
+           'fill="url(#psSunGlow)"/></g></g><g>%s%s</g>' % (mv, cx, cy, mv, m.group(0)))
+    clouds = ""
+    if key != "fuji":
+        clouds = ('<g fill="#fbe3d0" opacity=".32"><animateTransform attributeName="transform" type="translate" '
+                  'values="0 0;90 0;0 0" dur="70s" repeatCount="indefinite"/><ellipse cx="120" cy="40" rx="66" ry="4.5"/>'
+                  '<ellipse cx="170" cy="48" rx="40" ry="3.5"/><ellipse cx="560" cy="22" rx="74" ry="5"/>'
+                  '<ellipse cx="610" cy="31" rx="44" ry="3.5"/><ellipse cx="930" cy="44" rx="60" ry="4"/></g>')
+    svg = svg[:m.start()] + sun + clouds + svg[m.end():]
+    if key == "fuji":
+        c = '<g fill="#fbe9e4" opacity=".45">'
+        if svg.count(c) != 1:
+            die("pano-fuji: the clouds were not found")
+        svg = svg.replace(c, c + '<animateTransform attributeName="transform" type="translate" values="0 0;90 0;0 0" '
+                          'dur="70s" repeatCount="indefinite"/>')
+    return svg
 
 
 def write_scenes():
@@ -330,6 +361,12 @@ def write_scenes():
             still_anim = still[:f0] + '<g>%s%s</g>' % (_drift(((0, 0), (-470, 0), (-470, 0), (0, 0)), 100), still[f0:f1]) + still[f1:]
         else:
             still_anim = still
+        if key == "australia":  # the sun sat just off the right edge; bring it (and its path on the water) into view
+            for o, n2 in (('cx="1180" cy="92"', 'cx="1030" cy="96"'), ('<rect x="1120" y="158"', '<rect x="970" y="158"')):
+                if o not in still_anim:
+                    die("pano-australia: %s not found" % o)
+                still_anim = still_anim.replace(o, n2)
+        still_anim = _sky_life(still_anim, key)
         svg = still_anim[:still_anim.rindex("</svg>")] + EXTRAS[key] + "</svg>\n"
         IMG_V["pano-still-" + key] = hashlib.sha1(still.encode("utf-8")).hexdigest()[:8]
         f = os.path.join(IMG_DIR, "pano-still-%s.svg" % key)
@@ -470,7 +507,7 @@ CSS = """<style id="tp-css">
 .tp-hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
 .tp-hero p.tp-lead{font-size:1.1rem;line-height:1.55;color:#d9dcef;max-width:640px;margin:0}
 .tp-fan{position:relative;height:300px}
-.tp-pc{position:absolute;width:250px;height:auto;aspect-ratio:7/3;border:7px solid #fff;border-bottom-width:22px;border-radius:6px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);background:#1a1a3e}
+.tp-pc{position:absolute;box-sizing:content-box;width:250px;height:auto;aspect-ratio:7/3;border:7px solid #fff;border-bottom-width:22px;border-radius:6px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);background:#1a1a3e}
 .tp-pc:nth-child(1){left:0;top:24px;transform:rotate(-7deg)}
 .tp-pc:nth-child(2){right:0;top:0;transform:rotate(5deg)}
 .tp-pc:nth-child(3){left:70px;top:150px;transform:rotate(-1deg);z-index:1}
@@ -513,7 +550,7 @@ CSS = """<style id="tp-css">
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{left:calc(71% + 16px)}.tp-cast.on .tp-scoot{animation-name:tpRideP}@keyframes tpRideP{from{transform:translateX(calc(29vw + 50px)) scale(.7)}to{transform:scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%);mask-image:linear-gradient(to bottom,transparent,#000 18%)}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{left:calc(71% + 16px)}.tp-cast.on .tp-scoot{animation-name:tpRideP}@keyframes tpRideP{from{transform:translateX(calc(29vw + 50px)) scale(.7)}to{transform:scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
 
