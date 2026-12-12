@@ -54,6 +54,10 @@ SCENES = {"japan": "sakura-river", "fuji": "fuji-lake", "kanto": "kamakura-daibu
           "azerbaijan": "baku-flames", "usa": "us-nyc", "canada": "ca-lake", "mexico": "mexico-pyramid",
           "costarica": "cr-arenal", "australia": "au-harbour", "nz": "nz-fiord"}
 HERO_FAN = ("fuji", "greece", "thailand")   # the hero's three postcards
+# the places the walking group passes (B208): a wide crop of the same drawings, public/images/tours/pano-<key>.svg,
+# changing every 9 seconds behind the group; the group stops and reacts at each change
+BAND = (("fuji", "Mt Fuji, Japan"), ("italy", "Florence, Italy"), ("greece", "Santorini, Greece"),
+        ("thailand", "Thailand"), ("usa", "New York, USA"), ("australia", "Sydney, Australia"))
 IMG_DIR = os.path.join(PUB, "images", "tours")
 # two facts per card from the partner's own destination pages (B207): start cities and top travel styles, saved by
 # tools/w188_tour_facts.py in tools/tour_facts.json (re-read every three months); no ratings, prices or counts
@@ -62,7 +66,7 @@ FACTS = {}
 IMG_V = {}
 
 
-def scene_svg(kind):
+def scene_svg(kind, vb="220 -40 560 240"):
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import hero_scene
     s = hero_scene.scene(kind)
@@ -73,7 +77,7 @@ def scene_svg(kind):
     land = s[i:s.index("</svg>", i) + 6].replace(
         '<svg viewBox="0 0 1200 200"', '<svg x="-100" y="0" width="1200" height="200" viewBox="0 0 1200 200"', 1)
     fg = s[s.index(">", j) + 1:s.rindex("</svg>")]
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 -40 560 240" preserveAspectRatio="xMidYMax slice">'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" preserveAspectRatio="xMidYMax slice">' % vb +
             '<defs><linearGradient id="tsBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0f23"/>'
             '<stop offset=".6" stop-color="#1a1a3e"/><stop offset="1" stop-color="#33285a"/></linearGradient></defs>'
             '<rect x="-700" y="-300" width="2400" height="600" fill="url(#tsBg)"/>' + land + fg + '</svg>\n')
@@ -86,6 +90,13 @@ def write_scenes():
         svg = scene_svg(kind)
         IMG_V[key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
         f = os.path.join(IMG_DIR, key + ".svg")
+        if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
+            open(f, "w", encoding="utf-8").write(svg)
+            n += 1
+    for key, _ in BAND:
+        svg = scene_svg(SCENES[key], "-100 -40 1200 240")
+        IMG_V["pano-" + key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
+        f = os.path.join(IMG_DIR, "pano-%s.svg" % key)
         if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
             open(f, "w", encoding="utf-8").write(svg)
             n += 1
@@ -164,13 +175,28 @@ FAQ = [
 CSS = """<style id="tp-css">
 .tp{--ink:#0f0f23;--muted:#5b6170;--line:#e6e1d6;--paper:#f7f2ea;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
 .tp-wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.tp-hero{position:relative;overflow:hidden;background:radial-gradient(45% 60% at 92% 0%,rgba(0,201,167,.22),transparent 70%),radial-gradient(40% 55% at 0% 100%,rgba(233,69,96,.2),transparent 70%),radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:120px 0 140px}
+.tp-hero{position:relative;overflow:hidden;background:radial-gradient(45% 60% at 92% 0%,rgba(0,201,167,.22),transparent 70%),radial-gradient(40% 55% at 0% 100%,rgba(233,69,96,.2),transparent 70%),radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:120px 0 250px}
 .tp-hero>.tp-wrap{position:relative;z-index:1}
-.tp-hero::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,203,230,.22) 15%,rgba(201,203,230,.22) 85%,transparent)}
-.tp-walk{position:absolute;left:0;bottom:12px;width:340px;height:118px;opacity:.42;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
+.tp-band{position:absolute;left:0;right:0;bottom:0;height:250px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 42%);mask-image:linear-gradient(to bottom,transparent,#000 42%)}
+.tp-scn{position:absolute;inset:0;background-size:cover;background-position:center bottom;opacity:0;transition:opacity 1.4s ease}
+.tp-scn.on{opacity:.9}
+.tp-place{position:absolute;right:max(4vw,16px);bottom:12px;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);background:rgba(15,15,35,.45);padding:4px 10px;border-radius:999px;transition:opacity .5s}
+.tp-place.out{opacity:0}
+.tp-flash,.tp-pt{opacity:0}
+.react .tp-flash{animation:tpFlash 1.2s ease-out .3s 1}
+.react .tp-pt{opacity:1;transition:opacity .2s}
+.react .tp-afp{opacity:0}
+.react .tp-hop{animation:tpHop .32s ease-in-out .2s 4 alternate}
+.tp-wave{transform-box:fill-box;transform-origin:0 100%}
+.react .tp-wave{animation:tpWave .3s ease-in-out 6 alternate}
+.tp-walk.stop{animation-play-state:paused}
+@keyframes tpFlash{0%{opacity:0}8%{opacity:.95}40%{opacity:0}100%{opacity:0}}
+@keyframes tpHop{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes tpWave{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+.tp-walk{position:absolute;left:0;bottom:6px;width:340px;height:118px;z-index:0;animation:tpWalk 70s linear infinite;pointer-events:none}
 .tp-walk svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes tpWalk{from{transform:translateX(-360px)}to{transform:translateX(calc(100vw + 20px))}}
-@media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:auto;right:6%}}
+@media (prefers-reduced-motion:reduce){.tp-walk{animation:none;left:auto;right:6%}.tp-scn{transition:none}}
 .tp-hero .tp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:center}
 .tp-kick{color:#5ee6cc;font-weight:700;font-size:.92rem;margin:0 0 10px}
 .tp-hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
@@ -219,79 +245,119 @@ CSS = """<style id="tp-css">
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 .nav-links.open{background:rgba(15,15,35,.98);border-bottom-color:rgba(255,255,255,.08)}
 .mobile-menu-btn span{background:#fff}
-@media (max-width:760px){.tp-hero{padding:96px 0 104px}.tp-walk{width:238px;height:83px;animation-duration:45s}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px}.tp-walk{width:238px;height:83px;animation-duration:45s}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
 
 
 # a tour group walking along the foot of the hero (12 Dec 2026, B208, owner: "some character of this page, maybe some
 # guide like people and the travellers, all in the background"): a guide with a raised flag in front, travellers
-# behind (rolling suitcase, backpack, camera, a child). Human silhouettes in one pale tone, as people look against a
-# dusk sky (owner: the first, round-headed figures "look like alien"); drawn here, no photos, no faces. They cross the
-# hero slowly; legs and arms swing (SVG animation, paused for prefers-reduced-motion).
-def _person(x, s=1.0, tone="#aab0e0", kind="", hair="short", delay=0.0):
-    k = s
-    def P(v): return v * k
-    g = 88
+# behind (rolling suitcase, backpack, camera, a child). Human figures with real proportions (owner: the first,
+# round-headed ones "look like alien"), then in colour with varied skin tones and no faces (owner: "add some colors").
+# They cross the hero in front of a band of our drawn places that changes every 9 s; at each change they stop and
+# react (a camera flash, the flag waves, a traveller points, the child hops), then walk on (owner: "the background of
+# the hero changes, and people react"). Legs and arms swing (SVG animation); all still for prefers-reduced-motion.
+SHOE = "#2b2733"
 
-    def swing(cls, deg, d):
-        a, b = (-deg, deg) if cls == "" else (deg, -deg)
+
+def _person(x, s, c, kind="", hair="short", delay=0.0):
+    """One walker, side view facing right, feet on y=88. c: skin, shirt, pants, hair (colours). No face."""
+    def P(v): return v * s
+    g = 88
+    hip = g - P(38); sh = g - P(62); hc = g - P(70)
+
+    def swing(rev, deg):
+        a, b = (deg, -deg) if rev else (-deg, deg)
         return ('<animateTransform attributeName="transform" type="rotate" values="%d;%d;%d" keyTimes="0;.5;1" '
                 'calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1s" begin="-%.2fs" repeatCount="indefinite"/>'
-                % (a, b, a, d))
-    hip = g - P(38); sh = g - P(62); hc = g - P(70)
-    leg = lambda cls: ('<g transform="translate(%.1f %.1f)"><g>%s'
-                       '<path d="M%.1f 0 L%.1f 0 L%.1f %.1f L%.1f %.1f Z" fill="%s"/>'
-                       '<path d="M%.1f %.1f q%.1f -%.1f %.1f 0 z" fill="%s"/></g></g>') % (
-        0, hip, swing(cls, 18, delay), -P(3.6), P(3.6), P(2.4), P(37), -P(2.4), P(37), tone,
-        -P(2.6), P(38), P(5), P(4), P(9), tone)
-    arm = lambda cls: ('<g transform="translate(0 %.1f)"><g>%s'
-                       '<line x1="0" y1="0" x2="0" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/></g></g>') % (
-        sh + P(2), swing("rev" if cls == "" else "", 16, delay), P(24), tone, P(4))
+                % (a, b, a, delay))
+
+    def leg(rev, shade):
+        return ('<g transform="translate(0 %.1f)"><g>%s<path d="M%.1f 0 L%.1f 0 L%.1f %.1f L%.1f %.1f Z" fill="%s"/>'
+                '<path d="M%.1f %.1f q%.1f -%.1f %.1f 0 z" fill="%s"/></g></g>'
+                % (hip, swing(rev, 18), -P(3.8), P(3.8), P(2.5), P(36), -P(2.5), P(36), shade,
+                   -P(2.8), P(38.2), P(5.2), P(4.6), P(9.4), SHOE))
+
+    def arm(rev, shade, cls=""):
+        return ('<g class="%s" transform="translate(0 %.1f)"><g>%s<line x1="0" y1="0" x2="0" y2="%.1f" stroke="%s" '
+                'stroke-width="%.1f" stroke-linecap="round"/><circle cx="0" cy="%.1f" r="%.1f" fill="%s"/></g></g>'
+                % (cls, sh + P(2), swing(rev, 16), P(20), shade, P(4.2), P(22.5), P(2.2), c["skin"]))
+    dark = lambda col: col  # same colour; depth comes from drawing order
     torso = ('<path d="M%.1f %.1f Q0 %.1f %.1f %.1f L%.1f %.1f Q0 %.1f %.1f %.1f Z" fill="%s"/>' %
-             (-P(7), sh + P(1), sh - P(2), P(7), sh + P(1), P(5.5), hip + P(2), hip + P(4), -P(5.5), hip + P(2), tone))
-    neck = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (-P(1.8), hc + P(4), P(3.6), P(5), tone)
-    head = '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (P(.5), hc, P(6), tone)
-    hairs = {"short": "",
-             "bun": '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (-P(5), hc - P(4), P(3.2), tone),
-             "pony": '<path d="M%.1f %.1f q-%.1f %.1f -%.1f %.1f q%.1f -%.1f %.1f -%.1f z" fill="%s"/>' % (-P(4), hc - P(2), P(6), P(3), P(5), P(10), P(4), P(2), P(6), P(9), tone),
-             "cap": '<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 l%.1f 0 l0 %.1f l-%.1f 0z" fill="%s"/>' % (-P(6), hc - P(1), P(6.3), P(6.3), P(12.6), P(4), P(1.6), P(16.6), tone)}
-    extra_back, extra_front = "", ""
-    back_arm, front_arm = arm("tp-ar2"), arm("")
+             (-P(7), sh + P(1), sh - P(2), P(7), sh + P(1), P(5.6), hip + P(3), hip + P(5), -P(5.6), hip + P(3), c["shirt"]))
+    neck = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (-P(1.8), hc + P(4), P(3.6), P(5), c["skin"])
+    hairback = '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (-P(.6), hc - P(.8), P(6.3), c["hair"])
+    face = '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (P(1.1), hc + P(.6), P(5.5), c["skin"])
+    extra = {"bun": '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (-P(5.2), hc - P(4.5), P(3.2), c["hair"]),
+             "pony": '<path d="M%.1f %.1f q-%.1f %.1f -%.1f %.1f q%.1f -%.1f %.1f -%.1f z" fill="%s"/>'
+                     % (-P(4), hc - P(2), P(6), P(3), P(5), P(10), P(4), P(2), P(6), P(9), c["hair"]),
+             "cap": '<path d="M%.1f %.1f a%.1f %.1f 0 0 1 %.1f 0 l%.1f 0 l0 %.1f l-%.1f 0z" fill="%s"/>'
+                    % (-P(6), hc - P(1), P(6.4), P(6.4), P(12.8), P(4.2), P(1.7), P(17), c.get("acc", "#c0392b"))}.get(hair, "")
+    back_arm, front_arm, behind, front = arm(True, c["shirt"]), arm(False, c["shirt"], "tp-af"), "", ""
+    top = sh + P(2)
     if kind == "guide":
-        top = sh + P(2)
-        front_arm = ('<line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-                     '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-                     '<path d="M%.1f %.1f l%.1f %.1f l-%.1f %.1f z" fill="#00C9A7"/>') % (
-            top, P(9), top - P(16), tone, P(4), P(10), top - P(8), P(10), top - P(46), tone, P(1.8), P(10), top - P(46), P(18), P(5.5), P(18), P(5.5))
-        hairs["hat"] = '<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s"/><path d="M%.1f %.1f q%.1f -%.1f %.1f 0 z" fill="%s"/>' % (P(.5), hc - P(3), P(10), P(2), tone, -P(5), hc - P(3), P(5.5), P(8), P(11), tone)
+        front_arm = ('<g class="tp-wave"><line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+                     '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>'
+                     '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#d8d9e6" stroke-width="%.1f" stroke-linecap="round"/>'
+                     '<path class="tp-flag" d="M%.1f %.1f l%.1f %.1f l-%.1f %.1f z" fill="#00C9A7"/></g>') % (
+            top, P(9), top - P(15), c["shirt"], P(4.2), P(9.5), top - P(16), P(2.3), c["skin"],
+            P(10), top - P(6), P(10), top - P(48), P(1.8), P(10), top - P(48), P(18), P(5.5), P(18), P(5.5))
+        extra = ('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#c9a35f"/><path d="M%.1f %.1f q%.1f -%.1f %.1f 0 z" fill="#c9a35f"/>'
+                 % (P(.5), hc - P(3.4), P(10), P(2), -P(5), hc - P(3.4), P(5.5), P(8), P(11)))
     if kind == "pack":
-        extra_back = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (-P(14), sh + P(2), P(8), P(20), P(3), tone)
+        behind = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (-P(15), sh + P(2), P(9), P(21), P(3), c.get("acc", "#e0a030"))
     if kind == "case":
         back_arm = ('<line x1="0" y1="%.1f" x2="-%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-                    '<line x1="-%.1f" y1="%.1f" x2="-%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f"/>'
+                    '<line x1="-%.1f" y1="%.1f" x2="-%.1f" y2="%.1f" stroke="#9aa0b8" stroke-width="%.1f"/>'
                     '<rect x="-%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>'
-                    '<circle cx="-%.1f" cy="%.1f" r="%.1f" fill="%s"/><circle cx="-%.1f" cy="%.1f" r="%.1f" fill="%s"/>') % (
-            sh + P(2), P(9), sh + P(20), tone, P(4), P(10), sh + P(21), P(16), g - P(26), tone, P(1.6),
-            P(30), g - P(27), P(17), P(24), P(3), tone, P(26), g - P(2), P(2), tone, P(17), g - P(2), P(2), tone)
+                    '<circle cx="-%.1f" cy="%.1f" r="%.1f" fill="#2b2733"/><circle cx="-%.1f" cy="%.1f" r="%.1f" fill="#2b2733"/>') % (
+            sh + P(2), P(9), sh + P(20), c["shirt"], P(4.2), P(10), sh + P(21), P(16), g - P(26), P(1.6),
+            P(30), g - P(27), P(17), P(24), P(3), c.get("acc", "#e94560"), P(26), g - P(2), P(2), P(17), g - P(2), P(2))
     if kind == "camera":
         front_arm = ('<line x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
-                     '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>') % (
-            sh + P(2), P(8), sh + P(14), tone, P(4), P(6), sh + P(10), P(8), P(6), P(1.5), tone)
-    h = hairs.get("hat" if kind == "guide" else hair, "")
-    return ('<g transform="translate(%d 0)"><g>%s%s%s%s%s%s%s%s%s</g></g>' %
-            (x, back_arm, extra_back, leg("tp-lg2"), leg(""), torso, neck, head, h, front_arm))
+                     '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#2b2733"/>'
+                     '<circle class="tp-flash" cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>') % (
+            sh + P(2), P(8), sh + P(14), c["shirt"], P(4.2), P(6), sh + P(10), P(8), P(6), P(1.5),
+            P(15), sh + P(13), P(9))
+    if kind == "point":
+        front_arm = front_arm.replace('class="tp-af"', 'class="tp-afp"')
+        front_arm += ('<line class="tp-pt" x1="0" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>'
+                      % (top, P(14), top - P(14), c["shirt"], P(4.2)))
+    body = (back_arm + behind + leg(True, c["pants"]) + leg(False, c["pants"]) + torso + neck + hairback + face + extra + front_arm)
+    cls = ' class="tp-hop"' if kind == "kid" else ""
+    return '<g transform="translate(%d 0)"><g%s>%s</g></g>' % (x, cls, body)
+
+
+GROUP = [  # x, scale, colours, kind, hair, delay
+    (300, 1.0, dict(skin="#c68d65", shirt="#00a98c", pants="#3d4a5c", hair="#2b2026"), "guide", "short", 0),
+    (250, .96, dict(skin="#f0c9a5", shirt="#e8b14a", pants="#3a4f7a", hair="#6b4226"), "camera", "pony", .25),
+    (205, .93, dict(skin="#8d5a3b", shirt="#e94560", pants="#2f3550", hair="#1d1719"), "point", "bun", .5),
+    (160, 1.0, dict(skin="#e0b48f", shirt="#4a78c2", pants="#5b5048", hair="#2b2026", acc="#e07a2c"), "pack", "cap", .15),
+    (110, .97, dict(skin="#a86e4a", shirt="#8e6bbf", pants="#2f3550", hair="#1d1719", acc="#f2c94c"), "case", "short", .4),
+    (62, .66, dict(skin="#f0c9a5", shirt="#f28c38", pants="#3a4f7a", hair="#a8642a"), "kid", "pony", .1),
+    (30, .98, dict(skin="#c68d65", shirt="#5fb07a", pants="#4a4038", hair="#2b2026"), "", "short", .35),
+]
+
+
+def group_svg():
+    return "".join(_person(x, sc, c, k, h, d) for x, sc, c, k, h, d in GROUP)
 
 
 def walkers():
-    t = "#aab0e0"
-    people = (_person(300, 1.0, t, "guide") + _person(250, .96, t, "camera", "pony", .25) +
-              _person(205, .93, t, "", "bun", .5) + _person(160, 1.0, t, "pack", "cap", .15) +
-              _person(110, .97, t, "case", "short", .4) + _person(62, .66, t, "", "pony", .1) +
-              _person(30, .98, t, "", "short", .35))
-    return ('<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 340 118" focusable="false">' + people + '</svg></div>'
-            '<script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)'
-            'document.querySelector(".tp-walk svg").pauseAnimations()}catch(e){}</script>')
+    band = [("/images/tours/pano-%s.svg?v=%s" % (k, IMG_V["pano-" + k]), label) for k, label in BAND]
+    return ('<div class="tp-band" aria-hidden="true"><div class="tp-scn on" style="background-image:url(%s)"></div>'
+            '<div class="tp-scn"></div><span class="tp-place">%s</span></div>'
+            '<div class="tp-walk" aria-hidden="true"><svg viewBox="0 -26 340 118" focusable="false">%s</svg></div>'
+            '<script>(function(){try{var h=document.currentScript.parentNode,w=h.querySelector(".tp-walk"),'
+            'v=w.querySelector("svg"),L=[].slice.call(h.querySelectorAll(".tp-scn")),c=h.querySelector(".tp-place"),'
+            'S=%s,i=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.pauseAnimations();return}'
+            'function go(){var a=L[0],b=L[1];b.style.backgroundImage="url("+S[i][0]+")";b.classList.add("on");'
+            'a.classList.remove("on");L.reverse();c.classList.add("out");setTimeout(function(){c.textContent=S[i][1];'
+            'c.classList.remove("out")},500);w.classList.add("stop");v.pauseAnimations();h.classList.add("react");'
+            'setTimeout(function(){h.classList.remove("react");w.classList.remove("stop");v.unpauseAnimations()},2400)}'
+            'setInterval(function(){if(document.hidden)return;i=(i+1)%%S.length;var m=new Image();m.onload=go;'
+            'm.src=S[i][0]},9000)}catch(e){}})();</script>'
+            % (band[0][0], esc(band[0][1]), group_svg(), json.dumps(band)))
 
 
 def die(msg):
