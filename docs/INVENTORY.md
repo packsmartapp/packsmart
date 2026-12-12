@@ -274,6 +274,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `home_map_geo.json` | data file read by the scripts above |
 | `home_map_geo.mjs` | data file read by the scripts above |
 | `home_map_places.json` | data file read by the scripts above |
+| `hotel_links.json` | data file read by the scripts above |
 | `inbound_eval.mjs` | data file read by the scripts above |
 | `meta_pixel.json` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
