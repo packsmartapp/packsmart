@@ -227,7 +227,7 @@ def _monkey(col="#7a5232"):
 
 # owner, 12 Dec 2026 (B215): dolphins and a fish leaping in the bay, cows grazing (and mooing) on the Florence hills,
 # monkeys hopping by the palms in Thailand and one climbing a palm, windows switching on and off in New York
-EXTRAS["greece"] += (_dolphin(610, 118, 9, 0, .5) + _dolphin(628, 119, 9, .35, .42) + _dolphin(880, 117, 11, 4, .45) +
+EXTRAS["greece"] += (_dolphin(748, 120, 9, 0, .75) + _dolphin(770, 121, 9, .35, .65) + _dolphin(846, 119, 11, 4, .7) +
                      _dolphin(760, 162, 6, 2, .45, "#c8d6e6"))
 EXTRAS["italy"] += (_cow(246, 109, moo=True) + _cow(270, 108, True, 2.2) + _cow(582, 109, False, 1.1) +
                     _cow(604, 108, True, 3.4, moo=True))
