@@ -333,22 +333,9 @@ def _sky_life(svg, key):
     return svg
 
 
-# a thin dusk skyline at the top of each region (owner, 12 Dec 2026, picked "skyline dividers"; B221), scenes the hero
-# band does not already show
-STRIPS = {"japan": "sakura-river", "europe": "paris-evening", "asia": "np-stupa", "americas": "mexico-pyramid",
-          "oceania": "nz-fiord"}
-
-
 def write_scenes():
     os.makedirs(IMG_DIR, exist_ok=True)
     n = 0
-    for key, kind in STRIPS.items():
-        svg = scene_svg(kind, "-100 10 1200 150")
-        IMG_V["strip-" + key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
-        f = os.path.join(IMG_DIR, "strip-%s.svg" % key)
-        if not os.path.exists(f) or open(f, encoding="utf-8").read() != svg:
-            open(f, "w", encoding="utf-8").write(svg)
-            n += 1
     for key, kind in SCENES.items():
         svg = scene_svg(kind)
         IMG_V[key] = hashlib.sha1(svg.encode("utf-8")).hexdigest()[:8]
@@ -534,9 +521,7 @@ CSS = """<style id="tp-css">
 .tp-box h2{font-size:1.2rem;margin:0 0 10px;letter-spacing:-.01em}
 .tp-box ul{margin:0;padding-left:20px;line-height:1.6;color:#333}
 .tp-box a{color:#00866f;font-weight:700}
-.tp-sec{padding:0 0 8px;scroll-margin-top:80px}
-.tp-strip{height:clamp(70px,12.5vw,190px);margin:28px 0 22px;background-size:cover;background-position:center bottom;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
-@media (max-width:760px){.tp-strip{margin:22px 0 16px}}
+.tp-sec{padding:36px 0 8px;scroll-margin-top:80px}
 .tp-sec h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 16px}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
@@ -915,12 +900,8 @@ def nice_date(iso):
 
 def build_body():
     jump = "".join('<li><a href="#%s">%s</a></li>' % (k, esc(n)) for k, n, _ in GROUPS)
-    for k, _, _ in GROUPS:
-        if k not in STRIPS:
-            die("no skyline strip for the region %s (STRIPS)" % k)
-    secs = "".join('<section class="tp-sec" id="%s"><div class="tp-strip" aria-hidden="true" style="background-image:url(/images/tours/'
-                   'strip-%s.svg?v=%s)"></div><div class="tp-wrap"><h2>%s</h2><div class="tp-grid">%s</div></div></section>'
-                   % (k, k, IMG_V["strip-" + k], esc(n), "".join(card(*c) for c in cards)) for k, n, cards in GROUPS)
+    secs = "".join('<section class="tp-sec" id="%s"><div class="tp-wrap"><h2>%s</h2><div class="tp-grid">%s</div></div></section>'
+                   % (k, esc(n), "".join(card(*c) for c in cards)) for k, n, cards in GROUPS)
     sk, st, sp, sg = SOLO
     solo = ('<section class="tp-solo"><div class="tp-wrap"><div class="tp-card" data-ps-placement="tourspage-%s">'
             '<div><h3>%s</h3><p>Small-group tours for solo travellers, so you have company on the road.</p></div>'
