@@ -7,7 +7,7 @@ at a landmark at dusk, the people close up with simple cartoon faces (owner, 12 
 more realistic"; nobody real), the phone arm reaching out of the picture. Keys: "selfie-pisa",
 "selfie-wall", "selfie-london".
 
-SKY is extra SVG for the tall hero picture (w187 TALL_VB, sky y -246..-50): five of the page background's small teal
+SKY is extra SVG for the tall hero picture (w187 TALL_VB, sky y -246..-50): three of the page background's small teal
 and pink planes, faint, with their dotted trails, on parallel lanes so they never cross, and a few fireworks that open now and then, kept to the top and right so
 they open at the sides of the sky, clear of the headline and the postcards. Used by w187 for the hero of /tours, /activities, /hotels and
 /flights.
@@ -263,7 +263,7 @@ PLANE_D = ('<path d="M-9 0 L6 -1.6 L9 0 L6 1.6 Z"/><path d="M-1 0 L-5 -7 L-2 -7 
 SLOPE = -0.04  # every lane climbs the same gentle slope, so no two paths ever meet (owner: two of them were "colliding")
 
 
-def _plane(y, col, dur, begin, rev=False, scale=1.2):
+def _plane(y, col, dur, begin, rev=False, scale=.9):
     """A small plane on its own lane y = y0 + SLOPE * (x - 550), y0 its height mid-sky: teal ones fly left to right, pink ones right to left; the lanes
     are parallel, so whichever way and however fast they go, they never cross."""
     trail = "".join('<circle cx="%.1f" cy="0" r="1.25" fill-opacity="%.2f"/>' % (-12 - k * 7, .5 - k * .06) for k in range(8))
@@ -291,10 +291,9 @@ def _burst(x, y, col, dur, begin, r=26):
 
 TEAL, PINK = "#2fe0c0", "#ff6f8c"
 SKY = ('<g class="ps-sky-life">' +
-       # five lanes about 35 units apart, faint and small (owner: "reduce a couple of planes and make it subtle");
-       # negative begins put a plane or two in the sky from the first second
-       _plane(-212, TEAL, 64, -10) + _plane(-176, PINK, 78, -40, rev=True) + _plane(-140, TEAL, 86, -60) +
-       _plane(-106, PINK, 72, -18, rev=True) + _plane(-72, TEAL, 95, -75) +
+       # three lanes far apart, faint and small (owner: "reduce a couple of planes and make it subtle", then "a little
+       # smaller, and 1-2 less in number"); negative begins put a plane in the sky from the first second
+       _plane(-200, TEAL, 78, -20) + _plane(-140, PINK, 92, -50, rev=True) + _plane(-84, TEAL, 105, -80) +
        # the headline covers the left of the sky and the postcards its right, so the fireworks open at the edges
        _burst(1020, -205, "#ffd98f", 8, .5) + _burst(-30, -190, "#f7a8c0", 10, 3) + _burst(1050, -120, "#9fe6d6", 11, 5.5) +
        _burst(-50, -105, "#c7b6ff", 12, 8) + _burst(985, -160, "#ffb37a", 13, 10.5, r=20) + '</g>')
