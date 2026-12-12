@@ -652,9 +652,6 @@ def lower(s):
     if not m:
         die("lower: booking section not found")
     old = m.group(0)
-    gyg = re.search(r'<a href="(https://www\.getyourguide\.com/[^"]+)"', old)
-    if not gyg:
-        die("lower: tours link not found")
     disc = re.search(r'<p[^>]*>PackSmart may earn a commission.*?</p>', old, re.S)
     if not disc:
         die("lower: disclosure line not found")
@@ -663,13 +660,15 @@ def lower(s):
             '<p class="hp-lead">Search on PackSmart, then book with the provider you choose.</p><div class="hp-bk">'
             '<a href="/flights" class="hp-bc">%s<b>Flights</b><span>Search fares for your dates.</span><i>Search flights &rarr;</i></a>'
             '<a href="/flights#hotels" class="hp-bc">%s<b>Hotels</b><span>Hotels, hostels and apartments for your dates.</span><i>Search hotels &rarr;</i></a>'
-            '<a href="%s" target="_blank" rel="nofollow noopener sponsored" class="hp-bc">%s<b>Tours and activities</b>'
-            '<span>Tours, day trips and tickets.</span><i>Explore activities &rarr; <small>(partner link)</small></i></a>'
+            # tours, day trips and tickets: our own page, /activities (w189, B226, owner 12 Dec 2026), instead of the
+            # partner's bare homepage
+            '<a href="/activities?src=home_book" class="hp-bc">%s<b>Tours and activities</b>'
+            '<span>Tours, day trips and tickets.</span><i>Explore activities &rarr;</i></a>'
             # guided multi-day tour packages: our own page, /tours (w187, B202, owner 12 Dec 2026)
             '<a href="/tours?src=home_book" class="hp-bc">%s<b>Tour packages</b>'
             '<span>Guided multi-day tours you book as one trip.</span><i>Compare packages &rarr;</i></a>'
             '</div><p class="hp-disc">%s</p></div></section>'
-            % (ic("plane"), ic("house"), gyg.group(1), ic("ticket"), ic("bus"),
+            % (ic("plane"), ic("house"), ic("ticket"), ic("bus"),
                re.sub(r"^<p[^>]*>|</p>$", "", disc.group(0)).replace(' style="color:var(--action);text-decoration:underline;"', "")))
     s = s[:m.start()] + book + s[m.end():]
     # 4. How it works and What you get now live in the trip plan's list
@@ -798,6 +797,20 @@ FONTS_OLD = "family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,
 FONTS_NEW = "family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
 
 
+
+def book_activities(s):
+    """B226: the Book section's Tours and activities card goes to /activities, our own page,
+    instead of a partner homepage. Runs on every build, since lower() runs once."""
+    if 'href="/activities?src=home_book"' in s:
+        return s
+    pat = (r'<a href="https://www\.getyourguide\.com/\?partner_id=D7IXONS&cmp=ps-home" [^>]*class="hp-bc">'
+           r'(<span class="hp-ic".*?</span>)<b>Tours and activities</b>.*?</a>')
+    if len(re.findall(pat, s, re.S)) != 1:
+        die("book: Tours and activities card not found once")
+    return re.sub(pat, lambda m: '<a href="/activities?src=home_book" class="hp-bc">' + m.group(1)
+                  + '<b>Tours and activities</b><span>Tours, day trips and tickets.</span>'
+                  '<i>Explore activities &rarr;</i></a>', s, count=1, flags=re.S)
+
 def main():
     s = open(INDEX).read()
     block = build()
@@ -822,6 +835,7 @@ def main():
             die("font links not found")
         s = s.replace(FONTS_OLD, FONTS_NEW)
     s = lower(s)
+    s = book_activities(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")
