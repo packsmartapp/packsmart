@@ -23,6 +23,7 @@ Idempotent: the output depends only on about.html, w179's script and the lists b
 """
 import ast
 import hashlib
+import math
 import json
 import html
 import os
@@ -117,8 +118,10 @@ def _rowboat(shirt, skin, hat=None, cargo=False):
                      for x, col in ((3, "#f2c94c"), (6, "#e94560"), (9, "#7cc36a"), (4.6, "#f28c38")))
     g += '<g transform="translate(-4 -1.5)">%s</g>' % _tiny(shirt, skin, hat, legs=False)
     g += ('<g>%s<line x1="-4" y1="-5.5" x2="-12" y2="2.5" stroke="#d9b77a" stroke-width="1.1" stroke-linecap="round"/>'
-          '<line x1="-4" y1="-6.6" x2="-6.6" y2="-3" stroke="%s" stroke-width="1.3" stroke-linecap="round"/>'
-          '<circle cx="-6.8" cy="-2.7" r=".85" fill="%s"/></g>' % (_swing(-4, -5.5, -18, 22, 1.8), shirt, skin))
+          '<path d="M-3.4 -6.8 L-7.2 -6 M-4.4 -6.4 L-6.2 -4.6" stroke="%s" stroke-width="1.3" stroke-linecap="round" fill="none"/>'
+          '<path d="M-7.2 -6 L-7.6 -1.9 M-6.2 -4.6 L-6.4 -3.1" stroke="%s" stroke-width="1" stroke-linecap="round" fill="none"/>'
+          '<circle cx="-7.6" cy="-1.9" r="1" fill="%s"/><circle cx="-6.4" cy="-3.1" r=".9" fill="%s"/></g>'
+          % (_swing(-4, -5.5, -18, 22, 1.8), shirt, skin, skin, skin))
     return '<g transform="scale(1.6)">%s</g>' % g
 
 
@@ -205,12 +208,13 @@ def _cow(x, y, flip=False, begin=0, moo=False):
          'keyTimes="0;.15;.55;.7;1" dur="7s" begin="%ss" repeatCount="indefinite"/><rect x="4" y="-8.4" width="3.8" height="3" rx="1.1" '
          'fill="#f3efe6"/><circle cx="7.4" cy="-6.2" r=".9" fill="#e7b1a8"/><path d="M4.4 -8.4 l-.6 -1.2 M6 -8.4 l.4 -1.2" '
          'stroke="#e8d8b0" stroke-width=".6"/></g>' % begin)
-    if moo:
-        c += ('<text x="2" y="-12" font-family="sans-serif" font-size="5.5" font-weight="700" fill="#ffffff" opacity="0">moo'
+    t = ""
+    if moo:  # outside the flip, so the word never reads backwards
+        t = ('<text x="0" y="-10" text-anchor="middle" font-family="sans-serif" font-size="5" font-weight="700" fill="#ffffff" opacity="0">moo'
               '<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.72;.76;.9;1" dur="9s" begin="%ss" '
-              'repeatCount="indefinite"/><animate attributeName="y" values="-12;-12;-12;-15;-16" keyTimes="0;.72;.76;.9;1" '
+              'repeatCount="indefinite"/><animate attributeName="y" values="-10;-10;-10;-13;-14" keyTimes="0;.72;.76;.9;1" '
               'dur="9s" begin="%ss" repeatCount="indefinite"/></text>' % (begin, begin))
-    return '<g transform="translate(%s %s) scale(%s1.25 1.25)">%s</g>' % (x, y, "-" if flip else "", c)
+    return '<g transform="translate(%s %s)"><g transform="scale(%s.8 .8)">%s</g>%s</g>' % (x, y, "-" if flip else "", c, t)
 
 
 def _monkey(col="#7a5232"):
@@ -223,10 +227,10 @@ def _monkey(col="#7a5232"):
 
 # owner, 12 Dec 2026 (B215): dolphins and a fish leaping in the bay, cows grazing (and mooing) on the Florence hills,
 # monkeys hopping by the palms in Thailand and one climbing a palm, windows switching on and off in New York
-EXTRAS["greece"] += (_dolphin(640, 152, 9, 0) + _dolphin(668, 156, 9, .35, .85) + _dolphin(860, 150, 11, 4) +
+EXTRAS["greece"] += (_dolphin(610, 118, 9, 0, .5) + _dolphin(628, 119, 9, .35, .42) + _dolphin(880, 117, 11, 4, .45) +
                      _dolphin(760, 162, 6, 2, .45, "#c8d6e6"))
-EXTRAS["italy"] += (_cow(262, 112, moo=True) + _cow(290, 111, True, 2.2) + _cow(640, 111, False, 1.1) +
-                    _cow(668, 112, True, 3.4, moo=True))
+EXTRAS["italy"] += (_cow(246, 109, moo=True) + _cow(270, 108, True, 2.2) + _cow(582, 109, False, 1.1) +
+                    _cow(604, 108, True, 3.4, moo=True) + _cow(706, 109, False, 5))
 EXTRAS["thailand"] += (
     '<g transform="translate(186 151) scale(1.4)"><g>%s<animateMotion path="M0 0 q5 -9 10 0 q5 -9 10 0 q5 -9 10 0 '
     'q5 -9 10 0 l0 0 q-5 -9 -10 0 q-5 -9 -10 0 q-5 -9 -10 0 q-5 -9 -10 0" dur="9s" repeatCount="indefinite"/></g></g>'
@@ -235,7 +239,36 @@ EXTRAS["thailand"] += (
     'q-4 -7 -8 0" dur="6s" begin="1.5s" repeatCount="indefinite"/></g></g>' % _monkey("#8a6040") +
     '<g transform="translate(371 155) scale(1.3)"><g>%s<animateMotion path="M0 0 L3 -30 L3 -30 L0 0" '
     'keyTimes="0;.45;.6;1" keyPoints="0;.45;.55;1" calcMode="linear" dur="12s" repeatCount="indefinite"/></g></g>'
-    % _monkey("#6b4a2e"))
+    % _monkey("#6b4a2e") +
+    '<g transform="translate(563 155) scale(1.3)"><g>%s<animateMotion path="M0 0 L2 -32 L2 -32 L0 0" '
+    'keyTimes="0;.45;.6;1" keyPoints="0;.45;.55;1" calcMode="linear" dur="14s" begin="3s" repeatCount="indefinite"/></g></g>'
+    % _monkey("#7a5232") +
+    '<g transform="translate(530 155) scale(1.2)"><g>%s<animateMotion path="M0 0 q4 -7 8 0 q4 -7 8 0 l0 0 '
+    'q-4 -7 -8 0 q-4 -7 -8 0" dur="8s" begin=".8s" repeatCount="indefinite"/></g></g>' % _monkey("#8a6040"))
+
+
+def _firework(x, y, col, dur, begin):
+    """A rocket trail going up, then a burst that opens and fades; once every dur seconds."""
+    rays = "".join('<line x1="0" y1="0" x2="%.1f" y2="%.1f"/>' % (14 * math.cos(a / 12 * 2 * math.pi), 14 * math.sin(a / 12 * 2 * math.pi))
+                   for a in range(12))
+    k = "0;.3;.32;.5;1"
+    return ('<g opacity="0"><animate attributeName="opacity" values="0;.8;0;0;0" keyTimes="%s" dur="%ss" begin="%ss" '
+            'repeatCount="indefinite"/><line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" stroke-dasharray="3 3"/></g>'
+            '<g transform="translate(%s %s)" opacity="0"><animate attributeName="opacity" values="0;0;1;.9;0" keyTimes="%s" '
+            'dur="%ss" begin="%ss" repeatCount="indefinite"/><g stroke="%s" stroke-width="1.2" stroke-linecap="round" '
+            'stroke-dasharray="2 2.4">%s<animateTransform attributeName="transform" type="scale" values=".1;.1;.3;1;1.15" '
+            'keyTimes="%s" dur="%ss" begin="%ss" repeatCount="indefinite"/></g></g>'
+            % (k, dur, begin, x, y + 60, x, y + 8, col, x, y, k, dur, begin, col, rays, k, dur, begin))
+
+
+# Sydney: a bridge-climb group walking over the arch, now and then fireworks over the harbour
+EXTRAS["australia"] += "".join(
+    '<g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.94;1" dur="44s" begin="%ss" '
+    'repeatCount="indefinite"/><g><g transform="scale(.9)">%s</g><animateMotion path="M-520 112 Q-130 -26 260 112" '
+    'keyPoints=".53;.86" keyTimes="0;1" calcMode="linear" dur="44s" begin="%ss" repeatCount="indefinite"/></g></g>'
+    % (b, _tiny("#9fb0d6", sk, legs=True), b) for b, sk in ((0, "#e0b48f"), (1.4, "#c68d65"), (2.8, "#f0c9a5"),
+                                                             (4.2, "#8d5a3b"), (5.6, "#e0b48f"))) + (
+    _firework(330, -6, "#ffd98f", 11, 2) + _firework(150, 4, "#f7a8c0", 13, 6) + _firework(720, -14, "#9fe6d6", 17, 9.5))
 EXTRAS["usa"] += "".join(
     '<rect x="%s" y="%s" width="3.4" height="3.4" fill="#f6d98a" opacity="0"><animate attributeName="opacity" '
     'values="0;0;.95;.95;0" keyTimes="0;%s;%s;%s;1" dur="%ss" begin="%ss" repeatCount="indefinite"/></rect>'
@@ -268,7 +301,16 @@ def write_scenes():
             still = still[:v0] + still[still.index("</g>", still.index('fill="#fff4c8"', v0)) + 4:]
         if key not in EXTRAS:
             die("no locals at work for the band place %s (EXTRAS)" % key)
-        svg = still[:still.rindex("</svg>")] + EXTRAS[key] + "</svg>\n"
+        if key == "australia":  # the harbour ferry sails across to the Opera House and back (still picture unchanged)
+            f0 = still.find('<path d="M820 176 H900')
+            f1 = still.find('<rect x="874" y="169"', f0)
+            if f0 < 0 or f1 < 0:
+                die("pano-australia: the ferry was not found")
+            f1 = still.index("/>", f1) + 2
+            still_anim = still[:f0] + '<g>%s%s</g>' % (_drift(((0, 0), (-470, 0), (-470, 0), (0, 0)), 100), still[f0:f1]) + still[f1:]
+        else:
+            still_anim = still
+        svg = still_anim[:still_anim.rindex("</svg>")] + EXTRAS[key] + "</svg>\n"
         IMG_V["pano-still-" + key] = hashlib.sha1(still.encode("utf-8")).hexdigest()[:8]
         f = os.path.join(IMG_DIR, "pano-still-%s.svg" % key)
         if key != BAND[0][0]:  # only the first place is shown with reduced motion
