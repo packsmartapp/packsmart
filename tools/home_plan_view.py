@@ -441,18 +441,30 @@ function inl(t){
     return '<a href="'+u+'" target="_blank" rel="nofollow noopener sponsored">'+a+'</a> <small class="pv-pl">(partner link)</small>';});
 }
 var BOX=/^(☐|☑|✅|\[[ xX]?\])\s*/;
+/* tabs come only from the plan's main headings: the shallowest heading level (1 to 3) used at least twice;
+   deeper headings stay inside their tab; then parts of one kind merge into one tab and every "Day N" part goes
+   into Day by day (owner, 12 Dec 2026: a 22-day plan had six Customs tabs and its days at the end of the row) */
 function parse(md){
-  var secs=[],cur=null,intro=[];
-  String(md||'').replace(/\r/g,'').split('\n').forEach(function(raw){
+  var secs=[],cur=null,intro=[],L=String(md||'').replace(/\r/g,'').split('\n'),cnt={},top=0;
+  L.forEach(function(r){var h=r.trim().match(/^(#{1,3})\s+\S/);if(h)cnt[h[1].length]=(cnt[h[1].length]||0)+1;});
+  [1,2,3].some(function(v){if(cnt[v]>=2){top=v;return true;}});
+  if(!top)[1,2,3].some(function(v){if(cnt[v]){top=v;return true;}});
+  L.forEach(function(raw){
     var line=raw.trim();if(!line||/^([-*_])\1{2,}$/.test(line))return;
     var ind=raw.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length,h=line.match(/^(#{1,6})\s+(.*)$/),row;
-    if(h&&h[1].length<=3){cur={title:clean(h[2].replace(/\*\*/g,'').trim()),rows:[]};secs.push(cur);return;}
+    if(h&&h[1].length===top){cur={title:clean(h[2].replace(/\*\*/g,'').trim()),rows:[]};secs.push(cur);return;}
+    if(h&&h[1].length<top&&!cur)return;
     if(h)row={h:1,x:clean(h[2].replace(/\*\*/g,'').replace(/:\s*$/,''))};
     else if(/^\*\*[^*]+\*\*:?$/.test(line))row={h:1,x:clean(line.replace(/\*\*/g,'').replace(/:\s*$/,''))};
     else{var m=line.match(/^(?:[-*+•]|\d+[.)])\s+(.*)$/),x=m?m[1]:line,box=BOX.test(x);row={li:!!(m||box),x:x.replace(BOX,''),ind:ind};}
     (cur?cur.rows:intro).push(row);
   });
-  return {intro:intro,secs:secs};
+  var out=[],by={};
+  secs.forEach(function(x){var k=kindOf(x.title)[0],to=null;
+    if(k!=='days'&&DAY.test(x.title.replace(/\*\*/g,''))){to=by.days;if(!to){to={title:'Day-by-day itinerary',rows:[]};by.days=to;out.push(to);}}
+    else if(k!=='other'&&by[k])to=by[k];
+    if(to){to.rows.push({h:1,x:x.title});to.rows=to.rows.concat(x.rows);}else{out.push(x);by[k]=by[k]||x;}});
+  return {intro:intro,secs:out};
 }
 function tree(rows){
   var out=[],st=null;
