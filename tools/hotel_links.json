@@ -18,5 +18,29 @@
  "singapore": {
   "url": "https://www.trip.com/t/SJpgsxzm6U2",
   "tag": "(older link, also on the Singapore guide)"
+ },
+ "tokyo": {
+  "url": "https://www.trip.com/t/e4IyfbKsLX2",
+  "tag": "budget-hotels-tokyo (shared with the budget calculator)"
+ },
+ "kyoto": {
+  "url": "https://www.trip.com/t/4JsycAMsLX2",
+  "tag": "budget-hotels-kyoto (shared with the budget calculator)"
+ },
+ "osaka": {
+  "url": "https://www.trip.com/t/1OsGXPLsLX2",
+  "tag": "budget-hotels-osaka (shared with the budget calculator)"
+ },
+ "sapporo": {
+  "url": "https://www.trip.com/t/Fs5qalMsLX2",
+  "tag": "budget-hotels-sapporo (shared with the budget calculator)"
+ },
+ "hiroshima": {
+  "url": "https://www.trip.com/t/fTed7Og2OX2",
+  "tag": "budget-hotels-hiroshima (shared with the budget calculator)"
+ },
+ "fukuoka": {
+  "url": "https://www.trip.com/t/3hasj7GSNX2",
+  "tag": "(shared with the budget calculator)"
  }
 }
