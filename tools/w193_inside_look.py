@@ -60,8 +60,9 @@ def build_css():
         die("w187 CSS: the flying plane lines were not all found")
     fly = fly.replace(".tp>.tp-fly", ".ps-fly")
     # the red plane and its trail orange here (owner, 13 Dec 2026: "change the pink planes to orangish")
-    assert fly.count("%23E94560") == 2, "w187 CSS: the red plane colour was not found twice"
-    fly = fly.replace("%23E94560", "%23F2902F")
+    fly = fly.replace("%23E94560", "%23F2902F")  # orange in w187 itself since B264; kept in case it changes back
+    if fly.count("%23F2902F") != 2:
+        die("w187 CSS: the orange plane colour was not found twice")
     fly = ".ps-fly{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}\n" + fly
     fly += "\n" + white_planes.css(".ps-fly>i")
     return """<style id="ps-inside-css">
