@@ -50,10 +50,10 @@ def white_plane():
     plane also? in the background, floating around like the pink and green one?"); its own path, slower than the others"""
     import math
     from urllib.parse import quote
-    W, H = 1100, 917  # the teal plane's own angle, -39.8 degrees
+    W, H = 600, 500  # the teal plane's tile, so as many white planes as teal ones, at its angle (-39.8 degrees)
     ang = math.degrees(math.atan2(-H, W))
     dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    x0, y0 = 550, 458
+    x0, y0 = 90, 420  # away from the teal plane at (330, 140)
     plane = ("<path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/><path d='M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z'/>"
              "<path d='M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z'/>")
     # the same plane and trail as the teal and red ones (w187): 1.15 scale, seven fading dots; white, with the same
@@ -69,7 +69,7 @@ def white_plane():
     url = "data:image/svg+xml," + quote(svg, safe="/:=' ,.-()")
     return (".ps-fly>i{position:fixed;left:-%dpx;top:0;width:calc(100vw + %dpx);height:calc(100vh + %dpx);pointer-events:none;"
             "will-change:transform;background:url(\"%s\") 0 120px/%dpx %dpx;"
-            "animation:psFlyW 110s linear infinite}\n@keyframes psFlyW{to{transform:translate(%dpx,-%dpx)}}\n"
+            "animation:psFlyW 85s linear infinite}\n@keyframes psFlyW{to{transform:translate(%dpx,-%dpx)}}\n"
             "@media (prefers-reduced-motion:reduce){.ps-fly>i{animation:none}}"
             % (W, W, H, url, W, H, W, H))
 
