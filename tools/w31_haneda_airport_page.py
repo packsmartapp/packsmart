@@ -141,7 +141,7 @@ def esc(s):
 FAQ = [
     ("Is Haneda Airport in Tokyo?",
      "Yes. Haneda is in Ota Ward, in the south of Tokyo, much closer to the centre than Narita. Haneda's own website gives about 15 minutes by train to Shinagawa, "
-     "20 to Hamamatsucho, 30 to Yokohama and 40 to Asakusa."),
+     "20 to Hamamatsucho, 30 to Yokohama and 40 to Asakusa (checked 25 November 2026)."),
     ("Which terminal will my flight use?",
      "Most international flights use Terminal 3. Terminal 2 also has an international area that some airlines use. Terminals 1 and 2 are mainly for domestic flights "
      "(Terminal 1 mainly Japan Airlines, Terminal 2 mainly ANA). Check your ticket or airline app, because airlines can change terminals."),
@@ -154,8 +154,10 @@ FAQ = [
      "It is not required, because you can still use paper forms. But registering on the free Visit Japan Web site before you fly lets you show QR codes "
      "for immigration and customs, which can speed up your arrival."),
     ("How do I get from Haneda to central Tokyo?",
-     "By Keikyu Line train (to Shinagawa, Yokohama and Asakusa), by Tokyo Monorail (to Hamamatsucho, then JR), by Airport Limousine bus, by taxi, "
-     "or by a pre-booked private transfer. Fares and times change, so check the operator before you go."),
+     "The Keikyu Line runs to Shinagawa in about 15 minutes for 330 yen (Keikyu, checked 24 November 2026), and on to Yokohama and Asakusa. "
+     "The Tokyo Monorail runs to Hamamatsucho in about 20 minutes, for JR trains on to Tokyo Station. The Airport Limousine Bus goes to Tokyo Station "
+     "for 1,200 yen and to Shinjuku for 1,400 yen, about 35 minutes without traffic (checked 24 November 2026). Taxis and pre-booked transfers go "
+     "door to door. Fares change, so check the operator before you go."),
     ("Is there a prayer room at Haneda Airport?",
      "Yes, in Terminals 2 and 3. Haneda's service page lists two rooms on the 3rd floor of Terminal 3 (before security), and in Terminal 2's international area "
      "two on the 3rd floor (before security) and two on the 2nd floor (after security). There is none in Terminal 1. Opening hours are not listed, so ask at an information counter."),

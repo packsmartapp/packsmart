@@ -224,12 +224,13 @@ FAQ = [
      "Osaka. With 14 days you can add Hiroshima and Miyajima, or Kanazawa, Shirakawa-go and Takayama in the mountains. These are our "
      "own suggestions, built from the official travel times."),
     ("Is the Japan Rail Pass worth it for 10 days?",
-     "Not for the 10-day routes on this page. The single Shinkansen tickets from Tokyo to Kyoto, and back from Osaka or on to Kansai "
-     "Airport, add up to less than the 7-day pass, even before the local trains. The section on the JR Pass shows the sum with the "
-     "official prices and the dates we checked them."),
+     "Not for the 10-day routes on this page. The 7-day pass costs 50,000 yen bought online (JAPAN RAIL PASS official site, checked 4 December 2026). "
+     "The Shinkansen from Tokyo to Kyoto is 13,970 yen and the airport train from Osaka to Kansai Airport 1,900 yen, so 15,870 yen plus local trains; "
+     "going back to Tokyo instead comes to 28,490 yen (Smart EX fares, one adult, reserved Nozomi seat, checked 3 December 2026)."),
     ("Is the Japan Rail Pass worth it for 2 weeks?",
-     "Not for our Hiroshima route: the three Shinkansen rides cost less than the 7-day pass, and they fall nine days apart, so you would "
-     "need the 14-day pass. A pass pays off when you pack several long rides into 7 days, such as Tokyo to Hiroshima, Fukuoka and back. "
+     "Not for our Hiroshima route: its three Shinkansen rides cost 44,280 yen (Smart EX fares, checked 3 December 2026), and they fall nine days apart, "
+     "so you would need the 14-day pass at 80,000 yen. A pass pays off when you pack several long rides into 7 days: Tokyo to Hiroshima, Hakata "
+     "(Fukuoka) and back comes to 52,600 yen, more than the 7-day pass at 50,000 yen. "
      "For the Kanazawa and Takayama route we could not confirm every fare, so check them on the operators' sites."),
     ("Does the Japan Rail Pass cover the Nozomi?",
      "Not on its own. The JAPAN RAIL PASS site says the Nozomi and Mizuho are not covered, but a pass holder can buy a special ticket "

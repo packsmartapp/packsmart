@@ -145,7 +145,8 @@ def esc(s):
 
 FAQ = [
     ("Is Narita Airport in Tokyo?",
-     "No. Narita is in Chiba Prefecture, east of Tokyo. Plan on about an hour or more to reach central Tokyo."),
+     "No. Narita is in Chiba Prefecture, east of Tokyo. The fastest train, the Keisei Skyliner, takes 40 to 45 minutes to Nippori and Ueno; "
+     "most other ways take an hour or more to central Tokyo."),
     ("Which terminal will my flight use?",
      "It depends on your airline, so check your ticket or airline app. As a general guide, Terminal 1 North Wing is used by SkyTeam airlines, "
      "Terminal 1 South Wing by Star Alliance airlines, Terminal 2 by oneworld airlines and others, and Terminal 3 by low-cost airlines."),
@@ -155,8 +156,11 @@ FAQ = [
      "It is not required, because you can still use paper forms. But registering on the free Visit Japan Web site before you fly lets you show QR codes "
      "for immigration and customs, which can speed up your arrival."),
     ("How do I get from Narita to central Tokyo?",
-     "By train (Keisei Skyliner, JR Narita Express or the cheaper Keisei Access Express), by bus (the budget TYO-NRT bus or the Airport Limousine Bus), "
-     "by taxi, or by a pre-booked private transfer. Trains are usually the quickest. Fares and times change, so check the operator before you go."),
+     "The fastest is the Keisei Skyliner to Nippori and Ueno: 40 to 45 minutes, about 2,580 yen one way for an adult (Keisei, checked 24 November 2026). "
+     "The JR Narita Express runs direct to Tokyo Station in about an hour and on to Shinagawa, Shibuya and Shinjuku; JR East sells visitors a round-trip "
+     "ticket for 5,200 yen. The cheapest are the Keisei Access Express to Asakusa (about 50 minutes, 1,290 yen) and the TYO-NRT bus to Tokyo Station "
+     "(about 1,500 yen, 65 minutes at the fastest; TYO-NRT, checked 5 December 2026). Taxis and pre-booked transfers go door to door. "
+     "Fares change, so check the operator before you go."),
     ("Is there a prayer room at Narita Airport?",
      "Yes, in every terminal. Narita's facility list shows one on the 3rd floor of Terminal 1, on the 1st and 3rd floors of the Terminal 2 main building, "
      "and on the 2nd floor of the Terminal 3 main building. If you cannot find it, ask at an information counter."),
