@@ -54,17 +54,17 @@ def white_plane():
     ang = math.degrees(math.atan2(-H, W))
     dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     x0, y0 = 550, 260
-    dots = "".join("<circle cx='%.1f' cy='%.1f' r='1.5' fill-opacity='%.2f'/>" % (x0 - dx * (16 + 9 * k), y0 - dy * (16 + 9 * k), .75 - k * .09)
+    dots = "".join("<circle cx='%.1f' cy='%.1f' r='1.8' fill-opacity='%.2f'/>" % (x0 - dx * (16 + 9 * k), y0 - dy * (16 + 9 * k), .75 - k * .09)
                    for k in range(8))
     svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 %d %d'>"
-           "<g fill='#fff' stroke='#0f0f23' stroke-opacity='.28' stroke-width='.6'>%s</g>"
-           "<g transform='translate(%d %d) rotate(%.1f) scale(1.45)' fill='#fff' stroke='#0f0f23' stroke-opacity='.4' "
-           "stroke-width='.7' stroke-linejoin='round'><path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/>"
+           "<g fill='#fff' stroke='#0f0f23' stroke-opacity='.35' stroke-width='.6'>%s</g>"
+           "<g transform='translate(%d %d) rotate(%.1f) scale(1.9)' fill='#fff' stroke='#0f0f23' stroke-opacity='.55' "
+           "stroke-width='.75' stroke-linejoin='round'><path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/>"
            "<path d='M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z'/><path d='M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z'/></g></svg>"
            % (W, H, W, H, dots, x0, y0, ang))
     url = "data:image/svg+xml," + quote(svg, safe="/:=' ,.-()")
     return (".ps-fly>i{position:fixed;left:-%dpx;top:0;width:calc(100vw + %dpx);height:calc(100vh + %dpx);pointer-events:none;"
-            "will-change:transform;background:url(\"%s\") 0 120px/%dpx %dpx;filter:drop-shadow(0 2px 2px rgba(15,15,35,.12));"
+            "will-change:transform;background:url(\"%s\") 0 120px/%dpx %dpx;"
             "animation:psFlyW 110s linear infinite}\n@keyframes psFlyW{to{transform:translate(%dpx,-%dpx)}}\n"
             "@media (prefers-reduced-motion:reduce){.ps-fly>i{animation:none}}"
             % (W, W, H, url, W, H, W, H))
