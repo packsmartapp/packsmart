@@ -53,19 +53,20 @@ def white_plane():
     W, H = 600, 500  # the teal plane's tile, so as many white planes as teal ones, at its angle (-39.8 degrees)
     ang = math.degrees(math.atan2(-H, W))
     dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    x0, y0 = 90, 420  # away from the teal plane at (330, 140)
+    spots = ((90, 420), (450, 300), (240, 170))  # three a tile, spread out (owner: "some more white please..")
     plane = ("<path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/><path d='M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z'/>"
              "<path d='M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z'/>")
     # the same plane and trail as the teal and red ones (w187): 1.15 scale, seven fading dots; white, with the same
-    # shape again in grey a hair below it as a shadow, no outline, so the shape stays crisp, so it shows on the paper (owner: "similar shape of green and pink")
-    dots = "".join("<circle cx='%.1f' cy='%.1f' r='1.3' fill-opacity='%.2f'/>" % (x0 - dx * (13 + 9 * k), y0 - dy * (13 + 9 * k), .7 - k * .08)
-                   for k in range(7))
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 %d %d'>"
-           "<g fill='#a9a294'>%s</g>"
-           "<g transform='translate(%d %d) rotate(%.1f) scale(1.15)'>"
-           "<g fill='#0f0f23' fill-opacity='.28' transform='translate(.35 .55)'>%s</g>"
-           "<g fill='#fff'>%s</g></g></svg>"
-           % (W, H, W, H, dots, x0, y0, ang, plane, plane))
+    # shape again in grey a hair below it as a shadow, no outline, so the shape stays crisp and shows on the paper
+    # (owner: "similar shape of green and pink")
+    body = ""
+    for x0, y0 in spots:
+        body += "<g fill='#a9a294'>%s</g>" % "".join(
+            "<circle cx='%.1f' cy='%.1f' r='1.3' fill-opacity='%.2f'/>" % (x0 - dx * (13 + 9 * k), y0 - dy * (13 + 9 * k), .7 - k * .08)
+            for k in range(7))
+        body += ("<g transform='translate(%d %d) rotate(%.1f) scale(1.15)'><g fill='#0f0f23' fill-opacity='.28' "
+                 "transform='translate(.35 .55)'>%s</g><g fill='#fff'>%s</g></g>" % (x0, y0, ang, plane, plane))
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 %d %d'>%s</svg>" % (W, H, W, H, body))
     url = "data:image/svg+xml," + quote(svg, safe="/:=' ,.-()")
     return (".ps-fly>i{position:fixed;left:-%dpx;top:0;width:calc(100vw + %dpx);height:calc(100vh + %dpx);pointer-events:none;"
             "will-change:transform;background:url(\"%s\") 0 120px/%dpx %dpx;"
