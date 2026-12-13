@@ -1657,8 +1657,24 @@ FAQ = [
     ("What does &ldquo;not priced yet&rdquo; mean?",
      "We have not found an official price for that item yet. The line says how to find it, so the total never contains a made-up number."),
 ]
+# Quotable answers first (B281, 13 Dec 2026): the cost of a week from the worked examples, then the two official prices
+# readers ask about most, each in one sentence with its source and date, so search and AI tools can quote them whole.
+if not EX_STALE:
+    _t = {t["key"]: t for t in EX["trips"]}
+    _s, _c, _f = _t["solo7"]["by"]["budget"], _t["two7"]["by"]["mid"], _t["fam7"]["by"]["mid"]
+    FAQ.insert(0, ("How much does a week in Japan cost?",
+        "For two people on a mid-range week (7 nights in Tokyo, Kyoto and Osaka) about %s&ndash;%s yen on the ground, before flights, worked out with this calculator on %s. "
+        "One person on a budget: about %s&ndash;%s yen; two adults and two children (6 to 11), mid-range: about %s&ndash;%s yen. That covers hotels, three meals a day, the airport trains, city transport, "
+        "the Shinkansen between the cities and the departure tax; flights, sights and shopping are extra." % (
+            _jp(_c["lo"]), _jp(_c["hi"]), EX["computed"], _jp(_s["lo"]), _jp(_s["hi"]), _jp(_f["lo"]), _jp(_f["hi"]))))
+_jr, _tx = DATA["jrpass"], DATA["tax"]
+FAQ.insert(1, ("How much is the Japan Rail Pass?",
+    "The 7-day ordinary Japan Rail Pass costs {:,} yen for adults and {:,} yen for children 6 to 11 when bought online (JAPAN RAIL PASS official site, checked {}). "
+    "Turn it on in the calculator to see whether it beats single tickets for your route.".format(_jr["a"], _jr["c"], CHECKED)))
+FAQ.insert(2, ("How much is Japan's departure tax?",
+    "{:,} yen per person, the International Tourist Tax that visitors pay when they leave Japan (JNTO, checked {}). The calculator adds it for everyone in your group.".format(_tx["each"], CHECKED)))
 _faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (q, a) for q, a in FAQ)
-def _plain(t): return re.sub(r"&ldquo;|&rdquo;", '"', t).replace("&amp;", "&")
+def _plain(t): return re.sub(r"&ldquo;|&rdquo;", '"', t).replace("&ndash;", "\u2013").replace("&amp;", "&")
 FAQ_LD = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps({
     "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in FAQ]}, ensure_ascii=False)
@@ -1672,7 +1688,7 @@ else:
             "".join('<td data-l="%s"><span>%s</span></td>' % (lab, _cell(t["by"][k])) for k, lab in (("budget", "Budget"), ("mid", "Mid-range"), ("comfort", "Comfort"))))
         for t in EX["trips"])
     EX_HTML = ('<section class="ex" id="examples"><h2>Example trips, worked out with this calculator</h2>'
-        '<p class="exl">A week in Japan for two (Tokyo, Kyoto and Osaka, 7 nights, mid-range) comes to about <b>&yen;%s&ndash;%s</b> on the ground '
+        '<p class="exl">Worked out with this calculator on %s, a week in Japan for two (Tokyo, Kyoto and Osaka, 7 nights, mid-range) comes to about <b>&yen;%s&ndash;%s</b> on the ground '
         '(about &#8377;%s&ndash;%s, or US$%s&ndash;%s), before flights.</p>'
         '<p>Each total is for the whole group: hotels (room only), three meals a day, the airport trains in and out (arriving at Narita, flying home from Kansai), '
         'city transport passes, the Shinkansen between the cities and the departure tax. Flights, sights, shopping, eSIM and insurance are not in these. '
@@ -1681,7 +1697,7 @@ else:
         '<p class="exn">Budget: business hotels, convenience stores and casual chains. Mid-range: 3-star hotels, a caf&eacute; lunch and an izakaya dinner. '
         'Comfort: 4-star hotels and sit-down sushi, wagyu or kaiseki dinners. Worked out on %s with the prices in the calculator; rupees and dollars at the round rates above.</p>'
         '<div class="exmail"><p><b>Want this for your own trip?</b> Set your nights, cities and style above, then send the budget to yourself: your total, every booking link, and a link that reopens it.</p><button type="button" class="exbtn" id="exmail">Email me my budget</button></div><h3>How we price this</h3><div class="exq">%s</div></section>') % (
-        _jp(t2["lo"]), _jp(t2["hi"]), _inr(t2["lo"]), _inr(t2["hi"]), _usd(t2["lo"]), _usd(t2["hi"]), rows, EX["computed"], _faq_html)
+        EX["computed"], _jp(t2["lo"]), _jp(t2["hi"]), _inr(t2["lo"]), _inr(t2["hi"]), _usd(t2["lo"]), _usd(t2["hi"]), rows, EX["computed"], _faq_html)
 PAGE = PAGE.replace("%%EXAMPLES%%", EX_HTML + "<!-- budget-data-hash:%s -->" % DATA_HASH).replace("%%FAQLD%%", FAQ_LD)
 html = (PAGE.replace("%%TOURS%%", "true" if TOURS_ON else "false").replace("%%DATA%%", json.dumps(DATA, ensure_ascii=False))
         .replace("%%LINKS%%", json.dumps(LINKS_OUT, ensure_ascii=False)).replace("%%CHECKED%%", CHECKED).replace("%%FROM%%", FROM_HTML))

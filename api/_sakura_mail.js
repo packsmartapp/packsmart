@@ -26,7 +26,7 @@ export const MEANS = [
   ['From first to full bloom:', 'about 7 to 9 days from Fukuoka to Nara on these averages, and about 4 to 5 days in the north.'],
   ['Okinawa', 'has a different tree, the hikanzakura, which opens in mid-January (Naha on average 16 January, full bloom 4 February).']];
 export const PLAN = [
-  ['Last year was early:', 'in 2026 Tokyo opened on 19 March, five days before average, so allow for either.'],
+  ['Last year was early:', 'in 2026 Tokyo opened on 19 March, five days before average (Japan Meteorological Agency), so allow for either.'],
   ['Book ahead:', 'Shinjuku Gyoen may need booking on sakura weekends, and the Japan Mint’s cherry walk in Osaka was booking only in 2026.'],
   ['Rules:', 'no saving spots with an empty sheet, no alcohol at Shinjuku Gyoen, take your rubbish home.'],
   ['Later in spring:', 'Hirosaki’s festival runs from 16 April to 5 May 2027.']];

@@ -480,7 +480,7 @@ VF_CSS = """<style>
 QUICK = """<div class="ps-card" id="quick">
 <h2>Quick answer</h2>
 <ul>
-<li><strong>74 countries and regions</strong> can visit Japan without a visa for a short stay: tourism, business meetings, visiting friends or relatives, no paid work.</li>
+<li><strong>74 countries and regions</strong> can visit Japan without a visa for a short stay (tourism, business meetings, visiting friends or relatives, no paid work), according to the Ministry of Foreign Affairs of Japan, checked 6 December 2026.</li>
 <li><strong>How long:</strong> up to 90 days for most, 30 days for Brunei and Qatar, 15 days for Indonesia and Thailand.</li>
 <li><strong>Some need the right passport:</strong> an ePassport for Brazil, Malaysia, Thailand, the United Arab Emirates and others; Indonesia and Qatar register theirs with Japan first.</li>
 <li><strong>Everyone else needs a visa before they travel.</strong> There is no visa on arrival, and you cannot get one inside Japan.</li>
