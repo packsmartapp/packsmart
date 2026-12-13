@@ -421,5 +421,60 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0",
     "author": "JeCCo"
+  },
+  {
+    "page": "blog/costa-rica-packing-list.html",
+    "slug": "costa-rica-arenal-volcano",
+    "before": "<p><strong>Pack specifically:</strong></p>\n<ul>\n<li>Heavy-duty rain jacket",
+    "file": "File:Arenal volcano (70785p) (cropped).jpg",
+    "alt": "The cone of Arenal Volcano rising above green rainforest and farmland under white clouds",
+    "cap": "Arenal Volcano above the rainforest.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Rhododendrites"
+  },
+  {
+    "page": "blog/costa-rica-packing-list.html",
+    "slug": "costa-rica-manuel-antonio-beach",
+    "before": "<p><strong>Pack specifically:</strong></p>\n<ul>\n<li>Multiple swimsuits",
+    "file": "File:Parque Nacional Manuel Antonio 02.jpg",
+    "alt": "A sandy beach in Manuel Antonio National Park between dark rocks and forest, with a few walkers far off",
+    "cap": "A beach in Manuel Antonio National Park.",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+    "author": "Bernard Gagnon"
+  },
+  {
+    "page": "blog/costa-rica-packing-list.html",
+    "slug": "costa-rica-monteverde-hanging-bridge",
+    "before": "<p><strong>Pack specifically:</strong></p>\n<ul>\n<li>Fleece jacket or lightweight",
+    "file": "File:Monteverde puente.jpg",
+    "alt": "A red hanging bridge leading into thick green cloud forest at Monteverde",
+    "cap": "A hanging bridge in the Monteverde cloud forest.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Haakon S. Krohn"
+  },
+  {
+    "page": "blog/costa-rica-packing-list.html",
+    "slug": "costa-rica-cahuita-beach",
+    "before": "<p><strong>Pack specifically:</strong></p>\n<ul>\n<li>Reef-safe sunscreen (coral",
+    "file": "File:Cahuita national park, Costa Rica.jpg",
+    "alt": "Waves rolling onto a beach lined with leaning palm trees in Cahuita National Park on the Caribbean coast",
+    "cap": "The beach in Cahuita National Park on the Caribbean coast.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Haakon S. Krohn"
+  },
+  {
+    "page": "blog/costa-rica-packing-list.html",
+    "slug": "costa-rica-santa-rosa-beach",
+    "before": "<p><strong>Pack specifically:</strong></p>\n<ul>\n<li>Extra-strong sunscreen",
+    "file": "File:Santa Rosa National Park.jpg",
+    "alt": "Green beach plants in the sand of a wide, empty beach in Santa Rosa National Park, with dry hills along the coast under a blue sky",
+    "cap": "A beach in Santa Rosa National Park, Guanacaste.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Geoff Gallice"
   }
 ]
