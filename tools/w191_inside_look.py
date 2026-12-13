@@ -7,7 +7,8 @@ The same look as the home page and the newer pages (/tours, /activities, w187 an
   small kicker, the title in DM Sans bold and three drawn postcards from /images/tours (the same drawings as /tours);
 - below it the warm paper ground with the home page's faint travel drawings (w187's tiles);
 - DM Sans everywhere instead of Plus Jakarta Sans and Instrument Serif, section titles bold like the home page;
-- the home page's two little planes flying across the paper (w187's plane layer, fixed behind the content);
+- the home page's two little planes flying across the paper (w187's plane layer, fixed behind the content), and a third, white
+  one with a soft navy outline on its own slower path (white_plane());
 - the guide cards and the Pocket Guides box as see-through glass like the /tours cards (owner, 13 Dec 2026: "more transparent, glass like, translucent"): mostly clear white, a bright top edge, a teal-to-red rim; chips and search box lighter.
 No words, links, prices or partner blocks change: the header keeps its own title and lines, only moved into the band.
 
@@ -44,6 +45,31 @@ def css_rule(prefix):
     return "\n".join(lines)
 
 
+def white_plane():
+    """a third plane, white with a soft navy outline so it shows on the paper (owner, 13 Dec 2026: "can you add a white
+    plane also? in the background, floating around like the pink and green one?"); its own path, slower than the others"""
+    import math
+    from urllib.parse import quote
+    W, H = 1100, 520
+    ang = math.degrees(math.atan2(-H, W))
+    dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    x0, y0 = 550, 260
+    dots = "".join("<circle cx='%.1f' cy='%.1f' r='1.5' fill-opacity='%.2f'/>" % (x0 - dx * (16 + 9 * k), y0 - dy * (16 + 9 * k), .75 - k * .09)
+                   for k in range(8))
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 %d %d'>"
+           "<g fill='#fff' stroke='#0f0f23' stroke-opacity='.28' stroke-width='.6'>%s</g>"
+           "<g transform='translate(%d %d) rotate(%.1f) scale(1.45)' fill='#fff' stroke='#0f0f23' stroke-opacity='.4' "
+           "stroke-width='.7' stroke-linejoin='round'><path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/>"
+           "<path d='M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z'/><path d='M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z'/></g></svg>"
+           % (W, H, W, H, dots, x0, y0, ang))
+    url = "data:image/svg+xml," + quote(svg, safe="/:=' ,.-()")
+    return (".ps-fly>i{position:fixed;left:-%dpx;top:0;width:calc(100vw + %dpx);height:calc(100vh + %dpx);pointer-events:none;"
+            "will-change:transform;background:url(\"%s\") 0 120px/%dpx %dpx;filter:drop-shadow(0 2px 2px rgba(15,15,35,.12));"
+            "animation:psFlyW 110s linear infinite}\n@keyframes psFlyW{to{transform:translate(%dpx,-%dpx)}}\n"
+            "@media (prefers-reduced-motion:reduce){.ps-fly>i{animation:none}}"
+            % (W, W, H, url, W, H, W, H))
+
+
 def build_css():
     tiles = re.search(r'\.tp\{position:relative;isolation:isolate;(background-color:var\(--paper\);background-image:.*?);?\}\n', T.CSS, re.S)
     if not tiles:
@@ -57,6 +83,7 @@ def build_css():
         die("w187 CSS: the flying plane lines were not all found")
     fly = fly.replace(".tp>.tp-fly", ".ps-fly")
     fly = ".ps-fly{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}\n" + fly
+    fly += "\n" + white_plane()
     return """<style id="ps-inside-css">
 /* w191 (B260): the home page's look on the inside pages */
 :root{--font-body:'DM Sans',sans-serif;--font-display:'DM Sans',sans-serif;--bg:#f7f2ea;--text:#0f0f23}
@@ -134,8 +161,10 @@ def main():
         s, n = re.subn(r'<p class="ps-ih-kick">[^<]*</p>', '<p class="ps-ih-kick">%s</p>' % kick, s, count=1)
         if n != 1:
             die(name + ": the kicker was not found")
+        if '<div class="ps-fly" aria-hidden="true"></div>' in s:
+            s = s.replace('<div class="ps-fly" aria-hidden="true"></div>', '<div class="ps-fly" aria-hidden="true"><i></i></div>', 1)
         if 'class="ps-fly"' not in s:
-            s, n = re.subn(r'(</section>\n)(<div class="page-wrapper">)', r'\1<div class="ps-fly" aria-hidden="true"></div>\n\2', s, count=1)
+            s, n = re.subn(r'(</section>\n)(<div class="page-wrapper">)', r'\1<div class="ps-fly" aria-hidden="true"><i></i></div>\n\2', s, count=1)
             if n != 1:
                 die(name + ": the place for the planes was not found")
         s = re.sub(r'<style id="ps-inside-css">.*?</style>\n', "", s, flags=re.S)
