@@ -12,6 +12,13 @@ The same look as the home page and the newer pages (/tours, /activities, w187 an
 - the guide cards and the Pocket Guides box as see-through glass like the /tours cards (owner, 13 Dec 2026: "more transparent, glass like, translucent"): mostly clear white, a bright top edge, a teal-to-red rim; chips and search box lighter.
 No words, links, prices or partner blocks change: the header keeps its own title and lines, only moved into the band.
 
+Since 13 Dec 2026 (B265, owner: "yes do the other inside pages too") also About, Contact, Pocket Guides, Terms, Privacy
+policy and Affiliate disclosure (HERO_PAGES): their header section becomes the same band, its small label the kicker,
+postcards on About, Contact and Pocket Guides, a shorter text-only band on the three legal pages; their cards (About's
+features, Contact's cards and form, the Pocket Guide tiles) as glass. On these pages the CSS sits in the body just before the
+band, not in the head, because w129, w178 and w187 copy About's head (everything before "<!-- HERO -->"). w129 rebuilds
+/pocket-guides, so run w193 after w129.
+
 The markup move runs once (marker class="ps-ih"); the CSS block <style id="ps-inside-css"> is rewritten on every run.
 Run after the scripts that patch these two pages (w59, w73, w85, w117, w69) and after w187 (it reads its CSS and stars).
 Idempotent.
@@ -90,13 +97,19 @@ body{font-family:'DM Sans',sans-serif;%s}
 .filter-label{color:#0f0f23}
 .filter-btn,.cty-btn,.te-jump a{background:rgba(255,255,255,.6);border-color:rgba(15,15,35,.12)}
 .filter-btn.active,.cty-btn.active{background:#00C9A7;border-color:#00C9A7;color:#fff}
-.blog-card,.pocket-hub{position:relative;isolation:isolate;background:radial-gradient(70%% 40%% at 15%% 0%%,rgba(255,255,255,.5),transparent 70%%),linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.12) 50%%,rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -18px 34px rgba(255,255,255,.35),0 26px 46px -26px rgba(15,15,35,.42),0 8px 18px -12px rgba(15,15,35,.18)}
-.blog-card::before,.pocket-hub::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,rgba(0,201,167,.75),rgba(255,255,255,.6) 30%%,rgba(255,255,255,.2) 70%%,rgba(233,69,96,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.blog-card,.pocket-hub,.feature-card,.contact-card,.pga-card,.contact-form,.highlight-box{position:relative;isolation:isolate;background:radial-gradient(70%% 40%% at 15%% 0%%,rgba(255,255,255,.5),transparent 70%%),linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.12) 50%%,rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -18px 34px rgba(255,255,255,.35),0 26px 46px -26px rgba(15,15,35,.42),0 8px 18px -12px rgba(15,15,35,.18)}
+.blog-card::before,.pocket-hub::before,.feature-card::before,.contact-card::before,.pga-card::before,.contact-form::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,rgba(0,201,167,.75),rgba(255,255,255,.6) 30%%,rgba(255,255,255,.2) 70%%,rgba(233,69,96,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .blog-card:hover{box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -18px 34px rgba(255,255,255,.35),0 30px 50px -24px rgba(15,15,35,.46),0 10px 20px -12px rgba(15,15,35,.2)}
 .footer{background:#efe8dc;border-top-color:rgba(15,15,35,.06)}
 .blog-card-img{height:auto!important;aspect-ratio:2/1}
 .blog-card .tag{background:rgba(232,248,243,.55);border:1px solid rgba(160,225,206,.8)}
-@media (min-width:761px){.blog-card,.pocket-hub{-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}}
+@media (min-width:761px){.blog-card,.pocket-hub,.feature-card,.contact-card,.pga-card,.contact-form,.highlight-box{-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}}
+.ps-ih h1 em{font-style:normal;color:#5ee6cc}
+.ps-ih-text{padding-bottom:44px}.ps-ih-text .ps-ih-wrap{grid-template-columns:minmax(0,1fr)}
+.pga{padding-top:2.4rem}
+.contact-grid{margin-top:2.4rem;max-width:920px}
+.section h2,.content h2,.pga h2,.form-section h2,.faq-section h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.02em}
+.section h2 em,.content h2 em,.form-section h2 em,.faq-section h2 em,h2 em{font-style:normal;color:#00a68a}
 @media (max-width:760px){.ps-ih{padding:96px 0 36px}.ps-ih-wrap{grid-template-columns:1fr;gap:20px}.ps-ih .tp-fan{height:150px;max-width:340px;width:100%%}.ps-ih .tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.ps-ih .tp-pc:nth-child(3){left:auto;right:70px;top:70px}.page-wrapper{padding-top:2rem}.ps-ih-sky{-webkit-mask-image:none;mask-image:none;opacity:.55}}
 </style>
 """ % (paper, nav, css_rule(".tp-pc"), fly)
@@ -110,12 +123,69 @@ def pic(key):
     return '<img class="tp-pc" src="/images/tours/%s.svg?v=%s" alt="" width="560" height="240" decoding="async">' % (key, v)
 
 
+# the pages with their own header section (13 Dec 2026, B265, owner: "yes do the other inside pages too"): the section
+# becomes the dark band, its small label the kicker; the legal pages get no postcards (a shorter band, text only).
+# About's head and footer are copied by w129, w178 and w187 (everything before "<!-- HERO -->"), so on these pages the
+# CSS goes in the body, just before the band, where those scripts do not copy it.
+HERO_PAGES = {
+    "about.html": ("about-hero", ("greece", "fuji", "bali")),
+    "contact.html": ("contact-hero", ("portugal", "japan", "nz")),
+    "pocket-guides.html": ("pga-hero", ("fuji", "kansai", "hokkaido")),
+    "terms.html": ("page-hero", ()),
+    "privacy-policy.html": ("page-hero", ()),
+    "affiliate-disclosure.html": ("page-hero", ()),
+}
+
+
 def hero(kick, inner, keys):
     sky = ('<svg class="ps-ih-sky" viewBox="-100 -250 1200 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" '
            'focusable="false">%s</svg>' % T.STARS)
+    if not keys:
+        return ('<section class="ps-ih ps-ih-text">%s<div class="ps-ih-wrap"><div><p class="ps-ih-kick">%s</p>%s</div></div></section>\n'
+                % (sky, kick, inner))
     return ('<section class="ps-ih">%s<div class="ps-ih-wrap"><div><p class="ps-ih-kick">%s</p>%s</div>'
             '<div class="tp-fan" aria-hidden="true">%s</div></div></section>\n'
             % (sky, kick, inner, "".join(pic(k) for k in keys)))
+
+
+def hero_page(name, cls, keys, css):
+    path = os.path.join(PUB, name)
+    s = open(path, encoding="utf-8").read()
+    old = s
+    if 'class="ps-ih' not in s:
+        m = re.search(r'<section class="%s">(.*?)</section>\n?' % cls, s, re.S)
+        if not m:
+            die(name + ": the header section ." + cls + " was not found")
+        inner = m.group(1).strip()
+        k = re.match(r'<span class="(?:tag|pga-pill)">(.*?)</span>\s*', inner, re.S)
+        if not k:
+            die(name + ": the header's small label was not found")
+        kick, inner = k.group(1), inner[k.end():]
+        if inner.count("<h1>") != 1:
+            die(name + ": the title was not found")
+        band = hero(kick, inner, keys) + '<div class="ps-fly" aria-hidden="true"><i></i></div>\n'
+        if cls == "pga-hero":  # inside the page's main column: the band goes before it, across the full width
+            s = s[:m.start()] + s[m.end():]
+            if s.count('<main class="pga">') != 1:
+                die(name + ": <main class=\"pga\"> not found once")
+            s = s.replace('<main class="pga">', band + '<main class="pga">', 1)
+        else:
+            s = s[:m.start()] + band + s[m.end():]
+    elif keys:  # keep the postcards current
+        s, n = re.subn(r'<div class="tp-fan" aria-hidden="true">.*?</div></div></section>',
+                       lambda _: '<div class="tp-fan" aria-hidden="true">%s</div></div></section>' % "".join(pic(k) for k in keys), s, count=1, flags=re.S)
+        if n != 1:
+            die(name + ": the postcards were not found")
+    s = re.sub(r'<style id="ps-inside-css">.*?</style>\n', "", s, flags=re.S)
+    s = s.replace(FONTS + "\n", "")
+    if s.count('<section class="ps-ih') != 1:
+        die(name + ": the band was not found once")
+    s = s.replace('<section class="ps-ih', FONTS + "\n" + css + '<section class="ps-ih', 1)
+    if s != old:
+        open(path, "w", encoding="utf-8").write(s)
+        print("w193: updated public/" + name)
+    else:
+        print("w193: public/%s already up to date" % name)
 
 
 def main():
@@ -159,6 +229,10 @@ def main():
             print("w193: updated public/" + name)
         else:
             print("w193: public/%s already up to date" % name)
+
+
+    for name, (cls, keys) in HERO_PAGES.items():
+        hero_page(name, cls, keys, css)
 
 
 if __name__ == "__main__":
