@@ -2,25 +2,34 @@
   {
     "page": "blog/spain-10-day-itinerary-mid-range.html",
     "slug": "spain-park-guell",
-    "before": "<h3 id=\"day-3-barcelona-hidden\">",
+    "before": "<!-- DAY 3 -->",
     "file": "File:Park Güell - 50030738311.jpg",
     "alt": "Gaudí's curving mosaic bench on the main terrace of Park Güell, with the gatehouse towers and Barcelona behind",
-    "cap": "Park Güell, Barcelona: the mosaic bench on the main terrace, with Gaudí's gatehouses and the city below."
+    "cap": "Park Güell, Barcelona: the mosaic bench on the main terrace, with Gaudí's gatehouses and the city below.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Jorge Franganillo"
   },
   {
     "page": "blog/spain-10-day-itinerary-mid-range.html",
     "slug": "spain-royal-palace-madrid",
-    "before": "<h3 id=\"day-6-madrid-day\">",
+    "before": "<!-- DAY 6 -->",
     "file": "File:Palacio Real, Madrid, España, 2014-12-27, DD 13.JPG",
     "alt": "A white doorway between two lamps on the grey and white stone facade of the Royal Palace of Madrid",
-    "cap": "The Royal Palace of Madrid: a doorway on its stone facade."
+    "cap": "The Royal Palace of Madrid: a doorway on its stone facade.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Diego Delso"
   },
   {
     "page": "blog/spain-10-day-itinerary-mid-range.html",
     "slug": "spain-plaza-espana-seville",
-    "before": "<h3 id=\"day-9-granada-the\">",
+    "before": "<!-- DAY 9 -->",
     "file": "File:Sevilla - Plaza de España - 3.jpg",
     "alt": "The brick and tile central building of Plaza de España in Seville, with its two towers, under a blue sky",
-    "cap": "Plaza de España in Seville, the brick and tile building at the heart of the square."
+    "cap": "Plaza de España in Seville, the brick and tile building at the heart of the square.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Benjamin Smith"
   }
 ]
