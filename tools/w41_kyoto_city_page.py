@@ -224,6 +224,16 @@ def exp(pid, tag, title, facts, label, note, img=None):
             % (pid, fig, tag, title, lis, link, label, note))
 
 
+# 13 Dec 2026 (B276): dated notices remove themselves. The page hides a ps-until span after its date
+# (end of that day, Japan time), and a rebuild after the date leaves it out.
+import datetime as _dt
+def until(day, text):
+    if _dt.date.today() > _dt.date.fromisoformat(day):
+        return ""
+    return '<span class="ps-until" data-until="%s">%s</span>' % (day, text)
+UNTIL_JS = ('<script>document.querySelectorAll(".ps-until").forEach(function(e){if(Date.now()>Date.parse('
+            'e.getAttribute("data-until")+"T23:59:59+09:00"))e.remove();});</script>')
+
 def official(url, label):
     return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (url, label)
 
@@ -309,8 +319,8 @@ DAYTRIPS = ("""<h2 id="day-trips">Day trips from Kyoto</h2>
                 "Photo: Pakutaso")) + """
 
 <h3>Amanohashidate and Ine Funaya</h3>
-<p>Amanohashidate is a pine-covered sandbar in Miyazu Bay in northern Kyoto Prefecture. The Amanohashidate Tourism Association calls it one of Japan's three scenic views, with Matsushima and Miyajima. The sandbar is about 3.6 kilometres long and about 20 to 170 metres wide, open at all times and free to walk; cars cannot use it. It is about 5 minutes on foot from Amanohashidate Station, and crossing it takes about 50 minutes on foot or about 20 by bicycle. The Amanohashidate Viewland lookout, 7 minutes on foot from the station and then a lift or monorail, is open 9:00 to 16:30 from 16 November to 15 February and charges a fee. This December it is closed from 15 to 17 December 2026 for building work, and its lift does not run from 14 to 18 December (monorail only, with long waits). Kasamatsu Park on the north side is closed all day on 18 December 2026. (Amanohashidate Tourism Association, checked 10 December 2026.)</p>
-<p>Ine is a fishing town on Ine Bay, known for its funaya, boat houses built at the water's edge with a boat garage below and rooms above. The bus company Tango Kairiku Kotsu counts about 230 of them along about 5 kilometres of the bay. People still live and work in them, so Ine's tourist office asks visitors not to enter a funaya without permission. Ine is reached by car or by the local bus from Amanohashidate Station. Tango Kairiku Kotsu also runs a limited-time sightseeing express between Miyazu, Amanohashidate and Ine that needs no reservation, daily until 20 December 2026, so check its """ + official("https://www.tankai.jp/lp/ineex_en/", "timetable page") + """ for times.</p>
+<p>Amanohashidate is a pine-covered sandbar in Miyazu Bay in northern Kyoto Prefecture. The Amanohashidate Tourism Association calls it one of Japan's three scenic views, with Matsushima and Miyajima. The sandbar is about 3.6 kilometres long and about 20 to 170 metres wide, open at all times and free to walk; cars cannot use it. It is about 5 minutes on foot from Amanohashidate Station, and crossing it takes about 50 minutes on foot or about 20 by bicycle. The Amanohashidate Viewland lookout, 7 minutes on foot from the station and then a lift or monorail, is open 9:00 to 16:30 from 16 November to 15 February and charges a fee.""" + until("2026-12-18", " This December it is closed from 15 to 17 December 2026 for building work, and its lift does not run from 14 to 18 December (monorail only, with long waits). Kasamatsu Park on the north side is closed all day on 18 December 2026.") + """ (Amanohashidate Tourism Association, checked 10 December 2026.)</p>
+<p>Ine is a fishing town on Ine Bay, known for its funaya, boat houses built at the water's edge with a boat garage below and rooms above. The bus company Tango Kairiku Kotsu counts about 230 of them along about 5 kilometres of the bay. People still live and work in them, so Ine's tourist office asks visitors not to enter a funaya without permission. Ine is reached by car or by the local bus from Amanohashidate Station.""" + until("2026-12-20", " Tango Kairiku Kotsu also runs a limited-time sightseeing express between Miyazu, Amanohashidate and Ine that needs no reservation, daily until 20 December 2026, so check its " + official("https://www.tankai.jp/lp/ineex_en/", "timetable page") + " for times.") + UNTIL_JS + """</p>
 <p>By train and local bus, Ine's tourist office gives about 3 hours each way from Kyoto, which is why many visitors choose a tour. The day tours we read run about 10 hours, with about 2 to 2.5 hours each way by van or bus. Some also stop at Miyama Kayabuki-no-Sato, a village of thatched-roof farmhouses, and many add the Ine Bay cruise or the cable car at Amanohashidate for an extra fee.</p>
 """ + gyg("gyg-kyoto-amanohashidate", "Amanohashidate and Ine Funaya day tours",
           "From Kyoto or Osaka. Check the pick-up point and what the cruise or cable car adds.",
@@ -337,7 +347,7 @@ SIGHTS = ("""<h2 id="sights">The main sights in the city</h2>
 <h3>Ginkaku-ji (the Silver Pavilion)</h3>
 <p>Hours are 8:30 to 17:00 from 1 March to 30 November, and 9:00 to 16:30 from 1 December to the end of February. Normally only the gardens can be visited, not the buildings.</p>
 <h3>Nijo Castle</h3>
-<p>The castle grounds open at 8:45, with last entry at 16:00 and closing at 17:00. Ninomaru Palace admits visitors until 16:10. The castle is closed 29 to 31 December. Ninomaru Palace is also closed every Tuesday in January, July, August and December (the next day if the Tuesday is a public holiday), from 26 to 28 December, and from 1 to 3 January. On Sunday 6 December 2026, a commemorative event marks 400 years since the Imperial visit of 1626, and last admission is brought forward to 12:00 for the grounds and 12:10 for Ninomaru Palace. See the """ + official("https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en", "castle's hours page") + """.</p>
+<p>The castle grounds open at 8:45, with last entry at 16:00 and closing at 17:00. Ninomaru Palace admits visitors until 16:10. The castle is closed 29 to 31 December. Ninomaru Palace is also closed every Tuesday in January, July, August and December (the next day if the Tuesday is a public holiday), from 26 to 28 December, and from 1 to 3 January. See the """ + official("https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en", "castle's hours page") + """.</p>
 <h3>Arashiyama</h3>
 <p>Arashiyama is the western district known for the bamboo grove, Tenryu-ji and the Togetsukyo Bridge. From Kyoto Station it is about 11 minutes by Rapid on the JR Sagano Line. Kyoto City's visitor guidelines include a request to protect the bamboo, and Kyoto's tourism site lists Arashiyama among the busy areas where you should not block the road.</p>
 <h3>Nishiki Market</h3>
@@ -390,7 +400,7 @@ FAQ = [
     ("Is Kiyomizu-dera open in the evening?",
      "Usually not: in 2026 it closes at 18:00 for most of the year, and at 18:30 in July and August. During special night viewings it stays open later (in 2026, 21 to 30 November, until 21:30), so check the temple's own schedule for the next one."),
     ("What are the opening hours of Kinkaku-ji, Ginkaku-ji and Nijo Castle?",
-     "Kinkaku-ji is open 9:00 to 17:00 all year. Ginkaku-ji is open 8:30 to 17:00 until 30 November, then 9:00 to 16:30 from 1 December. The grounds of Nijo Castle open at 8:45, with last entry at 16:00 and closing at 17:00, and the castle is closed 29 to 31 December. Last admission is at 12:00 on Sunday 6 December 2026."),
+     "Kinkaku-ji is open 9:00 to 17:00 all year. Ginkaku-ji is open 8:30 to 17:00 until 30 November, then 9:00 to 16:30 from 1 December. The grounds of Nijo Castle open at 8:45, with last entry at 16:00 and closing at 17:00, and the castle is closed 29 to 31 December."),
     ("Can I photograph geiko and maiko in Gion?",
      "Not without permission. Kyoto's tourism site asks visitors not to stop, touch, follow or photograph geiko and maiko, and photography is prohibited in many Gion areas, including some private alleys."),
     ("What does a private guide and car in Kyoto include?",

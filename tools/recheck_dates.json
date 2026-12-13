@@ -319,7 +319,7 @@
       "due": "2026-12-21",
       "what": "Kyoto travel guide: the December 2026 Amanohashidate Viewland closure (15-17 Dec), lift stop (14-18 Dec), Kasamatsu Park closure (18 Dec) and the Ine sightseeing express bus 'daily until 20 December 2026' expire",
       "where": "/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)",
-      "how": "Take the dated December lines out of w41 and the page (or replace with any new notices from amanohashidate.jp and tankai.jp); update docs/research/amanohashidate-sources.md"
+      "how": "Since 13 Dec 2026 (B276) these lines sit in ps-until spans: the page hides them after their date and a w41 rebuild leaves them out, so nothing has to be removed by hand. On this date read amanohashidate.jp and tankai.jp for new winter notices; add any with until() in w41 and patch the page the same way; update docs/research/amanohashidate-sources.md."
     },
     {
       "due": "2027-03-10",
