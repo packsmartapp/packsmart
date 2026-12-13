@@ -264,6 +264,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `home_plan_view.py` | The home page's trip planner in the new look (11 Dec 2026, owner: "looking dated, and pushing the bottom content |
+| `indexnow.py` | Tell Bing (and the other IndexNow search engines) which pages changed, 13 Dec 2026 (B271). |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
@@ -310,7 +311,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Images:** 333 files in `public/images/`; site icons and logos in `public/`.
 
-**Other public files:** `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-tour.js`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
+**Other public files:** `29fb25435f5d3e8a6f16020a2cf06fd0.txt`, `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-tour.js`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 
 ## How to save everything to disk
 

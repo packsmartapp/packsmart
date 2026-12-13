@@ -142,6 +142,7 @@ Card for `public/blog.html` (`&amp;` and `&mdash;` as entities):
 - **Claude Code cloud session:** clones `packsmartapp/packsmart` with push access, edits, checks pages at 390px and 360px in a headless browser, shows the diff, and pushes only after Ari's OK. It can also push a side branch for a Vercel preview URL first. The sandbox cannot open packsmartapp.com or Unsplash, so the final look at the live page is Ari's; Vercel deploy status is checked through the Vercel connector.
 - **Claude chat with the Project:** the GitHub and Vercel connectors act as `packsmartapp` and the `packsmartapps-projects` team. Otherwise the chat prepares the change and gives Ari the commit and push commands.
 - **Project-mounted folder (legacy):** git there is flaky. It leaves `tmp_obj_*` warnings and `.git/HEAD.lock` (after a commit run `mv .git/HEAD.lock .git/stale-head-lock-$(date +%s)`); `git checkout <file>` fails (restore with `git show <commit>:path > path`); `device_commit_files` copies can lag, so check the byte size on the Mac. Prefer `~/packsmart` or a cloud session.
+- **After a push to main is live** (13 Dec 2026, B271): run `python3 -I tools/indexnow.py <old main sha>..HEAD` so Bing re-reads the changed pages (IndexNow; the site is in Bing Webmaster Tools, imported from Search Console). Google still needs Search Console.
 - Other projects (CareerTalks, TPG, AITT) have their own SSH aliases and accounts. Never point a PackSmart remote at them or theirs at PackSmart.
 
 ## Search Console notes
