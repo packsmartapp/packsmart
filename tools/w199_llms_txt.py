@@ -40,7 +40,7 @@ TOOLS = [
      "Answer three questions (how cold, how many nights, snow or not) and get a packing list for a winter trip."),
 ]
 
-ABOUT = ["/", "/japan", "/about", "/how-we-check", "/affiliate-disclosure"]
+ABOUT = ["/", "/japan", "/blog", "/about", "/how-we-check", "/affiliate-disclosure"]
 SKIP = {"/contact", "/privacy-policy", "/terms"}
 BOOKING = {"/flights", "/hotels", "/tours", "/activities", "/travel-essentials"}
 JP_PLAN = ("japan-itinerary", "japan-7-day", "japan-travel-packing-guide", "cost-of-living", "japan-etiquette",
