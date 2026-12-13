@@ -7,6 +7,7 @@ The same look as the home page and the newer pages (/tours, /activities, w187 an
   small kicker, the title in DM Sans bold and three drawn postcards from /images/tours (the same drawings as /tours);
 - below it the warm paper ground with the home page's faint travel drawings (w187's tiles);
 - DM Sans everywhere instead of Plus Jakarta Sans and Instrument Serif, section titles bold like the home page;
+- the home page's two little planes flying across the paper (w187's plane layer, fixed behind the content);
 - the guide cards, chips, search box and the Pocket Guides box as frosted glass with a soft shadow, like /tours.
 No words, links, prices or partner blocks change: the header keeps its own title and lines, only moved into the band.
 
@@ -51,6 +52,11 @@ def build_css():
     nav = "\n".join(l for l in T.CSS.splitlines() if l.startswith((".nav,", ".nav .nav-brand", ".nav-links>a", "@media (max-width:1024px){.nav-links.open", ".mobile-menu-btn")))
     if nav.count("\n") < 4:
         die("w187 CSS: the dark menu lines were not all found")
+    fly = "\n".join(l for l in T.CSS.splitlines() if l.startswith((".tp>.tp-fly::", "@keyframes tpFly", "@media (prefers-reduced-motion:reduce){.tp>.tp-fly")))
+    if fly.count("\n") != 5:
+        die("w187 CSS: the flying plane lines were not all found")
+    fly = fly.replace(".tp>.tp-fly", ".ps-fly")
+    fly = ".ps-fly{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}\n" + fly
     return """<style id="ps-inside-css">
 /* w191 (B260): the home page's look on the inside pages */
 :root{--font-body:'DM Sans',sans-serif;--font-display:'DM Sans',sans-serif;--bg:#f7f2ea;--text:#0f0f23}
@@ -68,7 +74,7 @@ body{font-family:'DM Sans',sans-serif;%s}
 .ps-ih a{color:#5ee6cc!important}
 .ps-ih .tp-fan{position:relative;height:270px}
 %s
-.page-wrapper{max-width:1180px;padding-top:2.8rem;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+%s\n.page-wrapper{max-width:1180px;padding-top:2.8rem;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 @media (min-width:1100px){.blog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.blog-card h2{font-size:1.3rem;line-height:1.25}.blog-card-body{padding:1.3rem 1.5rem 1.6rem}}
 .te-section h2.te-h,.pocket-hub h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.02em;color:#0f0f23}
 .te-section h2.te-h{font-size:clamp(1.6rem,3vw,2.1rem)}
@@ -83,7 +89,7 @@ body{font-family:'DM Sans',sans-serif;%s}
 @media (min-width:761px){.blog-card,.pocket-hub{-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4)}}
 @media (max-width:760px){.ps-ih{padding:96px 0 36px}.ps-ih-wrap{grid-template-columns:1fr;gap:20px}.ps-ih .tp-fan{height:150px;max-width:340px;width:100%%}.ps-ih .tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.ps-ih .tp-pc:nth-child(3){left:auto;right:70px;top:70px}.page-wrapper{padding-top:2rem}.ps-ih-sky{-webkit-mask-image:none;mask-image:none;opacity:.55}}
 </style>
-""" % (paper, nav, css_rule(".tp-pc"))
+""" % (paper, nav, css_rule(".tp-pc"), fly)
 
 
 def pic(key):
@@ -126,6 +132,10 @@ def main():
         s, n = re.subn(r'<p class="ps-ih-kick">[^<]*</p>', '<p class="ps-ih-kick">%s</p>' % kick, s, count=1)
         if n != 1:
             die(name + ": the kicker was not found")
+        if 'class="ps-fly"' not in s:
+            s, n = re.subn(r'(</section>\n)(<div class="page-wrapper">)', r'\1<div class="ps-fly" aria-hidden="true"></div>\n\2', s, count=1)
+            if n != 1:
+                die(name + ": the place for the planes was not found")
         s = re.sub(r'<style id="ps-inside-css">.*?</style>\n', "", s, flags=re.S)
         if 'id="ps-inside-font"' not in s:
             s = s.replace("</head>", FONTS + "\n</head>", 1)
