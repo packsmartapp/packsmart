@@ -354,5 +354,72 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "Vicenç Salvador Torres Guerola"
+  },
+  {
+    "page": "blog/italy-travel-packing-guide.html",
+    "slug": "italy-colosseum-rome",
+    "before": "<ul>\n<li><strong>Must-have:</strong> Broken-in",
+    "file": "File:Colosseo 2020.jpg",
+    "crop": [
+      0,
+      0.0446,
+      1,
+      0.8476
+    ],
+    "alt": "The Colosseum in Rome in early morning light, its outer wall of stacked arches standing taller on one side",
+    "cap": "The Colosseum in Rome.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "FeaturedPics"
+  },
+  {
+    "page": "blog/italy-travel-packing-guide.html",
+    "slug": "italy-rialto-bridge-venice",
+    "before": "<ul>\n<li><strong>Footwear critical:</strong>",
+    "file": "File:Ponte di Rialto Venice 1.jpg",
+    "alt": "Water taxis on the Grand Canal in Venice heading towards the white stone arch of the Rialto Bridge at sunset",
+    "cap": "The Rialto Bridge over the Grand Canal in Venice.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "kallerna"
+  },
+  {
+    "page": "blog/italy-travel-packing-guide.html",
+    "slug": "italy-duomo-florence",
+    "before": "<ul>\n<li><strong>Must-pack:</strong> Comfortable walking shoes, water bottle",
+    "file": "File:Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze.jpg",
+    "alt": "Florence Cathedral's red-brick dome and Giotto's bell tower rising above the city's rooftops, with green hills behind",
+    "cap": "Florence Cathedral (the Duomo) and its bell tower.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Gary Campbell-Hall"
+  },
+  {
+    "page": "blog/italy-travel-packing-guide.html",
+    "slug": "italy-milan-cathedral",
+    "before": "<ul>\n<li><strong>Fashion forward:</strong>",
+    "file": "File:Milan Cathedral from Piazza del Duomo.jpg",
+    "alt": "The white marble front of Milan Cathedral with its many spires against a clear blue sky, seen from Piazza del Duomo",
+    "cap": "Milan Cathedral from Piazza del Duomo.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Jiuguang Wang"
+  },
+  {
+    "page": "blog/italy-travel-packing-guide.html",
+    "slug": "italy-positano-amalfi-coast",
+    "before": "<ul>\n<li><strong>Essential:</strong> Swimwear",
+    "file": "File:Positano Sunset.JPG",
+    "crop": [
+      0,
+      0.0781,
+      1,
+      0.9219
+    ],
+    "alt": "Positano on the Amalfi Coast at dusk, its lit houses stacked up a steep cliff above the beach and boats in the bay",
+    "cap": "Positano on the Amalfi Coast at dusk.",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "JeCCo"
   }
 ]
