@@ -31,5 +31,39 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "author": "Benjamin Smith"
+  },
+  {
+    "page": "blog/spain-10-day-itinerary-mid-range.html",
+    "slug": "spain-alhambra-granada",
+    "before": "<!-- DAY 10 -->",
+    "file": "File:Alhambra evening panorama Mirador San Nicolas sRGB-1.jpg",
+    "crop": [
+      0.43,
+      0,
+      0.807,
+      1
+    ],
+    "alt": "The Alhambra's palaces and red stone towers on a wooded hill at sunset, with the Sierra Nevada behind",
+    "cap": "The Alhambra at sunset from the Mirador de San Nicolás in the Albaicín, the view from Day 10.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Slaunger"
+  },
+  {
+    "page": "blog/spain-10-day-itinerary-mid-range.html",
+    "slug": "spain-tapas",
+    "before": "<h2 id=\"essential-apps-for-spain\">",
+    "file": "File:TapasDiversas.jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9375
+    ],
+    "alt": "Tapas on slices of bread held with cocktail sticks in a bar's glass case: anchovy, peppers, ham, egg and white asparagus",
+    "cap": "Tapas on bread in a bar's glass case, each held with a cocktail stick.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Tamorlan"
   }
 ]
