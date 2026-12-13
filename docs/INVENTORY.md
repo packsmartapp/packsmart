@@ -264,6 +264,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w196_short_titles.py` | w196: shorter <title> tags (B279, 13 Dec 2026). |
 | `w197_pocket_h1.py` | w197: an H1 for each Pocket Guide (B279, 13 Dec 2026). |
 | `w198_picture_alts.py` | w198: real alt text for our drawn pictures (B279, 13 Dec 2026). |
+| `w199_llms_txt.py` | w199: /llms.txt, a plain map of the site for AI tools (B280, 13 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
@@ -316,7 +317,7 @@ Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Images:** 333 files in `public/images/`; site icons and logos in `public/`.
 
-**Other public files:** `29fb25435f5d3e8a6f16020a2cf06fd0.txt`, `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-tour.js`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
+**Other public files:** `29fb25435f5d3e8a6f16020a2cf06fd0.txt`, `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-tour.js`, `llms.txt`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 
 ## How to save everything to disk
 
