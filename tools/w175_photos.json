@@ -201,5 +201,73 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0",
     "author": "Chainwit"
+  },
+  {
+    "page": "blog/mexico-7-day-itinerary-mid-range.html",
+    "slug": "mexico-teotihuacan",
+    "before": "<!-- DAY 2 -->",
+    "file": "File:Lascar Avenue of the Dead and the Pyramid of the Sun in the background (4566574277).jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.75
+    ],
+    "alt": "The Avenue of the Dead at Teotihuacán, lined with stepped stone platforms, with the Pyramid of the Sun and mountains behind",
+    "cap": "Teotihuacán: the Avenue of the Dead, with the Pyramid of the Sun at the back.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Jorge Láscar"
+  },
+  {
+    "page": "blog/mexico-7-day-itinerary-mid-range.html",
+    "slug": "mexico-monte-alban",
+    "before": "<!-- DAY 5 -->",
+    "file": "File:Main Plaza from North.JPG",
+    "crop": [
+      0,
+      0.05,
+      1,
+      0.893
+    ],
+    "alt": "The wide Grand Plaza of Monte Albán on its flattened hilltop, with stone platforms around it and hills on the horizon",
+    "cap": "Monte Albán's Grand Plaza, seen from the North Platform.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Leon petrosyan"
+  },
+  {
+    "page": "blog/mexico-7-day-itinerary-mid-range.html",
+    "slug": "mexico-hierve-el-agua",
+    "before": "<!-- DAY 6 -->",
+    "file": "File:HierveElAguaMexico1.jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.75
+    ],
+    "alt": "The white mineral formation of Hierve el Agua hanging from a cliff like a frozen waterfall, above a green valley",
+    "cap": "Hierve el Agua, the petrified waterfall near Oaxaca.",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "author": "Lavintzin"
+  },
+  {
+    "page": "blog/mexico-7-day-itinerary-mid-range.html",
+    "slug": "mexico-tulum-wind-god",
+    "before": "<!-- DAY 7 -->",
+    "file": "File:Tulum - God of the Winds Temple 03.JPG",
+    "crop": [
+      0,
+      0,
+      1,
+      0.998
+    ],
+    "alt": "A small Maya stone temple on a rocky headland above a white beach and turquoise Caribbean water at Tulum",
+    "cap": "Tulum's Temple of the Wind God, above the Caribbean.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Martin Falbisoner"
   }
 ]
