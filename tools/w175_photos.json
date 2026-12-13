@@ -133,5 +133,73 @@
     "licence": "Public domain",
     "licence_url": "https://creativecommons.org/publicdomain/mark/1.0",
     "author": "News NH"
+  },
+  {
+    "page": "blog/bali-10-day-itinerary-mid-range.html",
+    "slug": "bali-monkey-forest-temple",
+    "before": "<!-- DAY 2 -->",
+    "file": "File:Pura Dalem Agung Padantegal 200507.jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.774
+    ],
+    "alt": "A carved stone temple gate and a thatched wooden pavilion among tall trees in Ubud's Sacred Monkey Forest",
+    "cap": "Pura Dalem Agung Padangtegal, a temple inside Ubud's Sacred Monkey Forest.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "っ"
+  },
+  {
+    "page": "blog/bali-10-day-itinerary-mid-range.html",
+    "slug": "bali-tanah-lot",
+    "before": "<!-- DAY 6 -->",
+    "file": "File:TanahLot 2014.JPG",
+    "crop": [
+      0.2,
+      0.2,
+      1,
+      0.875
+    ],
+    "alt": "Tanah Lot temple's thatched shrines on a rock island, with waves breaking on the reef beside it",
+    "cap": "Tanah Lot, the sea temple on its rock off Bali's west coast (Day 5).",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Grayswoodsurrey"
+  },
+  {
+    "page": "blog/bali-10-day-itinerary-mid-range.html",
+    "slug": "bali-uluwatu-cliff",
+    "before": "<!-- DAY 7 -->",
+    "file": "File:Pura Luhur Uluwatu 2017-08-17 (34).jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.944
+    ],
+    "alt": "Uluwatu Temple's shrines on top of a sheer green cliff above the Indian Ocean",
+    "cap": "Pura Luhur Uluwatu on its clifftop, where the Kecak dance is held at sunset (Day 6).",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Paskuu"
+  },
+  {
+    "page": "blog/bali-10-day-itinerary-mid-range.html",
+    "slug": "bali-kelingking",
+    "before": "<!-- DAY 9 -->",
+    "file": "File:Kelingking Beach (T-Rex Bay) of Nusa Penida, Bali (2025) - img 11.jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.85
+    ],
+    "alt": "The green T-Rex-shaped headland above Kelingking Beach on Nusa Penida, with turquoise water and a white sand cove below",
+    "cap": "Kelingking Beach on Nusa Penida from the viewpoint (Day 8).",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Chainwit"
   }
 ]
