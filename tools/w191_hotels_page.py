@@ -176,7 +176,7 @@ def build_body(links):
               'for(var i=0;i<f.length;i++){if(f[i].offsetHeight>0)v=1}'
               'if(!v){var b=document.getElementById("hoBtn");if(b)b.hidden=false}},3000)</script>' % SEARCH)
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
-    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"></div>'
+    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"><i></i></div>'
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Hotels</p>'
             '<h1>Hotels by city, wherever you are going</h1>'
             '<p class="tp-lead">Pick a city to see its hotels, hostels and apartments, then set your dates for prices. '

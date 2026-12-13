@@ -174,7 +174,7 @@ def build_body():
                  % (k, esc(n), "".join(card(*c) for c in cards), food))
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
     faq = faq.replace("our tour packages page.", 'our <a href="/tours?src=activities">tour packages page</a>.', 1)
-    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"></div>'
+    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"><i></i></div>'
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Attractions</p>'
             '<h1>Day trips, tours and tickets, wherever you are going</h1>'
             '<p class="tp-lead">Pick a place, then a city: each button opens tours, day trips and tickets for it, run by '

@@ -1,4 +1,4 @@
-"""w191: the home page's look on /blog and /travel-essentials (13 Dec 2026, B260, owner: "inside pages ... look has to
+"""w193: the home page's look on /blog and /travel-essentials (13 Dec 2026, B260, owner: "inside pages ... look has to
 match... background... etc").
 
 The same look as the home page and the newer pages (/tours, /activities, w187 and w189):
@@ -8,7 +8,7 @@ The same look as the home page and the newer pages (/tours, /activities, w187 an
 - below it the warm paper ground with the home page's faint travel drawings (w187's tiles);
 - DM Sans everywhere instead of Plus Jakarta Sans and Instrument Serif, section titles bold like the home page;
 - the home page's two little planes flying across the paper (w187's plane layer, fixed behind the content), and a third, white
-  one with a soft navy outline on its own slower path (white_plane());
+  one with a soft navy outline on its own slower path (tools/white_planes.py);
 - the guide cards and the Pocket Guides box as see-through glass like the /tours cards (owner, 13 Dec 2026: "more transparent, glass like, translucent"): mostly clear white, a bright top edge, a teal-to-red rim; chips and search box lighter.
 No words, links, prices or partner blocks change: the header keeps its own title and lines, only moved into the band.
 
@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import w187_tours_page as T  # noqa: E402  the menu CSS, the paper tiles and the stars
+import white_planes  # noqa: E402
 
 PUB = T.PUB
 PAGES = {
@@ -34,7 +35,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;
 
 
 def die(msg):
-    sys.exit("w191: " + msg)
+    sys.exit("w193: " + msg)
 
 
 def css_rule(prefix):
@@ -45,36 +46,6 @@ def css_rule(prefix):
     return "\n".join(lines)
 
 
-def white_plane():
-    """a third plane, white with a faint grey edge so it shows on the paper (owner, 13 Dec 2026: "can you add a white
-    plane also? in the background, floating around like the pink and green one?"); its own path, slower than the others"""
-    import math
-    from urllib.parse import quote
-    W, H = 600, 500  # the teal plane's tile, so as many white planes as teal ones, at its angle (-39.8 degrees)
-    ang = math.degrees(math.atan2(-H, W))
-    dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    spots = ((90, 420), (450, 300), (240, 170))  # three a tile, spread out (owner: "some more white please..")
-    plane = ("<path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/><path d='M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z'/>"
-             "<path d='M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z'/>")
-    # the same plane and trail as the teal and red ones (w187): 1.15 scale, seven fading dots; white, with the same
-    # shape again in grey a hair below it as a shadow, no outline, so the shape stays crisp and shows on the paper
-    # (owner: "similar shape of green and pink")
-    body = ""
-    for x0, y0 in spots:
-        body += "<g fill='#a9a294'>%s</g>" % "".join(
-            "<circle cx='%.1f' cy='%.1f' r='1.3' fill-opacity='%.2f'/>" % (x0 - dx * (13 + 9 * k), y0 - dy * (13 + 9 * k), .7 - k * .08)
-            for k in range(7))
-        body += ("<g transform='translate(%d %d) rotate(%.1f) scale(1.15)'><g fill='#0f0f23' fill-opacity='.28' "
-                 "transform='translate(.35 .55)'>%s</g><g fill='#fff'>%s</g></g>" % (x0, y0, ang, plane, plane))
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 %d %d'>%s</svg>" % (W, H, W, H, body))
-    url = "data:image/svg+xml," + quote(svg, safe="/:=' ,.-()")
-    return (".ps-fly>i{position:fixed;left:-%dpx;top:0;width:calc(100vw + %dpx);height:calc(100vh + %dpx);pointer-events:none;"
-            "will-change:transform;background:url(\"%s\") 0 120px/%dpx %dpx;"
-            "animation:psFlyW 85s linear infinite}\n@keyframes psFlyW{to{transform:translate(%dpx,-%dpx)}}\n"
-            "@media (prefers-reduced-motion:reduce){.ps-fly>i{animation:none}}"
-            % (W, W, H, url, W, H, W, H))
-
-
 def build_css():
     tiles = re.search(r'\.tp\{position:relative;isolation:isolate;(background-color:var\(--paper\);background-image:.*?);?\}\n', T.CSS, re.S)
     if not tiles:
@@ -83,7 +54,8 @@ def build_css():
     nav = "\n".join(l for l in T.CSS.splitlines() if l.startswith((".nav,", ".nav .nav-brand", ".nav-links>a", "@media (max-width:1024px){.nav-links.open", ".mobile-menu-btn")))
     if nav.count("\n") < 4:
         die("w187 CSS: the dark menu lines were not all found")
-    fly = "\n".join(l for l in T.CSS.splitlines() if l.startswith((".tp>.tp-fly::", "@keyframes tpFly", "@media (prefers-reduced-motion:reduce){.tp>.tp-fly")))
+    fly = "\n".join(l for l in T.CSS.splitlines() if l.startswith((".tp>.tp-fly::", "@keyframes tpFly", "@media (prefers-reduced-motion:reduce){.tp>.tp-fly"))
+                     and ".tp-fly>i" not in l)  # w187's white planes come from white_planes here too
     if fly.count("\n") != 5:
         die("w187 CSS: the flying plane lines were not all found")
     fly = fly.replace(".tp>.tp-fly", ".ps-fly")
@@ -91,9 +63,9 @@ def build_css():
     assert fly.count("%23E94560") == 2, "w187 CSS: the red plane colour was not found twice"
     fly = fly.replace("%23E94560", "%23F2902F")
     fly = ".ps-fly{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}\n" + fly
-    fly += "\n" + white_plane()
+    fly += "\n" + white_planes.css(".ps-fly>i")
     return """<style id="ps-inside-css">
-/* w191 (B260): the home page's look on the inside pages */
+/* w193 (B260): the home page's look on the inside pages */
 :root{--font-body:'DM Sans',sans-serif;--font-display:'DM Sans',sans-serif;--bg:#f7f2ea;--text:#0f0f23}
 body{font-family:'DM Sans',sans-serif;%s}
 %s
@@ -183,9 +155,9 @@ def main():
         s = s.replace("</head>", css + "</head>", 1)
         if s != old:
             open(path, "w", encoding="utf-8").write(s)
-            print("w191: updated public/" + name)
+            print("w193: updated public/" + name)
         else:
-            print("w191: public/%s already up to date" % name)
+            print("w193: public/%s already up to date" % name)
 
 
 if __name__ == "__main__":

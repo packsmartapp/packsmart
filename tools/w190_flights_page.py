@@ -339,7 +339,7 @@ def build_body(r):
         die("routes in flight_routes.json not on the page: " + ", ".join(sorted(set(r) - used)))
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
     faq = faq.replace("our visa check tells you", '<a href="/blog/do-i-need-a-visa-for-japan?src=flights">our visa check</a> tells you', 1)
-    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"></div>'
+    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"><i></i></div>'
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Flights</p>'
             '<h1>Find your flight, then the cheapest dates to fly</h1>'
             '<p class="tp-lead">Search your route and dates below, or start from a popular route: each one shows the '

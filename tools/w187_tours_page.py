@@ -492,6 +492,7 @@ CSS = """<style id="tp-css">
 @keyframes tpFlyA{to{transform:translate(600px,-500px)}}
 @keyframes tpFlyB{to{transform:translate(-1050px,390px)}}
 @media (prefers-reduced-motion:reduce){.tp>.tp-fly::before,.tp>.tp-fly::after{animation:none}}
+@@WHITE_PLANES@@
 .tp-wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .tp-hero{position:relative;overflow:hidden;background:radial-gradient(45% 60% at 92% 0%,rgba(0,201,167,.22),transparent 70%),radial-gradient(40% 55% at 0% 100%,rgba(233,69,96,.2),transparent 70%),radial-gradient(120% 90% at 70% 10%,#24275a 0%,#13142e 55%,#0b0b1d 100%);color:#fff;padding:120px 0 250px}
 .tp-hero>.tp-wrap{position:relative;z-index:1}
@@ -595,6 +596,9 @@ CSS = """<style id="tp-css">
 @media (max-width:760px){.tp-hero{padding:96px 0 170px}.tp-band{height:170px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%);mask-image:linear-gradient(to bottom,transparent,#000 18%)}.tp-path{height:18px}.tp-walk{width:259px;height:83px;bottom:3px;animation-duration:45s}.tp-local{transform:scale(.7);bottom:5px}.tp-scoot{left:calc(71% + 16px)}.tp-cast.on .tp-scoot{animation-name:tpRideP}@keyframes tpRideP{from{transform:translateX(calc(29vw + 50px)) scale(.7)}to{transform:scale(.7)}}.tp-place{bottom:auto;top:20px}.tp-hero .tp-wrap{grid-template-columns:1fr}.tp-fan{height:150px;max-width:340px;width:100%}.tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.tp-pc:nth-child(1){top:14px}.tp-pc:nth-child(3){left:auto;right:70px;top:70px}.tp-fit .tp-wrap{grid-template-columns:1fr}}
 </style>
 """
+
+import white_planes  # noqa: E402  the white planes (B263), as on the home page and /blog
+CSS = CSS.replace("@@WHITE_PLANES@@", white_planes.css(".tp>.tp-fly>i"))
 
 
 # a tour group walking along the foot of the hero (12 Dec 2026, B208, owner: "some character of this page, maybe some
@@ -950,7 +954,7 @@ def build_body():
             '</div></div></div></section>'
             % (sk, esc(st), TR % (sp, sk)))
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
-    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"></div>'
+    return ('<main class="tp"><div class="tp-fly" aria-hidden="true"><i></i></div>'
             '<section class="tp-hero">' + walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Guided tour packages</p>'
             '<h1>Rather book one trip than plan every train and hotel?</h1>'
             '<p class="tp-lead">Compare guided multi-day tours: a set route you book once, with a guide and much of the '

@@ -931,6 +931,19 @@ def book_icons(s):
                      % (key, HP_BK_ICONS[key]), sec, count=1, flags=re.S)
     return s[:i] + sec + s[j:]
 
+def fly_white(s):
+    """the white planes behind the page (13 Dec 2026, B263, owner: "the white planes should come in home, package tours,
+    flights, hotels, and activities too"): tools/white_planes.py, one fixed layer next to body::before and ::after, rewritten
+    on every run"""
+    import white_planes
+    s = re.sub(r'<style id="hm-flyw-css">.*?</style>\n', "", s, flags=re.S)
+    s = s.replace('<i class="hm-flyw" aria-hidden="true"></i>\n', "")
+    if s.count("\n</head>\n<body>\n") != 1:
+        die("index.html: the end of the head and the body tag were not found once")
+    css = '<style id="hm-flyw-css">.hm-flyw{z-index:-1}\n%s</style>\n' % white_planes.css(".hm-flyw")
+    return s.replace("\n</head>\n<body>\n", "\n" + css + "</head>\n<body>\n" + '<i class="hm-flyw" aria-hidden="true"></i>\n', 1)
+
+
 def book_deco(s):
     """Book section lift (owner, 12 Dec 2026): a drawn flight route, a faint globe and stars behind the glass cards.
     Runs on every build (the markup is built once by lower()); replaces its own SVG so edits here take effect."""
@@ -1003,6 +1016,7 @@ def main():
     s = book_packages(s)
     s = book_deco(s)
     s = book_icons(s)
+    s = fly_white(s)
     s = home_plan_view.apply(s, write_scene, PV_DESTS)
     if "heroCanvas" in s:
         die("heroCanvas still referenced")

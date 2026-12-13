@@ -257,8 +257,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w189_activities_page.py` | w189: build public/activities.html, "Tours and activities", our own page of day trips, tours and tickets by place |
 | `w190_flights_page.py` | w190: build public/flights.html, "Flights", in the look of /tours and /activities (12 Dec 2026, B227, owner: "flights |
 | `w191_hotels_page.py` | w191: build public/hotels.html, "Hotels by city", our own page of hotel searches by place (12 Dec 2026, B229, owner: |
-| `w191_inside_look.py` | w191: the home page's look on /blog and /travel-essentials (13 Dec 2026, B260, owner: "inside pages ... look has to |
 | `w192_footer_hotels.py` | w192: the footer's "Flights & Hotels" link becomes two links, "Flights" (/flights) and "Hotels" (/hotels), on every |
+| `w193_inside_look.py` | w193: the home page's look on /blog and /travel-essentials (13 Dec 2026, B260, owner: "inside pages ... look has to |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
@@ -272,6 +272,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `tile_icons.py` | Drawn icons for the "What do you need first?" tiles (9 Dec 2026, owner: "these icons look dated"), in the same hand as |
 | `tours_card.py` | The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (Japan) and w170 (beyond Japan). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |
+| `white_planes.py` | White planes flying behind the paper pages (13 Dec 2026, B262, B263; owner: "can you add a white plane also? in the |
 | `wide_boxes.py` | Wide-screen layouts for the partner boxes (airport transfer, eSIM, car hire, travel insurance, travel SIM, day tours). |
 | `404_body.html` | data file read by the scripts above |
 | `about_eval.mjs` | data file read by the scripts above |
