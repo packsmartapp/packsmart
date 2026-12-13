@@ -1109,7 +1109,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var TOT=null,SEL={a:'arr',d:'dep',w:'way',jr:'jr',zo:'zoo',sa:'sanrio',hs:'hstyle',fs:'fstyle',fr:'from'},OWN={ho:'hotel',fo:'food',fl:'fly'};
 function qs(){var q=[];Object.keys(S).forEach(function(k){q.push(k+'='+S[k]);});Object.keys(SEL).forEach(function(k){var v=document.getElementById(SEL[k]).value;if(v&&v!=='0')q.push(k+'='+encodeURIComponent(v));});
  Object.keys(OWN).forEach(function(k){var v=num(OWN[k]);if(v)q.push(k+'='+Math.round(v));});q.push('st='+(STYLE||'x'));if(CUR!=='JPY')q.push('cu='+CUR);return q.join('&');}
-function saveUrl(){try{history.replaceState(null,'',location.pathname+'?'+qs());}catch(e){}}
+/* the address keeps where the visitor came from (13 Dec 2026, B266): src, the ad click ids and utm tags stay in front of the
+   planner's own values, or GA4 (which reads the address when it loads, after the first save) and Google Ads lose the paid click */
+var KEEPQ=(function(){var k=[];try{new URLSearchParams(location.search).forEach(function(v,n){if(/^(src|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|utm_[a-z]+)$/.test(n))k.push(encodeURIComponent(n)+'='+encodeURIComponent(v));});}catch(e){}return k.length?k.join('&')+'&':'';})();
+function saveUrl(){try{history.replaceState(null,'',location.pathname+'?'+KEEPQ+qs()+location.hash);}catch(e){}}
 function summary(){var w=[S.ad+S.tn+' adult'+(S.ad+S.tn>1?'s':'')];if(S.ch)w.push(S.ch+' child'+(S.ch>1?'ren':''));if(S.in)w.push(S.in+' under 6');
  var n=CK.filter(function(k){return S[k];}).map(function(k){return S[k]+' in '+D.areaNames[k];});return 'Japan: '+w.join(', ')+'; '+(n.join(', ')||'no nights yet')+'.';}
 function done(){try{return JSON.parse(localStorage.getItem('budgetDone')||'{}')||{};}catch(e){return {};}}
