@@ -886,6 +886,9 @@ function track(s,x){ev('budget_calc',{event_category:'engagement',status:s,item:
    (the key event to import into Google Ads as a conversion). GetYourGuide links carry "-ads" in cmp for a paid visitor. */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ps-placement]');if(!a)return;var pl=a.getAttribute('data-ps-placement');
  if(ATTR.paid&&/getyourguide\.com/.test(a.href)&&!/cmp=[^&]*-ads/.test(a.href))a.href=a.href.replace(/(cmp=[^&#]*)/,'$1-ads');
+ /* the multi-day tour links carry the ad too (13 Dec 2026, B267): budget-tours-gads-in, family-tours-ads-ph, so the tour partner's
+    report tells Google, Meta and unpaid visitors apart */
+ if(ATTR.paid&&/tourradar\.com/.test(a.href)&&!/utm_campaign=[^&#]*-g?ads-/.test(a.href)){var ac=((ATTR.src||'').match(/^g?ads_[a-z]+/)||['ads'])[0].replace('_','-');a.href=a.href.replace(/(utm_campaign=[^&#]*)/,'$1-'+ac);}
  ev('affiliate_interact',{event_category:'monetization',placement:pl});ev('budget_partner',{placement:pl});},true);
 var arr=document.getElementById('arr'),dep=document.getElementById('dep'),way=document.getElementById('way');
 Object.keys(D.airport).forEach(function(k){arr.add(new Option(D.airport[k].name,k));dep.add(new Option(D.airport[k].name,k));});
