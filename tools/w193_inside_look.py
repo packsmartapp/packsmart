@@ -139,6 +139,7 @@ HERO_PAGES = {
     "terms.html": ("page-hero", ()),
     "privacy-policy.html": ("page-hero", ()),
     "affiliate-disclosure.html": ("page-hero", ()),
+    "how-we-check.html": ("page-hero", ()),  # w194, 13 Dec 2026 (B273)
 }
 
 
