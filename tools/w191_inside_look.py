@@ -8,7 +8,7 @@ The same look as the home page and the newer pages (/tours, /activities, w187 an
 - below it the warm paper ground with the home page's faint travel drawings (w187's tiles);
 - DM Sans everywhere instead of Plus Jakarta Sans and Instrument Serif, section titles bold like the home page;
 - the home page's two little planes flying across the paper (w187's plane layer, fixed behind the content);
-- the guide cards, chips, search box and the Pocket Guides box as frosted glass with a soft shadow, like /tours.
+- the guide cards and the Pocket Guides box as see-through glass like the /tours cards (owner, 13 Dec 2026: "more transparent, glass like, translucent"): mostly clear white, a bright top edge, a teal-to-red rim; chips and search box lighter.
 No words, links, prices or partner blocks change: the header keeps its own title and lines, only moved into the band.
 
 The markup move runs once (marker class="ps-ih"); the CSS block <style id="ps-inside-css"> is rewritten on every run.
@@ -82,12 +82,13 @@ body{font-family:'DM Sans',sans-serif;%s}
 .filter-label{color:#0f0f23}
 .filter-btn,.cty-btn,.te-jump a{background:rgba(255,255,255,.6);border-color:rgba(15,15,35,.12)}
 .filter-btn.active,.cty-btn.active{background:#00C9A7;border-color:#00C9A7;color:#fff}
-.blog-card,.pocket-hub{background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 1px rgba(255,255,255,.9),0 22px 40px -26px rgba(15,15,35,.4),0 8px 18px -12px rgba(15,15,35,.16)}
-.blog-card:hover{box-shadow:inset 0 2px 1px rgba(255,255,255,.9),0 28px 48px -24px rgba(15,15,35,.45),0 10px 20px -12px rgba(15,15,35,.2)}
+.blog-card,.pocket-hub{position:relative;isolation:isolate;background:radial-gradient(70%% 40%% at 15%% 0%%,rgba(255,255,255,.5),transparent 70%%),linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.12) 50%%,rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -18px 34px rgba(255,255,255,.35),0 26px 46px -26px rgba(15,15,35,.42),0 8px 18px -12px rgba(15,15,35,.18)}
+.blog-card::before,.pocket-hub::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,rgba(0,201,167,.75),rgba(255,255,255,.6) 30%%,rgba(255,255,255,.2) 70%%,rgba(233,69,96,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.blog-card:hover{box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -18px 34px rgba(255,255,255,.35),0 30px 50px -24px rgba(15,15,35,.46),0 10px 20px -12px rgba(15,15,35,.2)}
 .footer{background:#efe8dc;border-top-color:rgba(15,15,35,.06)}
 .blog-card-img{height:auto!important;aspect-ratio:2/1}
-.blog-card .tag{background:rgba(232,248,243,.85)}
-@media (min-width:761px){.blog-card,.pocket-hub{-webkit-backdrop-filter:blur(3px) saturate(1.4);backdrop-filter:blur(3px) saturate(1.4)}}
+.blog-card .tag{background:rgba(232,248,243,.55);border:1px solid rgba(160,225,206,.8)}
+@media (min-width:761px){.blog-card,.pocket-hub{-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}}
 @media (max-width:760px){.ps-ih{padding:96px 0 36px}.ps-ih-wrap{grid-template-columns:1fr;gap:20px}.ps-ih .tp-fan{height:150px;max-width:340px;width:100%%}.ps-ih .tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.ps-ih .tp-pc:nth-child(3){left:auto;right:70px;top:70px}.page-wrapper{padding-top:2rem}.ps-ih-sky{-webkit-mask-image:none;mask-image:none;opacity:.55}}
 </style>
 """ % (paper, nav, css_rule(".tp-pc"), fly)
