@@ -65,5 +65,73 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "author": "Tamorlan"
+  },
+  {
+    "page": "blog/vietnam-10-day-itinerary-mid-range.html",
+    "slug": "vietnam-hoan-kiem-turtle-tower",
+    "before": "<!-- DAY 3-4 -->",
+    "file": "File:TurtleTower HoanKiemLake Hanoi.jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.75
+    ],
+    "alt": "Turtle Tower lit up at night on its small island in Hoan Kiem Lake, Hanoi, reflected in the water",
+    "cap": "Turtle Tower on Hoan Kiem Lake, Hanoi, lit up after dark.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Tillea"
+  },
+  {
+    "page": "blog/vietnam-10-day-itinerary-mid-range.html",
+    "slug": "vietnam-ha-long-bay",
+    "before": "<!-- DAY 5 -->",
+    "file": "File:Halong Bay in Vietnam.jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.85
+    ],
+    "alt": "Tall limestone karst islands rising straight out of calm water in Ha Long Bay, with a small boat in the distance",
+    "cap": "Limestone karsts in Ha Long Bay, the view from the deck on Days 3 and 4.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Thomas Hirsch"
+  },
+  {
+    "page": "blog/vietnam-10-day-itinerary-mid-range.html",
+    "slug": "vietnam-hoi-an-river",
+    "before": "<!-- DAY 6 -->",
+    "file": "File:10549-Hoi-An (37621348460).jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.949
+    ],
+    "alt": "Yellow shophouses along the Thu Bon River in Hoi An's Ancient Town, with two wooden boats moored in the foreground",
+    "cap": "Hoi An's Ancient Town from across the Thu Bon River.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "xiquinhosilva"
+  },
+  {
+    "page": "blog/vietnam-10-day-itinerary-mid-range.html",
+    "slug": "vietnam-hcmc-sunset",
+    "before": "<!-- DAY 9 -->",
+    "file": "File:Ho Chi Minh City during sunset (50332857462).jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.915
+    ],
+    "alt": "Ho Chi Minh City's towers and lit-up roads under a pink sunset sky, seen from a high building",
+    "cap": "Ho Chi Minh City at sunset, the kind of view the rooftop bars on Day 8 look out on.",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0",
+    "author": "News NH"
   }
 ]
