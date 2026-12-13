@@ -253,6 +253,10 @@ body{font-family:'DM Sans',sans-serif;background-color:#f7f2ea;background-image:
 .ps-ih-text{padding-bottom:44px}.ps-ih-text .ps-ih-wrap{grid-template-columns:minmax(0,1fr)}
 .pga{padding-top:2.4rem}
 .contact-grid{margin-top:2.4rem;max-width:920px}
+.section,.content,.pga{max-width:1180px;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.section>h2,.section>p,.content>h2,.content>h3,.content>p,.content>ul,.content>ol,.content>.highlight-box,.pga>p{max-width:860px}
+@media (min-width:900px){.features-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ps-ic{width:52px;height:52px;font-size:0!important;line-height:0}.contact-card .ps-ic{margin-left:auto;margin-right:auto}
 .section h2,.content h2,.pga h2,.form-section h2,.faq-section h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.02em}
 .section h2 em,.content h2 em,.form-section h2 em,.faq-section h2 em,h2 em{font-style:normal;color:#00a68a}
 @media (max-width:760px){.ps-ih{padding:96px 0 36px}.ps-ih-wrap{grid-template-columns:1fr;gap:20px}.ps-ih .tp-fan{height:150px;max-width:340px;width:100%}.ps-ih .tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.ps-ih .tp-pc:nth-child(3){left:auto;right:70px;top:70px}.page-wrapper{padding-top:2rem}.ps-ih-sky{-webkit-mask-image:none;mask-image:none;opacity:.55}}
@@ -275,32 +279,32 @@ body{font-family:'DM Sans',sans-serif;background-color:#f7f2ea;background-image:
     <p>Enter your destination, dates, travel mode, and activities. PackSmart generates a complete preparation plan in about 30 seconds.</p>
     <div class="features-grid">
         <div class="feature-card">
-            <div class="icon">📋</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="12" y="8" width="40" height="48" rx="5" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 22h20M24 32h20M24 42h14" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 22h1M17 32h1M17 42h1" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/></svg></div>
             <h3>Smart Itinerary</h3>
             <p>Personalized day-by-day plan with packing lists tailored to your destination's weather, activities, and travel mode.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🛂</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><rect x="15" y="8" width="34" height="48" rx="5" fill="#3f6fb8" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="27" r="9" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 27h18M32 18c-4 5-4 13 0 18M32 18c4 5 4 13 0 18" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 45h16" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>Visa & Documents</h3>
             <p>Instant visa requirements, document checklists, and entry rules based on your nationality and destination.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🛡️</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z" fill="#7ad3b8" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 32l7 7 12-14" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <h3>Safety Alerts</h3>
             <p>Real-time safety information, scam warnings, health advisories, and emergency contacts for your destination.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">💰</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><ellipse cx="26" cy="46" rx="16" ry="6" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 38v8M42 38v8" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="38" rx="16" ry="6" fill="#f7d878" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44" cy="22" r="13" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 15v14M40 18h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>Budget Breakdown</h3>
             <p>Estimated daily costs for food, transport, accommodation, and activities at your destination.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🗺️</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M8 16l14-6 20 6 14-6v38l-14 6-20-6-14 6z" fill="#f7e1b5" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 10v38M42 16v38" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 36l6-6 4 4 6-8" fill="none" stroke="#e94560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <h3>Local Tips</h3>
             <p>Cultural customs, tipping etiquette, local transport hacks, and must-know phrases.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">✈️</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M30 8c3 0 4 3 4 6v12l20 12v5l-20-6v12l6 5v4l-10-3-10 3v-4l6-5V37l-20 6v-5l20-12V14c0-3 1-6 4-6z" fill="#9fc0e0" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>5 Travel Modes</h3>
             <p>Tailored plans for flights, road trips, trains, buses, and cruises — each with mode-specific advice.</p>
         </div>
@@ -313,32 +317,32 @@ body{font-family:'DM Sans',sans-serif;background-color:#f7f2ea;background-image:
     <p>Once your plan is ready, compare options on PackSmart and book with the provider you choose.</p>
     <div class="features-grid">
         <div class="feature-card">
-            <div class="icon">🛫</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M30 8c3 0 4 3 4 6v12l20 12v5l-20-6v12l6 5v4l-10-3-10 3v-4l6-5V37l-20 6v-5l20-12V14c0-3 1-6 4-6z" fill="#9fc0e0" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>Flights</h3>
             <p>Search and compare flights across 100+ airlines. Find the best fares, routes, and connections in real time.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🏨</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M10 30L32 12l22 18" fill="#e94560" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 28v26h36V28" fill="#f7e1b5" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 54V40h10v14" fill="#9fc0e0" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>Hotels</h3>
             <p>Compare prices from millions of properties worldwide, powered by trusted reviews and real traveler ratings.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🎟️</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M8 20h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#f2c94c" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 20v24" fill="none" stroke="#1f2937" stroke-width="3" stroke-dasharray="3 4"/><path d="M16 30h16M16 36h10" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>Tours & Activities</h3>
             <p>Discover guided tours, skip-the-line tickets, and unique experiences at your destination.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">📶</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="#e6f0fb" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 30a20 20 0 0 1 28 0M23 36a12 12 0 0 1 18 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="43" r="3.4" fill="#1f2937"/></svg></div>
             <h3>eSIM & Connectivity</h3>
             <p>Stay connected abroad with eSIM data plans — no roaming fees, no SIM swaps, instant activation.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🚗</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M8 40v-6l6-12a4 4 0 0 1 4-2h28a4 4 0 0 1 4 2l6 12v6a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#e94560" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 32l4-8h22l4 8z" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="45" r="6" fill="#374151" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44" cy="45" r="6" fill="#374151" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
             <h3>Car Rentals</h3>
             <p>Compare local car rental deals for road trips and self-drive adventures at your destination.</p>
         </div>
         <div class="feature-card">
-            <div class="icon">🛡️</div>
+            <div class="icon ps-ic"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z" fill="#7ad3b8" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 32l7 7 12-14" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <h3>Travel Insurance</h3>
             <p>Protect your trip with coverage for medical emergencies, cancellations, and lost luggage.</p>
         </div>

@@ -182,6 +182,18 @@ DRAW = {
                  '<path d="M30 42c-2 6-6 10-12 12" fill="none" stroke="#7ad3b8" stroke-width="3" stroke-linecap="round"/>' % (S, S, S)),
     "shopping": _svg('<path d="M12 22h40l-3 32H15z" fill="#e94560" %s/><path d="M24 26v-8a8 8 0 0 1 16 0v8" fill="none" %s/>' % (S, S)),
     "question": _svg('<circle cx="32" cy="32" r="23" fill="#fff3c4" %s/><path d="M25 25a7 7 0 1 1 10 6c-2 1-3 3-3 5v2" fill="none" %s/><circle cx="32" cy="45" r="2.6" fill="#1f2937"/>' % (S, S)),
+    # for About and Contact (13 Dec 2026, B265, owner: "icons are dated")
+    "shield": _svg('<path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z" fill="#7ad3b8" %s/>'
+                   '<path d="M23 32l7 7 12-14" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' % S),
+    "mail": _svg('<rect x="8" y="14" width="48" height="36" rx="5" fill="#fff" %s/><path d="M10 17l22 17 22-17" fill="none" %s/>'
+                 '<circle cx="50" cy="16" r="7" fill="#e94560" %s/>' % (S, S, S)),
+    "bug": _svg('<ellipse cx="32" cy="38" rx="14" ry="17" fill="#e94560" %s/><circle cx="32" cy="18" r="8" fill="#374151" %s/>'
+                '<path d="M32 22v33M18 32H8M18 42H8M46 32h10M46 42h10M27 12l-4-6M37 12l4-6" fill="none" %s/>'
+                '<circle cx="25" cy="33" r="2.6" fill="#1f2937"/><circle cx="39" cy="44" r="2.6" fill="#1f2937"/>' % (S, S, S)),
+    "bulb": _svg('<path d="M32 6a17 17 0 0 0-10 31c2 2 3 4 3 7h14c0-3 1-5 3-7A17 17 0 0 0 32 6z" fill="#f2c94c" %s/>'
+                 '<path d="M25 50h14M27 56h10" fill="none" %s/><path d="M28 30l4 4 4-4" fill="none" %s/>' % (S, S, S)),
+    "wifi": _svg('<circle cx="32" cy="32" r="24" fill="#e6f0fb" %s/><path d="M18 30a20 20 0 0 1 28 0M23 36a12 12 0 0 1 18 0" fill="none" %s/>'
+                 '<circle cx="32" cy="43" r="3.4" fill="#1f2937"/>' % (S, S)),
     "pin": _svg('<path d="M32 58S12 36 12 24a20 20 0 0 1 40 0c0 12-20 34-20 34z" fill="#e94560" %s/><circle cx="32" cy="24" r="7" fill="#fff" %s/>' % (S, S)),
 }
 

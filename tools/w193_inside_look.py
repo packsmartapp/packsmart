@@ -29,6 +29,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tile_icons as TI  # noqa: E402  the drawn card icons
 import w187_tours_page as T  # noqa: E402  the menu CSS, the paper tiles and the stars
 import white_planes  # noqa: E402
 
@@ -108,6 +109,10 @@ body{font-family:'DM Sans',sans-serif;%s}
 .ps-ih-text{padding-bottom:44px}.ps-ih-text .ps-ih-wrap{grid-template-columns:minmax(0,1fr)}
 .pga{padding-top:2.4rem}
 .contact-grid{margin-top:2.4rem;max-width:920px}
+.section,.content,.pga{max-width:1180px;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.section>h2,.section>p,.content>h2,.content>h3,.content>p,.content>ul,.content>ol,.content>.highlight-box,.pga>p{max-width:860px}
+@media (min-width:900px){.features-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ps-ic{width:52px;height:52px;font-size:0!important;line-height:0}.contact-card .ps-ic{margin-left:auto;margin-right:auto}
 .section h2,.content h2,.pga h2,.form-section h2,.faq-section h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.02em}
 .section h2 em,.content h2 em,.form-section h2 em,.faq-section h2 em,h2 em{font-style:normal;color:#00a68a}
 @media (max-width:760px){.ps-ih{padding:96px 0 36px}.ps-ih-wrap{grid-template-columns:1fr;gap:20px}.ps-ih .tp-fan{height:150px;max-width:340px;width:100%%}.ps-ih .tp-pc{width:150px;border-width:5px;border-bottom-width:14px}.ps-ih .tp-pc:nth-child(3){left:auto;right:70px;top:70px}.page-wrapper{padding-top:2rem}.ps-ih-sky{-webkit-mask-image:none;mask-image:none;opacity:.55}}
@@ -148,6 +153,24 @@ def hero(kick, inner, keys):
             % (sky, kick, inner, "".join(pic(k) for k in keys)))
 
 
+# the emoji on About's and Contact's cards become drawings (owner, 13 Dec 2026: "icons are dated"), by the card's title
+CARD_ICONS = {
+    "Smart Itinerary": "list", "Visa & Documents": "passport", "Safety Alerts": "shield", "Budget Breakdown": "money",
+    "Local Tips": "map", "5 Travel Modes": "plane", "Flights": "plane", "Hotels": "house", "Tours & Activities": "ticket",
+    "eSIM & Connectivity": "wifi", "Car Rentals": "car", "Travel Insurance": "shield",
+    "Email Us": "mail", "Report a Bug": "bug", "Feature Request": "bulb",
+}
+
+
+def card_icons(name, s):
+    def rep(m):
+        title = m.group(3)
+        if title not in CARD_ICONS:
+            die(name + ": no drawing for the card " + title)
+        return '<div class="icon ps-ic">%s</div>%s<h3>%s</h3>' % (TI.DRAW[CARD_ICONS[title]], m.group(2), title)
+    return re.sub(r'<div class="icon(?: ps-ic)?">(.*?)</div>(\s*)<h3>(.*?)</h3>', rep, s, flags=re.S)
+
+
 def hero_page(name, cls, keys, css):
     path = os.path.join(PUB, name)
     s = open(path, encoding="utf-8").read()
@@ -176,6 +199,7 @@ def hero_page(name, cls, keys, css):
                        lambda _: '<div class="tp-fan" aria-hidden="true">%s</div></div></section>' % "".join(pic(k) for k in keys), s, count=1, flags=re.S)
         if n != 1:
             die(name + ": the postcards were not found")
+    s = card_icons(name, s)
     s = re.sub(r'<style id="ps-inside-css">.*?</style>\n', "", s, flags=re.S)
     s = s.replace(FONTS + "\n", "")
     if s.count('<section class="ps-ih') != 1:
