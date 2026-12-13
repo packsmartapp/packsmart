@@ -13617,7 +13617,7 @@ export default [
 },
 {
 "t": "nagoya > Nagoya Station and Nagoya: official sources > Ghibli Park (Ghibli Park Co., Ltd., read 2 Dec 2026)",
-"x": "- Fake websites: the home page's What's New, 10 Dec 2026: \"Warning: Please be aware of fake websites of Ghibli Park\".\n  (Source: Ghibli Park, https://ghibli-park.jp/en/ , read 11 Dec 2026). On 11 Dec 2026 the ticket page still showed the\n  February line and no March 2027 sale date (by the rule it would be the 10th two months ahead; not yet posted). The maintenance closure of 30 Nov to 8 Dec 2026\n  (notice of 24 Nov 2026) is over; removed from the pages on 11 Dec 2026.",
+"x": "- Fake websites: the home page's What's New, 10 Dec 2026: \"Warning: Please be aware of fake websites of Ghibli Park\".\n  (Source: Ghibli Park, https://ghibli-park.jp/en/ , read 11 Dec 2026). On 11 Dec 2026 the ticket page still showed the\n  February line and no March 2027 sale date (by the rule it would be the 10th two months ahead; not yet posted). Re-read 13 Dec 2026 (English and Japanese ticket pages): still no March 2027 date; the visible box is 「＜2027年2月分＞ 12月10日(木) 14：00から販売」 (\"3月入場分は好評販売中\" on the Japanese page sits inside an HTML comment, not shown). The Japanese page also shows the Aichi Residents' Day lottery for 27 March 2027 (applications 15 to 19 Dec 2026, Aichi residents only): not for our readers. The English page still carries a stale line \"Tickets for February and March 2025 are now on sale.\"; ignore it. The maintenance closure of 30 Nov to 8 Dec 2026\n  (notice of 24 Nov 2026) is over; removed from the pages on 11 Dec 2026.",
 "u": [
 "https://ghibli-park.jp/en/"
 ]
