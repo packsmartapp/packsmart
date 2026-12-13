@@ -260,6 +260,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w192_footer_hotels.py` | w192: the footer's "Flights & Hotels" link becomes two links, "Flights" (/flights) and "Hotels" (/hotels), on every |
 | `w193_inside_look.py` | w193: the home page's look on /blog and /travel-essentials (13 Dec 2026, B260, owner: "inside pages ... look has to |
 | `w194_how_we_check.py` | w194: "How we check facts" (/how-we-check) and a trust strip on the home page and the Japan hub (13 Dec 2026, B273). |
+| `w195_how_we_check_links.py` | w195: links to "How we check facts" (/how-we-check) in the site footer and on About. |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
