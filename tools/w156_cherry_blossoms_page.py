@@ -68,8 +68,8 @@ TODAY = "2026-12-05"
 READ_MIN = 12   # placeholder only: w69 sets the real read time from the words on the page
 SRCQ = "art_sakura"   # ?src= on our own links from this page
 
-TITLE = "Cherry Blossoms in Japan 2027: When and Where to See Them | PackSmart Blog"
-H1 = "Cherry Blossoms in Japan 2027: When and Where"
+TITLE = "Cherry Blossom Season in Japan 2027: Dates by City and Where to See Them | PackSmart Blog"
+H1 = "Cherry Blossom Season in Japan 2027: Dates by City"
 DESC = ("Japan cherry blossoms 2027: the usual first and full bloom dates in 14 cities, when the forecast comes out, and "
         "where to see them, with each park's rules.")
 KEYWORDS = ("Japan cherry blossom 2027, cherry blossom forecast 2027, sakura season Japan, when do cherry blossoms bloom "
