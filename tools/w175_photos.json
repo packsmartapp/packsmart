@@ -269,5 +269,90 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "author": "Martin Falbisoner"
+  },
+  {
+    "page": "blog/spain-travel-packing-guide.html",
+    "slug": "spain-barceloneta-aerial",
+    "before": "<ul>\n<li><strong>Weather:</strong> Spring/Fall: 60-75°F (15-24°C); Summer: 80-90°F",
+    "file": "File:Barcelona, Spain (51225532527).jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.944
+    ],
+    "alt": "Aerial view of Barcelona's Barceloneta beach curving along the sea, with the old town's rooftops and the port behind",
+    "cap": "Barceloneta beach and the old town from the air: Barcelona is a city break and a beach stay in one.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "dronepicr"
+  },
+  {
+    "page": "blog/spain-travel-packing-guide.html",
+    "slug": "spain-retiro-crystal-palace",
+    "before": "<ul>\n<li><strong>Weather:</strong> Spring/Fall: 55-75°F (13-24°C); Summer: 85-95°F",
+    "file": "File:Palacio de Cristal del Retiro, Madrid (Spain).jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "alt": "The glass and iron Crystal Palace beside a lake with a fountain, among tall trees in Madrid's Retiro Park",
+    "cap": "The Crystal Palace in Retiro Park, Madrid's green break between museums.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Heparina1985"
+  },
+  {
+    "page": "blog/spain-travel-packing-guide.html",
+    "slug": "spain-seville-cathedral",
+    "before": "<ul>\n<li><strong>Weather:</strong> Spring/Fall: 65-80°F (18-27°C); Summer: 90-105°F",
+    "file": "File:Sevilla Cathedral - Southeast.jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.754
+    ],
+    "alt": "Seville Cathedral's Gothic stonework and the Giralda bell tower under a blue sky",
+    "cap": "Seville Cathedral and the Giralda tower.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ingo Mehling"
+  },
+  {
+    "page": "blog/spain-travel-packing-guide.html",
+    "slug": "spain-la-concha-san-sebastian",
+    "before": "<ul>\n<li><strong>Weather:</strong> Spring/Fall: 55-70°F (13-21°C); Summer: 70-80°F",
+    "file": "File:San Sebastian from Igeldo.jpg",
+    "crop": [
+      0,
+      0.1,
+      1,
+      0.85
+    ],
+    "alt": "La Concha bay in San Sebastián seen from Monte Igueldo, with Santa Clara island in the water and the city along the beach",
+    "cap": "La Concha bay and Santa Clara island, San Sebastián, from Monte Igueldo.",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0",
+    "author": "mikelo"
+  },
+  {
+    "page": "blog/spain-travel-packing-guide.html",
+    "slug": "spain-port-de-soller",
+    "before": "<ul>\n<li><strong>Weather:</strong> Spring/Fall: 65-80°F (18-27°C); Summer: 80-90°F",
+    "file": "File:1. Port de Sóller (Mallorca).jpg",
+    "crop": [
+      0,
+      0,
+      1,
+      0.962
+    ],
+    "alt": "The harbour town of Port de Sóller in Mallorca below wooded hills, with a headland and lighthouse across the bay",
+    "cap": "Port de Sóller on Mallorca's west coast.",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Vicenç Salvador Torres Guerola"
   }
 ]
