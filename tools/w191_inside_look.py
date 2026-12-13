@@ -50,20 +50,20 @@ def white_plane():
     plane also? in the background, floating around like the pink and green one?"); its own path, slower than the others"""
     import math
     from urllib.parse import quote
-    W, H = 1100, 520
+    W, H = 1100, 917  # the teal plane's own angle, -39.8 degrees
     ang = math.degrees(math.atan2(-H, W))
     dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    x0, y0 = 550, 260
+    x0, y0 = 550, 458
     plane = ("<path d='M-9 0 L6 -1.6 L9 0 L6 1.6 Z'/><path d='M-1 0 L-5 -7 L-2 -7 L4 0 L-2 7 L-5 7 Z'/>"
              "<path d='M-8 0 L-10 -3.5 L-8.5 -3.5 L-6 0 L-8.5 3.5 L-10 3.5 Z'/>")
-    # the same plane and trail as the teal and red ones (w187): 1.15 scale, seven fading dots; white, with one faint
-    # grey edge round the whole silhouette (drawn under it) so it shows on the paper (owner: "similar shape of green and pink")
+    # the same plane and trail as the teal and red ones (w187): 1.15 scale, seven fading dots; white, with the same
+    # shape again in grey a hair below it as a shadow, no outline, so the shape stays crisp, so it shows on the paper (owner: "similar shape of green and pink")
     dots = "".join("<circle cx='%.1f' cy='%.1f' r='1.3' fill-opacity='%.2f'/>" % (x0 - dx * (13 + 9 * k), y0 - dy * (13 + 9 * k), .7 - k * .08)
                    for k in range(7))
     svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d' viewBox='0 0 %d %d'>"
            "<g fill='#a9a294'>%s</g>"
            "<g transform='translate(%d %d) rotate(%.1f) scale(1.15)'>"
-           "<g fill='#0f0f23' fill-opacity='.22' stroke='#0f0f23' stroke-opacity='.22' stroke-width='1.6' stroke-linejoin='round'>%s</g>"
+           "<g fill='#0f0f23' fill-opacity='.28' transform='translate(.35 .55)'>%s</g>"
            "<g fill='#fff'>%s</g></g></svg>"
            % (W, H, W, H, dots, x0, y0, ang, plane, plane))
     url = "data:image/svg+xml," + quote(svg, safe="/:=' ,.-()")
