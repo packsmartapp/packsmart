@@ -622,6 +622,13 @@ const CASES = [
   ['We arrive on 20 February, any sakura?', 'japan', /Kawazu/i],
   ['Where can I see cherry blossoms in Kamakura?', 'japan', /Dankazura|Kamakura/i],
   ['Where can I see cherry blossoms at night in Tokyo?', 'japan', /Night cherry blossoms in Tokyo/i],
+  // 13 Dec 2026: before the India cherry blossom ad, the questions an Indian reader would ask on that page (cold and as follow-ups)
+  ['what about Hokkaido?', 'japan', /When is cherry blossom season/, null, ['When do cherry blossoms bloom in Tokyo in 2027?', 'sakura-page']],
+  ['How long does the Japan visa take from India?', 'japan', /approximately one week|VFS|processing/i],
+  ['Is early April good for cherry blossoms in Osaka?', 'japan', /cherry blossoms in Osaka|When is cherry blossom season/, null, ['sakura-page']],
+  ['Will I get vegetarian food in Japan?', 'japan', /vegetarian|vegan/i],
+  ['Which cherry blossom spots are good for a family with kids in Tokyo?', 'japan', /Where can I see cherry blossoms in Tokyo|Ueno/, null, ['sakura-page']],
+  ['How much does a 7 day Japan trip cost from India for two people?', 'japan', /subway|ticket|departure/i],
   ['Are there sakura light-ups in Kyoto?', 'japan', /Night cherry blossoms in Kyoto/i],
   ['night sakura', 'japan', /Night cherry blossoms|yozakura/i, null, ['sakura-page']],
   ['Any light-ups near Kyoto Station?', 'japan', /Toji|KYOTO SAKURA ART/i, null, ['sakura-page']],
