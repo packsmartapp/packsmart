@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 12 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 13 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -27,7 +27,7 @@ Nothing.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 
-## Later (250)
+## Later (251)
 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
@@ -114,6 +114,7 @@ Nothing.
 - **2 Mar 2027**, Dated facts on /blog/kumamoto (/blog/kumamoto). Oldest 'checked' date 1 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **2 Mar 2027**, Dated facts on /blog/shirakawa-go (/blog/shirakawa-go). Oldest 'checked' date 1 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **2 Mar 2027**, Dated facts on /blog/takayama-station-guide (/blog/takayama-station-guide). Oldest 'checked' date 1 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **2 Mar 2027**, Dated facts on /how-we-check (/how-we-check). Oldest 'checked' date 1 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **3 Mar 2027**, Japan from-India guide: JR Pass 7-day 50,000 and 14-day 80,000 yen in the budget section and the cost FAQ (JAPAN RAIL PASS official site, checked 3 December 2026) (/blog/japan-travel-packing-guide-from-india). Re-read japanrailpass.net's price page; update docs/research/japan-prices-sources.md and the page's budget list and both FAQ copies
 - **3 Mar 2027**, Re-read the official sources in docs/research/etiquette-sources.md (docs/research/etiquette-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **3 Mar 2027**, Re-read the official sources in docs/research/fuji-sources.md (docs/research/fuji-sources.md). Last read 2 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
