@@ -25,6 +25,7 @@ import { ROWS as SK_ROWS, MEANS as SK_MEANS, PLAN as SK_PLAN, FORECAST as SK_FOR
 import { tripOf as planTrip, planOk } from './_plan_sig.js';
 import { findDest as planDest } from './_plan_dests.js';
 import { welcomeEmail as planWelcome, SITE as PM_SITE } from './_plan_mail.js';
+import { AIRLINES as CO_AIR, SECTIONS as CO_SECTIONS } from './_carryon.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -171,6 +172,7 @@ export default async function handler(req, res) {
   if (b.kind === 'budget') return sendBudget(req, res, b, email, country, origin);
   if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
   if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
+  if (b.kind === 'carryon') return sendCarryOn(req, res, b, email, origin);
   if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
   if (b.kind === 'visa') return sendVisa(req, res, b, email, origin);
   if (b.kind === 'sakura') return sendSakura(req, res, b, email, origin);
@@ -622,6 +624,66 @@ async function sendWinter(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_winter', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me my list" on /blog/carry-on-packing-list (kind: 'carryon', 14 Dec 2026, B299, D58). Only the airline key and the
+// ids of ticked items come from the request; every item and airline fact comes from api/_carryon.js. Limited per address
+// like the checklist and winter emails (3 an hour). No partner links, no trip-tips question.
+const coDims = d => d.join(' × ') + ' cm';
+const coBag = b => [b.cm ? coDims(b.cm) : '', b.lin ? 'up to ' + b.lin + ' cm in total (length + width + height)' : '', b.kg ? b.kg + ' kg' : (b.kg === 0 ? 'no weight limit stated' : '')].filter(Boolean).join(', ');
+async function sendCarryOn(req, res, b, email, origin) {
+  const air = CO_AIR.find(a => a.k === String(b.air || '')) || null;
+  const ids = new Set(CO_SECTIONS.flatMap(x => x.items.map(i => i[0])));
+  const done = new Set((Array.isArray(b.done) ? b.done : []).slice(0, 60).map(String).filter(k => ids.has(k)));
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('carryon-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_carryon_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this list to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited('carryon-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const open = SITE + '/blog/carry-on-packing-list?' + (air ? 'air=' + air.k + '&' : '') + (done.size ? 'done=' + [...done].sort().join('.') + '&' : '') + 'src=carryon_email#airline';
+  const total = ids.size, left = total - done.size;
+  const head = 'Your carry-on packing list' + (air ? ' for ' + air.name.replace(/ \(.*\)$/, '') : '');
+  const sub = left + ' of ' + total + ' still to pack';
+  const airHtml = air ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;margin:0 0 18px;"><tr><td style="padding:14px;">' +
+    '<div style="font-weight:bold;color:#0f0f23;font-size:16px;margin-bottom:6px;">' + esc(air.name) + '</div>' +
+    '<div style="font-size:14px;color:#0f0f23;"><b>Cabin bag:</b> ' + esc(coBag(air.bag)) + '</div>' + (air.bag.note ? '<div style="font-size:13px;color:#5a6378;margin:2px 0 6px;">' + esc(air.bag.note) + '</div>' : '') +
+    '<div style="font-size:14px;color:#0f0f23;"><b>Personal item:</b> ' + esc(air.item.none || coBag(air.item) || 'allowed') + '</div>' + (air.item.note ? '<div style="font-size:13px;color:#5a6378;margin-top:2px;">' + esc(air.item.note) + '</div>' : '') +
+    (air.fare ? '<div style="font-size:13px;color:#3b4256;margin-top:8px;">' + esc(air.fare) + '</div>' : '') +
+    '<div style="font-size:12px;color:#8a93a6;margin-top:8px;">From ' + esc(air.src) + ', read ' + esc(air.checked) + '. Airlines change these rules: check your booking before you fly.</div></td></tr></table>' : '';
+  const rows = CO_SECTIONS.map(sec => '<tr><td style="padding:14px 14px 4px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + esc(sec.h) + '</td></tr>' +
+    sec.items.map(([k, t]) => { const ok = done.has(k); return '<tr><td style="padding:9px 14px;border-top:1px solid #e3e8ec;' + (ok ? 'color:#8a93a6;' : 'color:#0f0f23;') + '">' + (ok ? '&#9745; <s>' + esc(t) + '</s>' : '&#9744; ' + esc(t)) + '</td></tr>'; }).join('')).join('');
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#129523;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 6px;">' + esc(sub) + '</p>' +
+    '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open my list</a></p>' +
+    '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 22px;">Tick things off as you pack; your ticks are kept on that phone or computer.</p>' + airHtml +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">You received this because you asked for your carry-on packing list on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + sub + '\n\nOpen my list: ' + open + '\n' +
+    (air ? '\n' + air.name + '\nCabin bag: ' + coBag(air.bag) + (air.bag.note ? '\n  ' + air.bag.note : '') + '\nPersonal item: ' + (air.item.none || coBag(air.item) || 'allowed') + (air.item.note ? '\n  ' + air.item.note : '') + (air.fare ? '\n' + air.fare : '') + '\nFrom ' + air.src + ', read ' + air.checked + '. Check your booking before you fly.\n' : '') +
+    '\n' + CO_SECTIONS.map(sec => sec.h.toUpperCase() + '\n' + sec.items.map(([k, t]) => (done.has(k) ? '[x] ' : '[ ] ') + t).join('\n')).join('\n\n');
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'carryon' }), to: email, subject: head, html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] carry-on list only | from the carry-on packing list',
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (the carry-on list does not ask)\nFrom: the carry-on packing list ("Email me my list")' +
+        '\nAirline: ' + (air ? air.name : '-') + '\n' + sub + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_carryon_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_carryon', air: air ? air.k : '', done: done.size, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_carryon', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }

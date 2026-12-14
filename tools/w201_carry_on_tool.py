@@ -134,9 +134,24 @@ for a in AIRLINES:
               '<p class="pco-src">From %s, read %s. Airlines change these rules: check your booking before you fly.</p></div>') % (
         a["k"], ",".join(str(x) for x in (b.get("cm") or [])), b.get("lin") or "", b.get("kg") or "", e(a["name"]), rows, e(a["src"]), e(a["checked"]))
 
-table = ('<table class="pco-t"><thead><tr><th>Airline</th><th>Cabin bag</th><th>Personal item</th><th>Read</th></tr></thead><tbody>' +
-         "".join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-             e(a["name"]), e(bag_txt(a["bag"])), e(a["item"].get("none") or bag_txt(a["item"]) or "allowed"), e(a["checked"])) for a in AIRLINES) +
+def short(b):
+    p = []
+    if b.get("cm"):
+        p.append("×".join(str(x) for x in b["cm"]) + " cm")
+    if b.get("lin"):
+        p.append("%s cm total" % b["lin"])
+    if b.get("kg"):
+        p.append("%s kg" % b["kg"])
+    elif b.get("kg") == 0:
+        p.append("no kg limit")
+    return " · ".join(p)
+
+
+DATES = sorted({a["checked"] for a in AIRLINES})
+table = ('<table class="pco-t"><thead><tr><th>Airline</th><th>Cabin bag</th><th>Personal item</th></tr></thead><tbody>' +
+         "".join('<tr><td><b>%s</b>%s</td><td>%s</td><td>%s</td></tr>' % (
+             e(re.sub(r" \(.*\)$", "", a["name"])), '<small>%s</small>' % e(re.search(r"\((.*)\)$", a["name"]).group(1)) if "(" in a["name"] else "",
+             e(short(a["bag"])), e("under-seat bag only" if a["item"].get("none") else (short(a["item"]) or "small item, no size given"))) for a in AIRLINES) +
          "</tbody></table>")
 
 CSS = """
@@ -162,6 +177,7 @@ CSS = """
 .pco-tw{margin-top:16px}.pco-tw h3{font-size:1.02rem;margin:0 0 6px;color:#0f0f23}
 .pco-t{width:100%;border-collapse:collapse;background:#fff;font-size:.86rem}
 .pco-t th{background:#00C9A7;color:#fff;text-align:left;padding:8px}.pco-t td{padding:8px;border-top:1px solid #e3ece9;vertical-align:top}
+.pco-t td small{display:block;color:#777;font-size:.76rem}.pco-tw>p{font-size:.8rem;color:#666;margin:6px 0 0}
 .checklist[data-cosec] li{cursor:pointer;user-select:none}
 .checklist[data-cosec] li.done{color:#999;text-decoration:line-through}
 .co-cnt{float:right;font-size:.8rem;color:#888;font-weight:500}
@@ -231,7 +247,7 @@ BLOCK = (START + '\n<section class="pco" id="carryon-air"><style>' + CSS + '</st
          '<div class="pco-in"><label>Height cm<input type="number" inputmode="decimal" min="0" id="pco-l"></label><label>Width cm<input type="number" inputmode="decimal" min="0" id="pco-w"></label>'
          '<label>Depth cm<input type="number" inputmode="decimal" min="0" id="pco-d"></label><label>Weight kg<input type="number" inputmode="decimal" min="0" step="0.1" id="pco-kg"></label></div>'
          '<p class="pco-res" id="pco-res" aria-live="polite" hidden></p></div>'
-         '<div class="pco-tw" id="co-airprint"><h3>All %d airlines at a glance</h3>' % len(AIRLINES) + table + '</div>'
+         '<div class="pco-tw" id="co-airprint"><h3>All %d airlines at a glance</h3>' % len(AIRLINES) + table + '<p>Economy, lowest standard fare. Each airline\'s own baggage page, read %s; pick the airline above for its notes and fare differences.</p></div>' % " and ".join(DATES) + ''
          '<script>' + JS + '</script></section>\n' + END)
 
 KEEP = ('<!-- ps-carryon-keep:start --><div class="co-keep" id="co-keep"><h3>Keep your list</h3>'
@@ -264,7 +280,7 @@ if s.count(H2_NEW) != 1:
 s = s.replace('data-psn="list-airline">Common Airline Carry-On Limits</a>', 'data-psn="list-airline">Cabin Bag Limits by Airline</a>')
 
 # the keep box after the last checklist
-s = re.sub(r"<!-- ps-carryon-keep:start -->.*?<!-- ps-carryon-keep:end -->", "", s, flags=re.S)
+s = re.sub(r"\n?<!-- ps-carryon-keep:start -->.*?<!-- ps-carryon-keep:end -->", "", s, flags=re.S)
 last = SECTIONS[-1]
 m = re.search(r'<div class="checklist" data-cosec="%s">.*?</div>' % last["k"], s, re.S)
 if not m:

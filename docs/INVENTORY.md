@@ -34,6 +34,7 @@ This page says what exists and where. It does not repeat file contents, because 
 ## api/ (Vercel functions)
 
 - `api/_about.js`
+- `api/_carryon.js`
 - `api/_checklist.js`
 - `api/_flight_routes.js`
 - `api/_guide_mail.js`
@@ -266,6 +267,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w198_picture_alts.py` | w198: real alt text for our drawn pictures (B279, 13 Dec 2026). |
 | `w199_llms_txt.py` | w199: /llms.txt, a plain map of the site for AI tools (B280, 13 Dec 2026). |
 | `w200_ga_live_only.py` | w200: GA4 counts only the live site (14 Dec 2026, B296). |
+| `w201_carry_on_tool.py` | w201: the airline cabin-bag check and a tick-off list on /blog/carry-on-packing-list (14 Dec 2026, B299, owner: "yes"). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `check_jsonld.py` | check_jsonld: every JSON-LD block on the site parses and has no field twice in one object (14 Dec 2026, B297). |

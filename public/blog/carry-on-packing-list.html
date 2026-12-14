@@ -484,6 +484,7 @@
 fbq('init','364292864492493');fbq('track','PageView');
 var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();
 document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!window.fbq)return;var pl=a.closest('[data-ps-placement]'),h='';try{h=new URL(a.href,location.href).hostname.replace(/^www\./,'');}catch(x){}fbq('trackCustom','PartnerClick',{content_name:String(pl?pl.getAttribute('data-ps-placement'):'link').slice(0,60),content_category:h.slice(0,60)});}catch(x){}},true);</script><!-- ps-meta-pixel:end -->
+<style id="ps-tscroll-css">.ps-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;position:relative;margin:1.5rem 0}.ps-tscroll>table{margin:0!important}.ps-tscroll-hint{display:none;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6c757d}.ps-tscroll.ps-tscroll-more+.ps-tscroll-hint{display:block}</style>
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -505,7 +506,7 @@ document.addEventListener('click',function(e){try{var a=e.target.closest&&e.targ
 
 <div class="hero-blog" style="background: linear-gradient(rgba(15,15,35,0.7), rgba(26,26,62,0.7)), url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=1200&h=600&fit=crop&auto=format&q=75'); background-size: cover; background-position: center;">
     <h1>Carry-On Only Packing List: How to Travel Light</h1>
-    <div class="meta">March 1, 2026 · 8 min read</div>
+    <div class="meta">March 1, 2026 · 7 min read</div>
     <div class="meta">Packing Guide</div>
         <div class="meta">Last updated: November 2026</div>
 </div>
@@ -561,7 +562,7 @@ html{scroll-behavior:smooth}
 @media print{#psnBar{display:none!important}}
 </style>
 <div class="psn-now" id="contents"><h3>What do you need first?</h3><p class="psn-sub">Tap a card to jump straight there.</p><div class="psn-tiles"><a class="psn-tile" href="#bag" data-psn="tile-bag"><span class="em">&#129523;</span><b>Choose a bag</b><small>Size and type</small></a><a class="psn-tile" href="#clothes" data-psn="tile-clothes"><span class="em">&#128085;</span><b>Clothing</b><small>Capsule wardrobe</small></a><a class="psn-tile" href="#toiletries" data-psn="tile-toiletries"><span class="em">&#129524;</span><b>Toiletries</b><small>And liquids</small></a><a class="psn-tile" href="#tech" data-psn="tile-tech"><span class="em">&#128187;</span><b>Tech</b><small>Electronics</small></a><a class="psn-tile" href="#techniques" data-psn="tile-techniques"><span class="em">&#129517;</span><b>Packing methods</b><small>Roll, cube, bundle</small></a><a class="psn-tile" href="#airline" data-psn="tile-airline"><span class="em">&#9992;&#65039;</span><b>Airline limits</b><small>Size and weight</small></a></div>
-<details><summary>See all 10 sections</summary><ol><li><a href="#why" data-psn="list-why">Why Travel Carry-On Only?</a></li><li><a href="#bag" data-psn="list-bag">Choosing the Right Bag</a></li><li><a href="#clothes" data-psn="list-clothes">Clothing: The Capsule Wardrobe</a></li><li><a href="#toiletries" data-psn="list-toiletries">Toiletries &amp; Liquids</a></li><li><a href="#tech" data-psn="list-tech">Tech &amp; Electronics</a></li><li><a href="#documents" data-psn="list-documents">Documents &amp; Money</a></li><li><a href="#extras" data-psn="list-extras">Useful Extras</a></li><li><a href="#techniques" data-psn="list-techniques">Packing Techniques</a></li><li><a href="#mistakes" data-psn="list-mistakes">Common Mistakes to Avoid</a></li><li><a href="#airline" data-psn="list-airline">Common Airline Carry-On Limits</a></li></ol></details></div>
+<details><summary>See all 10 sections</summary><ol><li><a href="#why" data-psn="list-why">Why Travel Carry-On Only?</a></li><li><a href="#bag" data-psn="list-bag">Choosing the Right Bag</a></li><li><a href="#clothes" data-psn="list-clothes">Clothing: The Capsule Wardrobe</a></li><li><a href="#toiletries" data-psn="list-toiletries">Toiletries &amp; Liquids</a></li><li><a href="#tech" data-psn="list-tech">Tech &amp; Electronics</a></li><li><a href="#documents" data-psn="list-documents">Documents &amp; Money</a></li><li><a href="#extras" data-psn="list-extras">Useful Extras</a></li><li><a href="#techniques" data-psn="list-techniques">Packing Techniques</a></li><li><a href="#mistakes" data-psn="list-mistakes">Common Mistakes to Avoid</a></li><li><a href="#airline" data-psn="list-airline">Cabin Bag Limits by Airline</a></li></ol></details></div>
 <div id="psnBar" role="navigation" aria-label="Jump to a section"><div class="in"><button type="button" class="up" aria-label="Back to the top of the page" data-psn="up">&uarr;</button><div class="rail"><a class="chip" href="#bag" data-id="bag" data-psn="chip-bag">Bag</a><a class="chip" href="#clothes" data-id="clothes" data-psn="chip-clothes">Clothing</a><a class="chip" href="#toiletries" data-id="toiletries" data-psn="chip-toiletries">Toiletries</a><a class="chip" href="#tech" data-id="tech" data-psn="chip-tech">Tech</a><a class="chip" href="#documents" data-id="documents" data-psn="chip-documents">Documents</a><a class="chip" href="#extras" data-id="extras" data-psn="chip-extras">Extras</a><a class="chip" href="#techniques" data-id="techniques" data-psn="chip-techniques">Techniques</a><a class="chip" href="#mistakes" data-id="mistakes" data-psn="chip-mistakes">Mistakes</a><a class="chip" href="#airline" data-id="airline" data-psn="chip-airline">Airlines</a></div></div></div>
 <script>
 (function(){
@@ -604,6 +605,7 @@ html{scroll-behavior:smooth}
   });
 })();
 </script>
+<!-- ps-carryon-jump:start --><p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Flying soon? <a href="#airline" style="color:#00C9A7;text-decoration:underline;">Check your airline's cabin bag limit</a> (10 airlines, from their own baggage pages) and tick off this list as you pack.</p><!-- ps-carryon-jump:end -->
 <h2 id="why">Why Travel Carry-On Only?</h2>
 
         <p>Carry-on only travel isn't about deprivation. It's about freedom. When you travel with just one bag, you move faster through airports, never lose luggage, save money on baggage fees, and spend less time packing and unpacking. You also make better packing decisions because every item has to earn its place.</p>
@@ -634,22 +636,22 @@ html{scroll-behavior:smooth}
 
 <p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">New to air travel? Check out our <a href="/blog/first-time-flying" style="color:#00C9A7;text-decoration:underline;">first-time flying guide</a> for a stress-free experience.</p>
 
-        <div class="checklist">
+        <div class="checklist" data-cosec="clothes">
             <h3>🧳 Clothing Checklist (7-14 Day Trip)</h3>
             <ul>
-                <li>3 t-shirts or tops (quick-dry, neutral colours)</li>
-                <li>1 long-sleeve shirt (doubles as sun protection and layering)</li>
-                <li>1 button-down or nicer top (for dinners, evenings out)</li>
-                <li>2 pairs of shorts or skirts</li>
-                <li>1 pair of lightweight trousers or jeans</li>
-                <li>1 light jacket or hoodie (layer for planes and cool evenings)</li>
-                <li>1 rain shell or windbreaker (packable)</li>
-                <li>1 swimsuit</li>
-                <li>4 pairs of underwear (quick-dry, wash and rotate)</li>
-                <li>3 pairs of socks</li>
-                <li>1 pair of comfortable walking shoes (wear on the plane)</li>
-                <li>1 pair of sandals or flip-flops</li>
-                <li>Sleepwear (optional &mdash; a t-shirt and shorts double up)</li>
+                <li data-co="ca">3 t-shirts or tops (quick-dry, neutral colours)</li>
+                <li data-co="cb">1 long-sleeve shirt (doubles as sun protection and layering)</li>
+                <li data-co="cc">1 button-down or nicer top (for dinners, evenings out)</li>
+                <li data-co="cd">2 pairs of shorts or skirts</li>
+                <li data-co="ce">1 pair of lightweight trousers or jeans</li>
+                <li data-co="cf">1 light jacket or hoodie (layer for planes and cool evenings)</li>
+                <li data-co="cg">1 rain shell or windbreaker (packable)</li>
+                <li data-co="ch">1 swimsuit</li>
+                <li data-co="ci">4 pairs of underwear (quick-dry, wash and rotate)</li>
+                <li data-co="cj">3 pairs of socks</li>
+                <li data-co="ck">1 pair of comfortable walking shoes (wear on the plane)</li>
+                <li data-co="cl">1 pair of sandals or flip-flops</li>
+                <li data-co="cm">Sleepwear (optional &mdash; a t-shirt and shorts double up)</li>
             </ul>
         </div>
 
@@ -665,18 +667,18 @@ html{scroll-behavior:smooth}
         <p>The liquids rule (100ml containers in a 1-litre clear bag) is the biggest carry-on constraint. Here's how to handle it smartly:</p>
 <p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Planning a quick trip? See our <a href="/blog/weekend-trip-packing-list" style="color:#00C9A7;text-decoration:underline;">weekend trip packing list</a> for a lighter approach.</p>
 
-        <div class="checklist">
+        <div class="checklist" data-cosec="toiletries">
             <h3>🧴 Toiletries Checklist</h3>
             <ul>
-                <li>Toothbrush and small toothpaste (travel size)</li>
-                <li>Deodorant (solid stick &mdash; doesn't count as liquid)</li>
-                <li>Shampoo bar or 2-in-1 travel bottle</li>
-                <li>Face moisturiser (small tube)</li>
-                <li>Sunscreen (travel size &mdash; buy full size at destination)</li>
-                <li>Razor</li>
-                <li>Lip balm</li>
-                <li>Any prescription medications</li>
-                <li>1-litre clear zip bag for all liquids</li>
+                <li data-co="ta">Toothbrush and small toothpaste (travel size)</li>
+                <li data-co="tb">Deodorant (solid stick &mdash; doesn't count as liquid)</li>
+                <li data-co="tc">Shampoo bar or 2-in-1 travel bottle</li>
+                <li data-co="td">Face moisturiser (small tube)</li>
+                <li data-co="te">Sunscreen (travel size &mdash; buy full size at destination)</li>
+                <li data-co="tf">Razor</li>
+                <li data-co="tg">Lip balm</li>
+                <li data-co="th">Any prescription medications</li>
+                <li data-co="ti">1-litre clear zip bag for all liquids</li>
             </ul>
         </div>
 
@@ -689,16 +691,16 @@ html{scroll-behavior:smooth}
 
         <h2 id="tech">Tech & Electronics</h2>
 
-        <div class="checklist">
+        <div class="checklist" data-cosec="tech">
             <h3>📱 Tech Checklist</h3>
             <ul>
-                <li>Phone + charger</li>
-                <li>Universal power adapter (one that covers US, EU, UK, AU)</li>
-                <li>Portable power bank (under 100Wh for airline compliance)</li>
-                <li>Earbuds or headphones</li>
-                <li>Laptop or tablet (if needed &mdash; consider if your phone is enough)</li>
-                <li>Camera (optional &mdash; phone cameras are excellent now)</li>
-                <li>E-reader (weighs less than one paperback, holds thousands of books)</li>
+                <li data-co="ea">Phone + charger</li>
+                <li data-co="eb">Universal power adapter (one that covers US, EU, UK, AU)</li>
+                <li data-co="ec">Portable power bank (under 100Wh for airline compliance)</li>
+                <li data-co="ed">Earbuds or headphones</li>
+                <li data-co="ee">Laptop or tablet (if needed &mdash; consider if your phone is enough)</li>
+                <li data-co="ef">Camera (optional &mdash; phone cameras are excellent now)</li>
+                <li data-co="eg">E-reader (weighs less than one paperback, holds thousands of books)</li>
             </ul>
         </div>
 
@@ -708,35 +710,36 @@ html{scroll-behavior:smooth}
 
         <h2 id="documents">Documents & Money</h2>
 
-        <div class="checklist">
+        <div class="checklist" data-cosec="documents">
             <h3>📄 Documents Checklist</h3>
             <ul>
-                <li>Passport (valid 6+ months beyond travel dates)</li>
-                <li>Visa or e-visa confirmation (if required)</li>
-                <li>Travel insurance details</li>
-                <li>Flight and hotel booking confirmations (screenshots work)</li>
-                <li>Photocopy or photo of passport on your phone</li>
-                <li>Bank card with no foreign transaction fees</li>
-                <li>Small amount of destination currency or USD as backup</li>
-                <li>Emergency contact card</li>
+                <li data-co="da">Passport (valid 6+ months beyond travel dates)</li>
+                <li data-co="db">Visa or e-visa confirmation (if required)</li>
+                <li data-co="dc">Travel insurance details</li>
+                <li data-co="dd">Flight and hotel booking confirmations (screenshots work)</li>
+                <li data-co="de">Photocopy or photo of passport on your phone</li>
+                <li data-co="df">Bank card with no foreign transaction fees</li>
+                <li data-co="dg">Small amount of destination currency or USD as backup</li>
+                <li data-co="dh">Emergency contact card</li>
             </ul>
         </div>
 
         <h2 id="extras">Useful Extras</h2>
 
-        <div class="checklist">
+        <div class="checklist" data-cosec="extras">
             <h3>🎒 Worth the Space</h3>
             <ul>
-                <li>Packing cubes (2-3 small ones &mdash; game-changer for organisation)</li>
-                <li>Microfibre towel (quick-dry, takes up minimal space)</li>
-                <li>Reusable water bottle (collapsible or lightweight)</li>
-                <li>Padlock (for hostel lockers)</li>
-                <li>Eye mask + earplugs (for flights and shared dorms)</li>
-                <li>Dry bag or plastic bag (for wet clothes or rain protection)</li>
-                <li>Pen (for immigration forms &mdash; always useful)</li>
-                <li>Packable tote bag (for day trips and groceries)</li>
+                <li data-co="xa">Packing cubes (2-3 small ones &mdash; game-changer for organisation)</li>
+                <li data-co="xb">Microfibre towel (quick-dry, takes up minimal space)</li>
+                <li data-co="xc">Reusable water bottle (collapsible or lightweight)</li>
+                <li data-co="xd">Padlock (for hostel lockers)</li>
+                <li data-co="xe">Eye mask + earplugs (for flights and shared dorms)</li>
+                <li data-co="xf">Dry bag or plastic bag (for wet clothes or rain protection)</li>
+                <li data-co="xg">Pen (for immigration forms &mdash; always useful)</li>
+                <li data-co="xh">Packable tote bag (for day trips and groceries)</li>
             </ul>
         </div>
+<!-- ps-carryon-keep:start --><div class="co-keep" id="co-keep"><h3>Keep your list</h3><p>The whole list in your inbox, with your ticks and your airline's cabin bag limit, and a link that opens it again.</p><b id="co-pt">0 packed</b><div class="co-bar"><i id="co-pb"></i></div><div id="co-embox"><form class="co-em" id="co-emf"><input type="email" id="co-addr" required autocomplete="email" placeholder="you@example.com" aria-label="Your email"><button type="submit">Email me my list</button></form><p class="co-small">One email with this list. We don't add you to anything. <a href="/privacy-policy#packy-email-privacy">Privacy</a></p><p class="co-err" id="co-emerr" hidden></p></div><button type="button" class="co-pr" id="co-print">🖨 Print my list</button></div><!-- ps-carryon-keep:end -->
 
         <h3>Skip These</h3>
         <p>Leave behind: full-size towels, hardcover books, "just in case" outfits, bulky toiletries, valuables you'd worry about, multiple pairs of shoes beyond two, and anything you haven't used on your last three trips.</p>
@@ -778,20 +781,92 @@ html{scroll-behavior:smooth}
         <h3>Not Testing Your Pack</h3>
         <p>Always do a test pack 2-3 days before your trip. Pack everything, weigh it, and try carrying it for 10 minutes. If it's uncomfortable or overweight, remove items. It's much easier to cut items at home than at the airport.</p>
 
-        <h2 id="airline">Common Airline Carry-On Limits</h2>
+        <h2 id="airline">Cabin Bag Limits by Airline</h2>
 
-        <div class="checklist">
-            <h3>✈️ Size & Weight Limits by Airline</h3>
-            <ul>
-                <li>Most full-service airlines: 55 x 40 x 23 cm, 7-10 kg</li>
-                <li>Ryanair (priority): 55 x 40 x 20 cm, 10 kg</li>
-                <li>EasyJet: 56 x 45 x 25 cm, no weight limit</li>
-                <li>AirAsia: 56 x 36 x 23 cm, 7 kg</li>
-                <li>IndiGo: 55 x 35 x 25 cm, 7 kg</li>
-                <li>Spirit/Frontier: 56 x 46 x 25 cm (personal item much smaller)</li>
-                <li>Emirates/Qatar: 55 x 38 x 20 cm, 7 kg</li>
-            </ul>
-        </div>
+        <!-- ps-carryon:start -->
+<section class="pco" id="carryon-air"><style>
+.pco{font-family:"DM Sans",sans-serif;background:#E7FAF5;border:2px solid #00C9A7;border-radius:14px;padding:18px;margin:20px 0 28px}
+.pco>p.pco-sub{margin:0 0 12px;font-size:.95rem;color:#444}
+.pco label.pco-ql{display:block;font-weight:700;font-size:.93rem;margin:0 0 6px;color:#0f0f23}
+.pco select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid #cdeee5;border-radius:10px;background:#fff;color:#0f0f23}
+.pco-card{background:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.pco-card h3{margin:0 0 8px;font-size:1.1rem;color:#0f0f23}
+.pco-l{padding:8px 0;border-top:1px solid #eef3f1}.pco-l:first-of-type{border-top:0}
+.pco-l span{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#0a8f78;font-weight:700}
+.pco-l b{display:block;color:#0f0f23;font-size:1rem}
+.pco-l small{display:block;color:#666;font-size:.84rem;line-height:1.45;margin-top:2px}
+.pco-fare{font-size:.86rem;color:#444;margin:8px 0 0;background:#fff8e6;border-radius:8px;padding:8px 10px}
+.pco-src{font-size:.8rem;color:#777;margin:10px 0 0;line-height:1.45}
+.pco-fit{background:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.pco-fit h3{margin:0 0 4px;font-size:1.02rem;color:#0f0f23}.pco-fit p{margin:0 0 10px;font-size:.86rem;color:#555}
+.pco-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pco-in label{font-size:.76rem;color:#555;font-weight:700}
+.pco-in input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:9px 8px;border:2px solid #cdeee5;border-radius:10px;margin-top:3px}
+.pco-res{margin:10px 0 0;font-weight:700;font-size:.95rem;border-radius:10px;padding:10px 12px}
+.pco-res.ok{background:#e3f8ef;color:#0a6b55}.pco-res.no{background:#fde8ec;color:#b4233a}
+.pco-tw{margin-top:16px}.pco-tw h3{font-size:1.02rem;margin:0 0 6px;color:#0f0f23}
+.pco-t{width:100%;border-collapse:collapse;background:#fff;font-size:.86rem}
+.pco-t th{background:#00C9A7;color:#fff;text-align:left;padding:8px}.pco-t td{padding:8px;border-top:1px solid #e3ece9;vertical-align:top}
+.pco-t td small{display:block;color:#777;font-size:.76rem}.pco-tw>p{font-size:.8rem;color:#666;margin:6px 0 0}
+.checklist[data-cosec] li{cursor:pointer;user-select:none}
+.checklist[data-cosec] li.done{color:#999;text-decoration:line-through}
+.co-cnt{float:right;font-size:.8rem;color:#888;font-weight:500}
+.co-hint{font-size:.86rem;color:#0a7a63;font-weight:500;margin:-4px 0 10px}
+.co-keep{font-family:"DM Sans",sans-serif;background:#E7FAF5;border:2px solid #00C9A7;border-radius:14px;padding:16px;margin:16px 0 28px}
+.co-keep h3{margin:0 0 4px;font-size:1.05rem;color:#0f0f23}.co-keep p{margin:0 0 10px;font-size:.88rem;color:#555}
+.co-bar{height:10px;background:#d3efe8;border-radius:9px;margin:4px 0 12px;overflow:hidden}.co-bar i{display:block;height:100%;width:0;background:#00C9A7;transition:width .3s}
+.co-em{display:flex;gap:8px}
+.co-em input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 12px;border:2px solid #cdeee5;border-radius:10px}
+.co-em button{border:0;background:#E94560;color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;white-space:nowrap}
+.co-pr{margin-top:10px;background:#fff;color:#0f0f23;border:1.5px solid #0f0f23;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.co-small{font-size:.8rem;color:#666;margin-top:6px}.co-ok{font-size:.92rem;color:#0f0f23;margin:6px 0 0}.co-err{font-size:.9rem;color:#b4233a;margin:6px 0 0}
+@media (max-width:480px){.pco{padding:14px 12px}.pco-in{grid-template-columns:repeat(2,minmax(0,1fr))}.co-em{flex-direction:column}}
+@media print{html.co-printing body *{visibility:hidden}html.co-printing .checklist[data-cosec],html.co-printing .checklist[data-cosec] *,html.co-printing #co-airprint,html.co-printing #co-airprint *{visibility:visible}
+.co-keep,.co-hint{display:none!important}}
+</style><p class="pco-sub">Pick your airline to see its cabin bag limit as the airline itself writes it, with the date we read it. Then check whether your bag fits.</p><label class="pco-ql" for="pco-air">Your airline</label><select id="pco-air"><option value="">Choose an airline</option><optgroup label="Asia"><option value="airasia">AirAsia</option><option value="aix">Air India Express (international flights)</option><option value="ana">ANA (international flights)</option><option value="cathay">Cathay Pacific (Economy and Premium Economy)</option><option value="cebu">Cebu Pacific</option><option value="pal">Philippine Airlines</option><option value="scoot">Scoot (Economy)</option><option value="sia">Singapore Airlines (Economy and Premium Economy)</option></optgroup><optgroup label="Europe"><option value="easyjet">easyJet (lowest fare)</option></optgroup><optgroup label="North America"><option value="delta">Delta Air Lines</option></optgroup></select><div class="pco-card" data-air="airasia" data-cm="56,36,23" data-lin="" data-kg="7" hidden><h3>AirAsia</h3><div class="pco-l"><span>Cabin bag</span><b>56 × 36 × 23 cm, 7 kg</b><small>7 kg for the cabin bag and the smaller bag together.</small></div><div class="pco-l"><span>Personal item</span><b>40 × 30 × 10 cm</b></div><p class="pco-fare">Xtra Carry-On or Fast Pass raise the total to 14 kg, with up to 10 kg in one bag.</p><p class="pco-src">From AirAsia&#x27;s baggage page (cabin baggage, base fare), read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="aix" data-cm="56,36,23" data-lin="" data-kg="7" hidden><h3>Air India Express (international flights)</h3><div class="pco-l"><span>Cabin bag</span><b>56 × 36 × 23 cm, 7 kg</b><small>7 kg for both pieces together. Every fare (Lite, Value, Classic, Flex) gets 7 kg of cabin baggage.</small></div><div class="pco-l"><span>Personal item</span><b>40 × 30 × 10 cm</b><small>A laptop bag, handbag or small backpack.</small></div><p class="pco-fare">Flights within India: the airline&#x27;s baggage FAQ allows one cabin bag of up to 7 kg (56 × 36 × 23 cm) with your laptop and personal items inside it, while its terms and conditions also describe a separate laptop bag. Check your booking.</p><p class="pco-src">From Air India Express&#x27;s baggage FAQ and its terms and conditions, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="ana" data-cm="55,40,25" data-lin="115" data-kg="10" hidden><h3>ANA (international flights)</h3><div class="pco-l"><span>Cabin bag</span><b>55 × 40 × 25 cm, up to 115 cm in total (length + width + height), 10 kg</b><small>10 kg for the carry-on bag and the personal item together.</small></div><div class="pco-l"><span>Personal item</span><b>40 × 30 × 20 cm</b><small>Goes under the seat in front of you.</small></div><p class="pco-src">From ANA&#x27;s carry-on page for international flights, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="cathay" data-cm="56,36,23" data-lin="" data-kg="7" hidden><h3>Cathay Pacific (Economy and Premium Economy)</h3><div class="pco-l"><span>Cabin bag</span><b>56 × 36 × 23 cm, 7 kg</b></div><div class="pco-l"><span>Personal item</span><b>allowed</b><small>A small item such as a handbag, laptop bag, small backpack, camera bag or briefcase that fits under the seat in front; no size or weight given.</small></div><p class="pco-fare">Business: 10 kg. First: 15 kg. Cathay says the allowance can vary by cabin class and membership tier.</p><p class="pco-src">From Cathay Pacific&#x27;s carry-on FAQ and its Los Angeles to Hong Kong flights page, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="cebu" data-cm="56,36,23" data-lin="" data-kg="10" hidden><h3>Cebu Pacific</h3><div class="pco-l"><span>Cabin bag</span><b>56 × 36 × 23 cm, 10 kg</b><small>10 kg for the hand carry and the personal item together, on Cebu Pacific (5J) flights from 15 September 2026. Cebgo (DG) flights: 7 kg together. Wheels and handles count.</small></div><div class="pco-l"><span>Personal item</span><b>35 × 20 × 20 cm</b><small>Goes under the seat in front of you.</small></div><p class="pco-src">From Cebu Pacific&#x27;s Hand Carry Baggage Guidelines (Help Center), read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="pal" data-cm="56,36,23" data-lin="" data-kg="7" hidden><h3>Philippine Airlines</h3><div class="pco-l"><span>Cabin bag</span><b>56 × 36 × 23 cm, 7 kg</b></div><div class="pco-l"><span>Personal item</span><b>allowed</b><small>One personal item such as a small handbag, purse, overcoat or a laptop with its case (laptop with case up to 45 × 35 × 20 cm); no weight given.</small></div><p class="pco-src">From Philippine Airlines&#x27; carry-on baggage page, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="scoot" data-cm="54,38,23" data-lin="115" data-kg="10" hidden><h3>Scoot (Economy)</h3><div class="pco-l"><span>Cabin bag</span><b>54 × 38 × 23 cm, up to 115 cm in total (length + width + height), 10 kg</b><small>10 kg for both pieces together. The bag must fit the overhead locker.</small></div><div class="pco-l"><span>Personal item</span><b>40 × 30 × 10 cm</b><small>A second, smaller bag that fits under the seat in front.</small></div><p class="pco-fare">ScootPlus: 15 kg for both pieces together.</p><p class="pco-src">From Scoot&#x27;s Conditions of Carriage (effective 19 November 2026), section 6.3, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="sia" data-cm="" data-lin="115" data-kg="7" hidden><h3>Singapore Airlines (Economy and Premium Economy)</h3><div class="pco-l"><span>Cabin bag</span><b>up to 115 cm in total (length + width + height), 7 kg</b><small>Length + width + height together up to 115 cm.</small></div><div class="pco-l"><span>Personal item</span><b>40 × 30 × 10 cm</b><small>One extra item such as a handbag, camera bag, document bag or laptop bag; no weight given. An item over 80 cm in total counts as your cabin bag.</small></div><p class="pco-fare">Business, First and Suites: 2 cabin bags of up to 7 kg each.</p><p class="pco-src">From Singapore Airlines&#x27; cabin baggage page, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="easyjet" data-cm="45,36,20" data-lin="" data-kg="15" hidden><h3>easyJet (lowest fare)</h3><div class="pco-l"><span>Cabin bag</span><b>45 × 36 × 20 cm, 15 kg</b><small>On the lowest fare your one free bag is this under-seat bag. Wheels and handles count; you must be able to lift it yourself.</small></div><div class="pco-l"><span>Personal item</span><b>The free bag above is the under-seat bag</b></div><p class="pco-fare">A large cabin bag for the overhead locker (56 × 45 × 25 cm, up to 15 kg) can be booked for a fee; it is included for easyJet Plus members and on the Inclusive Plus fare.</p><p class="pco-src">From easyJet&#x27;s cabin bags help page, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-card" data-air="delta" data-cm="56,35,23" data-lin="114" data-kg="" hidden><h3>Delta Air Lines</h3><div class="pco-l"><span>Cabin bag</span><b>56 × 35 × 23 cm, up to 114 cm in total (length + width + height), no weight limit stated</b><small>22 × 14 × 9 inches, and 45 inches (114 cm) in total, handles and wheels included. Basic Economy gets the same carry-on bag.</small></div><div class="pco-l"><span>Personal item</span><b>allowed</b><small>A purse, briefcase, small backpack, belt bag, camera bag or diaper bag that fits under the seat in front; no size given.</small></div><p class="pco-src">From Delta&#x27;s carry-on baggage page and its Basic Economy page, read 14 December 2026. Airlines change these rules: check your booking before you fly.</p></div><div class="pco-fit" id="pco-fit" hidden><h3>Does my bag fit?</h3><p>Measure with wheels and handles. Leave weight empty if you have no scale.</p><div class="pco-in"><label>Height cm<input type="number" inputmode="decimal" min="0" id="pco-l"></label><label>Width cm<input type="number" inputmode="decimal" min="0" id="pco-w"></label><label>Depth cm<input type="number" inputmode="decimal" min="0" id="pco-d"></label><label>Weight kg<input type="number" inputmode="decimal" min="0" step="0.1" id="pco-kg"></label></div><p class="pco-res" id="pco-res" aria-live="polite" hidden></p></div><div class="pco-tw" id="co-airprint"><h3>All 10 airlines at a glance</h3><div class="ps-tscroll"><table class="pco-t"><thead><tr><th>Airline</th><th>Cabin bag</th><th>Personal item</th></tr></thead><tbody><tr><td><b>AirAsia</b></td><td>56×36×23 cm · 7 kg</td><td>40×30×10 cm</td></tr><tr><td><b>Air India Express</b><small>international flights</small></td><td>56×36×23 cm · 7 kg</td><td>40×30×10 cm</td></tr><tr><td><b>ANA</b><small>international flights</small></td><td>55×40×25 cm · 115 cm total · 10 kg</td><td>40×30×20 cm</td></tr><tr><td><b>Cathay Pacific</b><small>Economy and Premium Economy</small></td><td>56×36×23 cm · 7 kg</td><td>small item, no size given</td></tr><tr><td><b>Cebu Pacific</b></td><td>56×36×23 cm · 10 kg</td><td>35×20×20 cm</td></tr><tr><td><b>Philippine Airlines</b></td><td>56×36×23 cm · 7 kg</td><td>small item, no size given</td></tr><tr><td><b>Scoot</b><small>Economy</small></td><td>54×38×23 cm · 115 cm total · 10 kg</td><td>40×30×10 cm</td></tr><tr><td><b>Singapore Airlines</b><small>Economy and Premium Economy</small></td><td>115 cm total · 7 kg</td><td>40×30×10 cm</td></tr><tr><td><b>easyJet</b><small>lowest fare</small></td><td>45×36×20 cm · 15 kg</td><td>under-seat bag only</td></tr><tr><td><b>Delta Air Lines</b></td><td>56×35×23 cm · 114 cm total · no kg limit</td><td>small item, no size given</td></tr></tbody></table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p><p>Economy, lowest standard fare. Each airline's own baggage page, read 14 December 2026; pick the airline above for its notes and fare differences.</p></div><script>
+(function(){var R=document.getElementById('carryon-air');if(!R)return;
+var K='psCarryOn',S={air:'',done:{}};try{var o=JSON.parse(localStorage.getItem(K)||'{}');if(o&&typeof o==='object'){S.air=o.air||'';S.done=o.done||{};}}catch(x){}
+var q=new URLSearchParams(location.search);if(/^[a-z0-9]{2,12}$/.test(q.get('air')||''))S.air=q.get('air');
+if(q.get('done')){S.done={};q.get('done').split('.').forEach(function(k){if(/^[a-z]{2}$/.test(k))S.done[k]=1;});}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));}catch(x){}}
+function ev(a,p){try{if(window.gtag)gtag('event','carryon_'+a,p||{});}catch(x){}}
+var sel=R.querySelector('#pco-air'),cards=[].slice.call(R.querySelectorAll('.pco-card')),fit=R.querySelector('#pco-fit'),res=R.querySelector('#pco-res');
+function card(){return cards.filter(function(c){return c.dataset.air===S.air;})[0];}
+function check(){var c=card(),v=['l','w','d','kg'].map(function(k){return parseFloat(R.querySelector('#pco-'+k).value);});res.hidden=true;if(!c)return;
+ var cm=c.dataset.cm?c.dataset.cm.split(',').map(Number):[],lin=+c.dataset.lin||0,kg=+c.dataset.kg||0,d=v.slice(0,3),have=d.every(function(x){return x>0;}),why=[];
+ if(!have&&!(v[3]>0))return;
+ if(have&&cm.length===3){var a=d.slice().sort(function(x,y){return y-x;}),b=cm.slice().sort(function(x,y){return y-x;});a.forEach(function(x,i){if(x>b[i])why.push((Math.round((x-b[i])*10)/10)+' cm too '+['long','wide','deep'][i]);});}
+ if(have&&lin){var t=d[0]+d[1]+d[2];if(t>lin)why.push(Math.round(t-lin)+' cm over the '+lin+' cm total');}
+ if(v[3]>0&&kg&&v[3]>kg)why.push((Math.round((v[3]-kg)*10)/10)+' kg too heavy');
+ res.hidden=false;res.className='pco-res '+(why.length?'no':'ok');
+ res.textContent=why.length?'Over the limit: '+why.join(', ')+'.':'Within this airline\'s cabin bag limit'+(have?'':' for weight')+(kg||!(v[3]>0)?'':' (no weight limit stated)')+'. Wheels and handles count in the size.';
+ ev('fit',{air:S.air,ok:why.length?'no':'yes'});}
+function show(){sel.value=S.air;cards.forEach(function(c){c.hidden=c.dataset.air!==S.air;});fit.hidden=!S.air;check();}
+sel.addEventListener('change',function(){S.air=sel.value;save();show();ev('airline',{air:S.air});});
+['l','w','d','kg'].forEach(function(k){R.querySelector('#pco-'+k).addEventListener('input',check);});
+var lis=[].slice.call(document.querySelectorAll('.checklist[data-cosec] li[data-co]'));
+function render(){var n=0,dn=0;[].forEach.call(document.querySelectorAll('.checklist[data-cosec]'),function(box){var a=box.querySelectorAll('li[data-co]'),d=0;
+  [].forEach.call(a,function(li){var on=!!S.done[li.dataset.co];li.classList.toggle('done',on);li.setAttribute('aria-checked',on);if(on)d++;});
+  n+=a.length;dn+=d;box.querySelector('.co-cnt').textContent=d+' of '+a.length;});
+ var t=document.getElementById('co-pt');if(t)t.textContent=dn+' of '+n+' packed'+(n&&dn===n?' 🎉':'');var b=document.getElementById('co-pb');if(b)b.style.width=(n?dn/n*100:0)+'%';}
+lis.forEach(function(li){li.setAttribute('role','checkbox');li.tabIndex=0;function t(){var id=li.dataset.co;if(S.done[id])delete S.done[id];else{S.done[id]=1;ev('tick',{item:id});}save();render();}
+ li.addEventListener('click',t);li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});});
+[].forEach.call(document.querySelectorAll('.checklist[data-cosec] h3'),function(h){var c=document.createElement('span');c.className='co-cnt';h.appendChild(c);});
+var first=document.querySelector('.checklist[data-cosec]');if(first){var hint=document.createElement('p');hint.className='co-hint';hint.textContent='Tap an item when it is in your bag ✓ Your ticks stay on this phone.';first.parentNode.insertBefore(hint,first);}
+var pr=document.getElementById('co-print');if(pr)pr.addEventListener('click',function(){var h=document.documentElement;h.classList.add('co-printing');ev('print');try{window.print();}catch(x){}setTimeout(function(){h.classList.remove('co-printing');},800);});
+var em=document.getElementById('co-emf');if(em){var addr=document.getElementById('co-addr'),err=document.getElementById('co-emerr'),box=document.getElementById('co-embox');
+ try{var pm=localStorage.getItem('packyEmail');if(pm)addr.value=pm;}catch(x){}
+ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ em.addEventListener('submit',function(e){e.preventDefault();var a=addr.value.trim(),btn=em.querySelector('button');err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+  fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'carryon',country:'japan',email:a,air:S.air,done:Object.keys(S.done)})}).then(function(r){return r.json();}).then(function(j){
+   btn.disabled=false;btn.textContent='Email me my list';
+   if(!j||!j.ok){err.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';err.hidden=false;ev('email',{ok:'failed'});return;}
+   try{localStorage.setItem('packyEmail',a);}catch(x){}ev('email',{air:S.air||'none'});
+   box.innerHTML='<p class="co-ok">Sent to <b>'+esc(a)+'</b> ✓ Check your inbox (and the spam folder, just in case).</p>';
+  },function(){btn.disabled=false;btn.textContent='Email me my list';err.textContent='Sorry, that did not work. Please try again.';err.hidden=false;});});}
+show();render();})();
+</script></section>
+<!-- ps-carryon:end -->
 
         <div class="warning-box">
             <strong>⚠️ Always check before you fly:</strong> Airline baggage policies change frequently. Verify the current carry-on size and weight limits on your airline's website before each trip. Budget airlines are especially strict and will charge you at the gate if your bag doesn't fit.
@@ -958,5 +1033,6 @@ document.addEventListener('click', function(e) {
 <script>
 if(document.querySelector('.safetywing-price-widget')){const swObs=new MutationObserver(()=>{const sw=document.querySelector('.safetywing-price-widget');if(sw&&sw.style.display){sw.style.setProperty('display','block','important');sw.style.setProperty('margin','0 auto','important');sw.style.setProperty('transform-origin','center top','important');swObs.disconnect();}});swObs.observe(document.querySelector('.safetywing-price-widget'),{attributes:true,attributeFilter:['style']});}
 </script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
 </body>
 </html>

@@ -797,6 +797,61 @@ export default [
 "u": []
 },
 {
+"t": "cabin bag > Cabin bag limits by airline: sources",
+"x": "Read 14 December 2026 (B299), for the airline check on `/blog/carry-on-packing-list` (`api/_carryon.js`,\n`tools/w201_carry_on_tool.py`). Only each airline's own website; named on the page, never linked (D59).\nEconomy class, the lowest standard fare, unless said otherwise.",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > AirAsia",
+"x": "- AirAsia's baggage page (airasia.com, \"AirAsia Baggage Info | Cabin and Checked Baggage | AirAsia MOVE\"), content read\n  from the site's own data file for that page.\n- Base fare: \"You are allowed to carry two cabin baggage of up to 7kg onboard\"; \"Total weight: 7kg\"; \"Cabin Baggage\n  Dimension: 56cm x 23cm x 36cm\"; \"Smaller bag Dimension: 40cm x 30cm x 10cm\".\n- Xtra Carry-On or Fast Pass: total 14 kg, \"Weight limit for one bag is 10kg.\"\n- The same numbers in AirAsia Philippines' newsroom release of 4 April 2026 (newsroom.airasia.com).",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Air India Express",
+"x": "- Air India Express's baggage FAQ (airindiaexpress.com, \"FAQ: DOMESTIC & INTERNATIONAL BAGGAGE\", last modified\n  13 Oct 2026), its Terms and Conditions (last modified 25 Nov 2026) and a route page's fare table.\n- Domestic (FAQ): \"one piece of cabin baggage onboard ... ( including a laptop and personal items), with a maximum weight\n  not exceeding 7 kg. One piece of cabin baggage must not exceed 56cm x 36cm x 23 cm including the handles, wheels, and\n  side pockets\".\n- International (FAQ): \"two pieces of baggage onboard ... with the total weight of both items not exceeding 7 kg\"; the\n  second \"one laptop bag/handbag / backpack / any other small bag with dimensions not exceeding 40 cm x 30 cm x 10 cm\".",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Air India Express",
+"x": "- Terms and Conditions clause X(h): one cabin bag \"56 cm X 36 cm X 23 cm = 115 cms\" plus \"one laptop bag not exceeding\n  the dimension of 30 cm x 40 cm x 10 cm\", 7 kg combined, not limited to international flights. This differs from the\n  domestic FAQ, so the page says so and asks readers to check their booking.\n- Route page: \"All passengers in every fare category get 7 kg of cabin baggage.\" (Lite, Value, Classic, Flex.)",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > ANA",
+"x": "- ANA's carry-on page for international flights (ana.co.jp, \"Carry-On Items | Baggage Information\").\n- \"Each passenger is permitted to bring up to two items into the cabin: one carry-on bag and one personal item, with a\n  total combined weight not exceeding 10 kg.\" \"The sum of the 3 dimensions (length + width + height) must be within\n  115 cm, and the individual dimensions must be within 55 cm × 40 cm × 25 cm.\" Personal item within 40 × 30 × 20 cm.\n- Domestic Japan flights: not read (the page builds its rules with scripts).",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Cathay Pacific",
+"x": "- Cathay's carry-on FAQ (cathaypacific.com, \"What is my carry-on baggage allowance?\"): \"one piece of carry-on baggage and\n  one additional small item, which includes small handbags, laptop bags, small backpacks, camera bags or briefcases\";\n  the allowance \"varies by cabin class and Cathay membership tier\".\n- Numbers from Cathay's own Los Angeles to Hong Kong flights page (flights.cathaypacific.com), FAQ section: \"Economy\n  Class and Premium Economy travelers may bring one bag up to 7 kg plus a small personal item. Business Class travelers\n  have a 10 kg carry-on allowance plus a personal item... All carry-on bags must adhere to size limits of 56 x 36 x 23\n  cm, and the personal item must fit under the seat in front of you.\" First: 15 kg.",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Cebu Pacific",
+"x": "- Cebu Pacific's Help Center, \"Hand Carry Baggage Guidelines\" (help.cebupacificair.com).\n- \"Each passenger may bring 1 hand carry item and 1 personal item on board.\" Cebu Pacific (5J): \"10kg combined\", for\n  flights departing 15 September 2026 onwards; Cebgo (DG): \"7kg combined\". Main bag 56 (H) x 36 (L) x 23 (W) cm;\n  personal item 20 (H) x 35 (L) x 20 (W) cm; \"Measurements include wheels and handles.\"\n- Older Cebu Pacific pages still say 7 kg; the Help Center page is the current one.",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Philippine Airlines",
+"x": "- Philippine Airlines' carry-on baggage page (philippineairlines.com, \"Carry-on baggage\"; page data last modified\n  16 Sep 2026).\n- \"Each passenger is allowed one piece of carry-on baggage with a maximum total dimension of 56cm x 36cm x 23cm\n  (22in x 14in x 9in) and maximum weight of 7 kgs. (15 lbs). In addition to the free carry-on baggage allowance, a\n  passenger is allowed to carry on-board one (1) of any of the following personal items\" (laptop with case up to\n  45 x 35 x 20 cm; no weight given).",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Scoot",
+"x": "- Scoot's Conditions of Carriage (cdn.flyscoot.com PDF, \"Effective 19 November 2026\"), section 6.3.\n- \"each Economy and ScootPlus passenger are limited to 2 pieces of cabin baggage with combined weight not exceeding 10kg\n  and 15kg respectively ... you are only allowed one piece of the cabin bag which must not exceed dimensions of 54cm x\n  38cm x 23cm (total linear dimensions cannot exceed 115cm).\" Second bag at most 40 x 30 x 10 cm, under the seat.",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > easyJet",
+"x": "- easyJet's help page \"Cabin bags\" (easyjet.com).\n- \"Everyone can bring one small under seat cabin bag per person on board for free. It can be a maximum size of 45 x 36 x\n  20 cm (including any handles and wheels) ... Your bag can weigh up to 15kg, but we do ask that you're able to lift and\n  carry it yourself.\" Large cabin bag (56 x 45 x 25 cm, 15 kg) bookable; included for easyJet Plus and Inclusive Plus.",
+"u": []
+},
+{
+"t": "cabin bag > Cabin bag limits by airline: sources > Delta Air Lines",
+"x": "- Delta's \"Carry-On Baggage\" page and its Basic Economy page (delta.com).\n- \"Each passenger flying with Delta can bring 1 carry-on bag and 1 personal item free of charge.\" \"Combined length +\n  width + height of baggage must not exceed 45 linear inches (114 cm).\" \"Individual length, width and height\n  measurements may not exceed 22\" x 14\" x 9\" (56 cm x 35 cm x 23 cm) respectively.\" No weight limit stated.\n- Basic Economy: \"Complimentary carry-on bag.\"",
+"u": []
+},
+{
 "t": "cherry blossom > Cherry blossoms in Japan 2027: verified facts and sources",
 "x": "Read 5 Dec 2026 for the \"Cherry blossoms in Japan 2027: when and where\" article (planning spring 2027). Official sources only: the Japan Meteorological Agency (JMA; data.jma.go.jp: the biological season observation index 生物季節観測の情報, the first-bloom tables さくらの開花日 2011-2020 and 2021-2026, the full-bloom table さくらの満開日 2021-2026, the observation-method PDF \"さくらの開花日と満開日\" (sakura2020.pdf), the live page \"2027年のさくらの開花状況\", the Tokyo Regional Headquarters page 東京のさくら, the press release of 25 Dec 2009 on ending the forecast, and the 1991-2020 climate normals for Tokyo, Kyoto and Osaka); JNTO (japan.travel: the Cherry Blossom Forecast page, the spring guide, the story \"Hanami Manners and What to Bring\" of 19 Feb 2020); the Cabinet Office (national holidays 2026 and 2027 page and its CSV); Tokyo Metropolitan Government Bureau of Construction (Ueno Park site: rules page, news list; the お花見（サクラ） page updated 5 Mar 2026; the Eastern Parks Office annual report 事業概要 令和7年版) and the Tokyo Metropolitan Park Association (press release 5 Mar 2026 on さくら花だより2026); Taito City (Ueno Sakura Matsuri on t-navi.city.taito.lg.jp; the Sumida Park Sakura Matsuri page updated 17 Feb 2026); the Ministry of the Environment (Shinjuku Gyoen's site, now at policies.env.go.jp/national-garden/shinjukugyoen/: rules, admission, cherry and access pages; press release of 2 Mar 2026 on advance booking); Chiyoda City and its tourism site Visit Chiyoda (sakura festival top, FAQ, boat and access pages; city press release 2 Apr 2026); Meguro City (mayor's messages of 11 Mar 2024, 12 Mar 2025 and 9 Mar 2026; めぐろ区報 15 Mar 2024 p.16 \"桜を見るときの9つのお願い\"); Kyoto City (Maruyama Park light-up notice, 18 Mar 2026) and the Kyoto City Tourism Association's 京都観光Navi and Navi plus (Arashiyama sakura page; park manager interview on Maruyama Park, updated 4 Apr 2025); Daigoji (daigoji.or.jp: Hokotaiko Hanami Gyoretsu page, cherry page, hours and admission, access); the Japan Mint (mint.go.jp: 2026 Sakura no Torinuke page, data page, Q&A, the 2026 booking rules PDF, the 14 Jan 2026 notice); Osaka Castle Park (Osaka Castle Spring Festival 2026 events page); Expo '70 Commemorative Park (search result excerpts only, see the section); the Yoshino Visitors Bureau (yoshino-kankou.jp: cherry page, access, the 1 Dec 2026 notice on 2027 bus parking, and the 吉野山交通・環境対策協議会 PDF for drivers); Hirosaki Tourism and Convention Association (hirosaki-kanko.or.jp: Hirosaki Sakura Matsuri page, updated 1 Oct 2026); Hakodate City (notice of 14 Apr 2026, updated 19 May 2026); Matsumae Town (top page, 広報まつまえ April 2026); Fujiyoshida's official tourism guide (fujiyoshida.net: \"新倉山浅間公園 桜の開花期運営情報\").",
 "u": []

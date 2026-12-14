@@ -64,6 +64,8 @@ const CASES = [
   ['New Chitose Airport to Sapporo', '', /rapid|new chitose/i],
   ['How do I top up a Suica card?', '', /suica/i],
   ['Is tipping expected in Japan?', '', /tip/i],
+  ['What is the cabin bag limit on AirAsia?', '', /cabin bag/i],
+  ['How big can my carry-on be on Cebu Pacific?', '', /cabin bag/i],
   ['Do I need a visa for Japan?', '', /visa/i],
   ['Where can I withdraw cash at Shinjuku station?', 'shinjuku', /atm/i],
   ['What plug do I need in Japan?', '', /plug|volt/i],
