@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 13 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 14 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -265,8 +265,10 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w197_pocket_h1.py` | w197: an H1 for each Pocket Guide (B279, 13 Dec 2026). |
 | `w198_picture_alts.py` | w198: real alt text for our drawn pictures (B279, 13 Dec 2026). |
 | `w199_llms_txt.py` | w199: /llms.txt, a plain map of the site for AI tools (B280, 13 Dec 2026). |
+| `w200_ga_live_only.py` | w200: GA4 counts only the live site (14 Dec 2026, B296). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
+| `check_jsonld.py` | check_jsonld: every JSON-LD block on the site parses and has no field twice in one object (14 Dec 2026, B297). |
 | `country_backdrops.py` | Wide-screen backdrops for the country guides (9 Dec 2026, owner: "each country should have a look and |
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `home_plan_view.py` | The home page's trip planner in the new look (11 Dec 2026, owner: "looking dated, and pushing the bottom content |
