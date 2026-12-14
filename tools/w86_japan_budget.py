@@ -36,6 +36,8 @@ Ad visitors (11 Dec 2026, B176): a paid visit (gclid, utm_medium paid, our src=a
 "How it works" pop-up, and an "Email me my budget" button after the example trips opens the email box.
 11 Dec 2026 (B177): an ad visitor without a trip in the address gets a three-tap card above the planner (#quick: who, how
 long, style; each tap sets the planner; since B181 in pesos for src=..._ph and rupiah for src=..._id), and the trip-tips offer after the email names the dated reminders, with a travel month.
+14 Dec 2026 (B293): while the card is in the upper part of the screen the step bar and the budget tray hide, so the email box is
+not covered on 360 px phones.
 Writes public/japan-budget.html. Run after w85 and before w72:  python3 tools/w86_japan_budget.py
 """
 import json, os, re, sys
@@ -736,6 +738,7 @@ h1,h2,h3,.tt,.mtabs button,.add,.tgol,.pr,.seg button,.mcount,.cgrp,.stepnav but
 .ext a.exv{color:var(--dark);font-weight:800;text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:3px;white-space:nowrap}
 .exn{font-size:.8rem;color:var(--muted)}
 .quick{margin:14px 0 0;padding:16px;background:#fff;border:2px solid #efe7d6;border-radius:20px}.qkk{margin:0;font-size:.8rem;font-weight:800;color:#b45309}.qkt{margin:2px 0 0;font-family:'Fredoka','Nunito',sans-serif;font-weight:700;font-size:2.1rem;line-height:1.1;color:#1e2433}.qkw{margin:4px 0 0;font-weight:700;color:#1e2433}.qks{margin:2px 0 4px;font-size:.85rem;color:#6b7280}.qkg{margin:12px 0 0}.qkl{margin:0 0 6px;font-size:.85rem;font-weight:800;color:#1e2433}.qkc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.qkc[data-qk=sty]{grid-template-columns:repeat(3,minmax(0,1fr))}.qkc button{min-height:48px;padding:6px 4px;border:2px solid #efe7d6;border-radius:12px;background:#fff;font:inherit;font-weight:800;font-size:.86rem;color:#1e2433;cursor:pointer;line-height:1.15}.qkc button small{display:block;font-weight:600;font-size:.7rem;color:#6b7280;margin-top:2px}.qkc button[aria-pressed=true]{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 2px #fde68a}.qkf{margin:16px 0 0;padding:14px;background:#f0faf7;border-radius:14px}.qkfp{margin:0 0 8px;font-size:.85rem;color:#4b5563}.qkfr{display:flex;gap:8px}.qkfr input{flex:1;min-width:0;min-height:48px;padding:8px 12px;border:2px solid #cfe9e1;border-radius:12px;font:inherit;font-size:16px;background:#fff}.qkfr .exbtn{flex:none;min-height:48px}.qkok{margin:16px 0 0;padding:12px 14px;background:#f0faf7;border-radius:14px;font-weight:700;color:#1e2433}.qkok a{color:#0a8f78}
+body.qkon .stepnav,body.qkon .bar.tray{visibility:hidden;opacity:0;pointer-events:none}.stepnav,.bar.tray{transition:opacity .2s}
 .qkb{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:16px 0 0}.qkall{border:0;background:none;font:inherit;font-weight:700;color:#0a8f78;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}.tipsq{margin-top:12px}.tipsq p{margin:0 0 8px;font-size:.9rem;color:var(--dark)}.tipsq label{display:block;font-weight:700;font-size:.85rem;margin:0 0 4px}.tipsq select{font:inherit;min-height:44px;padding:6px 10px;border:2px solid #efe7d6;border-radius:12px;background:#fff;max-width:100%}
 .exmail{margin:16px 0 0;padding:14px 16px;background:#f0faf7;border-left:3px solid var(--primary);border-radius:0 12px 12px 0}.exmail p{margin:0 0 10px}.exbtn{border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:11px 18px;cursor:pointer;min-height:44px}.exc{white-space:nowrap}
 .exq details{border-bottom:1px solid var(--line);padding:10px 0}.exq summary{cursor:pointer;font-weight:800;color:var(--dark);font-size:.95rem}
@@ -1549,6 +1552,9 @@ function tipMonths(){var d=new Date(),o='<option value="">Not sure yet</option>'
   $('qkw').textContent=WHO[QK.who][4]+' · '+LEN[QK.len][0]+' · '+SL[QK.sty];
   $('qks').textContent='Hotels, food, trains and more in Japan, from official prices.'+(FLYOK?' Flights included.':' Flights not included yet.');};
  window.qkInit=function(){box.hidden=false;apply('who');apply('len');apply('sty');chips();ev('budget_quick',{step:'view'});};
+ /* while the card fills the upper screen, the step bar and the budget tray hide (14 Dec 2026, B293): on a 360 px phone they
+    covered the email box, and the bright "Next" button pulled ad visitors into the 12-step planner instead of the email */
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){document.body.classList.toggle('qkon',!box.hidden&&es[0].isIntersecting);},{rootMargin:'0px 0px -45% 0px'}).observe(box);}
  box.addEventListener('click',function(e){var b=e.target.closest('[data-qk] button');if(!b)return;var g=b.parentNode.getAttribute('data-qk');QK[g]=b.getAttribute('data-v');apply(g);chips();ev('budget_quick',{step:'pick'});totd('pick');track('quick',g);});
  /* the email is right in the card (13 Dec 2026, B268): it fills the planner's own email form and sends through it, so the email,
     budget_email and the trip-tips offer are the planner's own; the card shows the result. budget_total fires once per visit when the
