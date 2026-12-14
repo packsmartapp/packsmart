@@ -14,6 +14,7 @@ offline, and not share.html), between <!-- ps-meta-pixel:start --> and <!-- ps-m
     lead. Only the kind (budget, checklist, ...) goes with it. Never the address or what was written, for either;
   - a custom "PartnerClick" when a reader taps a partner link (rel sponsored), with only the block's placement slug and the
     link's domain (14 Dec 2026, B295), so a Meta audience of partner-link clickers can be built;
+  - nothing on any other address than the live site (previews, local test runs; 14 Dec 2026, B296);
   - nothing at all for a browser set to a European time zone (Europe/...), where the law asks for consent first.
 And a paragraph in the privacy policy (id="meta-pixel-privacy") after the ad-tag paragraph.
 
@@ -34,7 +35,7 @@ if not pid:
 assert re.fullmatch(r"\d{10,20}", pid), "pixel_id must be the number from Meta Events Manager"
 
 START, END = "<!-- ps-meta-pixel:start -->", "<!-- ps-meta-pixel:end -->"
-BLOCK = START + """<script>(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(/^Europe\\//.test(tz))return;
+BLOCK = START + """<script>(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(/^Europe\\//.test(tz))return;if(!/^(www\\.)?packsmartapp\\.com$/.test(location.hostname))return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','%s');fbq('track','PageView');
 var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();
