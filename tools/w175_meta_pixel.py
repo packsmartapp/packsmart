@@ -26,7 +26,8 @@ PUB = os.path.join(ROOT, "public")
 CFG = os.path.join(ROOT, "tools", "meta_pixel.json")
 pid = (json.load(open(CFG, encoding="utf-8")).get("pixel_id") or "").strip()
 if not pid:
-    print("w175: no pixel ID in tools/meta_pixel.json yet; nothing changed.")
+    print("!" * 70 + "\nw175 WARNING: NO META PIXEL ON THE SITE. tools/meta_pixel.json has no pixel_id, so Meta ads\n"
+          "cannot measure or optimise. Ask the owner for the ID (Events Manager > Data sources).\n" + "!" * 70)
     sys.exit(0)
 assert re.fullmatch(r"\d{10,20}", pid), "pixel_id must be the number from Meta Events Manager"
 
