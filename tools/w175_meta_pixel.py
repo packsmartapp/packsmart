@@ -12,6 +12,8 @@ offline, and not share.html), between <!-- ps-meta-pixel:start --> and <!-- ps-m
   - a custom "EmailSent" when a reader sends themselves something by email (a successful POST that is not that follow-up:
     Packy's chat, the cat's words, the budget, the checklist, the winter list, the visa check, a guide), a step before the
     lead. Only the kind (budget, checklist, ...) goes with it. Never the address or what was written, for either;
+  - a custom "PartnerClick" when a reader taps a partner link (rel sponsored), with only the block's placement slug and the
+    link's domain (14 Dec 2026, B295), so a Meta audience of partner-link clickers can be built;
   - nothing at all for a browser set to a European time zone (Europe/...), where the law asks for consent first.
 And a paragraph in the privacy policy (id="meta-pixel-privacy") after the ad-tag paragraph.
 
@@ -35,7 +37,8 @@ START, END = "<!-- ps-meta-pixel:start -->", "<!-- ps-meta-pixel:end -->"
 BLOCK = START + """<script>(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(/^Europe\\//.test(tz))return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','%s');fbq('track','PageView');
-var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();</script>""" % pid + END
+var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!window.fbq)return;var pl=a.closest('[data-ps-placement]'),h='';try{h=new URL(a.href,location.href).hostname.replace(/^www\\./,'');}catch(x){}fbq('trackCustom','PartnerClick',{content_name:String(pl?pl.getAttribute('data-ps-placement'):'link').slice(0,60),content_category:h.slice(0,60)});}catch(x){}},true);</script>""" % pid + END
 
 pages = [p for p in sorted(glob.glob(os.path.join(PUB, "*.html")) + glob.glob(os.path.join(PUB, "blog", "*.html")))
          if not p.endswith("-pocket.html") and os.path.basename(p) != "share.html"]
@@ -55,8 +58,8 @@ PRIV = os.path.join(PUB, "privacy-policy.html")
 pv = open(PRIV, encoding="utf-8").read()
 para = ('<p id="meta-pixel-privacy">Our pages load Meta&rsquo;s pixel, a small script from Meta (Facebook and Instagram), '
             'except in browsers set to a European time zone. It tells Meta that a browser visited our pages and, when you send '
-            'yourself something from our site by email or say yes to our trip tips, that this happened and what kind of thing it '
-            'was (such as a budget or a checklist), never your email address or what you wrote. We use it to measure our Facebook and Instagram ads and to '
+            'yourself something from our site by email, say yes to our trip tips or tap a partner link, that this happened and what kind of thing it '
+            'was (such as a budget, a checklist or an eSIM link), never your email address, what you wrote or what you buy. We use it to measure our Facebook and Instagram ads and to '
             'show our ads again to people who visited. Meta&rsquo;s own privacy policy and cookies apply; you can control the ads '
             'you see in your Facebook or Instagram ad settings.</p>')
 m = re.search(r'<p id="meta-pixel-privacy">.*?</p>', pv, flags=re.S)
