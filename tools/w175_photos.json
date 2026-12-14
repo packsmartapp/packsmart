@@ -476,5 +476,71 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0",
     "author": "Geoff Gallice"
+  },
+  {
+    "page": "blog/first-time-flying.html",
+    "slug": "flying-lax-aerial",
+    "before": "<h3>When to Arrive</h3>",
+    "file": "File:Aerial wiew of Los Angeles International Airport, Juy 2022 (2).jpg",
+    "alt": "An aerial view of Los Angeles International Airport, with planes parked at the terminals and the city spreading out behind",
+    "cap": "Los Angeles International Airport from the air.",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+    "author": "Benoît Prieur"
+  },
+  {
+    "page": "blog/first-time-flying.html",
+    "slug": "flying-jet-bridge-edmonton",
+    "before": "<ol>\n            <li><strong>Listen for your boarding group",
+    "file": "File:Boarding bridge connected to aircraft, Edmonton International Airport, Edmonton, Alberta, 2026-09-28 02.jpg",
+    "alt": "A covered jet bridge connected to the front door of a small passenger plane at gate 52",
+    "cap": "A jet bridge at a gate at Edmonton International Airport.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Chris Woodrich"
+  },
+  {
+    "page": "blog/first-time-flying.html",
+    "slug": "flying-empty-cabin",
+    "before": "<h3>Takeoff</h3>",
+    "file": "File:SSJ100 for Interjet - Interiors (9016257074).jpg",
+    "alt": "Rows of empty blue and white seats on each side of the aisle in a passenger plane cabin",
+    "cap": "An empty economy cabin.",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "SuperJet International"
+  },
+  {
+    "page": "blog/travel-toiletries-checklist.html",
+    "slug": "toiletries-toothpaste-gel",
+    "before": "<p>The TSA's 3-1-1 rule governs",
+    "file": "File:Toothpaste.jpg",
+    "alt": "Blue gel toothpaste squeezed out of a white tube",
+    "cap": "Toothpaste counts as a gel, so it goes in your liquids bag.",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0",
+    "author": "Scott Ehardt"
+  },
+  {
+    "page": "blog/travel-toiletries-checklist.html",
+    "slug": "toiletries-shampoo-bar",
+    "before": "<p>Solid toiletries are TSA-friendly",
+    "file": "File:CHAMPÚ SÓLIDO.jpg",
+    "alt": "A round yellow solid shampoo bar beside its pink cardboard box on a white background",
+    "cap": "A solid shampoo bar and its box.",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "NIUSKAALVAREZ"
+  },
+  {
+    "page": "blog/travel-toiletries-checklist.html",
+    "slug": "toiletries-leather-dopp-kit",
+    "before": "<ul>\n            <li><strong>Use the quart-size TSA bag:",
+    "file": "File:J W Hulme dopp kit.jpg",
+    "alt": "A brown leather toiletry bag with a zip top",
+    "cap": "A leather toiletry bag, also called a dopp kit.",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Robert Sheie"
   }
 ]
