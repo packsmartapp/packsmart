@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 14 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 15 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -47,6 +47,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_plan_mail.js`
 - `api/_plan_sig.js`
 - `api/_reply.js`
+- `api/_roadtrip.js`
 - `api/_sakura_mail.js`
 - `api/_visa.js`
 - `api/_winter.js`
@@ -268,6 +269,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w199_llms_txt.py` | w199: /llms.txt, a plain map of the site for AI tools (B280, 13 Dec 2026). |
 | `w200_ga_live_only.py` | w200: GA4 counts only the live site (14 Dec 2026, B296). |
 | `w201_carry_on_tool.py` | w201: the airline cabin-bag check and a tick-off list on /blog/carry-on-packing-list (14 Dec 2026, B299, owner: "yes"). |
+| `w202_road_trip_list.py` | w202: the road trip packing list as a list you tick, print and email, on /blog/road-trip-packing-checklist |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `check_jsonld.py` | check_jsonld: every JSON-LD block on the site parses and has no field twice in one object (14 Dec 2026, B297). |

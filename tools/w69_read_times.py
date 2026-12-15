@@ -50,6 +50,7 @@ def main_text(s):
     s = re.sub(r"<!-- ps-sakura-tracker:start -->.*?<!-- ps-sakura-tracker:end -->", " ", s, flags=re.S)   # nor w167's bloom tracker (a tool)
     s = re.sub(r"<!-- ps-sakura-mail(-jump)?:start -->.*?<!-- ps-sakura-mail(-jump)?:end -->", " ", s, flags=re.S)   # nor w176's bloom table email (a form)
     s = re.sub(r"<!-- ps-carryon(-keep|-jump)?:start -->.*?<!-- ps-carryon(-keep|-jump)?:end -->", " ", s, flags=re.S)   # nor w201's airline check and list box (tools, B299)
+    s = re.sub(r"<!-- ps-roadtrip-(keep|jump):start -->.*?<!-- ps-roadtrip-(keep|jump):end -->", " ", s, flags=re.S)   # nor w202's list box (B300)
     s = re.sub(r'<p class="ps-tscroll-hint"[^>]*>.*?</p>', " ", s, flags=re.S)   # nor w174's swipe hint under wide tables
     s = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", s, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", s))
