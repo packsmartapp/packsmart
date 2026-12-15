@@ -36,6 +36,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_about.js`
 - `api/_carryon.js`
 - `api/_checklist.js`
+- `api/_cruise.js`
 - `api/_flight_routes.js`
 - `api/_guide_mail.js`
 - `api/_japan_kb.js`
@@ -270,6 +271,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w200_ga_live_only.py` | w200: GA4 counts only the live site (14 Dec 2026, B296). |
 | `w201_carry_on_tool.py` | w201: the airline cabin-bag check and a tick-off list on /blog/carry-on-packing-list (14 Dec 2026, B299, owner: "yes"). |
 | `w202_road_trip_list.py` | w202: the road trip packing list as a list you tick, print and email, on /blog/road-trip-packing-checklist |
+| `w203_cruise_list.py` | w203: the cruise packing list as a list you tick, print and email, on /blog/ship-cruise-travel-tips |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `check_jsonld.py` | check_jsonld: every JSON-LD block on the site parses and has no field twice in one object (14 Dec 2026, B297). |
@@ -282,6 +284,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
+| `tick_list.py` | tick_list: the shared parts of the tick-off packing lists (B300 road trip by w202, B301 cruise by w203): the CSS, the |
 | `tile_icons.py` | Drawn icons for the "What do you need first?" tiles (9 Dec 2026, owner: "these icons look dated"), in the same hand as |
 | `tours_card.py` | The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (Japan) and w170 (beyond Japan). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |

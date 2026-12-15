@@ -27,6 +27,7 @@ import { findDest as planDest } from './_plan_dests.js';
 import { welcomeEmail as planWelcome, SITE as PM_SITE } from './_plan_mail.js';
 import { AIRLINES as CO_AIR, SECTIONS as CO_SECTIONS } from './_carryon.js';
 import { SECTIONS as RT_SECTIONS } from './_roadtrip.js';
+import { SECTIONS as CR_SECTIONS } from './_cruise.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -174,7 +175,8 @@ export default async function handler(req, res) {
   if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
   if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
   if (b.kind === 'carryon') return sendCarryOn(req, res, b, email, origin);
-  if (b.kind === 'roadtrip') return sendRoadTrip(req, res, b, email, origin);
+  if (b.kind === 'roadtrip') return sendTickList(req, res, b, email, origin, TICK_LISTS.roadtrip);
+  if (b.kind === 'cruise') return sendTickList(req, res, b, email, origin, TICK_LISTS.cruise);
   if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
   if (b.kind === 'visa') return sendVisa(req, res, b, email, origin);
   if (b.kind === 'sakura') return sendSakura(req, res, b, email, origin);
@@ -630,55 +632,61 @@ async function sendWinter(req, res, b, email, origin) {
   }
 }
 
-// "Email me my list" on /blog/road-trip-packing-checklist (kind: 'roadtrip', 15 Dec 2026, B300, D58). Only the ids of
-// ticked items and the add-on keys come from the request; every item comes from api/_roadtrip.js. 3 an hour per address,
-// no partner links, no trip-tips question.
-async function sendRoadTrip(req, res, b, email, origin) {
-  const optKeys = new Set(RT_SECTIONS.filter(x => x.opt).map(x => x.k));
+// "Email me my list" on the tick-off packing lists (tools/tick_list.py, D58): the road trip list (kind 'roadtrip',
+// 15 Dec 2026, B300) and the cruise list (kind 'cruise', 15 Dec 2026, B301). Only the ids of ticked items and the
+// add-on keys come from the request; every item comes from the list's module. 3 an hour per address, no partner links,
+// no trip-tips question.
+const TICK_LISTS = {
+  roadtrip: { kind: 'roadtrip', sections: RT_SECTIONS, path: '/blog/road-trip-packing-checklist', name: 'road trip packing list', emoji: '&#128663;', add: { kids: 'the kids list', winter: 'the winter add-ons' } },
+  cruise: { kind: 'cruise', sections: CR_SECTIONS, path: '/blog/ship-cruise-travel-tips', name: 'cruise packing list', emoji: '&#128674;', add: { ferry: 'the ferry list' } },
+};
+async function sendTickList(req, res, b, email, origin, L) {
+  const SECS = L.sections, K = L.kind;
+  const optKeys = new Set(SECS.filter(x => x.opt).map(x => x.k));
   const opt = new Set((Array.isArray(b.opt) ? b.opt : []).slice(0, 5).map(String).filter(k => optKeys.has(k)));
-  const secs = RT_SECTIONS.filter(x => !x.opt || opt.has(x.k));
+  const secs = SECS.filter(x => !x.opt || opt.has(x.k));
   const ids = new Set(secs.flatMap(x => x.items.map(i => i[0])));
   const done = new Set((Array.isArray(b.done) ? b.done : []).slice(0, 150).map(String).filter(k => ids.has(k)));
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  const wait = waitFor('roadtrip-to:' + email, CK_PER_EMAIL);
-  if (wait) { console.log(JSON.stringify({ ev: 'email_roadtrip_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this list to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
-  if (limited('roadtrip-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  const wait = waitFor(K + '-to:' + email, CK_PER_EMAIL);
+  if (wait) { console.log(JSON.stringify({ ev: 'email_' + K + '_wait', wait })); return res.status(429).json({ ok: false, error: 'You have emailed this list to this address ' + CK_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' }); }
+  if (limited(K + '-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
   const SITE = PREVIEW.test(origin) ? origin : LIVE;
-  const open = SITE + '/blog/road-trip-packing-checklist?' + (done.size ? 'done=' + [...done].sort().join('.') + '&' : '') + 'opt=' + [...opt].sort().join('.') + '&src=roadtrip_email#keep';
+  const open = SITE + L.path + '?' + (done.size ? 'done=' + [...done].sort().join('.') + '&' : '') + 'opt=' + [...opt].sort().join('.') + '&src=' + K + '_email#keep';
   const total = ids.size, left = total - done.size;
-  const head = 'Your road trip packing list';
-  const sub = left + ' of ' + total + ' still to pack' + (opt.size ? ' (with ' + secs.filter(x => x.opt).map(x => x.k === 'kids' ? 'the kids list' : 'the winter add-ons').join(' and ') + ')' : '');
+  const head = 'Your ' + L.name;
+  const sub = left + ' of ' + total + ' still to pack' + (opt.size ? ' (with ' + secs.filter(x => x.opt).map(x => L.add[x.k] || x.h).join(' and ') + ')' : '');
   const rows = secs.map(sec => '<tr><td style="padding:14px 14px 4px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + esc(sec.h) + '</td></tr>' +
     sec.items.map(([k, t]) => { const ok = done.has(k); return '<tr><td style="padding:9px 14px;border-top:1px solid #e3e8ec;' + (ok ? 'color:#8a93a6;' : 'color:#0f0f23;') + '">' + (ok ? '&#9745; <s>' + esc(t) + '</s>' : '&#9744; ' + esc(t)) + '</td></tr>'; }).join('')).join('');
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#f4faf8;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
     '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
-    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#128663;</h1>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' ' + L.emoji + '</h1>' +
     '<p style="color:#5a6378;font-size:14px;margin:0 0 6px;">' + esc(sub) + '</p>' +
     '<p style="text-align:center;margin:18px 0 8px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open my list</a></p>' +
     '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 22px;">Tick things off as you pack; your ticks are kept on that phone or computer.</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
-    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">You received this because you asked for your road trip packing list on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">You received this because you asked for your ' + L.name + ' on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = head + '\n' + sub + '\n\nOpen my list: ' + open + '\n\n' +
     secs.map(sec => sec.h.toUpperCase() + '\n' + sec.items.map(([k, t]) => (done.has(k) ? '[x] ' : '[ ] ') + t).join('\n')).join('\n\n');
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'roadtrip' }), to: email, subject: head, html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: K }), to: email, subject: head, html, text });
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
-      subject: '[Packy signup] road trip list only | from the road trip packing list',
-      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (the road trip list does not ask)\nFrom: the road trip packing list ("Email me my list")' +
+      subject: '[Packy signup] ' + L.name + ' only | from the ' + L.name,
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (the ' + L.name + ' does not ask)\nFrom: the ' + L.name + ' ("Email me my list")' +
         '\nAdd-ons: ' + ([...opt].join(', ') || '-') + '\n' + sub + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
-    }).catch(e => console.log(JSON.stringify({ ev: 'email_roadtrip_copy', ok: false, code: e && e.code })));
-    console.log(JSON.stringify({ ev: 'email_roadtrip', opt: [...opt].join('.'), done: done.size, ok: true }));
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_' + K + '_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_' + K, opt: [...opt].join('.'), done: done.size, ok: true }));
     return res.status(200).json({ ok: true });
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
-    console.log(JSON.stringify({ ev: 'email_roadtrip', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    console.log(JSON.stringify({ ev: 'email_' + K, ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
