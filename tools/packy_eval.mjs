@@ -798,6 +798,19 @@ const CASES = [
   ['The JR Pass price changed - is it still worth it for sakura?', 'japan', /50,000|53,000/i, null, ['sakura-page']],
   ['Is the Japan Rail Pass worth it for a 10-day cherry blossom trip covering Tokyo, Kyoto and Osaka?', 'japan', /53,000|does not pay off/i, null, ['sakura-page']],
   ['Are there cherry blossom festivals I can attend?', 'japan', /Tatebashi|Hirosaki/i, null, ['sakura-page']],
+  // 15 Dec 2026 (owner: a Meta ad for India to the cherry blossom page): what a reader from India asks there
+  ['Do I need a visa for Japan from India for cherry blossom season?', 'japan', /Tourism Visa|VFS/i, null, ['sakura-page']],
+  ['How early should I apply for the Japan visa from India to see sakura in April?', 'japan', /processing|working days|VFS/i, null, ['sakura-page']],
+  ['How much does a cherry blossom trip to Japan cost from India in rupees?', 'japan', /cost|budget|yen|rupee/i, null, ['sakura-page']],
+  ['Is it cold in Japan in early April? What should we wear?', 'japan', /spring packing|layers/i, null, ['sakura-page']],
+  ['Best week to see cherry blossoms in Tokyo and Kyoto in 2027?', 'japan', /When is cherry blossom season|cherry blossoms in Kyoto|bloom in Tokyo/i, null, ['sakura-page']],
+  ['Can I use my Indian debit card or UPI in Japan?', 'japan', /ATM|cash|card/i, null, ['sakura-page']],
+  ['Is sakura season crowded? When is Golden Week?', 'japan', /Golden Week|crowd/i, null, ['sakura-page']],
+  ['Can we see cherry blossoms in May during Indian summer holidays?', 'japan', /Hirosaki|Hokkaido|Sapporo/i, null, ['sakura-page']],
+  ['Is Japan safe for a family from India?', 'japan', /safe|110|police/i, null, ['sakura-page']],
+  ['Do I need travel insurance for the Japan visa?', 'japan', /insurance/i, null, ['sakura-page']],
+  ['Which airport should we fly into for cherry blossoms, Narita, Haneda or Kansai?', 'japan', /Narita|Haneda|Kansai/i, null, ['sakura-page']],
+  ['Can I get Indian food in Tokyo?', 'japan', /vegetarian|Indian|halal/i, null, ['sakura-page']],
 ];
 const verbose = process.argv.includes('-v');
 let hit = 0;
@@ -832,6 +845,9 @@ const OFF = [
   ['What is the easiest way to see Japan for a first timer?', '', 'japan', 'multitour'],
   ['Tokyo day tours?', '', 'japan', 'tour'],
   ['10 days in Japan for a family of 4 in April', '', 'japan', 'plan'],
+  // 15 Dec 2026: the cost question a reader from India asks on the cherry blossom page gets the trip cost calculator
+  ['How much does a cherry blossom trip to Japan cost from India in rupees?', '', 'japan', 'budget'],
+  ['How much does a day trip to Nara cost?', '', 'japan', 'tour'],
 ];
 const offBad = OFF.filter(([q, p, t, want]) => ((offerFor(q, p, t) || {}).id || null) !== want);
 if (offBad.length) { console.log('FAIL booking buttons', offBad.map(x => x[0])); process.exit(1); }
