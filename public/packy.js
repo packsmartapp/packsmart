@@ -83,6 +83,17 @@
         'osaka-city': ['Is Nara a good day trip from Osaka?', 'Is there a day pass for the Osaka subway?', 'How do I get from Osaka to Kyoto?'],
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }
+    },
+    // 16 Dec 2026 (the Thailand hub): answers from docs/research/thailand/ through api/_ask_thailand.js. No Pocket Guides,
+    // budget planner or chat email for Thailand yet (they are Japan's); those parts of this file check country === 'japan'
+    thailand: {
+      name: 'Thailand', flag: '🇹🇭',
+      hello: 'Sawasdee! 👋 I’m Packy, your Thailand travel buddy. Ask me about entry rules, Bangkok’s airports, getting around, money, temples and more. My answers come from official sources like Thailand’s Immigration Bureau, Airports of Thailand and the Tourism Authority of Thailand.',
+      starters: {
+        '': ['Do I need a visa for Thailand?', 'How do I get from Suvarnabhumi Airport to the city?', 'What should I wear to the Grand Palace?'],
+        guide: ['Do I need a visa for Thailand?', 'What is the TDAC arrival card?', 'When is the best time to visit Thailand?'],
+        itinerary: ['How do I get from Bangkok to Chiang Mai?', 'How do I get from Suvarnabhumi Airport to the city?', 'Can I pay for the BTS with my card?']
+      }
     }
   };
   var C = COUNTRIES[country];
@@ -272,7 +283,7 @@
     // the chip shows unless the email card sits right above it (6 Dec 2026: an unsent card further up the chat used to hide
     // the chip for good; a tap now scrolls back to that card)
     var lastRow = body.lastElementChild;
-    var mailChip = history.length >= 2 && history.length > sentN() && !(lastRow && lastRow.querySelector && lastRow.querySelector('form.pk-mail'));
+    var mailChip = country === 'japan' && history.length >= 2 && history.length > sentN() && !(lastRow && lastRow.querySelector && lastRow.querySelector('form.pk-mail'));
     var known = savedEmail();
     list.forEach(function (q, i) {
       var b = el('button', '', '<span aria-hidden="true">' + icon(q) + '</span>' + esc(q)); b.type = 'button'; b.style.animationDelay = (i * 0.07) + 's';
@@ -471,8 +482,8 @@
         // that has a guide (Narita, Tokyo Station...); otherwise the general link once, from the second answer on.
         // Never next to a partner offer: then it waits for the next answer, so each answer carries at most one extra.
         var pk = pocketFor(d.guide);
-        if (!(d.offer && d.offer.partner) && (pk || n >= 2) && pocketFits(q, d.guide) && once('pocket_' + (pk || 'hub'))) pocketCard(d.guide);
-        if (n === 3 && !savedEmail() && once('email')) emailCard();
+        if (country === 'japan' && !(d.offer && d.offer.partner) && (pk || n >= 2) && pocketFits(q, d.guide) && once('pocket_' + (pk || 'hub'))) pocketCard(d.guide);
+        if (country === 'japan' && n === 3 && !savedEmail() && once('email')) emailCard();
         // facts are a treat: from the second answer, then at most every third answer, never next to a partner offer
         var fact = (d.fact && n >= 2 && n - lastFact >= 3 && !(d.offer && d.offer.partner)) ? d.fact : null;
         if (fact) lastFact = n;

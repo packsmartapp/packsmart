@@ -7,11 +7,12 @@
 import JAPAN_KB from './_japan_kb.js';
 import { OFFERS, TOUR_PLACES, ATTRACTIONS, ITINQ, BUDGETQ, TOURQ } from './_offers.js';
 import { isAboutQ, ABOUT_TEXT, ABOUT_NEXT } from './_about.js';   // 7 Dec 2026: Packy about itself, fixed words
+import { KB as THAI_KB, answerThailand } from './_ask_thailand.js';   // 16 Dec 2026: Packy for Thailand, its own notes and prompt
 import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, visaLine, looksEnglish, isForeignVisaQ, otherDest, otherDestAnswer } from './_visa.js';   // D66, 6 Dec 2026: the passport-first visa check
 
 // One Packy, scoped by country (D56): each country has its own official-source knowledge. Add a country here when its
 // knowledge pack exists (built like tools/w74_japan_ask_kb.py) and its pages load /packy.js with data-country.
-const KBS = { japan: JAPAN_KB };
+const KBS = { japan: JAPAN_KB, thailand: THAI_KB };
 const KB = JAPAN_KB;   // the only country so far; search() below uses it
 
 const ROUTE_PAGES = '[our 7-day Japan route](/blog/japan-7-day-itinerary-budget?src=packy) (Tokyo, Kyoto, Osaka), [10 and 14-day route](/blog/japan-itinerary-10-14-days?src=packy), [Japan trip cost calculator](/japan-budget?src=packy), [Pocket Guides for airports and stations](/pocket-guides?src=packy)';
@@ -715,6 +716,8 @@ export default async function handler(req, res) {
 
   const t0 = Date.now();
   const API_KEY = process.env.GEMINI_API_KEY;
+  // Thailand (16 Dec 2026): its own notes, prompt and guides in api/_ask_thailand.js; none of Japan's visa, offer or trip logic
+  if (country === 'thailand') return res.status(200).json(await answerThailand({ q, prev, ctx, apiKey: API_KEY, log: { ev: 'ask_thailand', topic, q: redact(q) } }));
   // a question in another language (B114, D68; every question since 6 Dec 2026): the AI translates it into English first,
   // the English search, visa check and buttons run on that, and the answer is written in the reader's language
   const earlierVisa = [prev].concat(ctx.map(x => x.q).reverse()).find(x => x && (isVisaQ(x) || isForeignVisaQ(x))) || '';
