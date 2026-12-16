@@ -1,0 +1,133 @@
+"""The Thailand visa check block for /thailand (16 Dec 2026, B304), used by w205. Data from api/_visa_th.js (rules from
+docs/research/thailand/entry-sources.md; node tools/visa_th_eval.mjs checks them): every passport's verdict is worked
+out here at build time and embedded, so the page needs no server call. Japan's check (w162) was the model: passport and
+country of residence in, a verdict with its source out, a separate "Next for your trip" step with partner links (never
+inside the verdict), "PackSmart is not a visa agent". No email yet (api/email-chat.js is Japan-only for visas)."""
+import json
+import os
+import subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SW = ("https://safetywing.com/nomad-insurance?referenceID=26492686&amp;campaign=ari---blog---destinations---dec-2026"
+      "&amp;utm_campaign=ari---blog---destinations---dec-2026&amp;utm_source=26492686&amp;utm_medium=Ambassador")
+NEXT = [  # key, icon name (tile_icons.DRAW), what, why, button, link, partner
+    ("esim", "phone", "Mobile data from the moment you land", "A 7-day Thailand eSIM is set up on your phone before you fly.",
+     "See the Thailand eSIM", "https://airalo.tpx.li/zN9sG7t2", True),
+    ("insurance", "shield", "Travel medical insurance",
+     "Not a visa requirement. The Tourism Authority of Thailand: travel insurance is essential for covering medical emergencies.",
+     "Get a travel medical insurance quote", SW, True),
+    ("guide", "suitcase", "Pack for the heat and the temples", "Our Thailand guide: what to wear, money and the seasons.",
+     "Read the Thailand guide", "/blog/thailand-travel-packing-guide?src=visa_check_th", False),
+]
+
+
+def data():
+    js = ("import('" + ROOT + "/api/_visa_th.js').then(V => console.log(JSON.stringify({pass: V.PASSPORTS,"
+          "v: Object.fromEntries(V.PASSPORTS.map(p => [p[0], V.verdictTh(p[0])])), common: V.COMMON, ev: V.evisaLine('__R__'),"
+          "src: V.SRC, checked: V.CHECKED})))")
+    return json.loads(subprocess.check_output(["node", "-e", js], text=True))
+
+
+CSS = """<style id="tvz-css">
+.tvz{margin:8px 0 26px}
+.tvz-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid #eadfcb;box-shadow:0 6px 24px rgba(110,24,32,.08);background:#fff}
+.tvz-top{background:linear-gradient(160deg,#6e1820,#a3242c 70%,#b8452c);color:#fff;padding:26px 24px}
+.tvz-kick{display:block;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f6d77a;margin-bottom:6px}
+.tvz-h{font-size:1.55rem;line-height:1.15;margin:0 0 8px;color:#fff}
+.tvz-lead{font-size:.95rem;line-height:1.5;margin:0 0 16px;color:#fbe9e4}
+.tvz-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tvz label{display:block;font-size:.82rem;font-weight:700;color:#fbe9e4}
+.tvz select{display:block;width:100%;margin-top:5px;font:inherit;font-size:1rem;font-weight:700;padding:11px 12px;border-radius:12px;border:2px solid #f6d77a;background:#fff;color:#0f0f23}
+.tvz-go{width:100%;font:inherit;font-weight:700;font-size:1.02rem;background:#d4a017;color:#2a1a05;border:0;border-radius:999px;padding:13px;cursor:pointer}
+.tvz-go:hover{background:#e0b02a}
+.tvz-right{padding:24px;min-width:0}
+.tvz-wait b{display:block;font-size:1.15rem;color:#0f0f23;margin:8px 0 8px}
+.tvz-wait ul{margin:0;padding-left:18px;color:#555;font-size:.94rem;line-height:1.6}
+.tvz-verdict{font-size:1.15rem;font-weight:700;line-height:1.3;margin:0 0 10px;padding:10px 12px;border-radius:12px}
+.tvz-verdict.ok{background:#e6f4ef;color:#145c4f}.tvz-verdict.voa{background:#fff3d6;color:#6b4d00}.tvz-verdict.no{background:#fbe9e4;color:#6e1820}
+.tvz-out p,.tvz-out li{font-size:.94rem;line-height:1.55;margin:0 0 8px}
+.tvz-out ul{padding-left:18px;margin:0 0 8px}
+.tvz-care{background:#fbf6ec;border-radius:10px;padding:10px 12px;font-size:.86rem!important;color:#555}
+.tvz-src{font-size:.8rem!important;color:#777}
+.tvz-nx{grid-column:1/-1;border-top:1px dashed #e6dcc8;padding:18px 24px 20px;background:#fffaf2}
+.tvz-nx h4{margin:0 0 2px;font-size:1.05rem;color:#0f0f23}
+.tvz-sep{margin:0 0 12px;font-size:.84rem;color:#666}
+.tvz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tvz-tile{background:#fff;border:1px solid #eadfcb;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tvz-tile i{display:block;width:36px;height:36px}
+.tvz-tile b{font-size:.95rem;color:#0f0f23}.tvz-tile span{font-size:.86rem;color:#555;line-height:1.45}
+.tvz-tile a{margin-top:auto;font-weight:700;font-size:.88rem;color:#a3242c}
+.tvz-tile em{font-style:normal;font-size:.75rem;color:#888}
+.tvz-foot{margin:12px 0 0;font-size:.82rem;color:#666}
+@media (max-width:760px){.tvz-card{grid-template-columns:1fr}.tvz-row{grid-template-columns:1fr}.tvz-top,.tvz-right{padding:20px 18px}.tvz-nx{padding:16px 18px}}
+</style>"""
+
+
+def block(draw):
+    D = data()
+    opts = "".join('<option value="%s">%s</option>' % (k, n) for k, n in D["pass"])
+    tiles = "".join(
+        '<div class="tvz-tile"%s><i aria-hidden="true">%s</i><b>%s</b><span>%s</span><a href="%s"%s>%s&nbsp;&rarr;</a>%s</div>' % (
+            ' data-ps-placement="visa-th-next-%s"' % k if p else "", draw[ic], what, why, link,
+            ' target="_blank" rel="nofollow noopener sponsored"' if p else "", btn, "<em>(partner link)</em>" if p else "")
+        for k, ic, what, why, btn, link, p in NEXT)
+    js_data = json.dumps({"v": D["v"], "names": dict(D["pass"]), "common": D["common"], "ev": D["ev"], "src": D["src"]},
+                         ensure_ascii=False).replace("</", "<\\/")
+    return CSS + """
+<div class="tvz" id="visa-check">
+ <div class="tvz-card">
+  <div class="tvz-top">
+   <span class="tvz-kick">Visa check &middot; official lists</span>
+   <h3 class="tvz-h">Do you need a visa for Thailand?</h3>
+   <p class="tvz-lead">Pick your passport and where you live. We check them against the Ministry of Foreign Affairs of Thailand&rsquo;s lists from 15 September 2026: the 30-day visa exemption, visa on arrival and bilateral agreements.</p>
+   <form class="tvz-form" onsubmit="return false">
+    <div class="tvz-row">
+     <label for="tvzNat">Your passport<select id="tvzNat"><option value="">Choose&hellip;</option>""" + opts + """</select></label>
+     <label for="tvzRes">You live in<select id="tvzRes"><option value="">Choose&hellip;</option>""" + opts + """<option value="other">Somewhere else</option></select></label>
+    </div>
+    <button type="button" class="tvz-go" id="tvzGo">Check my visa</button>
+   </form>
+  </div>
+  <div class="tvz-right">
+   <div class="tvz-wait" id="tvzWait"><b>Your answer appears here</b><ul><li>Whether you need a visa for a tourist trip, and for how many days</li><li>If you do, how to apply from where you live</li><li>The arrival card and money rules everyone needs</li><li>The official source and the date we checked it</li></ul></div>
+   <div class="tvz-out" id="tvzOut" hidden>
+    <p class="tvz-verdict" id="tvzVerdict"></p>
+    <div id="tvzBody"></div>
+    <p class="tvz-care">Rules can change, so check the Ministry of Foreign Affairs of Thailand or the Royal Thai Embassy before you book. Immigration officers on arrival decide on entry. PackSmart is not a visa agent.</p>
+    <p class="tvz-src" id="tvzSrc"></p>
+   </div>
+  </div>
+  <div class="tvz-nx" id="tvzNx" hidden>
+   <h4>Next for your trip</h4>
+   <p class="tvz-sep">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>
+   <div class="tvz-grid">""" + tiles + """</div>
+   <p class="tvz-foot">Questions? <a href="#ask" style="color:#a3242c;">Ask Packy</a>, who answers from the same official notes.</p>
+  </div>
+ </div>
+</div>
+<script id="tvz-js">
+(function(){
+var D=""" + js_data + """;
+var $=function(i){return document.getElementById(i)},nat=$('tvzNat'),res=$('tvzRes');
+function ga(step,x){try{if(window.gtag)gtag('event','visa_check',Object.assign({event_category:'engagement',step:step,country:'thailand',page_path:location.pathname},x||{}));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function the(n){return /^(United|Netherlands|Philippines|Maldives|Republic)/.test(n)?'the '+n:n;}
+function show(fromUser){
+  var n=nat.value,r=res.value;if(!n){nat.focus();return;}if(!r){res.focus();return;}
+  var v=D.v[n],el=$('tvzVerdict'),b='';
+  el.className='tvz-verdict '+(v.kind==='exempt'?'ok':v.kind==='voa'?'voa':'no');
+  el.textContent=(v.kind==='exempt'?'\\u2705 ':v.kind==='voa'?'\\u2139\\uFE0F ':'\\u26A0\\uFE0F ')+v.title;
+  v.lines.forEach(function(l){b+='<p>'+esc(l)+'</p>';});
+  {b+='<p><strong>'+(v.kind==='exempt'?'To stay longer, work or study':'How to apply')+':</strong> '+esc(D.ev.replace('__R__',r==='other'?'':the(D.names[r])).replace(' (for you, )',''))+'</p>';}
+  b+='<p><strong>Everyone, visa or not:</strong></p><ul>'+D.common.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>';
+  $('tvzBody').innerHTML=b;$('tvzSrc').textContent='Source: '+D.src+'. Checked 16 December 2026.';
+  $('tvzOut').hidden=false;$('tvzNx').hidden=false;$('tvzWait').hidden=true;
+  if(fromUser){ga('check',{nat:n,res:r,verdict:v.kind});try{$('tvzOut').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}}
+}
+$('tvzGo').addEventListener('click',function(){show(true);});
+document.querySelectorAll('#visa-check [data-ps-placement] a').forEach(function(a){a.addEventListener('click',function(){ga('next',{placement:a.closest('[data-ps-placement]').getAttribute('data-ps-placement')});});});
+try{var q=new URLSearchParams(location.search),qn=q.get('nat'),qr=q.get('res');
+  if(qn&&D.v[qn]){nat.value=qn;if(qr&&(D.names[qr]||qr==='other'))res.value=qr;if(res.value)show(false);}}catch(e){}
+})();
+</script>
+"""

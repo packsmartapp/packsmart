@@ -53,6 +53,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_sakura_mail.js`
 - `api/_thailand_kb.js`
 - `api/_visa.js`
+- `api/_visa_th.js`
 - `api/_winter.js`
 - `api/ask.js`
 - `api/checklist-ics.js`
@@ -288,6 +289,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
+| `thailand_visa_block.py` | The Thailand visa check block for /thailand (16 Dec 2026, B304), used by w205. Data from api/_visa_th.js (rules from |
 | `tick_list.py` | tick_list: the shared parts of the tick-off packing lists (B300 road trip by w202, B301 cruise by w203): the CSS, the |
 | `tile_icons.py` | Drawn icons for the "What do you need first?" tiles (9 Dec 2026, owner: "these icons look dated"), in the same hand as |
 | `tours_card.py` | The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (Japan) and w170 (beyond Japan). |
@@ -316,6 +318,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `tp_subid_links.json` | data file read by the scripts above |
 | `trip_eval.mjs` | data file read by the scripts above |
 | `visa_eval.mjs` | data file read by the scripts above |
+| `visa_th_eval.mjs` | data file read by the scripts above |
 | `w175_photos.json` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
 

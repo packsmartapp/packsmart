@@ -112,6 +112,10 @@ for name in re.findall(r"\{\{ICON:(\w+)\}\}", body):
     if name not in tile_icons.DRAW:
         die("tile_icons has no drawing called " + name)
     body = body.replace("{{ICON:%s}}" % name, tile_icons.DRAW[name])
+import thailand_visa_block  # noqa: E402
+if body.count("<!--VISA-->") != 1:
+    die("tools/thailand_hub_body.html: the VISA placeholder was not found once")
+body = body.replace("<!--VISA-->", thailand_visa_block.block(tile_icons.DRAW), 1)
 body = "<!-- th-bg -->" + bd[1] + "<!-- /th-bg -->\n" + body
 if body.count("<!--SCENE-->") != 1 or body.count("<!--TOURS-->") != 1:
     die("tools/thailand_hub_body.html: the SCENE or TOURS placeholder was not found once")
@@ -137,9 +141,9 @@ if page.count('id="nav"') != 1 or page.count('class="th"') != 1 or page.count('<
 for bad in ("about-hero", "Our Story"):
     if bad in body:
         die("thailand.html: About's own content leaked in: " + bad)
-# D59: the only outbound link in our part is the tours card's partner link
+# D59: the only outbound links in our part are partner links (the tours card, the visa check's next step)
 for m in re.finditer(r'href="(https?://[^"]+)"', body):
-    if "tourradar.com" not in m.group(1):
+    if not re.match(r"https://(www\.tourradar\.com|airalo\.tpx\.li|safetywing\.com)/", m.group(1)):
         die("thailand.html: a non-partner outbound link in the body: " + m.group(1))
 
 old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
