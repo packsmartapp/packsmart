@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 15 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 16 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -34,6 +34,7 @@ This page says what exists and where. It does not repeat file contents, because 
 ## api/ (Vercel functions)
 
 - `api/_about.js`
+- `api/_ask_thailand.js`
 - `api/_carryon.js`
 - `api/_checklist.js`
 - `api/_cruise.js`
@@ -50,6 +51,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_reply.js`
 - `api/_roadtrip.js`
 - `api/_sakura_mail.js`
+- `api/_thailand_kb.js`
 - `api/_visa.js`
 - `api/_winter.js`
 - `api/ask.js`
@@ -272,6 +274,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w201_carry_on_tool.py` | w201: the airline cabin-bag check and a tick-off list on /blog/carry-on-packing-list (14 Dec 2026, B299, owner: "yes"). |
 | `w202_road_trip_list.py` | w202: the road trip packing list as a list you tick, print and email, on /blog/road-trip-packing-checklist |
 | `w203_cruise_list.py` | w203: the cruise packing list as a list you tick, print and email, on /blog/ship-cruise-travel-tips |
+| `w204_thailand_ask_kb.py` | w204: the knowledge for Packy in Thailand (/api/ask with country "thailand"), built from the official-source research |
+| `w205_thailand_hub.py` | w205: build public/thailand.html, the Thailand travel hub (16 Dec 2026, B304). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `check_jsonld.py` | check_jsonld: every JSON-LD block on the site parses and has no field twice in one object (14 Dec 2026, B297). |
@@ -306,6 +310,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `pocket_guides.json` | data file read by the scripts above |
 | `recheck_dates.json` | data file read by the scripts above |
 | `sakura_2027.json` | data file read by the scripts above |
+| `thailand_eval.mjs` | data file read by the scripts above |
+| `thailand_hub_body.html` | data file read by the scripts above |
 | `tour_facts.json` | data file read by the scripts above |
 | `tp_subid_links.json` | data file read by the scripts above |
 | `trip_eval.mjs` | data file read by the scripts above |
@@ -315,7 +321,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (24):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`
+**Top-level pages (25):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`
 
 **Pocket Guides (17):** `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
