@@ -282,6 +282,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w207_bkk_pocket.py` | w207: the Suvarnabhumi Airport (BKK) Pocket Guide, /bkk-pocket (16 Dec 2026, B307, owner: "Next big thing is the Pocket |
 | `w208_dmk_pocket.py` | w208: the Don Mueang Airport (DMK) Pocket Guide, /dmk-pocket (16 Dec 2026, B308, owner: "Let's do", after the |
 | `w209_thai_pocket_links.py` | w209: the Bangkok airport Pocket Guides and the Thailand trip planner ticket on the two Thailand articles |
+| `w210_thai_pocket_support.py` | w210: the Ko-fi line and "Follow PackSmart" on the two Bangkok airport Pocket Guides (16 Dec 2026, B313). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_th.py` | budget_banner_th: the "What will your Thailand trip cost?" banner for /thailand (w205), linking the trip cost |
