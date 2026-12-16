@@ -73,7 +73,7 @@ def page(title, pre, body, src):
 E = []
 # 1, a day after joining: before you land
 E.append(("Before you land in Thailand: 3 quick things", "The arrival card, your visa check and the airport guide.", "th_n1", "".join([
-    p("Packy here. You saved one of our Bangkok airport Pocket Guides, so here are the three things worth doing before you fly."),
+    p("Packy here. You asked for Thailand trip tips, so here are the three things worth doing before you fly."),
     box("1. The arrival card", "Fill in the TDAC within 3 days before you land", li([
         "Every non-Thai visitor fills in the <b>Thailand Digital Arrival Card (TDAC)</b> online, within 3 days before arrival. It is free.",
         "Only on the Immigration Bureau&rsquo;s own site, <b>tdac.immigration.go.th</b>. Be careful of sites that charge a fee.",

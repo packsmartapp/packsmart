@@ -51,6 +51,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_reply.js`
 - `api/_roadtrip.js`
 - `api/_sakura_mail.js`
+- `api/_th_budget.js`
 - `api/_thailand_kb.js`
 - `api/_visa.js`
 - `api/_visa_th.js`

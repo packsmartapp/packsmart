@@ -55,6 +55,7 @@ export function askContext(c, names) {
   if (c.c === 'thailand' || (c.k === 'guide' && /^(bkk|dmk)$/.test(c.g || ''))) {
     out.country = 'thailand';
     if (c.k === 'guide') { out.prev = 'About the ' + ((names && names[c.g]) || c.g) + ' Pocket Guide.'; out.about = 'the ' + ((names && names[c.g]) || c.g) + ' Pocket Guide'; }
+    else if (c.k === 'budget') { out.prev = 'About my Thailand trip budget.'; out.about = 'your Thailand trip budget'; }   // B312
     else if (c.t === 'visa') { out.prev = 'Do I need a visa for Thailand?'; out.about = 'your Packy chat about a Thailand visa'; }
     else out.about = 'your Packy chat about Thailand';
     return out;

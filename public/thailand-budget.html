@@ -209,15 +209,24 @@ body.ps-c-th{background:#fffaf2}
 .th .content>h2{position:relative;padding-left:46px;font-size:clamp(1.45rem,3.2vw,1.9rem);line-height:1.18;letter-spacing:-.01em;color:var(--th-ink);margin:2.6rem 0 6px;max-width:none}
 .th .content>h2::before{content:"";position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:7px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><rect width='44' height='44' fill='%23fbf3e6'/><path d='M22 6 C28 14 28 20 22 26 C16 20 16 14 22 6Z' fill='%23a3242c'/><path d='M22 26 C14 24 9 18 8 12 C14 14 19 18 22 26Z M22 26 C30 24 35 18 36 12 C30 14 25 18 22 26Z' fill='%23a3242c' opacity='.75'/><path d='M8 32 H36 M12 36 H32' stroke='%23d4a017' stroke-width='2.2' stroke-linecap='round'/><circle cx='4' cy='4' r='2' fill='%23d4a017'/><circle cx='40' cy='4' r='2' fill='%23d4a017'/><circle cx='4' cy='40' r='2' fill='%23d4a017'/><circle cx='40' cy='40' r='2' fill='%23d4a017'/></svg>");background-size:34px 34px;box-shadow:0 0 0 1px #ecd9b8}
 .th .th-sub{margin:0 0 20px;color:#555;font-size:1rem;line-height:1.55;max-width:760px}
-/* Ask Packy, a gold-edged card */
-.th .th-ask{position:relative;z-index:2;margin:24px 0 0;background:#fff;border:2px solid var(--th-ink);border-radius:20px;padding:20px 20px 16px;box-shadow:6px 6px 0 var(--th-gold)}
-.th .th-ask h2{font-size:1.25rem;margin:0 0 4px;color:var(--th-ink)}
-.th .th-ask p{margin:0 0 12px;font-size:.93rem;color:#555;line-height:1.5}
-.th .th-ask form{display:flex;gap:8px}
-.th .th-ask input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #d9cdb4;border-radius:12px;background:#fffdf8}
-.th .th-ask button[type=submit]{font:inherit;font-weight:700;background:#E94560;color:#fff;border:0;border-radius:12px;padding:0 20px;cursor:pointer}
-.th .th-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.th .th-chips button{font:inherit;font-size:.86rem;background:var(--th-tint);color:var(--th-reddk);border:1.5px solid #efcfc4;border-radius:999px;padding:7px 12px;cursor:pointer;text-align:left}
+/* Ask Packy, after the /japan hub's box: a gold-edged card, Packy's face, a big field, chips with drawn icons */
+.th .th-ask{position:relative;z-index:2;margin:24px 0 0;background:#fff;border:2px solid #bfe0d6;border-radius:24px;padding:22px 24px 18px;box-shadow:6px 6px 0 var(--th-gold),0 10px 30px rgba(31,122,106,.08)}
+.th .th-ask-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.th .th-ask-av{flex:none;width:58px;height:58px;background:#fff;border-radius:16px;padding:4px;box-shadow:0 6px 18px rgba(15,15,35,.1)}.th .th-ask-av svg{width:100%;height:100%;display:block}
+.th .th-ask-top b{font-size:1.5rem;color:var(--th-ink);margin-right:10px}.th .th-ask-sub{font-size:1.1rem;color:#555}
+.th .th-ask-beta{margin-left:4px;background:#E94560;color:#fff;font-size:.8rem;font-weight:800;border-radius:999px;padding:4px 12px}
+.th .th-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.th .th-ask form{display:flex;gap:8px;background:#f6f7f9;border:1.5px solid #e3e6ea;border-radius:20px;padding:8px 8px 8px 18px}
+.th .th-ask input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:10px 0;border:0;background:none;outline:none}
+.th .th-ask button[type=submit]{font:inherit;font-weight:800;font-size:1.05rem;background:#E94560;color:#fff;border:0;border-radius:16px;padding:0 24px;cursor:pointer;box-shadow:0 6px 14px rgba(233,69,96,.3)}
+.th .th-chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.th .th-chips button,.th .th-chip-link{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:.95rem;font-weight:600;background:#fff;color:var(--th-ink);border:1.5px solid #bfe0d6;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;text-align:left;text-decoration:none}
+.th .th-chips button:hover,.th .th-chip-link:hover{border-color:var(--th-teal);background:#f2faf7}
+.th .th-chips .ci{flex:none;width:32px;height:32px;border-radius:50%;background:#fbf0ec;padding:4px}.th .th-chips .ci svg{width:24px;height:24px;display:block}
+.th .th-chip-link{border-color:#efcfc4;background:#fbf0ec;color:var(--th-reddk)}.th .th-chip-link .ci{background:#fff}
+.th .th-ask-line{margin:6px 0 0;font-size:.95rem;color:#444}.th .th-ask-line b{color:var(--th-teal)}
+.th .th-ask-note{margin:10px 0 0;font-size:.82rem;color:#888;line-height:1.5}.th .th-ask-note a{color:#888}
+.th-band-slim{background:transparent;border:0}
 /* start here: drawn icons */
 .th .th-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .th .th-start a{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #eadfcb;border-radius:16px;padding:14px;text-decoration:none;color:var(--th-ink);min-width:0}
@@ -225,6 +234,8 @@ body.ps-c-th{background:#fffaf2}
 .th .th-ic{flex:none;width:46px;height:46px;display:block}
 .th .th-start b{display:block;font-size:1.02rem;margin:2px 0 3px}
 .th .th-start span{display:block;font-size:.88rem;color:#555;line-height:1.45}
+.th a.th-pg{display:inline-block;background:#a3242c;color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:10px 18px;margin:4px 8px 8px 0;font-size:.95rem;line-height:1.3}
+.th a.th-pg:hover{background:#7e1b22}
 /* fact cards: white, a coloured top edge that turns red, gold, teal */
 .th .th-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .th .th-card{background:#fff;border:1px solid #eadfcb;border-top:5px solid var(--th-red);border-radius:14px;padding:16px 18px 14px;min-width:0;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,15,35,.05)}
@@ -246,7 +257,7 @@ body.ps-c-th{background:#fffaf2}
 .th .th-how{margin:30px 0 10px;font-size:.92rem;color:#555;line-height:1.55}
 .th .th-how a{color:var(--th-teal)}
 @media (max-width:760px){.th-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.th-name b{font-size:1.7rem}.th-stamp{width:76px;height:76px}.th-stamp b{font-size:.92rem}}
-@media (max-width:600px){.th .hero-blog{padding-top:100px;padding-bottom:150px!important}.th .th-ask{padding:16px;box-shadow:4px 4px 0 var(--th-gold)}.th .th-ask form{flex-direction:column}.th .th-ask button[type=submit]{padding:12px}.th .th-grid{grid-template-columns:1fr}
+@media (max-width:600px){.th .hero-blog{padding-top:100px;padding-bottom:150px!important}.th .th-ask{padding:16px;box-shadow:4px 4px 0 var(--th-gold)}.th .th-ask-top b{font-size:1.25rem}.th .th-ask-sub{display:none}.th .th-ask input{font-size:1rem}.th .th-ask button[type=submit]{padding:0 16px}.th .th-chips button,.th .th-chip-link{font-size:.86rem}.th .th-ask-line{font-size:.86rem}.th .th-grid{grid-template-columns:1fr}
 .th .content>h2{font-size:1.4rem;line-height:1.22;text-wrap:balance;padding-left:40px}.th .content>h2::before{top:.05em;margin-top:0;width:28px;height:28px;background-size:28px 28px}}
 /* wide screens: the backdrop around a white panel, as on the country guides and the Japan hub (852px, 1272px from 1500px) */
 @media (min-width:1024px){.th .content,.th-band-in{max-width:852px}.th-band-in{padding-left:2rem;padding-right:2rem}
@@ -303,6 +314,19 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
 .tb-rc-a{display:flex;gap:8px;padding:14px 18px 16px;flex-wrap:wrap}
 .tb-rc-a button{flex:1 1 auto;white-space:nowrap;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #6e1820;background:#fff;color:#6e1820}
 .tb-rc-a button.tb-pri{background:#a3242c;color:#fff;border-color:#a3242c}
+.tb-rc-a button:first-child{flex-basis:100%}
+.tb-em{padding:0 18px 16px}.tb-em label{display:block;font-weight:700;font-size:.88rem;color:#0f0f23;margin:0 0 6px}
+.tb-em-r{display:flex;gap:8px}.tb-em-r input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #d9c9ad;border-radius:12px}
+.tb-em-r button{flex:none;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 16px;cursor:pointer;border:1.5px solid #a3242c;background:#a3242c;color:#fff}
+.tb-em-r button[disabled]{opacity:.6;cursor:wait}
+.tb-em-s{margin:8px 0 0;font-size:.78rem;color:#666;line-height:1.45}.tb-em-s a{color:#1f7a6a}
+.tb-em-e{margin:8px 0 0;font-size:.85rem;color:#a3242c;font-weight:700}
+.tb-em-ok{margin:0;font-size:.9rem;color:#1f5f52;line-height:1.5}.tb-em-ok b{word-break:break-all}
+.tb-tips{margin-top:12px;padding:12px;border:1.5px dashed #d9c9ad;border-radius:12px;background:#fffaf0}
+.tb-tips p{margin:0 0 8px;font-size:.88rem;line-height:1.45;color:#333}.tb-tips label{display:block;font-size:.82rem;font-weight:700;margin:0 0 4px}
+.tb-tips select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #d9c9ad;border-radius:10px;margin:0 0 10px;background:#fff}
+.tb-tips-b{display:flex;gap:8px;flex-wrap:wrap}.tb-tips-b button{flex:1 1 auto;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #6e1820;background:#fff;color:#6e1820}
+.tb-tips-b button.tb-pri{background:#a3242c;color:#fff;border-color:#a3242c}
 .tb-rc-f{margin:0;padding:10px 18px 14px;background:#fbf0ec;font-size:.78rem;color:#555;line-height:1.45}
 .tb-np{margin-top:6px}.tb-np ul{margin:6px 0 0;padding-left:18px}.tb-np li{font-size:.92rem;line-height:1.5;margin:0 0 6px}
 .tb-np li::marker{color:#a3242c}
@@ -318,7 +342,7 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
 .tb-pill{display:flex;position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;max-width:calc(100% - 100px);align-items:center;gap:8px;background:#a3242c;color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 6px 18px rgba(110,24,32,.35),0 0 0 3px #f6d57a;transition:opacity .2s}
 .tb-pill small{font-weight:600;opacity:.9}.tb-pill.tb-off{opacity:0;pointer-events:none}}
 @media (max-width:600px){.tb-step{padding:16px 14px 14px}.tb-sights{grid-template-columns:1fr}}
-@media print{.nav,.footer,.th-band,.hero-blog,.tb-steps,.tb-pill,.tb-nx,.tours-card,#packy-root,.th-how{display:none!important}.tb{display:block}.tb-rc{position:static;box-shadow:none}}
+@media print{.nav,.footer,.th-band,.hero-blog,.tb-steps,.tb-pill,.tb-nx,.tb-em,.tb-rc-a,.tours-card,#packy-root,.th-how{display:none!important}.tb{display:block}.tb-rc{position:static;box-shadow:none}}
 </style>
 
 </head>
@@ -399,7 +423,8 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
 <div class="tb-rc-b" id="tbLines" aria-live="polite"></div>
 <div class="tb-rc-t"><span>Total</span><b id="tbTotal">&#3647;0</b></div>
 <p class="tb-rc-pp" id="tbPP"></p>
-<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbCopy">Copy my total</button><button type="button" id="tbPrint">Print</button><button type="button" id="tbReset">Start again</button></div>
+<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm">&#128233; Email me my budget</button><button type="button" id="tbCopy">Copy my total</button><button type="button" id="tbPrint">Print</button><button type="button" id="tbReset">Start again</button></div>
+<div class="tb-em" id="tbEm" hidden><form id="tbEmF" novalidate><label for="tbEmA">Your email</label><div class="tb-em-r"><input id="tbEmA" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" class="tb-pri" id="tbEmB">Send</button></div><p class="tb-em-s">One email with your total and a link that opens it again. No sign-up. <a href="/privacy-policy#packy-email-words">Privacy</a></p><p class="tb-em-e" id="tbEmE" role="alert" hidden></p></form></div>
 <p class="tb-rc-f">Official prices as read on 16 December 2026, each with its source. Prices change: check at the gate or the pier. PackSmart sells nothing on this page.</p>
 </aside>
 </div>
@@ -502,11 +527,31 @@ function calc(){
   $('tbTotal').textContent=fmt(t);$('tbPillT').textContent=fmt(t);
   $('tbPP').textContent=ppl>1?'About '+fmt(t/ppl)+' a person. Official fees and fares: '+fmt(t-own)+'.':'Official fees and fares: '+fmt(t-own)+'.';
   last='My Thailand trip ('+ppl+' '+(ppl>1?'people':'person')+', '+n+' nights): '+fmt(t)+' in all, '+fmt(t-own)+' of it official fees and fares. Worked out on PackSmart: https://www.packsmartapp.com/thailand-budget';
-  window.__tbTotal=t;
+  window.__tbTotal=t;window.__tbQ=qs();saveUrl();
   document.querySelectorAll('[data-step]').forEach(function(bt){var o=$(bt.getAttribute('data-step')),v=parseInt(o.textContent,10),d=+bt.getAttribute('data-d');
     bt.disabled=d<0?v<=+o.getAttribute('data-min'):v>=+o.getAttribute('data-max');});
 }
-function touch(){if(!touched){touched=true;ga('change');}calc();}
+// (B312) the trip in the address: the email's "Open your budget" link opens this exact total
+var KEYS={ad:'tbAd',kt:'tbKt',ks:'tbKs',nb:'tbN_bkk',nc:'tbN_cnx',na:'tbN_and',ng:'tbN_gulf',bt:'tbBts',bo:'tbBoat'},OWN={h:'tbHotel',fd:'tbFood',fl:'tbFly'};
+function qs(){var q=[];Object.keys(KEYS).forEach(function(k){q.push(k+'='+out(KEYS[k]));});
+  Object.keys(OWN).forEach(function(k){var v=num(OWN[k]);if(v)q.push(k+'='+v);});q.push('r='+Math.max(1,num('tbRooms')||1));
+  q.push('s='+[].map.call(document.querySelectorAll('[data-sight]:checked'),function(c){return c.getAttribute('data-sight');}).join('.'));
+  q.push('ar='+$('tbArr').value);
+  q.push('f='+[].filter.call(document.querySelectorAll('[data-ferry]'),function(x){return x.value;}).map(function(x){return x.getAttribute('data-ferry')+'_'+x.value;}).join('.'));
+  return q.join('&');}
+var KEEPQ=(function(){var k=[];try{new URLSearchParams(location.search).forEach(function(v,n){if(/^(src|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|utm_[a-z]+)$/.test(n))k.push(encodeURIComponent(n)+'='+encodeURIComponent(v));});}catch(e){}return k.length?k.join('&')+'&':'';})();
+var SAVE=false;function saveUrl(){if(!SAVE)return;try{history.replaceState(null,'',location.pathname+'?'+KEEPQ+qs()+location.hash);}catch(e){}}
+(function load(){var P;try{P=new URLSearchParams(location.search);}catch(e){return;}if(!P.has('ad'))return;
+  function cl(o,v){var x=parseInt(v,10);if(isNaN(x))return;$(o).textContent=Math.max(+$(o).getAttribute('data-min'),Math.min(+$(o).getAttribute('data-max'),x));}
+  Object.keys(KEYS).forEach(function(k){if(P.has(k))cl(KEYS[k],P.get(k));});
+  Object.keys(OWN).forEach(function(k){var v=parseInt(P.get(k),10);$(OWN[k]).value=v>0?v:'';});
+  var r=parseInt(P.get('r'),10);if(r>0)$('tbRooms').value=Math.min(10,r);
+  var s=String(P.get('s')||'').split('.');document.querySelectorAll('[data-sight]').forEach(function(c){c.checked=s.indexOf(c.getAttribute('data-sight'))>=0;});
+  var ar=P.get('ar');if(ar&&[].some.call($('tbArr').options,function(o){return o.value===ar;}))$('tbArr').value=ar;
+  var f={};String(P.get('f')||'').split('.').forEach(function(x){var p=x.split('_');if(p[1])f[p[0]]=p[1];});
+  document.querySelectorAll('[data-ferry]').forEach(function(x){var v=f[x.getAttribute('data-ferry')]||'';x.value=[].some.call(x.options,function(o){return o.value===v;})?v:'';});
+  SAVE=true;ga('open_link');})();
+function touch(){SAVE=true;if(!touched){touched=true;ga('change');}calc();}
 document.querySelectorAll('[data-step]').forEach(function(bt){bt.addEventListener('click',function(){
   var o=$(bt.getAttribute('data-step')),v=parseInt(o.textContent,10)+(+bt.getAttribute('data-d'));
   o.textContent=Math.max(+o.getAttribute('data-min'),Math.min(+o.getAttribute('data-max'),v));touch();});});
@@ -521,6 +566,33 @@ $('tbReset').addEventListener('click',function(){var x=D.ex;ga('reset');
   document.querySelectorAll('[data-sight]').forEach(function(c){c.checked=x.s.indexOf(c.getAttribute('data-sight'))>=0;});
   $('tbArr').value=x.arr;$('tbBts').textContent=x.bts;$('tbBoat').textContent=x.boat;
   document.querySelectorAll('[data-ferry]').forEach(function(s){s.value=x.f[s.getAttribute('data-ferry')]||'';});calc();});
+// (B312) "Email me my budget", then a separate "Yes please" to Thailand trip tips (D58)
+var em=$('tbEm'),emf=$('tbEmF'),emerr=$('tbEmE'),SENT='';
+function post(b){return fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+$('tbMail').addEventListener('click',function(){em.hidden=!em.hidden;this.setAttribute('aria-expanded',String(!em.hidden));ga('email_open');
+  if(!em.hidden){var a=$('tbEmA');if(a){try{var m=localStorage.getItem('packy_email')||localStorage.getItem('packyEmail');if(m&&!a.value)a.value=m;}catch(x){}a.focus();}}});
+function months(){var o='<option value="">Not sure yet</option>',d=new Date(),M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  for(var i=0;i<12;i++){var y=d.getFullYear(),m=d.getMonth();o+='<option value="'+y+'-'+('0'+(m+1)).slice(-2)+'">'+M[m]+' '+y+'</option>';d.setMonth(m+1,1);}return o;}
+function topics(){var t=[];if(out('tbN_bkk'))t.push('bangkok');if(out('tbN_cnx'))t.push('chiang_mai');if(out('tbN_and')||out('tbN_gulf'))t.push('islands');return t;}
+if(emf)emf.addEventListener('submit',function(e){e.preventDefault();var addr=$('tbEmA').value.trim(),b=$('tbEmB');emerr.hidden=true;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){emerr.textContent='Please check your email address.';emerr.hidden=false;return;}
+  b.disabled=true;b.textContent='Sending…';
+  post({kind:'budget',country:'thailand',email:addr,q:qs(),total:window.__tbTotal}).then(function(j){b.disabled=false;b.textContent='Send';
+    if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;ga('email_failed');return;}
+    try{localStorage.setItem('packy_email',addr);}catch(x){}SENT=addr;ga('email_sent');try{if(window.gtag)gtag('event','budget_email',{country:'thailand'});}catch(x){}
+    var TY=[];try{TY=JSON.parse(localStorage.getItem('pkTipsYes')||'[]');}catch(x){}var said=TY.indexOf('th:'+addr.toLowerCase())>=0;
+    em.innerHTML='<p class="tb-em-ok">&#9989; Sent to <b>'+esc(addr)+'</b>. Check your inbox (and the spam folder, just in case).</p>'+(said?'':
+      '<div class="tb-tips" id="tbTips"><p><b>Want a few Thailand tips before you go?</b> Three short emails from Packy: the arrival card and your visa check, what to wear at temples, and the number to save. Stop any time.</p>'+
+      '<label for="tbMo">When do you fly?</label><select id="tbMo">'+months()+'</select>'+
+      '<div class="tb-tips-b"><button type="button" class="tb-pri" id="tbYes">Yes please</button><button type="button" id="tbNo">No thanks</button></div></div>');
+    if(said)return;
+    $('tbNo').addEventListener('click',function(){ga('tips_no');$('tbTips').outerHTML='<p class="tb-em-ok" style="margin-top:10px">No problem. Have a great trip &#127481;&#127469;</p>';});
+    $('tbYes').addEventListener('click',function(){var t=this;t.disabled=true;
+      post({update:true,tips:true,from:'budget',country:'thailand',email:SENT,trip:$('tbMo').value,topics:topics()}).then(function(r){
+        var box=$('tbTips');if(r&&r.ok){ga('tips_yes');try{TY.push('th:'+SENT.toLowerCase());localStorage.setItem('pkTipsYes',JSON.stringify(TY.slice(-5)));}catch(x){}
+          box.outerHTML='<p class="tb-em-ok" style="margin-top:10px">Done. Your first Thailand tip arrives soon &#10003;</p>';}
+        else{t.disabled=false;var p=document.createElement('p');p.className='tb-em-e';p.textContent=(r&&r.error)||'Sorry, that did not work. Please try again later.';box.appendChild(p);}},function(){t.disabled=false;});});
+  },function(){b.disabled=false;b.textContent='Send';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 var pill=$('tbPill'),rc=$('receipt');
 if(window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){pill.classList.toggle('tb-off',en.isIntersecting);});}).observe(rc);}
 document.querySelectorAll('[data-ps-placement] a[rel~="sponsored"]').forEach(function(a){a.addEventListener('click',function(){
