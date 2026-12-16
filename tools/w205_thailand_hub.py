@@ -30,11 +30,18 @@ URL = "https://www.packsmartapp.com/thailand"
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import hero_scene  # noqa: E402
 import tours_card  # noqa: E402
+import country_backdrops  # noqa: E402
+import tile_icons  # noqa: E402
+import ast  # noqa: E402
+# the lotus tile, read from w172's source (importing w172 would run it)
+_w172 = ast.parse(open(os.path.join(ROOT, "tools", "w172_country_look.py"), encoding="utf-8").read())
+THAI_TILE = next(ast.literal_eval(n.value) for n in _w172.body
+                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "THAI_TILE")
 
 TITLE = "Thailand Travel Hub: Visa, Bangkok Airports and Transport | PackSmart"
 DESC = ("Thailand from official sources: the 30-day visa exemption, the TDAC, Bangkok's airports, BTS and MRT, "
         "scams, laws and seasons. Checked 16 December 2026.")
-DM_SANS = ('<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" '
+DM_SANS = ('<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sarabun:wght@600;700&display=swap" '
            'rel="stylesheet">\n')
 TR = ("https://www.tourradar.com/d/thailand?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador"
       "&amp;utm_campaign=ps-thailandhub-tours")
@@ -89,6 +96,23 @@ if i_body < 0 or i_js < i_body or '<style id="th-css">' not in part[:i_body]:
 css, body, script = part[:i_body], part[i_body:i_js], part[i_js:]
 
 scene = hero_scene.scene("thai-temple")
+# the Thai look: the lotus tile (w172's Thailand colours), the backdrop and the phone garland (tools/country_backdrops.py)
+tile = "url(\"data:image/svg+xml;utf8,%s\")" % THAI_TILE.replace("C1C}", "a3242c").replace("C2C}", "d4a017")
+if css.count("TILE") != 2:
+    die("tools/thailand_hub_body.html: TILE not found twice in the CSS")
+css = css.replace("TILE", tile)
+bd, ph = country_backdrops.backdrop("th"), country_backdrops.phone("th")
+if not bd or not ph:
+    die("country_backdrops: no Thailand backdrop or phone garland")
+css = css.replace("</style>", bd[0] + ph[0] + "</style>", 1)
+if body.count("<!--GARLAND-->") != 1:
+    die("tools/thailand_hub_body.html: the GARLAND placeholder was not found once")
+body = body.replace("<!--GARLAND-->", ph[1].replace("<svg ", '<svg aria-hidden="true" ', 1), 1)
+for name in re.findall(r"\{\{ICON:(\w+)\}\}", body):
+    if name not in tile_icons.DRAW:
+        die("tile_icons has no drawing called " + name)
+    body = body.replace("{{ICON:%s}}" % name, tile_icons.DRAW[name])
+body = "<!-- th-bg -->" + bd[1] + "<!-- /th-bg -->\n" + body
 if body.count("<!--SCENE-->") != 1 or body.count("<!--TOURS-->") != 1:
     die("tools/thailand_hub_body.html: the SCENE or TOURS placeholder was not found once")
 body = body.replace("<!--SCENE-->", scene, 1)
@@ -100,6 +124,9 @@ body = body.replace("<!--TOURS-->", tours_card.card(
 if head.count("</head>") != 1 or head.count("<body") != 1:
     die("about.html head: </head> or <body> not found once")
 head = head.replace("</head>", DM_SANS + LD + css + "</head>", 1)
+head, nb = re.subn(r"<body>", '<body class="ps-country ps-c-th">', head, count=1)
+if nb != 1:
+    die("about.html: a plain <body> was not found")
 if tail.count("</body>") != 1:
     die("about.html: </body> not found once")
 tail = tail.replace("</body>", script.rstrip() + "\n</body>", 1)

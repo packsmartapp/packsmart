@@ -1,64 +1,108 @@
 <style id="th-css">
-/* the /thailand hub (w205). Scoped under .th; the hero drawing's own CSS comes from tools/hero_scene.py */
-/* About's menu is see-through over a light hero; over this dark drawing it needs its own ground */
+/* the /thailand hub (w205). Japan's hub was the model, not the code: a drawn hero, a name band with the Thai name and a
+   "checked" stamp, the country's lotus tile on the headings and band, and (from 1024px) the Thailand backdrop from
+   tools/country_backdrops.py (a warm wall, malai garlands swaying, frangipani branches, lotus at the foot) around a
+   white panel; below 1024px the garland hangs in the band and over each heading. Colours from w172's Thailand:
+   temple red #a3242c, gold #d4a017, teal #1f7a6a. */
+:root{--th-red:#a3242c;--th-reddk:#6e1820;--th-gold:#d4a017;--th-teal:#1f7a6a;--th-tint:#fbf0ec;--th-ink:#0f0f23}
 .nav{background:rgba(255,250,242,.97)!important;border-bottom:1px solid #eadfcb}
-.th{--th-gold:#E6A817;--th-ink:#0f0f23;--th-green:#00866f;font-family:'DM Sans',sans-serif;color:#333;background:#fffaf2}
+body.ps-c-th{background:#fffaf2}
+.th{font-family:'DM Sans',sans-serif;color:#333}
 .th *{box-sizing:border-box}
-.th .hero-blog{position:relative;color:#fff;text-align:center;padding:116px max(5vw,16px) 0}
+/* hero: the Thailand guide's night-to-dusk colours and its drawn temple */
+.th .hero-blog{position:relative;color:#fff;text-align:center;padding:116px max(5vw,16px) 0;background:linear-gradient(180deg,#1d1838 0%,#3a2a5e 55%,#8a4a7a 100%)!important}
 .th .hero-blog h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.02em;margin:0 auto 14px;max-width:820px;color:#fff}
-.th .th-lead{font-size:1.08rem;line-height:1.55;max-width:640px;margin:0 auto 10px;color:#e8e8f4}
-.th .th-checked{display:inline-block;margin:6px 0 0;padding:5px 12px;border-radius:999px;background:rgba(230,168,23,.18);border:1px solid rgba(230,168,23,.6);color:#ffe2a0;font-size:.84rem;font-weight:700}
-.th .th-wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
-.th section.th-sec{padding:44px 0 8px}
-.th h2{font-size:clamp(1.45rem,3.2vw,1.9rem);line-height:1.15;letter-spacing:-.01em;color:var(--th-ink);margin:0 0 6px}
+.th .th-lead{font-size:1.08rem;line-height:1.55;max-width:640px;margin:0 auto 6px;color:#efe9f7}
+/* the band */
+.th-band{background:#fff;border-bottom:1px solid #eadfcb}
+.th-strip{height:22px;background-image:TILE;background-size:22px 22px}
+.th-band-in{max-width:1100px;margin:0 auto;padding:18px max(5vw,16px) 20px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start}
+.th-bc{grid-column:1/-1;font-size:.8rem;color:#6b7280;margin:0}.th-bc a{color:#6b7280;text-decoration:none}.th-bc span{margin:0 6px;color:#b0b6c3}
+.th-name{margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.th-name b{font-size:2.1rem;line-height:1.05;letter-spacing:-.02em;color:var(--th-red)}
+.th-name em{font-style:normal;font-size:1.25rem;color:var(--th-reddk);font-family:'Sarabun','Noto Sans Thai',sans-serif}
+.th-places{grid-column:1;margin:2px 0 0;font-size:.95rem;color:#4b5563}
+/* the stamp: a round red seal like a temple's, "checked" in Thai */
+.th-stamp{grid-column:2;grid-row:2/4;width:92px;height:92px;border-radius:50%;border:3px solid var(--th-red);color:var(--th-red);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px rgba(163,36,44,.5);background:rgba(251,240,236,.6)}
+.th-stamp b{font-family:'Sarabun','Noto Sans Thai',sans-serif;font-size:1.05rem;line-height:1.1}
+.th-stamp small{font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;margin-top:2px}
+.th-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.th-fact{display:block;min-width:0;background:var(--th-tint);border-radius:12px;padding:10px 12px 11px;text-decoration:none;color:#1f2937;border:1px solid transparent}
+.th-fact:hover,.th-fact:focus-visible{border-color:var(--th-red)}
+.th-fact small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--th-red)}
+.th-fact span{display:block;font-size:.88rem;line-height:1.35;margin-top:2px}
+/* the panel */
+.th .content{max-width:1100px;margin:0 auto;padding:8px max(5vw,16px) 30px}
+.th .content>h2{position:relative;padding-left:46px;font-size:clamp(1.45rem,3.2vw,1.9rem);line-height:1.18;letter-spacing:-.01em;color:var(--th-ink);margin:2.6rem 0 6px;max-width:none}
+.th .content>h2::before{content:"";position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:7px;background-image:TILE;background-size:34px 34px;box-shadow:0 0 0 1px #ecd9b8}
 .th .th-sub{margin:0 0 20px;color:#555;font-size:1rem;line-height:1.55;max-width:760px}
-/* Ask Packy */
-.th .th-ask{position:relative;z-index:2;margin:-34px auto 0;max-width:860px;background:#fff;border:2px solid var(--th-ink);border-radius:20px;padding:20px 20px 16px;box-shadow:0 10px 0 rgba(15,15,35,.08)}
-.th .th-ask h2{font-size:1.25rem;margin:0 0 4px}
+/* Ask Packy, a gold-edged card */
+.th .th-ask{position:relative;z-index:2;margin:24px 0 0;background:#fff;border:2px solid var(--th-ink);border-radius:20px;padding:20px 20px 16px;box-shadow:6px 6px 0 var(--th-gold)}
+.th .th-ask h2{font-size:1.25rem;margin:0 0 4px;color:var(--th-ink)}
 .th .th-ask p{margin:0 0 12px;font-size:.93rem;color:#555;line-height:1.5}
 .th .th-ask form{display:flex;gap:8px}
-.th .th-ask input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #cfd6dc;border-radius:12px}
-.th .th-ask button{font:inherit;font-weight:700;background:#E94560;color:#fff;border:0;border-radius:12px;padding:0 18px;cursor:pointer}
+.th .th-ask input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #d9cdb4;border-radius:12px;background:#fffdf8}
+.th .th-ask button[type=submit]{font:inherit;font-weight:700;background:#E94560;color:#fff;border:0;border-radius:12px;padding:0 20px;cursor:pointer}
 .th .th-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.th .th-chips button{font:inherit;font-size:.86rem;background:#f0faf7;color:#0f5f50;border:1.5px solid #bfeee2;border-radius:999px;padding:7px 12px;cursor:pointer;text-align:left}
-/* start here */
+.th .th-chips button{font:inherit;font-size:.86rem;background:var(--th-tint);color:var(--th-reddk);border:1.5px solid #efcfc4;border-radius:999px;padding:7px 12px;cursor:pointer;text-align:left}
+/* start here: drawn icons */
 .th .th-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.th .th-start a{display:block;background:#fff;border:1.5px solid #e6dcc8;border-radius:16px;padding:16px;text-decoration:none;color:var(--th-ink);min-width:0}
-.th .th-start a:hover{border-color:var(--th-gold)}
-.th .th-start b{display:block;font-size:1.02rem;margin:6px 0 4px}
+.th .th-start a{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #eadfcb;border-radius:16px;padding:14px;text-decoration:none;color:var(--th-ink);min-width:0}
+.th .th-start a:hover{border-color:var(--th-gold);box-shadow:0 4px 14px rgba(163,36,44,.08)}
+.th .th-ic{flex:none;width:46px;height:46px;display:block}
+.th .th-start b{display:block;font-size:1.02rem;margin:2px 0 3px}
 .th .th-start span{display:block;font-size:.88rem;color:#555;line-height:1.45}
-.th .th-start i{font-style:normal;font-size:1.5rem}
-/* fact cards */
+/* fact cards: white, a coloured top edge that turns red, gold, teal */
 .th .th-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.th .th-card{background:#fff;border:1.5px solid #e6dcc8;border-radius:16px;padding:18px 18px 14px;min-width:0;display:flex;flex-direction:column}
-.th .th-card h3{font-size:1.08rem;line-height:1.3;margin:0 0 8px;color:var(--th-ink)}
+.th .th-card{background:#fff;border:1px solid #eadfcb;border-top:5px solid var(--th-red);border-radius:14px;padding:16px 18px 14px;min-width:0;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,15,35,.05)}
+.th .th-card:nth-child(3n+2){border-top-color:var(--th-gold)}.th .th-card:nth-child(3n+3){border-top-color:var(--th-teal)}
+.th .th-card h3{font-size:1.08rem;line-height:1.3;margin:0 0 8px;color:var(--th-reddk)}
 .th .th-card p,.th .th-card li{font-size:.94rem;line-height:1.55;margin:0 0 8px}
-.th .th-card ul{margin:0 0 8px;padding-left:18px}
+.th .th-card ul{margin:0 0 8px;padding-left:18px}.th .th-card li::marker{color:var(--th-red)}
 .th .th-src{margin-top:auto!important;padding-top:8px;border-top:1px dashed #e6dcc8;font-size:.8rem!important;color:#777}
-.th .th-askq{display:inline-block;margin:2px 0 10px;font:inherit;font-size:.85rem;font-weight:700;color:var(--th-green);background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.th .th-warn{background:#fff6e0;border-color:#f0d48a}
-.th .th-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:4px 0 10px}
-.th .th-num div{background:#f7f3ea;border-radius:12px;padding:10px;text-align:center}
-.th .th-num b{display:block;font-size:1.45rem;color:var(--th-ink);letter-spacing:-.01em}
+.th .th-askq{display:inline-block;margin:2px 0 10px;font:inherit;font-size:.85rem;font-weight:700;color:var(--th-teal);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.th .th-warn{background:#fff8e6}
+.th .th-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:4px 0 10px}
+.th .th-num div{background:var(--th-tint);border-radius:12px;padding:10px;text-align:center}
+.th .th-num b{display:block;font-size:1.5rem;color:var(--th-red);letter-spacing:-.01em}
 .th .th-num span{font-size:.8rem;color:#555}
-.th .th-season{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 14px}
-.th .th-season div{border-radius:14px;padding:14px;color:var(--th-ink)}
+.th .th-season{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 16px}
+.th .th-season div{border-radius:14px;padding:14px;color:var(--th-ink);background:#fff;border:1px solid #eadfcb;border-top:5px solid}
 .th .th-season b{display:block;font-size:1rem;margin-bottom:4px}
 .th .th-season span{font-size:.9rem;line-height:1.45}
-.th .th-how{margin:30px 0 40px;font-size:.92rem;color:#555;line-height:1.55}
-.th .th-how a{color:var(--th-green)}
-@media (max-width:600px){.th .hero-blog{padding-top:100px}.th .th-ask{margin-top:-24px;padding:16px}.th .th-ask form{flex-direction:column}.th .th-ask button{padding:12px}.th .th-grid{grid-template-columns:1fr}}
+.th .th-how{margin:30px 0 10px;font-size:.92rem;color:#555;line-height:1.55}
+.th .th-how a{color:var(--th-teal)}
+@media (max-width:760px){.th-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.th-name b{font-size:1.7rem}.th-stamp{width:76px;height:76px}.th-stamp b{font-size:.92rem}}
+@media (max-width:600px){.th .hero-blog{padding-top:100px;padding-bottom:150px!important}.th .th-ask{padding:16px;box-shadow:4px 4px 0 var(--th-gold)}.th .th-ask form{flex-direction:column}.th .th-ask button[type=submit]{padding:12px}.th .th-grid{grid-template-columns:1fr}
+.th .content>h2{font-size:1.4rem;line-height:1.22;text-wrap:balance;padding-left:40px}.th .content>h2::before{top:.05em;margin-top:0;width:28px;height:28px;background-size:28px 28px}}
+/* wide screens: the backdrop around a white panel, as on the country guides and the Japan hub (852px, 1272px from 1500px) */
+@media (min-width:1024px){.th .content,.th-band-in{max-width:852px}.th-band-in{padding-left:2rem;padding-right:2rem}
+.th .content{background:#fff;border-radius:18px;box-shadow:0 4px 28px rgba(15,15,35,.08);margin-top:28px;margin-bottom:28px;padding:1rem 2rem 2rem}
+.th .hero-blog,.th-band{position:relative}
+body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
+@media (min-width:1500px){.th .content,.th-band-in{max-width:1272px}}
 </style>
 <!-- th-body -->
 <main class="th">
 <section class="hero-blog has-scene">
 <h1>Thailand travel hub</h1>
 <p class="th-lead">Entry rules, Bangkok's airports, getting around the city and staying safe, from official Thai sources. Ask Packy anything the cards don't cover.</p>
-<span class="th-checked">Checked 16 December 2026</span>
 <!--SCENE-->
 </section>
+<div class="th-band"><div class="th-strip" aria-hidden="true"></div><!--GARLAND--><div class="th-band-in">
+<p class="th-bc"><a href="/">Home</a><span>&rsaquo;</span>Asia<span>&rsaquo;</span>Thailand</p>
+<p class="th-name"><b>Thailand</b><em lang="th">ประเทศไทย</em></p>
+<p class="th-places">Bangkok · Chiang Mai · Phuket · Krabi · Koh Samui</p>
+<div class="th-stamp" role="img" aria-label="Checked 16 December 2026"><b lang="th">ตรวจแล้ว</b><small>Checked<br>16 Dec 2026</small></div>
+<nav class="th-facts" aria-label="Thailand at a glance">
+<a class="th-fact" href="#entry"><small>Visa-free</small><span>30 days for tourism, 60 passports</span></a>
+<a class="th-fact" href="#entry"><small>Arrival card</small><span>TDAC online, within 3 days before you land</span></a>
+<a class="th-fact" href="#safe"><small>Tourist Police</small><span>Call 1155, 24 hours, in English</span></a>
+<a class="th-fact" href="#when"><small>Cool season</small><span>November to February, about 18 to 28°C</span></a>
+</nav>
+</div></div>
 
-<div class="th-wrap">
+<div class="content">
 <div class="th-ask" id="ask">
 <h2>Ask Packy about Thailand</h2>
 <p>Packy answers from the same official notes as this page, and says who says so. When the notes don't cover something, it tells you.</p>
@@ -72,20 +116,17 @@
 </div>
 </div>
 
-<section class="th-sec" id="start">
-<h2>Start here</h2>
+<h2 id="start">Start here</h2>
 <p class="th-sub">Our Thailand pages, and the tools that help with any trip.</p>
 <div class="th-start">
-<a href="/blog/thailand-travel-packing-guide?src=hub_thailand"><i aria-hidden="true">🧳</i><b>Thailand travel guide</b><span>What to pack, the seasons, money and the visa, with a section for travellers from India.</span></a>
-<a href="/blog/thailand-7-day-itinerary-mid-range?src=hub_thailand"><i aria-hidden="true">🗺️</i><b>Thailand in 7 days</b><span>Bangkok, Chiang Mai and the islands, day by day.</span></a>
-<a href="/tours?src=hub_thailand#asia"><i aria-hidden="true">🚌</i><b>Guided tour packages</b><span>Set routes you book once, by country.</span></a>
-<a href="/flights?src=hub_thailand"><i aria-hidden="true">✈️</i><b>Flights</b><span>Compare flights to Bangkok, Phuket and Chiang Mai.</span></a>
-<a href="/travel-essentials?src=hub_thailand"><i aria-hidden="true">📱</i><b>Travel essentials</b><span>eSIMs, travel medical insurance and airport transfers.</span></a>
+<a href="/blog/thailand-travel-packing-guide?src=hub_thailand"><span class="th-ic">{{ICON:suitcase}}</span><div><b>Thailand travel guide</b><span>What to pack, the seasons, money and the visa, with a section for travellers from India.</span></div></a>
+<a href="/blog/thailand-7-day-itinerary-mid-range?src=hub_thailand"><span class="th-ic">{{ICON:map}}</span><div><b>Thailand in 7 days</b><span>Bangkok, Chiang Mai and the islands, day by day.</span></div></a>
+<a href="/tours?src=hub_thailand#asia"><span class="th-ic">{{ICON:bus}}</span><div><b>Guided tour packages</b><span>Set routes you book once, by country.</span></div></a>
+<a href="/flights?src=hub_thailand"><span class="th-ic">{{ICON:plane}}</span><div><b>Flights</b><span>Compare flights to Bangkok, Phuket and Chiang Mai.</span></div></a>
+<a href="/travel-essentials?src=hub_thailand"><span class="th-ic">{{ICON:phone}}</span><div><b>Travel essentials</b><span>eSIMs, travel medical insurance and airport transfers.</span></div></a>
 </div>
-</section>
 
-<section class="th-sec" id="entry">
-<h2>Before you fly</h2>
+<h2 id="entry">Before you fly</h2>
 <p class="th-sub">Entry rules change. These are the rules as the official pages stated them on 16 December 2026: check current rules before you book. PackSmart is not a visa agent.</p>
 <div class="th-grid">
 <div class="th-card">
@@ -114,10 +155,8 @@
 <p class="th-src">Source: Royal Thai Embassy, Canberra; Tourism Authority of Thailand. Read 16 December 2026.</p>
 </div>
 </div>
-</section>
 
-<section class="th-sec" id="arrive">
-<h2>Arriving in Bangkok</h2>
+<h2 id="arrive">Arriving in Bangkok</h2>
 <p class="th-sub">Bangkok has two airports. Check which one is on your ticket: they are about an hour apart by road.</p>
 <div class="th-grid">
 <div class="th-card">
@@ -142,10 +181,8 @@
 <p class="th-src">Source: Airports of Thailand, Don Mueang transport pages; SRT Electrified Train (Red Line). Read 16 December 2026.</p>
 </div>
 </div>
-</section>
 
-<section class="th-sec" id="around">
-<h2>Getting around Bangkok</h2>
+<h2 id="around">Getting around Bangkok</h2>
 <p class="th-sub">The BTS Skytrain and the MRT are separate systems with their own gates and tickets. You change between them at Mo Chit, Asok and Sala Daeng, among others.</p>
 <div class="th-grid">
 <div class="th-card">
@@ -172,10 +209,8 @@
 <p class="th-src">Source: Chao Phraya Express Boat; Grand Palace; Thai government portal; State Railway of Thailand, D-Ticket. Read 16 December 2026.</p>
 </div>
 </div>
-</section>
 
-<section class="th-sec" id="safe">
-<h2>Staying safe and out of trouble</h2>
+<h2 id="safe">Staying safe and out of trouble</h2>
 <div class="th-grid">
 <div class="th-card">
 <h3>Numbers to save</h3>
@@ -213,15 +248,13 @@
 <p class="th-src">Source: Grand Palace official site; Wat Pho official site; Tourism Authority of Thailand. Read 16 December 2026.</p>
 </div>
 </div>
-</section>
 
-<section class="th-sec" id="when">
-<h2>When to go</h2>
+<h2 id="when">When to go</h2>
 <p class="th-sub">The Tourism Authority of Thailand gives three seasons. The coasts differ, so check where you're headed.</p>
 <div class="th-season">
-<div style="background:#e3f4ef"><b>Cool: November to February</b><span>About 18 to 28°C. January is the coolest month, with chilly mornings in the north.</span></div>
-<div style="background:#fff0cf"><b>Hot: March to May</b><span>About 28 to 38°C. April is the hottest month of the year.</span></div>
-<div style="background:#e5ecfb"><b>Rainy: May to October</b><span>The southwest monsoon. September is usually the wettest month.</span></div>
+<div style="border-top-color:#1f7a6a"><b>Cool: November to February</b><span>About 18 to 28°C. January is the coolest month, with chilly mornings in the north.</span></div>
+<div style="border-top-color:#d4a017"><b>Hot: March to May</b><span>About 28 to 38°C. April is the hottest month of the year.</span></div>
+<div style="border-top-color:#2f6fa0"><b>Rainy: May to October</b><span>The southwest monsoon. September is usually the wettest month.</span></div>
 </div>
 <div class="th-grid">
 <div class="th-card">
@@ -236,7 +269,6 @@
 <p class="th-src">Source: Bank of Thailand, 2027 holiday notice (17 August 2026); Tourism Authority of Thailand. Read 16 December 2026.</p>
 </div>
 </div>
-</section>
 
 <!--TOURS-->
 
