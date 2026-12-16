@@ -79,4 +79,14 @@ tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "safetywing.com")
 page = tp.assemble(W, TITLE, DESC, URL, LD, css, body, script)
 changed = tp.write(OUT, page)
 tp.sitemap(W, URL)
+# (B314) privacy policy: the Thailand visa check's email sits with the Japan one (marker th-visa-email-privacy)
+PV = os.path.join(ROOT, "public", "privacy-policy.html")
+pv = open(PV, encoding="utf-8").read()
+if "th-visa-email-privacy" not in pv:
+    a = 'or our <span id="visa-email-privacy"></span>Japan visa check to email you your visa check'
+    if pv.count(a) != 1:
+        tp.die(W, "privacy policy: the Japan visa check sentence was not found once")
+    pv = pv.replace(a, 'or our <span id="visa-email-privacy"></span>Japan visa check or <span id="th-visa-email-privacy"></span>Thailand visa check to email you your visa check', 1)
+    open(PV, "w", encoding="utf-8").write(pv)
+    print("w205: privacy policy line for the Thailand visa email added")
 print("w205 done. /thailand%s" % (" (written)" if changed else ""))

@@ -485,6 +485,22 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
 .tvz-box b{display:block;font-size:.95rem;color:#6e1820;margin-bottom:6px}
 .tvz-box p,.tvz-box li{font-size:.9rem!important;margin:0 0 6px!important}
 .tvz-all{background:#e9f5f1;border-color:#bfe0d6}.tvz-all b{color:#145c4f}
+.tvz-em{margin:4px 0 12px;padding:14px 16px;border:1.5px solid #eadfcb;border-radius:14px;background:#fff}
+.tvz-em-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.tvz-em-t p{margin:0!important;font-size:.92rem!important;color:#333;min-width:0;flex:1 1 220px}
+.tvz-mail{font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;padding:10px 16px;cursor:pointer;border:0;background:#a3242c;color:#fff}
+.tvz-em form{margin-top:12px}.tvz-em label{display:block;font-weight:700;font-size:.86rem;color:#0f0f23;margin:0 0 6px}
+.tvz-em-r{display:flex;gap:8px}.tvz-em-r input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #d9c9ad;border-radius:12px}
+.tvz-em-r button{flex:none;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 16px;cursor:pointer;border:1.5px solid #a3242c;background:#a3242c;color:#fff}
+.tvz-em-r button[disabled]{opacity:.6;cursor:wait}
+.tvz-em-s{margin:8px 0 0!important;font-size:.78rem!important;color:#666;line-height:1.45}.tvz-em-s a{color:#1f7a6a}
+.tvz-em-e{margin:8px 0 0!important;font-size:.85rem!important;color:#a3242c;font-weight:700}
+.tvz-em-ok{margin:0!important;font-size:.9rem!important;color:#1f5f52;line-height:1.5}.tvz-em-ok b{word-break:break-all}
+.tvz-tips{margin-top:12px;padding:12px;border:1.5px dashed #d9c9ad;border-radius:12px;background:#fffaf0}
+.tvz-tips p{margin:0 0 8px!important;font-size:.88rem!important;line-height:1.45;color:#333}.tvz-tips label{font-size:.82rem}
+.tvz-tips select{width:100%;margin:0 0 10px;font-size:16px;font-weight:400;padding:8px 10px;border:1.5px solid #d9c9ad}
+.tvz-tips-b{display:flex;gap:8px;flex-wrap:wrap}.tvz-tips-b button{flex:1 1 auto;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #6e1820;background:#fff;color:#6e1820}
+.tvz-tips-b button.tvz-pri{background:#a3242c;color:#fff;border-color:#a3242c}
 @media (max-width:760px){.tvz-ans,.tvz-done .tvz-form{grid-template-columns:1fr}.tvz-done .tvz-top{padding:16px 18px}}
 </style>
 <div class="tvz" id="visa-check">
@@ -511,6 +527,9 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
     </div><aside class="tvz-side" id="tvzSide"></aside></div>
     <p class="tvz-care">Rules can change, so check the Ministry of Foreign Affairs of Thailand or the Royal Thai Embassy before you book. Immigration officers on arrival decide on entry. PackSmart is not a visa agent.</p>
     <p class="tvz-src" id="tvzSrc"></p>
+    <div class="tvz-em" id="tvzEm"><div class="tvz-em-t"><p><b>Keep this for your trip.</b> One email with your answer and a link that opens it again.</p><button type="button" class="tvz-mail" id="tvzMail" aria-expanded="false" aria-controls="tvzEmF">&#128233; Email me my visa check</button></div>
+     <form id="tvzEmF" novalidate hidden><label for="tvzEmA">Your email</label><div class="tvz-em-r"><input id="tvzEmA" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" id="tvzEmB">Send</button></div><p class="tvz-em-s">No sign-up. <a href="/privacy-policy#th-visa-email-privacy">Privacy</a></p><p class="tvz-em-e" id="tvzEmE" role="alert" hidden></p></form>
+     <div id="tvzEmOk" hidden></div></div>
    </div>
   </div>
   <div class="tvz-nx" id="tvzNx" hidden>
@@ -539,10 +558,38 @@ function show(fromUser){
   sd+='<div class="tvz-box"><b>'+(v.kind==='exempt'?'To stay longer, work or study':'How to apply')+'</b><p>'+esc(D.ev.replace('__R__',r==='other'?'':the(D.names[r])).replace(' (for you, )',''))+'</p></div>';
   $('tvzSide').innerHTML=sd;
 $('tvzBody').innerHTML=b;$('tvzSrc').textContent='Source: '+D.src+'. Checked 16 December 2026.';
+  if(window.__tvzEm)window.__tvzEm();
   $('tvzOut').hidden=false;$('tvzNx').hidden=false;$('tvzWait').hidden=true;$('tvzCard').classList.add('tvz-done');$('tvzAgain').hidden=false;
   if(fromUser){ga('check',{nat:n,res:r,verdict:v.kind});try{$('tvzOut').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}}
 }
 $('tvzGo').addEventListener('click',function(){show(true);});
+// (B314) "Email me my visa check", then a separate "Yes please" to Thailand trip tips (D58)
+var emf=$('tvzEmF'),emerr=$('tvzEmE'),SENT='';window.__tvzEm=function(){emReset();};
+function post(b){return fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+function months(){var o='<option value="">Not sure yet</option>',d=new Date(),M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  for(var i=0;i<12;i++){var y=d.getFullYear(),m=d.getMonth();o+='<option value="'+y+'-'+('0'+(m+1)).slice(-2)+'">'+M[m]+' '+y+'</option>';d.setMonth(m+1,1);}return o;}
+function emReset(){emf.hidden=true;$('tvzEmOk').hidden=true;$('tvzEmOk').innerHTML='';$('tvzMail').hidden=false;$('tvzMail').setAttribute('aria-expanded','false');emerr.hidden=true;}
+$('tvzMail').addEventListener('click',function(){emf.hidden=!emf.hidden;this.setAttribute('aria-expanded',String(!emf.hidden));if(!emf.hidden){ga('email');var a=$('tvzEmA');try{var m=localStorage.getItem('packy_email')||localStorage.getItem('packyEmail');if(m&&!a.value)a.value=m;}catch(x){}a.focus();}});
+emf.addEventListener('submit',function(e){e.preventDefault();var addr=$('tvzEmA').value.trim(),b=$('tvzEmB');emerr.hidden=true;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){emerr.textContent='Please check your email address.';emerr.hidden=false;return;}
+  b.disabled=true;b.textContent='Sending\u2026';
+  post({kind:'visa',country:'thailand',email:addr,nat:nat.value,res:res.value}).then(function(j){b.disabled=false;b.textContent='Send';
+    if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;return;}
+    try{localStorage.setItem('packy_email',addr);}catch(x){}SENT=addr;ga('sent',{nat:nat.value,res:res.value});
+    var TY=[];try{TY=JSON.parse(localStorage.getItem('pkTipsYes')||'[]');}catch(x){}var said=TY.indexOf('th:'+addr.toLowerCase())>=0,ok=$('tvzEmOk');
+    emf.hidden=true;$('tvzMail').hidden=true;ok.hidden=false;
+    ok.innerHTML='<p class="tvz-em-ok">&#9989; Sent to <b>'+esc(addr)+'</b>. Check your inbox (and the spam folder, just in case).</p>'+(said?'':
+      '<div class="tvz-tips" id="tvzTips"><p><b>Want a few Thailand tips before you go?</b> Three short emails from Packy: the arrival card and your visa check, what to wear at temples, and the number to save. Stop any time.</p>'+
+      '<label for="tvzMo">When do you fly?</label><select id="tvzMo">'+months()+'</select>'+
+      '<div class="tvz-tips-b"><button type="button" class="tvz-pri" id="tvzYes">Yes please</button><button type="button" id="tvzNo">No thanks</button></div></div>');
+    if(said)return;
+    $('tvzNo').addEventListener('click',function(){ga('tips_no');$('tvzTips').outerHTML='<p class="tvz-em-ok" style="margin-top:10px!important">No problem. Have a great trip &#127481;&#127469;</p>';});
+    $('tvzYes').addEventListener('click',function(){var t=this;t.disabled=true;
+      post({update:true,tips:true,from:'visa',country:'thailand',email:SENT,trip:$('tvzMo').value}).then(function(r){
+        var box=$('tvzTips');if(r&&r.ok){ga('tips_yes');try{TY.push('th:'+SENT.toLowerCase());localStorage.setItem('pkTipsYes',JSON.stringify(TY.slice(-5)));}catch(x){}
+          box.outerHTML='<p class="tvz-em-ok" style="margin-top:10px!important">Done. Your first Thailand tip arrives soon &#10003;</p>';}
+        else{t.disabled=false;var p=document.createElement('p');p.className='tvz-em-e';p.textContent=(r&&r.error)||'Sorry, that did not work. Please try again later.';box.appendChild(p);}},function(){t.disabled=false;});});
+  },function(){b.disabled=false;b.textContent='Send';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 $('tvzAgain').addEventListener('click',function(){$('tvzCard').classList.remove('tvz-done');$('tvzOut').hidden=true;$('tvzNx').hidden=true;$('tvzWait').hidden=false;this.hidden=true;nat.value='';nat.focus();ga('again');});
 [nat,res].forEach(function(el){el.addEventListener('change',function(){if($('tvzCard').classList.contains('tvz-done')&&nat.value&&res.value)show(true);});});
 document.querySelectorAll('#visa-check [data-ps-placement] a').forEach(function(a){a.addEventListener('click',function(){ga('next',{placement:a.closest('[data-ps-placement]').getAttribute('data-ps-placement')});});});

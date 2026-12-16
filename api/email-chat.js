@@ -20,6 +20,7 @@ import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
 import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE, ROUTE_TH as GM_ROUTE_TH } from './_guide_mail.js';
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
+import { verdictTh, PASSPORTS as TV_PASS, COMMON as TV_COMMON, evisaLine as tvEvisa, SRC as TV_SRC, CHECKED as TV_CHECKED } from './_visa_th.js';
 import { parse as tbParse, compute as tbCompute, AREAS as TB_AREAS, D as TB_D } from './_th_budget.js';
 const TB_CHECKED = TB_D.checked;
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
@@ -145,9 +146,10 @@ export default async function handler(req, res) {
   const gfrom = /^guide-([a-z-]+)$/.exec(String(b.from || '')), gkey = b.kind === 'guide' ? String(b.guide || '') : gfrom ? gfrom[1] : '';
   if (gkey && Object.prototype.hasOwnProperty.call(GM_GUIDES, gkey)) country = GM_GUIDES[gkey].country || 'japan';
   // (B311) Packy's "Email me this chat" and its trip tips also work for Thailand, and (B312) the Thailand trip cost
-  // calculator's "Email me my budget" and its trip tips; the other emails stay Japan's
+  // calculator's "Email me my budget" and its trip tips, and (B314) the Thailand visa check's "Email me my visa check";
+  // the other emails stay Japan's
   else if (country !== 'japan' && !(!b.kind && (b.update !== true || !b.from || b.from === 'packy')) &&
-    !(country === 'thailand' && (b.update === true ? b.from === 'budget' : b.kind === 'budget'))) return res.status(400).json({ ok: false, error: 'Not available.' });
+    !(country === 'thailand' && ['budget', 'visa'].includes(b.update === true ? b.from : b.kind))) return res.status(400).json({ ok: false, error: 'Not available.' });
   // step 2 in the chat: the traveller said "yes" to trip tips (and maybe picked a trip month) after the chat was sent.
   // Only hello@ gets a note; nothing is sent to the traveller.
   if (b.update === true) {
@@ -158,7 +160,7 @@ export default async function handler(req, res) {
     const gk = /^guide-([a-z-]+)$/.exec(String(b.from || '')), guide = gk && GM_GUIDES[gk[1]] ? gk[1] : '';
     const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : b.from === 'visa' ? 'visa' : b.from === 'sakura' ? 'sakura' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
-    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? ['visa'] : door === 'sakura' ? ['sakura'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? [country === 'thailand' ? 'tdac' : 'visa'] : door === 'sakura' ? ['sakura'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
     // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
     // even when they first joined through Packy (MailerLite keeps the first door)
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
@@ -191,7 +193,7 @@ export default async function handler(req, res) {
   if (b.kind === 'roadtrip') return sendTickList(req, res, b, email, origin, TICK_LISTS.roadtrip);
   if (b.kind === 'cruise') return sendTickList(req, res, b, email, origin, TICK_LISTS.cruise);
   if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
-  if (b.kind === 'visa') return sendVisa(req, res, b, email, origin);
+  if (b.kind === 'visa') return country === 'thailand' ? sendVisaTh(req, res, b, email, origin) : sendVisa(req, res, b, email, origin);
   if (b.kind === 'sakura') return sendSakura(req, res, b, email, origin);
   const items = (Array.isArray(b.items) ? b.items : []).slice(-10)
     .map(x => ({ q: String((x && x.q) || '').slice(0, 300), a: String((x && x.a) || '').slice(0, 4000), o: knownOffer(x && x.offer), g: guideOk(x && x.guide) }))
@@ -1151,6 +1153,94 @@ async function sendVisa(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_visa', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me my visa check" on the Thailand visa check on /thailand (kind: 'visa', country: 'thailand', 16 Dec 2026, B314,
+// D58). Only the passport and residence keys come from the request; the verdict, lines and source are worked out again
+// from api/_visa_th.js, the same module the page's check is built from. Partner links only in "Next for your trip",
+// labelled, never in the verdict. 3 an hour per address, like the Japan visa email.
+const TV_SW = 'ari---newsletter---visa-th-email---dec-2026';
+const TV_NEXT = [   // [what, why, button, link, partner]
+  ['Mobile data from the moment you land', 'A 7-day Thailand eSIM is set up on your phone before you fly.', 'See the Thailand eSIM', 'https://airalo.tpx.li/zN9sG7t2', true],
+  ['Travel medical insurance', 'Not a visa requirement. The Tourism Authority of Thailand: travel insurance is essential for covering medical emergencies.', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + TV_SW + '&utm_campaign=' + TV_SW + '&utm_source=26492686&utm_medium=Ambassador', true],
+  ['What your trip will cost', 'Temples, parks, boats and trains at official prices, with your own hotel and food figures.', 'Open the Thailand trip cost calculator', '/thailand-budget?src=visa_email_th', false],
+  ['Pack for the heat and the temples', 'Our Thailand guide: what to wear, money and the seasons.', 'Read the Thailand guide', '/blog/thailand-travel-packing-guide?src=visa_email_th', false]];
+async function sendVisaTh(req, res, b, email, origin) {
+  const nat = String(b.nat || ''), rs = String(b.res || '');
+  const v = verdictTh(nat);
+  if (!v) return res.status(400).json({ ok: false, error: 'Please pick your passport first.' });
+  if (rs !== 'other' && !TV_PASS.some(p => p[0] === rs)) return res.status(400).json({ ok: false, error: 'Please pick the country you live in.' });
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('visa-to:' + email, VZ_PER_EMAIL);
+  if (wait) return res.status(429).json({ ok: false, error: 'You have emailed this visa check to this address ' + VZ_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' });
+  if (limited('visa-ip:' + ip, VZ_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const pname = TV_PASS.find(p => p[0] === nat)[1];
+  const rname = rs === 'other' ? '' : TV_PASS.find(p => p[0] === rs)[1];
+  const the = n => /^(United|Netherlands|Philippines|Maldives|Republic)/.test(n) ? 'the ' + n : n;
+  const head = 'Your Thailand visa check';
+  const sub = 'Passport: ' + pname + ' · Living in: ' + (rname || 'somewhere else');
+  const col = v.kind === 'exempt' ? ['#145c4f', '#e6f4ef'] : v.kind === 'voa' ? ['#6b4d00', '#fff3d6'] : ['#6e1820', '#fbe9e4'];
+  const apply = [v.kind === 'exempt' ? 'To stay longer, work or study' : 'How to apply', tvEvisa(rname ? the(rname) : '')];
+  const care = 'Rules can change, so check the Ministry of Foreign Affairs of Thailand or the Royal Thai Embassy before you book. Immigration officers on arrival decide on entry.';
+  const open = SITE + '/thailand?src=visa_email_th&nat=' + nat + '&res=' + rs + '#visa-check';
+  const link = u => u.startsWith('/') ? SITE + u : u;
+  const li = l => '<p style="font-size:14px;color:#3b4256;line-height:1.5;margin:0 0 8px;">' + esc(l) + '</p>';
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#fbf6ee;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#127481;&#127469;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(sub) + '</p>' +
+    '<div style="background:#ffffff;border:1px solid #eadfcb;border-left:5px solid ' + col[0] + ';border-radius:14px;padding:16px 18px;">' +
+    '<p style="font-size:18px;font-weight:bold;color:' + col[0] + ';background:' + col[1] + ';border-radius:10px;padding:8px 10px;margin:0 0 10px;">' + esc(v.title) + '</p>' +
+    v.lines.map(li).join('') + '</div>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:22px 0 8px;">Everyone, visa or not</h2>' +
+    '<div style="background:#e9f5f1;border:1px solid #bfe0d6;border-radius:14px;padding:14px 16px;">' + TV_COMMON.map(li).join('') + '</div>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:22px 0 8px;">' + esc(apply[0]) + '</h2>' +
+    '<div style="background:#fffaf2;border:1px solid #eadfcb;border-radius:14px;padding:14px 16px;">' + li(apply[1]) + '</div>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:10px 0 0;">Source: ' + esc(TV_SRC) + '. Checked ' + esc(TV_CHECKED) + '.</p>' +
+    '<p style="font-size:13px;color:#5a6378;line-height:1.5;margin:14px 0 0;">' + esc(care) + '</p>' +
+    '<p style="text-align:center;margin:18px 0 6px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 20px;border-radius:24px;">Open my visa check</a></p>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:28px 0 4px;">Next for your trip</h2>' +
+    '<p style="font-size:12px;color:#8a93a6;margin:0 0 8px;">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #eadfcb;border-radius:14px;">' +
+    TV_NEXT.map((x, i) => '<tr><td style="padding:12px 14px;' + (i ? 'border-top:1px solid #f0e6d6;' : '') + '"><div style="font-weight:bold;color:#0f0f23;font-size:14px;">' + esc(x[0]) + '</div>' +
+      '<div style="font-size:13px;color:#3b4256;line-height:1.45;margin:2px 0 6px;">' + esc(x[1]) + '</div><a href="' + esc(link(x[3])) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(x[2]) + '</a>' +
+      (x[4] ? ' <span style="font-size:12px;color:#8a93a6;">(partner link)</span>' : '') +
+      (/safetywing\.com/.test(x[3]) ? '<div style="margin-top:6px;font-size:12px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('') + '</table>' +
+    '<div style="background:#fff3dc;border:1px solid #f6d57a;border-radius:14px;padding:14px 16px;margin:20px 0 0;">' +
+    '<div style="font-weight:bold;color:#0f0f23;margin:0 0 6px;">&#9992;&#65039; Landing in Bangkok? Save the airport Pocket Guide</div>' +
+    '<div style="font-size:13px;color:#495057;margin:0 0 8px;">Arrival steps, trains into town, cash, SIM and help numbers. No app, works offline: add it to your Home Screen and open it once while online.</div>' +
+    [['bkk', 'Suvarnabhumi Airport'], ['dmk', 'Don Mueang Airport']].map(p => '<a href="' + SITE + '/' + p[0] + '-pocket?src=visa_email_th" style="display:inline-block;margin:0 8px 6px 0;color:#0a8f78;font-weight:bold;font-size:14px;">' + p[1] + ' &rarr;</a>').join('') + '</div>' +
+    askLine(SITE, 'visa_email_th', 'thailand') +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">PackSmart is not a visa agent and is not linked to any embassy. You received this because you asked for your visa check on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + sub + '\n\n' + v.title.toUpperCase() + '\n' + v.lines.join('\n') +
+    '\n\nEVERYONE, VISA OR NOT\n' + TV_COMMON.join('\n') + '\n\n' + apply[0].toUpperCase() + '\n' + apply[1] +
+    '\n\nSource: ' + TV_SRC + '. Checked ' + TV_CHECKED + '.\n' + care + '\n\nOpen my visa check: ' + open +
+    '\n\nNEXT FOR YOUR TRIP (separate from your visa; partner links are marked)\n' + TV_NEXT.map(x => '- ' + x[0] + ': ' + x[2] + (x[4] ? ' (partner link)' : '') + ': ' + link(x[3])).join('\n') +
+    '\n\nLanding in Bangkok? Save the airport Pocket Guide (no app, works offline):\n- Suvarnabhumi Airport: ' + SITE + '/bkk-pocket?src=visa_email_th\n- Don Mueang Airport: ' + SITE + '/dmk-pocket?src=visa_email_th' +
+    '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/thailand?src=visa_email_th#ask\n\nPackSmart is not a visa agent and is not linked to any embassy.';
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'visa', c: 'thailand', n: nat, r: rs }), to: email,
+      subject: head + ': ' + (v.kind === 'exempt' ? 'no visa needed for up to ' + v.days + ' days' : v.kind === 'voa' ? 'visa on arrival or e-visa' : 'plan on an e-visa') + ' (' + pname + ' passport)', html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] visa check only | Thailand | ' + pname + ' passport, living in ' + (rname || 'somewhere else'),
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the Thailand visa check ("Email me my visa check")' +
+        '\nPassport: ' + pname + '\nLives in: ' + (rname || 'somewhere else') + '\nVerdict: ' + v.title + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_visa_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_visa', country: 'thailand', nat, res: rs, kind: v.kind, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_visa', country: 'thailand', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
