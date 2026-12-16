@@ -53,7 +53,7 @@ OFFERS = {   # soft start (owner, 27 Nov): lessons 1 to 3 point to our own help;
     "5": ("🚄", "Book Shinkansen tickets online", "https://www.japan-bullettrain.com/?via=packsmart", True),
     "6": ("📶", "See eSIM data plans for Japan", "https://airalo.tpo.lu/Y1kIv39w", True),   # Sub ID pb-l6-esim
     "7": ("🧳", "Open the Japan packing list", "/blog/japan-travel-packing-guide?src=phrasebook", False),
-    "8": ("🩺", "Get a SafetyWing travel medical insurance quote", "https://www.safetywing.com/nomad-insurance?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador", True),
+    "8": ("🩺", "Get a SafetyWing travel medical insurance quote", "https://www.safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---website---phrasebook---dec-2026&utm_campaign=ari---website---phrasebook---dec-2026&utm_source=26492686&utm_medium=Ambassador", True),
 }
 for k in LESSONS:
     if k not in OFFERS:

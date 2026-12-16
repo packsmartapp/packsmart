@@ -219,7 +219,7 @@ Skip expensive roaming. Get instant data in 200+ countries.
 
 **🛡️ Travel Insurance — Stay Protected**
 Medical emergencies abroad can cost thousands. Get covered from $1.50/day.
-[👉 Get SafetyWing Insurance](https://safetywing.com/?referenceID=26492686&utm_source=26492686&utm_medium=Ambassador) — Covers 180+ countries
+[👉 Get SafetyWing Insurance](https://safetywing.com/?referenceID=26492686&campaign=ari---website---trip-planner---dec-2026&utm_campaign=ari---website---trip-planner---dec-2026&utm_source=26492686&utm_medium=Ambassador) — Covers 175+ countries
 
 **🏨 Book Hotels Worldwide**
 Compare hotel deals from Trip.com — great rates on hotels, hostels, and apartments.
