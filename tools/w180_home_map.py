@@ -112,12 +112,14 @@ def build():
         for path, _ in c["pages"]:
             if not os.path.exists(os.path.join(ROOT, "public", path.lstrip("/") + ".html")):
                 die("missing page " + path)
+        if c.get("hub") and not os.path.exists(os.path.join(ROOT, "public", c["hub"][0].lstrip("/") + ".html")):
+            die("missing hub " + c["hub"][0])
         q = g["quick"][:2]
         countries.append({
             "k": c["key"], "iso": str(c["iso"]).zfill(3), "name": g["name"], "region": REGION_OF[g["region"]],
             "places": text(g["places"]), "scene": write_scene(g["scene"]), "c": "#" + g["c2"],
             "facts": [[text(x[1]), text(x[2]), c["guide"] and "/blog/%s#%s" % (c["guide"], x[3])] for x in q],
-            "pages": c["pages"], "dot": world["dots"][c["key"]], 
+            "pages": c["pages"], "dot": world["dots"][c["key"]], "hub": c.get("hub"),
         })
     jp_places = []
     pocket = 0
@@ -205,7 +207,7 @@ def build():
     # the plain list
     groups = []
     for r, title in REGION_TITLE.items():
-        items = "".join('<li><a href="%s?src=home_list">%s</a></li>' % (c["pages"][0][0], html.escape(c["name"]))
+        items = "".join('<li><a href="%s?src=home_list">%s</a></li>' % ((c["hub"] or c["pages"][0])[0], html.escape(c["name"]))
                         for c in sorted((c for c in countries if c["region"] == r), key=lambda c: c["name"]))
         groups.append('<div class="hm-lg"><h3>%s</h3><ul>%s</ul></div>' % (title, items))
     jp_list = ('<div class="hm-lg hm-lgjp"><h3>Japan</h3><ul><li><a href="/japan?src=home_list">The Japan hub</a></li>'
@@ -384,8 +386,14 @@ body{font-family:'DM Sans',sans-serif}
 .hm-jf{margin:0}
 .hm-jf .hm-chip{background:rgba(19,20,46,.75);padding:6px 12px;font-size:.82rem}
 .hm-jf .hm-chip.on{background:#00C9A7}
-.hm-hub{margin-left:auto;color:#5ee6cc;font-weight:700;font-size:.9rem;text-decoration:none;background:rgba(19,20,46,.75);padding:7px 12px;border-radius:999px}
-.hm-hub:hover{color:#fff}
+.hm-hub{margin-left:auto;color:#0f0f23;font-weight:800;font-size:.95rem;text-decoration:none;background:#00C9A7;padding:9px 16px;border-radius:999px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 22px rgba(0,0,0,.35);animation:hmPulse 2.4s ease-in-out 3}
+.hm-hub:hover{background:#fff}
+@keyframes hmPulse{50%{box-shadow:0 0 0 7px rgba(0,201,167,.35),0 8px 22px rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){.hm-hub{animation:none}}
+.hm-hubcard{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:11px 14px;border-radius:12px;background:#E94560;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 16px rgba(233,69,96,.3)}
+.hm-hubcard b{display:block;font-size:1rem}.hm-hubcard small{display:block;font-weight:500;font-size:.8rem;opacity:.92}
+.hm-hubcard:hover{background:#c9304a}
+.hm-links+.hm-hubcard{margin:8px 0 0}
 .hm-tip{position:absolute;z-index:6;pointer-events:none;background:#fff;color:#0f0f23;font-size:.82rem;font-weight:700;padding:5px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap;transform:translate(-50%,-130%)}
 .hm-card{position:absolute;right:14px;bottom:14px;width:340px;max-height:calc(100% - 28px);overflow:auto;background:#fff;color:#212529;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:8;animation:hmIn .22s ease-out}
 .hm-stage.is-jp .hm-card{top:64px;bottom:auto;max-height:calc(100% - 78px)}
@@ -440,7 +448,7 @@ body{font-family:'DM Sans',sans-serif}
 .hm-jbar{left:10px;right:10px;top:10px;gap:8px}
 .hm-jt1{display:none}
 .hm-jf{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.hm-hub{font-size:.82rem}
+.hm-hub{font-size:.85rem;padding:8px 13px}
 .hm-card{position:fixed;left:8px;right:8px;bottom:8px;top:auto!important;width:auto;max-height:72vh;border-radius:20px;z-index:200}
 .hm-card img{height:96px}
 .hm-jts{grid-template-columns:1fr 1fr;gap:10px}
@@ -501,15 +509,16 @@ function sel(k){var a=stage.querySelectorAll('.sel');for(var i=0;i<a.length;i++)
 function closeCard(){card.hidden=true;card.innerHTML='';sel(null)}
 function links(pages){return '<div class="hm-links">'+pages.map(function(p){var pg=/-pocket$/.test(p[0]);
  return '<a href="'+esc(src(p[0]))+'" class="'+(pg?'pg':'')+'" data-p="'+esc(p[0])+'"><span>'+esc(p[1])+'</span>'+(pg?'<small>works offline</small>':'<span aria-hidden="true">&rarr;</span>')+'</a>'}).join('')+'</div>'}
+function hubA(h,t,s){return '<a class="hm-hubcard" href="'+esc(src(h))+'" data-p="'+esc(h)+'"><span><b>'+esc(t)+'</b><small>'+esc(s)+'</small></span><span aria-hidden="true">&rarr;</span></a>'}
 function show(htmlStr,k){card.innerHTML='<button type="button" class="hm-x" aria-label="Close">&times;</button>'+htmlStr;card.hidden=false;sel(k);
  card.querySelector('.hm-x').onclick=closeCard;card.scrollTop=0}
 function openCountry(k){var c=C[k];if(!c)return;
  show('<img src="'+c.scene+'" alt="" width="1000" height="260"><div class="hm-cb"><p class="hm-ck">'+esc(({europe:'Europe',asia:'Asia',mideast:'Middle East',americas:'The Americas',oceania:'Oceania'})[c.region])+'</p>'
- +'<h3>'+esc(c.name)+'</h3><p class="hm-cp">'+esc(c.places)+'</p><ul class="hm-facts">'
+ +'<h3>'+esc(c.name)+'</h3><p class="hm-cp">'+esc(c.places)+'</p>'+(c.hub?hubA(c.hub[0],c.hub[1],c.hub[2]):'')+'<ul class="hm-facts">'
  +c.facts.map(function(f){return '<li><a href="'+esc(src(f[2]))+'"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</a></li>'}).join('')+'</ul>'+links(c.pages)+'</div>',k);ga('open',k)}
 function openPlace(k){var p=P[k];if(!p)return;
  show('<img src="'+p.scene+'" alt="" width="1000" height="260"><div class="hm-cb"><p class="hm-ck">Japan</p><h3>'+esc(p.name)+'<span lang="ja">'+esc(p.jp)+'</span></h3>'
- +'<p class="hm-cp">'+(p.pages.length==1?'Our guide':p.pages.length+' guides')+' for '+esc(p.name)+'.</p>'+links(p.pages)+'</div>',k);ga('open','jp-'+k)}
+ +'<p class="hm-cp">'+(p.pages.length==1?'Our guide':p.pages.length+' guides')+' for '+esc(p.name)+'.</p>'+links(p.pages)+hubA('/japan','The Japan hub','Every guide, visa check and trip costs')+'</div>',k);ga('open','jp-'+k)}
 function toJapan(){closeCard();chip('japan');hint.hidden=true;var jb=D.jbox,b=[jb[0][0]-20,jb[0][1]-20,jb[1][0]-jb[0][0]+40,jb[1][1]-jb[0][1]+40];
  mode='world';zoomTo(b,W,550,function(){mode='japan';W.setAttribute('hidden','');J.removeAttribute('hidden');stage.classList.add('is-jp');jbar.hidden=false;
   requestAnimationFrame(function(){apply(J,fitBox(base.japan));setOut()})});ga('japan','')}

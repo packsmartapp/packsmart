@@ -10,7 +10,7 @@
     {"key": "ch", "iso": 756, "lat": 46.95, "lon": 7.45, "guide": "switzerland-travel-packing-guide", "pages": [["/blog/switzerland-travel-packing-guide", "Travel & packing guide"]]},
     {"key": "gb", "iso": 826, "lat": 51.51, "lon": -0.13, "guide": "uk-travel-packing-guide", "pages": [["/blog/uk-travel-packing-guide", "Travel & packing guide"]]},
     {"key": "gr", "iso": 300, "lat": 37.98, "lon": 23.73, "guide": "greece-travel-packing-guide", "pages": [["/blog/greece-travel-packing-guide", "Travel & packing guide"]]},
-    {"key": "th", "iso": 764, "lat": 13.76, "lon": 100.50, "guide": "thailand-travel-packing-guide", "pages": [["/blog/thailand-travel-packing-guide", "Travel & packing guide"], ["/blog/thailand-7-day-itinerary-mid-range", "7-day itinerary"]]},
+    {"key": "th", "iso": 764, "lat": 13.76, "lon": 100.50, "guide": "thailand-travel-packing-guide", "hub": ["/thailand", "Thailand hub", "Visa check, trip costs and Ask Packy"], "pages": [["/blog/thailand-travel-packing-guide", "Travel & packing guide"], ["/blog/thailand-7-day-itinerary-mid-range", "7-day itinerary"]]},
     {"key": "vn", "iso": 704, "lat": 21.03, "lon": 105.85, "guide": "vietnam-travel-packing-guide", "pages": [["/blog/vietnam-travel-packing-guide", "Travel & packing guide"], ["/blog/vietnam-10-day-itinerary-mid-range", "10-day itinerary"]]},
     {"key": "id", "iso": 360, "lat": -8.65, "lon": 115.22, "guide": "bali-travel-packing-guide", "pages": [["/blog/bali-travel-packing-guide", "Bali travel & packing guide"], ["/blog/bali-10-day-itinerary-mid-range", "Bali 10-day itinerary"]]},
     {"key": "my", "iso": 458, "lat": 3.14, "lon": 101.69, "guide": "malaysia-travel-packing-guide", "pages": [["/blog/malaysia-travel-packing-guide", "Travel & packing guide"]]},
