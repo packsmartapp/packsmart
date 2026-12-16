@@ -146,10 +146,31 @@ CSS = """
 @media (max-width:600px){.thh{padding-top:84px}.thh h1{font-size:2.9rem}.thh-lead{font-size:1rem}.thh-cta{padding:14px 16px}.thh-cta b{font-size:1.02rem}.thh-cta small{font-size:.84rem}
 .thh-hello .bub{font-size:.9rem}.thh-live span{font-size:.76rem;font-weight:600;padding:5px 10px}#thSeason{display:none}.thh-seasons small{display:none}
 .thh-scene .th-stamp{width:70px;height:70px}.thh-scene .th-stamp b{font-size:.8rem}.thh-scene .th-stamp small{font-size:.52rem}}
+
+/* the Ask box sits in the hero, on the pattern, like the /japan hub's; Chang the elephant peeks over it like Fuku */
+.thh-ask{max-width:1100px;margin:4.6rem auto 0}
+.thh .th-ask{margin:0;border:2px solid #bfe0d6;box-shadow:0 14px 36px rgba(31,122,106,.1)}
+.th-chang{position:absolute;right:-18px;top:-92px;width:112px;cursor:pointer;z-index:3;filter:drop-shadow(0 6px 10px rgba(15,15,35,.12))}
+.th-chang svg{position:relative;z-index:2;width:100%;height:auto;display:block}
+.th-chang .trunk{transform-box:view-box;transform-origin:120px 58px;animation:thTrunk 2.6s ease-in-out infinite}
+@keyframes thTrunk{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.th-chang-say{position:absolute;right:70%;top:6%;z-index:1;white-space:nowrap;background:linear-gradient(135deg,#a3242c,#c4532d);color:#fff;font-size:.82rem;font-weight:800;padding:8px 34px 8px 13px;border-radius:18px 6px 18px 18px;box-shadow:0 8px 20px rgba(163,36,44,.28);opacity:0;transform:translateX(6px) scale(.9);transform-origin:top right;transition:opacity .18s,transform .18s;pointer-events:none}
+.th-chang-say span{color:#f6d57a;margin-right:4px;font-family:'Sarabun','Noto Sans Thai',sans-serif}.th-chang-say small{display:block;font-size:.68rem;font-weight:700;opacity:.92;margin-top:2px}
+.th-chang:hover .th-chang-say,.th-chang.on .th-chang-say,.th-chang:not(.heard) .th-chang-say{opacity:1;transform:none}
+.th-chang:hover .trunk,.th-chang.on .trunk{animation-duration:.8s}
+.th-chang:focus-visible{outline:2px solid #1f7a6a;outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.th-chang .trunk{animation:none}}
+@media (min-width:1024px){.thh-ask{max-width:852px}}@media (min-width:1500px){.thh-ask{max-width:1272px}}
+@media (max-width:600px){.thh-ask{margin-top:4rem}.th-chang{right:4px;top:-68px;width:80px}.th-chang-say{font-size:.74rem}}
 """
 
 
-def html(passport_icon):
+CHANG = ('<span class="th-chang" id="thChang" role="button" tabindex="0" aria-label="Chang the elephant: tap to hear Sawasdee">'
+         '<span class="th-chang-say" role="status"><span lang="th">สวัสดี!</span> Sawasdee! 👋<small>🔊 Say hi to Chang</small></span>'
+         + """<svg viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><ellipse cx="75" cy="122" rx="50" ry="7" fill="#ecd9c8"/><path d="M30 84q-10 4 -12 14" stroke="#0f0f23" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="56" width="84" height="58" rx="28" fill="#a9b4c6" stroke="#0f0f23" stroke-width="3"/><rect x="38" y="96" width="18" height="24" rx="7" fill="#a9b4c6" stroke="#0f0f23" stroke-width="3"/><rect x="86" y="96" width="18" height="24" rx="7" fill="#a9b4c6" stroke="#0f0f23" stroke-width="3"/><path d="M44 60h52v24q-26 11 -52 0z" fill="#a3242c" stroke="#0f0f23" stroke-width="2.5"/><path d="M44 78q26 10 52 0" stroke="#d4a017" stroke-width="3" fill="none"/><path d="M60 68l4 -4l4 4l-4 4z M76 68l4 -4l4 4l-4 4z" fill="#d4a017"/><ellipse cx="82" cy="50" rx="19" ry="25" fill="#c9d1de" stroke="#0f0f23" stroke-width="3"/><circle cx="102" cy="50" r="28" fill="#b7c1d1" stroke="#0f0f23" stroke-width="3"/><path d="M86 28q16 -16 32 0l-4 7h-24z" fill="#d4a017" stroke="#0f0f23" stroke-width="2.5" stroke-linejoin="round"/><circle cx="102" cy="27" r="3.5" fill="#a3242c"/><path d="M104 46q5 -5 10 0" stroke="#0f0f23" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="114" cy="57" r="4.5" fill="#f4a6b8"/><path d="M104 64q5 4 10 0" stroke="#0f0f23" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M110 70q8 4 4 13q-6 -3 -6 -11z" fill="#fff" stroke="#0f0f23" stroke-width="2"/><g class="trunk"><path d="M120 58q18 2 21 -16q2 -13 -8 -19" stroke="#0f0f23" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M120 58q18 2 21 -16q2 -13 -8 -19" stroke="#b7c1d1" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M127 50l4 4M134 42l5 2M137 32l5 0" stroke="#8d98aa" stroke-width="2" stroke-linecap="round"/></g></svg>""" + '</span>')
+
+
+def html(passport_icon, ask=""):
     return """<section class="thh" aria-labelledby="thHeroT"><div class="thh-in">
 <div class="thh-text">
 <p class="thh-bc"><a href="/">Home</a><span>&rsaquo;</span>Asia<span>&rsaquo;</span>Thailand</p>
@@ -165,7 +186,8 @@ def html(passport_icon):
 """ + SCENE + """
 <div class="thh-seasons" role="group" aria-label="See the temple in each season"><small>See Thailand through the seasons <i aria-hidden="true">→</i></small><span class="thh-srow"><button type="button" id="thSPrev" aria-label="Previous season">&#8249;</button><b id="thSLbl" aria-live="polite"></b><button type="button" id="thSNext" aria-label="Next season">&#8250;</button></span></div>
 </div>
-</div></section>"""
+</div>
+<div class="thh-ask">""" + ask.replace('<div class="th-ask-top">', CHANG + '<div class="th-ask-top">', 1) + """</div></section>"""
 
 
 JS = """<script id="thh-js">
@@ -188,6 +210,12 @@ $('thSPrev').addEventListener('click',function(){setS(K[(K.indexOf(cur)+2)%3]);t
 $('thSNext').addEventListener('click',function(){setS(K[(K.indexOf(cur)+1)%3]);track('season');});
 $('thHello').addEventListener('click',function(){track('hero_packy');var i=$('thAskInput');if(i){i.scrollIntoView({behavior:'smooth',block:'center'});i.focus({preventScroll:true});}else if(window.Packy)Packy.open();});
 $('thCta').addEventListener('click',function(){track('hero_visa');});
+// Chang the elephant says Sawasdee (a Thai voice where the device has one)
+var ch=$('thChang'),thV=null;function pv(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^th(-|_|$)/i.test(x.lang);});thV=v[0]||null;}catch(e){}}
+if('speechSynthesis' in window){pv();try{speechSynthesis.addEventListener('voiceschanged',pv);}catch(e){}}
+function hi(){ch.classList.add('on','heard');setTimeout(function(){ch.classList.remove('on');},1600);track('chang');
+ try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(thV?'สวัสดีครับ':'Sa-wat-dee');if(thV){u.voice=thV;u.lang=thV.lang;}u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+if(ch){ch.addEventListener('click',hi);ch.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hi();}});setTimeout(function(){ch.classList.add('heard');},6000);}
 var wx=$('thWx');function show(d){if(d&&d.b!=null&&d.c!=null){wx.textContent='🌡️ Bangkok '+d.b+'° · Chiang Mai '+d.c+'°';wx.hidden=false;}}
 var c=null;try{c=JSON.parse(sessionStorage.getItem('th_wx')||'null');}catch(e){}
 if(c&&Date.now()-c.at<1800000)show(c);else{

@@ -62,7 +62,12 @@ body = body.replace("<!--VISA-->", thailand_visa_block.block(tile_icons.DRAW), 1
 body = body.replace("<!--BUDGET-->", budget_banner_th.html("hub_thailand"), 1)
 body = tp.backdrop_html() + body
 body = body.replace("{{FACE}}", thailand_hero.packy_face(), 1)
-body = body.replace("<!--HERO-->", thailand_hero.html(tile_icons.DRAW["passport"]), 1)
+# the Ask box moves up into the hero, on the pattern, like the /japan hub's (owner, 16 Dec 2026)
+i_ask = body.find('<section class="th-ask"'); j_ask = body.find("</section>", i_ask) + len("</section>")
+if i_ask < 0 or j_ask < i_ask:
+    tp.die(W, "the Ask Packy section was not found")
+ask_html, body = body[i_ask:j_ask], body[:i_ask] + body[j_ask:]
+body = body.replace("<!--HERO-->", thailand_hero.html(tile_icons.DRAW["passport"], ask_html), 1)
 script = script.rstrip() + "\n" + thailand_hero.JS
 body = body.replace("<!--TOURS-->", tours_card.card(
     "tours-thailandhub", TR, "Thailand", "Rather not book every train and hotel yourself?",
