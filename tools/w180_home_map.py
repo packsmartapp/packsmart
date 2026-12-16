@@ -154,9 +154,19 @@ def build():
     cpaths = "".join('<path class="hm-c" data-k="%s" d="%s"/>' % (c["k"], world["countries"][c["iso"]])
                      for c in countries if c["iso"] in world["countries"])
     jpath = '<path class="hm-c hm-cjp" data-k="jp" d="%s"/>' % world["countries"]["392"]
+    # a country with a hub (Thailand) gets a label like Japan's, out in the sea below-left, drawn above the other dots
+    # (16 Dec 2026, B326, owner: "how does a user come to Thailand hub from here"); a tap on it opens the country card
+    def hublab(c):
+        wd = 18 + 7 * len(c["hub"][1])
+        return ('<g class="hm-hl" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><g class="hm-jlab hm-hlab">'
+                '<path class="hm-hline" d="M-2 4L-24 48"/><rect x="%d" y="46" width="%d" height="22" rx="11"/>'
+                '<text x="%d" y="61">%s</text></g></g></g>'
+                % (c["k"], c["dot"][0], c["dot"][1], -14 - wd, wd, -14 - wd + 9, html.escape(c["hub"][1])))
+    hublabs = "".join(hublab(c) for c in countries if c.get("hub"))
     dots = "".join(
-        '<g class="hm-dot" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="14"/>'
-        '<circle class="hm-pulse" r="5"/><circle class="hm-core" r="3.4"/></g></g>' % (c["k"], c["dot"][0], c["dot"][1])
+        '<g class="hm-dot%s" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="14"/>'
+        '<circle class="hm-pulse" r="5"/><circle class="hm-core" r="3.4"/></g></g>'
+        % (" hm-dhub" if c.get("hub") else "", c["k"], c["dot"][0], c["dot"][1])
         for c in countries)
     jx, jy = world["dots"]["jp"]
     jdot = ('<g class="hm-dot hm-djp" data-k="jp" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="22"/>'
@@ -165,8 +175,8 @@ def build():
             % (jx, jy, jp_articles))
     wsvg = ('<svg id="hmWorld" class="hm-svg" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMid meet" role="img" '
             'aria-label="World map: the %d countries with PackSmart guides are lit up">'
-            '<path class="hm-rest" d="%s"/>%s%s<g class="hm-dots">%s%s</g></svg>'
-            % (world["w"], world["h"], n_countries, world["rest"], cpaths, jpath, dots, jdot))
+            '<path class="hm-rest" d="%s"/>%s%s<g class="hm-dots">%s%s%s</g></svg>'
+            % (world["w"], world["h"], n_countries, world["rest"], cpaths, jpath, dots, jdot, hublabs))
 
     # ---- the Japan map ----
     ib = japan["inset"]
@@ -368,6 +378,7 @@ body{font-family:'DM Sans',sans-serif}
 .hm-dot:hover .hm-core,.hm-dot.sel .hm-core{fill:#fff}
 .hm-djp .hm-core{fill:#E94560;stroke:#fff;stroke-width:1.6}.hm-djp .hm-pulse{fill:#E94560}
 .hm-jlab rect{fill:#E94560}.hm-jlab text{fill:#fff;font:700 12px 'DM Sans',sans-serif}
+.hm-hlab text{font-size:11.5px}.hm-hline{stroke:#E94560;stroke-width:1.6;fill:none}.hm-hl{cursor:pointer}.hm-hl:hover rect{fill:#c9304a}.hm-dhub .hm-core{fill:#E94560;stroke:#fff;stroke-width:1.4}
 .hm-near{fill:#23254f;stroke:#30336a;stroke-width:.6}
 .hm-jland{fill:#e9d8a6;stroke:#13142e;stroke-width:.6}
 .hm-inset{fill:none;stroke:rgba(255,255,255,.25);stroke-dasharray:4 4}
@@ -485,7 +496,7 @@ var SP={l:0,co:0,cl:[],ready:true};
  while(W.firstChild)wg.appendChild(W.firstChild);pan.appendChild(wg);
  [-D.wsize[0],D.wsize[0]].forEach(function(x){var u=document.createElementNS(NS,'use');u.setAttribute('href','#hmWorldG');u.setAttribute('x',x);u.setAttribute('aria-hidden','true');u.style.display='none';pan.appendChild(u);SP.cl.push(u)});
  W.appendChild(pan);SP.pan=pan})();
-var jl=W.querySelector('.hm-jlab');
+var jl=W.querySelector('.hm-djp .hm-jlab');
 SP.draw=function(o){SP.l=o;SP.pan.setAttribute('transform',o?'translate('+o.toFixed(1)+' 0)':'');
  for(var i=0;i<SP.cl.length;i++)SP.cl[i].style.display=o?'':'none';
  if(jl&&W.__vb){var b=W.__vb,Ww=D.wsize[0],x=jdot()[0]+o;x-=Ww*Math.floor((x-b[0])/Ww);jl.setAttribute('transform',px(W,[x,0])[0]<150?'translate(138 0)':'')}};
