@@ -25,6 +25,10 @@ ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
 GUIDES = ["narita", "haneda", "kix", "new-chitose", "tokyo", "shinjuku", "shibuya", "ueno", "kyoto", "osaka", "sapporo",
           "hiroshima", "hakata", "kanazawa", "takayama", "nagoya", "miyajima"]
+# (16 Dec 2026, B310) the two Bangkok airport guides (tools/w207, w208): Thailand trip tips, the Thailand 7-day route, the
+# card in the guides' own red-and-gold look at the end of the Thai words tab (marker from tools/th_pocket.py). Run after w207 and w208.
+THAI = ["bkk", "dmk"]
+ANCHOR_TH = "<!-- ps-pg-email-slot -->"
 START, END = "<!-- ps-pg-email -->", "<!-- /ps-pg-email -->"
 ANCHOR = "<!-- ps-social-find -->"
 DEFAULT_BLURB = "ATMs, trains to Tokyo, last trains, help numbers"   # Narita and Haneda; the others set blurb in api/_guide_mail.js
@@ -37,7 +41,7 @@ def die(msg):
 
 # the facts, read through node so the check sees exactly what the email sends
 js = ("import('" + os.path.join(ROOT, "api", "_guide_mail.js").replace("\\", "/") + "').then(m=>"
-      "process.stdout.write(JSON.stringify({g:m.GUIDES,s:m.SECTIONS,r:m.ROUTE})))")
+      "process.stdout.write(JSON.stringify({g:m.GUIDES,s:m.SECTIONS,r:m.ROUTE,rt:m.ROUTE_TH})))")
 try:
     data = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout)
 except Exception as e:
@@ -57,6 +61,10 @@ itin = plain(open(os.path.join(PUB, "blog", "japan-7-day-itinerary-budget.html")
 for d in data["r"]:
     if d not in itin:
         die("7-day route line not in the itinerary: %r" % d)
+itin_th = plain(open(os.path.join(PUB, "blog", "thailand-7-day-itinerary-mid-range.html"), encoding="utf-8").read())
+for d in data["rt"]:
+    if d not in itin_th:
+        die("Thailand 7-day route line not in the itinerary: %r" % d)
 
 CSS = ('<style id="ps-pg-email-css">'
        '#psEmail{margin:16px 0 6px;padding:14px 16px;background:#fff;border:2px solid #1f2937;border-radius:20px;box-shadow:0 3px 0 #1f2937;color:#1f2937}'
@@ -75,18 +83,26 @@ CSS = ('<style id="ps-pg-email-css">'
        '#psEmail .pe-sm{margin:8px 0 0;font-size:.78rem;color:#6b7280}'
        '#psEmail .pe-sm a{color:#6b7280}'
        '</style>\n')
+# the Bangkok guides' look (tools/th_pocket.py: --deep, --red, --line)
+CSS_TH = CSS.replace('id="ps-pg-email-css">', 'id="ps-pg-email-css">'
+                     '#psEmail{border-color:var(--line)!important;box-shadow:none!important;color:var(--ink)!important}'
+                     '#psEmail h3{color:var(--deep)!important}'
+                     '#psEmail input[type=email]{border-color:var(--line)!important}'
+                     '#psEmail button{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important;box-shadow:none!important}', 1)
 
 
 def card(key, g):
     name = g["name"]
+    th = g.get("country") == "thailand"
+    land = "Thailand" if th else "Japan"
     return (START + '\n<section id="psEmail" data-guide="%s" hidden aria-labelledby="psEmailH">'
             '<h3 id="psEmailH"><span aria-hidden="true">&#9993;&#65039;</span> Email me this guide</h3>'
             '<p class="pe-l">%s&rsquo;s key facts (%s), the guide&rsquo;s link, and our '
-            '7-day Japan route%s. One email, nothing else unless you tick below.</p>'
+            '7-day ' + land + ' route%s. One email, nothing else unless you tick below.</p>'
             '<form novalidate><label for="psEmailIn" style="position:absolute;left:-9999px;margin:0">Your email address</label>'
             '<input type="email" id="psEmailIn" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>'
             '<button type="submit">Email me</button></form>'
-            '<label><input type="checkbox" id="psEmailTips"> Yes please, also send me Japan trip tips now and then. Unsubscribe any time.</label>'
+            '<label><input type="checkbox" id="psEmailTips"> Yes please, also send me ' + land + ' trip tips now and then. Unsubscribe any time.</label>'
             '<div id="psEmailMsg" aria-live="polite"></div>'
             '<p class="pe-sm">We use your email only for what you ask for here. <a href="/privacy-policy#guide-email-privacy">Privacy</a></p>'
             '<script>(function(){var w=document.getElementById("psEmail"),f=w.querySelector("form"),i=document.getElementById("psEmailIn"),'
@@ -100,11 +116,11 @@ def card(key, g):
             'f.addEventListener("submit",function(e){e.preventDefault();var a=i.value.trim();'
             'if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(a)){m.innerHTML=\'<p class="pe-err">Please check your email address.</p>\';i.focus();return;}'
             'b.disabled=true;m.innerHTML=\'<p class="pe-sm">Sending&hellip;</p>\';var tips=c.checked;'
-            'post({kind:"guide",guide:k,country:"japan",email:a}).then(function(r){'
+            'post({kind:"guide",guide:k,country:"' + land.lower() + '",email:a}).then(function(r){'
             'if(!r||!r.ok){b.disabled=false;m.innerHTML=\'<p class="pe-err">\'+esc((r&&r.error)||"Sorry, the email could not be sent. Please try again later.")+"</p>";return;}'
             'tr("sent");f.hidden=true;c.parentNode.hidden=true;'
             'm.innerHTML=\'<p class="pe-ok">Sent to \'+esc(a)+" &#10003; Check your inbox (and the spam folder, just in case).</p>";'
-            'if(tips)post({update:true,tips:true,from:"guide-"+k,country:"japan",email:a}).then(function(r){'
+            'if(tips)post({update:true,tips:true,from:"guide-"+k,country:"' + land.lower() + '",email:a}).then(function(r){'
             'm.innerHTML+=r&&r.ok?\'<p class="pe-ok">And you are on the trip tips list. Unsubscribe any time.</p>\':\'<p class="pe-err">The trip tips signup did not work. Please try again later.</p>\';},function(){});'
             '},function(){b.disabled=false;m.innerHTML=\'<p class="pe-err">No connection. Please try again when you have signal.</p>\';});});'
             '})();</script></section>\n' + END + '\n') % (key, html.escape(name), html.escape(g.get("blurb", DEFAULT_BLURB)),
@@ -112,8 +128,11 @@ def card(key, g):
 
 
 out = {}
-for key in GUIDES:
+for key in GUIDES + THAI:
     g = data["g"].get(key)
+    th = key in THAI
+    if th != ((g or {}).get("country") == "thailand"):
+        die("%s: country in api/_guide_mail.js does not match THAI" % key)
     if not g:
         die("api/_guide_mail.js has no %s guide" % key)
     p = os.path.join(PUB, key + "-pocket.html")
@@ -132,18 +151,22 @@ for key in GUIDES:
             if part and part not in t:
                 die("%s: fact not in the guide: %r" % (key, part))
     blk = card(key, g)
-    s2 = re.sub(r'<style id="ps-pg-email-css">.*?</style>\n', "", s, flags=re.S)
-    if s2.count("</head>") != 1:
-        die(key + ": </head> not found once")
-    s2 = s2.replace("</head>", CSS + "</head>", 1)
+    css = CSS_TH if th else CSS
+    if '<style id="ps-pg-email-css">' in s:   # replace it where it is (later scripts add styles after it)
+        s2 = re.sub(r'<style id="ps-pg-email-css">.*?</style>\n', lambda _m: css, s, count=1, flags=re.S)
+    else:
+        if s.count("</head>") != 1:
+            die(key + ": </head> not found once")
+        s2 = s.replace("</head>", css + "</head>", 1)
     if START in s2:
         if s2.count(START) != 1 or s2.count(END) != 1:
             die(key + ": card markers not found once")
         s2 = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n", lambda _m: blk, s2, count=1, flags=re.S)
     else:
-        if s2.count(ANCHOR) != 1:
-            die("%s: the Follow PackSmart row (w128) found %d times" % (key, s2.count(ANCHOR)))
-        s2 = s2.replace(ANCHOR, blk + ANCHOR, 1)
+        anc = ANCHOR_TH if th else ANCHOR
+        if s2.count(anc) != 1:
+            die("%s: the anchor %s found %d times" % (key, anc, s2.count(anc)))
+        s2 = s2.replace(anc, blk + anc, 1)
     out[p] = (s, s2)
 
 # the privacy policy: one clause in the sentence about the emails we send on request
@@ -176,4 +199,4 @@ for p, (old, new) in out.items():
     if new != old:
         open(p, "w", encoding="utf-8").write(new)
         n += 1
-print("w143 done. Facts checked and the email card on %d guide(s): %s; %d file(s) changed" % (len(GUIDES), ", ".join(GUIDES), n))
+print("w143 done. Facts checked and the email card on %d guide(s): %s; %d file(s) changed" % (len(GUIDES + THAI), ", ".join(GUIDES + THAI), n))

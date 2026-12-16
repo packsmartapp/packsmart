@@ -9,8 +9,11 @@
 // heading's emoji; default the plane), far: true (the route reads "Our 7-day Japan route (Tokyo, Kyoto, Osaka)", for guides
 // off that route).
 
-export const SECTIONS = ['Money and ATMs', 'Station layout', 'Getting there', 'Trains and buses into Tokyo', 'Trains and buses into the city',
-  'Exits', 'Trains', 'Buses', 'Ferry', 'On the island', 'To the airport', 'Getting back', 'Last trains', 'First and last trains', 'Luggage', 'Train card', 'Help'];
+// (16 Dec 2026, B310) The two Bangkok airport guides: country 'thailand' (their trip tips go to the Thailand list) and
+// the Thailand 7-day route (ROUTE_TH) instead of Japan's. 'Arriving', 'SIM and Wi-Fi', 'Into the city', 'Between the
+// airports' and 'Leaving' are theirs.
+export const SECTIONS = ['Arriving', 'Money and ATMs', 'SIM and Wi-Fi', 'Station layout', 'Getting there', 'Trains and buses into Tokyo', 'Trains and buses into the city',
+  'Into the city', 'Free shuttles', 'Exits', 'Trains', 'Buses', 'Ferry', 'On the island', 'To the airport', 'Getting back', 'Last trains', 'First and last trains', 'Luggage', 'Train card', 'Leaving', 'Help'];
 
 export const GUIDES = {
   narita: {
@@ -393,6 +396,64 @@ export const GUIDES = {
       ['Help', 'Miyajima Tourist Information Office', '0829-44-2011. Beside Miyajima pier. English spoken.'],
     ],
   },
+  bkk: {
+    name: 'Suvarnabhumi Airport', title: 'Suvarnabhumi Airport Pocket Guide', checked: '16 December 2026', country: 'thailand',
+    blurb: 'arrival steps, ATMs and SIM cards, the way into Bangkok, help numbers', icon: '✈️',
+    facts: [
+      ['Arriving', '', 'Every non-Thai visitor fills in the Thailand Digital Arrival Card (TDAC) online, within 3 days before arrival. It is free.'],
+      ['Arriving', '', 'Only on the Immigration Bureau\'s own site, tdac.immigration.go.th. Be careful of sites that charge a fee.'],
+      ['Arriving', '', 'Baggage claim: belts 5 to 23 are international, 1 to 4 domestic.'],
+      ['Arriving', 'SAT-1', 'Gates S101 to S128 are in the SAT-1 satellite building. Go down to Level B2 and take the APM train to the main terminal, then up to the arrival hall on Level 2 for immigration and your bags.'],
+      ['Money and ATMs', 'ATMs', 'In the public area of Level 1 (the floor below arrivals): Siam Commercial Bank at Entrances 3, 4, 7 and 8, Kasikorn Bank at 3 and 7, Krungthai Bank at 4, 7 and 8, Bangkok Bank at 4 and 7.'],
+      ['Money and ATMs', 'Money exchange', 'Kasikorn Bank exchange counters inside the baggage hall (by belts 4, 9, 10, 11, 14, 15, 17, 18, 20 and 21) and in the public arrival hall (Level 2, Entrances 5, 6, 8 and 9).'],
+      ['SIM and Wi-Fi', 'Thai SIM cards', 'AIS and TRUE counters inside the international baggage hall (AIS by belts 8, 10, 11, 12, 16, 17, 19 and 20; TRUE by belts 7, 11, 17 and 19).'],
+      ['SIM and Wi-Fi', '', 'More in the public arrival hall on Level 2 (AIS at Entrances 7 and 9; TRUE at 4, 5, 6 and 10), and on Level B1 by the train (Entrance 3).'],
+      ['SIM and Wi-Fi', 'Free Wi-Fi', 'Network AOT Airport Free Wi-Fi by NT. Enter your email and accept the terms: 60 minutes of internet.'],
+      ['Into the city', 'Airport Rail Link (train)', 'Station on Level B1 of the main terminal, under the arrival hall. Open 05:30 to 24:00.'],
+      ['Into the city', 'Public taxi', 'Level 1, between Gates 4 and 7 (inner curb), 24 hours. Take a queue ticket from the kiosk first.'],
+      ['Into the city', 'Grab (ride-hailing)', 'Pick-up on Level 1, Gate 4 (outer curb), 24 hours.'],
+      ['Into the city', '', 'S1 to Khao San Road (Sanam Luang): Level 1, Gate 7 (inner curb), 06:00 to 20:00.'],
+      ['Free shuttles', '', 'A free shuttle bus runs between the two airports: Level 2, Gate 3 (inner curb), 05:00 to 24:00, every 30 minutes.'],
+      ['Free shuttles', '', 'Only for passengers with an onward flight: show your ticket and passport.'],
+      ['Luggage', '', 'Bellugg counters on Levels 2 and 4.'],
+      ['Leaving', '', 'Be at your gate at least 45 minutes before boarding.'],
+      ['Leaving', '', 'Airports of Thailand suggests at least 120 minutes for an international connection and 150 to 180 minutes for international to domestic.'],
+      ['Help', 'Tourist Police', '1155'],
+      ['Help', 'Medical emergency, ambulance', '1669'],
+      ['Help', 'Police', '191'],
+      ['Help', 'Airports of Thailand call center', '1722'],
+      ['Help', 'AOT Medical Service by Samitivej Hospital', 'Level 3, Door 3 of the main terminal, and in SAT-1 by Gate 117.'],
+    ],
+  },
+  dmk: {
+    name: 'Don Mueang Airport', title: 'Don Mueang Airport Pocket Guide', checked: '16 December 2026', country: 'thailand',
+    blurb: 'which terminal, ATMs and SIM cards, the train, bus and taxi into Bangkok, help numbers', icon: '✈️',
+    facts: [
+      ['Arriving', '', 'Terminal 1 is international, Terminal 2 is domestic.'],
+      ['Arriving', '', 'Every non-Thai visitor fills in the Thailand Digital Arrival Card (TDAC) online, within 3 days before arrival. It is free.'],
+      ['Arriving', '', 'Only on the Immigration Bureau\'s own site, tdac.immigration.go.th. Be careful of sites that charge a fee.'],
+      ['Arriving', '', 'Baggage claim: carousels 1 to 6 are international, 9 to 15 domestic.'],
+      ['Money and ATMs', 'ATMs', 'Terminal 1 (international): Siam Commercial Bank and Krungsri ATMs on Floor 3, 24 hours.'],
+      ['Money and ATMs', '', 'Terminal 2 (domestic): Siam Commercial Bank on Floor 1; Krungthai Bank on Floor 3; Kasikorn Bank on Floors 3 and 4. All 24 hours.'],
+      ['Money and ATMs', 'Money exchange', 'Krungthai Bank exchange counters in Terminal 1, Floors 1, 2 and 3, 24 hours.'],
+      ['SIM and Wi-Fi', 'Thai SIM cards', 'AIS and TRUE in Terminal 1, Floors 1 and 2.'],
+      ['SIM and Wi-Fi', 'Free Wi-Fi', 'Network Airport Free Wi-Fi by NT. Enter your email and accept the terms: 60 minutes of internet.'],
+      ['Into the city', 'SRT Red Line (train)', 'The station is in front of the airport. Its Exit 6 is the walkway to the domestic terminal (Terminal 2).'],
+      ['Into the city', '', 'Station open 05:30 to 24:00.'],
+      ['Into the city', 'Public taxi', 'Terminal 1, Level 1, Door 8 and Terminal 2, Level 1, next to Gate 15, 24 hours.'],
+      ['Into the city', 'Grab (ride-hailing)', 'Service counter at Terminal 2, 1st floor, Gate 14.'],
+      ['Into the city', 'Airport buses A1 to A4', 'Stop at Terminal 1, Level 1, Door 6.'],
+      ['Free shuttles', '', 'Between the two terminals: 06:00 to 22:00, every 20 minutes.'],
+      ['Free shuttles', '', 'To Suvarnabhumi: 05:00 to 24:00, every 30 minutes, only for passengers with a connecting flight.'],
+      ['Luggage', '', 'Left Baggage Service: Terminal 2, Floor 2, 24 hours.'],
+      ['Help', 'Tourist Police', '1155'],
+      ['Help', 'Medical emergency, ambulance', '1669'],
+      ['Help', 'Police', '191'],
+      ['Help', 'Airport information, 24 hours', '02 535 1192'],
+      ['Help', 'Tourist Assistance Center, 24 hours', '02 535 3431'],
+      ['Help', 'Samitivej Clinic', 'Terminal 2, Floor 3 (departures, public area).'],
+    ],
+  },
 };
 
 // The 7-day route: the day headings of /blog/japan-7-day-itinerary-budget, as that article words them.
@@ -404,4 +465,16 @@ export const ROUTE = [
   'Day 5: Kyoto — Arashiyama, Kinkaku-ji & Nishiki Market',
   'Day 6: Day Trip to Nara — Deer, Temples & Mochi',
   'Day 7: Osaka — Street Food Capital & Departure',
+];
+
+
+// The Thailand 7-day route (16 Dec 2026, B310): the day headings of /blog/thailand-7-day-itinerary-mid-range, as it words them.
+export const ROUTE_TH = [
+  'Day 1: Bangkok — Temples & Street Food',
+  'Day 2: Bangkok — Markets, Culture & Nightlife',
+  'Day 3: Chiang Mai — Old City Temples & Night Bazaar',
+  'Day 4: Chiang Mai — Doi Suthep & Elephant Sanctuary',
+  'Day 5: Krabi — Arrival & Railay Beach',
+  'Day 6: 4 Islands Tour & Phi Phi',
+  'Day 7: Tiger Cave Temple & Departure',
 ];

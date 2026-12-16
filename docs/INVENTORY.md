@@ -295,6 +295,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
 | `th_pocket.py` | th_pocket: the shared shell of the Thailand Pocket Guides (16 Dec 2026, B308): the header with Chang the elephant, the |
+| `thai_tips_emails.py` | The "Thailand · trip tips" sequence in MailerLite (16 Dec 2026, B310): three emails to readers who ticked "Yes please, |
 | `thailand_hero.py` | thailand_hero: the "Welcome to Thailand" hero of /thailand (w205), 16 Dec 2026, B304. |
 | `thailand_page.py` | thailand_page: the shared frame of the Thailand pages (/thailand from w205, /thailand-budget from w206), 16 Dec 2026. |
 | `thailand_prices.py` | thailand_prices: the prices behind the Thailand trip cost calculator (/thailand-budget, w206) and its banner on |

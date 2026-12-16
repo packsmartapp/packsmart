@@ -18,7 +18,7 @@ import { knownOffer, SW_REWARD } from './_offers.js';
 import PACKY_PNG from './_packy_png.js';
 import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
-import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE } from './_guide_mail.js';
+import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE, ROUTE_TH as GM_ROUTE_TH } from './_guide_mail.js';
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
 import { ROWS as SK_ROWS, MEANS as SK_MEANS, PLAN as SK_PLAN, FORECAST as SK_FORECAST, CHECKED as SK_CHECKED, onDates as skDates } from './_sakura_mail.js';
@@ -34,7 +34,7 @@ const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a
 // 3 Dec 2026: 10 emails an hour per IP (5 stopped a reader who re-planned and re-sent); the trip-tips "Yes please" has
 // its own allowance, so it never fails because emails were sent just before it. The daily cap guards the mail account.
 const PER_IP = 10, TIPS_PER_IP = 10, WINDOW_MS = 60 * 60 * 1000, DAILY_CAP = 100;
-const COUNTRIES = { japan: 'Japan' };
+const COUNTRIES = { japan: 'Japan', thailand: 'Thailand' };   // Thailand only for its Pocket Guides' email and trip tips (B310)
 const hits = new Map();
 let day = '', dayCount = 0;
 
@@ -115,9 +115,9 @@ function continueLink(items, next, page, country, SITE) {
 }
 
 // One line in every email we send: a question about the trip goes to Packy (owner, 3 Dec 2026).
-function askLine(SITE, tag) {
+function askLine(SITE, tag, hub) {
   return '<p style="font-size:14px;color:#0f0f23;line-height:1.5;margin:18px 0 10px;">&#128172; Have a question about your travel? ' +
-    '<a href="' + SITE + '/japan?src=' + tag + '#ask" style="color:#0a8f78;font-weight:bold;">Ask Packy</a>, any time' +
+    '<a href="' + SITE + '/' + (hub || 'japan') + '?src=' + tag + '#ask" style="color:#0a8f78;font-weight:bold;">Ask Packy</a>, any time' +
     (REPLIES_ON() ? ', or just reply to this email.' : '.') + '</p>';   // B105: replies reach Packy once packy@ is set up
 }
 
@@ -135,8 +135,13 @@ export default async function handler(req, res) {
   const email = String(b.email || '').trim().toLowerCase();
   if (!/^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(email)) return res.status(400).json({ ok: false, error: 'Please check your email address.' });
   if (b.kind === 'plan') return b.update === true ? planTips(req, res, b, email) : sendPlan(req, res, b, email, origin);   // any destination, so before the Packy country check
-  const country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
+  let country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
   if (!country) return res.status(400).json({ ok: false, error: 'Not available.' });
+  // a Pocket Guide's email and its trip tips belong to the guide's own country (B310: the Bangkok guides are Thailand's);
+  // everything else here is Japan's only for now
+  const gfrom = /^guide-([a-z-]+)$/.exec(String(b.from || '')), gkey = b.kind === 'guide' ? String(b.guide || '') : gfrom ? gfrom[1] : '';
+  if (gkey && Object.prototype.hasOwnProperty.call(GM_GUIDES, gkey)) country = GM_GUIDES[gkey].country || 'japan';
+  else if (country !== 'japan') return res.status(400).json({ ok: false, error: 'Not available.' });
   // step 2 in the chat: the traveller said "yes" to trip tips (and maybe picked a trip month) after the chat was sent.
   // Only hello@ gets a note; nothing is sent to the traveller.
   if (b.update === true) {
@@ -844,7 +849,8 @@ async function sendGuide(req, res, b, email, origin) {
   if (limited('guide-ip:' + ip, CK_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
   const SITE = PREVIEW.test(origin) ? origin : LIVE;
-  const open = SITE + '/' + key + '-pocket?src=pg_email', route = SITE + '/blog/japan-7-day-itinerary-budget?src=pg_email';
+  const th = g.country === 'thailand', RT = th ? GM_ROUTE_TH : GM_ROUTE, land = th ? 'Thailand' : 'Japan';
+  const open = SITE + '/' + key + '-pocket?src=pg_email', route = SITE + (th ? '/blog/thailand-7-day-itinerary-mid-range' : '/blog/japan-7-day-itinerary-budget') + '?src=pg_email';
   const head = 'Your ' + g.title;
   const rows = GM_SECTIONS.map(sec => {
     const fs = g.facts.filter(f => f[0] === sec); if (!fs.length) return '';
@@ -861,17 +867,17 @@ async function sendGuide(req, res, b, email, origin) {
     '<p style="color:#3b4256;font-size:14px;line-height:1.5;margin:8px 0 22px;"><b>Keep it on your phone:</b> add it to your Home Screen first (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for &ldquo;Ready offline &#10003;&rdquo;. Then it works with no signal.</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + rows + '</table>' +
     '<p style="font-size:13px;color:#5a6378;margin:8px 4px 0;">Times change: check the operator before you travel. The guide has the floors, the maps and the rest.</p>' +
-    '<h2 style="font-size:17px;color:#0f0f23;margin:26px 0 8px;">Our 7-day Japan route' + (g.far ? ' (Tokyo, Kyoto, Osaka)' : '') + '</h2>' +
+    '<h2 style="font-size:17px;color:#0f0f23;margin:26px 0 8px;">Our 7-day ' + land + ' route' + (g.far ? ' (Tokyo, Kyoto, Osaka)' : '') + '</h2>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' +
-    GM_ROUTE.map((d, i) => '<tr><td style="padding:9px 14px;' + (i ? 'border-top:1px solid #e3e8ec;' : '') + 'font-size:14px;color:#0f0f23;">' + esc(d) + '</td></tr>').join('') + '</table>' +
+    RT.map((d, i) => '<tr><td style="padding:9px 14px;' + (i ? 'border-top:1px solid #e3e8ec;' : '') + 'font-size:14px;color:#0f0f23;">' + esc(d) + '</td></tr>').join('') + '</table>' +
     '<p style="margin:10px 4px 0;"><a href="' + esc(route) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">The full 7-day route, day by day &rarr;</a></p>' +
-    askLine(SITE, 'pg_email') +
+    askLine(SITE, 'pg_email', th ? 'thailand' : 'japan') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">You received this because you asked for the ' + esc(g.title) + ' on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = head + '\n' + g.name + '\'s key facts, from the guide (checked ' + g.checked + ').\n\nOpen the guide: ' + open +
     '\nKeep it on your phone: add it to your Home Screen first (on iPhone: Share, then Add to Home Screen), open it once from the new icon while you have signal, and wait for "Ready offline". Then it works with no signal.\n\n' +
     GM_SECTIONS.map(sec => { const fs = g.facts.filter(f => f[0] === sec); return fs.length ? sec.toUpperCase() + '\n' + fs.map(f => '- ' + (f[1] ? f[1] + gmSep(f[2]) : '') + f[2]).join('\n') + '\n' : ''; }).filter(Boolean).join('\n') +
-    '\nTimes change: check the operator before you travel.\n\nOUR 7-DAY JAPAN ROUTE' + (g.far ? ' (TOKYO, KYOTO, OSAKA)' : '') + '\n' + GM_ROUTE.join('\n') + '\nThe full route: ' + route;
+    '\nTimes change: check the operator before you travel.\n\nOUR 7-DAY ' + land.toUpperCase() + ' ROUTE' + (g.far ? ' (TOKYO, KYOTO, OSAKA)' : '') + '\n' + RT.join('\n') + '\nThe full route: ' + route;
   let step = 'connect';
   try {
     step = 'traveller';
@@ -879,7 +885,7 @@ async function sendGuide(req, res, b, email, origin) {
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
-      subject: '[Packy signup] guide only | Japan | from the ' + g.title,
+      subject: '[Packy signup] guide only | ' + land + ' | from the ' + g.title,
       text: 'Email: ' + email + '\nTrip tips (marketing consent): no (a separate "Yes please" follows if they ticked it)\nFrom: the ' + g.title + ' ("Email me this guide")' +
         '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
     }).catch(e => console.log(JSON.stringify({ ev: 'email_guide_copy', ok: false, code: e && e.code })));
@@ -926,7 +932,7 @@ function iconRow1(title, list, SITE) {
 
 // ---- MailerLite: the trip-tips list (26 Nov 2026). Group ids are not secret; the key is MAILERLITE_API_KEY (a Vercel Secret).
 const ML = 'https://connect.mailerlite.com/api';
-const ML_GROUPS = { japan: '205198435303818809' };   // "Japan · trip tips": joining it starts that country's sequence
+const ML_GROUPS = { japan: '205198435303818809', thailand: '206992204284036791' };   // "Japan · trip tips", "Thailand · trip tips" (B310): joining one starts that country's sequence
 // Packy's questions become a few topic tags here; the questions themselves are never stored or sent anywhere.
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],

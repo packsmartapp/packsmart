@@ -78,7 +78,7 @@ def next_card(key):
             '<a class="nx" href="/thailand?src=pk_%s"><b>Thailand hub</b><span>Visa check, trip costs and Ask Packy</span></a>'
             '<a class="nx" href="/thailand-budget?src=pk_%s"><b>Trip cost calculator</b><span>Temples, parks, boats and trains at official prices</span></a>'
             '<a class="nx" href="/blog/thailand-7-day-itinerary-mid-range?src=pk_%s"><b>Thailand in 7 days</b><span>Bangkok, Chiang Mai and the islands</span></a>'
-            '</section>') % (ic("map"), key, key, key)
+            '</section>\n<!-- ps-pg-email-slot -->') % (ic("map"), key, key, key)   # w143 puts "Email me this guide" here (B310)
 
 
 def xguide(key, to, label):
