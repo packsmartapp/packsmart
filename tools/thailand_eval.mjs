@@ -8,6 +8,19 @@ const V = process.argv.includes('-v');
 // [question, regex a right note's title or text matches]
 const CASES = [
   ['Do I need a visa for Thailand?', /visa exemption/i],
+  // 16 Dec 2026 (B318): questions a reader of /thailand-visa asks
+  ['Who can get visa on arrival in Thailand?', /visa on arrival/i],
+  ['How do I apply for a Thai e-visa?', /e-visa/i],
+  ['Do I need TDAC if I come by land from Malaysia?', /tdac/i],
+  ['How many times can I enter Thailand by land visa free?', /by land/i],
+  ['Do I need an onward ticket to enter Thailand?', /onward/i],
+  ['Do I need a hotel booking for Thai immigration?', /onward|accommodation/i],
+  ['How long must my passport be valid for Thailand?', /passport be valid/i],
+  ['How much cash can I bring into Thailand?', /cash can I bring/i],
+  ['Can I bring my vape to Thailand?', /e-cigarette/i],
+  ['Is there a tourist entry fee for Thailand in 2027?', /2027/i],
+  ['What is the overstay fine in Thailand?', /overstay/i],
+  ['Are there fake TDAC websites?', /tdac/i],
   // 16 Dec 2026: the Ask box chips on /thailand
   ['Is it rainy on Koh Samui in December?', /best time to visit/i],
   // 16 Dec 2026: the Suvarnabhumi Pocket Guide (suvarnabhumi-sources.md)
@@ -90,6 +103,24 @@ const CASES = [
   ['Is it rainy season on Koh Samui in December?', /monsoon|season|gulf/i],
 ];
 let fail = 0;
+// 16 Dec 2026 (B318): a visa question that names a passport gets the verdict note from api/_visa_th.js first;
+// residence and destination words never count as the passport, and food or sights questions get no verdict
+const { visaNote } = await import(process.cwd() + '/api/_ask_thailand.js');
+const VCASES = [
+  ['Can Chinese tourists visit Thailand without a visa?', 'China'], ['Korean passport how many days Thailand', 'Republic of Korea'],
+  ['I have a US passport, how long can I stay in Thailand?', 'United States'], ['Do UK citizens need a visa for Thailand?', 'United Kingdom'],
+  ['I am Indian, living in Dubai, do I need a visa for Thailand?', 'India'], ['Do Serbians need a visa?', 'Serbia'],
+  ['Filipinos how many days in Thailand', 'Philippines'], ['Pakistani passport Thailand visa', 'Pakistan'],
+  ['Can Americans get an extension?', 'United States'], ['Do I need a visa for Thailand as a Brit?', 'United Kingdom'],
+  ['I am going to Vietnam after Thailand, I have an Indian passport, how long can I stay?', 'India'],
+  ['Where can I eat Indian food in Bangkok?', null], ['How long can I stay in Laos?', null], ['Is the TDAC free?', null],
+];
+for (const [q, want] of VCASES) {
+  const v = visaNote(q, '');
+  const got = v ? v.t.match(/Visa check: (.*?) passport/)[1] : null;
+  if (got !== want) { fail++; console.log(`MISS visa verdict for "${q}": got ${got}, want ${want}`); }
+}
+if (!/\/thailand-visa/.test((visaNote('Do Serbians need a visa?', '') || {}).x)) { fail++; console.log('MISS the verdict note must link /thailand-visa'); }
 for (const [q, re] of CASES) {
   const top = search(q, N, '');
   const ok = top.some(p => re.test(p.t + ' ' + p.x));
@@ -99,5 +130,5 @@ for (const [q, re] of CASES) {
     top.forEach(p => console.log('       ' + p.t.slice(0, 110)));
   }
 }
-console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}.`);
+console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}; ${VCASES.length} visa verdict checks.`);
 process.exit(fail ? 1 : 0);

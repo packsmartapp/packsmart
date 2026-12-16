@@ -4,13 +4,16 @@
 // so, never guess, no links but the official ones in the notes and our own pages. Japan's visa check, offers and trip
 // intake stay in api/ask.js and never run for Thailand.
 import THAI_KB from './_thailand_kb.js';
+import { verdictTh, PASSPORTS, evisaLine, COMMON, CHECKED } from './_visa_th.js';
 
 export const KB = THAI_KB;
 
 // our own Thailand pages; the first whose words appear in the question is the guide shown under the answer
 export const GUIDES = [
+  // 16 Dec 2026 (B318): visa and entry questions point to the visa page (B316)
+  ['Do I need a visa for Thailand?', '/thailand-visa', 'visa visas passport passports citizen citizens tdac evisa e-visa overstay overstayed exemption exempt immigration extend extension'],
   ['Thailand 7-day itinerary', '/blog/thailand-7-day-itinerary-mid-range', 'itinerary route plan days week chiang mai phuket krabi islands'],
-  ['Thailand travel guide', '/blog/thailand-travel-packing-guide', 'visa pack packing weather season money cash temple dress etiquette tdac arrival card'],
+  ['Thailand travel guide', '/blog/thailand-travel-packing-guide', 'pack packing weather season money cash temple dress etiquette'],
 ];
 const HUB = ['Thailand travel hub', '/thailand'];
 
@@ -49,6 +52,51 @@ export function search(q, n, chat) {
     return [s, i];
   }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
   return scored.slice(0, n).map(x => KB[x[1]]);
+}
+
+// 16 Dec 2026 (B318): a visa or stay question that names a passport gets the verdict from api/_visa_th.js (the MFA
+// lists) as the first note, like Japan's visa check (D66), so "Can Chinese tourists visit without a visa?" never depends
+// on search finding the one line that names China. Residence ("living in Dubai") is not read as the passport.
+const DEMONYM = {
+  american: 'usa', us: 'usa', 'u.s': 'usa', america: 'usa', british: 'uk', england: 'uk', english: 'uk', scottish: 'uk', welsh: 'uk', britain: 'uk',
+  indian: 'india', chinese: 'china', korean: 'korea', 'south korea': 'korea', 'south korean': 'korea', filipino: 'philippines', philippine: 'philippines', brit: 'uk', filipina: 'philippines',
+  pinoy: 'philippines', indonesian: 'indonesia', malaysian: 'malaysia', singaporean: 'singapore', australian: 'australia', aussie: 'australia',
+  canadian: 'canada', german: 'germany', french: 'france', italian: 'italy', spanish: 'spain', dutch: 'netherlands', japanese: 'japan',
+  vietnamese: 'vietnam', russian: 'russia', pakistani: 'pakistan', bangladeshi: 'bangladesh', 'sri lankan': 'srilanka', nepali: 'nepal',
+  nepalese: 'nepal', emirati: 'uae', saudi: 'saudi', 'new zealander': 'newzealand', kiwi: 'newzealand', irish: 'ireland', mexican: 'mexico',
+  brazilian: 'brazil', turkish: 'turkiye', turkey: 'turkiye', taiwanese: 'taiwan', cambodian: 'cambodia', burmese: 'myanmar', lao: 'laos',
+  laotian: 'laos', nigerian: 'nigeria', kenyan: 'kenya', egyptian: 'egypt', 'south african': 'southafrica', swiss: 'switzerland',
+  swedish: 'sweden', norwegian: 'norway', danish: 'denmark', finnish: 'finland', polish: 'poland', portuguese: 'portugal', greek: 'greece',
+  belgian: 'belgium', austrian: 'austria', israeli: 'israel', serbian: 'serbia', ukrainian: 'ukraine', kazakh: 'kazakhstan',
+  mongolian: 'mongolia', macau: 'macao', peruvian: 'peru', chilean: 'chile', argentine: 'argentina', argentinian: 'argentina',
+  colombian: 'colombia', maldivian: 'maldives', mauritian: 'mauritius', omani: 'oman', qatari: 'qatar', kuwaiti: 'kuwait',
+  bahraini: 'bahrain', jordanian: 'jordan', iranian: 'iran', iraqi: 'iraq', ghanaian: 'ghana', ethiopian: 'ethiopia', moroccan: 'morocco',
+  uzbek: 'uzbekistan', 'hong konger': 'hongkong', czech: 'czechia', hungarian: 'hungary', romanian: 'romania', bulgarian: 'bulgaria',
+  croatian: 'croatia', slovak: 'slovakia', slovenian: 'slovenia', estonian: 'estonia', latvian: 'latvia', lithuanian: 'lithuania',
+};
+const NAT_WORDS = Object.entries(DEMONYM).concat(PASSPORTS.map(([k, n]) => [n.toLowerCase(), k]), [['korea', 'korea'], ['uae', 'uae'], ['usa', 'usa'], ['uk', 'uk']])
+  .sort((a, b) => b[0].length - a[0].length);
+const VISA_Q = /\b(visas?|passports?|citizens?|nationals?|nationality|holders?|stay|days|enter|entry|exempt(ion)?|without a visa|visa[- ]free|immigration|e-?visa|extend|extension|overstay|how long)\b/i;
+export function passportIn(text) {
+  let t = ' ' + String(text || '').toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z.\- ]+/g, ' ') + ' ';
+  t = t.replace(/\b(?:live|lives|living|reside|resides|residing|resident|based|work|works|working|stay|staying|travel|travelling|traveling|going|visit|visiting|fly|flying)\s+(?:in|of|to)\s+(?:the\s+)?[a-z.\-]+(?:\s[a-z]+)?/g, ' ');
+  let best = null;
+  for (const [w, k] of NAT_WORDS) {
+    const i = t.search(new RegExp('[ ]' + w.replace(/[.\-]/g, '\\$&') + 's?[ .]'));
+    if (i >= 0 && (!best || i < best[0])) best = [i, k];
+  }
+  return best ? best[1] : null;
+}
+export function visaNote(q, chat) {
+  if (!VISA_Q.test(q)) return null;
+  const nat = passportIn(q) || passportIn(chat);
+  const v = nat && verdictTh(nat);
+  if (!v) return null;
+  const name = PASSPORTS.find(p => p[0] === nat)[1];
+  const lines = [v.title + '.'].concat(v.lines, v.kind === 'exempt' ? [] : [evisaLine('')], COMMON,
+    ['Rules change: check the Royal Thai Embassy or the official e-visa site, thaievisa.go.th, before you travel.',
+     'Every rule by passport, and a visa check readers can email to themselves: [Do I need a visa for Thailand?](/thailand-visa?src=packy)']);
+  return { t: `thailand entry > Visa check: ${name} passport (Ministry of Foreign Affairs of Thailand summary effective 15 September 2026, read ${CHECKED})`, x: lines.map(l => '- ' + l).join('\n') };
 }
 
 export function guideFor(q) {
@@ -96,6 +144,8 @@ export async function answerThailand({ q, qEn, lang, prev, ctx, apiKey, log }) {
   const chatText = [prev].concat((ctx || []).map(x => x.q)).join(' ');
   const qs = qEn || q;   // the English translation (api/ask.js) for the search, when the question was in another language
   const notes = search(qs, 7, chatText);
+  const vn = visaNote(qs, chatText);
+  if (vn) notes.unshift(vn);
   const g = guideFor(qs + ' ' + prev);
   const guide = { title: g[0], url: g[1] };
   const chat = (ctx || []).length ? 'EARLIER IN THIS CHAT (context only, not a source of facts):\n' + ctx.map(x => 'Traveller: ' + x.q + (x.a ? '\nPacky: ' + x.a : '')).join('\n') + '\n\n'
@@ -118,7 +168,7 @@ export async function answerThailand({ q, qEn, lang, prev, ctx, apiKey, log }) {
     let text = answer, next = [];
     const m = text.match(/\n?\s*NEXT:\s*(.*)\s*$/i);
     if (m) { text = text.slice(0, m.index).trim(); next = m[1].split('|').map(x => x.trim().replace(/^[-*\d.\s]+/, '')).filter(x => x.length > 4 && x.length < 90).slice(0, 3); }
-    console.log(JSON.stringify({ ...log, pieces: notes.length, guide: guide.title, answered: 'yes' }));
+    console.log(JSON.stringify({ ...log, pieces: notes.length, visa: vn ? 'verdict' : undefined, guide: guide.title, answered: 'yes' }));
     return { ok: true, answer: tidy(text), next, offer: null, fact: null, guide };
   } catch (e) {
     console.log(JSON.stringify({ ...log, answered: 'fallback', why: String(e && e.message).slice(0, 80) }));
