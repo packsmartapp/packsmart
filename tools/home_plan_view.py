@@ -114,7 +114,8 @@ def dest_list(countries, jp_places):
         name = c["name"]
         kw = [name.lower()] + [x.strip().lower() for x in re.split(r"[·,]", c["places"]) if len(x.strip()) > 2]
         kw += ALIASES.get(name, [])
-        out.append([kw, c["scene"], name + " guide", c["pages"][0][0]])
+        # a country with a hub (Thailand) links its hub, which has the visa check and trip costs (16 Dec 2026, B328)
+        out.append([kw, c["scene"], c["hub"][1], c["hub"][0]] if c.get("hub") else [kw, c["scene"], name + " guide", c["pages"][0][0]])
     return out
 
 
