@@ -61,6 +61,7 @@ for ph in ("<!--VISA-->", "<!--HERO-->", "<!--TOURS-->", "<!--BUDGET-->"):
 body = body.replace("<!--VISA-->", thailand_visa_block.block(tile_icons.DRAW), 1)
 body = body.replace("<!--BUDGET-->", budget_banner_th.html("hub_thailand"), 1)
 body = tp.backdrop_html() + body
+body = body + budget_banner_th.FLOAT  # the floating Trip planner ticket (B306)
 body = body.replace("{{FACE}}", thailand_hero.packy_face(), 1)
 # the Ask box moves up into the hero, on the pattern, like the /japan hub's (owner, 16 Dec 2026)
 i_ask = body.find('<section class="th-ask"'); j_ask = body.find("</section>", i_ask) + len("</section>")

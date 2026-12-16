@@ -695,6 +695,29 @@ try{var q=new URLSearchParams(location.search),qn=q.get('nat'),qr=q.get('res');
 <p class="th-how">Every fact on this page comes from an official Thai body, an embassy or a government travel advice page, named on each card with the date we read it. Where those pages disagree or say nothing, we leave the fact out. <a href="/how-we-check">How we check facts</a>.</p>
 </div>
 </main>
+<style>
+.th-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99;display:flex;align-items:stretch;
+ width:160px;height:54px;box-sizing:border-box;text-decoration:none;color:#3a0f14;font:800 14px/1.1 "DM Sans",sans-serif;
+ filter:drop-shadow(0 4px 10px rgba(110,24,32,.18));opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.th-bf.on{opacity:1;transform:none;pointer-events:auto}
+.th-bf .m{flex:1;display:flex;align-items:center;gap:7px;min-width:0;background:#fff;border:2px solid #6e1820;border-right:0;border-radius:16px 0 0 16px;padding:0 6px 0 5px}
+.th-bf .m i{font-style:normal;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#fbe3dc;padding:6px;box-sizing:border-box}
+.th-bf .m i svg{width:100%;height:100%}
+.th-bf .s{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;background:linear-gradient(160deg,#f6d57a 0%,#fbe3dc 60%,#d9efe8 100%);
+ border:2px solid #6e1820;border-left:2px dashed #6e1820;border-radius:0 16px 16px 0;font-size:17px}
+.th-bf:hover .s{background:#a3242c;color:#fff}.th-bf:focus-visible{outline:3px solid #d4a017;outline-offset:3px;border-radius:16px}
+@media (max-width:600px){.th-bf{left:12px}}
+@media print{.th-bf{display:none!important}}
+@media (prefers-reduced-motion:reduce){.th-bf{transition:none}}
+</style>
+<a class="th-bf" id="thBf" href="/thailand-budget?src=float_budget" aria-label="My Thailand trip planner: work out what your trip costs"><span class="m"><i aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><path d="M16 6h32v52l-6-4-5 4-5-4-5 4-5-4-6 4z" fill="#fff" stroke="#6e1820" stroke-width="3" stroke-linejoin="round"/><path d="M22 18h20M22 26h20M22 34h12" fill="none" stroke="#6e1820" stroke-width="3" stroke-linecap="round"/><text x="32" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#a3242c">&#3647;</text></svg></i><span>Trip planner</span></span><span class="s" aria-hidden="true">&rarr;</span></a>
+<script>(function(){var b=document.getElementById('thBf');if(!b)return;var vis={};
+function hide(){for(var k in vis)if(vis[k])return true;return false}
+function upd(){b.classList.toggle('on',scrollY>150&&!hide());
+ var k=document.querySelector('.pk-fab');if(k&&!k.hidden){var r=k.getBoundingClientRect();if(r.width){b.style.width=Math.max(150,Math.round(r.width))+'px';b.style.height=Math.round(r.height)+'px';}}}
+['.th-bud','#thCta'].forEach(function(q){var t=document.querySelector(q);if(t&&'IntersectionObserver' in window)new IntersectionObserver(function(e){vis[q]=e[0].isIntersecting;upd()}).observe(t)});
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
+b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname})}catch(e){}});})();</script>
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-brand-col">
