@@ -279,6 +279,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w205_thailand_hub.py` | w205: build public/thailand.html, the Thailand travel hub (16 Dec 2026, B304). |
 | `w206_thailand_budget.py` | w206: build public/thailand-budget.html, the Thailand trip cost calculator (16 Dec 2026, B304). |
 | `w207_bkk_pocket.py` | w207: the Suvarnabhumi Airport (BKK) Pocket Guide, /bkk-pocket (16 Dec 2026, B307, owner: "Next big thing is the Pocket |
+| `w208_dmk_pocket.py` | w208: the Don Mueang Airport (DMK) Pocket Guide, /dmk-pocket (16 Dec 2026, B308, owner: "Let's do", after the |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_th.py` | budget_banner_th: the "What will your Thailand trip cost?" banner for /thailand (w205), linking the trip cost |
@@ -292,6 +293,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
+| `th_pocket.py` | th_pocket: the shared shell of the Thailand Pocket Guides (16 Dec 2026, B308): the header with Chang the elephant, the |
 | `thailand_hero.py` | thailand_hero: the "Welcome to Thailand" hero of /thailand (w205), 16 Dec 2026, B304. |
 | `thailand_page.py` | thailand_page: the shared frame of the Thailand pages (/thailand from w205, /thailand-budget from w206), 16 Dec 2026. |
 | `thailand_prices.py` | thailand_prices: the prices behind the Thailand trip cost calculator (/thailand-budget, w206) and its banner on |
@@ -333,14 +335,14 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 **Top-level pages (26):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `thailand-budget.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`
 
-**Pocket Guides (18):** `bkk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
+**Pocket Guides (19):** `bkk-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Blog and guides (`public/blog/`, 118 pages).** Japan-related (20): `cost-of-living-japan.html`, `do-i-need-a-visa-for-japan.html`, `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-cherry-blossoms-2027.html`, `japan-etiquette.html`, `japan-itinerary-10-14-days.html`, `japan-onsen-guide.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-to-fukuoka.html`, `osaka-to-hiroshima.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 337 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 341 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `29fb25435f5d3e8a6f16020a2cf06fd0.txt`, `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-tour.js`, `llms.txt`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

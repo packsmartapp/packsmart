@@ -1,0 +1,31 @@
+{
+  "name": "Don Mueang Airport Pocket Guide",
+  "short_name": "Don Mueang",
+  "description": "Don Mueang Airport (DMK) offline: the terminals, the way into Bangkok, cash, SIM cards, help and connections.",
+  "start_url": "/dmk-pocket",
+  "scope": "/dmk-pocket",
+  "display": "standalone",
+  "background_color": "#6e1820",
+  "theme_color": "#6e1820",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/dmk-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/dmk-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/dmk-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
