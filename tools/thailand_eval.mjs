@@ -2,7 +2,7 @@
 // it says. Loads search() from api/_ask_thailand.js and checks a matching note is in the top N handed to the model.
 // No network, no AI call. Run from the repo root:  node tools/thailand_eval.mjs   (-v lists the top notes)
 // Add a question whenever a reader's Thailand question gets a weak answer, so the fix stays fixed.
-const { search } = await import(process.cwd() + '/api/_ask_thailand.js');
+const { search, offerTh } = await import(process.cwd() + '/api/_ask_thailand.js');
 const N = 5;
 const V = process.argv.includes('-v');
 // [question, regex a right note's title or text matches]
@@ -130,5 +130,17 @@ for (const [q, re] of CASES) {
     top.forEach(p => console.log('       ' + p.t.slice(0, 110)));
   }
 }
-console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}; ${VCASES.length} visa verdict checks.`);
+// B325: the booking button each question gets (null: none)
+const OCASES = [
+  ['Do I need a SIM card in Bangkok?', 'esim'], ['Is there wifi on Thai trains?', 'esim'],
+  ['Where can I store luggage in Bangkok?', 'bags'], ['Do I need travel insurance for Thailand?', 'insurance'],
+  ['How much will a week in Thailand cost?', 'budget'], ['Are there package tours of Thailand?', 'multitour'],
+  ['Do I need a visa for Thailand?', null], ['Does Thailand need insurance for a visa?', null],
+  ['Best beaches in Phuket?', null], ['How much does a taxi cost from the airport?', null],
+];
+for (const [q, want] of OCASES) {
+  const o = offerTh(q, ''); const got = o ? o.id : null;
+  if (got !== want) { fail++; console.log(`MISS offer for "${q}": got ${got}, want ${want}`); }
+}
+console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}; ${VCASES.length} visa verdict checks; ${OCASES.length} offer checks.`);
 process.exit(fail ? 1 : 0);

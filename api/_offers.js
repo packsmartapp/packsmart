@@ -78,6 +78,20 @@ export const TOUR_PLACES = ['hakuba', 'niseko', 'otaru', 'noboribetsu', 'furano'
 // The emailed chat may show only buttons from this list (the email form is public, so it must not carry other links).
 const GYG = /^https:\/\/www\.getyourguide\.com\/s\/\?q=[a-z0-9%]+&partner_id=D7IXONS&cmp=ps-packy-[a-z]+$/;
 const VIATOR = /^https:\/\/www\.viator\.com\/searchResults\/all\?text=[a-z0-9%]+&rating=4\.5&pid=P00334585&mcid=42383&medium=link&campaign=packy-[a-z]+$/;   // the second tours partner (D63)
+// Packy for Thailand (16 Dec 2026, B325): its own buttons, picked by api/_ask_thailand.js from the question, never by
+// the AI; none on visa answers. Sub IDs packy-th-esim and packy-th-bags (made through the partner links API).
+export const TH_OFFERS = [
+  { id: 'multitour', rx: new RegExp(TOURQ.source + '|guided tours? of thailand|tours? of thailand'), label: 'Compare guided multi-day Thailand tours', url: 'https://www.tourradar.com/d/thailand?utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=packy-th-tours', partner: true },
+  { id: 'budget', rx: new RegExp(BUDGETQ.source + '|how much .{0,30}\\b(?:week|days?|nights?|trip|holiday|vacation)\\b.{0,30}\\bcost|cost (?:of|for) (?:a |our |my )?(?:trip|week|holiday|vacation)'), label: 'Thailand budget planner', url: '/thailand-budget?src=packy', partner: false },
+  { id: 'esim', rx: /\besim\b|\bsim\b|sim card|mobile data|internet|wi-?fi|phone data|roaming/, label: 'See eSIM data plans for Thailand', url: 'https://airalo.tpo.lu/6weIIFKK', partner: true },
+  { id: 'insurance', rx: /insurance|hospital|doctor|medical/, label: 'Get a SafetyWing travel medical insurance quote', url: 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---website---packy---dec-2026&utm_campaign=ari---website---packy---dec-2026&utm_source=26492686&utm_medium=Ambassador', partner: true },
+  { id: 'bags', rx: /luggage|\bbags?\b|suitcase|locker|left.?luggage/, label: 'Find luggage storage in Bangkok', url: 'https://radicalstorage.tpo.lu/vkLrN8lj', partner: true },
+];
+export function thOfferFor(q) {
+  const t = String(q || '').toLowerCase();
+  for (const x of TH_OFFERS) if (x.rx.test(t)) return { id: x.id, label: x.label, url: x.url, partner: x.partner };
+  return null;
+}
 export function knownOffer(o) {
   if (!o || typeof o.url !== 'string') return null;
   if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|dn|ds|ns|bp|pk|yt|sg|kr|jy|hn|hb|gp|lj|nc|mg)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
@@ -85,7 +99,7 @@ export function knownOffer(o) {
     const label = String(o.label || '');
     return /^Compare [a-z ]{3,60}$/i.test(label) ? { label, url: o.url, partner: true } : null;
   }
-  for (const x of OFFERS) {
+  for (const x of OFFERS.concat(TH_OFFERS)) {
     if (x.off) continue;
     if (x.url === o.url && x.label) return { label: x.label, url: x.url, partner: !!x.partner };
     for (const k in (x.by || {})) { const b = x.by[k]; if (b[1] === o.url) return { label: b[0], url: b[1], partner: b[2] }; }

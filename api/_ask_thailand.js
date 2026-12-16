@@ -4,6 +4,7 @@
 // so, never guess, no links but the official ones in the notes and our own pages. Japan's visa check, offers and trip
 // intake stay in api/ask.js and never run for Thailand.
 import THAI_KB from './_thailand_kb.js';
+import { thOfferFor } from './_offers.js';   // B325: Packy's Thailand buttons
 import { verdictTh, PASSPORTS, evisaLine, COMMON, CHECKED } from './_visa_th.js';
 
 export const KB = THAI_KB;
@@ -139,6 +140,12 @@ function noteFallback(notes) {
   return `Packy's writer is taking a short break, so here is the checked note that best matches your question, as it is:\n\n**${head}**\n${lines.map(l => /^[-*]/.test(l) ? l : '- ' + l).join('\n')}\n\nAsk again in a little while for a proper answer.`;
 }
 
+// B325: the booking button for a question, from api/_offers.js TH_OFFERS; never on a visa answer
+export function offerTh(q, chat) {
+  if (visaNote(q, chat || '') || /\b(visas?|passports?|immigration|tdac)\b/i.test(q)) return null;
+  return thOfferFor(q);
+}
+
 // returns the JSON body /api/ask sends back, in the same shape as Japan's answers
 export async function answerThailand({ q, qEn, lang, prev, ctx, apiKey, log }) {
   const chatText = [prev].concat((ctx || []).map(x => x.q)).join(' ');
@@ -148,10 +155,11 @@ export async function answerThailand({ q, qEn, lang, prev, ctx, apiKey, log }) {
   if (vn) notes.unshift(vn);
   const g = guideFor(qs + ' ' + prev);
   const guide = { title: g[0], url: g[1] };
+  const offer = offerTh(qs, chatText);
   const chat = (ctx || []).length ? 'EARLIER IN THIS CHAT (context only, not a source of facts):\n' + ctx.map(x => 'Traveller: ' + x.q + (x.a ? '\nPacky: ' + x.a : '')).join('\n') + '\n\n'
     : (prev ? 'PREVIOUS QUESTION: ' + prev + '\n\n' : '');
   const notesText = notes.length ? notes.map((p, i) => `NOTE ${i + 1} (${p.t})\n${p.x}`).join('\n\n---\n\n') : '(no notes match this question)';
-  if (!apiKey) { console.log(JSON.stringify({ ...log, answered: 'fallback', why: 'no key' })); return { ok: true, answer: noteFallback(notes), next: [], offer: null, fact: null, guide }; }
+  if (!apiKey) { console.log(JSON.stringify({ ...log, answered: 'fallback', why: 'no key' })); return { ok: true, answer: noteFallback(notes), next: [], offer, fact: null, guide }; }
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
     contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}${lang ? `\n(The traveller wrote in ${lang}. In English: ${qEn}. Answer in ${lang}.)` : ''}` }] }],
@@ -164,14 +172,14 @@ export async function answerThailand({ q, qEn, lang, prev, ctx, apiKey, log }) {
     const data = await r.json();
     const answer = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
       ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim() : '';
-    if (!r.ok || !answer) { console.log(JSON.stringify({ ...log, answered: 'fallback', why: r.status })); return { ok: true, answer: noteFallback(notes), next: [], offer: null, fact: null, guide }; }
+    if (!r.ok || !answer) { console.log(JSON.stringify({ ...log, answered: 'fallback', why: r.status })); return { ok: true, answer: noteFallback(notes), next: [], offer, fact: null, guide }; }
     let text = answer, next = [];
     const m = text.match(/\n?\s*NEXT:\s*(.*)\s*$/i);
     if (m) { text = text.slice(0, m.index).trim(); next = m[1].split('|').map(x => x.trim().replace(/^[-*\d.\s]+/, '')).filter(x => x.length > 4 && x.length < 90).slice(0, 3); }
-    console.log(JSON.stringify({ ...log, pieces: notes.length, visa: vn ? 'verdict' : undefined, guide: guide.title, answered: 'yes' }));
-    return { ok: true, answer: tidy(text), next, offer: null, fact: null, guide };
+    console.log(JSON.stringify({ ...log, pieces: notes.length, visa: vn ? 'verdict' : undefined, guide: guide.title, offer: offer ? offer.id : undefined, answered: 'yes' }));
+    return { ok: true, answer: tidy(text), next, offer, fact: null, guide };
   } catch (e) {
     console.log(JSON.stringify({ ...log, answered: 'fallback', why: String(e && e.message).slice(0, 80) }));
-    return { ok: true, answer: noteFallback(notes), next: [], offer: null, fact: null, guide };
+    return { ok: true, answer: noteFallback(notes), next: [], offer, fact: null, guide };
   }
 }
