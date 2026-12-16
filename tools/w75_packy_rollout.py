@@ -25,6 +25,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     # 16 Dec 2026 (B304, w205): the Thailand hub and its two articles, Packy scoped to Thailand (api/_ask_thailand.js)
     "thailand.html": ("thailand", "thailand", ""),
     "thailand-budget.html": ("thailand", "thailand", ""),
+    "thailand-visa.html": ("thailand", "thailand", ""),
     "blog/thailand-travel-packing-guide.html": ("thailand", "thailand", ' data-starters="guide"'),
     "blog/thailand-7-day-itinerary-mid-range.html": ("thailand", "thailand", ' data-starters="itinerary"'),
     "go.html": ("japan", "japan", ' data-hide-when=".btn.ask"'),   # 11 Dec 2026: the /go link menu for social profiles; its "Ask Packy" card opens the pop-up

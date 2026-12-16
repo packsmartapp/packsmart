@@ -103,7 +103,9 @@ CSS = """<style id="tvz-css">
 </style>"""
 
 
-def block(draw):
+def block(draw, ask='<a href="#ask" style="color:#a3242c;">Ask Packy</a>'):
+    """The check. ask: the Ask Packy link in its last line (the hub's own box by default; w211's visa page points
+    to the hub's)."""
     D = data()
     opts = "".join('<option value="%s">%s</option>' % (k, n) for k, n in D["pass"])
     tiles = "".join(
@@ -147,7 +149,7 @@ def block(draw):
    <h4>Next for your trip</h4>
    <p class="tvz-sep">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>
    <div class="tvz-grid">""" + tiles + """</div>
-   <p class="tvz-foot">Questions? <a href="#ask" style="color:#a3242c;">Ask Packy</a>, who answers from the same official notes.</p>
+   <p class="tvz-foot">Questions? """ + ask + """, who answers from the same official notes.</p>
   </div>
  </div>
 </div>
