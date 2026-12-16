@@ -313,7 +313,11 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
 .tb-rc-pp{margin:0 18px;font-size:.88rem;color:#4b5563}
 .tb-conv{margin:8px 18px 0;font-size:.95rem;font-weight:700;color:#6e1820;line-height:1.4}.tb-conv small{display:block;font-weight:400;font-size:.76rem;color:#6b7280;margin-top:2px}
 .tb-cur{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 18px 0;font-size:.85rem;color:#4b5563}
-.tb-cur select{font:inherit;font-size:.88rem;padding:6px 10px;border:1.5px solid #e4cfc0;border-radius:10px;background:#fff;color:#0f0f23;max-width:100%}
+.tb-cur-l{width:100%;margin:0}
+.tb-curs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;width:100%;max-width:340px;border:1.5px solid #e4cfc0;border-radius:999px;padding:3px;background:#fff;box-sizing:border-box}
+.tb-curs button{font:inherit;font-weight:700;font-size:.84rem;min-width:0;min-height:36px;border:0;background:none;border-radius:999px;padding:4px 0;cursor:pointer;color:#374151;white-space:nowrap}
+.tb-curs button[aria-checked=true]{background:#f6d57a;color:#0f0f23}
+.tb-curs button:focus-visible{outline:2px solid #a3242c;outline-offset:1px}
 .tb-rc-a{display:flex;gap:8px;padding:14px 18px 16px;flex-wrap:wrap}
 .tb-rc-a button{flex:1 1 auto;white-space:nowrap;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #6e1820;background:#fff;color:#6e1820}
 .tb-rc-a button.tb-pri{background:#a3242c;color:#fff;border-color:#a3242c}
@@ -427,8 +431,8 @@ body.ps-c-th footer.footer{position:relative;background:#faf8f4!important}}
 <div class="tb-rc-t"><span>Total</span><b id="tbTotal">&#3647;0</b></div>
 <p class="tb-rc-pp" id="tbPP"></p>
 <p class="tb-conv" id="tbConv" hidden></p>
-<div class="tb-cur"><label for="tbCur">Show my total in</label><select id="tbCur"><option value="thb">Thai baht (฿)</option><option value="usd">US dollars (US$)</option><option value="eur">Euros (€)</option><option value="gbp">British pounds (£)</option><option value="aud">Australian dollars (A$)</option><option value="inr">Indian rupees (₹)</option><option value="php">Philippine pesos (₱)</option></select></div>
-<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm">&#128233; Email me my budget</button><button type="button" id="tbCopy">Copy my total</button><button type="button" id="tbReset">Start again</button></div>
+<div class="tb-cur"><p class="tb-cur-l" id="tbCurL">Show my total in</p><div class="tb-curs" id="tbCur" role="radiogroup" aria-labelledby="tbCurL"><button type="button" role="radio" aria-checked="false" data-cu="thb" aria-label="Thai baht" title="Thai baht">฿</button><button type="button" role="radio" aria-checked="false" data-cu="usd" aria-label="US dollars" title="US dollars">US$</button><button type="button" role="radio" aria-checked="false" data-cu="eur" aria-label="Euros" title="Euros">€</button><button type="button" role="radio" aria-checked="false" data-cu="gbp" aria-label="British pounds" title="British pounds">£</button><button type="button" role="radio" aria-checked="false" data-cu="aud" aria-label="Australian dollars" title="Australian dollars">A$</button><button type="button" role="radio" aria-checked="false" data-cu="inr" aria-label="Indian rupees" title="Indian rupees">₹</button><button type="button" role="radio" aria-checked="false" data-cu="php" aria-label="Philippine pesos" title="Philippine pesos">₱</button></div></div>
+<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm">&#128233; Email me my budget</button><button type="button" id="tbShare">&#128228; Share with a friend</button><button type="button" id="tbReset">Start again</button></div>
 <div class="tb-em" id="tbEm" hidden><form id="tbEmF" novalidate><label for="tbEmA">Your email</label><div class="tb-em-r"><input id="tbEmA" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" class="tb-pri" id="tbEmB">Send</button></div><p class="tb-em-s">One email with your total and a link that opens it again. No sign-up. <a href="/privacy-policy#packy-email-words">Privacy</a></p><p class="tb-em-e" id="tbEmE" role="alert" hidden></p></form></div>
 <p class="tb-rc-f">Official prices as read on 16 December 2026, each with its source. Prices change: check at the gate or the pier. PackSmart sells nothing on this page.</p>
 </aside>
@@ -554,8 +558,12 @@ var SAVE=false;function saveUrl(){if(!SAVE)return;try{history.replaceState(null,
 (function(){var P,ok=function(v){return D.cur.some(function(c){return c[0]===v;});},v='';try{P=new URLSearchParams(location.search);v=P.get('cu')||'';
   if(!ok(v)){var src=P.get('src')||'';v=/_in($|[-_])/.test(src)?'inr':/_ph($|[-_])/.test(src)?'php':'';}}catch(e){}
   if(!ok(v)){try{v=localStorage.getItem('tbCur')||'';}catch(e){}}
-  CU=ok(v)?v:'thb';$('tbCur').value=CU;})();
-$('tbCur').addEventListener('change',function(){CU=this.value;try{localStorage.setItem('tbCur',CU);}catch(e){}ga('currency',{currency:CU});SAVE=true;calc();});
+  CU=ok(v)?v:'thb';curMark();})();
+function curMark(){[].forEach.call($('tbCur').querySelectorAll('[data-cu]'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-cu')===CU?'true':'false');b.tabIndex=b.getAttribute('data-cu')===CU?0:-1;});}
+function curSet(v){CU=v;curMark();try{localStorage.setItem('tbCur',CU);}catch(e){}ga('currency',{currency:CU});SAVE=true;calc();}
+$('tbCur').addEventListener('click',function(e){var b=e.target.closest('[data-cu]');if(b)curSet(b.getAttribute('data-cu'));});
+$('tbCur').addEventListener('keydown',function(e){var k=e.key,L=[].slice.call(this.querySelectorAll('[data-cu]')),i=L.map(function(b){return b.getAttribute('data-cu');}).indexOf(CU);
+  if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='ArrowDown'&&k!=='ArrowUp')return;e.preventDefault();i=(i+(k==='ArrowRight'||k==='ArrowDown'?1:L.length-1))%L.length;curSet(L[i].getAttribute('data-cu'));L[i].focus();});
 (function load(){var P;try{P=new URLSearchParams(location.search);}catch(e){return;}if(!P.has('ad'))return;
   function cl(o,v){var x=parseInt(v,10);if(isNaN(x))return;$(o).textContent=Math.max(+$(o).getAttribute('data-min'),Math.min(+$(o).getAttribute('data-max'),x));}
   Object.keys(KEYS).forEach(function(k){if(P.has(k))cl(KEYS[k],P.get(k));});
@@ -571,9 +579,11 @@ document.querySelectorAll('[data-step]').forEach(function(bt){bt.addEventListene
   var o=$(bt.getAttribute('data-step')),v=parseInt(o.textContent,10)+(+bt.getAttribute('data-d'));
   o.textContent=Math.max(+o.getAttribute('data-min'),Math.min(+o.getAttribute('data-max'),v));touch();});});
 document.querySelectorAll('#calc input,#calc select').forEach(function(el){el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',touch);});
-$('tbCopy').addEventListener('click',function(){var b=this;ga('copy');
-  function ok(){b.textContent='Copied \u2713';setTimeout(function(){b.textContent='Copy my total';},1800);}
-  try{navigator.clipboard.writeText(last).then(ok,function(){b.textContent='Select and copy the total';});}catch(e){b.textContent='Select and copy the total';}});
+// (B321) share the calculator itself, empty, so a friend works out their own trip; the phone's share sheet, else copy the link
+$('tbShare').addEventListener('click',function(){var b=this,u='https://www.packsmartapp.com/thailand-budget?src=share_th_budget',t='Thailand trip cost calculator: official fees and fares, worked out for your own trip.';
+  function lab(x){b.textContent=x;setTimeout(function(){b.innerHTML='&#128228; Share with a friend';},2200);}
+  if(navigator.share){ga('share',{via:'sheet'});navigator.share({title:'Thailand trip cost calculator',text:t,url:u}).catch(function(){});return;}
+  ga('share',{via:'copy'});try{navigator.clipboard.writeText(t+' '+u).then(function(){lab('Link copied \u2713');},function(){lab('packsmartapp.com/thailand-budget');});}catch(e){lab('packsmartapp.com/thailand-budget');}});
 $('tbReset').addEventListener('click',function(){var x=D.ex;ga('reset');
   $('tbAd').textContent=x.ad;$('tbKt').textContent=x.kt;$('tbKs').textContent=x.ks;AREAS.forEach(function(a){$('tbN_'+a).textContent=x.n[a];});
   ['tbHotel','tbFood','tbFly'].forEach(function(i){$(i).value='';});$('tbRooms').value=1;
