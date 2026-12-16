@@ -128,7 +128,7 @@ body{background:#fbf7f2}
   var shown='';try{shown=decodeURIComponent(path);}catch(e){shown=path;}shown=shown.slice(0,80);
   document.getElementById('lead').innerHTML='There is no page at <code>'+esc(shown)+'</code>. The link may be old or mistyped. Here is where it may be.';
   // pages left out of the sitemap on purpose (noindex or app-like), with their names; a new noindex page goes here
-  var EXTRA={'/go':'Japan trip tools','/pocket-guides':'Pocket Guides','/japan-budget':'Japan trip cost calculator','/japan-phrasebook':'Japanese with Fuku','/japan':'Japan travel hub','/travel-essentials':'Travel Essentials'};
+  var EXTRA={'/go':'Japan trip tools','/pocket-guides':'Pocket Guides','/japan-budget':'Japan trip cost calculator','/japan-phrasebook':'Japanese with Fuku','/japan':'Japan travel hub','/travel-essentials':'Travel Essentials','/bkk-pocket':'Suvarnabhumi Airport Bangkok Pocket Guide'};
   ['haneda:Haneda Airport','narita:Narita Airport','kix:Kansai Airport','new-chitose:New Chitose Airport','tokyo:Tokyo Station','shinjuku:Shinjuku Station','shibuya:Shibuya Station','ueno:Ueno Station','kyoto:Kyoto Station','osaka:Shin-Osaka and Umeda','sapporo:Sapporo Station','hiroshima:Hiroshima Station','hakata:Hakata Station','kanazawa:Kanazawa Station','takayama:Takayama Station','nagoya:Nagoya Station','miyajima:Miyajima'].forEach(function(p){var a=p.split(':');EXTRA['/'+a[0]+'-pocket']=a[1]+' Pocket Guide';});
   var STOP={html:1,htm:1,www:1,blog:1,the:1,and:1,to:1,a:1,of:1,in:1,for:1,amp:1,index:1,php:1,guide:1,guides:1};
   function words(s){return s.toLowerCase().replace(/\.html?$/,'').split(/[^a-z0-9]+/).filter(function(w){return w&&!STOP[w];});}

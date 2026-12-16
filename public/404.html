@@ -161,6 +161,11 @@
 </style>
 <style id="ps-kofi-css">.ps-kofi{max-width:760px;margin:0 auto 28px;padding:0 16px;text-align:center;font-size:.92rem;line-height:1.5;color:#6C757D}.ps-kofi a{color:#0a8f78;font-weight:700;text-decoration:underline;text-underline-offset:2px}</style>
 <style id="ps-social-css">.ps-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ps-social .ps-social-l{font-size:.8rem;font-weight:700;color:#666;margin-right:2px}.ps-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid #dfe6e3;background:#fff;color:#444;transition:color .15s,border-color .15s}.ps-social a:hover,.ps-social a:focus-visible{color:#00C9A7;border-color:#00C9A7}.ps-social.ps-social-c{justify-content:center}@media(max-width:600px){.footer-inner>.footer-brand-col{grid-column:1/-1}.footer-brand-col .ps-social .ps-social-l{flex-basis:100%}}</style>
+<!-- ps-meta-pixel:start --><script>(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(/^Europe\//.test(tz))return;if(!/^(www\.)?packsmartapp\.com$/.test(location.hostname))return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','364292864492493');fbq('track','PageView');
+var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!window.fbq)return;var pl=a.closest('[data-ps-placement]'),h='';try{h=new URL(a.href,location.href).hostname.replace(/^www\./,'');}catch(x){}fbq('trackCustom','PartnerClick',{content_name:String(pl?pl.getAttribute('data-ps-placement'):'link').slice(0,60),content_category:h.slice(0,60)});}catch(x){}},true);</script><!-- ps-meta-pixel:end -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style id="nf-css">
 /* the 404 page's own look, scoped under .nf so About's head, menu and footer styles stay as they are */
@@ -213,11 +218,6 @@ body{background:#fbf7f2}
 .nf .chips a{flex:1 1 auto;padding:10px 11px;font-size:.86rem}
 }
 </style>
-<!-- ps-meta-pixel:start --><script>(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}if(/^Europe\//.test(tz))return;if(!/^(www\.)?packsmartapp\.com$/.test(location.hostname))return;
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','364292864492493');fbq('track','PageView');
-var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();
-document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!window.fbq)return;var pl=a.closest('[data-ps-placement]'),h='';try{h=new URL(a.href,location.href).hostname.replace(/^www\./,'');}catch(x){}fbq('trackCustom','PartnerClick',{content_name:String(pl?pl.getAttribute('data-ps-placement'):'link').slice(0,60),content_category:h.slice(0,60)});}catch(x){}},true);</script><!-- ps-meta-pixel:end -->
 </head>
 <body>
 
@@ -359,7 +359,7 @@ window.addEventListener('scroll', () => {
   var shown='';try{shown=decodeURIComponent(path);}catch(e){shown=path;}shown=shown.slice(0,80);
   document.getElementById('lead').innerHTML='There is no page at <code>'+esc(shown)+'</code>. The link may be old or mistyped. Here is where it may be.';
   // pages left out of the sitemap on purpose (noindex or app-like), with their names; a new noindex page goes here
-  var EXTRA={'/go':'Japan trip tools','/pocket-guides':'Pocket Guides','/japan-budget':'Japan trip cost calculator','/japan-phrasebook':'Japanese with Fuku','/japan':'Japan travel hub','/travel-essentials':'Travel Essentials'};
+  var EXTRA={'/go':'Japan trip tools','/pocket-guides':'Pocket Guides','/japan-budget':'Japan trip cost calculator','/japan-phrasebook':'Japanese with Fuku','/japan':'Japan travel hub','/travel-essentials':'Travel Essentials','/bkk-pocket':'Suvarnabhumi Airport Bangkok Pocket Guide'};
   ['haneda:Haneda Airport','narita:Narita Airport','kix:Kansai Airport','new-chitose:New Chitose Airport','tokyo:Tokyo Station','shinjuku:Shinjuku Station','shibuya:Shibuya Station','ueno:Ueno Station','kyoto:Kyoto Station','osaka:Shin-Osaka and Umeda','sapporo:Sapporo Station','hiroshima:Hiroshima Station','hakata:Hakata Station','kanazawa:Kanazawa Station','takayama:Takayama Station','nagoya:Nagoya Station','miyajima:Miyajima'].forEach(function(p){var a=p.split(':');EXTRA['/'+a[0]+'-pocket']=a[1]+' Pocket Guide';});
   var STOP={html:1,htm:1,www:1,blog:1,the:1,and:1,to:1,a:1,of:1,in:1,for:1,amp:1,index:1,php:1,guide:1,guides:1};
   function words(s){return s.toLowerCase().replace(/\.html?$/,'').split(/[^a-z0-9]+/).filter(function(w){return w&&!STOP[w];});}
