@@ -49,8 +49,16 @@ export function chatTopic(items) {
   return '';
 }
 export function askContext(c, names) {
-  const out = { topic: '', prev: '', about: 'your email from PackSmart' };
+  const out = { topic: '', prev: '', about: 'your email from PackSmart', country: 'japan' };
   if (!c) return out;
+  // (B311) a Thailand chat or a Bangkok airport guide's email: Thailand's Packy answers the reply
+  if (c.c === 'thailand' || (c.k === 'guide' && /^(bkk|dmk)$/.test(c.g || ''))) {
+    out.country = 'thailand';
+    if (c.k === 'guide') { out.prev = 'About the ' + ((names && names[c.g]) || c.g) + ' Pocket Guide.'; out.about = 'the ' + ((names && names[c.g]) || c.g) + ' Pocket Guide'; }
+    else if (c.t === 'visa') { out.prev = 'Do I need a visa for Thailand?'; out.about = 'your Packy chat about a Thailand visa'; }
+    else out.about = 'your Packy chat about Thailand';
+    return out;
+  }
   const nm = (k) => (names && names[k]) || k;
   if (c.k === 'visa' && c.n) {
     out.prev = 'Do I need a visa for Japan? I have a ' + nm(c.n) + ' passport' + (c.r && c.r !== 'other' ? ' and I live in ' + nm(c.r) : '') + '.';

@@ -98,20 +98,21 @@ export function srcSplit(a) { const m = String(a).match(/\n?[ \t]*\**Sources?:\*
 // The Pocket Guides Packy may point to (the same list as packy.js), and the guide links it may carry: site paths only.
 const POCKETS = { sapporo: 'Sapporo Station', 'new-chitose': 'New Chitose Airport', ueno: 'Ueno Station', shinjuku: 'Shinjuku Station',
   tokyo: 'Tokyo Station', kyoto: 'Kyoto Station', osaka: 'Shin-Osaka and Umeda', narita: 'Narita Airport', haneda: 'Haneda Airport', kix: 'Kansai Airport' };
-function guideOk(g) {
-  if (!g || typeof g.url !== 'string' || !/^\/blog\/[a-z0-9-]+(#[a-z0-9-]+)?$/.test(g.url)) return null;
+function guideOk(g) {   // our own article, or (B311) the Thailand hub or a Pocket Guide, which Thailand Packy can point to
+  if (!g || typeof g.url !== 'string' || !/^\/(blog\/[a-z0-9-]+|thailand|[a-z-]+-pocket)(#[a-z0-9-]+)?$/.test(g.url)) return null;
   const title = String(g.title || '').replace(/[^\w .,'&()-]/g, '').slice(0, 80).trim();
   return title ? { title, url: g.url } : null;
 }
 function continueLink(items, next, page, country, SITE) {
-  const base = SITE + (/^\/[a-z0-9-]+(\/[a-z0-9-]+)*$/i.test(page) ? page : '/japan') + '?src=packy_email#packy=';
+  const hub = country === 'thailand' ? '/thailand' : '/japan';
+  const base = SITE + (/^\/[a-z0-9-]+(\/[a-z0-9-]+)*$/i.test(page) ? page : hub) + '?src=packy_email#packy=';
   let list = items.slice();
   while (list.length) {
     const data = deflateRawSync(Buffer.from(JSON.stringify({ v: 1, c: country, i: list.map(x => [x.q, x.a, x.o ? [x.o.label, x.o.url] : 0, x.g ? [x.g.title, x.g.url] : 0]), n: next }), 'utf8')).toString('base64url');
     if (data.length <= 8000 || list.length === 1) return base + data;
     list = list.slice(1);
   }
-  return SITE + '/japan?src=packy_email';
+  return SITE + hub + '?src=packy_email';
 }
 
 // One line in every email we send: a question about the trip goes to Packy (owner, 3 Dec 2026).
@@ -141,7 +142,8 @@ export default async function handler(req, res) {
   // everything else here is Japan's only for now
   const gfrom = /^guide-([a-z-]+)$/.exec(String(b.from || '')), gkey = b.kind === 'guide' ? String(b.guide || '') : gfrom ? gfrom[1] : '';
   if (gkey && Object.prototype.hasOwnProperty.call(GM_GUIDES, gkey)) country = GM_GUIDES[gkey].country || 'japan';
-  else if (country !== 'japan') return res.status(400).json({ ok: false, error: 'Not available.' });
+  // (B311) Packy's "Email me this chat" and its trip tips also work for Thailand; the other emails stay Japan's
+  else if (country !== 'japan' && !(!b.kind && (b.update !== true || !b.from || b.from === 'packy'))) return res.status(400).json({ ok: false, error: 'Not available.' });
   // step 2 in the chat: the traveller said "yes" to trip tips (and maybe picked a trip month) after the chat was sent.
   // Only hello@ gets a note; nothing is sent to the traveller.
   if (b.update === true) {
@@ -200,7 +202,7 @@ export default async function handler(req, res) {
   if (limited(ip)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
 
-  const name = COUNTRIES[country];
+  const name = COUNTRIES[country], th = country === 'thailand';
   const SITE = PREVIEW.test(origin) ? origin : LIVE;
   const chat = items.map(x =>
     '<div style="margin:0 0 18px;">' +
@@ -224,20 +226,24 @@ export default async function handler(req, res) {
     chat +
     '<p style="text-align:center;margin:22px 0;"><a href="' + esc(continueLink(items, next, page, country, SITE)) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">\uD83D\uDCAC Continue this chat with Packy</a></p>' +
     '<div style="background:#e6faf5;border-radius:12px;padding:14px 16px;margin:20px 0;font-size:14px;color:#0f0f23;">' +
-    (pocket
+    (th
+      ? '<b>&#128241; Landing in Bangkok? Save the airport Pocket Guide</b><br>Arrival steps, ATMs and SIM cards, the way into town and help numbers. No app, works offline.<br>' +
+        '<a href="' + SITE + '/bkk-pocket?src=packy_email" style="display:inline-block;margin:10px 8px 0 0;background:#0f0f23;color:#ffffff;text-decoration:none;font-weight:bold;border-radius:20px;padding:9px 16px;">Suvarnabhumi (BKK)</a>' +
+        '<a href="' + SITE + '/dmk-pocket?src=packy_email" style="display:inline-block;margin-top:10px;background:#0f0f23;color:#ffffff;text-decoration:none;font-weight:bold;border-radius:20px;padding:9px 16px;">Don Mueang (DMK)</a></div>'
+      : pocket
       ? '<b>&#128241; Save the ' + POCKETS[pocket] + ' Pocket Guide</b><br>Exits, platforms, lockers and ATMs a tap away, and it works offline at the station.<br>' +
         '<a href="' + SITE + '/' + pocket + '-pocket?src=packy_email" style="display:inline-block;margin-top:10px;background:#0f0f23;color:#ffffff;text-decoration:none;font-weight:bold;border-radius:20px;padding:9px 16px;">Open the Pocket Guide</a>' +
         '<br><a href="' + SITE + '/japan?src=packy_email#pocket-hub" style="display:inline-block;margin-top:8px;color:#0a8f78;font-weight:bold;">All our Japan Pocket Guides</a></div>'
       : '<b>&#128241; Save the Pocket Guides</b> for the airports and stations you will use: no app to install, and they work offline. ' +
         '<a href="' + SITE + '/japan?src=packy_email#pocket-hub" style="color:#0a8f78;font-weight:bold;">All our Japan Pocket Guides</a></div>') +
-    askLine(SITE, 'packy_email') +
+    askLine(SITE, 'packy_email', th ? 'thailand' : 'japan') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;">You received this because you asked Packy to email this chat on packsmartapp.com.' +
     (tips ? ' You also asked for trip tips for ' + name + '; reply "stop" at any time and we will not email you again.' : ' We will not email you again unless you ask.') +
     ' <a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
   const text = 'Your Packy chat about ' + name + '\n\n' + items.map(x => 'Q: ' + x.q + '\n' + x.a + (x.o ? '\n' + x.o.label + (x.o.partner ? ' (partner link)' : '') + ': ' + (x.o.url.startsWith('/') ? SITE + x.o.url : x.o.url) + (/safetywing\.com/.test(x.o.url) ? '\n' + SW_REWARD : '') : '') +
-      (x.g ? '\nMore in our ' + x.g.title + ': ' + SITE + x.g.url : '')).join('\n\n') + (pocket ? '\n\nSave the ' + POCKETS[pocket] + ' Pocket Guide: ' + SITE + '/' + pocket + '-pocket?src=packy_email' : '') +
+      (x.g ? '\nMore in our ' + x.g.title + ': ' + SITE + x.g.url : '')).join('\n\n') + (th ? '\n\nLanding in Bangkok? Save the airport Pocket Guide: ' + SITE + '/bkk-pocket?src=packy_email (Suvarnabhumi) or ' + SITE + '/dmk-pocket?src=packy_email (Don Mueang)' : '') + (!th && pocket ? '\n\nSave the ' + POCKETS[pocket] + ' Pocket Guide: ' + SITE + '/' + pocket + '-pocket?src=packy_email' : '') +
     '\n\nPrices and times change, so check the source before you travel.\nContinue this chat with Packy: ' + continueLink(items, next, page, country, SITE) +
-    '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/japan?src=packy_email#ask';
+    '\n\nHave a question about your travel? Ask Packy: ' + SITE + (th ? '/thailand' : '/japan') + '?src=packy_email#ask';
 
   let step = 'connect';
   try {
@@ -937,6 +943,7 @@ const ML_GROUPS = { japan: '205198435303818809', thailand: '206992204284036791' 
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],
   ['narita', /narita/i], ['haneda', /haneda/i], ['kansai', /kansai|\bkix\b/i], ['hokkaido', /new chitose|sapporo|hokkaido|niseko/i], ['fukuoka', /fukuoka|hakata|kyushu/i], ['hiroshima', /hiroshima|miyajima|peace park|peace memorial|itsukushima/i], ['nagasaki', /nagasaki|gunkanjima|hashima/i], ['dazaifu', /dazaifu|tenmangu|tabito|futsukaichi/i], ['kumamoto', /kumamoto|\baso\b|kusasenri|suizenji|kumamon/i], ['beppu', /beppu|jigoku|yufuin/i], ['kanazawa', /kanazawa|kenrokuen|higashi chaya|omicho|hokuriku|shirakawa/i], ['takayama', /takayama|\bhida\b|\bgero\b|sanmachi|jinya/i], ['nagoya', /nagoya|ghibli|centrair|inuyama|atsuta|legoland|hitsumabushi/i], ['hakuba', /hakuba|happo|goryu|tsugaike|all-mountain pass/i], ['fuji', /\bfuji\b|mt\.? fuji|kawaguchi|fuji-?q|chureito|gotemba|fujiyoshida/i],
+  ['bangkok', /bangkok|suvarnabhumi|don mueang|\bbkk\b|\bdmk\b|grand palace|\bbts\b|\bmrt\b/i], ['chiang_mai', /chiang mai|doi suthep/i], ['islands', /phuket|krabi|koh |phi phi|samui|railay/i], ['tdac', /\btdac\b|arrival card/i],
   ['tokyo', /tokyo|shinjuku|ueno|shibuya/i], ['kyoto', /kyoto/i], ['osaka', /osaka|umeda|namba/i],
   ['kids', /\bkids?\b|child|children|family|disney|stroller|baby/i], ['ic_card', /suica|pasmo|icoca|ic card/i],
   ['luggage', /luggage|locker|baggage|suitcase/i], ['connectivity', /esim|\bsim\b|wi-?fi|data plan/i], ['money', /\batm\b|cash|yen|money|card payment/i], ['food_tours', /food tour|sake (brewery|tour)|tour with a (local )?guide|kaiseki|izakaya/i]];

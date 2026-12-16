@@ -10,6 +10,7 @@
   var me = document.currentScript;
   if (!me || window.Packy) return;
   var country = (me.getAttribute('data-country') || 'japan').toLowerCase();
+  var MAIL_OK = country === 'japan' || country === 'thailand';   // "Email me this chat" (B311: Thailand too)
   var topic = (me.getAttribute('data-topic') || '').toLowerCase();
   var hideWhen = me.getAttribute('data-hide-when');
   // data-offers="safetywing": on the SafetyWing article, show only SafetyWing among partner buttons (its bonus rules
@@ -84,8 +85,9 @@
         health: ['Where can I find an English-speaking doctor in Japan?', 'Can I buy travel insurance after arriving in Japan?', 'What number do I call for an ambulance in Japan?']
       }
     },
-    // 16 Dec 2026 (the Thailand hub): answers from docs/research/thailand/ through api/_ask_thailand.js. No Pocket Guides,
-    // budget planner or chat email for Thailand yet (they are Japan's); those parts of this file check country === 'japan'
+    // 16 Dec 2026 (the Thailand hub): answers from docs/research/thailand/ through api/_ask_thailand.js. No Pocket Guide
+    // cards or budget planner for Thailand yet (they are Japan's; those parts check country === 'japan'); "Email me this
+    // chat" and its trip tips work for Thailand too (B311, MAIL_OK)
     thailand: {
       name: 'Thailand', flag: '🇹🇭',
       hello: 'Sawasdee! 👋 I’m Packy, your Thailand travel buddy. Ask me about entry rules, Bangkok’s airports, getting around, money, temples and more. My answers come from official sources like Thailand’s Immigration Bureau, Airports of Thailand and the Tourism Authority of Thailand.',
@@ -283,7 +285,7 @@
     // the chip shows unless the email card sits right above it (6 Dec 2026: an unsent card further up the chat used to hide
     // the chip for good; a tap now scrolls back to that card)
     var lastRow = body.lastElementChild;
-    var mailChip = country === 'japan' && history.length >= 2 && history.length > sentN() && !(lastRow && lastRow.querySelector && lastRow.querySelector('form.pk-mail'));
+    var mailChip = MAIL_OK && history.length >= 2 && history.length > sentN() && !(lastRow && lastRow.querySelector && lastRow.querySelector('form.pk-mail'));
     var known = savedEmail();
     list.forEach(function (q, i) {
       var b = el('button', '', '<span aria-hidden="true">' + icon(q) + '</span>' + esc(q)); b.type = 'button'; b.style.animationDelay = (i * 0.07) + 's';
@@ -431,7 +433,7 @@
           card.outerHTML = '<div class="pk-card pk-mail"><b>✅ Sent to ' + esc(em) + '</b><p>Want trip tips for ' + esc(C.name) + ' before you go?</p>' +
             '<div class="pk-row2"><button type="button" class="pk-yes">Yes please</button><button type="button" class="pk-no">No thanks</button></div></div>';
           var c2 = r.querySelector('.pk-mail');
-          c2.querySelector('.pk-no').addEventListener('click', function () { c2.innerHTML = '<b>✅ Sent to ' + esc(em) + '</b><p>Check your inbox (and spam, just in case). Safe travels! 🇯🇵</p>'; track('tips_no'); });
+          c2.querySelector('.pk-no').addEventListener('click', function () { c2.innerHTML = '<b>✅ Sent to ' + esc(em) + '</b><p>Check your inbox (and spam, just in case). Safe travels! ' + C.flag + '</p>'; track('tips_no'); });
           c2.querySelector('.pk-yes').addEventListener('click', function () {
             // step 3: the trip month, one tap
             var d = new Date(); d.setDate(1); var chips = '';
@@ -483,7 +485,7 @@
         // Never next to a partner offer: then it waits for the next answer, so each answer carries at most one extra.
         var pk = pocketFor(d.guide);
         if (country === 'japan' && !(d.offer && d.offer.partner) && (pk || n >= 2) && pocketFits(q, d.guide) && once('pocket_' + (pk || 'hub'))) pocketCard(d.guide);
-        if (country === 'japan' && n === 3 && !savedEmail() && once('email')) emailCard();
+        if (MAIL_OK && n === 3 && !savedEmail() && once('email')) emailCard();
         // facts are a treat: from the second answer, then at most every third answer, never next to a partner offer
         var fact = (d.fact && n >= 2 && n - lastFact >= 3 && !(d.offer && d.offer.partner)) ? d.fact : null;
         if (fact) lastFact = n;
