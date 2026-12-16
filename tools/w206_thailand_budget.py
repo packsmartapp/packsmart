@@ -263,6 +263,7 @@ CSS = """<style id="tb-css">
 .tb-rc-a{display:flex;gap:8px;padding:14px 18px 16px;flex-wrap:wrap}
 .tb-rc-a button{flex:1 1 auto;white-space:nowrap;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #6e1820;background:#fff;color:#6e1820}
 .tb-rc-a button.tb-pri{background:#a3242c;color:#fff;border-color:#a3242c}
+.tb-rc-a button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.tb-bi{width:18px;height:18px;flex:none}
 .tb-rc-a button:first-child{flex-basis:100%}
 .tb-em{padding:0 18px 16px}.tb-em label{display:block;font-weight:700;font-size:.88rem;color:#0f0f23;margin:0 0 6px}
 .tb-em-r{display:flex;gap:8px}.tb-em-r input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #d9c9ad;border-radius:12px}
@@ -354,7 +355,7 @@ BODY = """<!-- th-body -->
 <p class="tb-rc-pp" id="tbPP"></p>
 <p class="tb-conv" id="tbConv" hidden></p>
 <div class="tb-cur"><p class="tb-cur-l" id="tbCurL">Show in</p><div class="tb-curs" id="tbCur" role="radiogroup" aria-labelledby="tbCurL">""" + "".join('<button type="button" role="radio" aria-checked="false" data-cu="%s" aria-label="%s" title="%s">%s</button>' % (c[0], c[1], c[1], c[2]) for c in CUR) + """</div></div>
-<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm">&#128233; Email me my budget</button><button type="button" id="tbShare">&#128228; Share with a friend</button><button type="button" id="tbReset">Start again</button></div>
+<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm"><svg class="tb-bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me my budget</button><button type="button" id="tbShare"><svg class="tb-bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>Share with a friend</button><button type="button" id="tbReset">Start again</button></div>
 <div class="tb-em" id="tbEm" hidden><form id="tbEmF" novalidate><label for="tbEmA">Your email</label><div class="tb-em-r"><input id="tbEmA" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" class="tb-pri" id="tbEmB">Send</button></div><p class="tb-em-s">One email with your total and a link that opens it again. No sign-up. <a href="/privacy-policy#packy-email-words">Privacy</a></p><p class="tb-em-e" id="tbEmE" role="alert" hidden></p></form></div>
 <p class="tb-rc-f">Official prices as read on """ + P.CHECKED + """, each with its source. Prices change: check at the gate or the pier. PackSmart sells nothing on this page.</p>
 </aside>
@@ -386,6 +387,7 @@ function ga(step,x){try{if(window.gtag)gtag('event','th_budget',Object.assign({e
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n){return '\\u0E3F'+Math.round(n).toLocaleString('en-US');}
 // (B320) the total in another currency, at the round rate on the page; the lines stay in baht
+var SHAREI='<svg class="tb-bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
 var CU='thb';function cur(){return D.cur.filter(function(c){return c[0]===CU;})[0]||D.cur[0];}
 function cfmt(n){var c=cur(),v=Math.max(c[4],Math.round(n/c[3]/c[4])*c[4]);return c[2]+v.toLocaleString('en-US');}
 function num(id){var v=parseInt(($(id).value||'').replace(/[^0-9]/g,''),10);return isNaN(v)||v<0?0:v;}
@@ -417,9 +419,11 @@ function calc(){
     var fr=D.ferries.filter(function(x){return x.id===sel.getAttribute('data-ferry');})[0],o=fr.opts.filter(function(x){return x.v===sel.value;})[0];
     line('Island boats',fr.name+' ('+ppl+' \\u00D7 '+o.p+')',o.p*ppl,o.src+', read '+D.checked);});
   $('tbLines').innerHTML=L.join('');
-  $('tbTotal').textContent=fmt(t);$('tbPillT').textContent=fmt(t);
-  $('tbPP').textContent=ppl>1?'About '+fmt(t/ppl)+' a person. Official fees and fares: '+fmt(t-own)+'.':'Official fees and fares: '+fmt(t-own)+'.';
-  var cv=$('tbConv');if(CU==='thb'){cv.hidden=true;}else{cv.hidden=false;cv.innerHTML='About '+esc(cfmt(t))+(ppl>1?', or '+esc(cfmt(t/ppl))+' a person':'')+'<small>At '+esc(D.rateLine[CU])+' ('+esc(D.ratesSrc)+'). Your bank&rsquo;s rate will differ.</small>';}
+  // (B324) the big total, the per-person line and the floating pill follow the chosen currency; the lines stay in baht
+  var X=CU==='thb'?fmt:cfmt,ab=CU==='thb'?'':'\u2248 ';
+  $('tbTotal').textContent=ab+X(t);$('tbPillT').textContent=ab+X(t);
+  $('tbPP').textContent=ppl>1?'About '+X(t/ppl)+' a person. Official fees and fares: '+X(t-own)+'.':'Official fees and fares: '+X(t-own)+'.';
+  var cv=$('tbConv');if(CU==='thb'){cv.hidden=true;}else{cv.hidden=false;cv.innerHTML='In baht: '+esc(fmt(t))+(ppl>1?', '+esc(fmt(t/ppl))+' a person':'')+'<small>At '+esc(D.rateLine[CU])+' ('+esc(D.ratesSrc)+'). You pay in baht; your bank&rsquo;s rate will differ.</small>';}
   last='My Thailand trip ('+ppl+' '+(ppl>1?'people':'person')+', '+n+' nights): '+fmt(t)+(CU!=='thb'?' (about '+cfmt(t)+')':'')+' in all, '+fmt(t-own)+' of it official fees and fares. Worked out on PackSmart: https://www.packsmartapp.com/thailand-budget';
   window.__tbTotal=t;window.__tbQ=qs();saveUrl();
   document.querySelectorAll('[data-step]').forEach(function(bt){var o=$(bt.getAttribute('data-step')),v=parseInt(o.textContent,10),d=+bt.getAttribute('data-d');
@@ -463,7 +467,7 @@ document.querySelectorAll('#calc input,#calc select').forEach(function(el){el.ad
 // (B321) share the calculator itself, empty, so a friend works out their own trip; the phone's share sheet, else copy the link
 $('tbPkg').addEventListener('click',function(){ga('tours_top');});
 $('tbShare').addEventListener('click',function(){var b=this,u='https://www.packsmartapp.com/thailand-budget?src=share_th_budget',t='Thailand trip cost calculator: official fees and fares, worked out for your own trip.';
-  function lab(x){b.textContent=x;setTimeout(function(){b.innerHTML='&#128228; Share with a friend';},2200);}
+  function lab(x){b.textContent=x;setTimeout(function(){b.innerHTML=SHAREI+'Share with a friend';},2200);}
   if(navigator.share){ga('share',{via:'sheet'});navigator.share({title:'Thailand trip cost calculator',text:t,url:u}).catch(function(){});return;}
   ga('share',{via:'copy'});try{navigator.clipboard.writeText(t+' '+u).then(function(){lab('Link copied \\u2713');},function(){lab('packsmartapp.com/thailand-budget');});}catch(e){lab('packsmartapp.com/thailand-budget');}});
 $('tbReset').addEventListener('click',function(){var x=D.ex;ga('reset');
