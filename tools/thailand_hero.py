@@ -95,6 +95,7 @@ CSS = """
 .thh{position:relative;padding:96px max(5vw,16px) 26px;color:#0f0f23;background-color:#fff6ee;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23e9b9a6' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M22 6 C28 13 28 21 22 27 C16 21 16 13 22 6z'/%3E%3Cpath d='M22 27 C14 25 10 20 9 14 M22 27 C30 25 34 20 35 14'/%3E%3Cpath d='M0 44 l4 -4 l4 4 l-4 4z M44 44 l-4 -4 l-4 4 l4 4z M0 0 l4 4 l4 -4 M36 0 l4 4 l4 -4'/%3E%3C/g%3E%3C/svg%3E")}
 .thh-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.2rem;align-items:center}
 .thh-text{min-width:0}
+.thh-bc{margin:0 0 12px;font-size:.82rem;color:#6b7280}.thh-bc a{color:#6b7280;text-decoration:none}.thh-bc span{margin:0 6px;color:#b0b6c3}
 .thh-kick{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:#fff;color:#a3242c;border:1px solid #efcfc4;border-radius:999px;padding:6px 14px;box-shadow:0 4px 14px rgba(163,36,44,.08)}
 .thh-kick span[lang=th]{font-family:'Sarabun','Noto Sans Thai',sans-serif;letter-spacing:0;font-size:.95rem;text-transform:none}
 .thh h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(3rem,6.4vw,4.6rem);line-height:1;letter-spacing:-.01em;margin:.7rem 0 .6rem;color:#0f0f23}
@@ -151,6 +152,7 @@ CSS = """
 def html(passport_icon):
     return """<section class="thh" aria-labelledby="thHeroT"><div class="thh-in">
 <div class="thh-text">
+<p class="thh-bc"><a href="/">Home</a><span>&rsaquo;</span>Asia<span>&rsaquo;</span>Thailand</p>
 <span class="thh-kick">🇹🇭 <span lang="th">ยินดีต้อนรับ</span> · Yindee ton rap</span>
 <h1 id="thHeroT">Welcome to <em>Thailand</em></h1>
 <p class="thh-lead">Every PackSmart guide for Thailand in one place, from the immigration desk to the Skytrain. Facts come from official Thai sources, with the date we checked them. <a href="/how-we-check">How we check</a></p>

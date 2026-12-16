@@ -8,6 +8,11 @@ const V = process.argv.includes('-v');
 // [question, regex a right note's title or text matches]
 const CASES = [
   ['Do I need a visa for Thailand?', /visa exemption/i],
+  // 16 Dec 2026: the Ask box chips on /thailand
+  ['Is it rainy on Koh Samui in December?', /best time to visit/i],
+  ['How do I get from Bangkok to Chiang Mai by train?', /night train|long-distance/i],
+  ['¿Cómo voy del aeropuerto Suvarnabhumi a Bangkok?', /suvarnabhumi/i],
+  ['¿Necesito visa para Tailandia?', /visa/i],
   ['How long can I stay in Thailand without a visa?', /30-day|30 days/i],
   ['Indian passport visa Thailand', /visa exemption/i],
   ['What is the TDAC?', /tdac/i],

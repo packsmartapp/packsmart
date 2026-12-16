@@ -645,11 +645,11 @@ function factOk(raw, notes) {
 // letters outside Latin, Japanese and Chinese (the notes keep some Japanese names): how many
 export const otherScript = t => (String(t).match(/[^\P{L}\p{Script=Latin}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu) || []).length;
 export const latinOnly = q => /\p{L}/u.test(q) && !/[^\p{Script=Latin}\P{L}]/u.test(String(q));
-async function toEnglish(q, key) {
-  const ask = 'Translate this message, sent to a Japan travel helper, into plain English. Keep every country, nationality and city exactly ' +
+async function toEnglish(q, key, place = 'Japan') {
+  const ask = 'Translate this message, sent to a ' + place + ' travel helper, into plain English. Keep every country, nationality and city exactly ' +
     '(for example "mexicano" becomes "Mexican", "vivo en España" becomes "I live in Spain"). Reply only with JSON: ' +
     '{"language": "<the language of the message, in English>", "english": "<the translation>", "entry_visa": <true if it is about a visa, ' +
-    'passport, permit or entering Japan, or says which passport someone holds or where they live; false if it is about a Visa card or anything else>}' +
+    'passport, permit or entering ' + place + ', or says which passport someone holds or where they live; false if it is about a Visa card or anything else>}' +
     '\n\nMESSAGE: ' + q;
   const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 6000);
   try {
@@ -717,7 +717,13 @@ export default async function handler(req, res) {
   const t0 = Date.now();
   const API_KEY = process.env.GEMINI_API_KEY;
   // Thailand (16 Dec 2026): its own notes, prompt and guides in api/_ask_thailand.js; none of Japan's visa, offer or trip logic
-  if (country === 'thailand') return res.status(200).json(await answerThailand({ q, prev, ctx, apiKey: API_KEY, log: { ev: 'ask_thailand', topic, q: redact(q) } }));
+  if (country === 'thailand') {
+    // a question with letters outside plain English (Hindi, Thai, Spanish accents...; 16 Dec 2026): translated into English
+    // for the search only, the answer is written in the reader's language
+    let qEn = '', lang = '';
+    if (/[^\x00-\x7F]/.test(q) && API_KEY) { const t = await toEnglish(q, API_KEY, 'Thailand'); if (t && !/^english$/i.test(t.language)) { qEn = t.english; lang = t.language; } }
+    return res.status(200).json(await answerThailand({ q, qEn, lang, prev, ctx, apiKey: API_KEY, log: { ev: 'ask_thailand', topic, q: redact(q), lang: lang || undefined } }));
+  }
   // a question in another language (B114, D68; every question since 6 Dec 2026): the AI translates it into English first,
   // the English search, visa check and buttons run on that, and the answer is written in the reader's language
   const earlierVisa = [prev].concat(ctx.map(x => x.q).reverse()).find(x => x && (isVisaQ(x) || isForeignVisaQ(x))) || '';

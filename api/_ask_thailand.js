@@ -24,6 +24,9 @@ const ALIAS = {
   scam: ['scams', 'fraud'], vape: ['e-cigarette', 'e-cigarettes'], vaping: ['e-cigarette'], weed: ['cannabis'], marijuana: ['cannabis'],
   money: ['baht', 'cash', 'atm'], atm: ['atms', 'cash'], card: ['cards', 'contactless'], arrival: ['tdac'], immigration: ['tdac', 'visa'],
   train: ['srt', 'railway'], boat: ['ferry', 'pier'], ferry: ['boat', 'pier'], weather: ['season', 'rainy', 'cool'], rain: ['rainy', 'monsoon'],
+  rainy: ['season', 'monsoon'], monsoon: ['season', 'rainy'], hot: ['season'], cool: ['season'],
+  // a month in a question is about the season (16 Dec 2026: "Is it rainy on Koh Samui in December?" found the ferry pieces first)
+  ...Object.fromEntries('january february march april may june july august september october november december'.split(' ').map(m => [m, ['season', 'rainy', 'cool']])),
   dress: ['clothing', 'shoulders', 'knees'], wear: ['dress', 'clothing'], plug: ['voltage', 'socket'],
 };
 
@@ -89,10 +92,11 @@ function noteFallback(notes) {
 }
 
 // returns the JSON body /api/ask sends back, in the same shape as Japan's answers
-export async function answerThailand({ q, prev, ctx, apiKey, log }) {
+export async function answerThailand({ q, qEn, lang, prev, ctx, apiKey, log }) {
   const chatText = [prev].concat((ctx || []).map(x => x.q)).join(' ');
-  const notes = search(q, 7, chatText);
-  const g = guideFor(q + ' ' + prev);
+  const qs = qEn || q;   // the English translation (api/ask.js) for the search, when the question was in another language
+  const notes = search(qs, 7, chatText);
+  const g = guideFor(qs + ' ' + prev);
   const guide = { title: g[0], url: g[1] };
   const chat = (ctx || []).length ? 'EARLIER IN THIS CHAT (context only, not a source of facts):\n' + ctx.map(x => 'Traveller: ' + x.q + (x.a ? '\nPacky: ' + x.a : '')).join('\n') + '\n\n'
     : (prev ? 'PREVIOUS QUESTION: ' + prev + '\n\n' : '');
@@ -100,7 +104,7 @@ export async function answerThailand({ q, prev, ctx, apiKey, log }) {
   if (!apiKey) { console.log(JSON.stringify({ ...log, answered: 'fallback', why: 'no key' })); return { ok: true, answer: noteFallback(notes), next: [], offer: null, fact: null, guide }; }
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}` }] }],
+    contents: [{ role: 'user', parts: [{ text: `NOTES:\n\n${notesText}\n\n${chat}QUESTION: ${q}${lang ? `\n(The traveller wrote in ${lang}. In English: ${qEn}. Answer in ${lang}.)` : ''}` }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
   };
   try {

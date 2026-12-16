@@ -61,6 +61,7 @@ for ph in ("<!--VISA-->", "<!--HERO-->", "<!--TOURS-->", "<!--BUDGET-->"):
 body = body.replace("<!--VISA-->", thailand_visa_block.block(tile_icons.DRAW), 1)
 body = body.replace("<!--BUDGET-->", budget_banner_th.html("hub_thailand"), 1)
 body = tp.backdrop_html() + body
+body = body.replace("{{FACE}}", thailand_hero.packy_face(), 1)
 body = body.replace("<!--HERO-->", thailand_hero.html(tile_icons.DRAW["passport"]), 1)
 script = script.rstrip() + "\n" + thailand_hero.JS
 body = body.replace("<!--TOURS-->", tours_card.card(
