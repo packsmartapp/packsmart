@@ -55,11 +55,32 @@ CSS = """<style id="tvz-css">
 .tvz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .tvz-tile{background:#fff;border:1px solid #eadfcb;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tvz-tile i{display:block;width:36px;height:36px}
-.tvz-tile b{font-size:.95rem;color:#0f0f23}.tvz-tile span{font-size:.86rem;color:#555;line-height:1.45}
+.tvz-tile b{font-size:.95rem;line-height:1.3;color:#0f0f23}.tvz-tile span{font-size:.86rem;color:#555;line-height:1.45}
 .tvz-tile a{margin-top:auto;font-weight:700;font-size:.88rem;color:#a3242c}
 .tvz-tile em{font-style:normal;font-size:.75rem;color:#888}
 .tvz-foot{margin:12px 0 0;font-size:.82rem;color:#666}
 @media (max-width:760px){.tvz-card{grid-template-columns:1fr}.tvz-row{grid-template-columns:1fr}.tvz-top,.tvz-right{padding:20px 18px}.tvz-nx{padding:16px 18px}}
+/* once there is an answer the card stacks: the form becomes one slim row on top, the answer runs full width in two
+   columns (verdict and details | everyone's rules and how to apply), so no tall empty red panel (owner, 16 Dec 2026) */
+.tvz-again{display:block;margin:10px auto 0;font:inherit;font-size:.88rem;font-weight:700;background:none;border:0;color:#f6d77a;text-decoration:underline;cursor:pointer}
+.tvz-done{grid-template-columns:1fr}
+.tvz-done .tvz-lead{display:none}.tvz-done .tvz-h{font-size:1.25rem;margin-bottom:12px}
+.tvz-done .tvz-top{padding:18px 24px}
+.tvz-done .tvz-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:end}
+.tvz-done .tvz-row{margin:0}.tvz-done .tvz-go{padding:12px}.tvz-done .tvz-again{display:none}
+.tvz-ans{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.tvz-done .tvz-right{padding:22px 24px}
+.tvz-days{display:flex;align-items:center;gap:12px;margin:0 0 12px!important}
+.tvz-days b{font-size:3rem;line-height:1;letter-spacing:-.03em;color:#a3242c}
+.tvz-days span{font-size:.9rem!important;line-height:1.3;color:#555;font-weight:600}
+.tvz-lines{list-style:none;padding:0!important;margin:0!important}
+.tvz-lines li{position:relative;padding-left:22px;margin:0 0 9px!important}
+.tvz-lines li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border-radius:50%;background:#d4a017}
+.tvz-box{background:#fffaf2;border:1px solid #eadfcb;border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.tvz-box b{display:block;font-size:.95rem;color:#6e1820;margin-bottom:6px}
+.tvz-box p,.tvz-box li{font-size:.9rem!important;margin:0 0 6px!important}
+.tvz-all{background:#e9f5f1;border-color:#bfe0d6}.tvz-all b{color:#145c4f}
+@media (max-width:760px){.tvz-ans,.tvz-done .tvz-form{grid-template-columns:1fr}.tvz-done .tvz-top{padding:16px 18px}}
 </style>"""
 
 
@@ -75,7 +96,7 @@ def block(draw):
                          ensure_ascii=False).replace("</", "<\\/")
     return CSS + """
 <div class="tvz" id="visa-check">
- <div class="tvz-card">
+ <div class="tvz-card" id="tvzCard">
   <div class="tvz-top">
    <span class="tvz-kick">Visa check &middot; official lists</span>
    <h3 class="tvz-h">Do you need a visa for Thailand?</h3>
@@ -86,13 +107,16 @@ def block(draw):
      <label for="tvzRes">You live in<select id="tvzRes"><option value="">Choose&hellip;</option>""" + opts + """<option value="other">Somewhere else</option></select></label>
     </div>
     <button type="button" class="tvz-go" id="tvzGo">Check my visa</button>
+    <button type="button" class="tvz-again" id="tvzAgain" hidden>Check another passport</button>
    </form>
   </div>
   <div class="tvz-right">
    <div class="tvz-wait" id="tvzWait"><b>Your answer appears here</b><ul><li>Whether you need a visa for a tourist trip, and for how many days</li><li>If you do, how to apply from where you live</li><li>The arrival card and money rules everyone needs</li><li>The official source and the date we checked it</li></ul></div>
    <div class="tvz-out" id="tvzOut" hidden>
+    <div class="tvz-ans"><div class="tvz-main">
     <p class="tvz-verdict" id="tvzVerdict"></p>
     <div id="tvzBody"></div>
+    </div><aside class="tvz-side" id="tvzSide"></aside></div>
     <p class="tvz-care">Rules can change, so check the Ministry of Foreign Affairs of Thailand or the Royal Thai Embassy before you book. Immigration officers on arrival decide on entry. PackSmart is not a visa agent.</p>
     <p class="tvz-src" id="tvzSrc"></p>
    </div>
@@ -117,14 +141,18 @@ function show(fromUser){
   var v=D.v[n],el=$('tvzVerdict'),b='';
   el.className='tvz-verdict '+(v.kind==='exempt'?'ok':v.kind==='voa'?'voa':'no');
   el.textContent=(v.kind==='exempt'?'\\u2705 ':v.kind==='voa'?'\\u2139\\uFE0F ':'\\u26A0\\uFE0F ')+v.title;
-  v.lines.forEach(function(l){b+='<p>'+esc(l)+'</p>';});
-  {b+='<p><strong>'+(v.kind==='exempt'?'To stay longer, work or study':'How to apply')+':</strong> '+esc(D.ev.replace('__R__',r==='other'?'':the(D.names[r])).replace(' (for you, )',''))+'</p>';}
-  b+='<p><strong>Everyone, visa or not:</strong></p><ul>'+D.common.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>';
-  $('tvzBody').innerHTML=b;$('tvzSrc').textContent='Source: '+D.src+'. Checked 16 December 2026.';
-  $('tvzOut').hidden=false;$('tvzNx').hidden=false;$('tvzWait').hidden=true;
+  if(v.days){b+='<p class="tvz-days"><b>'+v.days+'</b><span>days for tourism<br>without a visa</span></p>';}
+  b+='<ul class="tvz-lines">'+v.lines.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>';
+  var sd='<div class="tvz-box tvz-all"><b>Everyone, visa or not</b><ul>'+D.common.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul></div>';
+  sd+='<div class="tvz-box"><b>'+(v.kind==='exempt'?'To stay longer, work or study':'How to apply')+'</b><p>'+esc(D.ev.replace('__R__',r==='other'?'':the(D.names[r])).replace(' (for you, )',''))+'</p></div>';
+  $('tvzSide').innerHTML=sd;
+$('tvzBody').innerHTML=b;$('tvzSrc').textContent='Source: '+D.src+'. Checked 16 December 2026.';
+  $('tvzOut').hidden=false;$('tvzNx').hidden=false;$('tvzWait').hidden=true;$('tvzCard').classList.add('tvz-done');$('tvzAgain').hidden=false;
   if(fromUser){ga('check',{nat:n,res:r,verdict:v.kind});try{$('tvzOut').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}}
 }
 $('tvzGo').addEventListener('click',function(){show(true);});
+$('tvzAgain').addEventListener('click',function(){$('tvzCard').classList.remove('tvz-done');$('tvzOut').hidden=true;$('tvzNx').hidden=true;$('tvzWait').hidden=false;this.hidden=true;nat.value='';nat.focus();ga('again');});
+[nat,res].forEach(function(el){el.addEventListener('change',function(){if($('tvzCard').classList.contains('tvz-done')&&nat.value&&res.value)show(true);});});
 document.querySelectorAll('#visa-check [data-ps-placement] a').forEach(function(a){a.addEventListener('click',function(){ga('next',{placement:a.closest('[data-ps-placement]').getAttribute('data-ps-placement')});});});
 try{var q=new URLSearchParams(location.search),qn=q.get('nat'),qr=q.get('res');
   if(qn&&D.v[qn]){nat.value=qn;if(qr&&(D.names[qr]||qr==='other'))res.value=qr;if(res.value)show(false);}}catch(e){}

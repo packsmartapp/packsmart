@@ -5,7 +5,7 @@ Owner, 16 Dec 2026: "start the Thailand hub ... Japan hub page code need not be 
 So this page shares nothing with w73 (the /japan hub). Like /pocket-guides (w129) and the 404 page (w178), the head, top
 menu and footer come from public/about.html (already post-processed: w76 menu, w128 social row, w137 icon), so they stay
 in step. The page's own part (styles scoped under .th, the Ask Packy box, the fact cards and the script) lives in
-tools/thailand_hub_body.html: edit it there, not in public/thailand.html. The drawn hero is hero_scene "thai-temple"
+tools/thailand_hub_body.html: edit it there, not in public/thailand.html. The hero (since 16 Dec 2026, after the /japan hub's) is tools/thailand_hero.py
 (the Thailand guide's), the tours card is tools/tours_card.py with campaign ps-thailandhub-tours.
 
 Every fact on the page comes from docs/research/thailand/*-sources.md (official sources, read 16 Dec 2026), the same
@@ -26,11 +26,11 @@ PUB = os.path.join(ROOT, "public")
 OUT = os.path.join(PUB, "thailand.html")
 URL = "https://www.packsmartapp.com/thailand"
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import hero_scene  # noqa: E402
 import tours_card  # noqa: E402
 import tile_icons  # noqa: E402
 import thailand_page as tp  # noqa: E402
 import thailand_visa_block  # noqa: E402
+import thailand_hero  # noqa: E402
 import budget_banner_th  # noqa: E402
 
 TITLE = "Thailand Travel Hub: Visa, Bangkok Airports and Transport | PackSmart"
@@ -55,18 +55,19 @@ for name in re.findall(r"\{\{ICON:(\w+)\}\}", body):
     if name not in tile_icons.DRAW:
         tp.die(W, "tile_icons has no drawing called " + name)
     body = body.replace("{{ICON:%s}}" % name, tile_icons.DRAW[name])
-for ph in ("<!--VISA-->", "<!--SCENE-->", "<!--TOURS-->", "<!--BUDGET-->"):
+for ph in ("<!--VISA-->", "<!--HERO-->", "<!--TOURS-->", "<!--BUDGET-->"):
     if body.count(ph) != 1:
         tp.die(W, "tools/thailand_hub_body.html: the %s placeholder was not found once" % ph)
 body = body.replace("<!--VISA-->", thailand_visa_block.block(tile_icons.DRAW), 1)
 body = body.replace("<!--BUDGET-->", budget_banner_th.html("hub_thailand"), 1)
 body = tp.backdrop_html() + body
-body = body.replace("<!--SCENE-->", hero_scene.scene("thai-temple"), 1)
+body = body.replace("<!--HERO-->", thailand_hero.html(tile_icons.DRAW["passport"]), 1)
+script = script.rstrip() + "\n" + thailand_hero.JS
 body = body.replace("<!--TOURS-->", tours_card.card(
     "tours-thailandhub", TR, "Thailand", "Rather not book every train and hotel yourself?",
     "Compare guided multi-day Thailand tours: a set route you book once. Check what each tour includes.",
     "Compare Thailand tours"), 1)
-css = css.replace("</style>", budget_banner_th.CSS + "</style>", 1)
+css = css.replace("</style>", budget_banner_th.CSS + thailand_hero.CSS + "</style>", 1)
 tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "safetywing.com"))
 page = tp.assemble(W, TITLE, DESC, URL, LD, css, body, script)
 changed = tp.write(OUT, page)

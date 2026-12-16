@@ -19,7 +19,7 @@ HUB_PART = os.path.join(ROOT, "tools", "thailand_hub_body.html")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import country_backdrops  # noqa: E402
 
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sarabun:wght@600;700&display=swap" '
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Sarabun:wght@600;700&display=swap" '
          'rel="stylesheet">\n')
 # the lotus tile, read from w172's source (importing w172 would run it)
 _w172 = ast.parse(open(os.path.join(ROOT, "tools", "w172_country_look.py"), encoding="utf-8").read())

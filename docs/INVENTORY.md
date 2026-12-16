@@ -291,6 +291,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
+| `thailand_hero.py` | thailand_hero: the "Welcome to Thailand" hero of /thailand (w205), 16 Dec 2026, B304. |
 | `thailand_page.py` | thailand_page: the shared frame of the Thailand pages (/thailand from w205, /thailand-budget from w206), 16 Dec 2026. |
 | `thailand_prices.py` | thailand_prices: the prices behind the Thailand trip cost calculator (/thailand-budget, w206) and its banner on |
 | `thailand_visa_block.py` | The Thailand visa check block for /thailand (16 Dec 2026, B304), used by w205. Data from api/_visa_th.js (rules from |
