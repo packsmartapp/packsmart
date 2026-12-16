@@ -309,6 +309,8 @@ body{background:#fbf7f2}
       <a class="jp" data-keep href="/thailand-budget">Trip cost calculator</a>
       <a class="jp" data-keep href="/bkk-pocket">Suvarnabhumi Pocket Guide</a>
       <a class="jp" data-keep href="/dmk-pocket">Don Mueang Pocket Guide</a>
+      <a class="jp" data-keep href="/hkt-pocket">Phuket Pocket Guide</a>
+      <a class="jp" data-keep href="/cnx-pocket">Chiang Mai Pocket Guide</a>
       <a class="jp" data-keep href="/blog/thailand-travel-packing-guide">Thailand guide</a>
       <a class="jp" data-keep href="/thailand#ask">Ask Packy</a>
     </div>
@@ -393,7 +395,7 @@ window.addEventListener('scroll', () => {
   var JP=/^(japan|tokyo|kyoto|osaka|narita|haneda|kix|kansai|sakura|cherry|hokkaido|sapporo|hiroshima|fukuoka|hakata|nagoya|nara|okinawa|fuji|shinjuku|shibuya|ueno|asakusa|onsen|pocket|fuku|packy|go)$/;
   if(asked.some(function(w){return JP.test(w);})){var m=document.getElementById('nfmain');m.insertBefore(document.getElementById('japan'),document.getElementById('popular'));}
   // an address about Thailand shows the Thailand row first (16 Dec 2026, B328)
-  var TH=/^(thailand|thai|bangkok|bkk|dmk|suvarnabhumi|mueang|phuket|krabi|chiang|mai|samui|pattaya|phi|siam)$/;
+  var TH=/^(thailand|thai|bangkok|bkk|dmk|suvarnabhumi|mueang|phuket|hkt|cnx|krabi|chiang|mai|samui|pattaya|phi|siam)$/;
   if(asked.some(function(w){return TH.test(w);})){var t=document.getElementById('thailand'),m2=document.getElementById('nfmain');t.hidden=false;m2.insertBefore(t,document.getElementById('popular'));}
   function guess(){
     var list=rank(URLS.filter(function(u){return u!==path;}),asked,3,Math.min(1.4,0.7*asked.length));

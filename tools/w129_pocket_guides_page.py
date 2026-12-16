@@ -53,6 +53,10 @@ THAI = [
      "icon": "bkk-icon-192.png", "blurb": "Arrival steps, the train, taxis and buses into Bangkok, ATMs, SIM cards and help numbers."},
     {"key": "dmk", "name": "Don Mueang Airport", "type": "Airport", "country": "Thailand", "stop": "Bangkok",
      "icon": "dmk-icon-192.png", "blurb": "Which terminal, the Red Line, buses and taxis, ATMs, SIM cards, connections and help."},
+    {"key": "hkt", "name": "Phuket Airport", "type": "Airport", "country": "Thailand", "stop": "Phuket",
+     "icon": "hkt-icon-192.png", "blurb": "The Smart Bus to Patong and the beaches, the bus to Phuket Town, taxis, ATMs, SIM cards and help."},
+    {"key": "cnx", "name": "Chiang Mai Airport", "type": "Airport", "country": "Thailand", "stop": "Chiang Mai",
+     "icon": "cnx-icon-192.png", "blurb": "Opening hours, the City Bus, vans and taxis into the old city, ATMs, SIM cards and help."},
 ]
 for g in THAI:
     if not os.path.isfile(os.path.join(PUB, g["key"] + "-pocket.html")):
@@ -69,8 +73,8 @@ if i_hero < 0 or i_foot < 0 or i_foot < i_hero:
 head, tail = about[:i_hero], about[i_foot:]
 
 N = len(guides)
-TITLE = "Pocket Guides: Japan and Bangkok Stations and Airports | PackSmart"
-DESC = ("All %d PackSmart Pocket Guides for Japan's stations and airports and Bangkok's two airports: exits, cash, SIM and help. "
+TITLE = "Pocket Guides: Japan and Thailand Stations and Airports | PackSmart"
+DESC = ("All %d PackSmart Pocket Guides for Japan's stations and airports and Thailand's airports: exits, cash, SIM and help. "
         "No app, works offline once added to your Home Screen.") % N
 
 
@@ -115,7 +119,7 @@ CSS = """<style id="pg-all-css">
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
 # The guides as an ItemList, so search and AI tools see all of them and the count (7 Dec 2026).
-_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "PackSmart Pocket Guides for Japan's stations and airports and Bangkok's airports",
+_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "PackSmart Pocket Guides for Japan's stations and airports and Thailand's airports",
        "numberOfItems": N, "itemListElement": [
            {"@type": "ListItem", "position": i + 1, "name": g["name"] + " Pocket Guide",
             "url": "https://www.packsmartapp.com/%s-pocket" % g["key"]} for i, g in enumerate(guides)]}
@@ -127,7 +131,7 @@ stops = reg.get("stop_order", {})
 body = ['<main class="pga">',
         '<section class="pga-hero"><span class="pga-pill">No app, works offline</span>',
         '<h1>Pocket Guides</h1>',
-        '<p>%d station and airport guides for Japan and Bangkok, on your phone: exits, platforms, lockers, cash, first and last trains, and where to '
+        '<p>%d station and airport guides for Japan and Thailand, on your phone: exits, platforms, lockers, cash, first and last trains, and where to '
         'get help. Facts come from the stations&rsquo; and airports&rsquo; own pages, each with the date we checked it.</p>' % N,
         '<p>Open one before you travel and add it to your Home Screen, and it keeps working with no signal.</p></section>']
 for c in countries:

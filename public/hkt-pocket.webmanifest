@@ -1,0 +1,31 @@
+{
+  "name": "Phuket Airport Pocket Guide",
+  "short_name": "Phuket",
+  "description": "Phuket Airport (HKT) offline: the terminals, the buses to Patong and Phuket Town, taxis, cash, SIM cards and help.",
+  "start_url": "/hkt-pocket",
+  "scope": "/hkt-pocket",
+  "display": "standalone",
+  "background_color": "#6e1820",
+  "theme_color": "#6e1820",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/hkt-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/hkt-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/hkt-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

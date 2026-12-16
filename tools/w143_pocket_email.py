@@ -27,7 +27,7 @@ GUIDES = ["narita", "haneda", "kix", "new-chitose", "tokyo", "shinjuku", "shibuy
           "hiroshima", "hakata", "kanazawa", "takayama", "nagoya", "miyajima"]
 # (16 Dec 2026, B310) the two Bangkok airport guides (tools/w207, w208): Thailand trip tips, the Thailand 7-day route, the
 # card in the guides' own red-and-gold look at the end of the Thai words tab (marker from tools/th_pocket.py). Run after w207 and w208.
-THAI = ["bkk", "dmk"]
+THAI = ["bkk", "dmk", "hkt", "cnx"]
 ANCHOR_TH = "<!-- ps-pg-email-slot -->"
 START, END = "<!-- ps-pg-email -->", "<!-- /ps-pg-email -->"
 ANCHOR = "<!-- ps-social-find -->"

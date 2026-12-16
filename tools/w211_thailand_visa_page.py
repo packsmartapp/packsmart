@@ -214,9 +214,9 @@ BODY = """<!-- th-body -->
 
 <!--BUDGET-->
 
-<h2 id="land-bkk">Landing in Bangkok?</h2>
+<h2 id="land-bkk">Landing in Thailand?</h2>
 <p class="th-sub">Arrival steps, trains into town, ATMs, SIM and help numbers. No app, works offline: add it to your Home Screen and open it once while online.</p>
-<p><a class="th-pg" href="/bkk-pocket?src=visa_th">Suvarnabhumi Airport &rarr;</a><a class="th-pg" href="/dmk-pocket?src=visa_th">Don Mueang Airport &rarr;</a></p>
+<p><a class="th-pg" href="/bkk-pocket?src=visa_th">Suvarnabhumi Airport &rarr;</a><a class="th-pg" href="/dmk-pocket?src=visa_th">Don Mueang Airport &rarr;</a><a class="th-pg" href="/hkt-pocket?src=visa_th">Phuket Airport &rarr;</a><a class="th-pg" href="/cnx-pocket?src=visa_th">Chiang Mai Airport &rarr;</a></p>
 
 <h2 id="faq">Questions</h2>
 <div class="tv-faq">""" + faq_html + """</div>

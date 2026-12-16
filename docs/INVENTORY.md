@@ -284,6 +284,10 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w209_thai_pocket_links.py` | w209: the Bangkok airport Pocket Guides and the Thailand trip planner ticket on the two Thailand articles |
 | `w210_thai_pocket_support.py` | w210: the Ko-fi line and "Follow PackSmart" on the two Bangkok airport Pocket Guides (16 Dec 2026, B313). |
 | `w211_thailand_visa_page.py` | w211: the page /thailand-visa, "Do I need a visa for Thailand?" (16 Dec 2026, B316, owner: "Do 1 and 2"). |
+| `w212_thailand_essentials.py` | w212: a Thailand card on Travel Essentials (16 Dec 2026, B326, owner: "Do both", the Thailand audit: Travel Essentials |
+| `w213_thailand_hub_links.py` | w213: links into the /thailand hub (16 Dec 2026, B328, owner: "Do all four", the Thailand audit). |
+| `w214_hkt_pocket.py` | w214: the Phuket Airport (HKT) Pocket Guide, /hkt-pocket (16 Dec 2026, B330, owner: "some airport pocket guides are |
+| `w215_cnx_pocket.py` | w215: the Chiang Mai Airport (CNX) Pocket Guide, /cnx-pocket (16 Dec 2026, B329, owner: "some airport pocket guides |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_th.py` | budget_banner_th: the "What will your Thailand trip cost?" banner for /thailand (w205), linking the trip cost |
@@ -340,14 +344,14 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 **Top-level pages (27):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`
 
-**Pocket Guides (19):** `bkk-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
+**Pocket Guides (21):** `bkk-pocket.html`, `cnx-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `hkt-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.
 
 **Blog and guides (`public/blog/`, 118 pages).** Japan-related (20): `cost-of-living-japan.html`, `do-i-need-a-visa-for-japan.html`, `haneda-airport-guide.html`, `japan-7-day-itinerary-budget.html`, `japan-cherry-blossoms-2027.html`, `japan-etiquette.html`, `japan-itinerary-10-14-days.html`, `japan-onsen-guide.html`, `japan-travel-medical-insurance.html`, `japan-travel-packing-guide-from-india.html`, `japan-travel-packing-guide.html`, `kansai-airport-guide.html`, `kyoto-station-guide.html`, `kyoto-travel-guide.html`, `narita-airport-guide.html`, `osaka-station-guide.html`, `osaka-to-fukuoka.html`, `osaka-to-hiroshima.html`, `osaka-travel-guide.html`, `tokyo-station-guide.html`
 
 **Web stories (5):** `bali-travel-guide.html`, `malaysia-travel-guide.html`, `sri-lanka-travel-guide.html`, `thailand-travel-guide.html`, `vietnam-travel-guide.html`
 
-**Images:** 341 files in `public/images/`; site icons and logos in `public/`.
+**Images:** 349 files in `public/images/`; site icons and logos in `public/`.
 
 **Other public files:** `29fb25435f5d3e8a6f16020a2cf06fd0.txt`, `favicon-v2.ico`, `favicon.ico`, `home-map.json`, `home-plan.js`, `home-tour.js`, `llms.txt`, `packsmart-icon.svg`, `packsmart-logo-white.svg`, `packsmart-logo.svg`, `packsmart-phase1.js`, `packsmart-widgets.js`, `packy.js`, `robots.txt`, `sitemap.xml`
 

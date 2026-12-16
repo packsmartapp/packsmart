@@ -26,7 +26,7 @@ for p in pages:
         assert s.count("<h1") == 1, "more than one H1 in " + p
         continue
     # the Thailand guides (w207, w208, tools/th_pocket.py) write their own single H1 in the header
-    if os.path.basename(p) in ("bkk-pocket.html", "dmk-pocket.html"):
+    if os.path.basename(p) in ("bkk-pocket.html", "dmk-pocket.html", "hkt-pocket.html", "cnx-pocket.html"):
         assert s.count("<h1") == 1, "expected one H1 in " + p
         continue
     assert "<h1" not in s, "already has an H1: " + p

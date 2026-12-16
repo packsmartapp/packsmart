@@ -188,7 +188,8 @@ LEAVE = "".join([
         "Then follow <b>\"All Gates\"</b> up the escalator to the 3rd floor. Domestic to international: follow \"Departure Gates 1-6, 12-15, 21-26\" and keep right.",
         "Flying Thai Lion Air domestic to domestic? You must leave the terminal and check in again (no airline staff at the transfer point).",
         "Flying on from Suvarnabhumi? See the free shuttle in the Into town tab."]) +
-        read("\"Transfer Procedure\"")),
+        read("\"Transfer Procedure\"") +
+        xguide(KEY, "hkt", "Flying on to Phuket? Its Pocket Guide") + xguide(KEY, "cnx", "Flying on to Chiang Mai? Its Pocket Guide")),
     card("ticket", "Leaving Thailand", ul([
         "Check in at a counter, a self-service kiosk or online.",
         "Airports of Thailand's carry-on guide: up to 56 x 40 x 23 cm and 7 kg (your airline's own rule wins).",

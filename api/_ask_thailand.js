@@ -23,7 +23,7 @@ const words = s => (String(s).toLowerCase().normalize('NFKD').match(/[a-z0-9]+(?
 const stem = w => w.replace(/ies$/, 'y').replace(/(ings?|ed|es|s)$/, '');
 // words travellers use for what the official notes call by another name
 const ALIAS = {
-  bkk: ['suvarnabhumi'], dmk: ['don', 'mueang'], skytrain: ['bts'], subway: ['mrt'], metro: ['mrt', 'bts'], underground: ['mrt'],
+  bkk: ['suvarnabhumi'], dmk: ['don', 'mueang'], hkt: ['phuket'], cnx: ['chiang', 'mai'], skytrain: ['bts'], subway: ['mrt'], metro: ['mrt', 'bts'], underground: ['mrt'],
   doctor: ['ambulance', 'emergency', '1669'], hospital: ['ambulance', 'emergency', '1669'], sick: ['ambulance', 'emergency'], police: ['191', '1155'],
   scam: ['scams', 'fraud'], vape: ['e-cigarette', 'e-cigarettes'], vaping: ['e-cigarette'], weed: ['cannabis'], marijuana: ['cannabis'],
   money: ['baht', 'cash', 'atm'], atm: ['atms', 'cash'], card: ['cards', 'contactless'], arrival: ['tdac'], immigration: ['tdac', 'visa'],

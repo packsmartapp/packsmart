@@ -101,6 +101,17 @@ const CASES = [
   ['Do I need to carry my passport?', /passport/i],
   ['How long do I need to connect between flights in Bangkok?', /connection|transfer/i],
   ['Is it rainy season on Koh Samui in December?', /monsoon|season|gulf/i],
+  // B329, B330: the Chiang Mai and Phuket airport notes
+  ['How do I get from Phuket airport to Patong?', /smart bus/i],
+  ['Is there a bus from Phuket airport to Phuket Town?', /8411|phuket town/i],
+  ['Where can I buy a SIM card at Phuket airport?', /sim card at phuket/i],
+  ['How much is a taxi from Phuket airport?', /phuket airport into town|EVme/i],
+  ['Which baggage belt at Phuket airport?', /baggage belt|belts no/i],
+  ['How do I get from Chiang Mai airport to the old city?', /chiang mai airport into the old city|city bus/i],
+  ['Is Chiang Mai airport open 24 hours?', /06:00 – 24:00|open all night/i],
+  ['Is there an ATM at Chiang Mai airport?', /atms and money exchange counters at chiang mai/i],
+  ['Can I leave luggage at Chiang Mai airport?', /left luggage at chiang mai/i],
+  ['Is there a doctor at Chiang Mai airport?', /medical center/i],
 ];
 let fail = 0;
 // 16 Dec 2026 (B318): a visa question that names a passport gets the verdict note from api/_visa_th.js first;

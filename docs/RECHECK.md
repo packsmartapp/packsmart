@@ -28,7 +28,7 @@ Nothing.
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 
-## Later (263)
+## Later (267)
 
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **1 Feb 2027**, Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78) (docs/research/cherry-blossom-sources.md). Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs.
@@ -274,15 +274,19 @@ Nothing.
 - **17 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **17 Mar 2027**, Re-read the official sources in docs/research/snow-festival-sources.md (docs/research/snow-festival-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/bangkok-airports-sources.md (docs/research/thailand/bangkok-airports-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
+- **17 Mar 2027**, Re-read the official sources in docs/research/thailand/chiangmai-sources.md (docs/research/thailand/chiangmai-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/donmueang-sources.md (docs/research/thailand/donmueang-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/entry-sources.md (docs/research/thailand/entry-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/getting-around-sources.md (docs/research/thailand/getting-around-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/money-safety-sources.md (docs/research/thailand/money-safety-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
+- **17 Mar 2027**, Re-read the official sources in docs/research/thailand/phuket-sources.md (docs/research/thailand/phuket-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/prices-sources.md (docs/research/thailand/prices-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/suvarnabhumi-sources.md (docs/research/thailand/suvarnabhumi-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Dated facts on /bkk-pocket (/bkk-pocket). Oldest 'checked' date 16 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **17 Mar 2027**, Dated facts on /cnx-pocket (/cnx-pocket). Oldest 'checked' date 16 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /dmk-pocket (/dmk-pocket). Oldest 'checked' date 16 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
-- **17 Mar 2027**, Dated facts on /thailand (/thailand). Oldest 'checked' date 16 Dec 2026 (10 dated facts). Fix in the generator that owns the page.
+- **17 Mar 2027**, Dated facts on /hkt-pocket (/hkt-pocket). Oldest 'checked' date 16 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
+- **17 Mar 2027**, Dated facts on /thailand (/thailand). Oldest 'checked' date 16 Dec 2026 (14 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand-budget (/thailand-budget). Oldest 'checked' date 16 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand-visa (/thailand-visa). Oldest 'checked' date 16 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.

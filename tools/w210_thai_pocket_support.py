@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
-KEYS = ["bkk", "dmk"]
+KEYS = ["bkk", "dmk", "hkt", "cnx"]
 KOFI = "https://ko-fi.com/packsmartapp"
 W = "w210"
 

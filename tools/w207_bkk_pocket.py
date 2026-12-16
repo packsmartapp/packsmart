@@ -104,6 +104,8 @@ TOWN = "".join([
         "Only for passengers with an onward flight: show your ticket and passport.",
         "Counter: +66 84 718 8800."]) +
         xguide(KEY, "dmk", "Don Mueang Pocket Guide") +
+        xguide(KEY, "hkt", "Flying on to Phuket? Its Pocket Guide") +
+        xguide(KEY, "cnx", "Flying on to Chiang Mai? Its Pocket Guide") +
         src_line("Airports of Thailand, read 16 December 2026.")),
 ])
 

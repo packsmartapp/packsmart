@@ -13,7 +13,7 @@ ROOT = os.getcwd()
 PAGE = os.path.join(ROOT, "public", "travel-essentials.html")
 START, END = "<!--ps-th-essentials:start-->", "<!--ps-th-essentials:end-->"
 
-for k in ("thailand", "bkk-pocket", "dmk-pocket"):
+for k in ("thailand", "bkk-pocket", "dmk-pocket", "hkt-pocket", "cnx-pocket"):
     if not os.path.isfile(os.path.join(ROOT, "public", k + ".html")):
         sys.exit("w212: missing /%s" % k)
 
@@ -36,10 +36,10 @@ BLOCK = START + (
     '@media (max-width:600px){.te-th{align-items:flex-start;padding:16px}.te-th-ic{width:44px;height:44px}}</style>'
     '<div class="te-th" data-ps-hub="thailand">' + LOTUS + '<div class="te-th-b"><span class="te-th-k">Thailand</span>'
     '<h3>Going to Thailand?</h3>'
-    '<p>The visa check, a trip cost calculator and Ask Packy in one place, plus Pocket Guides for both Bangkok airports. '
+    '<p>The visa check, a trip cost calculator and Ask Packy in one place, plus Pocket Guides for the Bangkok, Phuket and Chiang Mai airports. '
     'No app, works offline.</p>'
     '<div class="te-th-l"><a class="te-th-main" href="/thailand?src=essentials">Open the Thailand hub &rarr;</a>'
-    '<a href="/bkk-pocket?src=essentials">Suvarnabhumi (BKK)</a><a href="/dmk-pocket?src=essentials">Don Mueang (DMK)</a></div>'
+    '<a href="/bkk-pocket?src=essentials">Suvarnabhumi (BKK)</a><a href="/dmk-pocket?src=essentials">Don Mueang (DMK)</a><a href="/hkt-pocket?src=essentials">Phuket (HKT)</a><a href="/cnx-pocket?src=essentials">Chiang Mai (CNX)</a></div>'
     '</div></div>'
     '<script>(function(){var b=document.querySelector(\'.te-th\');if(b)b.addEventListener(\'click\',function(e){'
     'var a=e.target.closest(\'a\');if(a&&window.gtag)gtag(\'event\',\'hub_card\',{from:\'essentials_th\',link:a.getAttribute(\'href\')})})})();</script>'

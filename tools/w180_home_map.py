@@ -146,7 +146,7 @@ def build():
                        if f.endswith(".html") and 'data-country="japan"' in open(os.path.join(ROOT, "public", "blog", f)).read()])
     n_countries = len(countries) + 1
     # the Thailand Pocket Guides (w207, w208) count in the hero line too, not on the Japan map (16 Dec 2026, B309)
-    TH_POCKET = sum(1 for k in ("bkk", "dmk") if os.path.isfile(os.path.join(ROOT, "public", k + "-pocket.html")))
+    TH_POCKET = sum(1 for k in ("bkk", "dmk", "hkt", "cnx") if os.path.isfile(os.path.join(ROOT, "public", k + "-pocket.html")))
     if pocket != 17:
         die("expected 17 Pocket Guides on the Japan map, found %d" % pocket)
 

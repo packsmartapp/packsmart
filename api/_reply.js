@@ -52,7 +52,7 @@ export function askContext(c, names) {
   const out = { topic: '', prev: '', about: 'your email from PackSmart', country: 'japan' };
   if (!c) return out;
   // (B311) a Thailand chat or a Bangkok airport guide's email: Thailand's Packy answers the reply
-  if (c.c === 'thailand' || (c.k === 'guide' && /^(bkk|dmk)$/.test(c.g || ''))) {
+  if (c.c === 'thailand' || (c.k === 'guide' && /^(bkk|dmk|hkt|cnx)$/.test(c.g || ''))) {
     out.country = 'thailand';
     if (c.k === 'guide') { out.prev = 'About the ' + ((names && names[c.g]) || c.g) + ' Pocket Guide.'; out.about = 'the ' + ((names && names[c.g]) || c.g) + ' Pocket Guide'; }
     else if (c.k === 'budget') { out.prev = 'About my Thailand trip budget.'; out.about = 'your Thailand trip budget'; }   // B312
