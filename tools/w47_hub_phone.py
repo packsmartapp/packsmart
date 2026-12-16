@@ -2,7 +2,8 @@
 """
 w47: "Your pocket guides" block on the Travel Essentials hub, version 3: white card, plain-English explanation of what a
 pocket guide is, a 3-step "how to save it", and an iPhone-style home screen showing the guide icons (tappable).
-Replaces the w46 block. Reads tools/pocket_guides.json (optional "short" per guide; default is the first word of the name).
+Replaces the w46 block. 16 Dec 2026 (B327, owner: "Fix Install wording"): "Add it to your Home Screen", never "Install", and no "Free" (CLAUDE.md).
+Reads tools/pocket_guides.json (optional "short" per guide; default is the first word of the name).
 
 Run from the repo root, after w46:  python3 tools/w47_hub_phone.py
 Idempotent: rebuilds the block from the registry and writes only if it changed (22 Nov 2026: was marker-only). The section keeps the old pocket-hub-v2 marker too, so re-running w46 will not bring the old block back.
@@ -145,7 +146,7 @@ def build_section():
         '</ul>'
         '<div class="ph-how"><h3>Save it in three taps</h3><ol>'
         '<li><span>Open a guide on your phone.</span></li>'
-        '<li><span>Android: tap <b>Install</b>. iPhone: tap Share, then <b>Add to Home Screen</b>.</span></li>'
+        '<li><span>Add it to your Home Screen. iPhone: tap Share, then <b>Add to Home Screen</b>. Android: open the browser menu, then <b>Add to Home screen</b>.</span></li>'
         '<li><span>Open it from your home screen whenever you need it.</span></li>'
         '</ol></div></div>'
         '<div class="ph-side">' + top +
@@ -154,7 +155,7 @@ def build_section():
         '<div class="ph-widget" aria-hidden="true"><b>Works offline</b><span>Saved on your phone, no signal needed</span></div>'
         + "".join(pages) +
         '<div class="ph-dots" aria-hidden="true">' + dots + '</div><div class="ph-home" aria-hidden="true"></div></div></div>'
-        '<p class="ph-cap">Tap an icon to open a guide. Free, no app store, no account.</p>' + more + '</div>' + (JS if multi else "") + '</section>')
+        '<p class="ph-cap">Tap an icon to open a guide. No app, no sign-up, works offline.</p>' + more + '</div>' + (JS if multi else "") + '</section>')
 
 
 hub = open(HUB, encoding="utf-8").read()
