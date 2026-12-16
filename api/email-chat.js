@@ -21,7 +21,7 @@ import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from '.
 import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE, ROUTE_TH as GM_ROUTE_TH } from './_guide_mail.js';
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
 import { verdictTh, PASSPORTS as TV_PASS, COMMON as TV_COMMON, evisaLine as tvEvisa, SRC as TV_SRC, CHECKED as TV_CHECKED } from './_visa_th.js';
-import { parse as tbParse, compute as tbCompute, AREAS as TB_AREAS, D as TB_D } from './_th_budget.js';
+import { parse as tbParse, compute as tbCompute, AREAS as TB_AREAS, D as TB_D, conv as tbConv, rateNote as tbRate } from './_th_budget.js';
 const TB_CHECKED = TB_D.checked;
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
 import { ROWS as SK_ROWS, MEANS as SK_MEANS, PLAN as SK_PLAN, FORECAST as SK_FORECAST, CHECKED as SK_CHECKED, onDates as skDates } from './_sakura_mail.js';
@@ -505,6 +505,8 @@ async function sendBudgetTh(req, res, b, email, origin) {
   if (!st) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
   const R = tbCompute(st);
   if (!(R.total > 0)) return res.status(400).json({ ok: false, error: 'Please add something to your trip first.' });
+  // (B320) the reader's "Show my total in" currency from the address, under the baht, at the page's round rates
+  const cvT = tbConv(st.cu, R.total), cvNote = tbRate(st.cu);
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   const wait = waitFor('budget-to:' + email, BUDGET_PER_EMAIL);
   if (wait) return res.status(429).json({ ok: false, error: 'You have emailed this budget to this address ' + BUDGET_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' });
@@ -533,6 +535,7 @@ async function sendBudgetTh(req, res, b, email, origin) {
     '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(trip) + '</p>' +
     '<div style="background:#6e1820;border-radius:14px;padding:18px 16px;color:#ffffff;border-bottom:5px solid #f6d57a;">' +
     '<div style="font-size:13px;color:#f3d9c9;">Your total</div><div style="font-size:28px;font-weight:bold;color:#f6d57a;margin:4px 0;">' + baht(R.total) + '</div>' +
+    (cvT ? '<div style="font-size:16px;font-weight:bold;color:#ffffff;margin:0 0 6px;">About ' + esc(cvT) + (ppl > 1 ? ', or ' + esc(tbConv(st.cu, R.total / ppl)) + ' a person' : '') + '</div><div style="font-size:12px;color:#f3d9c9;margin:0 0 8px;">At ' + esc(cvNote) + '.</div>' : '') +
     '<div style="font-size:13px;color:#f3d9c9;">' + (ppl > 1 ? 'About ' + baht(R.total / ppl) + ' a person. ' : '') + 'Official fees and fares: ' + baht(R.official) + '. Your own hotel, food and flight figures are as you typed them.</div></div>' +
     '<p style="text-align:center;margin:22px 0 10px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open your budget</a></p>' +
     '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 22px;">Change anything there. Prices change, so check at the gate or the pier.</p>' +
@@ -549,7 +552,7 @@ async function sendBudgetTh(req, res, b, email, origin) {
     askLine(SITE, 'budget_email', 'thailand') +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
     '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
-  const text = 'Your Thailand trip budget\n' + trip + '\n\nYour total: ' + baht(R.total) + (ppl > 1 ? ' (about ' + baht(R.total / ppl) + ' a person)' : '') + '\nOfficial fees and fares: ' + baht(R.official) + '\n\nOpen your budget: ' + open + '\n\n' +
+  const text = 'Your Thailand trip budget\n' + trip + '\n\nYour total: ' + baht(R.total) + (ppl > 1 ? ' (about ' + baht(R.total / ppl) + ' a person)' : '') + (cvT ? '\nAbout ' + cvT + ', at ' + cvNote + '.' : '') + '\nOfficial fees and fares: ' + baht(R.official) + '\n\nOpen your budget: ' + open + '\n\n' +
     R.lines.map(l => '- ' + l[1] + ': ' + baht(l[2]) + (l[3] ? ' (' + l[3] + ')' : '')).join('\n') +
     '\n\nNext for your trip:\n' + TB_NEXT.map(x => '- ' + x[0] + ': ' + link(x[2]) + (x[3] ? ' (partner link)' : '')).join('\n') +
     '\n\nLanding in Bangkok? Save the airport Pocket Guide (no app, works offline):\n' + pgs.map(p => '- ' + p[1] + ': ' + SITE + '/' + p[0] + '-pocket?src=budget_email').join('\n') +
@@ -557,7 +560,7 @@ async function sendBudgetTh(req, res, b, email, origin) {
   let step = 'connect';
   try {
     step = 'traveller';
-    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'budget', c: 'thailand' }), to: email, subject: 'Your Thailand trip budget: ' + baht(R.total), html, text });
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'budget', c: 'thailand' }), to: email, subject: 'Your Thailand trip budget: ' + baht(R.total) + (cvT ? ' (about ' + cvT + ')' : ''), html, text });
     step = 'copy';
     await t.sendMail({
       from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',

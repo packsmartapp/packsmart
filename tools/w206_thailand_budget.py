@@ -60,12 +60,35 @@ for txt in ("Koh Samui (Nathon) **450**", "passenger) **200 baht**", "**350** fo
     if txt not in pr:
         tp.die(W, "prices-sources.md no longer says %r" % txt)
 
+# (B320, 16 Dec 2026, owner: "the pricing is in Baht - for tourists that may be difficult to understand") the total and
+# the per-person figure can be shown in another currency, at round rates worked out here from the European Central
+# Bank's euro reference rates (read 16 December 2026, the rates of 15 December 2026); every line stays in baht, the
+# price at the gate. [code, name, sign, baht per unit, round to]
+ECB_DATE = "15 December 2026"
+ECB = {"USD": 1.0733, "GBP": 0.83685, "AUD": 1.6661, "INR": 98.7385, "PHP": 68.759, "THB": 36.460}
+_per = lambda c: ECB["THB"] / ECB[c]          # baht per unit of c
+CUR = [["thb", "Thai baht", "\u0e3f", 1, 1],
+       ["usd", "US dollars", "US$", round(_per("USD")), 1],
+       ["eur", "Euros", "\u20ac", round(ECB["THB"], 1), 1],
+       ["gbp", "British pounds", "\u00a3", round(_per("GBP"), 1), 1],
+       ["aud", "Australian dollars", "A$", round(_per("AUD"), 1), 1],
+       ["inr", "Indian rupees", "\u20b9", round(1 / round(ECB["INR"] / ECB["THB"], 1), 6), 10],
+       ["php", "Philippine pesos", "\u20b1", round(1 / round(ECB["PHP"] / ECB["THB"], 1), 6), 10]]
+RATE_LINE = {"usd": "about %d baht to the US dollar" % round(_per("USD")),
+             "eur": "about %.1f baht to the euro" % ECB["THB"],
+             "gbp": "about %.1f baht to the pound" % _per("GBP"),
+             "aud": "about %.1f baht to the Australian dollar" % _per("AUD"),
+             "inr": "about \u20b9%.1f to the baht" % (ECB["INR"] / ECB["THB"]),
+             "php": "about \u20b1%.1f to the baht" % (ECB["PHP"] / ECB["THB"])}
+RATES_SRC = "European Central Bank reference rates of " + ECB_DATE
+
 DATA = {
     "sights": [{"id": s[0], "area": s[1], "name": s[2], "a": s[3], "c": s[4], "rule": s[5], "src": s[6]} for s in P.SIGHTS],
     "ferries": [{"id": f[0], "name": f[1], "opts": [{"v": o[0], "label": o[1], "p": o[2], "src": o[3]} for o in f[2]]}
                 for f in P.FERRIES],
     "arrive": [{"v": a[0], "label": a[1], "pp": a[2], "flat": a[3], "src": a[4]} for a in P.ARRIVE],
     "bts": P.BTS_PASS, "boat": P.BOAT_ORANGE, "ex": P.EXAMPLE, "checked": P.CHECKED,
+    "cur": CUR, "rateLine": RATE_LINE, "ratesSrc": RATES_SRC,
 }
 JS_DATA = json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/")
 
@@ -87,11 +110,20 @@ export function parse(q) {
   if (!('ad' in P)) return null;
   st.s = String(P.s || '').split('.').filter(id => D.sights.some(x => x.id === id));
   st.ar = D.arrive.some(x => x.v === P.ar) ? P.ar : 'none';
+  st.cu = D.cur.some(c => c[0] === P.cu) ? P.cu : 'thb';
   st.f = {};
   String(P.f || '').split('.').forEach(x => { const [id, o] = x.split('_'); const fr = D.ferries.find(y => y.id === id); if (fr && fr.opts.some(y => y.v === o)) st.f[id] = o; });
   return st;
 }
 const fmt = n => '\u0E3F' + Math.round(n).toLocaleString('en-US');
+// (B320) a baht amount in the reader's chosen currency, at the round rate on the page; '' for baht
+export function conv(cu, n) {
+  const c = D.cur.find(x => x[0] === cu);
+  if (!c || cu === 'thb') return '';
+  const v = Math.max(c[4], Math.round(n / c[3] / c[4]) * c[4]);
+  return c[2] + v.toLocaleString('en-US');
+}
+export function rateNote(cu) { return cu && cu !== 'thb' && D.rateLine[cu] ? D.rateLine[cu] + ' (' + D.ratesSrc + '); your bank\'s rate will differ' : ''; }
 // the same sums as the page's calc(); lines are [group, name, baht, source]
 export function compute(st) {
   const ad = st.ad, kt = st.kt, ks = st.ks, ppl = ad + kt + ks, n = st.nb + st.nc + st.na + st.ng, L = [];
@@ -216,6 +248,9 @@ CSS = """<style id="tb-css">
 .tb-rc-t{margin:12px 18px 0;padding:14px 0 6px;border-top:2px dashed #6e1820;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .tb-rc-t span{font-weight:800;color:#6e1820}.tb-rc-t b{font-size:2rem;letter-spacing:-.02em;color:#a3242c}
 .tb-rc-pp{margin:0 18px;font-size:.88rem;color:#4b5563}
+.tb-conv{margin:8px 18px 0;font-size:.95rem;font-weight:700;color:#6e1820;line-height:1.4}.tb-conv small{display:block;font-weight:400;font-size:.76rem;color:#6b7280;margin-top:2px}
+.tb-cur{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 18px 0;font-size:.85rem;color:#4b5563}
+.tb-cur select{font:inherit;font-size:.88rem;padding:6px 10px;border:1.5px solid #e4cfc0;border-radius:10px;background:#fff;color:#0f0f23;max-width:100%}
 .tb-rc-a{display:flex;gap:8px;padding:14px 18px 16px;flex-wrap:wrap}
 .tb-rc-a button{flex:1 1 auto;white-space:nowrap;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #6e1820;background:#fff;color:#6e1820}
 .tb-rc-a button.tb-pri{background:#a3242c;color:#fff;border-color:#a3242c}
@@ -308,7 +343,9 @@ BODY = """<!-- th-body -->
 <div class="tb-rc-b" id="tbLines" aria-live="polite"></div>
 <div class="tb-rc-t"><span>Total</span><b id="tbTotal">&#3647;0</b></div>
 <p class="tb-rc-pp" id="tbPP"></p>
-<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm">&#128233; Email me my budget</button><button type="button" id="tbCopy">Copy my total</button><button type="button" id="tbPrint">Print</button><button type="button" id="tbReset">Start again</button></div>
+<p class="tb-conv" id="tbConv" hidden></p>
+<div class="tb-cur"><label for="tbCur">Show my total in</label><select id="tbCur">""" + "".join('<option value="%s">%s (%s)</option>' % (c[0], c[1], c[2]) for c in CUR) + """</select></div>
+<div class="tb-rc-a"><button type="button" class="tb-pri" id="tbMail" aria-expanded="false" aria-controls="tbEm">&#128233; Email me my budget</button><button type="button" id="tbCopy">Copy my total</button><button type="button" id="tbReset">Start again</button></div>
 <div class="tb-em" id="tbEm" hidden><form id="tbEmF" novalidate><label for="tbEmA">Your email</label><div class="tb-em-r"><input id="tbEmA" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" class="tb-pri" id="tbEmB">Send</button></div><p class="tb-em-s">One email with your total and a link that opens it again. No sign-up. <a href="/privacy-policy#packy-email-words">Privacy</a></p><p class="tb-em-e" id="tbEmE" role="alert" hidden></p></form></div>
 <p class="tb-rc-f">Official prices as read on """ + P.CHECKED + """, each with its source. Prices change: check at the gate or the pier. PackSmart sells nothing on this page.</p>
 </aside>
@@ -339,6 +376,9 @@ var $=function(i){return document.getElementById(i)};
 function ga(step,x){try{if(window.gtag)gtag('event','th_budget',Object.assign({event_category:'engagement',step:step,page_path:location.pathname},x||{}));}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n){return '\\u0E3F'+Math.round(n).toLocaleString('en-US');}
+// (B320) the total in another currency, at the round rate on the page; the lines stay in baht
+var CU='thb';function cur(){return D.cur.filter(function(c){return c[0]===CU;})[0]||D.cur[0];}
+function cfmt(n){var c=cur(),v=Math.max(c[4],Math.round(n/c[3]/c[4])*c[4]);return c[2]+v.toLocaleString('en-US');}
 function num(id){var v=parseInt(($(id).value||'').replace(/[^0-9]/g,''),10);return isNaN(v)||v<0?0:v;}
 function out(id){return parseInt($(id).textContent,10)||0;}
 var AREAS=['bkk','cnx','and','gulf'],touched=false,last='';
@@ -370,7 +410,8 @@ function calc(){
   $('tbLines').innerHTML=L.join('');
   $('tbTotal').textContent=fmt(t);$('tbPillT').textContent=fmt(t);
   $('tbPP').textContent=ppl>1?'About '+fmt(t/ppl)+' a person. Official fees and fares: '+fmt(t-own)+'.':'Official fees and fares: '+fmt(t-own)+'.';
-  last='My Thailand trip ('+ppl+' '+(ppl>1?'people':'person')+', '+n+' nights): '+fmt(t)+' in all, '+fmt(t-own)+' of it official fees and fares. Worked out on PackSmart: https://www.packsmartapp.com/thailand-budget';
+  var cv=$('tbConv');if(CU==='thb'){cv.hidden=true;}else{cv.hidden=false;cv.innerHTML='About '+esc(cfmt(t))+(ppl>1?', or '+esc(cfmt(t/ppl))+' a person':'')+'<small>At '+esc(D.rateLine[CU])+' ('+esc(D.ratesSrc)+'). Your bank&rsquo;s rate will differ.</small>';}
+  last='My Thailand trip ('+ppl+' '+(ppl>1?'people':'person')+', '+n+' nights): '+fmt(t)+(CU!=='thb'?' (about '+cfmt(t)+')':'')+' in all, '+fmt(t-own)+' of it official fees and fares. Worked out on PackSmart: https://www.packsmartapp.com/thailand-budget';
   window.__tbTotal=t;window.__tbQ=qs();saveUrl();
   document.querySelectorAll('[data-step]').forEach(function(bt){var o=$(bt.getAttribute('data-step')),v=parseInt(o.textContent,10),d=+bt.getAttribute('data-d');
     bt.disabled=d<0?v<=+o.getAttribute('data-min'):v>=+o.getAttribute('data-max');});
@@ -380,11 +421,17 @@ var KEYS={ad:'tbAd',kt:'tbKt',ks:'tbKs',nb:'tbN_bkk',nc:'tbN_cnx',na:'tbN_and',n
 function qs(){var q=[];Object.keys(KEYS).forEach(function(k){q.push(k+'='+out(KEYS[k]));});
   Object.keys(OWN).forEach(function(k){var v=num(OWN[k]);if(v)q.push(k+'='+v);});q.push('r='+Math.max(1,num('tbRooms')||1));
   q.push('s='+[].map.call(document.querySelectorAll('[data-sight]:checked'),function(c){return c.getAttribute('data-sight');}).join('.'));
-  q.push('ar='+$('tbArr').value);
+  q.push('ar='+$('tbArr').value);if(CU!=='thb')q.push('cu='+CU);
   q.push('f='+[].filter.call(document.querySelectorAll('[data-ferry]'),function(x){return x.value;}).map(function(x){return x.getAttribute('data-ferry')+'_'+x.value;}).join('.'));
   return q.join('&');}
 var KEEPQ=(function(){var k=[];try{new URLSearchParams(location.search).forEach(function(v,n){if(/^(src|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|utm_[a-z]+)$/.test(n))k.push(encodeURIComponent(n)+'='+encodeURIComponent(v));});}catch(e){}return k.length?k.join('&')+'&':'';})();
 var SAVE=false;function saveUrl(){if(!SAVE)return;try{history.replaceState(null,'',location.pathname+'?'+KEEPQ+qs()+location.hash);}catch(e){}}
+// (B320) the currency: from the address, else an India or Philippines ad, else the reader's last choice, else baht
+(function(){var P,ok=function(v){return D.cur.some(function(c){return c[0]===v;});},v='';try{P=new URLSearchParams(location.search);v=P.get('cu')||'';
+  if(!ok(v)){var src=P.get('src')||'';v=/_in($|[-_])/.test(src)?'inr':/_ph($|[-_])/.test(src)?'php':'';}}catch(e){}
+  if(!ok(v)){try{v=localStorage.getItem('tbCur')||'';}catch(e){}}
+  CU=ok(v)?v:'thb';$('tbCur').value=CU;})();
+$('tbCur').addEventListener('change',function(){CU=this.value;try{localStorage.setItem('tbCur',CU);}catch(e){}ga('currency',{currency:CU});SAVE=true;calc();});
 (function load(){var P;try{P=new URLSearchParams(location.search);}catch(e){return;}if(!P.has('ad'))return;
   function cl(o,v){var x=parseInt(v,10);if(isNaN(x))return;$(o).textContent=Math.max(+$(o).getAttribute('data-min'),Math.min(+$(o).getAttribute('data-max'),x));}
   Object.keys(KEYS).forEach(function(k){if(P.has(k))cl(KEYS[k],P.get(k));});
@@ -400,7 +447,6 @@ document.querySelectorAll('[data-step]').forEach(function(bt){bt.addEventListene
   var o=$(bt.getAttribute('data-step')),v=parseInt(o.textContent,10)+(+bt.getAttribute('data-d'));
   o.textContent=Math.max(+o.getAttribute('data-min'),Math.min(+o.getAttribute('data-max'),v));touch();});});
 document.querySelectorAll('#calc input,#calc select').forEach(function(el){el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',touch);});
-$('tbPrint').addEventListener('click',function(){ga('print');window.print();});
 $('tbCopy').addEventListener('click',function(){var b=this;ga('copy');
   function ok(){b.textContent='Copied \\u2713';setTimeout(function(){b.textContent='Copy my total';},1800);}
   try{navigator.clipboard.writeText(last).then(ok,function(){b.textContent='Select and copy the total';});}catch(e){b.textContent='Select and copy the total';}});
