@@ -288,6 +288,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w213_thailand_hub_links.py` | w213: links into the /thailand hub (16 Dec 2026, B328, owner: "Do all four", the Thailand audit). |
 | `w214_hkt_pocket.py` | w214: the Phuket Airport (HKT) Pocket Guide, /hkt-pocket (16 Dec 2026, B330, owner: "some airport pocket guides are |
 | `w215_cnx_pocket.py` | w215: the Chiang Mai Airport (CNX) Pocket Guide, /cnx-pocket (16 Dec 2026, B329, owner: "some airport pocket guides |
+| `w216_thailand_safetywing.py` | w216: the SafetyWing travel medical insurance box, with the PACKSMART26 reward code, on the three Thailand pages |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_th.py` | budget_banner_th: the "What will your Thailand trip cost?" banner for /thailand (w205), linking the trip cost |
