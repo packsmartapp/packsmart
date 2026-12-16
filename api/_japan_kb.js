@@ -17888,7 +17888,7 @@ export default [
 },
 {
 "t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources",
-"x": "Re-read 13 Dec 2026 (snowfes.com top page, News list and FAQ): nothing new since news 953 (25 Nov 2026); no 2027 programme, sculpture themes or site details posted yet; the FAQ still gives the 2026 figures and the 2027 dates as above.",
+"x": "Re-read 16 Dec 2026 (snowfes.com top page, News list, FAQ, the Odori, Tsudome and Susukino pages and the International Snow Sculpture Contest page): still nothing new since news 953; every site page and the contest page still say \"下記の情報は2026年開催内容となります。2027年開催内容は2026年12月中旬より更新予定です。\"; news 953 is now headed \"【受付は終了しました】\" (the building-tour applications are closed).\n\nRe-read 13 Dec 2026 (snowfes.com top page, News list and FAQ): nothing new since news 953 (25 Nov 2026); no 2027 programme, sculpture themes or site details posted yet; the FAQ still gives the 2026 figures and the 2027 dates as above.",
 "u": []
 },
 {
@@ -17925,7 +17925,7 @@ export default [
 },
 {
 "t": "snow festival > Sapporo Snow Festival 2027: verified facts and sources > 1. Dates, sites and hours > Before the festival (what visitors can and cannot watch)",
-"x": "- Odori and Tsudome cannot be entered before opening: \"大通会場・つどーむ会場は、残念ながら会期前に会場に入ることはできません。\" Susukino: \"すすきの会場は、会期前3日頃から氷像の制作が始まり、直前にはその制作風景を見ることができます。\" (FAQ). 2026 guidebook: \"※2月3日（火）までの準備期間は会場に入ることはできません\".\n- Large-sculpture building tour, 2027 (news 953, 25 Nov 2026): Sat 23 Jan 2027, two sessions 13:00–14:15 and 15:00–16:15, 50 people each, lottery if oversubscribed; place \"大通公園4・5・ 7・8丁目（予定）\"; apply 25 Nov to 13 Dec 2026 by the city call centre's web form or phone 011-222-4894 (8:00–21:00); winners notified by post in late December. The page is in Japanese only.",
+"x": "- Odori and Tsudome cannot be entered before opening: \"大通会場・つどーむ会場は、残念ながら会期前に会場に入ることはできません。\" Susukino: \"すすきの会場は、会期前3日頃から氷像の制作が始まり、直前にはその制作風景を見ることができます。\" (FAQ). 2026 guidebook: \"※2月3日（火）までの準備期間は会場に入ることはできません\".\n- Large-sculpture building tour, 2027 (news 953, 25 Nov 2026; applications closed, \"【受付は終了しました】\", read 16 Dec 2026, so tell readers it is too late to apply): Sat 23 Jan 2027, two sessions 13:00–14:15 and 15:00–16:15, 50 people each, lottery if oversubscribed; place \"大通公園4・5・ 7・8丁目（予定）\"; apply 25 Nov to 13 Dec 2026 by the city call centre's web form or phone 011-222-4894 (8:00–21:00); winners notified by post in late December. The page is in Japanese only.",
 "u": []
 },
 {
