@@ -145,6 +145,8 @@ def build():
     jp_articles = len([f for f in os.listdir(os.path.join(ROOT, "public", "blog"))
                        if f.endswith(".html") and 'data-country="japan"' in open(os.path.join(ROOT, "public", "blog", f)).read()])
     n_countries = len(countries) + 1
+    # the Thailand Pocket Guides (w207, w208) count in the hero line too, not on the Japan map (16 Dec 2026, B309)
+    TH_POCKET = sum(1 for k in ("bkk", "dmk") if os.path.isfile(os.path.join(ROOT, "public", k + "-pocket.html")))
     if pocket != 17:
         die("expected 17 Pocket Guides on the Japan map, found %d" % pocket)
 
@@ -263,7 +265,7 @@ def build():
              '<p class="hm-eye">Going to Japan?</p><h2 id="hmJpT">Six places to start</h2><div class="hm-jts">%s</div></div></section>'
              '<section class="hm-list" id="destinations" aria-labelledby="hmListT"><div class="hm-wrap">'
              '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
-             % (n_countries, jp_articles, pocket, chips, jchips, len(jp_places), tour_v(), tiles, jp_list,
+             % (n_countries, jp_articles, pocket + TH_POCKET, chips, jchips, len(jp_places), tour_v(), tiles, jp_list,
                 "".join(groups), extra)
              + "<style id=\"hm-css\">" + CSS + LOWER_CSS + TOUR_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
              + "</script>" + END)

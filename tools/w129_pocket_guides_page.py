@@ -46,6 +46,21 @@ for g in guides:
     if "['%s', " % g["key"] not in _mail:
         die("api/email-chat.js POCKET_ICONS lacks the %s guide" % g["key"])
 
+# The Thailand guides (16 Dec 2026, B309): built by w207 and w208, not in the registry (a dozen Japan scripts read it),
+# listed here so the page shows every guide. Their email card comes later, so no POCKET_ICONS check for them yet.
+THAI = [
+    {"key": "bkk", "name": "Suvarnabhumi Airport", "type": "Airport", "rank": -1, "country": "Thailand", "stop": "Bangkok",
+     "icon": "bkk-icon-192.png", "blurb": "Arrival steps, the train, taxis and buses into Bangkok, ATMs, SIM cards and help numbers."},
+    {"key": "dmk", "name": "Don Mueang Airport", "type": "Airport", "country": "Thailand", "stop": "Bangkok",
+     "icon": "dmk-icon-192.png", "blurb": "Which terminal, the Red Line, buses and taxis, ATMs, SIM cards, connections and help."},
+]
+for g in THAI:
+    if not os.path.isfile(os.path.join(PUB, g["key"] + "-pocket.html")):
+        die("guide page missing: %s-pocket.html" % g["key"])
+    if not os.path.isfile(os.path.join(PUB, "images", g["icon"])):
+        die("guide icon missing: images/" + g["icon"])
+guides = guides + THAI
+
 about = open(os.path.join(PUB, "about.html"), encoding="utf-8").read()
 i_hero = about.find("<!-- HERO -->")
 i_foot = about.find('<footer class="footer">')
@@ -54,8 +69,8 @@ if i_hero < 0 or i_foot < 0 or i_foot < i_hero:
 head, tail = about[:i_hero], about[i_foot:]
 
 N = len(guides)
-TITLE = "Pocket Guides: Japan's Stations and Airports on Your Phone | PackSmart"
-DESC = ("All %d PackSmart Pocket Guides for Japan's stations and airports: exits, platforms, lockers, cash and help. "
+TITLE = "Pocket Guides: Japan and Bangkok Stations and Airports | PackSmart"
+DESC = ("All %d PackSmart Pocket Guides for Japan's stations and airports and Bangkok's two airports: exits, cash, SIM and help. "
         "No app, works offline once added to your Home Screen.") % N
 
 
@@ -100,19 +115,19 @@ CSS = """<style id="pg-all-css">
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
 # The guides as an ItemList, so search and AI tools see all of them and the count (7 Dec 2026).
-_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "PackSmart Pocket Guides for Japan's stations and airports",
+_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "PackSmart Pocket Guides for Japan's stations and airports and Bangkok's airports",
        "numberOfItems": N, "itemListElement": [
            {"@type": "ListItem", "position": i + 1, "name": g["name"] + " Pocket Guide",
             "url": "https://www.packsmartapp.com/%s-pocket" % g["key"]} for i, g in enumerate(guides)]}
 LD = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(_ld, ensure_ascii=False).replace("</", "<\\/")
 head = head.replace("</head>", CSS + LD + "</head>", 1)
 
-countries = reg.get("country_order") or sorted({g["country"] for g in guides})
+countries = (reg.get("country_order") or sorted({g["country"] for g in guides if g["country"] != "Thailand"})) + ["Thailand"]
 stops = reg.get("stop_order", {})
 body = ['<main class="pga">',
         '<section class="pga-hero"><span class="pga-pill">No app, works offline</span>',
         '<h1>Pocket Guides</h1>',
-        '<p>%d station and airport guides for Japan, on your phone: exits, platforms, lockers, cash, first and last trains, and where to '
+        '<p>%d station and airport guides for Japan and Bangkok, on your phone: exits, platforms, lockers, cash, first and last trains, and where to '
         'get help. Facts come from the stations&rsquo; and airports&rsquo; own pages, each with the date we checked it.</p>' % N,
         '<p>Open one before you travel and add it to your Home Screen, and it keeps working with no signal.</p></section>']
 for c in countries:
@@ -126,7 +141,7 @@ for c in countries:
         body.append('<h2 style="font-size:1.5rem">%s</h2>' % html.escape(c))
     for s in keys:
         body.append('<h2>%s</h2><div class="pga-grid">' % html.escape(s))
-        for g in sorted(by_stop[s], key=lambda g: (g["type"] != "Airport", g["name"])):
+        for g in sorted(by_stop[s], key=lambda g: (g["type"] != "Airport", g.get("rank", 0), g["name"])):
             body.append('<a class="pga-card" href="/%s-pocket?src=all"><img src="/images/%s" alt="" width="56" height="56" loading="lazy">'
                         '<div><b>%s</b><small>%s</small><span>%s</span></div></a>' % (
                             g["key"], g["icon"], html.escape(g["name"]), html.escape(g["type"]), html.escape(g["blurb"])))

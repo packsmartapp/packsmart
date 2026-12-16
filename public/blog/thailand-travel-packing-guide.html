@@ -829,6 +829,32 @@ html{scroll-behavior:smooth}
 </ul>
 <p style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Planning more trips? See <a href="/blog/visa-free-countries-indian-passport" style="color:#00C9A7;text-decoration:underline;">visa-free countries for Indian passports</a>.</p>
 
+<!-- ps-thpg:start -->
+<style>
+.thpg{margin:26px 0;border:2px solid #ecd9c4;border-radius:20px;background:#fffaf2;padding:18px 18px 14px;font-family:'DM Sans',sans-serif}
+.thpg h3{margin:0 0 4px!important;font-size:1.2rem;color:#6e1820;line-height:1.25}
+.thpg p{margin:0 0 12px!important;font-size:.95rem;color:#4a3436;line-height:1.5}
+.thpg-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thpg a.c{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #ecd9c4;border-radius:14px;padding:10px;text-decoration:none!important;color:#2a1a1c;min-width:0}
+.thpg a.c:hover,.thpg a.c:focus-visible{border-color:#a3242c}
+.thpg a.c img{width:48px;height:48px;border-radius:12px;flex:none}
+.thpg a.c b{display:block;font-size:.98rem;color:#6e1820;line-height:1.2}
+.thpg a.c span{display:block;font-size:.8rem;color:#5b4446;line-height:1.35;margin-top:2px}
+.thpg small{display:block;margin-top:10px;font-size:.8rem;color:#7b6264}
+@media (max-width:560px){.thpg-g{grid-template-columns:1fr}}
+</style>
+<div class="thpg" data-ps-placement="th-pocket-guides">
+<h3>Landing in Bangkok? Save the airport Pocket Guide</h3>
+<p>Arrival steps, ATMs, SIM cards, the way into town and help numbers, from the airport operator's own pages. No app, works offline once it is on your Home Screen.</p>
+<div class="thpg-g">
+<a class="c" href="/bkk-pocket?src=th_art" data-g="bkk"><img src="/images/bkk-icon-192.png" alt="" width="48" height="48" loading="lazy"><div><b>Suvarnabhumi (BKK)</b><span>The Airport Rail Link, taxis, cash and SIM</span></div></a>
+<a class="c" href="/dmk-pocket?src=th_art" data-g="dmk"><img src="/images/dmk-icon-192.png" alt="" width="48" height="48" loading="lazy"><div><b>Don Mueang (DMK)</b><span>Two terminals, the Red Line, buses</span></div></a>
+</div>
+<small>Check your ticket for the airport code: the two airports are about an hour apart by road.</small>
+</div>
+<script>(function(){var d=document.querySelector('.thpg');if(!d)return;d.addEventListener('click',function(e){var a=e.target.closest('a.c');if(!a)return;
+try{if(window.gtag)gtag('event','save_cta',{step:'pick',guide:a.getAttribute('data-g'),page:location.pathname})}catch(err){}})})();</script>
+<!-- ps-thpg:end -->
 <h2 id="pre-departure"><span class="ps-h2e" aria-hidden="true">&#x2705;</span>Pre-Departure Checklist</h2>
 
 <div class="ps-tscroll"><table class="checklist-table">
@@ -1081,6 +1107,31 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
+<!-- ps-thfloat:start -->
+<style>
+.th-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99;display:flex;align-items:stretch;
+ width:160px;height:54px;box-sizing:border-box;text-decoration:none;color:#3a0f14;font:800 14px/1.1 "DM Sans",sans-serif;
+ filter:drop-shadow(0 4px 10px rgba(110,24,32,.18));opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.th-bf.on{opacity:1;transform:none;pointer-events:auto}
+.th-bf .m{flex:1;display:flex;align-items:center;gap:7px;min-width:0;background:#fff;border:2px solid #6e1820;border-right:0;border-radius:16px 0 0 16px;padding:0 6px 0 5px}
+.th-bf .m i{font-style:normal;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#fbe3dc;padding:6px;box-sizing:border-box}
+.th-bf .m i svg{width:100%;height:100%}
+.th-bf .s{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;background:linear-gradient(160deg,#f6d57a 0%,#fbe3dc 60%,#d9efe8 100%);
+ border:2px solid #6e1820;border-left:2px dashed #6e1820;border-radius:0 16px 16px 0;font-size:17px}
+.th-bf:hover .s{background:#a3242c;color:#fff}.th-bf:focus-visible{outline:3px solid #d4a017;outline-offset:3px;border-radius:16px}
+@media (max-width:600px){.th-bf{left:12px}}
+@media print{.th-bf{display:none!important}}
+@media (prefers-reduced-motion:reduce){.th-bf{transition:none}}
+</style>
+<a class="th-bf" id="thBf" href="/thailand-budget?src=float_budget" aria-label="My Thailand trip planner: work out what your trip costs"><span class="m"><i aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><path d="M16 6h32v52l-6-4-5 4-5-4-5 4-5-4-6 4z" fill="#fff" stroke="#6e1820" stroke-width="3" stroke-linejoin="round"/><path d="M22 18h20M22 26h20M22 34h12" fill="none" stroke="#6e1820" stroke-width="3" stroke-linecap="round"/><text x="32" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#a3242c">&#3647;</text></svg></i><span>Trip planner</span></span><span class="s" aria-hidden="true">&rarr;</span></a>
+<script>(function(){var b=document.getElementById('thBf');if(!b)return;var vis={};
+function hide(){for(var k in vis)if(vis[k])return true;return false}
+function upd(){b.classList.toggle('on',scrollY>150&&!hide());
+ var k=document.querySelector('.pk-fab');if(k&&!k.hidden){var r=k.getBoundingClientRect();if(r.width){b.style.width=Math.max(150,Math.round(r.width))+'px';b.style.height=Math.round(r.height)+'px';}}}
+['.th-bud','#thCta'].forEach(function(q){var t=document.querySelector(q);if(t&&'IntersectionObserver' in window)new IntersectionObserver(function(e){vis[q]=e[0].isIntersecting;upd()}).observe(t)});
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
+b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname})}catch(e){}});})();</script>
+<!-- ps-thfloat:end -->
 <script src="/packy.js?v=4e3091cddf" data-country="thailand" data-topic="thailand" data-starters="guide" defer></script>
 </body>
 </html>
