@@ -42,6 +42,9 @@ DESC = ("Add up a Thailand trip: the Grand Palace, Wat Pho, national park fees, 
         "their official prices, plus your own hotel and food. Checked 16 December 2026.")
 TR = ("https://www.tourradar.com/d/thailand?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador"
       "&amp;utm_campaign=ps-thailandbudget-tours")
+# (B323, 16 Dec 2026) the slim package row at the end of step 1, as on the Japan planner (budget-tours-top sends most of
+# that page's tour clicks); its own campaign so the partner report shows it apart from the card lower down
+TR_TOP = TR.replace("ps-thailandbudget-tours", "ps-thailandbudget-tours-top")
 e = html.escape
 
 # every figure must still be in its note
@@ -206,6 +209,10 @@ CSS = """<style id="tb-css">
    screens); on phones the steps stack and a small total pill sits bottom-left, clear of Packy. */
 .tb{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start;margin-top:22px}
 .tb-steps{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tb-pkg{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 14px;border-radius:16px;background:#fffaf2;border:1.5px dashed #d9c3a5;color:#0f0f23;text-decoration:none;text-align:left}
+.tb-pkg:hover{border-color:#a3242c;background:#fff}
+.tb-pkgi{flex:none;width:40px;height:40px;padding:6px;box-sizing:border-box;border-radius:12px;background:#fbe9d0}.tb-pkgi svg{width:100%;height:100%;display:block}
+.tb-pkgt{font-size:.88rem;line-height:1.35;min-width:0;color:#374151}.tb-pkgt b{display:block;font-size:.95rem;color:#0f0f23}.tb-pkgt small{color:#6b7280;white-space:nowrap}
 .tb-step{background:#fff;border:1.5px solid #eadfcb;border-radius:18px;padding:18px 18px 16px;min-width:0}
 .tb-step h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1.2rem;line-height:1.25;color:#0f0f23;padding:0}
 .tb-step h2::before{display:none!important}
@@ -313,7 +320,7 @@ BODY = """<!-- th-body -->
 <div class="tb-steps">
 <section class="tb-step" id="who"><h2><span class="tb-n">1</span>Who&rsquo;s going</h2>
 <p>Temples go by height: under 120 cm is free. National parks have a child rate; their fee list gives no age, so check at the gate.</p>
-""" + who + """</section>
+""" + who + """<a class="tb-pkg" id="tbPkg" href=""" + '"' + TR_TOP + '"' + """ target="_blank" rel="nofollow noopener sponsored" data-ps-placement="budget-th-tours-top"><span class="tb-pkgi" aria-hidden="true">""" + tile_icons.DRAW["bus"] + """</span><span class="tb-pkgt"><b>Rather book one package?</b>Compare guided multi-day Thailand tours <small>(partner link) &#8599;</small></span></a></section>
 <section class="tb-step" id="nights"><h2><span class="tb-n">2</span>Where, and how many nights</h2>
 <p>Your nights set the hotel and food lines below.</p>
 """ + nights + """<p class="tb-tot-n" id="tbNights"></p></section>
@@ -454,6 +461,7 @@ document.querySelectorAll('[data-step]').forEach(function(bt){bt.addEventListene
   o.textContent=Math.max(+o.getAttribute('data-min'),Math.min(+o.getAttribute('data-max'),v));touch();});});
 document.querySelectorAll('#calc input,#calc select').forEach(function(el){el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',touch);});
 // (B321) share the calculator itself, empty, so a friend works out their own trip; the phone's share sheet, else copy the link
+$('tbPkg').addEventListener('click',function(){ga('tours_top');});
 $('tbShare').addEventListener('click',function(){var b=this,u='https://www.packsmartapp.com/thailand-budget?src=share_th_budget',t='Thailand trip cost calculator: official fees and fares, worked out for your own trip.';
   function lab(x){b.textContent=x;setTimeout(function(){b.innerHTML='&#128228; Share with a friend';},2200);}
   if(navigator.share){ga('share',{via:'sheet'});navigator.share({title:'Thailand trip cost calculator',text:t,url:u}).catch(function(){});return;}
