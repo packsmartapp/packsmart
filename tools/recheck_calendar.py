@@ -2,7 +2,7 @@
 """Re-check calendar for facts that expire (owner, 6 Dec 2026).
 
 Builds docs/RECHECK.md, one dated list of what to re-check and when, from three sources:
-  1. docs/research/*-sources.md: each note's latest "read/checked/written <date>" + 91 days (D64's three months);
+  1. docs/research/**/*.md (since 16 Dec 2026 also the subfolders, e.g. docs/research/thailand/): each note's latest "read/checked/written <date>" + 91 days (D64's three months);
   2. public pages: the oldest "checked <date>" on each page + 91 days (fares (D64), JAPAN RAIL PASS prices (D65),
      Pocket Guide facts, dated table rows);
   3. tools/recheck_dates.json: facts with a fixed end or announcement date (promos, winter closures, 2027 dates),
@@ -49,14 +49,14 @@ def args():
 def entries(today):
     out = []
     # 1. research notes: the latest date the note says it was read
-    for f in sorted(glob.glob(os.path.join(ROOT, "docs", "research", "*.md"))):
+    for f in sorted(glob.glob(os.path.join(ROOT, "docs", "research", "**", "*.md"), recursive=True)):
         ds = [d for d in (d_of(m) for m in NOTE_RE.findall(open(f, encoding="utf-8").read())) if d and d <= today]
         if not ds:
             continue
         last = max(ds)
         rel = os.path.relpath(f, ROOT)
         out.append({"due": last + timedelta(days=EVERY), "kind": "note", "what": "Re-read the official sources in " + rel,
-                    "where": rel, "how": "Last read " + last.strftime("%-d %b %Y") + ". Update facts and dates, then re-run the page's generator and w74."})
+                    "where": rel, "how": "Last read " + last.strftime("%-d %b %Y") + ". Update facts and dates, then re-run the page's generator and " + ("w204 (Thailand's Packy notes)" if "/thailand/" in rel else "w74") + "."})
     # 2. pages: the oldest "checked" date on each page
     for f in sorted(glob.glob(os.path.join(ROOT, "public", "**", "*.html"), recursive=True)):
         ds = [d for d in (d_of(m) for m in PAGE_RE.findall(open(f, encoding="utf-8", errors="ignore").read())) if d and d <= today]
