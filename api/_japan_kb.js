@@ -49,6 +49,23 @@ export default [
 ]
 },
 {
+"t": "amanohashidate > Amanohashidate and Ine: sources and facts > Winter 2026/27 notices (Tango Kairiku Kotsu, read 17 Dec 2026, the 21 Dec re-check)",
+"x": "- New Year hours: \"天橋立・伊根観光施設の年末年始の営業時間について（2026年12月30日～2027年1月5日）\" (the Amanohashidate and Ine\n  sightseeing facilities keep New Year hours, 30 Dec 2026 to 5 Jan 2027; the notice is filed under the sightseeing boat,\n  the Ine Bay cruise, the cable car, the lift and the Nariaiji mountain bus). \"1月1日元旦は傘松公園『初日の出 早朝営業』\"\n  (Kasamatsu Park opens early on 1 Jan for the first sunrise); \"1月1日～3日は天橋立周辺の渋滞対策として観光船による\n  『天橋立パーク＆クルーズ』\" (1 to 3 Jan, a park-and-cruise boat against the traffic around Amanohashidate). The hours\n  themselves are in linked PDFs, not read. Source: https://www.tankai.jp/news/42673/ (posted 16 Dec 2026)\n- Sightseeing boat: the weekend and holiday special course is cancelled \"2026年12月1日～2027年3月31日\" for winter\n  maintenance; on those days it runs the weekday timetable. April 2027 onwards \"調整中\" (being arranged). Source:\n  https://www.tankai.jp/news/42581/ (posted 26 Nov 2026)",
+"u": [
+"https://www.tankai.jp/news/42673/",
+"https://www.tankai.jp/news/42581/"
+]
+},
+{
+"t": "amanohashidate > Amanohashidate and Ine: sources and facts > Winter 2026/27 notices (Tango Kairiku Kotsu, read 17 Dec 2026, the 21 Dec re-check)",
+"x": "- Route buses: 30 Dec 2026 to 3 Jan 2027 on the weekend and holiday timetable (as above). The sightseeing express bus:\n  \"2026年10月1日(木)～12月20日(日)まで毎日運行\" (no extension announced as of 17 Dec). The Yosano Station stop moves to a\n  temporary stop from 14 Dec 2026 to late March 2027 (not on our page). Source: https://www.tankai.jp/operation/42639/\n- A Tankai Bus one-day ticket (route buses and the sightseeing express, not highway buses) has been sold since\n  1 Oct 2026 (price not used on the page). Source: https://www.tankai.jp/news/42034/\n- The Amanohashidate Tourism Association's notices list (read 17 Dec 2026) shows no new winter notice after the\n  December Viewland, lift and Kasamatsu Park ones above. Source: https://www.amanohashidate.jp/blog",
+"u": [
+"https://www.tankai.jp/operation/42639/",
+"https://www.tankai.jp/news/42034/",
+"https://www.amanohashidate.jp/blog"
+]
+},
+{
 "t": "arima > Arima Onsen: verified facts and sources",
 "x": "Read 5 Dec 2026 for the Arima Onsen article (`/blog/arima-onsen`, generator `tools/w149_arima_page.py`). Official sources only: the Arima Onsen tourism association's Japanese site (arima-onsen.com, run with the Kobe Tourism Bureau) and English site (visit.arima-onsen.com, Arima Hot Springs Tourism Association), the Kobe Tourism Bureau's English site (feel-kobe.jp), the public baths' own site (arimaspa-kingin.jp, Kin no Yu, Gin no Yu and the Taiko no Yudono-kan museum), Kobe Rope (koberope.jp, the Rokko-Arima Ropeway), Hankyu Kanko Bus (hankyu-kankobus.co.jp, the Osaka and Kyoto highway buses) and Kobe Electric Railway (shintetsu.co.jp).\n\nFares and prices: none in the article body (bath, museum, ropeway and bus prices stay out; the baths and the ropeway are \"a fee\"). Packy may give the bath and ropeway prices below with the checked date and the official page named.",
 "u": []

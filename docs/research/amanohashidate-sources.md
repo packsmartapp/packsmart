@@ -50,6 +50,24 @@ the bus company Tango Kairiku Kotsu (www.tankai.jp). Quotes are as read; Japanes
 - Highway bus Kyoto Station - Miyazu / Amanohashidate: booked ahead (phone or online). Source:
   https://www.tankai.jp/kyotoline/
 
+## Winter 2026/27 notices (Tango Kairiku Kotsu, read 17 Dec 2026, the 21 Dec re-check)
+- New Year hours: "天橋立・伊根観光施設の年末年始の営業時間について（2026年12月30日～2027年1月5日）" (the Amanohashidate and Ine
+  sightseeing facilities keep New Year hours, 30 Dec 2026 to 5 Jan 2027; the notice is filed under the sightseeing boat,
+  the Ine Bay cruise, the cable car, the lift and the Nariaiji mountain bus). "1月1日元旦は傘松公園『初日の出 早朝営業』"
+  (Kasamatsu Park opens early on 1 Jan for the first sunrise); "1月1日～3日は天橋立周辺の渋滞対策として観光船による
+  『天橋立パーク＆クルーズ』" (1 to 3 Jan, a park-and-cruise boat against the traffic around Amanohashidate). The hours
+  themselves are in linked PDFs, not read. Source: https://www.tankai.jp/news/42673/ (posted 16 Dec 2026)
+- Sightseeing boat: the weekend and holiday special course is cancelled "2026年12月1日～2027年3月31日" for winter
+  maintenance; on those days it runs the weekday timetable. April 2027 onwards "調整中" (being arranged). Source:
+  https://www.tankai.jp/news/42581/ (posted 26 Nov 2026)
+- Route buses: 30 Dec 2026 to 3 Jan 2027 on the weekend and holiday timetable (as above). The sightseeing express bus:
+  "2026年10月1日(木)～12月20日(日)まで毎日運行" (no extension announced as of 17 Dec). The Yosano Station stop moves to a
+  temporary stop from 14 Dec 2026 to late March 2027 (not on our page). Source: https://www.tankai.jp/operation/42639/
+- A Tankai Bus one-day ticket (route buses and the sightseeing express, not highway buses) has been sold since
+  1 Oct 2026 (price not used on the page). Source: https://www.tankai.jp/news/42034/
+- The Amanohashidate Tourism Association's notices list (read 17 Dec 2026) shows no new winter notice after the
+  December Viewland, lift and Kasamatsu Park ones above. Source: https://www.amanohashidate.jp/blog
+
 ## Not verified
 - The Hashidate Limited Express journey time and timetable from Kyoto (JR West and Kyoto Tango Railway pages not read).
 - The highway bus journey time; the route bus journey time and frequency to Ine (timetables are PDFs).

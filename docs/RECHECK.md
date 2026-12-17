@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 16 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 17 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -10,10 +10,9 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (15)
+## Next 30 days (14)
 
 - **18 Dec 2026**, Read the ad landing beacon (B179): arrivals vs GA4 visits from the ads, and how fast they leave (Vercel runtime logs (query "ps-landed"), the "PackSmart leads" sheet (gads_landings, ads tabs)). Count ps-landed in/out lines per src and page (bot=0 only), compare with GA4 visits and Google Ads clicks for the same days; report what share leave before GA4 loads (ga=0) and decide: speed, keywords or landing page.
-- **21 Dec 2026**, Kyoto travel guide: the December 2026 Amanohashidate Viewland closure (15-17 Dec), lift stop (14-18 Dec), Kasamatsu Park closure (18 Dec) and the Ine sightseeing express bus 'daily until 20 December 2026' expire (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Since 13 Dec 2026 (B276) these lines sit in ps-until spans: the page hides them after their date and a w41 rebuild leaves them out, so nothing has to be removed by hand. On this date read amanohashidate.jp and tankai.jp for new winter notices; add any with until() in w41 and patch the page the same way; update docs/research/amanohashidate-sources.md.
 - **23 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; then (B178) send the one promised email to the MailerLite subscribers tagged sakura (door sakura: they said yes to the forecast on the cherry blossom page), with the owner's OK; if none is out yet, move this date on by a week.
 - **23 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
 - **28 Dec 2026**, Ghibli Park: the March 2027 ticket sale date (not posted on 11 Dec 2026; by the rule, the 10th two months ahead). The Nagoya guide and Pocket Guide say 'the park had not posted the March 2027 sale date' (/blog/nagoya-station-guide, /nagoya-pocket). Re-read ghibli-park.jp/en/ticket/; once posted, put the date in tools/w123_nagoya_station_page.py (FAQ, tickets list, Pocket Guide heroline and ticket sheet) and docs/research/nagoya-sources.md, then patch the two pages and run w74 + packy_eval
@@ -28,7 +27,7 @@ Nothing.
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 
-## Later (267)
+## Later (268)
 
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **1 Feb 2027**, Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78) (docs/research/cherry-blossom-sources.md). Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs.
@@ -221,7 +220,6 @@ Nothing.
 - **10 Mar 2027**, Dated facts on /blog/bali-travel-packing-guide (/blog/bali-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/mexico-travel-packing-guide (/blog/mexico-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (7 dated facts). Fix in the generator that owns the page.
 - **10 Mar 2027**, Dated facts on /blog/uk-travel-packing-guide (/blog/uk-travel-packing-guide). Oldest 'checked' date 9 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
-- **11 Mar 2027**, Re-read the official sources in docs/research/amanohashidate-sources.md (docs/research/amanohashidate-sources.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/australia-entry-notes.md (docs/research/australia-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/azerbaijan-entry-notes.md (docs/research/azerbaijan-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **11 Mar 2027**, Re-read the official sources in docs/research/bali-entry-notes.md (docs/research/bali-entry-notes.md). Last read 10 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -289,6 +287,8 @@ Nothing.
 - **17 Mar 2027**, Dated facts on /thailand (/thailand). Oldest 'checked' date 16 Dec 2026 (14 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand-budget (/thailand-budget). Oldest 'checked' date 16 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand-visa (/thailand-visa). Oldest 'checked' date 16 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **18 Mar 2027**, Re-read the official sources in docs/research/amanohashidate-sources.md (docs/research/amanohashidate-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **25 Mar 2027**, Kyoto travel guide: the Amanohashidate sightseeing boat's weekend special course is off until 31 March 2027 (a ps-until line); Tango Kairiku Kotsu says April 2027 is 'being arranged' (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Read tankai.jp's notices for the April 2027 boat timetable and any new spring notices; add them with until() in w41; update docs/research/amanohashidate-sources.md.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.
 - **15 Apr 2027**, Canada: Parks Canada's 2027 Lake Louise and Moraine Lake shuttle dates and reservation launch (not announced on 10 Dec 2026); the expanded eTA list (17 countries) and the eTA page (/blog/canada-travel-packing-guide (Banff card, visa table), docs/research/canada-entry-notes.md). Read Banff National Park's 'Visiting Lake Louise and Moraine Lake' and IRCC's eTA-x eligibility page; update the card and table.
