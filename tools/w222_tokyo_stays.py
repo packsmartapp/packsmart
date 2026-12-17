@@ -95,6 +95,7 @@ head = swap(head, r'<meta name="twitter:title" content="[^"]*">', '<meta name="t
 head = swap(head, r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % html.escape(DESC), "twitter:description")
 head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", head, flags=re.S)
 
+FONT = '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" id="ts-font">\n'
 CSS = """<style id="ts-css">
 :root{--ts-navy:#0f0f23;--ts-ink:#1d1d35;--ts-red:#E94560;--ts-teal:#00C9A7;--ts-tealdk:#0a8f78;--ts-paper:#f7f2ea;--ts-line:#e7e2d8}
 body{background:var(--ts-paper)}
@@ -104,7 +105,8 @@ body{background:var(--ts-paper)}
 .nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#5ee6cc}
 @media (max-width:1024px){.nav-links.open{background:#0f0f23!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.nav-links.open a:not(.nav-cta-btn),.nav-links.open .nav-dd-top{color:#fff!important}}
 .mobile-menu-btn span{background:#fff}
-.ts{font-family:'DM Sans',sans-serif;color:#333}
+.ts,.ts button{font-family:'DM Sans',sans-serif;color:#333}
+.ts h1,.ts h2,.ts h3{font-family:'DM Sans',sans-serif}
 .ts-hero{background:var(--ts-navy);color:#fff;padding:6.5rem max(5vw,16px) 0;position:relative;overflow:hidden}
 .ts-hero-in{max-width:1080px;margin:0 auto;position:relative;z-index:1;padding-bottom:1.4rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
 .ts-sum{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;color:#e7e7f5}
@@ -146,13 +148,16 @@ body{background:var(--ts-paper)}
 .ts-tierp p.ts-tierline{margin:0 0 12px;color:#555;font-size:.95rem}
 .ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .ts-card{background:#fff;border:1px solid var(--ts-line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0}
-.ts-card h3{font-size:1.12rem;line-height:1.25;color:var(--ts-navy);margin:0 0 2px}
+.ts-card h3{font-size:1.12rem;line-height:1.25;color:var(--ts-navy);margin:0 0 2px;text-wrap:balance}
 .ts-kind{font-size:.76rem;font-weight:700;color:var(--ts-tealdk);text-transform:uppercase;letter-spacing:.04em}
 .ts-walk{margin:10px 0 8px;font-size:.93rem;line-height:1.45;display:flex;gap:8px}
 .ts-walk svg{flex:none;margin-top:2px}
 .ts-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .ts-badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:4px 9px;background:#f3f1ec;color:#4a4860}
-.ts-badge.bus{background:#fdecef;color:#b3243f}
+.ts-bus{display:flex;gap:8px;align-items:flex-start;background:#eef6f4;border-radius:10px;padding:8px 10px;margin:0 0 8px;font-size:.86rem;line-height:1.4;color:#24414a}
+.ts-bus svg{flex:none;margin-top:1px}
+.ts-bus b{color:var(--ts-navy)}
+.ts-bus small{display:block;color:#6b7c80;font-size:.76rem;margin-top:1px}
 .ts-card dl{margin:0 0 8px;font-size:.88rem;line-height:1.45;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px}
 .ts-card dt{color:#77758a}
 .ts-card dd{margin:0}
@@ -161,7 +166,8 @@ body{background:var(--ts-paper)}
 .ts-suits b{color:var(--ts-navy)}
 .ts-site{font-size:.78rem;color:#8a889a;margin:0 0 10px}
 .ts-btn{margin-top:auto;display:block;text-align:center;background:var(--ts-red);color:#fff;font-weight:700;text-decoration:none;
- border-radius:12px;padding:11px 12px;font-size:.95rem}
+ border-radius:999px;padding:10px 14px;font-size:.95rem;line-height:1.2;white-space:nowrap}
+.ts-btn small{display:block;font-weight:500;font-size:.72rem;opacity:.85;margin-top:2px}
 .ts-btn:hover,.ts-btn:focus-visible{background:#cf3550}
 .ts-note{font-size:.84rem;color:#666;line-height:1.55;margin:18px 0 0}
 .ts-how{background:#fff;border:1px solid var(--ts-line);border-radius:14px;padding:16px 18px;margin:26px 0 0;line-height:1.6}
@@ -193,10 +199,14 @@ for a in live:
 LDS = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(LD, ensure_ascii=False).replace("</", "<\\/")
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
-head = head.replace("</head>", CSS + LDS + "</head>", 1)
+head = head.replace("</head>", FONT + CSS + LDS + "</head>", 1)
 
 PIN = ('<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" '
        'fill="#E94560"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>')
+
+BUS = ('<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3" fill="#0a8f78"/>'
+       '<rect x="6" y="6" width="12" height="5" rx="1" fill="#fff"/><circle cx="8" cy="15" r="1.4" fill="#fff"/><circle cx="16" cy="15" r="1.4" fill="#fff"/>'
+       '<rect x="6" y="18" width="3" height="3" rx="1" fill="#0a8f78"/><rect x="15" y="18" width="3" height="3" rx="1" fill="#0a8f78"/></svg>')
 
 # a drawn skyline of Shinjuku's west side towers at dusk (our own drawing)
 def skyline():
@@ -233,23 +243,22 @@ def card(a, h):
     url = TRIP % (h["trip_id"], sub)
     bus = h.get("limo")
     badges = []
-    if bus:
-        badges.append('<span class="ts-badge bus">Airport bus to the door: %s</span>' % e(bus))
     for b in h.get("badges", []):
         badges.append('<span class="ts-badge">%s</span>' % e(b))
     facts = "".join("<li>%s</li>" % e(f) for f in h["facts"])
     return ('<article class="ts-card" data-ps-placement="%s">'
             '<span class="ts-kind">%s</span><h3>%s</h3>'
             '<p class="ts-walk">%s<span>%s</span></p>'
-            '%s'
+            '%s%s'
             '<dl><dt>Check-in</dt><dd>%s</dd><dt>Check-out</dt><dd>%s</dd><dt>Luggage</dt><dd>%s</dd></dl>'
             '<ul>%s</ul>'
             '<p class="ts-suits"><b>Suits:</b> %s</p>'
             '<p class="ts-site">The hotel&rsquo;s own site: %s</p>'
             '<a class="ts-btn" href="%s" target="_blank" rel="nofollow noopener sponsored" '
             'onclick="if(window.gtag)gtag(\'event\',\'stay_click\',{area:\'%s\',hotel:\'%s\',tier:\'%s\'})">'
-            'See prices for your dates (partner link)</a></article>') % (
+            'See prices for your dates<small>partner link</small></a></article>') % (
         sub, e(h["kind"]), e(h["name"]), PIN, e(h["walk"]),
+        ('<p class="ts-bus">%s<span><b>Airport bus:</b> %s<small>From the hotel&rsquo;s own site</small></span></p>' % (BUS, e(bus))) if bus else "",
         '<div class="ts-badges">%s</div>' % "".join(badges) if badges else "",
         e(h["checkin"]), e(h["checkout"]), e(h["luggage"]), facts, e(h["suits"]), e(h["site"]),
         url, a["key"], h["id"], h["tier"])

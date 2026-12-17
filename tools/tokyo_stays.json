@@ -31,7 +31,7 @@
      "checkin": "14:00",
      "checkout": "11:00",
      "luggage": "A guests-only self-service cloakroom in the lobby, on the day only.",
-     "limo": "Narita and Haneda (the hotel says)",
+     "limo": "to Narita and Haneda from the front entrance",
      "badges": [
       "24-hour front desk",
       "Ladies' floor"
@@ -148,7 +148,7 @@
      "checkin": "15:00",
      "checkout": "11:00",
      "luggage": "The front desk holds bags before check-in and after check-out, on that day only.",
-     "limo": "Narita and Haneda (the hotel says)",
+     "limo": "to Narita and Haneda from in front of the hotel",
      "badges": [
       "Self check-in",
       "Baby cots"
@@ -172,7 +172,7 @@
      "checkin": "14:00 (until 2:00 at night)",
      "checkout": "11:00",
      "luggage": "The front desk on the 8th floor holds bags.",
-     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower 2 minutes away (the hotel says)",
+     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower, about 2 minutes' walk",
      "badges": [
       "24-hour front desk",
       "Late check-in"
@@ -197,7 +197,7 @@
      "checkin": "15:00",
      "checkout": "11:00",
      "luggage": "Not stated on its site: ask the hotel.",
-     "limo": "Narita and Haneda, to the tower's entrance (the hotel says)",
+     "limo": "Narita and Haneda, stopping at Tokyu Kabukicho Tower's entrance",
      "badges": [
       "Rooftop terrace"
      ],
@@ -220,7 +220,7 @@
      "checkin": "Not stated on its site: check when booking",
      "checkout": "Not stated on its site: check when booking",
      "luggage": "Not stated on its site: ask the bell desk.",
-     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower 2 minutes away (the hotel says)",
+     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower, about 2 minutes' walk",
      "badges": [
       "Visitor help desk"
      ],
@@ -242,7 +242,7 @@
      "checkin": "15:00 (may vary by plan)",
      "checkout": "11:00 (may vary by plan)",
      "luggage": "The bell captain desk holds bags before check-in and after check-out.",
-     "limo": "Narita and Haneda (the hotel says)",
+     "limo": "direct buses to Narita and Haneda from the hotel",
      "badges": [
       "Family rooms",
       "Accessible rooms"
@@ -290,7 +290,7 @@
      "checkin": "15:00",
      "checkout": "12:00",
      "luggage": "Not stated on its site: ask the hotel.",
-     "limo": "Narita and Haneda, booked ahead (the hotel says)",
+     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower; book ahead",
      "badges": [
       "City views",
       "Spa"
