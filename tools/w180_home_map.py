@@ -157,11 +157,11 @@ def build():
     # a country with a hub (Thailand) gets a label like Japan's, out in the sea below-left, drawn above the other dots
     # (16 Dec 2026, B326, owner: "how does a user come to Thailand hub from here"); a tap on it opens the country card
     def hublab(c):
-        wd = 18 + 7 * len(c["hub"][1])
+        wd = 18 + 7 * len(c["name"])   # the country's name, not "hub" (owner, 17 Dec 2026)
         return ('<g class="hm-hl" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><g class="hm-jlab hm-hlab">'
                 '<path class="hm-hline" d="M-2 4L-24 48"/><rect x="%d" y="46" width="%d" height="22" rx="11"/>'
                 '<text x="%d" y="61">%s</text></g></g></g>'
-                % (c["k"], c["dot"][0], c["dot"][1], -14 - wd, wd, -14 - wd + 9, html.escape(c["hub"][1])))
+                % (c["k"], c["dot"][0], c["dot"][1], -14 - wd, wd, -14 - wd + 9, html.escape(c["name"])))
     hublabs = "".join(hublab(c) for c in countries if c.get("hub"))
     dots = "".join(
         '<g class="hm-dot%s" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="14"/>'
@@ -267,7 +267,7 @@ def build():
              '<button type="button" class="hm-out" id="hmOut" hidden>Zoom out</button>'
              '<div class="hm-tip" id="hmTip" hidden></div>'
              '<aside class="hm-card" id="hmCard" hidden aria-live="polite"></aside></div>'
-             '<p class="hm-hint" id="hmHint">Japan is our biggest guide: tap it for %d places, from the airports to the snow monkeys.<span id="hmSpinTip"> Drag the map sideways to turn the world.</span></p>'
+             '<p class="hm-hint" id="hmHint"><span id="hmSpinTip">Drag the map sideways to turn the world.</span></p>'
              '<button type="button" class="ht-btn" id="hmTour">Take the 30-second tour with Packy</button>'
              '<script src="/home-tour.js?v=%s" defer></script>'
              '</div></section>'
@@ -275,7 +275,7 @@ def build():
              '<p class="hm-eye">Going to Japan?</p><h2 id="hmJpT">Six places to start</h2><div class="hm-jts">%s</div></div></section>'
              '<section class="hm-list" id="destinations" aria-labelledby="hmListT"><div class="hm-wrap">'
              '<h2 id="hmListT">All destinations</h2><div class="hm-lgs">%s%s%s</div></div></section>'
-             % (n_countries, jp_articles, pocket + TH_POCKET, chips, jchips, len(jp_places), tour_v(), tiles, jp_list,
+             % (n_countries, jp_articles, pocket + TH_POCKET, chips, jchips, tour_v(), tiles, jp_list,
                 "".join(groups), extra)
              + "<style id=\"hm-css\">" + CSS + LOWER_CSS + TOUR_CSS + "</style><script id=\"hm-js\">" + JS.replace("__MAPURL__", map_url(wsvg, jsvg, data))
              + "</script>" + END)
@@ -560,7 +560,7 @@ stage.addEventListener('click',function(e){if(moved){moved=false;return}if(e.tar
 // hover label on wide screens
 var fine=window.matchMedia&&matchMedia('(hover: hover)').matches;
 // drag the world map sideways: it slides and wraps round (owner, 11 and 12 Dec 2026)
-if(!fine){var stip=document.getElementById('hmSpinTip');if(stip)stip.textContent=' Swipe the map sideways to turn the world.'}
+if(!fine){var stip=document.getElementById('hmSpinTip');if(stip)stip.textContent='Swipe the map sideways to turn the world.'}
 var dr=null,moved=false,spun=false,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function deg(){return (W.__vb?W.__vb[2]:D.wsize[0])/Math.max(1,stage.clientWidth)}
 stage.addEventListener('pointerdown',function(e){moved=false;if(mode!='world'||(e.button&&e.button>0)||e.target.closest('.hm-card,.hm-jbar,.hm-out'))return;
