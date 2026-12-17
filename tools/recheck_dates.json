@@ -495,6 +495,24 @@
       "what": "Ueno hotels: check-in, luggage and walking facts (read 17 Dec 2026); whether a luxury hotel now passes our checks (GRAND MONday Ueno Okachimachi had 42 reviews)",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ueno-stays-sources.md",
       "how": "Re-read each hotel's own access, FAQ and luggage pages; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-01-17",
+      "what": "Roppongi: dated January notices are over (Mitsui Garden closed 6 Jan, Fresa Inn power cut 7 Jan, ANA InterContinental power cut 12 Jan, Candeo men's sauna 11 to 16 Jan)",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md",
+      "how": "Remove those facts and the Mitsui Garden badge; re-run w222."
+    },
+    {
+      "due": "2027-02-02",
+      "what": "Roppongi: Grand Hyatt Tokyo's sushi restaurant closure (6 Jan to 1 Feb 2027) is over",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md",
+      "how": "Replace that fact with another from the hotel's own site; re-run w222."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Roppongi hotels: check-in, luggage and walking facts (read 17 Dec 2026); whether the Haneda airport bus to Roppongi is back; Grand Hyatt's check-in and luggage rules (hyatt.com unreadable from the sandbox); APA, Roppongi Hotel S and BASE LAYER HOTEL ROPPONGI (opens 28 Dec 2026) as budget picks",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md",
+      "how": "Re-read each hotel's own pages and limousinebus.co.jp's stops; update the note and the JSON, re-run w222."
     }
   ]
 }

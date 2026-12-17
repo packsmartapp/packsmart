@@ -1456,7 +1456,222 @@
   },
   {
    "key": "roppongi",
-   "name": "Roppongi"
+   "name": "Roppongi",
+   "jp": "六本木",
+   "live": true,
+   "intro": [
+    "Roppongi is a nightlife and art district in Minato City. Roppongi Station is on the Hibiya and Oedo lines, and Roppongi-itchome on the Namboku Line. Roppongi Hills, with the Mori Art Museum, and Tokyo Midtown, with the Suntory Museum of Art, 21_21 DESIGN SIGHT and a garden, sit on either side of the station; the National Art Center, Tokyo is about five minutes' walk.",
+    "From Narita, the airport bus stops at Grand Hyatt Tokyo and ANA InterContinental Tokyo. The Haneda bus to Roppongi is suspended, so from Haneda take the train. Street touting is banned in Minato City, and the Tokyo police warn visitors never to follow touts into bars."
+   ],
+   "facts": [
+    "Two stations, three lines: Roppongi (Hibiya and Oedo lines) and Roppongi-itchome (Namboku Line); the Oedo Line's Exit 8 leads straight into Tokyo Midtown.",
+    "The airport bus from Narita stops at Grand Hyatt Tokyo and ANA InterContinental Tokyo; the Haneda bus to Roppongi is suspended.",
+    "The National Art Center, Tokyo is 4 to 5 minutes from Roppongi Station, open 10:00 to 18:00 and closed on Tuesdays.",
+    "Touting is banned in Minato City's public places, and the Tokyo police warn of touts leading visitors to bars that overcharge: don't go with them."
+   ],
+   "facts_source": "From the Airport Limousine's stop list, Tokyo Midtown, the National Art Center, Tokyo, Minato City, the Tokyo Metropolitan Police Department and the hotels' own pages, read on 17 December 2026.",
+   "hotels": [
+    {
+     "id": "fresa",
+     "tier": "budget",
+     "name": "Sotetsu Fresa Inn Tokyo-Roppongi",
+     "kind": "Business hotel",
+     "site": "sotetsu-hotels.com",
+     "address": "3-10-1 Roppongi, Minato-ku, Tokyo",
+     "walk": "1 minute from Roppongi Station Exit 5, 2 minutes from Exit 3 (Hibiya and Oedo lines). Tokyo Midtown 7 minutes on foot.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk before check-in and after check-out, on the same day only.",
+     "limo": "",
+     "badges": [
+      "Card or QR only",
+      "Self check-in"
+     ],
+     "facts": [
+      "Cashless only: pay by card or QR code, no cash for the room.",
+      "A Japanese and Western breakfast buffet in the ground-floor cafe; self check-in machines, a shared microwave and coin washer-dryers.",
+      "A power cut on 7 January 2027 from 11:00 to 16:00: lifts, hot water, toilets and internet are off."
+     ],
+     "suits": "Solo travellers and couples who want a plain, modern room a minute from the station; not for travellers paying cash.",
+     "url": "https://sotetsu-hotels.com/fresa-inn/roppongi/",
+     "confirmed": ""
+    },
+    {
+     "id": "comfort",
+     "tier": "budget",
+     "name": "Comfort Inn Tokyo Roppongi",
+     "kind": "Business hotel",
+     "site": "choice-hotels.jp",
+     "address": "3-9-8 Roppongi, Minato-ku, Tokyo",
+     "walk": "About 1 minute from Roppongi Station Exit 5 (Hibiya and Oedo lines); about 6 minutes to Roppongi Hills and Tokyo Midtown.",
+     "checkin": "15:00",
+     "checkout": "10:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Check-out 10:00",
+      "Non-smoking"
+     ],
+     "facts": [
+      "Rooms from 10 square metres; all non-smoking.",
+      "Breakfast is a paid buffet with Thai dishes (free breakfast ended in 2021).",
+      "Self check-in machines and a coin laundry."
+     ],
+     "suits": "Budget travellers who want the simplest room a minute from Roppongi Station and will check out by 10:00.",
+     "url": "https://www.choice-hotels.jp/inn/roppongi/",
+     "confirmed": ""
+    },
+    {
+     "id": "mgpremier",
+     "tier": "premium",
+     "name": "Mitsui Garden Hotel Roppongi Tokyo Premier",
+     "kind": "City hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "3-15-17 Roppongi, Minato-ku, Tokyo",
+     "walk": "5 minutes from Roppongi Station Exit 5 (Hibiya and Oedo lines), 7 minutes from Roppongi-itchome (Namboku Line).",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site; it ships luggage and souvenirs for a fee.",
+     "limo": "",
+     "badges": [
+      "Rooftop terrace",
+      "Closed 6 Jan 2027"
+     ],
+     "facts": [
+      "A 14th-floor restaurant with what it calls the highest open-air terrace in Roppongi.",
+      "Separate bath, toilet and washroom in the rooms; all non-smoking; coin laundry on the 13th floor.",
+      "Closed after check-out on 6 January 2027, with no check-in that day; check-in on 7 January from 15:00."
+     ],
+     "suits": "Couples and first-timers who want a polished room five minutes from the station, with a rooftop terrace over the city.",
+     "url": "https://www.gardenhotels.co.jp/roppongi-premier/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "candeo",
+     "tier": "premium",
+     "name": "Candeo Hotels Tokyo Roppongi",
+     "kind": "City hotel",
+     "site": "candeohotels.com",
+     "address": "6-7-11 Roppongi, Minato-ku, Tokyo",
+     "walk": "2 minutes from Roppongi Station Exit 3; with lifts, 3 minutes via Exit 4a (Hibiya Line) or 5 minutes via Exit 7 (Oedo Line).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk on the same day only. No valuables, fragile items or food.",
+     "limo": "",
+     "badges": [
+      "Rooftop bath",
+      "Buffet breakfast"
+     ],
+     "facts": [
+      "An open-air bath and sauna with a view on the top floor.",
+      "Rooms of 16 to 20 square metres; no safe in the rooms.",
+      "The men's dry sauna closes for works from 11 to 16 January 2027."
+     ],
+     "suits": "Travellers who want a hot bath with a view after a late night out, two minutes from Roppongi Crossing.",
+     "url": "https://www.candeohotels.com/en/tokyo-roppongi/",
+     "confirmed": ""
+    },
+    {
+     "id": "villafontaine",
+     "tier": "premium",
+     "name": "Hotel Villa Fontaine Grand Tokyo-Roppongi",
+     "kind": "City hotel",
+     "site": "hvf.jp",
+     "address": "1-6-2 Roppongi, Minato-ku, Tokyo",
+     "walk": "Directly connected to Roppongi-itchome Exit 2 (Namboku Line). 12 minutes from Roppongi Station Exit 5.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk, with self-service lockers for guests; after check-out, collect them the same day (the chain's own words).",
+     "limo": "",
+     "badges": [
+      "Rooms for up to 4",
+      "On the Namboku Line"
+     ],
+     "facts": [
+      "Rooms of 20, 30 and about 40 square metres; the largest twins take up to four.",
+      "Breakfast is run by the steakhouse just outside the entrance.",
+      "Restaurants and a convenience store in the same tower; self check-in machines and a coin laundry."
+     ],
+     "suits": "Families and longer stays who want a bigger room right on the Namboku Line, and don't mind a walk to Roppongi Crossing.",
+     "url": "https://www.hvf.jp/eng/roppongi/",
+     "confirmed": ""
+    },
+    {
+     "id": "ritz",
+     "tier": "luxury",
+     "name": "The Ritz-Carlton, Tokyo",
+     "kind": "Luxury hotel",
+     "site": "ritzcarlton.com",
+     "address": "Tokyo Midtown, 9-7-1 Akasaka, Minato-ku, Tokyo",
+     "walk": "Directly connected to Roppongi Station (Hibiya and Oedo lines), as its own page says.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Top floors of Midtown Tower",
+      "Indoor pool"
+     ],
+     "facts": [
+      "245 rooms on the top nine floors of the 53-storey Midtown Tower; the lobby is on the 45th floor.",
+      "An indoor pool, a spa and 24-hour room service.",
+      "No airport bus stop: the hotel says it has no shuttle."
+     ],
+     "suits": "A special-occasion stay high above the city, with the subway, Tokyo Midtown's garden and its museums downstairs.",
+     "url": "https://www.ritzcarlton.com/en/hotels/tyorz-the-ritz-carlton-tokyo/overview/",
+     "confirmed": ""
+    },
+    {
+     "id": "grandhyatt",
+     "tier": "luxury",
+     "name": "Grand Hyatt Tokyo",
+     "kind": "Luxury hotel",
+     "site": "tokyo.grand.hyatt.co.jp",
+     "address": "6-10-3 Roppongi, Minato-ku, Tokyo",
+     "walk": "3 minutes from Roppongi Station Exit 1C (Hibiya Line), 6 minutes from Exit 3 (Oedo Line). Inside Roppongi Hills.",
+     "checkin": "Not stated on its site: check when booking",
+     "checkout": "Not stated on its site: check when booking",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "Narita only, stopping at the hotel (the Haneda bus to Roppongi is suspended)",
+     "badges": [
+      "Airport bus at the door",
+      "Inside Roppongi Hills"
+     ],
+     "facts": [
+      "Eight restaurants and bars, among them a steakhouse, Edomae sushi, teppanyaki and a jazz lounge.",
+      "Its sushi restaurant is closed from 6 January to 1 February 2027.",
+      "A spa and fitness centre."
+     ],
+     "suits": "Travellers landing at Narita who want the airport bus to the door, with Roppongi Hills and its museum on the doorstep.",
+     "url": "https://www.tokyo.grand.hyatt.co.jp/",
+     "confirmed": ""
+    },
+    {
+     "id": "anaic",
+     "tier": "luxury",
+     "name": "ANA InterContinental Tokyo",
+     "kind": "Luxury hotel",
+     "site": "anaintercontinental-tokyo.jp",
+     "address": "1-12-33 Akasaka, Minato-ku, Tokyo",
+     "walk": "1 minute from Roppongi-itchome Exit 3 (Namboku Line) and from Tameike-Sanno Exit 13 (Namboku and Ginza lines).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held before check-in and after check-out at the Bell Desk on the 2nd floor.",
+     "limo": "Narita only, stopping at the hotel (the Haneda bus to Roppongi is suspended)",
+     "badges": [
+      "Airport bus at the door",
+      "Club lounge"
+     ],
+     "facts": [
+      "A club lounge, Club InterContinental, and a bar on the 36th floor among its restaurants.",
+      "Rooms from 28 square metres; suites up to 157.",
+      "Power off from about midnight to 5:00 on 12 January 2027 (lifts, lights and air conditioning)."
+     ],
+     "suits": "Travellers who want a big full-service hotel with the Narita bus at the door and the Namboku Line a minute away.",
+     "url": "https://anaintercontinental-tokyo.jp/en/",
+     "confirmed": ""
+    }
+   ]
   },
   {
    "key": "ikebukuro",
