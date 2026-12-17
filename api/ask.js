@@ -16,7 +16,7 @@ import { isVisaQ, parse as visaParse, visaCheck, visaAnswer, visaLine, looksEngl
 const KBS = { japan: JAPAN_KB, thailand: THAI_KB, korea: KOREA_KB };
 const KB = JAPAN_KB;   // the only country so far; search() below uses it
 
-const ROUTE_PAGES = '[our 7-day Japan route](/blog/japan-7-day-itinerary-budget?src=packy) (Tokyo, Kyoto, Osaka), [10 and 14-day route](/blog/japan-itinerary-10-14-days?src=packy), [Japan trip cost calculator](/japan-budget?src=packy), [Pocket Guides for airports and stations](/pocket-guides?src=packy)';
+const ROUTE_PAGES = '[our 7-day Japan route](/blog/japan-7-day-itinerary-budget?src=packy) (Tokyo, Kyoto, Osaka), [10 and 14-day route](/blog/japan-itinerary-10-14-days?src=packy), [Japan trip cost calculator](/japan-budget?src=packy), [Pocket Guides for airports and stations](/pocket-guides?src=packy), [where to stay in Tokyo, area by area](/where-to-stay-in-tokyo?src=packy), [where to stay in Hakuba](/where-to-stay-in-hakuba?src=packy)';
 const GUIDES = [
   ['New Chitose Airport guide', '/blog/new-chitose-airport-guide', 'new chitose cts airport sapporo bus ski niseko noboribetsu rental rent car hire'],
   ['Sapporo Station guide', '/blog/sapporo-station-guide', 'sapporo station odori susukino snow festival day trips otaru asahikawa furano biei hotels hokkaido zoo asahiyama upopoy shiraoi noboribetsu'],
@@ -492,6 +492,10 @@ export function offerFor(q, prev, topic) {
       }
     }
     if (o.id === 'budget') url += budgetParams(q + ' ' + prev);
+    if (o.id === 'hotel' && region === 'tokyo') {   // B360: open the Tokyo stays page on the area the question names
+      const ar = [['shinjuku', 'shinjuku'], ['shibuya', 'shibuya'], ['tokyo station|marunouchi|yaesu|ginza|nihonbashi', 'tokyostation'], ['asakusa|skytree|kuramae', 'asakusa'], ['ueno', 'ueno'], ['roppongi|azabu', 'roppongi'], ['ikebukuro', 'ikebukuro'], ['shinagawa|takanawa', 'shinagawa']].find(x => new RegExp(x[0]).test(t));
+      if (ar) url += '#' + ar[1];
+    }
     return { id: o.id, label, url, partner };
   }
   return null;

@@ -874,6 +874,9 @@ BUDGET_CTA = _bud_html("hub_budget", ' data-board="budget_calc"')
 
 MORE = [   # icon, question, link text, url, data-board
     ("🗓️", "Ten days or two weeks?", "Japan itinerary for 10 and 14 days, and the JR Pass sum", "/blog/japan-itinerary-10-14-days?src=hub_plan", "itin14"),
+    # B360 (17 Dec 2026, owner: the stays pages had no way in): our where-to-stay pages
+    ('🏨', 'Which area of Tokyo to stay in?', 'Where to stay in Tokyo: hotels by area, budget to luxury', '/where-to-stay-in-tokyo?src=hub_plan', 'stays_tokyo'),
+    ('⛷️', 'Skiing in Hakuba?', 'Where to stay in Hakuba: Happo, Goryu and Tsugaike', '/where-to-stay-in-hakuba?src=hub_plan', 'stays_hakuba'),
     ("🏠", "Moving to Japan or staying a few months?", "Cost of living in Japan, from official figures", "/blog/cost-of-living-japan?src=hub_plan", "living"),
     ("🙇", "First time in Japan?", "Japanese etiquette, and the rules that carry fines", "/blog/japan-etiquette?src=hub_plan", "etiquette"),
     ("♨️", "First time in an onsen?", "How to bathe, tattoos, and the onsen towns we cover", "/blog/japan-onsen-guide?src=hub_plan", "onsen"),
@@ -884,6 +887,8 @@ MORE = [   # icon, question, link text, url, data-board
 _P = '<path d="M12 12C9.6 9.4 9.6 6.2 12 3.6 14.4 6.2 14.4 9.4 12 12Z"/>'
 MORE_ICONS = {   # line icons (owner, 7 Dec 2026: the emoji looked dated), drawn in the tile's green
     "itin14": '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
+    "stays_tokyo": '<path d="M4 20V8l6-3v15"/><path d="M10 20V4h10v16"/><path d="M13 8h1M17 8h0.01M13 12h1M17 12h0.01M13 16h1M17 16h0.01"/><path d="M3 20h18"/>',
+    "stays_hakuba": '<path d="M2 19 9 7l4 6 3-4 6 10z"/><path d="M7.2 10.1 9 11.5l1.6-1.8M14.4 11.3l1.6 1.2 1.2-1.1"/>',
     "living": '<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/>',
     "etiquette": '<path d="M3 5.5c4 1.4 14 1.4 18 0"/><path d="M5 9.5h14"/><path d="M7 7v13M17 7v13M12 7v2.5"/>',
     "onsen": '<path d="M3 15h18"/><path d="M4.5 15c.6 3 3.6 5 7.5 5s6.9-2 7.5-5"/><path d="M8 11.5c-1.2-1.6 1.2-2.6 0-4.5M12 11.5c-1.2-1.6 1.2-2.6 0-4.5M16 11.5c-1.2-1.6 1.2-2.6 0-4.5"/>',

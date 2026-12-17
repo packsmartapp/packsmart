@@ -302,6 +302,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w220_korea_safetywing.py` | w220: the SafetyWing travel medical insurance box, with the PACKSMART26 reward code, on the South Korea hub |
 | `w221_korea_budget.py` | w221: build public/south-korea-budget.html, the South Korea trip cost calculator (17 Dec 2026, B347). |
 | `w222_tokyo_stays.py` | w222: /where-to-stay-in-tokyo, "Where to stay in Tokyo, area by area" (17 Dec 2026, B349, owner: "start the Shinjuku |
+| `w223_stays_links.py` | w223: links into our where-to-stay pages (17 Dec 2026, B360, owner: "for both Tokyo and Hakuba, there is no where |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |

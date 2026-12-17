@@ -158,6 +158,10 @@ def card(key, name, cities, links):
     if key == "kanto":
         line += (' <a class="ho-area" href="/where-to-stay-in-tokyo?src=hotels" '
                  'onclick="if(window.gtag)gtag(\'event\',\'stays_link\',{from:\'hotels\'})">Where to stay in Tokyo, area by area &rarr;</a>')
+    # 17 Dec 2026 (B360): our Hakuba hotels page, on the Central Japan card
+    if key == "central":
+        line += (' <a class="ho-area" href="/where-to-stay-in-hakuba?src=hotels" '
+                 'onclick="if(window.gtag)gtag(\'event\',\'stays_link\',{from:\'hotels_hakuba\'})">Skiing? Where to stay in Hakuba, area by area &rarr;</a>')
     return ('<div class="tp-card" data-ps-placement="hotelspage-%s">%s<h3>%s</h3><p class="ho-line">%s</p>'
             '<div class="tp-go ho-go">%s</div></div>' % (key, T.pic(key), esc(name), line, btns))
 

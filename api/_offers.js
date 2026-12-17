@@ -40,7 +40,12 @@ export const OFFERS = [
       kyoto: ['Store your bags in Kyoto', 'https://radicalstorage.tpo.lu/j6nOcBTc', true],
       hokkaido: ['Lockers and luggage at Sapporo Station', '/blog/sapporo-station-guide#luggage', false],
       'hokkaido-airport': ['Lockers and bag delivery at New Chitose', '/blog/new-chitose-airport-guide#luggage', false] } },
-  { id: 'hotel', rx: /hotel|\bstay\b|accommodation|where to sleep/, regions: ['hokkaido'], label: 'Hotels by Sapporo Station', url: '/blog/sapporo-station-guide#hotels', partner: false },
+  // B360 (17 Dec 2026, owner: "there is no where these 2 pages can be accessed from"): our own hotels-by-area pages, no partner.
+  // Hakuba first (it is not a region); ask.js adds the Tokyo area named in the question as the page's #area.
+  { id: 'hakubastay', rx: /^(?=.*(?:hakuba|happo|goryu|tsugaike|echoland|wadano)).*(?:hotels?\b|\bstay\b|staying|accommodation|where to sleep|lodges?\b|pensions?\b|hostels?\b|ryokan|chalets?\b)/, not: /visa|how long (?:can|may)|stay (?:up to|for) \d/, label: 'Where to stay in Hakuba, area by area', url: '/where-to-stay-in-hakuba?src=packy', partner: false },
+  { id: 'hotel', rx: /hotel|\bstay\b|accommodation|where to sleep/, not: /visa|how long (?:can|may)|stay (?:up to|for) \d|overstay/, regions: ['hokkaido', 'tokyo'], by: {
+      hokkaido: ['Hotels by Sapporo Station', '/blog/sapporo-station-guide#hotels', false],
+      tokyo: ['Where to stay in Tokyo, area by area', '/where-to-stay-in-tokyo?src=packy', false] } },
   { id: 'tour', rx: /\btours?\b|day trip|guided|excursion|ski (lesson|tour|pass)|lift ticket/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
   // flights (owner, 3 Dec 2026; Kiwi.com through Travelpayouts since 17 Dec 2026, B334, D87): a flight search on the flights partner for questions about booking or comparing
   // flights, not about arriving, connecting or getting from an airport
@@ -103,6 +108,7 @@ export function thOfferFor(q) {
 export function knownOffer(o) {
   if (!o || typeof o.url !== 'string') return null;
   if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|dn|ds|ns|bp|pk|yt|sg|kr|jy|hn|hb|gp|lj|nc|mg)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
+  if (/^\/where-to-stay-in-tokyo\?src=packy#(?:shinjuku|shibuya|tokyostation|asakusa|ueno|roppongi|ikebukuro|shinagawa)$/.test(o.url)) return { label: 'Where to stay in Tokyo, area by area', url: o.url, partner: false };   // B360: ask.js adds the area
   if (GYG.test(o.url) || VIATOR.test(o.url)) {
     const label = String(o.label || '');
     return /^Compare [a-z ]{3,60}$/i.test(label) ? { label, url: o.url, partner: true } : null;

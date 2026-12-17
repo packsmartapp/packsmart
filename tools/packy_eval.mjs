@@ -838,6 +838,12 @@ const OFF = [
   ['What are the best night cherry blossom spots in Kyoto and Osaka for families?', 'Should I rent a car for the trip?', 'japan', null],
   ['is it cheaper?', 'How do I get from Narita to Ueno on the Skyliner?', 'narita', 'skyliner'],
   ['Where can I store my luggage at Kyoto Station?', '', 'japan', 'bags'],
+  // B360 (17 Dec 2026): hotel questions in Tokyo and Hakuba get our own where-to-stay pages; visa stays do not
+  ['Where should I stay in Shinjuku?', '', 'japan', 'hotel'],
+  ['Any good hotels near Tokyo Station?', '', 'japan', 'hotel'],
+  ['Which area of Hakuba should we stay in for skiing?', '', 'japan', 'hakubastay'],
+  ['Is there a lodge near Happo-one?', '', 'japan', 'hakubastay'],
+  ['How long can I stay in Japan without a visa?', '', 'japan', null],
   // guided multi-day tours (9 Dec 2026, D80)
   ['Would a guided tour be easier?', 'About a week', 'japan', 'multitour'],
   ['Are there package tours of Japan?', '', 'japan', 'multitour'],
