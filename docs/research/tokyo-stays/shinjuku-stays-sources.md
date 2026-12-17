@@ -4,19 +4,21 @@ Read 17 Dec 2026.
 
 Facts only from each hotel's own site (or its chain's site). No prices. Walking times are in the hotel's own words; where the page is in Japanese, the Japanese is quoted with our translation. "Who it suits" lines are our own judgement, not the hotel's.
 
-Picks: 3 per tier, spread west (Nishi-Shinjuku), south (South Exit / Busta) and east (Kabukicho edge, Shinjuku-sanchome side).
+Picks (updated 17 Dec 2026, owner: 4 or 5 per tier, IMANO dropped): within about 10 minutes' walk of Shinjuku Station, spread west (Nishi-Shinjuku), south (South Exit / Busta) and east (Kabukicho, Shinjuku-sanchome side).
 
 | Tier | West | South | East |
 |---|---|---|---|
-| Budget | Shinjuku Washington Hotel | | IMANO TOKYO HOSTEL; BOOK AND BED TOKYO SHINJUKU |
-| Premium | | JR Kyushu Hotel Blossom Shinjuku; Hotel Sunroute Plaza Shinjuku | Hotel Gracery Shinjuku |
-| Luxury | Keio Plaza Hotel Tokyo; Hyatt Regency Tokyo | | BELLUSTAR TOKYO |
+| Budget (4) | Shinjuku Washington Hotel | | BOOK AND BED TOKYO SHINJUKU; Tokyu Stay Shinjuku; Hotel Villa Fontaine Tokyo-Shinjuku |
+| Premium (5) | | JR Kyushu Hotel Blossom Shinjuku; Hotel Sunroute Plaza Shinjuku | Hotel Gracery Shinjuku; HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel; Shinjuku Prince Hotel |
+| Luxury (3) | Keio Plaza Hotel Tokyo; Hyatt Regency Tokyo | | BELLUSTAR TOKYO |
 
-Spares: HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel (premium, east); Onsen Ryokan Yuen Shinjuku (premium, east, but 16 minutes' walk, outside the 10-minute radius).
+Luxury stays at 3: Park Hyatt Tokyo, Hilton Tokyo and Kimpton Shinjuku Tokyo refused again on 17 Dec 2026 (see Rejected), and no other genuinely upscale hotel within about 10 minutes had a readable own site. Not stretched.
+
+Spare: Onsen Ryokan Yuen Shinjuku (premium, east, but 16 minutes' walk, outside the 10-minute radius).
 
 ## Airport Limousine stops in Shinjuku
 
-**limousinebus.co.jp refused this session** (HTTP 403 from CloudFront on `https://www.limousinebus.co.jp/en/` and on `https://www.limousinebus.co.jp/en/timetable/detail/Narita-Shinjuku/?dir=2`, 17 Dec 2026). So no stop list from the operator was read today, and nothing below counts as verified by the operator.
+**limousinebus.co.jp refused this session** (HTTP 403 from CloudFront on `https://www.limousinebus.co.jp/en/` and on `https://www.limousinebus.co.jp/en/timetable/detail/Narita-Shinjuku/?dir=2`, 17 Dec 2026; retried once later the same day on the Japanese `https://www.limousinebus.co.jp/guide/timetable/detail/Narita-Shinjuku/` and the English `https://www.limousinebus.co.jp/en/line/detail/Narita-ShinjukuKabukicho/`: both 403 again). So no stop list from the operator was read today, and nothing below counts as verified by the operator.
 
 - Route pages that the hotels' own sites link to (not opened, the operator's site refused):
   - Narita to Shinjuku Kabukicho (Tokyu Kabukicho Tower): `https://www.limousinebus.co.jp/en/line/detail/Narita-ShinjukuKabukicho/`
@@ -42,7 +44,9 @@ Tier: **Budget** (business hotel). Reason: a large Japanese business hotel (1,28
   - Coin laundry on the main building's 1st floor, guests only; microwave on 3F by the lift, "24時間利用可"; ATM in front of the 1F convenience store (FAQ)
 - Who it suits (ours): solo travellers and couples on a budget who want a hotel room rather than a dorm; the bus from the door suits early flights.
 
-## IMANO TOKYO HOSTEL
+## Dropped: IMANO TOKYO HOSTEL
+Dropped 17 Dec 2026 (owner): its site warns of unauthorised access to its booking system; see Rejected. Kept here only as a record of what was read.
+
 Tier: **Budget** (hostel, independent). Reason: it calls itself "IMANO TOKYO HOSTEL/CAFE&BAR" with dormitories and shared showers and kitchen.
 
 - Official site: `https://imano.jp/shinjuku/` (English: `https://imano.jp/shinjuku/en`)
@@ -127,6 +131,60 @@ Tier: **Premium** (city hotel, Fujita Kanko's Gracery chain). Reason: 970-room c
   - No ATM in the hotel; the 7-Eleven on the 1st floor of the Shinjuku Toho Building has one (FAQ)
 - Who it suits (ours): first-timers who want to be in the middle of the lights, Godzilla fans and kids, late arrivals (check-in to 2:00 AM).
 
+## Tokyu Stay Shinjuku
+Tier: **Budget** (apartment-style business hotel, Tokyu Stay chain). Reason: plain rooms (Single, Small Double, Twin, Double) with washer-dryers and mini kitchens in some room types; no restaurant floor or spa. Doubt: renewed 29 Sep 2026, so it may price nearer Premium.
+
+- Official site: `https://www.tokyustay.co.jp/hotel/SJ/` (English: `https://www.tokyustay.co.jp/e/hotel/SJ/`). The address `www.tokyustayhotels.co.jp` tried last time was wrong.
+- Name and address: "TOKYU STAY Shinjuku"; "3-7-1 Shinjuku, Shinjuku-ku, Tokyo, 160-0022" (en page); "〒160-0022 東京都新宿区新宿3-7-1" (ja page)
+- Renewal: "東急ステイ新宿 （2026年9月29日リニューアル）"; English page "Renewal Opening 2026.9.29." (ja and en pages, read 17 Dec 2026)
+- Access:
+  - "JR線「新宿」駅 東口より徒歩8分" = 8 minutes' walk from the East Exit of JR Shinjuku Station; "「新宿三丁目」駅 C3出口より徒歩1分" = 1 minute from Exit C3 of Shinjuku-sanchome Station (ja page)
+  - "Exit C4 is a 1-minute walk from the hotel.(Up Escalator Only)" (en page). The two pages name different exits (C3, C4); say "1 minute from Shinjuku-sanchome Station" without an exit.
+- Check-in / check-out: "Check-in begins at 3:00 PM, and check-out is by 11:00 AM." (en page); FAQ: "チェックインは15:00以降、チェックアウトは11:00までとなっております。" (`https://www.tokyustay.co.jp/faq/`, chain FAQ)
+- Luggage (chain FAQ): "チェックイン時間の前にご到着の場合、フロントにてお預かりいたします。" = bags held at the front desk if you arrive before check-in; "チェックアウト後でも当日中でしたらお預かりいたします" = after check-out, same day only (no valuables or fragile items).
+- Airport Limousine: no mention on its pages (the en page gives only train routes from Haneda and Narita).
+- Distinctive facts:
+  - Washer-dryers: the en page says rooms have "in-room washer-dryer units" and "microwaves and kitchenettes"; the chain FAQ says "洗濯乾燥機・電子レンジ・ミニキッチン（IHクッキングヒーター）・ズボンプレッサーのご用意がある客室タイプもございます。" = some room types have them. Say "washer-dryer in some rooms" unless the room page confirms all.
+  - "Each room is equipped with a ReFa BEAUTECH DRYER SMART W and ReFa FINE BUBBLE U." (en page)
+  - "24-hour front desk support"; Western-style breakfast buffet, 7:00 to 11:00 (last order 10:30) (en and ja pages)
+- Who it suits (ours): longer stays and families who want to wash clothes in the room; Shinjuku-sanchome side, 1 minute from the subway for Ginza and Ikebukuro.
+
+## Hotel Villa Fontaine Tokyo-Shinjuku
+Tier: **Budget** (business hotel, Villa Fontaine chain). Reason: compact city rooms, breakfast in a partner coffee shop rather than its own restaurant, self-service amenity buffet. Doubt: the "so-na" private-sauna rooms are a step up; the standard rooms are what we list.
+
+- Official site: `https://www.hvf.jp/eng/shinjuku/`
+- Name and address: "Hotel Villa Fontaine Tokyo Shinjuku"; "〒160-0021" "2-40-9 Kabukicho, Shinjuku-ku, Tokyo" (`https://www.hvf.jp/eng/shinjuku/access/`)
+- Access (access page):
+  - "9 minutes walk from the East Exit of Shinjuku Station on the JR, Keio, Odakyu, and Toei Shinjuku lines"
+  - "3 minutes walk from the north exit of Seibu Shinjuku Station on the Seibu Shinjuku Line"
+  - "6 minutes walk from Exit A1 of Higashi-Shinjuku Station on the Toei Oedo Line and Tokyo Metro Fukutoshin Line"
+  - "14 minutes walk from "Busta Shinjuku"" (so not for an early highway bus on foot)
+- Check-in / check-out: 15:00 / 11:00 (top page)
+- Luggage: FAQ (chain, `https://www.hvf.jp/eng/faq/`): before check-in or after check-out "We will keep it at the front desk." The top page also says bags are kept free before check-in and after check-out; a line there about applying and paying by smartphone by 11 PM the day before check-out appears to belong to the airport luggage delivery service (not certain; see Not verified).
+- Airport Limousine (hotel's own words): the access page has an airport transport section linking limousinebus.co.jp, with "The operating times are only a guide."; its Haneda and Narita routes are shown only as images (not read). It does not say the bus stops at the hotel. The top page offers airport luggage delivery to Haneda or Narita (Airporter, LUGGAGE-FREE TRAVEL). Operator: not verified.
+- Distinctive facts (top page):
+  - "so-na" rooms with a private sauna, "3 rooms in total" (`https://www.hvf.jp/eng/shinjuku/room/detail_185.html`)
+  - Themed concept rooms inspired by Shinjuku
+  - Breakfast in collaboration with Doutor Coffee, served at Doutor Coffee Shinjuku Yasukuni-dori store (1-23-15 Kabukicho); amenity buffet with Sekkisei skincare pouches; ReFa hair-care rentals (limited)
+- Who it suits (ours): couples and solo travellers who want a quiet-ish business hotel on the north edge of Kabukicho; the sauna rooms for a treat.
+
+## Shinjuku Prince Hotel
+Tier: **Premium** (city hotel, Seibu Prince chain). Reason: 561-room city hotel above Seibu-Shinjuku Station with a guest lounge, buffet restaurant and a top-floor restaurant.
+
+- Official site: `https://www.princehotels.com/shinjuku/` (Japanese: `https://www.princehotels.co.jp/shinjuku/`)
+- Name and address: "Shinjuku Prince Hotel"; "1-30-1 Kabuki-cho, Shinjuku Tokyo, 160-8487 Japan" (en top page)
+- Access (`https://www.princehotels.com/shinjuku/map-direction/`):
+  - "From Shinjuku Station, it is 5 minutes walking"; "the hotel is a 5-minute walk to the various Shinjuku train stations for JR lines, subways, and private railways."
+  - "The 2nd floor of the hotel is the Seibu Shinjuku Station"
+- Check-in / check-out: not on the pages read (see Not verified).
+- Luggage: not stated on the pages read.
+- Airport Limousine (hotel's own words, map-direction page): from Haneda and Narita "take the Limousine Bus to TOKYU KABUKICHO TOWER"; "The the Limousine Bus Stop to hotel is approximately a 2-minute walking distance."; to the airport "(Advance reservation is required.)"; Haneda "approximately 35 to 75 minutes", Narita "approximately 85 to 145 minutes". Not at the hotel itself. Operator: not verified.
+- Distinctive facts:
+  - "561 guest rooms on the 10th through 24st floors" (sic, en top page)
+  - Guest Lounge (B1) for staying guests, "営業時間：6:30A.M.〜9:00P.M."; "Foreign Visitor Information Center" at the 1F bell captain desk: "多言語での観光・ショッピングのご案内のほか、Tokyo Subway Ticketの販売をいたします。" = multilingual sightseeing and shopping help, and Tokyo Subway Tickets on sale; a foreign currency exchange machine (`https://www.princehotels.co.jp/shinjuku/facility/`)
+  - Top-floor restaurant "和風ダイニング＆バー FUGA（風雅）"; buffet "ブッフェダイニング プリンスマルシェ"（B2）(ja top page)
+- Who it suits (ours): first-timers who want a full-service hotel on top of a station (Seibu line to Kawagoe), and anyone who likes help at a desk in their own language for sightseeing.
+
 ## Keio Plaza Hotel Tokyo
 Tier: **Luxury** (large full-service city hotel). Reason: Tokyo's first skyscraper hotel ("Born in Shinjuku, 1971 as Tokyo's first skyscraper hotel"), club floors (Premier Grand, "160 meters above the city"), Sky Pool, tea ceremony room. Doubt: it is a Japanese grand hotel rather than an international 5-star brand; could sit in Premium.
 
@@ -176,8 +234,8 @@ Tier: **Luxury** (luxury hotel). Reason: 97 rooms on the 39th–47th floors of T
   - SPA sunya (extra fee), gym, lounge; "There are no swimming pool facilities" (FAQ)
 - Who it suits (ours): special occasions and couples; views over the city; nightlife on the doorstep.
 
-## Spare: HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel
-Tier: **Premium** (lifestyle city hotel). Same tower as BELLUSTAR (18th–38th floors per search results; not read on the official page).
+## HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel
+Tier: **Premium** (lifestyle city hotel; promoted from spare 17 Dec 2026). Same tower as BELLUSTAR (18th–38th floors per search results; not read on the official page).
 
 - Official site: `https://www.panpacific.com/en/hotels-and-resorts/hotel-groove-shinjuku.html`
 - Address: "1-29-1, Kabukicho Shinjuku-ku, Tokyo Japan 160-0021"
@@ -201,20 +259,47 @@ Tier: **Premium** (onsen ryokan, UDS Hotels, a Japanese operator). Outside the 1
 
 ## Rejected
 - **Odakyu Hotel Century Southern Tower** (south, premium): "Accommodations (guest rooms)... have been temporarily suspended since Thursday, October 1, 2026"; Grand Opening "scheduled for Spring 2028" (`https://global.southerntower.co.jp/notice-of-business-suspension/`, read 17 Dec 2026). Do not list until it reopens.
-- **Park Hyatt Tokyo** (luxury): hyatt.com returned 403; `parkhyatttokyo.com` and `tokyo.park.hyatt.com` only redirect to hyatt.com.
-- **Hilton Tokyo** (luxury): hilton.com (en and ja) returned 403.
-- **Kimpton Shinjuku Tokyo** (luxury): `kimptonshinjuku.com` served only a bot-check page.
-- **Tokyu Stay Shinjuku** (budget): `www.tokyustayhotels.co.jp` did not resolve in this session (host not allowed or wrong address).
-- **9h nine hours woman Shinjuku** (budget, capsule, women only): ninehours.co.jp lists "Woman Shinjuku" but no branch page with access or times could be read.
+- **IMANO TOKYO HOSTEL** (budget, dropped 17 Dec 2026, owner): its own page carries a notice of possible unauthorised access to its booking system ("TEMAIRAZU") and asks guests to confirm bookings directly. We do not send readers to book it while that notice stands.
+- **Park Hyatt Tokyo** (luxury): hyatt.com returned 403; `parkhyatttokyo.com` and `tokyo.park.hyatt.com` only redirect to hyatt.com. Retried 17 Dec 2026 on the Japanese `https://www.hyatt.com/ja-JP/hotel/japan/park-hyatt-tokyo/tyoph`: 403 again.
+- **Hilton Tokyo** (luxury): hilton.com (en and ja) returned 403. Retried 17 Dec 2026: `https://www.hilton.com/en/hotels/tyohitw-hilton-tokyo/hotel-info/` 403; the Japanese chain domain `https://hiltonhotels.jp/hotel/kanto/hilton-tokyo` only 301-redirects to hilton.com/ja. Search results give only booking sites.
+- **Kimpton Shinjuku Tokyo** (luxury): `kimptonshinjuku.com` served only a bot-check page. Retried 17 Dec 2026: `https://www.kimptonshinjuku.com/ja/` bot-check page again; IHG's `https://www.ihg.com/kimptonhotels/hotels/us/en/tokyo/tyokp/hoteldetail` 403.
+- **APA hotels near Shinjuku** (budget): `https://www.apahotel.com/en/hotel/syutoken/tokyo/shinjuku-kabukicho-tower/` returned 403 (17 Dec 2026). Not retried on other branches.
+- **Citadines Central Shinjuku Tokyo** (budget, apartment): the Ascott (discoverasr.com) page loaded only metadata and a breadcrumb, no address or access (17 Dec 2026).
+- **Hostel UNPLAN Shinjuku** (budget): own site readable (`https://unplan.jp/shinjuku/`), but it is at "5-3-15 Shinjuku" and gives only "新宿三丁目駅から徒歩8分" (8 minutes from Shinjuku-sanchome), no time from Shinjuku Station; it is next door to Yuen (16 minutes from the East Exit), so outside the radius. No check-in times or female dorm on the page.
+- **GRANBELL HOTEL SHINJUKU** (budget/premium): "JR Shinjuku Station: 15 minutes on foot from the East exit" (`https://en.granbellhotel.jp/shinjuku/`), outside the radius; its page also warns of nearby construction noise from early July 2026 to late May 2027.
+- **9h nine hours woman Shinjuku** (budget, capsule, women only): ninehours.co.jp lists "Woman Shinjuku" but no branch page with access or times could be read. A search on 17 Dec 2026 found only booking sites (which disagree on times and say there is no front desk).
+- Sotetsu Fresa Inn: no Shinjuku branch found in a search on 17 Dec 2026.
 - `www.bellustar.jp` and `www.yuen-shinjuku.jp` did not resolve (the hotels' real pages are on panpacific.com and uds-hotels.com).
 
 ## Not verified
 - **Every Airport Limousine stop.** limousinebus.co.jp refused (403). The hotel's own statements are recorded under each hotel; none is confirmed by the operator. Re-read the Narita-Shinjuku, Haneda-Shinjuku, Narita-ShinjukuKabukicho and Haneda-ShinjukuKabukicho pages before publishing.
-- IMANO TOKYO HOSTEL check-in and check-out times (not on its pages; booking sites say 16:00–23:00 / 11:00, not usable).
+- Shinjuku Prince Hotel check-in and check-out times, luggage policy and room count beyond the en page (the ja FAQ page at `/shinjuku/faq/` came back empty; Trip.com says 13:00 / 11:00, not usable).
+- Tokyu Stay Shinjuku: which Shinjuku-sanchome exit (C3 on the ja page, C4 on the en page) and which room types have the washer-dryer.
+- Hotel Villa Fontaine Tokyo-Shinjuku: whether the smartphone "apply and pay by 11 PM" line is about bag storage or the airport luggage delivery; front desk hours; the limousine routes (shown only as images).
 - Hyatt Regency Tokyo check-in and check-out times, luggage policy and shuttle timetable.
-- BELLUSTAR TOKYO and HOTEL GROOVE SHINJUKU luggage policies (FAQ silent; the "Hotel Policy" section did not load).
+- BELLUSTAR TOKYO and HOTEL GROOVE SHINJUKU luggage policies, and GROOVE's floors (18th–38th from search results only) (FAQ silent; the "Hotel Policy" section did not load).
 - JR Kyushu Hotel Blossom Shinjuku: whether staff hold bags before check-in / after check-out beyond the self cloakroom; which Toei exit (the page says Exit 4 in one line and A1 in its directions).
 - Hotel Gracery Shinjuku: bag storage after check-out.
 - Shinjuku Washington Hotel's walking time from the JR West Exit or Busta (the access page gives only the South Exit route).
 - Keio Plaza's limousine stop location at the hotel, and staff languages (not on the pages read).
 - Staff languages for every hotel: none of the pages read states which languages front-desk staff speak.
+
+## Trip.com hotel IDs
+Read 17 Dec 2026. Each ID was confirmed by opening `https://www.trip.com/hotels/detail/?hotelId=<ID>&locale=en-US` (HTTP 200): the page title names the hotel and its `streetAddress` matches the hotel's own address. The slug URLs were seen in web search results. These pages carry prices and reviews; we quote nothing from them.
+
+| Hotel | Tier | Trip.com ID | URL seen | Confirmed |
+|---|---|---|---|---|
+| Shinjuku Washington Hotel (Main Building) | Budget | 994914 | `https://us.trip.com/hotels/tokyo-hotel-detail-994914/shinjuku-washington-hotel/` | yes: "3 Chome-2-9 Nishi, Shinjuku Ward, Tokyo, 160-8336", page names 本館 (main building). The Annex is a separate listing, 3640548: do not use. |
+| BOOK AND BED TOKYO SHINJUKU | Budget | 16019585 | `https://us.trip.com/hotels/tokyo-hotel-detail-16019585/book-and-bed-tokyo-shinjuku/` | yes: "Kabukicho, 1 Chome−27−5 歌舞伎町APMビル 8F" |
+| Tokyu Stay Shinjuku | Budget | 2509720 | `https://www.trip.com/hotels/tokyo-hotel-detail-2509720/tokyu-stay-shinjuku/` | yes: "3 Chome-7-1 Shinjuku". Not Tokyu Stay Nishi-Shinjuku (686251) or Shinjuku Eastside (71915937). |
+| Hotel Villa Fontaine Tokyo-Shinjuku | Budget | 749516 | `https://www.trip.com/hotels/tokyo-hotel-detail-749516/villa-fontaine-tokyo-shinjuku/` | yes: "Kabukicho 2-40-9" |
+| JR Kyushu Hotel Blossom Shinjuku | Premium | 1857678 | `https://www.trip.com/hotels/tokyo-hotel-detail-1857678/jr-kyushu-hotel-blossom-shinjuku/` | yes: "2 Chome-6-2 Yoyogi, Shibuya Ward" |
+| Hotel Sunroute Plaza Shinjuku | Premium | 688313 | `https://sg.trip.com/hotels/tokyo-hotel-detail-688313/hotel-sunroute-plaza-shinjuku/` | yes: "2 Chome-3-1 Yoyogi, Shibuya Ward" |
+| Hotel Gracery Shinjuku | Premium | 1841600 | `https://us.trip.com/hotels/tokyo-hotel-detail-1841600/hotel-gracery-shinjuku-tokyo/` | yes: "1 Chome-19-1 Kabukicho" |
+| HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel | Premium | 104599557 | `https://us.trip.com/hotels/tokyo-hotel-detail-104599557/hotel-groove-shinjuku-a-parkroyal-hotel/` | yes: "1 Chome-29-1 Kabukicho", title names GROOVE. Some search results show this ID with a "bellustar-tokyo" slug; the ID is GROOVE's, BELLUSTAR's is 100003580. |
+| Shinjuku Prince Hotel | Premium | 994923 | `https://us.trip.com/hotels/tokyo-hotel-detail-994923/shinjuku-prince-hotel/` | yes: "1 Chome-30-1 Kabukicho, 160-8487" |
+| Keio Plaza Hotel Tokyo | Luxury | 994639 | `https://sg.trip.com/hotels/tokyo-hotel-detail-994639/keio-plaza-hotel-tokyo/` | yes: "2 Chome-2-1 Nishi, Shinjuku Ward, 160-8330" |
+| Hyatt Regency Tokyo | Luxury | 994617 | `https://us.trip.com/hotels/tokyo-hotel-detail-994617/hyatt-regency-tokyo/` | yes: "2 Chome-7-2 Nishi, Shinjuku Ward, 160-0023" |
+| BELLUSTAR TOKYO, A Pan Pacific Hotel | Luxury | 100003580 | `https://us.trip.com/hotels/tokyo-hotel-detail-100003580/bellustar-tokyo/` | yes: "1 Chome-29-1 Kabukicho", title names Bellustar |
+
+For the page's buttons, the `?hotelId=<ID>` form loaded for every hotel; the slug form is what search engines show. Which form keeps `trip_sub1` and the affiliate parameters through Trip.com's redirects is not checked here (that is the link builder's job).

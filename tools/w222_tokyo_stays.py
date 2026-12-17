@@ -9,8 +9,8 @@ the tiers are by kind of hotel (hostel, capsule and business hotels; city hotels
 
 Each hotel card: kind, the hotel's own access words, check-in and check-out, luggage, whether the airport bus stops at
 the door, two or three facts, who it suits (our words), the hotel's site named in plain text (D59), and one button
-"See prices for your dates (partner link)" to Trip.com's hotel search for that hotel (our direct account, Allianceid
-8011242, SID 303108282, trip_sub1 stays-<area>-<id>), rel="nofollow noopener sponsored". Each card carries
+"See prices for your dates (partner link)" to that hotel's own Trip.com page by its hotel ID (our direct account,
+Allianceid 8011242, SID 303108282, trip_sub1 stays-<area>-<id>), rel="nofollow noopener sponsored". Each card carries
 data-ps-placement="stays-<area>-<id>", so GA4's affiliate_view and affiliate_interact count views and taps per hotel
 (the numbers a hotel will want to see before it pays to be featured). Area tabs and tier tabs are buttons; every card
 is in the HTML (search engines read the hidden tabs too). A tab is kept in the address (#shinjuku-luxury).
@@ -25,7 +25,6 @@ import json
 import os
 import re
 import sys
-from urllib.parse import quote
 
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
@@ -35,8 +34,9 @@ DATA = os.path.join(ROOT, "tools", "tokyo_stays.json")
 TITLE = "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury | PackSmart"
 DESC = ("Tokyo hotels area by area, starting with Shinjuku: budget, premium and luxury picks with the walk from the "
         "station, luggage help and the airport bus, from each hotel's own site.")
-TRIP = ("https://www.trip.com/hotels/list?city=228&amp;keyword=%s&amp;Allianceid=8011242&amp;SID=303108282"
-        "&amp;trip_sub1=%s")
+# each hotel's own Trip.com page (its hotel ID, from docs/research/tokyo-stays/); 17 Dec 2026 the keyword search
+# in city 228 did not land on the hotel (owner), so a hotel without an ID fails the build
+TRIP = "https://www.trip.com/hotels/detail/?hotelId=%s&amp;Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=%s"
 TIERS = [("budget", "Budget", "Hostels, capsule hotels and simple business hotels"),
          ("premium", "Premium", "Full-service city hotels"),
          ("luxury", "Luxury", "Five-star hotels with the views and the service")]
@@ -62,9 +62,11 @@ for a in live:
         if n < 2:
             die("%s: only %d %s hotels" % (a["key"], n, t))
     for h in a["hotels"]:
-        for k in ("id", "name", "tier", "kind", "site", "walk", "checkin", "checkout", "luggage", "facts", "suits"):
+        for k in ("id", "name", "tier", "kind", "site", "walk", "checkin", "checkout", "luggage", "facts", "suits", "trip_id"):
             if not h.get(k):
                 die("%s/%s: missing %s" % (a["key"], h.get("id"), k))
+        if not re.fullmatch(r"\d{4,10}", str(h["trip_id"])):
+            die("%s/%s: trip_id is not a Trip.com hotel number" % (a["key"], h["id"]))
         if re.search(r"[¥$€]|\byen\b|\bJPY\b", json.dumps(h, ensure_ascii=False), re.I):
             die("%s/%s: a price in the hotel's words" % (a["key"], h["id"]))
 
@@ -228,7 +230,7 @@ def summary():
 
 def card(a, h):
     sub = "stays-%s-%s" % (a["key"], h["id"])
-    url = TRIP % (quote(h.get("search") or h["name"]), sub)
+    url = TRIP % (h["trip_id"], sub)
     bus = h.get("limo")
     badges = []
     if bus:
