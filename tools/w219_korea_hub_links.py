@@ -5,6 +5,8 @@ w219: links into the /south-korea hub (17 Dec 2026, B342, owner: "Add Korea hub 
      ?src=kr_line, and
    - a "South Korea hub" card just before Related posts, in the hub's colours (a drawn window-lattice mark);
      ?src=kr_card. GA4 hub_card with status kr_line / kr_card.
+   - (B348) a green callout line at the end of the "Money and Costs" section, before "Must-Have Apps", to the trip
+     cost calculator /south-korea-budget; ?src=kr_budget_line, GA4 hub_card status kr_budget_line.
 2. /blog: a banner shown while the South Korea chip is picked, like Japan's and Thailand's: ?src=blog_kr.
 (The home map's Korea label and card come from w180 and tools/home_map_places.json.)
 Our own links only, no partner links, no prices. Each piece sits between ps-kr-hub markers and is replaced whole, so
@@ -63,10 +65,18 @@ CARD = (CS + '<style>.krc{max-width:860px;margin:2.4rem auto 0;padding:0 1.25rem
         '<span class="krc-c"><i>K-ETA and visas</i><i>Incheon to Seoul</i><i>Subway and KTX</i><i>Ask Packy</i></span>'
         '<span class="krc-btn">Open the South Korea hub &rarr;</span></span></a></aside>' + CE)
 
+BS2, BE2 = "<!--ps-kr-budget-line:start-->", "<!--ps-kr-budget-line:end-->"
+BLINE = (BS2 + '<p class="ps-kr-line" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;'
+         'border-radius:0 8px 8px 0;font-size:0.95rem;margin:20px 0;">&#128176; What will your trip cost? Our '
+         '<a href="/south-korea-budget?src=kr_budget_line" style="color:#0a8f78;font-weight:700;text-decoration:underline;" '
+         'onclick="' + GA % "kr_budget_line" + '">South Korea trip cost calculator</a> adds up the palaces, N Seoul Tower, '
+         'the airport train and the rail and subway passes at their official prices, plus your own hotel and food.</p>' + BE2)
+
 p = os.path.join(PUB, "blog", "south-korea-travel-packing-guide.html")
 s = open(p, encoding="utf-8").read()
 s = put(s, LS, LE, LINE, r'<h2 id="')
 s = put(s, CS, CE, CARD, r'[ \t]*<div class="related-posts">')
+s = put(s, BS2, BE2, BLINE, r'<h2 id="must-have-apps">')
 open(p, "w", encoding="utf-8").write(s)
 
 p = os.path.join(PUB, "blog.html")
