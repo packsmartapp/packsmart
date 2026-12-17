@@ -302,7 +302,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w220_korea_safetywing.py` | w220: the SafetyWing travel medical insurance box, with the PACKSMART26 reward code, on the South Korea hub |
 | `w221_korea_budget.py` | w221: build public/south-korea-budget.html, the South Korea trip cost calculator (17 Dec 2026, B347). |
 | `w222_tokyo_stays.py` | w222: /where-to-stay-in-tokyo, "Where to stay in Tokyo, area by area" (17 Dec 2026, B349, owner: "start the Shinjuku |
-| `w223_stays_links.py` | w223: links into our where-to-stay pages (17 Dec 2026, B360, owner: "for both Tokyo and Hakuba, there is no where |
+| `w223_stays_links.py` | w223: banners into our where-to-stay pages (17 Dec 2026; B360 lines, B361 banners, owner: "most readers will definitely |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
@@ -322,6 +322,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
 | `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
+| `stays_scenes.py` | The drawn scenes for the where-to-stay pages (w222) and their banners (w223): the Tokyo skyline at dusk and the |
 | `th_pocket.py` | th_pocket: the shared shell of the Thailand Pocket Guides (16 Dec 2026, B308): the header with Chang the elephant, the |
 | `thai_tips_emails.py` | The "Thailand · trip tips" sequence in MailerLite (16 Dec 2026, B310): three emails to readers who ticked "Yes please, |
 | `thailand_hero.py` | thailand_hero: the "Welcome to Thailand" hero of /thailand (w205), 16 Dec 2026, B304. |

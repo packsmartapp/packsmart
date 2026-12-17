@@ -874,9 +874,8 @@ BUDGET_CTA = _bud_html("hub_budget", ' data-board="budget_calc"')
 
 MORE = [   # icon, question, link text, url, data-board
     ("🗓️", "Ten days or two weeks?", "Japan itinerary for 10 and 14 days, and the JR Pass sum", "/blog/japan-itinerary-10-14-days?src=hub_plan", "itin14"),
-    # B360 (17 Dec 2026, owner: the stays pages had no way in): our where-to-stay pages
+    # B360 (17 Dec 2026, owner: the stays pages had no way in): our where-to-stay page (the Hakuba tile came off again, owner: "hub page is fine, remove the Hakuba one")
     ('🏨', 'Which area of Tokyo to stay in?', 'Where to stay in Tokyo: hotels by area, budget to luxury', '/where-to-stay-in-tokyo?src=hub_plan', 'stays_tokyo'),
-    ('⛷️', 'Skiing in Hakuba?', 'Where to stay in Hakuba: Happo, Goryu and Tsugaike', '/where-to-stay-in-hakuba?src=hub_plan', 'stays_hakuba'),
     ("🏠", "Moving to Japan or staying a few months?", "Cost of living in Japan, from official figures", "/blog/cost-of-living-japan?src=hub_plan", "living"),
     ("🙇", "First time in Japan?", "Japanese etiquette, and the rules that carry fines", "/blog/japan-etiquette?src=hub_plan", "etiquette"),
     ("♨️", "First time in an onsen?", "How to bathe, tattoos, and the onsen towns we cover", "/blog/japan-onsen-guide?src=hub_plan", "onsen"),
