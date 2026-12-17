@@ -75,7 +75,7 @@ body = body.replace("<!--TOURS-->", tours_card.card(
     "Compare guided multi-day Thailand tours: a set route you book once. Check what each tour includes.",
     "Compare Thailand tours"), 1)
 css = css.replace("</style>", budget_banner_th.CSS + thailand_hero.CSS + "</style>", 1)
-tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com"))
+tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com", "www.trip.com", "www.getyourguide.com"))
 page = tp.assemble(W, TITLE, DESC, URL, LD, css, body, script)
 changed = tp.write(OUT, page)
 tp.sitemap(W, URL)

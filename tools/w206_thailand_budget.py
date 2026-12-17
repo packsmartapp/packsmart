@@ -333,11 +333,12 @@ BODY = """<!-- th-body -->
 <label>Food, per person per day<small>In baht</small><span class="tb-baht"><input id="tbFood" type="number" inputmode="numeric" min="0" step="50" placeholder="e.g. 600"></span></label>
 <label>Flights, per person<small>Return, in baht</small><span class="tb-baht"><input id="tbFly" type="number" inputmode="numeric" min="0" step="500" placeholder="e.g. 18000"></span></label>
 </div>
-<p class="tb-note">The examples in grey are only there to show the format; they are not counted. <a href="/flights?src=budget_th" style="color:#1f7a6a;">Compare flights to Thailand</a>.</p>
+<p class="tb-note">The examples in grey are only there to show the format; they are not counted. <a href="/flights?src=budget_th" style="color:#1f7a6a;">Compare flights to Thailand</a>. <span data-ps-placement="budget-th-hotels"><a href="https://www.trip.com/hotels/list?city=359&amp;Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=thailand-budget-hotels" target="_blank" rel="nofollow noopener sponsored" style="color:#1f7a6a;">See hotels in Bangkok</a> (partner link)</span>.</p>
 </section>
 <section class="tb-step" id="sights"><h2><span class="tb-n">4</span>Temples and national parks</h2>
 <p>Tick what you plan to visit. Park fees are per person for each park entry.</p>
-""" + sights + """<p class="tb-note">Wat Arun and the Doi Suthep temple are not priced: we could not read their own pages. The Doi Suthep&ndash;Pui park fee may not apply to the temple.</p>
+""" + sights + """<p class="tb-note" data-ps-placement="budget-th-daytours">Rather go with a guide? <a href="https://www.getyourguide.com/s/?q=bangkok&amp;partner_id=D7IXONS&amp;cmp=ps-thailand-budget" target="_blank" rel="nofollow noopener sponsored" style="color:#1f7a6a;">Compare Bangkok tours and day trips</a> (partner link).</p>
+<p class="tb-note">Wat Arun and the Doi Suthep temple are not priced: we could not read their own pages. The Doi Suthep&ndash;Pui park fee may not apply to the temple.</p>
 </section>
 <section class="tb-step" id="around"><h2><span class="tb-n">5</span>Getting around</h2>
 <p>Bangkok&rsquo;s trains and boats, and the boats to the Gulf islands.</p>
@@ -533,7 +534,7 @@ body = body.replace("<!--TOURS-->", tours_card.card(
     "tours-thailandbudget", TR, "Thailand", "Rather pay once for the whole trip?",
     "Compare guided multi-day Thailand tours: a set route at one price. Check what each tour includes.",
     "Compare Thailand tours"), 1)
-tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com"))
+tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com", "www.trip.com", "www.getyourguide.com"))
 page = tp.assemble(W, TITLE, DESC, URL, LD, css, body, SCRIPT)
 changed = tp.write(OUT, page)
 if tp.write(MOD, MOD_JS):

@@ -147,7 +147,12 @@ const OCASES = [
   ['Where can I store luggage in Bangkok?', 'bags'], ['Do I need travel insurance for Thailand?', 'insurance'],
   ['How much will a week in Thailand cost?', 'budget'], ['Are there package tours of Thailand?', 'multitour'],
   ['Do I need a visa for Thailand?', null], ['Does Thailand need insurance for a visa?', null],
-  ['Best beaches in Phuket?', null], ['How much does a taxi cost from the airport?', null],
+  ['Best beaches in Phuket?', null], ['How much does a taxi cost from the airport?', 'transfer'],
+  ['How do I get from Suvarnabhumi to Sukhumvit?', 'transfer'], ['Can I book an airport pickup in Phuket?', 'transfer'],
+  ['How do I get from Bangkok to Chiang Mai?', 'trains'], ['Is there a ferry from Phuket to Phi Phi?', 'trains'], ['Night train to Chiang Mai, how long?', 'trains'],
+  ['Where should I stay in Bangkok?', 'hotels'], ['Best hotels near Siam?', 'hotels'], ['Where to stay in Phuket?', null],
+  ['Best day trips from Bangkok?', 'tours'], ['How do I visit the floating market?', 'tours'], ['Things to do in Chiang Mai?', 'tours-cnx'],
+  ['Phi Phi island tour from Phuket?', 'tours-phuket'], ['Island hopping in Krabi?', 'tours-krabi'],
 ];
 for (const [q, want] of OCASES) {
   const o = offerTh(q, ''); const got = o ? o.id : null;
