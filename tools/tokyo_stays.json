@@ -195,30 +195,6 @@
      "confirmed": ""
     },
     {
-     "id": "prince",
-     "tier": "premium",
-     "name": "Shinjuku Prince Hotel",
-     "kind": "City hotel",
-     "site": "princehotels.com",
-     "address": "1-30-1 Kabukicho, Shinjuku-ku, Tokyo",
-     "walk": "5 minutes from Shinjuku Station; Seibu-Shinjuku Station is on the hotel's 2nd floor. East side.",
-     "checkin": "Not stated on its site: check when booking",
-     "checkout": "Not stated on its site: check when booking",
-     "luggage": "Not stated on its site: ask the bell desk.",
-     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower, about 2 minutes' walk",
-     "badges": [
-      "Visitor help desk"
-     ],
-     "facts": [
-      "561 rooms on the 10th to 24th floors.",
-      "A Foreign Visitor Information Center at the bell desk: sightseeing help in several languages and Tokyo Subway Tickets.",
-      "A guest lounge for staying guests, 6:30 to 21:00."
-     ],
-     "suits": "First-timers who want a full-service hotel on top of a station, with help at the desk for sightseeing.",
-     "url": "https://www.princehotels.com/shinjuku/",
-     "confirmed": ""
-    },
-    {
      "id": "keioplaza",
      "tier": "luxury",
      "name": "Keio Plaza Hotel Tokyo",
@@ -1675,7 +1651,138 @@
   },
   {
    "key": "ikebukuro",
-   "name": "Ikebukuro"
+   "name": "Ikebukuro",
+   "jp": "池袋",
+   "live": true,
+   "intro": [
+    "Ikebukuro is a busy shopping and entertainment district in Toshima City, north of Shinjuku, with eight lines at one station. Shinjuku is eight minutes away on the Yamanote Line, and Tokyo Station 17 minutes on the Marunouchi Line. Confusingly, the Seibu department store is on the east side of the station and the Tobu one on the west.",
+    "The east side leads to Sunshine City, with an aquarium on a rooftop and an observatory 251 metres up, and to the anime and manga shops around Otome Road. All four hotels here are on the east side. The airport bus runs to both airports from an indoor terminal in Sunshine City."
+   ],
+   "facts": [
+    "Eight lines at one station: the JR Yamanote, Saikyo and Shonan-Shinjuku lines, the Tobu Tojo and Seibu Ikebukuro lines, and the Marunouchi, Yurakucho and Fukutoshin lines.",
+    "The airport bus to Haneda and Narita leaves from an indoor terminal on the 1st floor of Sunshine City; Exit 35 is the closest station exit.",
+    "The Sunshine 60 observatory is 251 metres up; check its hours before you go.",
+    "The Tokyo police name Ikebukuro among the nightlife areas with rip-off bars: don't follow street touts."
+   ],
+   "facts_source": "From GO TOKYO, Sunshine City, the Airport Limousine's stop list, the Seibu Ikebukuro store, the Tokyo Metropolitan Police Department and the hotels' own pages, read on 17 December 2026.",
+   "empty": {
+    "premium": {
+     "line": "No hotel in Ikebukuro has passed our premium checks yet.",
+     "see": [
+      "shinjuku",
+      "tokyostation"
+     ]
+    },
+    "luxury": {
+     "line": "No hotel in Ikebukuro has passed our luxury checks yet.",
+     "see": [
+      "shinjuku",
+      "tokyostation"
+     ]
+    }
+   },
+   "hotels": [
+    {
+     "id": "delstyle",
+     "tier": "budget",
+     "name": "DEL style Ikebukuro Higashiguchi",
+     "kind": "Business hotel",
+     "site": "daiwaroynet.jp",
+     "address": "1-20-8 Minami-Ikebukuro, Toshima-ku, Tokyo",
+     "walk": "About 2 minutes from Ikebukuro Station East Exit (South) and Exit 38; about 30 seconds from Exit 40, which is closed from 21:00 to 7:00.",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Shortest walk",
+      "Pancake breakfast"
+     ],
+     "facts": [
+      "A 24-hour convenience store on the ground floor and a 24-hour coin laundry.",
+      "A buffet breakfast with pancakes made to order; rooms of 15 to 20 square metres.",
+      "A power cut on 12 January 2027 from 11:30 to 17:00: check out by 11:00, check in from 17:00 that day."
+     ],
+     "suits": "Travellers who want the shortest walk from the station on the Sunshine City side, with a convenience store downstairs.",
+     "url": "https://www.daiwaroynet.jp/en/ikebukuro-higashiguchi/",
+     "confirmed": ""
+    },
+    {
+     "id": "theb",
+     "tier": "budget",
+     "name": "the b ikebukuro",
+     "kind": "Business hotel",
+     "site": "theb-hotels.com",
+     "address": "1-39-4 Higashi-Ikebukuro, Toshima-ku, Tokyo",
+     "walk": "3 minutes from JR Ikebukuro Station East Exit.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "A suitcase sent ahead is held from the morning of your check-in day; other bags not stated on its site, so ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Free afternoon snack",
+      "Kids stay free"
+     ],
+     "facts": [
+      "A free light snack in the lobby from 15:00 to 19:00, one per guest.",
+      "Children 11 and under stay free in their parents' bed.",
+      "Rooms from 12 square metres, up to 23 for three; breakfast in the Italian restaurant on the 2nd floor."
+     ],
+     "suits": "First-timers on a budget who want a simple room three minutes from the East Exit.",
+     "url": "https://www.theb-hotels.com/theb/ikebukuro",
+     "confirmed": ""
+    },
+    {
+     "id": "resol",
+     "tier": "budget",
+     "name": "Hotel Resol Ikebukuro",
+     "kind": "Business hotel",
+     "site": "resol-hotel.jp",
+     "address": "2-30-14 Minami-Ikebukuro, Toshima-ku, Tokyo",
+     "walk": "6 minutes from JR Ikebukuro Station; 1 minute from Higashi-Ikebukuro Exit 1 (Yurakucho Line).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk before check-in and after check-out.",
+     "limo": "",
+     "badges": [
+      "Shoes-off rooms",
+      "Front desk 24 hours"
+     ],
+     "facts": [
+      "Every room is shoes-off; rooms of 13 to 21 square metres.",
+      "A breakfast buffet of about 30 dishes in its Italian restaurant.",
+      "From Haneda, its own page says to take the airport bus to Sunshine City Prince Hotel and walk 7 minutes."
+     ],
+     "suits": "Travellers who want a quiet business hotel by the Yurakucho Line, with the Sunshine City airport bus a short walk away.",
+     "url": "https://en.www.resol-hotel.jp/ikebukuro/",
+     "confirmed": ""
+    },
+    {
+     "id": "dormy",
+     "tier": "budget",
+     "name": "Dormy Inn Ikebukuro",
+     "kind": "Business hotel",
+     "site": "dormy-hotels.com",
+     "address": "3-11-11 Higashi-Ikebukuro, Toshima-ku, Tokyo",
+     "walk": "About 9 minutes from Ikebukuro Station Exit 35; 11 minutes from Higashi-Ikebukuro (Yurakucho Line).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held before check-in and after check-out (on the same day); no valuables or fragile items.",
+     "limo": "",
+     "badges": [
+      "Hot-spring bath",
+      "Late-night noodles"
+     ],
+     "facts": [
+      "A top-floor hot-spring bath with dark 'black' spring water brought from Chiba, separate for men and women, with a sauna.",
+      "Free late-night noodles every day from 21:30 to 23:00.",
+      "Rooms from 12 square metres, with Simmons beds."
+     ],
+     "suits": "Travellers who want a hot-spring bath at the end of the day and don't mind a nine-minute walk; close to Sunshine City.",
+     "url": "https://dormy-hotels.com/dormyinn/hotels/ikebukuro/",
+     "confirmed": ""
+    }
+   ]
   },
   {
    "key": "shinagawa",
