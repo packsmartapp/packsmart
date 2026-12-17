@@ -65,6 +65,7 @@ export function askContext(c, names) {
   if (c.c === 'korea') {
     out.country = 'korea';
     if (c.k === 'visa') { out.prev = 'Do I need a visa or a K-ETA for South Korea?' + (c.n && names && names[c.n] ? ' I have ' + (/^[AEIOU]/.test(names[c.n]) ? 'an ' : 'a ') + names[c.n] + ' passport.' : ''); out.about = 'your South Korea visa check'; }
+    else if (c.k === 'budget') { out.prev = 'About my South Korea trip budget.'; out.about = 'your South Korea trip budget'; }   // B347
     else out.about = 'your Packy chat about South Korea';
     return out;
   }

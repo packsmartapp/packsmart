@@ -369,6 +369,12 @@
       "what": "South Korea hub: quarterly re-check of AREX, airport bus, subway, KORAIL and taxi fares and times (D64), read 17 Dec 2026",
       "where": "/south-korea (w218), docs/research/korea/*-sources.md, Packy (w217)",
       "how": "Re-read AREX, Incheon Airport, Seoul Metro, KORAIL and KAC pages; update the notes and the hub's dated fares only after a real re-check."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Seoul palace admission fees (news reports of a rise from 1 January 2027)",
+      "where": "/south-korea-budget (tools/korea_prices.py), docs/research/korea/prices-sources.md",
+      "how": "Read royal.khs.go.kr's fee page (R703000000.do); if the fees changed, update the note, korea_prices.py QUOTES and figures, re-run w221 and w217."
     }
   ]
 }

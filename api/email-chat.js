@@ -22,6 +22,7 @@ import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE, ROUTE_
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
 import { verdictKr, PASSPORTS as KV_PASS, COMMON as KV_COMMON, applyLine as kvApply, SRC as KV_SRC, CHECKED as KV_CHECKED } from './_visa_kr.js';
 import { verdictTh, PASSPORTS as TV_PASS, COMMON as TV_COMMON, evisaLine as tvEvisa, SRC as TV_SRC, CHECKED as TV_CHECKED } from './_visa_th.js';
+import { parse as kbParse, compute as kbCompute, AREAS as KB_AREAS, D as KB_D, conv as kbConv, rateNote as kbRate } from './_kr_budget.js';
 import { parse as tbParse, compute as tbCompute, AREAS as TB_AREAS, D as TB_D, conv as tbConv, rateNote as tbRate } from './_th_budget.js';
 const TB_CHECKED = TB_D.checked;
 import { replyHeaders, REPLIES_ON, chatTopic } from './_reply.js';
@@ -38,7 +39,7 @@ const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a
 // 3 Dec 2026: 10 emails an hour per IP (5 stopped a reader who re-planned and re-sent); the trip-tips "Yes please" has
 // its own allowance, so it never fails because emails were sent just before it. The daily cap guards the mail account.
 const PER_IP = 10, TIPS_PER_IP = 10, WINDOW_MS = 60 * 60 * 1000, DAILY_CAP = 100;
-const COUNTRIES = { japan: 'Japan', thailand: 'Thailand', korea: 'South Korea' };   // Thailand only for its Pocket Guides' email and trip tips (B310); South Korea only for the visa check's trip tips (B346)
+const COUNTRIES = { japan: 'Japan', thailand: 'Thailand', korea: 'South Korea' };   // Thailand only for its Pocket Guides' email and trip tips (B310); South Korea only for the visa check's trip tips (B346) and the budget email and its tips (B347)
 const hits = new Map();
 let day = '', dayCount = 0;
 
@@ -144,8 +145,8 @@ export default async function handler(req, res) {
   if (b.kind === 'visa' && String(b.country || '').toLowerCase() === 'korea' && b.update !== true) return sendVisaKr(req, res, b, email, origin);
   let country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
   if (!country) return res.status(400).json({ ok: false, error: 'Not available.' });
-  // (B346) South Korea: only the visa check's trip-tips yes
-  if (country === 'korea' && !(b.update === true && b.from === 'visa')) return res.status(400).json({ ok: false, error: 'Not available.' });
+  // (B346) South Korea: the visa check's trip-tips yes; (B347) the trip cost calculator's "Email me my budget" and its tips yes
+  if (country === 'korea' && !(b.update === true ? ['visa', 'budget'].includes(b.from) : b.kind === 'budget')) return res.status(400).json({ ok: false, error: 'Not available.' });
   // a Pocket Guide's email and its trip tips belong to the guide's own country (B310: the Bangkok guides are Thailand's);
   // everything else here is Japan's only for now
   const gfrom = /^guide-([a-z-]+)$/.exec(String(b.from || '')), gkey = b.kind === 'guide' ? String(b.guide || '') : gfrom ? gfrom[1] : '';
@@ -171,7 +172,7 @@ export default async function handler(req, res) {
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
     // (B312) a Thailand reader only ever gets Thailand's tags
     if (country === 'thailand') for (let i = topics.length - 1; i >= 0; i--) if (!['bangkok', 'chiang_mai', 'islands', 'tdac', 'planner'].includes(topics[i]) && !/^(bkk|dmk)$/.test(topics[i])) topics.splice(i, 1);
-    if (country === 'korea') for (let i = topics.length - 1; i >= 0; i--) if (topics[i] !== 'keta') topics.splice(i, 1);
+    if (country === 'korea') for (let i = topics.length - 1; i >= 0; i--) if (!['keta', 'planner'].includes(topics[i])) topics.splice(i, 1);
     // the trip-tips list itself: MailerLite (26 Nov, D58). Only this explicit "Yes please" adds anyone to it.
     const ml = await mlAdd({ email, country, door, trip: trip2, topics });
     // the hello@ note stays as a backup while MailerLite is new
@@ -192,7 +193,7 @@ export default async function handler(req, res) {
     return res.status(502).json({ ok: false, error: 'Sorry, that did not work. Please try again.' });
   }
   if (b.kind === 'words') return sendWords(req, res, b, email, country, origin);
-  if (b.kind === 'budget') return country === 'thailand' ? sendBudgetTh(req, res, b, email, origin) : sendBudget(req, res, b, email, country, origin);
+  if (b.kind === 'budget') return country === 'thailand' ? sendBudgetTh(req, res, b, email, origin) : country === 'korea' ? sendBudgetKr(req, res, b, email, origin) : sendBudget(req, res, b, email, country, origin);
   if (b.kind === 'checklist') return sendChecklist(req, res, b, email, origin);
   if (b.kind === 'winter') return sendWinter(req, res, b, email, origin);
   if (b.kind === 'carryon') return sendCarryOn(req, res, b, email, origin);
@@ -579,6 +580,90 @@ async function sendBudgetTh(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_budget', country: 'thailand', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me my budget" on the South Korea trip cost calculator /south-korea-budget (kind: 'budget', country: 'korea',
+// 17 Dec 2026, B347, D58), made from the Thailand one. Only the calculator's state comes from the request (the address the page keeps); every price
+// and the total are worked out again here from api/_kr_budget.js (written by tools/w221 from the same prices). The
+// reader's own hotel, food and flight figures are theirs and say so. Partner links only in "Next for your trip",
+// labelled. 3 an hour per address, like the Japan budget email.
+const KB_SW = 'ari---newsletter---budget-kr-email---dec-2026';
+const KB_NEXT = [   // [what, button, link, partner]
+  ['Mobile data from the moment you land', 'See South Korea eSIMs', 'https://airalo.tpx.li/UbtGelIo', true],
+  ['A place to stay in Seoul', 'Compare Seoul hotels', 'https://www.trip.com/t/bpTM4unn6U2', true],
+  ['Travel medical insurance (not a visa requirement)', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + KB_SW + '&utm_campaign=' + KB_SW + '&utm_source=26492686&utm_medium=Ambassador', true],
+  ['Rather pay once for the whole trip?', 'Compare guided multi-day South Korea tours', 'https://www.tourradar.com/d/south-korea?utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=ps-southkoreabudget-email-tours', true],
+  ['Flights to South Korea', 'Compare flights', '/flights?src=budget_email', false]];
+const KB_CHECKED = KB_D.checked;
+async function sendBudgetKr(req, res, b, email, origin) {
+  const q = String(b.q || ''), st = kbParse(q);
+  if (!st) return res.status(400).json({ ok: false, error: 'Please work out your budget first.' });
+  const R = kbCompute(st);
+  if (!(R.total > 0)) return res.status(400).json({ ok: false, error: 'Please add something to your trip first.' });
+  // the reader's "Show my total in" currency from the address, under the won, at the page's round rates
+  const cvT = kbConv(st.cu, R.total), cvNote = kbRate(st.cu);
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('budget-to:' + email, BUDGET_PER_EMAIL);
+  if (wait) return res.status(429).json({ ok: false, error: 'You have emailed this budget to this address ' + BUDGET_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' });
+  if (limited('budget-ip:' + ip, BUDGET_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const open = SITE + '/south-korea-budget?' + q + '&src=budget_email';
+  const baht = v => '\u20A9' + Math.round(v).toLocaleString('en-US');
+  const ppl = R.ppl;
+  const who = [[st.ad, 'adult', 'adults'], [st.se, 'aged 65 or over', 'aged 65 or over'], [st.te, 'teen', 'teens'], [st.ch, 'child 7 to 12', 'children 7 to 12'], [st.u, 'child under 7', 'children under 7']].filter(x => x[0]).map(x => x[0] + ' ' + (x[0] > 1 ? x[2] : x[1])).join(', ');
+  const areas = KB_AREAS.filter(a => st[a[0]]).map(a => st[a[0]] + ' in ' + a[1]);
+  const trip = who + ' · ' + R.n + ' night' + (R.n === 1 ? '' : 's') + (areas.length ? ' (' + areas.join(', ') + ')' : '');
+  let g = '';
+  const rows = R.lines.map(l => { const head = l[0] !== g ? (g = l[0], '<tr><td colspan="2" style="padding:12px 14px 4px;font-size:12px;font-weight:bold;color:#1f4e8c;text-transform:uppercase;letter-spacing:.04em;">' + esc(l[0]) + '</td></tr>') : '';
+    return head + '<tr><td style="padding:6px 14px;color:#0f0f23;font-size:14px;border-top:1px solid #e3e8f0;">' + esc(l[1]) + (l[3] ? '<div style="font-size:12px;color:#8a93a6;">' + esc(l[3]) + '</div>' : '') + '</td>' +
+      '<td style="padding:6px 14px;text-align:right;font-weight:bold;color:#0f0f23;font-size:14px;white-space:nowrap;border-top:1px solid #e3e8f0;vertical-align:top;">' + baht(l[2]) + '</td></tr>'; }).join('');
+  const link = u => u.startsWith('/') ? SITE + u : u;
+  const next = KB_NEXT.map(x => '<tr><td style="padding:12px 14px;border-top:1px solid #e3e8ec;"><div style="font-weight:bold;color:#0f0f23;">&#9744; ' + esc(x[0]) + '</div>' +
+    '<a href="' + esc(link(x[2])) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(x[1]) + '</a>' + (x[3] ? ' <span style="font-size:12px;color:#8a93a6;">(partner link)</span>' : '') +
+    (/safetywing\.com/.test(x[2]) ? '<div style="margin-top:6px;font-size:13px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('');
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">Your South Korea trip budget &#127472;&#127479;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(trip) + '</p>' +
+    '<div style="background:#173a6a;border-radius:14px;padding:18px 16px;color:#ffffff;border-bottom:5px solid #cfe0f5;">' +
+    '<div style="font-size:13px;color:#dbe6f4;">Your total</div><div style="font-size:28px;font-weight:bold;color:#cfe0f5;margin:4px 0;">' + baht(R.total) + '</div>' +
+    (cvT ? '<div style="font-size:16px;font-weight:bold;color:#ffffff;margin:0 0 6px;">About ' + esc(cvT) + (ppl > 1 ? ', or ' + esc(kbConv(st.cu, R.total / ppl)) + ' a person' : '') + '</div><div style="font-size:12px;color:#dbe6f4;margin:0 0 8px;">At ' + esc(cvNote) + '.</div>' : '') +
+    '<div style="font-size:13px;color:#dbe6f4;">' + (ppl > 1 ? 'About ' + baht(R.total / ppl) + ' a person. ' : '') + 'Official fees and fares: ' + baht(R.official) + '. Your own hotel, food and flight figures are as you typed them.</div></div>' +
+    '<p style="text-align:center;margin:22px 0 10px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:13px 22px;border-radius:24px;">Open your budget</a></p>' +
+    '<p style="text-align:center;color:#5a6378;font-size:13px;margin:0 0 22px;">Change anything there. Prices change, so check at the gate or the station.</p>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:0 0 8px;">What it adds up to</h2>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #dfe5ee;border-radius:14px;">' + rows +
+    '<tr><td style="padding:12px 14px;font-weight:bold;color:#0f0f23;border-top:2px solid #0f0f23;">Total</td><td style="padding:12px 14px;text-align:right;font-weight:bold;color:#0f0f23;border-top:2px solid #0f0f23;">' + baht(R.total) + '</td></tr></table>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:8px 0 22px;">Official prices as read on ' + esc(String(KB_CHECKED)) + ', each with its source. KTX tickets, Hallasan, Busan sights and taxi meters are not priced: see the calculator&rsquo;s "Not priced yet" list.</p>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:0 0 8px;">Next for your trip</h2>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:14px;">' + next + '</table>' +
+    askLine(SITE, 'budget_email', 'south-korea') +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">Partner links are marked; we may earn a commission at no cost to you. You received this because you asked for your budget on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = 'Your South Korea trip budget\n' + trip + '\n\nYour total: ' + baht(R.total) + (ppl > 1 ? ' (about ' + baht(R.total / ppl) + ' a person)' : '') + (cvT ? '\nAbout ' + cvT + ', at ' + cvNote + '.' : '') + '\nOfficial fees and fares: ' + baht(R.official) + '\n\nOpen your budget: ' + open + '\n\n' +
+    R.lines.map(l => '- ' + l[1] + ': ' + baht(l[2]) + (l[3] ? ' (' + l[3] + ')' : '')).join('\n') +
+    '\n\nNext for your trip:\n' + KB_NEXT.map(x => '- ' + x[0] + ': ' + link(x[2]) + (x[3] ? ' (partner link)' : '')).join('\n') +
+    '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/south-korea?src=budget_email#ask';
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'budget', c: 'korea' }), to: email, subject: 'Your South Korea trip budget: ' + baht(R.total) + (cvT ? ' (about ' + cvT + ')' : ''), html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] budget only | South Korea | from the budget calculator',
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the South Korea trip cost calculator ("Email me my budget")' +
+        '\nTrip: ' + trip + '\nTotal: ' + baht(R.total) + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_budget_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_budget', country: 'korea', ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_budget', country: 'korea', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }

@@ -98,9 +98,9 @@
       }
     },
     // 17 Dec 2026 (the South Korea hub): answers from docs/research/korea/ through api/_ask_korea.js, like Thailand's;
-    // no planner, Pocket Guides or chat email for Korea yet
+    // no Pocket Guides or chat email for Korea yet; since B347 (17 Dec 2026) its trip cost calculator as the planner chip
     korea: {
-      name: 'South Korea', flag: '🇰🇷',
+      name: 'South Korea', flag: '🇰🇷', planner: ['South Korea budget planner', '/south-korea-budget'],
       hello: 'Annyeonghaseyo! 👋 I’m Packy, your South Korea travel buddy. Ask me about entry rules and the K-ETA, Incheon Airport, the subway and trains, money, seasons and more. My answers come from official sources like the Korea Immigration Service, Incheon Airport and the Korea Tourism Organization.',
       starters: {
         '': ['Do I need a K-ETA for South Korea?', 'How do I get from Incheon Airport to Seoul?', 'How do I pay for the Seoul subway?'],

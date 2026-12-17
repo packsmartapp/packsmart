@@ -7,6 +7,15 @@ const N = 5;
 const V = process.argv.includes('-v');
 // [question, regex a right note's title or text matches]
 const CASES = [
+  // (B347) prices, from docs/research/korea/prices-sources.md
+  ['How much is the ticket for Gyeongbokgung Palace?', /palaces and jongmyo cost|3,000원/i],
+  ['Is it free to enter the palaces if I wear hanbok?', /hanbok/i],
+  ['What does the integrated palace ticket cost?', /integrated palace ticket/i],
+  ['How much is the N Seoul Tower observatory?', /n seoul tower/i],
+  ['How much does the Secret Garden tour cost?', /secret garden/i],
+  ['What is the entrance fee for Seongsan Ilchulbong?', /seongsan/i],
+  ['Is Bulguksa free?', /bulguksa/i],
+  ['How much is the KTX from Seoul to Busan?', /ktx/i],
   ['Do I need a visa for South Korea?', /without a visa|needs a visa/i],
   ['Do Indians need a visa for Korea?', /needs a visa/i],
   ['Do I need a K-ETA?', /k-eta/i],

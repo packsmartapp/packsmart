@@ -28,6 +28,7 @@ import tours_card  # noqa: E402
 import tile_icons  # noqa: E402
 import korea_page as kp  # noqa: E402
 import korea_hero  # noqa: E402
+import budget_banner_kr  # noqa: E402
 import korea_visa_block  # noqa: E402
 
 TITLE = "South Korea Travel Hub: K-ETA, Airports, Transport | PackSmart"
@@ -67,11 +68,13 @@ for name in re.findall(r"\{\{ICON:(\w+)\}\}", body):
     if name not in tile_icons.DRAW:
         kp.die(W, "tile_icons has no drawing called " + name)
     body = body.replace("{{ICON:%s}}" % name, tile_icons.DRAW[name])
-for ph in ("<!--HERO-->", "<!--TOURS-->", "<!--VISA-->"):
+for ph in ("<!--HERO-->", "<!--TOURS-->", "<!--VISA-->", "<!--BUDGET-->"):
     if body.count(ph) != 1:
         kp.die(W, "tools/korea_hub_body.html: the %s placeholder was not found once" % ph)
 body = kp.backdrop_html() + body
 body = body.replace("<!--VISA-->", korea_visa_block.block(tile_icons.DRAW), 1)  # (B344) the visa check
+body = body.replace("<!--BUDGET-->", budget_banner_kr.html("hub_korea"), 1)  # (B347) the trip cost calculator
+body = body + budget_banner_kr.FLOAT  # (B347) the floating Trip planner ticket
 body = body.replace("{{FACE}}", korea_hero.packy_face(), 1)
 i_ask = body.find('<section class="kr-ask"'); j_ask = body.find("</section>", i_ask) + len("</section>")
 if i_ask < 0 or j_ask < i_ask:
@@ -83,7 +86,7 @@ body = body.replace("<!--TOURS-->", tours_card.card(
     "tours-koreahub", TR, "South Korea", "Rather not book every train and hotel yourself?",
     "Compare guided multi-day South Korea tours: a set route you book once. Check what each tour includes.",
     "Compare South Korea tours"), 1)
-css = css.replace("</style>", korea_hero.CSS + "</style>", 1)
+css = css.replace("</style>", budget_banner_kr.CSS + korea_hero.CSS + "</style>", 1)
 if "{{" in body or "<!--ARRIVE-->" in body or "<!--DAYTOURS-->" in body:
     kp.die(W, "a placeholder was left in the page")
 kp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com", "www.trip.com", "www.getyourguide.com"))
