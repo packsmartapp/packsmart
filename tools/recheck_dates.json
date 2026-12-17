@@ -375,6 +375,12 @@
       "what": "Seoul palace admission fees (news reports of a rise from 1 January 2027)",
       "where": "/south-korea-budget (tools/korea_prices.py), docs/research/korea/prices-sources.md",
       "how": "Read royal.khs.go.kr's fee page (R703000000.do); if the fees changed, update the note, korea_prices.py QUOTES and figures, re-run w221 and w217."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Shinjuku hotels: check-in, luggage and airport bus facts (read 17 Dec 2026), and whether the bus company's stop list confirms the hotels' bus lines",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shinjuku-stays-sources.md",
+      "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Shinjuku route pages; update the note and the JSON, re-run w222."
     }
   ]
 }
