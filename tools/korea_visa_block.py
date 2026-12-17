@@ -3,8 +3,9 @@ from docs/research/korea/entry-sources.md; node tools/visa_kr_eval.mjs checks th
 out here at build time and embedded, so the page needs no server call. Thailand's check (tools/thailand_visa_block.py)
 was the model, in the hub's blue, red and green: passport and country of residence in, a verdict with its source out
 (visa-free and K-ETA exempt to 31 Dec 2027, visa-free with a K-ETA, or a visa), a separate "Next for your trip" step
-with partner links (never inside the verdict), "PackSmart is not a visa agent". No email yet (Korea has no trip tips
-group)."""
+with partner links (never inside the verdict), "PackSmart is not a visa agent". Since 17 Dec 2026 (B345, D58) "Email me my
+visa check" (api/email-chat.js kind 'visa', country 'korea'), with no trip tips step (Korea has no tips group yet); w218
+adds the privacy line (marker kr-visa-email-privacy)."""
 import json
 import os
 import subprocess
@@ -84,6 +85,17 @@ CSS = """<style id="kvz-css">
 .kvz-box b{display:block;font-size:.95rem;color:#173a6a;margin-bottom:6px}
 .kvz-box p,.kvz-box li{font-size:.9rem!important;margin:0 0 6px!important}
 .kvz-all{background:#e9f5f1;border-color:#bfe0d6}.kvz-all b{color:#145c4f}
+.kvz-em{margin:4px 0 12px;padding:14px 16px;border:1.5px solid #dfe5ee;border-radius:14px;background:#fff}
+.kvz-em-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.kvz-em-t p{margin:0!important;font-size:.92rem!important;color:#333;min-width:0;flex:1 1 220px}
+.kvz-mail{font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;padding:10px 16px;cursor:pointer;border:0;background:#1f4e8c;color:#fff}
+.kvz-em form{margin-top:12px}.kvz-em label{display:block;font-weight:700;font-size:.86rem;color:#0f0f23;margin:0 0 6px}
+.kvz-em-r{display:flex;gap:8px}.kvz-em-r input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #c9d6ea;border-radius:12px}
+.kvz-em-r button{flex:none;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 16px;cursor:pointer;border:1.5px solid #1f4e8c;background:#1f4e8c;color:#fff}
+.kvz-em-r button[disabled]{opacity:.6;cursor:wait}
+.kvz-em-s{margin:8px 0 0!important;font-size:.78rem!important;color:#666;line-height:1.45}.kvz-em-s a{color:#1f7a6a}
+.kvz-em-e{margin:8px 0 0!important;font-size:.85rem!important;color:#1f4e8c;font-weight:700}
+.kvz-em-ok{margin:0!important;font-size:.9rem!important;color:#1f5f52;line-height:1.5}.kvz-em-ok b{word-break:break-all}
 @media (max-width:760px){.kvz-ans,.kvz-done .kvz-form{grid-template-columns:1fr}.kvz-done .kvz-top{padding:16px 18px}}
 </style>"""
 
@@ -124,6 +136,9 @@ def block(draw, ask='<a href="#ask" style="color:#1f4e8c;">Ask Packy</a>'):
     </div><aside class="kvz-side" id="kvzSide"></aside></div>
     <p class="kvz-care">Rules can change, so check the K-ETA site (k-eta.go.kr) or the Korean embassy before you book. Immigration officers on arrival decide on entry. PackSmart is not a visa agent.</p>
     <p class="kvz-src" id="kvzSrc"></p>
+    <div class="kvz-em" id="kvzEm"><div class="kvz-em-t"><p><b>Keep this for your trip.</b> One email with your answer and a link that opens it again.</p><button type="button" class="kvz-mail" id="kvzMail" aria-expanded="false" aria-controls="kvzEmF">&#128233; Email me my visa check</button></div>
+     <form id="kvzEmF" novalidate hidden><label for="kvzEmA">Your email</label><div class="kvz-em-r"><input id="kvzEmA" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" id="kvzEmB">Send</button></div><p class="kvz-em-s">No sign-up. <a href="/privacy-policy#kr-visa-email-privacy">Privacy</a></p><p class="kvz-em-e" id="kvzEmE" role="alert" hidden></p></form>
+     <div id="kvzEmOk" hidden></div></div>
    </div>
   </div>
   <div class="kvz-nx" id="kvzNx" hidden>
@@ -151,11 +166,24 @@ function show(fromUser){
   var sd='<div class="kvz-box kvz-all"><b>Everyone, visa or not</b><ul>'+D.common.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul></div>';
   sd+='<div class="kvz-box"><b>'+(v.kind==='visa'||v.kind==='check'?'How to apply for a visa':'To stay longer, work or study')+'</b><p>'+esc(D.ev.replace('__R__',r==='other'?'':the(D.names[r])).replace(' (for you, )',''))+'</p></div>';
   $('kvzSide').innerHTML=sd;
+if(window.__kvzEm)window.__kvzEm();
 $('kvzBody').innerHTML=b;$('kvzSrc').textContent='Source: '+D.src+'. Checked 17 December 2026.';
   $('kvzOut').hidden=false;$('kvzNx').hidden=false;$('kvzWait').hidden=true;$('kvzCard').classList.add('kvz-done');$('kvzAgain').hidden=false;
   if(fromUser){ga('check',{nat:n,res:r,verdict:v.kind});try{$('kvzOut').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}}
 }
 $('kvzGo').addEventListener('click',function(){show(true);});
+// (B345) "Email me my visa check" (D58); no trip tips step yet for South Korea
+var emf=$('kvzEmF'),emerr=$('kvzEmE');window.__kvzEm=function(){emf.hidden=true;$('kvzEmOk').hidden=true;$('kvzEmOk').innerHTML='';$('kvzMail').hidden=false;$('kvzMail').setAttribute('aria-expanded','false');emerr.hidden=true;};
+$('kvzMail').addEventListener('click',function(){emf.hidden=!emf.hidden;this.setAttribute('aria-expanded',String(!emf.hidden));if(!emf.hidden){ga('email');var a=$('kvzEmA');try{var m=localStorage.getItem('packy_email')||localStorage.getItem('packyEmail');if(m&&!a.value)a.value=m;}catch(x){}a.focus();}});
+emf.addEventListener('submit',function(e){e.preventDefault();var addr=$('kvzEmA').value.trim(),b=$('kvzEmB');emerr.hidden=true;
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(addr)){emerr.textContent='Please check your email address.';emerr.hidden=false;return;}
+  b.disabled=true;b.textContent='Sending\\u2026';
+  fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'visa',country:'korea',email:addr,nat:nat.value,res:res.value})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;b.textContent='Send';
+    if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;return;}
+    try{localStorage.setItem('packy_email',addr);}catch(x){}ga('sent',{nat:nat.value,res:res.value});
+    emf.hidden=true;$('kvzMail').hidden=true;var ok=$('kvzEmOk');ok.hidden=false;
+    ok.innerHTML='<p class="kvz-em-ok">&#9989; Sent to <b>'+esc(addr)+'</b>. Check your inbox (and the spam folder, just in case).</p>';
+  },function(){b.disabled=false;b.textContent='Send';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 $('kvzAgain').addEventListener('click',function(){$('kvzCard').classList.remove('kvz-done');$('kvzOut').hidden=true;$('kvzNx').hidden=true;$('kvzWait').hidden=false;this.hidden=true;nat.value='';nat.focus();ga('again');});
 [nat,res].forEach(function(el){el.addEventListener('change',function(){if($('kvzCard').classList.contains('kvz-done')&&nat.value&&res.value)show(true);});});
 document.querySelectorAll('#visa-check [data-ps-placement] a').forEach(function(a){a.addEventListener('click',function(){ga('next',{placement:a.closest('[data-ps-placement]').getAttribute('data-ps-placement')});});});

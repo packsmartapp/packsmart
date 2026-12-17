@@ -2,8 +2,11 @@
 // here when the page loads Packy with data-country="korea". Same rules as Japan and Thailand (D56, D57, D78): answer ONLY
 // from the official-source notes in api/_korea_kb.js (built by tools/w217_korea_ask_kb.py from
 // docs/research/korea/*-sources.md), say who says so, never guess, no links but the official ones in the notes and our
-// own pages. No visa verdict and no partner buttons yet: entry rules come from the notes as written.
+// own pages. No partner buttons yet. Since 17 Dec 2026 (B345) a visa question that names a passport gets the verdict from
+// api/_visa_kr.js (the hub's visa check) as the first note, like Thailand's (B318).
 import KOREA_KB from './_korea_kb.js';
+import { verdictKr, PASSPORTS as KV_PASS, applyLine, COMMON as KV_COMMON, CHECKED as KV_CHECKED } from './_visa_kr.js';
+import { passportFinder, DEMONYM } from './_ask_thailand.js';
 
 export const KB = KOREA_KB;
 
@@ -51,6 +54,25 @@ export function search(q, n, chat) {
   return scored.slice(0, n).map(x => KB[x[1]]);
 }
 
+// (B345) the verdict note: Thailand's demonyms plus this list's names, and the few the Thai list lacks
+const NAT_WORDS = Object.entries(DEMONYM).concat(KV_PASS.map(([k, n]) => [n.toLowerCase(), k]),
+  [['thai', 'thailand'], ['uae', 'uae'], ['usa', 'usa'], ['uk', 'uk'], ['us', 'usa'], ['basotho', 'lesotho'], ['cypriot', 'cyprus'],
+   ['luxembourger', 'luxembourg'], ['monegasque', 'monaco'], ['fijian', 'fiji'], ['bruneian', 'brunei'], ['hong kong', 'hongkong'], ['macanese', 'macao']])
+  .filter(([, k]) => k === 'other' || verdictKr(k)).sort((a, b) => b[0].length - a[0].length);
+export const passportIn = passportFinder(NAT_WORDS);
+const VISA_Q = /\b(visas?|k-?eta|passports?|citizens?|nationals?|nationality|holders?|stay|days|enter|entry|exempt(ion)?|without a visa|visa[- ]free|immigration|e-?visa|how long)\b/i;
+export function visaNote(q, chat) {
+  if (!VISA_Q.test(q)) return null;
+  const nat = passportIn(q) || passportIn(chat);
+  const v = nat && verdictKr(nat);
+  if (!v) return null;
+  const name = KV_PASS.find(p => p[0] === nat)[1];
+  const lines = [v.title + '.'].concat(v.lines, v.kind === 'visa' ? [applyLine('')] : [], KV_COMMON,
+    ['Rules change: check the K-ETA site (k-eta.go.kr) or the Korean embassy before you travel.',
+     'Every rule by passport, and a visa check readers can email to themselves: [the visa check on our South Korea page](/south-korea?src=packy#visa-check)']);
+  return { t: `korea entry > Visa check: ${name} passport (Ministry of Justice K-ETA lists and the notice of 23 November 2026, read ${KV_CHECKED})`, x: lines.map(l => '- ' + l).join('\n') };
+}
+
 export function guideFor(q) {
   const w = new Set(words(q));
   for (const g of GUIDES) if (g[2].split(' ').some(x => w.has(x))) return [g[0], g[1]];
@@ -96,6 +118,8 @@ export async function answerKorea({ q, qEn, lang, prev, ctx, apiKey, log }) {
   const chatText = [prev].concat((ctx || []).map(x => x.q)).join(' ');
   const qs = qEn || q;   // the English translation (api/ask.js) for the search, when the question was in another language
   const notes = search(qs, 7, chatText);
+  const vn = visaNote(qs, chatText);
+  if (vn) notes.unshift(vn);
   const g = guideFor(qs + ' ' + prev);
   const guide = { title: g[0], url: g[1] };
   const offer = null;   // no Korea partner buttons yet

@@ -78,16 +78,21 @@ const DEMONYM = {
 const NAT_WORDS = Object.entries(DEMONYM).concat(PASSPORTS.map(([k, n]) => [n.toLowerCase(), k]), [['korea', 'korea'], ['uae', 'uae'], ['usa', 'usa'], ['uk', 'uk']])
   .sort((a, b) => b[0].length - a[0].length);
 const VISA_Q = /\b(visas?|passports?|citizens?|nationals?|nationality|holders?|stay|days|enter|entry|exempt(ion)?|without a visa|visa[- ]free|immigration|e-?visa|extend|extension|overstay|how long)\b/i;
-export function passportIn(text) {
-  let t = ' ' + String(text || '').toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z.\- ]+/g, ' ') + ' ';
-  t = t.replace(/\b(?:live|lives|living|reside|resides|residing|resident|based|work|works|working|stay|staying|travel|travelling|traveling|going|visit|visiting|fly|flying)\s+(?:in|of|to)\s+(?:the\s+)?[a-z.\-]+(?:\s[a-z]+)?/g, ' ');
-  let best = null;
-  for (const [w, k] of NAT_WORDS) {
-    const i = t.search(new RegExp('[ ]' + w.replace(/[.\-]/g, '\\$&') + 's?[ .]'));
-    if (i >= 0 && (!best || i < best[0])) best = [i, k];
-  }
-  return best ? best[1] : null;
+// (B345) shared with South Korea's Packy (api/_ask_korea.js): a finder over its own passport list and these demonyms
+export function passportFinder(words) {
+  return text => {
+    let t = ' ' + String(text || '').toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z.\- ]+/g, ' ') + ' ';
+    t = t.replace(/\b(?:live|lives|living|reside|resides|residing|resident|based|work|works|working|stay|staying|travel|travelling|traveling|going|visit|visiting|fly|flying)\s+(?:in|of|to)\s+(?:the\s+)?[a-z.\-]+(?:\s[a-z]+)?/g, ' ');
+    let best = null;
+    for (const [w, k] of words) {
+      const i = t.search(new RegExp('[ ]' + w.replace(/[.\-]/g, '\\$&') + 's?[ .]'));
+      if (i >= 0 && (!best || i < best[0])) best = [i, k];
+    }
+    return best ? best[1] : null;
+  };
 }
+export { DEMONYM };
+export const passportIn = passportFinder(NAT_WORDS);
 export function visaNote(q, chat) {
   if (!VISA_Q.test(q)) return null;
   const nat = passportIn(q) || passportIn(chat);

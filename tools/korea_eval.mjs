@@ -68,5 +68,17 @@ for (const [q, re] of CASES) {
     top.forEach(p => console.log('       ' + p.t.slice(0, 110)));
   }
 }
-console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}.`);
-process.exit(fail ? 1 : 0);
+// (B345) a visa question naming a passport gets the verdict note from api/_visa_kr.js first; residence is not the passport
+const { visaNote } = await import(process.cwd() + '/api/_ask_korea.js');
+const VCASES = [['Do Indians need a visa for Korea?', 'India', 'You need a visa'], ['I am American, do I need a K-ETA?', 'United States', 'no K-ETA needed'],
+  ['Can Thai citizens visit Korea without a visa?', 'Thailand', 'get a K-ETA'], ['Malaysian passport, how long can I stay?', 'Malaysia', 'get a K-ETA'],
+  ['I have a Filipino passport but live in Dubai, do I need a visa?', 'Philippines', 'You need a visa'], ['Do I need a K-ETA with a Canadian passport?', 'Canada', 'no K-ETA needed'],
+  ['Chinese passport, can I enter Korea visa-free?', 'China', 'You need a visa'], ['What is the K-ETA fee?', null, null], ['Is the subway open late?', null, null]];
+let vfail = 0;
+for (const [q, nat, want] of VCASES) {
+  const v = visaNote(q, '');
+  const ok = nat ? !!v && v.t.includes(': ' + nat + ' passport') && v.x.includes(want) && v.x.includes('/south-korea?src=packy#visa-check') : !v;
+  if (!ok) { vfail++; console.log('MISS visa note: ' + q + ' => ' + (v ? v.t : 'none')); }
+}
+console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}; ${VCASES.length - vfail}/${VCASES.length} visa verdict checks.`);
+process.exit(fail || vfail ? 1 : 0);

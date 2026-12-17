@@ -141,7 +141,7 @@ export function replyMail(m, a, c, about, SITE, thread) {
     (a.offer && a.offer.url ? '<p style="' + P + '"><a href="' + esc(a.offer.url.startsWith('/') ? SITE + a.offer.url : a.offer.url) + '"' + (a.offer.partner ? ' rel="nofollow noopener sponsored"' : '') +
       ' style="color:#0a8f78;font-weight:bold;">' + esc(a.offer.label) + '</a>' + (a.offer.partner ? ' <span style="font-size:13px;color:#8a5563;">' + esc(T.partner) + '</span>' : '') + '</p>' : '') +
     (src ? '<p style="margin:0 0 14px;font-size:12px;color:#8a93a6;">' + esc(T.source) + ' ' + md(src, SITE).replace(/^<p[^>]*>|<\/p>$/g, '').replace(/font-weight:bold;/g, '') + '</p>' : '') +
-    '<p style="' + P + '">' + esc(T.any[0]) + lk(SITE + (askContext(c).country === 'thailand' ? '/thailand' : '/japan') + '?src=packy_reply#ask', T.any[1]) + esc(T.any[2]) + '</p>' +
+    '<p style="' + P + '">' + esc(T.any[0]) + lk(SITE + ({ thailand: '/thailand', korea: '/south-korea' }[askContext(c).country] || '/japan') + '?src=packy_reply#ask', T.any[1]) + esc(T.any[2]) + '</p>' +
     '<p style="margin:0 0 22px;">Packy<br><span style="font-size:13px;color:#5a6378;">' + esc(T.role) + '</span></p>' +
     '<p style="font-size:13px;color:#5a6378;border-left:3px solid #d9f0ea;padding:2px 10px;margin:0 0 18px;">' + esc(T.wrote) + ' ' + esc(m.q) + '</p>' +
     '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:0;border-top:1px solid #eef1f3;padding-top:12px;">' + esc(T.foot) +

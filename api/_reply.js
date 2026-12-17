@@ -61,6 +61,13 @@ export function askContext(c, names) {
     else out.about = 'your Packy chat about Thailand';
     return out;
   }
+  // (B345) the South Korea visa check's email: South Korea's Packy answers the reply
+  if (c.c === 'korea') {
+    out.country = 'korea';
+    if (c.k === 'visa') { out.prev = 'Do I need a visa or a K-ETA for South Korea?' + (c.n && names && names[c.n] ? ' I have ' + (/^[AEIOU]/.test(names[c.n]) ? 'an ' : 'a ') + names[c.n] + ' passport.' : ''); out.about = 'your South Korea visa check'; }
+    else out.about = 'your Packy chat about South Korea';
+    return out;
+  }
   const nm = (k) => (names && names[k]) || k;
   if (c.k === 'visa' && c.n) {
     out.prev = 'Do I need a visa for Japan? I have a ' + nm(c.n) + ' passport' + (c.r && c.r !== 'other' ? ' and I live in ' + nm(c.r) : '') + '.';

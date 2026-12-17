@@ -90,4 +90,14 @@ kp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", 
 page = kp.assemble(W, TITLE, DESC, URL, LD, css, body, script)
 changed = kp.write(OUT, page)
 kp.sitemap(W, URL)
+# (B345) privacy policy: the South Korea visa check's email sits with the Japan and Thailand ones (kr-visa-email-privacy)
+PV = os.path.join(ROOT, "public", "privacy-policy.html")
+pv = open(PV, encoding="utf-8").read()
+if "kr-visa-email-privacy" not in pv:
+    a = 'Japan visa check or <span id="th-visa-email-privacy"></span>Thailand visa check to email you your visa check'
+    if pv.count(a) != 1:
+        kp.die(W, "privacy policy: the Thailand visa check sentence was not found once")
+    pv = pv.replace(a, 'Japan visa check, <span id="th-visa-email-privacy"></span>Thailand visa check or <span id="kr-visa-email-privacy"></span>South Korea visa check to email you your visa check', 1)
+    open(PV, "w", encoding="utf-8").write(pv)
+    print("w218: privacy policy line for the South Korea visa email added")
 print("w218 done. /south-korea%s" % (" (written)" if changed else ""))

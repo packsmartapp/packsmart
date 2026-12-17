@@ -20,6 +20,7 @@ import { WORDS } from './_japan_words.js';
 import { ITEMS as CK_ITEMS, DESTS as CK_DESTS, SECTIONS as CK_SECTIONS } from './_checklist.js';
 import { GUIDES as GM_GUIDES, SECTIONS as GM_SECTIONS, ROUTE as GM_ROUTE, ROUTE_TH as GM_ROUTE_TH } from './_guide_mail.js';
 import { verdictFor, PASSPORTS as VZ_PASS, RESIDENCES as VZ_RES } from './_visa.js';
+import { verdictKr, PASSPORTS as KV_PASS, COMMON as KV_COMMON, applyLine as kvApply, SRC as KV_SRC, CHECKED as KV_CHECKED } from './_visa_kr.js';
 import { verdictTh, PASSPORTS as TV_PASS, COMMON as TV_COMMON, evisaLine as tvEvisa, SRC as TV_SRC, CHECKED as TV_CHECKED } from './_visa_th.js';
 import { parse as tbParse, compute as tbCompute, AREAS as TB_AREAS, D as TB_D, conv as tbConv, rateNote as tbRate } from './_th_budget.js';
 const TB_CHECKED = TB_D.checked;
@@ -139,6 +140,8 @@ export default async function handler(req, res) {
   const email = String(b.email || '').trim().toLowerCase();
   if (!/^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(email)) return res.status(400).json({ ok: false, error: 'Please check your email address.' });
   if (b.kind === 'plan') return b.update === true ? planTips(req, res, b, email) : sendPlan(req, res, b, email, origin);   // any destination, so before the Packy country check
+  // (B345) the South Korea visa check's "Email me my visa check": no Korea trip tips yet, so it never reaches the tips code
+  if (b.kind === 'visa' && String(b.country || '').toLowerCase() === 'korea' && b.update !== true) return sendVisaKr(req, res, b, email, origin);
   let country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
   if (!country) return res.status(400).json({ ok: false, error: 'Not available.' });
   // a Pocket Guide's email and its trip tips belong to the guide's own country (B310: the Bangkok guides are Thailand's);
@@ -1244,6 +1247,88 @@ async function sendVisaTh(req, res, b, email, origin) {
   } catch (e) {
     const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
     console.log(JSON.stringify({ ev: 'email_visa', country: 'thailand', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
+    return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
+  }
+}
+
+// "Email me my visa check" on the South Korea visa check on /south-korea (kind: 'visa', country: 'korea', 17 Dec 2026,
+// B345, D58), made from the Thailand one. The verdict is worked out again from api/_visa_kr.js, the module the page's check
+// is built from. Partner links only in "Next for your trip", labelled. 3 an hour per address. No trip tips question yet.
+const KV_SW = 'ari---newsletter---visa-kr-email---dec-2026';
+const KV_NEXT = [   // [what, why, button, link, partner]
+  ['Mobile data from the moment you land', 'A South Korea eSIM is set up on your phone before you fly.', 'See South Korea eSIMs', 'https://airalo.tpx.li/UbtGelIo', true],
+  ['A place to stay in Seoul', 'Compare hotels for your dates before you fly.', 'Compare Seoul hotels', 'https://www.trip.com/t/bpTM4unn6U2', true],
+  ['Travel medical insurance', 'Not a visa requirement. It covers medical care if you get sick or hurt while you travel.', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + KV_SW + '&utm_campaign=' + KV_SW + '&utm_source=26492686&utm_medium=Ambassador', true],
+  ['Pack for the season', 'Our South Korea guide: what to wear, money and the seasons.', 'Read the South Korea guide', '/blog/south-korea-travel-packing-guide?src=visa_email_kr', false]];
+async function sendVisaKr(req, res, b, email, origin) {
+  const nat = String(b.nat || ''), rs = String(b.res || '');
+  const v = verdictKr(nat);
+  if (!v) return res.status(400).json({ ok: false, error: 'Please pick your passport first.' });
+  if (rs !== 'other' && !KV_PASS.some(p => p[0] === rs)) return res.status(400).json({ ok: false, error: 'Please pick the country you live in.' });
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const wait = waitFor('visa-to:' + email, VZ_PER_EMAIL);
+  if (wait) return res.status(429).json({ ok: false, error: 'You have emailed this visa check to this address ' + VZ_PER_EMAIL + ' times in the last hour. To keep our emails out of spam folders, please try again in about ' + wait + ' minute' + (wait > 1 ? 's' : '') + '.' });
+  if (limited('visa-ip:' + ip, VZ_PER_IP)) return res.status(429).json({ ok: false, error: 'Too many emails for now. Please try again later.' });
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) return res.status(500).json({ ok: false, error: 'Email is not set up yet.' });
+  const SITE = PREVIEW.test(origin) ? origin : LIVE;
+  const pname = nat === 'other' ? 'another country' : KV_PASS.find(p => p[0] === nat)[1];
+  const rname = rs === 'other' ? '' : KV_PASS.find(p => p[0] === rs)[1];
+  const the = n => /^(United|Netherlands|Philippines)/.test(n) ? 'the ' + n : n;
+  const head = 'Your South Korea visa check';
+  const sub = 'Passport: ' + pname + ' · Living in: ' + (rname || 'somewhere else');
+  const col = v.kind === 'exempt' ? ['#145c4f', '#e6f4ef'] : v.kind === 'visa' ? ['#8f2220', '#fbe9e8'] : ['#6b4d00', '#fff3d6'];
+  const apply = [v.kind === 'visa' || v.kind === 'check' ? 'How to apply for a visa' : 'To stay longer, work or study', kvApply(rname)];
+  const care = 'Rules can change, so check the K-ETA site (k-eta.go.kr) or the Korean embassy before you book. Immigration officers on arrival decide on entry.';
+  const open = SITE + '/south-korea?src=visa_email_kr&nat=' + nat + '&res=' + rs + '#visa-check';
+  const link = u => u.startsWith('/') ? SITE + u : u;
+  const li = l => '<p style="font-size:14px;color:#3b4256;line-height:1.5;margin:0 0 8px;">' + esc(l) + '</p>';
+  const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#fbf6ee;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:28px 16px;">' +
+    '<p style="font-size:22px;font-weight:800;color:#0f0f23;margin:0 0 4px;">Pack<span style="color:#00C9A7;">Smart</span></p>' +
+    '<h1 style="font-size:20px;color:#0f0f23;margin:14px 0 4px;">' + esc(head) + ' &#127472;&#127479;</h1>' +
+    '<p style="color:#5a6378;font-size:14px;margin:0 0 14px;">' + esc(sub) + '</p>' +
+    '<div style="background:#ffffff;border:1px solid #eadfcb;border-left:5px solid ' + col[0] + ';border-radius:14px;padding:16px 18px;">' +
+    '<p style="font-size:18px;font-weight:bold;color:' + col[0] + ';background:' + col[1] + ';border-radius:10px;padding:8px 10px;margin:0 0 10px;">' + esc(v.title) + '</p>' +
+    v.lines.map(li).join('') + '</div>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:22px 0 8px;">Everyone, visa or not</h2>' +
+    '<div style="background:#e9f5f1;border:1px solid #bfe0d6;border-radius:14px;padding:14px 16px;">' + KV_COMMON.map(li).join('') + '</div>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:22px 0 8px;">' + esc(apply[0]) + '</h2>' +
+    '<div style="background:#fffaf2;border:1px solid #eadfcb;border-radius:14px;padding:14px 16px;">' + li(apply[1]) + '</div>' +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin:10px 0 0;">Source: ' + esc(KV_SRC) + '. Checked ' + esc(KV_CHECKED) + '.</p>' +
+    '<p style="font-size:13px;color:#5a6378;line-height:1.5;margin:14px 0 0;">' + esc(care) + '</p>' +
+    '<p style="text-align:center;margin:18px 0 6px;"><a href="' + esc(open) + '" style="display:inline-block;background:#E94560;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 20px;border-radius:24px;">Open my visa check</a></p>' +
+    '<h2 style="font-size:16px;color:#0f0f23;margin:28px 0 4px;">Next for your trip</h2>' +
+    '<p style="font-size:12px;color:#8a93a6;margin:0 0 8px;">Separate from your visa. Partner links are marked; we may earn a commission at no cost to you.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #eadfcb;border-radius:14px;">' +
+    KV_NEXT.map((x, i) => '<tr><td style="padding:12px 14px;' + (i ? 'border-top:1px solid #f0e6d6;' : '') + '"><div style="font-weight:bold;color:#0f0f23;font-size:14px;">' + esc(x[0]) + '</div>' +
+      '<div style="font-size:13px;color:#3b4256;line-height:1.45;margin:2px 0 6px;">' + esc(x[1]) + '</div><a href="' + esc(link(x[3])) + '" style="color:#0a8f78;font-weight:bold;font-size:14px;">' + esc(x[2]) + '</a>' +
+      (x[4] ? ' <span style="font-size:12px;color:#8a93a6;">(partner link)</span>' : '') +
+      (/safetywing\.com/.test(x[3]) ? '<div style="margin-top:6px;font-size:12px;color:#495057;">&#127873; ' + esc(SW_REWARD) + '</div>' : '') + '</td></tr>').join('') + '</table>' +
+    askLine(SITE, 'visa_email_kr', 'south-korea') +
+    '<p style="font-size:12px;color:#8a93a6;line-height:1.5;margin-top:20px;">PackSmart is not a visa agent and is not linked to any embassy. You received this because you asked for your visa check on packsmartapp.com. We will not email you again unless you ask. ' +
+    '<a href="' + SITE + '/privacy-policy" style="color:#8a93a6;">Privacy</a></p></div></body></html>';
+  const text = head + '\n' + sub + '\n\n' + v.title.toUpperCase() + '\n' + v.lines.join('\n') +
+    '\n\nEVERYONE, VISA OR NOT\n' + KV_COMMON.join('\n') + '\n\n' + apply[0].toUpperCase() + '\n' + apply[1] +
+    '\n\nSource: ' + KV_SRC + '. Checked ' + KV_CHECKED + '.\n' + care + '\n\nOpen my visa check: ' + open +
+    '\n\nNEXT FOR YOUR TRIP (separate from your visa; partner links are marked)\n' + KV_NEXT.map(x => '- ' + x[0] + ': ' + x[2] + (x[4] ? ' (partner link)' : '') + ': ' + link(x[3])).join('\n') +
+    '\n\nHave a question about your travel? Ask Packy: ' + SITE + '/south-korea?src=visa_email_kr#ask\n\nPackSmart is not a visa agent and is not linked to any embassy.';
+  let step = 'connect';
+  try {
+    step = 'traveller';
+    const { t } = await sendOnce(SMTP(), { from: '"PackSmart" <hello@packsmartapp.com>', ...replyHeaders({ k: 'visa', c: 'korea', n: nat, r: rs }), to: email,
+      subject: head + ': ' + (v.kind === 'exempt' ? 'no visa and no K-ETA needed' : v.kind === 'keta' ? 'no visa, but a K-ETA' : v.kind === 'visa' ? 'a visa needed' : 'check the K-ETA list') + (nat === 'other' ? '' : ' (' + pname + ' passport)'), html, text });
+    step = 'copy';
+    await t.sendMail({
+      from: '"Packy signups" <hello@packsmartapp.com>', to: 'hello@packsmartapp.com',
+      subject: '[Packy signup] visa check only | South Korea | ' + pname + ' passport, living in ' + (rname || 'somewhere else'),
+      text: 'Email: ' + email + '\nTrip tips (marketing consent): no (they can say yes after the email is sent)\nFrom: the South Korea visa check ("Email me my visa check")' +
+        '\nPassport: ' + pname + '\nLives in: ' + (rname || 'somewhere else') + '\nVerdict: ' + v.title + '\nTime (UTC): ' + new Date().toISOString() + '\n\nOnly "YES" signups may get trip tips.',
+    }).catch(e => console.log(JSON.stringify({ ev: 'email_visa_copy', ok: false, code: e && e.code })));
+    console.log(JSON.stringify({ ev: 'email_visa', country: 'korea', nat, res: rs, kind: v.kind, ok: true }));
+    return res.status(200).json({ ok: true });
+  } catch (e) {
+    const why = String((e && (e.response || e.message)) || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 200);
+    console.log(JSON.stringify({ ev: 'email_visa', country: 'korea', ok: false, step, code: e && e.code, smtp: e && e.responseCode, why }));
     return res.status(502).json({ ok: false, error: 'Sorry, the email could not be sent. Please try again later.' });
   }
 }
