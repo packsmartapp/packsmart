@@ -585,7 +585,350 @@
   },
   {
    "key": "tokyostation",
-   "name": "Tokyo Station and Ginza"
+   "name": "Tokyo Station and Ginza",
+   "short": "Tokyo Station",
+   "jp": "東京駅・銀座",
+   "live": true,
+   "pocket": "tokyo",
+   "pocket_name": "Tokyo Station",
+   "intro": [
+    "Tokyo Station suits a trip with day trips and Shinkansen rides in it. Bullet trains leave from here, the Narita Express stops underground, and the airport buses leave from the Yaesu side. Evenings are quieter than in Shinjuku or Shibuya.",
+    "Pick your side. Marunouchi, west of the red-brick building, faces the Imperial Palace gardens. Yaesu and Nihonbashi, on the east side, have the bus terminal and older streets. Ginza, for department stores and kabuki, is about 15 minutes on foot."
+   ],
+   "facts": [
+    "The Narita Express leaves from deep underground (B5) on the Marunouchi side: go through the Marunouchi Central Gate and follow the signs down.",
+    "Airport buses leave from the Yaesu side. The Airport Bus TYO-NRT takes about 65 minutes at its fastest; the Limousine Bus from Haneda arrives at the Yaesu South Exit in about 40 minutes.",
+    "Bags can be left, or sent on by Shinkansen, at the counter outside the Yaesu South Gate (5:30 to 23:00).",
+    "The East Gardens of the Imperial Palace are free and closed on Mondays and Fridays, and from 28 December to 3 January. Ginza's main street is car-free from noon at weekends and on national holidays."
+   ],
+   "facts_source": "From Tokyo Station City, the Airport Bus TYO-NRT's own site, the Imperial Household Agency and GO TOKYO, read between 23 November and 5 December 2026.",
+   "hotels": [
+    {
+     "id": "mgkyobashi",
+     "tier": "budget",
+     "name": "Mitsui Garden Hotel Kyobashi",
+     "kind": "Business hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "1-3-6 Kyobashi, Chuo-ku, Tokyo",
+     "walk": "5 minutes from Tokyo Station's Yaesu Central Exit, or 1 minute from Exit 24 of the Yaesu underground mall. 2 minutes from Kyobashi Station (Ginza Line).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Coin laundry",
+      "Near the Yaesu side"
+     ],
+     "facts": [
+      "Coin laundry, and a laundry service: hand it in before 10:00, back the same day after 18:00.",
+      "The ground-floor door is locked from 1:00 to 6:00; your key card opens it.",
+      "A cafe, THE LOUNGE, on the 2nd floor."
+     ],
+     "suits": "First-timers arriving by Shinkansen or Narita Express who want a plain room a short walk from the Yaesu side, with Ginza a few stops away.",
+     "url": "https://www.gardenhotels.co.jp/kyobashi/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "tokyustayginza",
+     "tier": "budget",
+     "name": "Tokyu Stay Ginza",
+     "kind": "Apartment-style hotel",
+     "site": "tokyustay.co.jp",
+     "address": "4-10-5 Ginza, Chuo-ku, Tokyo",
+     "walk": "3 minutes from Ginza Station Exit A7, 2 minutes from Higashi-Ginza Station Exit A1. The Kabukiza is 3 minutes away.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Before check-in, and after check-out the same day.",
+     "limo": "",
+     "badges": [
+      "Microwave in every room",
+      "Washer-dryer in many rooms"
+     ],
+     "facts": [
+      "Every room has a microwave; many have a washer-dryer, some a kitchenette.",
+      "The lobby and the 2nd-floor restaurant are being renovated until spring 2027, with building noise mainly in the daytime on those floors. Rooms stay open; breakfast starts again on 29 March 2027.",
+      "From Haneda, the Keikyu line runs through to Higashi-Ginza in about 30 minutes."
+     ],
+     "suits": "Longer stays and families who want to do laundry in the room, a few minutes from Ginza's main crossing and the Kabukiza.",
+     "url": "https://www.tokyustay.co.jp/en/hotel/ginza-tokyo/",
+     "confirmed": ""
+    },
+    {
+     "id": "mggochome",
+     "tier": "budget",
+     "name": "Mitsui Garden Hotel Ginza-Gochome",
+     "kind": "Business hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "5-13-15 Ginza, Chuo-ku, Tokyo",
+     "walk": "1 minute from Higashi-Ginza Station Exit 4 (Hibiya and Toei Asakusa lines), 4 minutes from Ginza Station Exit A5.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Large bath",
+      "Fitness room"
+     ],
+     "facts": [
+      "A large bath on the 2nd floor, for guests only.",
+      "A fitness room (no children 16 or younger) and coin laundry. Rooms for up to three.",
+      "From Haneda, about 30 minutes on the Keikyu line to Higashi-Ginza."
+     ],
+     "suits": "Travellers who want a hot bath after a day on foot and a direct train from Haneda, on the Kabukiza side of Ginza.",
+     "url": "https://www.gardenhotels.co.jp/ginza-gochome/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "fresaginza3",
+     "tier": "budget",
+     "name": "Sotetsu Fresa Inn Ginza-Sanchome",
+     "kind": "Business hotel",
+     "site": "sotetsu-hotels.com",
+     "address": "3-8-4 Ginza, Chuo-ku, Tokyo",
+     "walk": "3 minutes from Ginza Station Exit A13, 2 minutes from Higashi-Ginza Exit A8, 7 minutes from JR Yurakucho.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Self check-in",
+      "Coin laundry"
+     ],
+     "facts": [
+      "Self check-in and check-out machines, coin laundry and microwaves. 147 rooms.",
+      "A sister hotel, Fresa Inn Ginza-Nanachome, is nearby: check the name before you go.",
+      "Its site's English is a machine translation."
+     ],
+     "suits": "Solo travellers and couples who want a plain room in the middle of Ginza, three minutes from three subway lines.",
+     "url": "https://sotetsu-hotels.com/fresa-inn/ginza3/",
+     "confirmed": ""
+    },
+    {
+     "id": "metropolitan",
+     "tier": "premium",
+     "name": "Hotel Metropolitan Tokyo Marunouchi",
+     "kind": "City hotel",
+     "site": "hotel-metropolitan.com",
+     "address": "1-7-12 Marunouchi, Chiyoda-ku, Tokyo (Sapia Tower)",
+     "walk": "Connected to Tokyo Station's Nihonbashi Exit. 1 minute from Otemachi Station.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Held before check-in and after check-out, at Guest Relations on the 27th floor.",
+     "limo": "",
+     "badges": [
+      "Connected to the station",
+      "Train-view rooms"
+     ],
+     "facts": [
+      "All 337 rooms are on the 27th floor and up; some look over the tracks.",
+      "Floors 29 and 30 are being renovated until 31 March 2027, with noise and vibration from 10:00 to 17:00. A tower is going up across the street, with crane noise in the daytime.",
+      "No stays on the night of 11 January 2027 (power cut for an inspection, 22:00 to 6:00)."
+     ],
+     "suits": "Rail travellers who want to step off the Shinkansen and be in their room in minutes, and train fans.",
+     "url": "https://tokyo-marunouchi.hotel-metropolitan.com/",
+     "confirmed": ""
+    },
+    {
+     "id": "ryumeikan",
+     "tier": "premium",
+     "name": "Hotel Ryumeikan Tokyo",
+     "kind": "City hotel, small",
+     "site": "ryumeikan-tokyo.jp",
+     "address": "1-3-22 Yaesu, Chuo-ku, Tokyo",
+     "walk": "3 to 4 minutes from Tokyo Station's Yaesu North Exit. 1 minute from Nihombashi (Exit A3) and Otemachi (Exit B10).",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "Kept free at the 15th-floor reception on the day you arrive and after check-out (a fee for longer).",
+     "limo": "from Haneda to Tokyo Station's Yaesu North Exit (Tekko Building), about 3 minutes' walk",
+     "badges": [
+      "Japanese-style suites",
+      "Closed 21 May to 16 Jul 2027"
+     ],
+     "facts": [
+      "The whole hotel closes from 21 May to 16 July 2027 for building work.",
+      "Japanese junior suites and a Japanese restaurant, Hanagoyomi.",
+      "Reception is on the 15th floor."
+     ],
+     "suits": "Couples and older travellers who want a calm, Japanese-styled hotel three minutes from the Yaesu side.",
+     "url": "https://www.ryumeikan-tokyo.jp/english/",
+     "confirmed": ""
+    },
+    {
+     "id": "mgnihonbashi",
+     "tier": "premium",
+     "name": "Mitsui Garden Hotel Nihonbashi Premier",
+     "kind": "City hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "3-4-4 Nihonbashi Muromachi, Chuo-ku, Tokyo",
+     "walk": "About 11 minutes from Tokyo Station's Nihonbashi Exit. Connected underground to Mitsukoshimae Station (Ginza and Hanzomon lines) and JR Shin-Nihombashi.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Japanese bath",
+      "Kimono guides"
+     ],
+     "facts": [
+      "A Japanese bath on the 9th floor, for guests only; some rooms have a bath with a view.",
+      "A Kanazawa kaiseki restaurant, Nihonbashi Asada, and Bar MATSU on the 9th floor.",
+      "An information counter on the ground floor, with guides in kimono who speak several languages."
+     ],
+     "suits": "Travellers who want a Japanese bath and old Nihonbashi on the doorstep, and do not mind a longer walk to Tokyo Station.",
+     "url": "https://www.gardenhotels.co.jp/nihonbashi-premier/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "mgginzapremier",
+     "tier": "premium",
+     "name": "Mitsui Garden Hotel Ginza Premier",
+     "kind": "City hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "8-13-1 Ginza, Chuo-ku, Tokyo",
+     "walk": "4 minutes from Shimbashi Station Exit 1 (Ginza Line), 5 minutes from JR Shimbashi's Ginza Exit, 10 minutes from Ginza Station Exit A3.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "from Narita, stopping at the hotel (about 110 minutes)",
+     "badges": [
+      "Ginza views",
+      "Online pre-check-in"
+     ],
+     "facts": [
+      "The lobby, a bar and an all-day Italian restaurant are on the 16th floor, looking over Ginza.",
+      "The bar's counter is made from 600-year-old karin wood.",
+      "Pre-check-in online gives you a barcode for the front desk."
+     ],
+     "suits": "Couples and first-timers who want a view over Ginza and the airport bus to the door, at the Shimbashi end of Ginza.",
+     "url": "https://www.gardenhotels.co.jp/ginza-premier/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "canvasginza8",
+     "tier": "premium",
+     "name": "The Royal Park Canvas - Ginza 8",
+     "kind": "Design hotel",
+     "site": "canvas-ginza8.jp",
+     "address": "8-9-4 Ginza, Chuo-ku, Tokyo",
+     "walk": "About 5 minutes from Ginza Station Exit A3, 7 minutes from JR Shimbashi's Ginza Exit.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held before check-in and after check-out. Keep your passport with you.",
+     "limo": "",
+     "badges": [
+      "Lounge events",
+      "Rooftop terrace"
+     ],
+     "facts": [
+      "THE CANVAS LOUNGE holds events for guests.",
+      "OPUSES, an all-day restaurant with a terrace, is on the top floor.",
+      "Art from Japan, Europe and the Americas around the hotel."
+     ],
+     "suits": "Design lovers and couples who like a sociable lounge, at the Shimbashi end of Ginza.",
+     "url": "https://www.canvas-ginza8.jp/en/",
+     "confirmed": ""
+    },
+    {
+     "id": "fsmarunouchi",
+     "tier": "luxury",
+     "name": "Four Seasons Hotel Tokyo at Marunouchi",
+     "kind": "Luxury hotel, small",
+     "site": "fourseasons.com",
+     "address": "1-11-1 Marunouchi, Chiyoda-ku, Tokyo (Pacific Century Place)",
+     "walk": "4 minutes from Tokyo Station's Yaesu South Exit.",
+     "checkin": "Not stated on its site: check when booking",
+     "checkout": "Not stated on its site: check when booking",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "57 rooms",
+      "Platform greeting"
+     ],
+     "facts": [
+      "Just 57 rooms. Some look onto the red-brick station building.",
+      "Arriving by train? The hotel will meet you on the platform at Tokyo Station and walk you over.",
+      "A spa with a Japanese onsen bath and sauna, a 24-hour gym and housekeeping twice a day."
+     ],
+     "suits": "Special occasions and food lovers who want a small, quiet luxury hotel beside Tokyo Station.",
+     "url": "https://www.fourseasons.com/tokyo/",
+     "confirmed": ""
+    },
+    {
+     "id": "fsotemachi",
+     "tier": "luxury",
+     "name": "Four Seasons Hotel Tokyo at Otemachi",
+     "kind": "Luxury hotel",
+     "site": "fourseasons.com",
+     "address": "1-2-1 Otemachi, Chiyoda-ku, Tokyo (Otemachi One Tower)",
+     "walk": "Next to Exit C4 of Otemachi Station (five subway lines), a short walk from Tokyo Station. Reception is on the 39th floor.",
+     "checkin": "Not stated on its site: check when booking",
+     "checkout": "Not stated on its site: check when booking",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Indoor pool",
+      "Palace garden views"
+     ],
+     "facts": [
+      "The top six floors of a 39-storey tower.",
+      "A 20-metre indoor heated pool, a spa with five treatment rooms, and four restaurants and bars.",
+      "Some rooms look over the Imperial Palace gardens."
+     ],
+     "suits": "Travellers who want a pool and spa in the city, with the palace gardens for a morning walk.",
+     "url": "https://www.fourseasons.com/otemachi/",
+     "confirmed": ""
+    },
+    {
+     "id": "aman",
+     "tier": "luxury",
+     "name": "Aman Tokyo",
+     "kind": "Luxury hotel, all suites",
+     "site": "aman.com",
+     "address": "1-5-6 Otemachi, Chiyoda-ku, Tokyo (Otemachi Tower)",
+     "walk": "5 minutes from Tokyo Station's Marunouchi North Exit. Connected to Otemachi Station (five lines).",
+     "checkin": "Not stated on its site: check when booking",
+     "checkout": "Not stated on its site: check when booking",
+     "luggage": "Not stated on its site: ask the hotel. It can ship your luggage ahead of your stay.",
+     "limo": "",
+     "badges": [
+      "30-metre pool",
+      "Spa with hot baths"
+     ],
+     "facts": [
+      "Ryokan-style suites with shoji screens and stone furo baths.",
+      "A 30-metre pool with city views, and a spa with hot baths and steam rooms.",
+      "The lobby, rooms and spa are among Tokyo's largest, in the hotel's words."
+     ],
+     "suits": "Once-in-a-lifetime stays and wellness travellers who want space and calm above the Imperial Palace gardens.",
+     "url": "https://www.aman.com/hotels/aman-tokyo",
+     "confirmed": ""
+    },
+    {
+     "id": "mandarin",
+     "tier": "luxury",
+     "name": "Mandarin Oriental, Tokyo",
+     "kind": "Luxury hotel",
+     "site": "mandarinoriental.com",
+     "address": "2-1-1 Nihonbashi Muromachi, Chuo-ku, Tokyo",
+     "walk": "A short walk or drive from Tokyo Station. A basement entrance to Mitsukoshimae Station.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Spa on the 37th floor",
+      "Pets welcome"
+     ],
+     "facts": [
+      "157 rooms and 22 suites, reached by lift from the 38th floor.",
+      "Views over the city and, on clear days, Mt Fuji.",
+      "Well-behaved pets are welcome in some rooms."
+     ],
+     "suits": "Couples and food lovers who want a classic luxury hotel in old Nihonbashi, with the subway under the building.",
+     "url": "https://www.mandarinoriental.com/en/tokyo/nihonbashi",
+     "confirmed": ""
+    }
+   ]
   },
   {
    "key": "asakusa",

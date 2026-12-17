@@ -61,7 +61,7 @@ if not live:
     die("no live area in tools/tokyo_stays.json")
 # 17 Dec 2026 (Shibuya added): the description, summary box and skyline count every live area
 def names(xs):
-    xs = [x["name"] for x in xs]
+    xs = [x.get("short", x["name"]) for x in xs]
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 DESC = DESC % names(live)
 for k in ("reviewed", "next_review"):
@@ -142,7 +142,7 @@ body{background:var(--ts-paper)}
 .ts-panel{padding-top:10px}
 .ts-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 18px}
 .ts-intro h2{font-size:clamp(1.5rem,3.4vw,2rem);color:var(--ts-navy);margin:.2rem 0 .4rem;letter-spacing:-.01em}
-.ts-intro h2 span{font-size:.6em;color:var(--ts-red);margin-left:8px;font-weight:700}
+.ts-intro h2 span{font-size:.6em;color:var(--ts-red);margin-left:8px;font-weight:700;white-space:nowrap;display:inline-block}
 .ts-intro p{line-height:1.6;margin:0 0 .6rem}
 .ts-facts{background:#fff;border:1px solid var(--ts-line);border-radius:14px;padding:14px 16px;margin:0}
 .ts-facts h3{font-size:.95rem;margin:0 0 .5rem;color:var(--ts-navy)}

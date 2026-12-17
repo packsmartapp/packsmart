@@ -28,6 +28,8 @@ This page says what exists and where. It does not repeat file contents, because 
 - `package.json`
 - `ph-blog_germany_travel_packing_guide_html.png`
 - `ph-index_html.png`
+- `sb_390.png`
+- `ts_390.png`
 - `vercel.json`
 - `.gitignore`
 

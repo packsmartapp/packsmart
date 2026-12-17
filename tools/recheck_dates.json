@@ -411,6 +411,36 @@
       "what": "Tokyo stays: the three-monthly review (guest scores and review counts for every listed hotel, drop any below the bar, look for well-rated newcomers), then move 'reviewed' and 'next_review'",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/*-stays-sources.md (Guest ratings)",
       "how": "Re-read each hotel's Trip.com page (ratingValue, reviewCount) into the notes; owner decides drops and additions; set reviewed to the day and next_review three months on, re-run w222."
+    },
+    {
+      "due": "2027-01-12",
+      "what": "Hotel Metropolitan Tokyo Marunouchi's overnight power cut (11 Jan 2027) is over: remove that line from its card",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md",
+      "how": "Edit the hotel's facts in tools/tokyo_stays.json, re-run w222."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Sotetsu Hotels' site notice (site offline, member system suspended 'to ensure system safety', updated 26 Nov 2026): did a later update report a breach?",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md",
+      "how": "Re-read sotetsu-hotels.com/news/563/; if it reports unauthorised access or a leak, drop Sotetsu Fresa Inn Ginza-Sanchome (our rule) with the owner's OK, re-run w222."
+    },
+    {
+      "due": "2027-03-30",
+      "what": "Tokyu Stay Ginza's lobby and restaurant renovation (to spring 2027, breakfast back 29 Mar 2027) and Hotel Metropolitan's room renovation (to 31 Mar 2027)",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md",
+      "how": "Re-read both hotels' notices; remove or update the lines, re-run w222."
+    },
+    {
+      "due": "2027-05-01",
+      "what": "Hotel Ryumeikan Tokyo closes 21 May to 16 July 2027: decide whether to hide its card for those dates",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md",
+      "how": "Re-read the hotel's notice; keep the closure line, and after 16 July 2027 remove it and the badge, re-run w222."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Tokyo Station and Ginza hotels: check-in, luggage and airport bus facts (read 17 Dec 2026), and the bus company's stop list",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md",
+      "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Tokyo Station and Ginza pages; update the note and the JSON, re-run w222."
     }
   ]
 }
