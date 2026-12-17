@@ -4,7 +4,8 @@ out here at build time and embedded, so the page needs no server call. Thailand'
 was the model, in the hub's blue, red and green: passport and country of residence in, a verdict with its source out
 (visa-free and K-ETA exempt to 31 Dec 2027, visa-free with a K-ETA, or a visa), a separate "Next for your trip" step
 with partner links (never inside the verdict), "PackSmart is not a visa agent". Since 17 Dec 2026 (B345, D58) "Email me my
-visa check" (api/email-chat.js kind 'visa', country 'korea'), with no trip tips step (Korea has no tips group yet); w218
+visa check" (api/email-chat.js kind 'visa', country 'korea'), then (B346) a separate "Yes please" to South Korea trip
+tips (MailerLite group "South Korea · trip tips", door visa, tag keta) with a travel month; w218
 adds the privacy line (marker kr-visa-email-privacy)."""
 import json
 import os
@@ -96,6 +97,11 @@ CSS = """<style id="kvz-css">
 .kvz-em-s{margin:8px 0 0!important;font-size:.78rem!important;color:#666;line-height:1.45}.kvz-em-s a{color:#1f7a6a}
 .kvz-em-e{margin:8px 0 0!important;font-size:.85rem!important;color:#1f4e8c;font-weight:700}
 .kvz-em-ok{margin:0!important;font-size:.9rem!important;color:#1f5f52;line-height:1.5}.kvz-em-ok b{word-break:break-all}
+.kvz-tips{margin-top:12px;padding:12px;border:1.5px dashed #c9d6ea;border-radius:12px;background:#f6f8fc}
+.kvz-tips p{margin:0 0 8px!important;font-size:.88rem!important;line-height:1.45;color:#333}.kvz-tips label{font-size:.82rem}
+.kvz-tips select{width:100%;margin:0 0 10px;font-size:16px;font-weight:400;padding:8px 10px;border:1.5px solid #c9d6ea}
+.kvz-tips-b{display:flex;gap:8px;flex-wrap:wrap}.kvz-tips-b button{flex:1 1 auto;font:inherit;font-weight:700;font-size:.9rem;border-radius:12px;padding:10px 12px;cursor:pointer;border:1.5px solid #1f4e8c;background:#fff;color:#1f4e8c}
+.kvz-tips-b button.kvz-pri{background:#1f4e8c;color:#fff}
 @media (max-width:760px){.kvz-ans,.kvz-done .kvz-form{grid-template-columns:1fr}.kvz-done .kvz-top{padding:16px 18px}}
 </style>"""
 
@@ -172,17 +178,32 @@ $('kvzBody').innerHTML=b;$('kvzSrc').textContent='Source: '+D.src+'. Checked 17 
   if(fromUser){ga('check',{nat:n,res:r,verdict:v.kind});try{$('kvzOut').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(x){}}
 }
 $('kvzGo').addEventListener('click',function(){show(true);});
-// (B345) "Email me my visa check" (D58); no trip tips step yet for South Korea
-var emf=$('kvzEmF'),emerr=$('kvzEmE');window.__kvzEm=function(){emf.hidden=true;$('kvzEmOk').hidden=true;$('kvzEmOk').innerHTML='';$('kvzMail').hidden=false;$('kvzMail').setAttribute('aria-expanded','false');emerr.hidden=true;};
+// (B345) "Email me my visa check" (D58), then (B346) a separate "Yes please" to South Korea trip tips
+var emf=$('kvzEmF'),emerr=$('kvzEmE'),SENT='';
+function post(b){return fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+function months(){var o='<option value="">Not sure yet</option>',d=new Date(),M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  for(var i=0;i<12;i++){var y=d.getFullYear(),m=d.getMonth();o+='<option value="'+y+'-'+('0'+(m+1)).slice(-2)+'">'+M[m]+' '+y+'</option>';d.setMonth(m+1,1);}return o;}
+window.__kvzEm=function(){emf.hidden=true;$('kvzEmOk').hidden=true;$('kvzEmOk').innerHTML='';$('kvzMail').hidden=false;$('kvzMail').setAttribute('aria-expanded','false');emerr.hidden=true;};
 $('kvzMail').addEventListener('click',function(){emf.hidden=!emf.hidden;this.setAttribute('aria-expanded',String(!emf.hidden));if(!emf.hidden){ga('email');var a=$('kvzEmA');try{var m=localStorage.getItem('packy_email')||localStorage.getItem('packyEmail');if(m&&!a.value)a.value=m;}catch(x){}a.focus();}});
 emf.addEventListener('submit',function(e){e.preventDefault();var addr=$('kvzEmA').value.trim(),b=$('kvzEmB');emerr.hidden=true;
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(addr)){emerr.textContent='Please check your email address.';emerr.hidden=false;return;}
   b.disabled=true;b.textContent='Sending\\u2026';
-  fetch('/api/email-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'visa',country:'korea',email:addr,nat:nat.value,res:res.value})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;b.textContent='Send';
+  post({kind:'visa',country:'korea',email:addr,nat:nat.value,res:res.value}).then(function(j){b.disabled=false;b.textContent='Send';
     if(!j||!j.ok){emerr.textContent=(j&&j.error)||'Sorry, that did not work. Please try again.';emerr.hidden=false;return;}
-    try{localStorage.setItem('packy_email',addr);}catch(x){}ga('sent',{nat:nat.value,res:res.value});
+    try{localStorage.setItem('packy_email',addr);}catch(x){}SENT=addr;ga('sent',{nat:nat.value,res:res.value});
+    var TY=[];try{TY=JSON.parse(localStorage.getItem('pkTipsYes')||'[]');}catch(x){}var said=TY.indexOf('kr:'+addr.toLowerCase())>=0;
     emf.hidden=true;$('kvzMail').hidden=true;var ok=$('kvzEmOk');ok.hidden=false;
-    ok.innerHTML='<p class="kvz-em-ok">&#9989; Sent to <b>'+esc(addr)+'</b>. Check your inbox (and the spam folder, just in case).</p>';
+    ok.innerHTML='<p class="kvz-em-ok">&#9989; Sent to <b>'+esc(addr)+'</b>. Check your inbox (and the spam folder, just in case).</p>'+(said?'':
+      '<div class="kvz-tips" id="kvzTips"><p><b>Want a few South Korea tips before you go?</b> Three short emails from Packy: the arrival card and your visa check, getting around and paying, and the number to save. Stop any time.</p>'+
+      '<label for="kvzMo">When do you fly?</label><select id="kvzMo">'+months()+'</select>'+
+      '<div class="kvz-tips-b"><button type="button" class="kvz-pri" id="kvzYes">Yes please</button><button type="button" id="kvzNo">No thanks</button></div></div>');
+    if(said)return;
+    $('kvzNo').addEventListener('click',function(){ga('tips_no');$('kvzTips').outerHTML='<p class="kvz-em-ok" style="margin-top:10px!important">No problem. Have a great trip &#127472;&#127479;</p>';});
+    $('kvzYes').addEventListener('click',function(){var t=this;t.disabled=true;
+      post({update:true,tips:true,from:'visa',country:'korea',email:SENT,trip:$('kvzMo').value}).then(function(r){
+        var box=$('kvzTips');if(r&&r.ok){ga('tips_yes');try{TY.push('kr:'+SENT.toLowerCase());localStorage.setItem('pkTipsYes',JSON.stringify(TY.slice(-5)));}catch(x){}
+          box.outerHTML='<p class="kvz-em-ok" style="margin-top:10px!important">Done. Your first South Korea tip arrives soon &#10003;</p>';}
+        else{t.disabled=false;var p=document.createElement('p');p.className='kvz-em-e';p.textContent=(r&&r.error)||'Sorry, that did not work. Please try again later.';box.appendChild(p);}},function(){t.disabled=false;});});
   },function(){b.disabled=false;b.textContent='Send';emerr.textContent='Sorry, that did not work. Please try again.';emerr.hidden=false;});});
 $('kvzAgain').addEventListener('click',function(){$('kvzCard').classList.remove('kvz-done');$('kvzOut').hidden=true;$('kvzNx').hidden=true;$('kvzWait').hidden=false;this.hidden=true;nat.value='';nat.focus();ga('again');});
 [nat,res].forEach(function(el){el.addEventListener('change',function(){if($('kvzCard').classList.contains('kvz-done')&&nat.value&&res.value)show(true);});});

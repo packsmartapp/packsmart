@@ -38,7 +38,7 @@ const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a
 // 3 Dec 2026: 10 emails an hour per IP (5 stopped a reader who re-planned and re-sent); the trip-tips "Yes please" has
 // its own allowance, so it never fails because emails were sent just before it. The daily cap guards the mail account.
 const PER_IP = 10, TIPS_PER_IP = 10, WINDOW_MS = 60 * 60 * 1000, DAILY_CAP = 100;
-const COUNTRIES = { japan: 'Japan', thailand: 'Thailand' };   // Thailand only for its Pocket Guides' email and trip tips (B310)
+const COUNTRIES = { japan: 'Japan', thailand: 'Thailand', korea: 'South Korea' };   // Thailand only for its Pocket Guides' email and trip tips (B310); South Korea only for the visa check's trip tips (B346)
 const hits = new Map();
 let day = '', dayCount = 0;
 
@@ -140,10 +140,12 @@ export default async function handler(req, res) {
   const email = String(b.email || '').trim().toLowerCase();
   if (!/^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i.test(email)) return res.status(400).json({ ok: false, error: 'Please check your email address.' });
   if (b.kind === 'plan') return b.update === true ? planTips(req, res, b, email) : sendPlan(req, res, b, email, origin);   // any destination, so before the Packy country check
-  // (B345) the South Korea visa check's "Email me my visa check": no Korea trip tips yet, so it never reaches the tips code
+  // (B345) the South Korea visa check's "Email me my visa check"; (B346) its trip-tips yes goes on to the tips code below
   if (b.kind === 'visa' && String(b.country || '').toLowerCase() === 'korea' && b.update !== true) return sendVisaKr(req, res, b, email, origin);
   let country = COUNTRIES[String(b.country || 'japan').toLowerCase()] ? String(b.country || 'japan').toLowerCase() : null;
   if (!country) return res.status(400).json({ ok: false, error: 'Not available.' });
+  // (B346) South Korea: only the visa check's trip-tips yes
+  if (country === 'korea' && !(b.update === true && b.from === 'visa')) return res.status(400).json({ ok: false, error: 'Not available.' });
   // a Pocket Guide's email and its trip tips belong to the guide's own country (B310: the Bangkok guides are Thailand's);
   // everything else here is Japan's only for now
   const gfrom = /^guide-([a-z-]+)$/.exec(String(b.from || '')), gkey = b.kind === 'guide' ? String(b.guide || '') : gfrom ? gfrom[1] : '';
@@ -152,7 +154,7 @@ export default async function handler(req, res) {
   // calculator's "Email me my budget" and its trip tips, and (B314) the Thailand visa check's "Email me my visa check";
   // the other emails stay Japan's
   else if (country !== 'japan' && !(!b.kind && (b.update !== true || !b.from || b.from === 'packy')) &&
-    !(country === 'thailand' && ['budget', 'visa'].includes(b.update === true ? b.from : b.kind))) return res.status(400).json({ ok: false, error: 'Not available.' });
+    !(country === 'thailand' && ['budget', 'visa'].includes(b.update === true ? b.from : b.kind)) && country !== 'korea') return res.status(400).json({ ok: false, error: 'Not available.' });
   // step 2 in the chat: the traveller said "yes" to trip tips (and maybe picked a trip month) after the chat was sent.
   // Only hello@ gets a note; nothing is sent to the traveller.
   if (b.update === true) {
@@ -163,12 +165,13 @@ export default async function handler(req, res) {
     const gk = /^guide-([a-z-]+)$/.exec(String(b.from || '')), guide = gk && GM_GUIDES[gk[1]] ? gk[1] : '';
     const door = guide ? 'guide-' + guide : b.from === 'words' ? 'fuku' : b.from === 'budget' ? 'budget' : b.from === 'checklist' ? 'checklist' : b.from === 'visa' ? 'visa' : b.from === 'sakura' ? 'sakura' : 'packy';
     const known = TOPIC_TAGS.map(t => t[0]);
-    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? [country === 'thailand' ? 'tdac' : 'visa'] : door === 'sakura' ? ['sakura'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
+    const topics = guide ? [guide] : door === 'fuku' ? ['words'] : door === 'checklist' ? ['checklist'] : door === 'visa' ? [country === 'thailand' ? 'tdac' : country === 'korea' ? 'keta' : 'visa'] : door === 'sakura' ? ['sakura'] : door === 'budget' ? [...new Set((Array.isArray(b.topics) ? b.topics : []).map(String).filter(t => known.includes(t)))] : topicsOf(b.qs);
     // a reader who made a budget is tagged "planner", so the nudge that sends them to the planner skips them
     // even when they first joined through Packy (MailerLite keeps the first door)
     if (b.from === 'budget' && !topics.includes('planner')) topics.push('planner');
     // (B312) a Thailand reader only ever gets Thailand's tags
     if (country === 'thailand') for (let i = topics.length - 1; i >= 0; i--) if (!['bangkok', 'chiang_mai', 'islands', 'tdac', 'planner'].includes(topics[i]) && !/^(bkk|dmk)$/.test(topics[i])) topics.splice(i, 1);
+    if (country === 'korea') for (let i = topics.length - 1; i >= 0; i--) if (topics[i] !== 'keta') topics.splice(i, 1);
     // the trip-tips list itself: MailerLite (26 Nov, D58). Only this explicit "Yes please" adds anyone to it.
     const ml = await mlAdd({ email, country, door, trip: trip2, topics });
     // the hello@ note stays as a backup while MailerLite is new
@@ -1037,7 +1040,7 @@ function iconRow1(title, list, SITE) {
 
 // ---- MailerLite: the trip-tips list (26 Nov 2026). Group ids are not secret; the key is MAILERLITE_API_KEY (a Vercel Secret).
 const ML = 'https://connect.mailerlite.com/api';
-const ML_GROUPS = { japan: '205198435303818809', thailand: '206992204284036791' };   // "Japan · trip tips", "Thailand · trip tips" (B310): joining one starts that country's sequence
+const ML_GROUPS = { japan: '205198435303818809', thailand: '206992204284036791', korea: '207088337491593181' };   // "Japan · trip tips", "Thailand · trip tips" (B310), "South Korea · trip tips" (B346): joining one starts that country's sequence
 // Packy's questions become a few topic tags here; the questions themselves are never stored or sent anywhere.
 const TOPIC_TAGS = [
   ['shinkansen', /shinkansen|bullet train|nozomi|hikari/i], ['rail_pass', /jr pass|rail pass|japan rail pass/i],
@@ -1253,7 +1256,7 @@ async function sendVisaTh(req, res, b, email, origin) {
 
 // "Email me my visa check" on the South Korea visa check on /south-korea (kind: 'visa', country: 'korea', 17 Dec 2026,
 // B345, D58), made from the Thailand one. The verdict is worked out again from api/_visa_kr.js, the module the page's check
-// is built from. Partner links only in "Next for your trip", labelled. 3 an hour per address. No trip tips question yet.
+// is built from. Partner links only in "Next for your trip", labelled. 3 an hour per address. The trip-tips yes (B346) comes after, separately.
 const KV_SW = 'ari---newsletter---visa-kr-email---dec-2026';
 const KV_NEXT = [   // [what, why, button, link, partner]
   ['Mobile data from the moment you land', 'A South Korea eSIM is set up on your phone before you fly.', 'See South Korea eSIMs', 'https://airalo.tpx.li/UbtGelIo', true],

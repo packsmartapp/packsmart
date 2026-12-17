@@ -306,6 +306,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `indexnow.py` | Tell Bing (and the other IndexNow search engines) which pages changed, 13 Dec 2026 (B271). |
 | `korea_hero.py` | korea_hero: the "Welcome to South Korea" hero of /south-korea (w218), 17 Dec 2026. |
 | `korea_page.py` | korea_page: the shared frame of the South Korea hub (/south-korea from w218), 17 Dec 2026; a copy of thailand_page. |
+| `korea_tips_emails.py` | The "South Korea · trip tips" sequence in MailerLite (17 Dec 2026, B346): three emails to readers who said "Yes please" to |
 | `korea_visa_block.py` | The South Korea visa check block for /south-korea (17 Dec 2026, B344), used by w218. Data from api/_visa_kr.js (rules |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
