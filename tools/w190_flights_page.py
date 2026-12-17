@@ -25,6 +25,12 @@ What is on it:
   gives each city's name in Kiwi.com's addresses (checked 17 Dec 2026: each one opened "<From> - <To> trips"; a wrong
   one falls back to Kiwi.com's home page). tools/flight_routes.json is now just the list of routes. To add a route:
   add it there and to ORDER, and a new city to KIWI after opening its address.
+- 17 Dec 2026, B335 (owner: add trust, but nothing that takes a reader away from booking): the note says the day the
+  fares were looked up; each card shows the month of its lowest fare ("Cheapest found in March") and then opens the
+  search for that month; after a search, a "Now find your stay" step with the owner's Trip.com city link
+  (tools/hotel_links.json) or /hotels; four more questions in "Good to know" (fare age, cheapest month, self-transfer,
+  cabin bags). Also fixed: window.open with 'noopener' always returns null, so the search used to send this page to
+  the partner as well as opening the new tab.
 - the "from" fares on the cards (api/route-fares.js) still come from Travelpayouts' flight price data (recent searches
   across booking sites), said as such on the page.
 - No hotel box since 12 Dec 2026 (owner: "not required now in flights page, as we have a dedicated hotels page"):
@@ -152,6 +158,22 @@ FAQ = [
     ("Why did the fare change when I opened it?",
      "Fares change often, and the \u201cfrom\u201d fares on the cards come from recent searches, so the fare can differ "
      "when you pick your dates. Check the total with bags and seats on the booking page before you pay."),
+    ("How old are the \u201cfrom\u201d fares?",
+     "They are the lowest return fares travellers found in recent flight searches across booking sites, and the page "
+     "shows the day they were looked up. We look them up again several times a day. They are a guide to what a route "
+     "usually costs, not a price we can hold: the fare for your dates is on the booking page."),
+    ("What does \u201ccheapest found in March\u201d mean?",
+     "It is the month of the lowest fare in that recent search data. The card then opens the search for that month, "
+     "so you start from the dates that were cheapest. Other months can be close, so compare a few."),
+    ("What is a self-transfer, and is it risky?",
+     "Some cheap routes join flights from different airlines on separate tickets. On a self-transfer you may have to "
+     "collect your bags, check in again and go through security, and sometimes immigration, between the flights, and "
+     "an airline does not have to wait for you if the first flight is late. The booking page marks these trips and "
+     "says what cover, if any, comes with them. Leave plenty of time between flights, check the transit rules for the "
+     "country you change in, or choose a trip on one ticket."),
+    ("How much luggage can I take in the cabin?",
+     "It depends on the airline and the fare. The booking page shows what each fare includes. Our cabin bag check "
+     "gives the size and weight limits of 10 airlines from their own pages."),
     ("Do I need a visa?",
      "It depends on your passport, where you live and every country on the way, including transit stops. Check the "
      "official rules for each country before you book. For Japan, our visa check tells you from your passport."),
@@ -199,6 +221,14 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 .fl-fare{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:var(--ink);font-weight:700;font-size:.82rem;line-height:1.15;padding:6px 10px;border-radius:12px;box-shadow:0 8px 18px -8px rgba(15,15,35,.55);text-align:right}
 .fl-fare b{display:block;font-size:1.05rem;color:#c42e4a;letter-spacing:-.01em}
 .fl-fare[hidden]{display:none}
+/* the month of the lowest fare, and the hotel step after a search (17 Dec 2026, B335) */
+.fl-rt p.fl-when{margin:6px 0 0;font-size:.84rem;font-weight:700;color:#00866f}
+.fl-rt p.fl-when[hidden]{display:none}
+.fl-stay{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#f0faf7;border:1.5px solid rgba(0,201,167,.45)}
+.fl-stay[hidden]{display:none}
+.fl-stay p{margin:0;flex:1 1 260px;font-size:.92rem;color:var(--ink)}
+a.fl-stay-a{flex:none;display:inline-block;font-weight:700;font-size:.95rem;padding:11px 18px;border-radius:12px;background:#00866f;color:#fff;text-decoration:none}
+a.fl-stay-a:hover{background:#006d5a}
 .fl-pass{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
 .fl-pass>div{min-width:0}
 .fl-pass b{display:block;font-size:1.55rem;letter-spacing:.04em;line-height:1;font-variant-numeric:tabular-nums}
@@ -219,9 +249,11 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 JS = """<script>
 (function(){
   // our own flight search: opens the partner's results for the route and dates (17 Dec 2026, B334)
-  var f = document.getElementById('flForm'), C0 = __CODES__, TP = __TP__, HOME = __HOME__, CODES = {};
+  var f = document.getElementById('flForm'), C0 = __CODES__, TP = __TP__, HOME = __HOME__, STAY = __STAY__, CODES = {};
   for (var n in C0) CODES[n.toLowerCase()] = C0[n];
   if (f) {
+    var sa = document.getElementById('flStayA');
+    if (sa) sa.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'flights_stay', { to: sa.href.indexOf('/hotels') >= 0 ? 'hotels_page' : 'partner', placement: 'flightspage-stay' }); });
     var dd = document.getElementById('flDd'), rd = document.getElementById('flRd');
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var day = function (x) { return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
@@ -241,8 +273,21 @@ JS = """<script>
       }
       u = TP + 'flightspage-search&u=' + encodeURIComponent(u);
       if (typeof gtag === 'function') gtag('event', 'flights_search', { from: o || 'other', to: d || 'other', placement: 'flightspage-search' });
-      var w = window.open(u, '_blank', 'noopener');
-      if (!w) location.href = u;
+      var dn = (f.elements.to.value || '').trim(), hk = STAY[d], st = document.getElementById('flStay');
+      if (st && hk) {
+        document.getElementById('flStayA').href = hk;
+        document.getElementById('flStayA').textContent = 'Hotels in ' + dn.replace(/^./, function (c) { return c.toUpperCase(); }) + ' (partner link)';
+        document.getElementById('flStayT').textContent = 'Now find your stay.';
+      } else if (st) {
+        document.getElementById('flStayA').href = '/hotels?src=flights-stay';
+        document.getElementById('flStayA').textContent = 'Hotels by city';
+        document.getElementById('flStayT').textContent = 'Now find your stay.';
+      }
+      // window.open with 'noopener' always returns null, so the old check also sent this page to the partner (B335 fix)
+      var w = window.open(u, '_blank');
+      if (!w) { location.href = u; return; }
+      try { w.opener = null; } catch (e2) {}
+      if (st) st.hidden = false;
     });
   }
   var tz = __TZ__, rg = __RG__, bar = document.getElementById('flFrom');
@@ -260,17 +305,41 @@ JS = """<script>
   // live "from" fares on the route cards (api/route-fares.js), once per departure city; the cards work without them
   var fares = {};
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
-  function showFares(code, f) {
+  var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function showFares(code, f, mo) {
     document.querySelectorAll('.fl-panel[data-o="' + code + '"] .fl-fare').forEach(function (el) {
       var v = f[el.getAttribute('data-d')];
       if (v) { el.innerHTML = 'from<b></b>'; el.querySelector('b').textContent = money(v); el.hidden = false; }
     });
+    // the month of the lowest fare: the card opens the search for that month (B335)
+    document.querySelectorAll('.fl-panel[data-o="' + code + '"] a.fl-rt').forEach(function (a) {
+      var m = (mo || {})[a.getAttribute('data-d')], h = a.getAttribute('href'), i = h.indexOf('&u=');
+      if (!m || !/^\\d{4}-\\d{2}$/.test(m) || i < 0 || !f[a.getAttribute('data-d')]) return;
+      var y = +m.slice(0, 4), mm = +m.slice(5, 7), last = new Date(y, mm, 0).getDate();
+      var k = decodeURIComponent(h.slice(i + 3));
+      if (k.indexOf('/anytime/anytime/') < 0) return;
+      var name = MON[mm - 1] + (y !== new Date().getFullYear() ? ' ' + y : '');
+      k = k.replace('/anytime/anytime/', '/' + m + '-01_' + m + '-' + (last < 10 ? '0' : '') + last + '/anytime/');
+      a.setAttribute('href', h.slice(0, i + 3) + encodeURIComponent(k));
+      var w = a.querySelector('.fl-when'), g = a.querySelector('.fl-go');
+      if (w) { w.textContent = 'Cheapest found in ' + name; w.hidden = false; }
+      if (g) g.innerHTML = 'See ' + MON[mm - 1] + ' fares &rarr;';
+    });
+  }
+  function dayName(d) {
+    var x = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(d || '');
+    return x ? (+x[3]) + ' ' + MON[+x[2] - 1] + ' ' + x[1] : '';
   }
   function loadFares(code) {
     if (fares[code]) return;
     fares[code] = 1;
     fetch('/api/route-fares?from=' + code).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (j && j.ok && j.fares) { showFares(code, j.fares); var n = document.getElementById('flNote'); if (n) n.hidden = false; }
+      if (j && j.ok && j.fares) {
+        showFares(code, j.fares, j.months);
+        var n = document.getElementById('flNote'), c = document.getElementById('flChk'), dn = dayName(j.checked);
+        if (c && dn) c.textContent = 'Fares looked up ' + dn + '; we look again several times a day.';
+        if (n) n.hidden = false;
+      }
     }).catch(function () {});
   }
   var p0 = pick;
@@ -318,7 +387,7 @@ def route_card(o, oname, d, link):
             '<span class="fl-fare" data-d="%s" hidden></span>'
             '<div class="fl-pass"><div><b>%s</b><small>%s</small></div><span class="fl-path" aria-hidden="true">%s</span>'
             '<div class="fl-r"><b>%s</b><small>%s</small></div></div>'
-            '<h3>%s</h3><p class="fl-c">%s</p><span class="fl-sp"></span><span class="fl-go">See the cheapest dates &rarr;</span></a>'
+            '<h3>%s</h3><p class="fl-c">%s</p><p class="fl-when" hidden></p><span class="fl-sp"></span><span class="fl-go">See the cheapest dates &rarr;</span></a>'
             % (d, link, T.pic(scene), d, o, esc(oname), PLANE, d, esc(name), esc(name) + ", " + esc(country),
                "Return flights from " + esc(oname)))
 
@@ -331,6 +400,31 @@ def codes():
     for k, slug in KIWI.items():
         out[names[k]] = slug
         out[k.lower()] = slug
+    return out
+
+
+# the hotel step after a search (B335): Kiwi.com address name -> the owner's Trip.com city link in tools/hotel_links.json
+STAY_KEY = {"london-united-kingdom": "london", "paris-france": "paris", "new-york-city-new-york-united-states": "newyork",
+            "toronto-ontario-canada": "toronto", "dubai-united-arab-emirates": "dubai", "singapore-singapore": "singapore",
+            "sydney-new-south-wales-australia": "sydney", "kuala-lumpur-malaysia": "kualalumpur", "tokyo-japan": "tokyo",
+            "osaka-japan": "osaka", "sapporo-japan": "sapporo", "fukuoka-japan": "fukuoka", "okinawa-island-japan": "okinawa",
+            "bangkok-thailand": "bangkok", "denpasar-indonesia": "bali", "ho-chi-minh-city-vietnam": "hochiminh",
+            "hanoi-vietnam": "hanoi", "seoul-south-korea": "seoul", "colombo-sri-lanka": "colombo",
+            "kathmandu-nepal": "kathmandu", "male-maldives": "maldives", "baku-azerbaijan": "baku", "rome-italy": "rome",
+            "barcelona-spain": "barcelona", "lisbon-portugal": "lisbon", "athens-greece": "athens",
+            "zurich-switzerland": "zurich", "mexico-city-mexico": "mexicocity", "san-jose-costa-rica": "costarica"}
+
+
+def stay():
+    links = json.load(open(os.path.join(ROOT, "tools", "hotel_links.json"), encoding="utf-8"))
+    out = {}
+    for slug, key in STAY_KEY.items():
+        if slug not in KIWI.values() or key not in links:
+            die("hotel step: %s or %s not found" % (slug, key))
+        u = links[key]["url"]
+        if not u.startswith("https://www.trip.com/t/"):
+            die("hotel step: %s is not a Trip.com link" % key)
+        out[slug] = u
     return out
 
 
@@ -366,6 +460,7 @@ def build_body(r):
     if used != set(r):
         die("routes in flight_routes.json not on the page: " + ", ".join(sorted(set(r) - used)))
     faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ)
+    faq = faq.replace("Our cabin bag check", '<a href="/blog/carry-on-packing-list?src=flights">Our cabin bag check</a>', 1)
     faq = faq.replace("our visa check tells you", '<a href="/blog/do-i-need-a-visa-for-japan?src=flights">our visa check</a> tells you', 1)
     return ('<main class="tp"><div class="tp-fly" aria-hidden="true"><i></i></div>'
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Flights</p>'
@@ -389,6 +484,10 @@ def build_body(r):
             '<button type="submit">Search flights</button></form>'
             '<datalist id="flCities">__CITIES__</datalist>'
             '<p class="fl-err" id="flErr" role="alert" hidden></p>'
+            '<div class="fl-stay" id="flStay" hidden><p><b>Your flight search is open in a new tab.</b> '
+            '<span id="flStayT">Now find your stay.</span></p>'
+            '<a id="flStayA" class="fl-stay-a" href="/hotels?src=flights-stay" target="_blank" rel="nofollow noopener sponsored" '
+            'data-ps-placement="flightspage-stay">Find hotels (partner link)</a></div>'
             '<p class="fl-disc">Opens the partner&rsquo;s flight search in a new tab (partner link). PackSmart is not a '
             'travel agency: you book on the partner&rsquo;s site, under its terms. Fares change often. '
             '<a href="/terms">Full terms</a></p></div></div></div></section>'
@@ -396,7 +495,7 @@ def build_body(r):
             '<p class="fl-lab">Where do you fly from?</p><ul class="fl-from" id="flFrom">%s</ul>'
             '<p class="fl-note" id="flNote" hidden>&ldquo;From&rdquo; fares are the lowest return fares found in recent '
             'flight searches across booking sites, in US dollars. They change often; the dates and the final fare are on '
-            'the partner&rsquo;s page.</p>%s</div></section>'
+            'the partner&rsquo;s page. <span id="flChk"></span></p>%s</div></section>'
             '<section class="tp-fit fl-hide"><div class="tp-wrap"><div class="tp-box"><h2>Before you book</h2><ul>'
             '<li>check the total with bags and seats</li><li>check the entry and transit rules for every stop</li>'
             '<li>leave time between flights on separate tickets</li></ul></div></div></section>'
@@ -446,7 +545,7 @@ def main():
         die("about.html: </head> or </body> not found once")
     head = head.replace("</head>", T.FONTS + T.CSS + CSS + jsonld() + "</head>", 1)
     tz = {z: o for o, _, zs in FROM for z in zs}
-    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CODES__", json.dumps(codes())).replace("__TP__", json.dumps(TP)).replace("__HOME__", json.dumps(KIWI_HOME)) + T.placement_script().rstrip() + "\n</body>", 1)
+    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CODES__", json.dumps(codes())).replace("__TP__", json.dumps(TP)).replace("__HOME__", json.dumps(KIWI_HOME)).replace("__STAY__", json.dumps(stay())) + T.placement_script().rstrip() + "\n</body>", 1)
     cities = "".join('<option value="%s"></option>' % esc(n) for n in sorted(codes()) if len(n) > 3)
     pax = "".join('<option%s>%d</option>' % (" selected" if i == 1 else "", i) for i in range(1, 10))
     page = head + build_body(r).replace("__CITIES__", cities).replace("__PAX__", pax) + tail
