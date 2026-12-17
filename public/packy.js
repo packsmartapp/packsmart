@@ -96,6 +96,16 @@
         guide: ['Do I need a visa for Thailand?', 'What is the TDAC arrival card?', 'When is the best time to visit Thailand?'],
         itinerary: ['How do I get from Bangkok to Chiang Mai?', 'How do I get from Suvarnabhumi Airport to the city?', 'Can I pay for the BTS with my card?']
       }
+    },
+    // 17 Dec 2026 (the South Korea hub): answers from docs/research/korea/ through api/_ask_korea.js, like Thailand's;
+    // no planner, Pocket Guides or chat email for Korea yet
+    korea: {
+      name: 'South Korea', flag: '🇰🇷',
+      hello: 'Annyeonghaseyo! 👋 I’m Packy, your South Korea travel buddy. Ask me about entry rules and the K-ETA, Incheon Airport, the subway and trains, money, seasons and more. My answers come from official sources like the Korea Immigration Service, Incheon Airport and the Korea Tourism Organization.',
+      starters: {
+        '': ['Do I need a K-ETA for South Korea?', 'How do I get from Incheon Airport to Seoul?', 'How do I pay for the Seoul subway?'],
+        guide: ['Do I need a K-ETA for South Korea?', 'What is the weather like in Seoul in winter?', 'How do I get from Incheon Airport to Seoul?']
+      }
     }
   };
   var C = COUNTRIES[country];

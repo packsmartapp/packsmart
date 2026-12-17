@@ -1,0 +1,72 @@
+// Packy for South Korea search check (17 Dec 2026, B341): real traveller questions, each with what the note that
+// should answer it says. Loads search() from api/_ask_korea.js and checks a matching note is in the top N handed to
+// the model. No network, no AI call. Run from the repo root:  node tools/korea_eval.mjs   (-v lists the top notes)
+// Add a question whenever a reader's Korea question gets a weak answer, so the fix stays fixed.
+const { search } = await import(process.cwd() + '/api/_ask_korea.js');
+const N = 5;
+const V = process.argv.includes('-v');
+// [question, regex a right note's title or text matches]
+const CASES = [
+  ['Do I need a visa for South Korea?', /without a visa|needs a visa/i],
+  ['Do Indians need a visa for Korea?', /needs a visa/i],
+  ['Do I need a K-ETA?', /k-eta/i],
+  ['Is the K-ETA exemption extended in 2027?', /2027/i],
+  ['How much does the K-ETA cost?', /KRW 10,000/i],
+  ['Is this K-ETA website real?', /fake|scam|official/i],
+  ['Do I need an arrival card for Korea?', /arrival card/i],
+  ['Do I need to give fingerprints at Korean immigration?', /fingerprint|biometric/i],
+  ['How many bottles of alcohol can I bring into Korea?', /alcohol|bottle/i],
+  ['How much cash can I bring into Korea?', /cash/i],
+  ['Can I bring my medicine into Korea?', /medicine/i],
+  ['How do I get a tax refund in Korea?', /tax refund/i],
+  ['How much is the Seoul subway fare?', /fare/i],
+  ['How do transfers work between bus and subway in Seoul?', /transfer/i],
+  ['Where do I buy a T-money card?', /t-money/i],
+  ['Can tourists use the Climate Card?', /climate card/i],
+  ['When does the Seoul subway stop running?', /hours/i],
+  ['How do I book the KTX to Busan?', /ktx|korail/i],
+  ['Which station does the train to Busan leave from?', /seoul station/i],
+  ['Is the KORAIL PASS worth it?', /korail pass/i],
+  ['What happened to the SRT?', /sancheon|srt/i],
+  ['How do I get around Busan?', /busan/i],
+  ['How do I get from Gimhae airport to Busan?', /gimhae/i],
+  ['How do I get around Jeju?', /jeju/i],
+  ['Do taxis in Korea take cards?', /taxi/i],
+  ['Does Google Maps work in Korea?', /naver|kakao|map/i],
+  ['What is the emergency number in Korea?', /112|119/i],
+  ['Is there an English tourist helpline in Korea?', /1330/i],
+  ['Can I pay by card in Korea?', /card/i],
+  ['Where can I change money in Seoul?', /exchange|bank/i],
+  ['What plug does Korea use?', /220|plug/i],
+  ['Seoul weather in January', /january|month by month|weather/i],
+  ['When is the rainy season in Korea?', /rainy season|jangma/i],
+  ['Is there yellow dust in spring?', /yellow dust|fine dust/i],
+  ['When is Chuseok 2027?', /chuseok|holidays/i],
+  ['When do cherry blossoms bloom in Seoul?', /cherry blossom/i],
+  ['Can I wear hanbok to the palace for free?', /hanbok|etiquette/i],
+  ['¿Necesito K-ETA para Corea?', /k-eta/i],
+  // the airports note (incheon-gimpo-sources.md)
+  ['How do I get from Incheon to Seoul Station?', /arex/i],
+  ['How long is the AREX express?', /43Minutes|43 minutes/i],
+  ['What time is the last train from Incheon airport?', /last/i],
+  ['Which terminal is Korean Air at Incheon?', /terminal 2/i],
+  ['Limousine bus to Myeongdong from Incheon', /limousine/i],
+  ['How do I get from T1 to T2 at Incheon?', /shuttle/i],
+  ['Taxi from Incheon airport to Seoul', /taxi/i],
+  ['Can I sleep at Gimpo airport?', /11 p\.m\.|23:00/i],
+  ['How do I get from Gimpo to Seoul?', /gimpo/i],
+  ['Where can I buy a SIM card at Incheon?', /sim/i],
+  ['I lost my bag at Incheon airport', /lost and found/i],
+];
+let fail = 0;
+for (const [q, re] of CASES) {
+  const top = search(q, N, '');
+  const ok = top.some(p => re.test(p.t + ' ' + p.x));
+  if (!ok) fail++;
+  if (!ok || V) {
+    console.log((ok ? 'ok   ' : 'MISS ') + q);
+    top.forEach(p => console.log('       ' + p.t.slice(0, 110)));
+  }
+}
+console.log(`${CASES.length - fail}/${CASES.length} questions find their note in the top ${N}.`);
+process.exit(fail ? 1 : 0);

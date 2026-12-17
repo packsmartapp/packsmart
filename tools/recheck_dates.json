@@ -42,7 +42,7 @@
       "due": "2027-01-04",
       "what": "January entry-rule re-checks",
       "where": "travel entry pages, the trip checklist (w135)",
-      "how": "South Korea K-ETA exemption (to 31 Dec 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11)."
+      "how": "South Korea K-ETA exemption (extended to 31 Dec 2027 by the MOJ notice of 23 Nov 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11)."
     },
     {
       "due": "2027-01-06",
@@ -186,7 +186,7 @@
     {
       "due": "2027-12-01",
       "what": "South Korea's temporary K-ETA exemption ends 31 Dec 2027",
-      "where": "/blog/south-korea-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/south-korea-entry-notes.md",
+      "where": "/blog/south-korea-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/south-korea-entry-notes.md; /south-korea hub (tools/korea_hub_body.html, w218), docs/research/korea/entry-sources.md, Packy (w217)",
       "how": "Read the K-ETA site's notices: extended again, ended or made permanent? Update the page, the FAQ and the chip's fact in w172."
     },
     {
@@ -351,6 +351,24 @@
       "what": "Tour facts on /tours (start cities and travel styles)",
       "where": "public/tours.html (tools/tour_facts.json)",
       "how": "Run python3 tools/w188_tour_facts.py, read the changes it prints, then python3 tools/w187_tours_page.py (B207)."
+    },
+    {
+      "due": "2027-01-07",
+      "what": "South Korea: the e-Arrival Card site's maintenance (14 Dec 2026 to 6 Jan 2027) ends; the hub says 'paper until 6 January'",
+      "where": "/south-korea (tools/korea_hub_body.html, w218), docs/research/korea/entry-sources.md",
+      "how": "Read e-arrivalcard.go.kr and KTO's entry page; once the site is back, change the 'Arrival card' card from a warning to the normal wording; re-run w218, w217 and node tools/korea_eval.mjs."
+    },
+    {
+      "due": "2027-02-15",
+      "what": "South Korea: 2027 cherry blossom forecast (the note and hub give KTO's 2026 dates)",
+      "where": "/south-korea (When to go), docs/research/korea/money-safety-seasons-sources.md",
+      "how": "Read KTO's cherry blossom page and the KMA; add the 2027 dates once published; re-run w218 and w217."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "South Korea hub: quarterly re-check of AREX, airport bus, subway, KORAIL and taxi fares and times (D64), read 17 Dec 2026",
+      "where": "/south-korea (w218), docs/research/korea/*-sources.md, Packy (w217)",
+      "how": "Re-read AREX, Incheon Airport, Seoul Metro, KORAIL and KAC pages; update the notes and the hub's dated fares only after a real re-check."
     }
   ]
 }

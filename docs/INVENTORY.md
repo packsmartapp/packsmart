@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 16 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 17 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -34,6 +34,7 @@ This page says what exists and where. It does not repeat file contents, because 
 ## api/ (Vercel functions)
 
 - `api/_about.js`
+- `api/_ask_korea.js`
 - `api/_ask_thailand.js`
 - `api/_carryon.js`
 - `api/_checklist.js`
@@ -43,6 +44,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_japan_kb.js`
 - `api/_japan_lessons.js`
 - `api/_japan_words.js`
+- `api/_korea_kb.js`
 - `api/_offers.js`
 - `api/_packy_png.js`
 - `api/_plan_dests.js`
@@ -289,6 +291,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w214_hkt_pocket.py` | w214: the Phuket Airport (HKT) Pocket Guide, /hkt-pocket (16 Dec 2026, B330, owner: "some airport pocket guides are |
 | `w215_cnx_pocket.py` | w215: the Chiang Mai Airport (CNX) Pocket Guide, /cnx-pocket (16 Dec 2026, B329, owner: "some airport pocket guides |
 | `w216_thailand_safetywing.py` | w216: the SafetyWing travel medical insurance box, with the PACKSMART26 reward code, on the three Thailand pages |
+| `w217_korea_ask_kb.py` | w217: the knowledge for Packy in South Korea (/api/ask with country "korea"), built from the official-source research |
+| `w218_korea_hub.py` | w218: build public/south-korea.html, the South Korea travel hub (17 Dec 2026, B341). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_th.py` | budget_banner_th: the "What will your Thailand trip cost?" banner for /thailand (w205), linking the trip cost |
@@ -297,6 +301,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `hero_scene.py` | Drawn Japan hero scene for articles without a photo (owner, 30 Nov 2026: the plain navy title-card heroes looked bare |
 | `home_plan_view.py` | The home page's trip planner in the new look (11 Dec 2026, owner: "looking dated, and pushing the bottom content |
 | `indexnow.py` | Tell Bing (and the other IndexNow search engines) which pages changed, 13 Dec 2026 (B271). |
+| `korea_hero.py` | korea_hero: the "Welcome to South Korea" hero of /south-korea (w218), 17 Dec 2026. |
+| `korea_page.py` | korea_page: the shared frame of the South Korea hub (/south-korea from w218), 17 Dec 2026; a copy of thailand_page. |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
@@ -325,6 +331,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `home_map_places.json` | data file read by the scripts above |
 | `hotel_links.json` | data file read by the scripts above |
 | `inbound_eval.mjs` | data file read by the scripts above |
+| `korea_eval.mjs` | data file read by the scripts above |
+| `korea_hub_body.html` | data file read by the scripts above |
 | `meta_pixel.json` | data file read by the scripts above |
 | `packy_eval.mjs` | data file read by the scripts above |
 | `plan_reminders.mjs` | data file read by the scripts above |
@@ -343,7 +351,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (27):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`
+**Top-level pages (28):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`
 
 **Pocket Guides (21):** `bkk-pocket.html`, `cnx-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `hkt-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.

@@ -10,7 +10,7 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (14)
+## Next 30 days (15)
 
 - **18 Dec 2026**, Read the ad landing beacon (B179): arrivals vs GA4 visits from the ads, and how fast they leave (Vercel runtime logs (query "ps-landed"), the "PackSmart leads" sheet (gads_landings, ads tabs)). Count ps-landed in/out lines per src and page (bot=0 only), compare with GA4 visits and Google Ads clicks for the same days; report what share leave before GA4 loads (ga=0) and decide: speed, keywords or landing page.
 - **23 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; then (B178) send the one promised email to the MailerLite subscribers tagged sakura (door sakura: they said yes to the forecast on the cherry blossom page), with the owner's OK; if none is out yet, move this date on by a week.
@@ -22,17 +22,19 @@ Nothing.
 - **1 Jan 2027**, Malaysia: visa-free entry for Indian passport holders ends (Malaysia guides, docs/research/southeast-asia-entry-notes.md). Check the pages read correctly after the change (B9).
 - **3 Jan 2027**, eSIM plan tile prices (pages with eSIM plan tiles). Re-read the partner's tile prices (B11).
 - **4 Jan 2027**, China: the Chinese embassy in the US's reduced visa fees end 31 Dec 2026; the visa-free list (50 countries, to 31 Dec 2028), mutual exemptions (stay length for Malaysia, Azerbaijan, Uzbekistan) and the 240-hour transit list (/blog/china-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/china-entry-notes.md). Read the NIA's visa-free and transit pages and the MFA consular site; update the page, the FAQ and its JSON-LD; the page names no fee, so only the note changes for the fee.
-- **4 Jan 2027**, January entry-rule re-checks (travel entry pages, the trip checklist (w135)). South Korea K-ETA exemption (to 31 Dec 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11).
+- **4 Jan 2027**, January entry-rule re-checks (travel entry pages, the trip checklist (w135)). South Korea K-ETA exemption (extended to 31 Dec 2027 by the MOJ notice of 23 Nov 2026), UK ETA and Standard Visitor fee, Sri Lanka free-ETA list, Thailand 30-day rule (B11).
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
+- **7 Jan 2027**, South Korea: the e-Arrival Card site's maintenance (14 Dec 2026 to 6 Jan 2027) ends; the hub says 'paper until 6 January' (/south-korea (tools/korea_hub_body.html, w218), docs/research/korea/entry-sources.md). Read e-arrivalcard.go.kr and KTO's entry page; once the site is back, change the 'Arrival card' card from a warning to the normal wording; re-run w218, w217 and node tools/korea_eval.mjs.
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 
-## Later (268)
+## Later (275)
 
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **1 Feb 2027**, Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78) (docs/research/cherry-blossom-sources.md). Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs.
 - **13 Feb 2027**, Snow Festival tour rows end after 12 Feb 2027 (Sapporo Station guide and Pocket Guide (w124)). Re-run w124 so it removes them.
 - **14 Feb 2027**, Dated facts on /blog/thailand-7-day-itinerary-mid-range (/blog/thailand-7-day-itinerary-mid-range). Oldest 'checked' date 15 Nov 2026 (1 dated facts). Fix in the generator that owns the page.
+- **15 Feb 2027**, South Korea: 2027 cherry blossom forecast (the note and hub give KTO's 2026 dates) (/south-korea (When to go), docs/research/korea/money-safety-seasons-sources.md). Read KTO's cherry blossom page and the KMA; add the 2027 dates once published; re-run w218 and w217.
 - **15 Feb 2027**, Spring 2027 cherry blossom boats and the Japan Mint's Torinuke: 2027 dates and booking (Okazaki canal boat, Chidorigafuchi boats, Tokyo Cruise, Osaka's Okawa cruises, the Mint) (docs/research/cherry-blossom-sources.md ("Cherry blossom boats and river cruises", "Where can I see cherry blossoms in Osaka?")). Read each operator's own page; replace the 2026 lines with 2027 ones; re-run w74 and node tools/packy_eval.mjs.
 - **15 Feb 2027**, Dated facts on /blog/narita-airport-guide (/blog/narita-airport-guide). Oldest 'checked' date 16 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
 - **15 Feb 2027**, Dated facts on /narita-pocket (/narita-pocket). Oldest 'checked' date 16 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
@@ -42,7 +44,7 @@ Nothing.
 - **17 Feb 2027**, Dated facts on /kix-pocket (/kix-pocket). Oldest 'checked' date 18 Nov 2026 (4 dated facts). Fix in the generator that owns the page.
 - **17 Feb 2027**, Dated facts on /osaka-pocket (/osaka-pocket). Oldest 'checked' date 18 Nov 2026 (6 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /blog/kyoto-station-guide (/blog/kyoto-station-guide). Oldest 'checked' date 19 Nov 2026 (17 dated facts). Fix in the generator that owns the page.
-- **18 Feb 2027**, Dated facts on /blog/kyoto-travel-guide (/blog/kyoto-travel-guide). Oldest 'checked' date 19 Nov 2026 (3 dated facts). Fix in the generator that owns the page.
+- **18 Feb 2027**, Dated facts on /blog/kyoto-travel-guide (/blog/kyoto-travel-guide). Oldest 'checked' date 19 Nov 2026 (5 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /blog/osaka-station-guide (/blog/osaka-station-guide). Oldest 'checked' date 19 Nov 2026 (16 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /blog/tokyo-station-guide (/blog/tokyo-station-guide). Oldest 'checked' date 19 Nov 2026 (16 dated facts). Fix in the generator that owns the page.
 - **18 Feb 2027**, Dated facts on /kyoto-pocket (/kyoto-pocket). Oldest 'checked' date 19 Nov 2026 (9 dated facts). Fix in the generator that owns the page.
@@ -269,6 +271,7 @@ Nothing.
 - **15 Mar 2027**, Tateyama Kurobe Alpine Route 2027 fares, snow wall dates and timetables (/blog/tateyama-kurobe-alpine-route (w131), /japan-budget (w86)). Replace 'not announced' with the 2027 figures from the official site; fill the planner's price gap.
 - **15 Mar 2027**, Tokyo's accommodation tax changes to 3% on 1 April 2027 (docs/research/cherry-blossom-sources.md ("Hotels and inns in cherry blossom season")). Re-read the Tokyo Bureau of Taxation page; after 1 April 2027 make the 3% rate the current one; re-run w74.
 - **15 Mar 2027**, Re-read the official sources in docs/research/cabin-bag-sources.md (docs/research/cabin-bag-sources.md). Last read 14 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **17 Mar 2027**, South Korea hub: quarterly re-check of AREX, airport bus, subway, KORAIL and taxi fares and times (D64), read 17 Dec 2026 (/south-korea (w218), docs/research/korea/*-sources.md, Packy (w217)). Re-read AREX, Incheon Airport, Seoul Metro, KORAIL and KAC pages; update the notes and the hub's dated fares only after a real re-check.
 - **17 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **17 Mar 2027**, Re-read the official sources in docs/research/snow-festival-sources.md (docs/research/snow-festival-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/bangkok-airports-sources.md (docs/research/thailand/bangkok-airports-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
@@ -288,6 +291,11 @@ Nothing.
 - **17 Mar 2027**, Dated facts on /thailand-budget (/thailand-budget). Oldest 'checked' date 16 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand-visa (/thailand-visa). Oldest 'checked' date 16 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **18 Mar 2027**, Re-read the official sources in docs/research/amanohashidate-sources.md (docs/research/amanohashidate-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **18 Mar 2027**, Re-read the official sources in docs/research/korea/entry-sources.md (docs/research/korea/entry-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **18 Mar 2027**, Re-read the official sources in docs/research/korea/getting-around-sources.md (docs/research/korea/getting-around-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **18 Mar 2027**, Re-read the official sources in docs/research/korea/incheon-gimpo-sources.md (docs/research/korea/incheon-gimpo-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **18 Mar 2027**, Re-read the official sources in docs/research/korea/money-safety-seasons-sources.md (docs/research/korea/money-safety-seasons-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **18 Mar 2027**, Dated facts on /south-korea (/south-korea). Oldest 'checked' date 17 Dec 2026 (10 dated facts). Fix in the generator that owns the page.
 - **25 Mar 2027**, Kyoto travel guide: the Amanohashidate sightseeing boat's weekend special course is off until 31 March 2027 (a ps-until line); Tango Kairiku Kotsu says April 2027 is 'being arranged' (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Read tankai.jp's notices for the April 2027 boat timetable and any new spring notices; add them with until() in w41; update docs/research/amanohashidate-sources.md.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.
 - **13 Apr 2027**, Mt Hakodate summit road winter closure ends (planned to 12 Apr 2027) (/blog/hakodate-guide (w160)). Update the warning box from the city's notice.
@@ -296,4 +304,4 @@ Nothing.
 - **1 Jun 2027**, Australia: the digital Australia Travel Declaration replaces the paper Incoming Passenger Card airport by airport (all by the end of 2027) (/blog/australia-travel-packing-guide (visa table 'On arrival', biosecurity box), docs/research/australia-entry-notes.md). Read the ABF's Australia Travel Declaration and Incoming Passenger Card pages; update which airports use it. Also try agriculture.gov.au and the TGA again for the fine amounts and medicine rules.
 - **1 Jul 2027**, Himeji Castle building work planned to July 2027 (/blog/himeji-castle-day-trip (w155)). Check Himeji City's castle pages; update or remove the note.
 - **29 Oct 2027**, Mt Shosha Ropeway closure ends (5 Feb to 28 Oct 2027) (/blog/himeji-castle-day-trip (w155)). Check the ropeway's own page; update the note.
-- **1 Dec 2027**, South Korea's temporary K-ETA exemption ends 31 Dec 2027 (/blog/south-korea-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/south-korea-entry-notes.md). Read the K-ETA site's notices: extended again, ended or made permanent? Update the page, the FAQ and the chip's fact in w172.
+- **1 Dec 2027**, South Korea's temporary K-ETA exemption ends 31 Dec 2027 (/blog/south-korea-travel-packing-guide (visa section, FAQ, w172 Entry chip), docs/research/south-korea-entry-notes.md; /south-korea hub (tools/korea_hub_body.html, w218), docs/research/korea/entry-sources.md, Packy (w217)). Read the K-ETA site's notices: extended again, ended or made permanent? Update the page, the FAQ and the chip's fact in w172.
