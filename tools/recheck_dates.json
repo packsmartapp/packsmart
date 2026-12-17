@@ -534,9 +534,21 @@
     },
     {
       "due": "2027-01-05",
-      "what": "Shinagawa stays (held, owner: \"Hold until 5 Jan\"): only 2 budget picks on 17 Dec 2026; re-read InterContinental Tokyo Shinagawa, Tokyo Marriott, JW Marriott Hotel Tokyo, Tokyu Stay Takanawa, Toyoko Inn and APA for facts and D91 notices",
+      "what": "Shinagawa stays: Premium and Luxury empty since 17 Dec 2026 (owner: \"Shinagawa, 2 budget hotels\"); re-read InterContinental Tokyo Shinagawa, Tokyo Marriott, JW Marriott Hotel Tokyo, Tokyu Stay Takanawa, Toyoko Inn and APA for facts and D91 notices",
       "where": "docs/research/tokyo-stays/shinagawa-stays-sources.md, tools/tokyo_stays.json",
-      "how": "If Premium or Luxury can be filled, add the area (live) to the JSON, re-run w222 and the chain; else ask the owner again."
+      "how": "Add any that pass to Shinagawa in tools/tokyo_stays.json (and drop its empty tier), re-run w222 and the chain."
+    },
+    {
+      "due": "2027-02-21",
+      "what": "Shinagawa: Keikyu EX Hotel Takanawa's 20 Feb 2027 closure is over",
+      "where": "tools/tokyo_stays.json, docs/research/tokyo-stays/shinagawa-stays-sources.md",
+      "how": "Remove that fact from the hotel; re-run w222."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Shinagawa hotels: check-in, luggage and walking facts (read 17 Dec 2026)",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shinagawa-stays-sources.md",
+      "how": "Re-read each hotel's own pages and limousinebus.co.jp's Shinagawa stops; update the note and the JSON, re-run w222."
     }
   ]
 }

@@ -1736,7 +1736,88 @@
   },
   {
    "key": "shinagawa",
-   "name": "Shinagawa"
+   "name": "Shinagawa",
+   "jp": "品川",
+   "live": true,
+   "intro": [
+    "Shinagawa Station is one of Tokyo's big rail hubs: the Tokaido Shinkansen to Nagoya, Kyoto and Osaka stops here, along with the JR Yamanote, Keihin-Tohoku, Tokaido and Yokosuka lines and the Keikyu Line. Tokyo Station is about 13 minutes away on the Yamanote Line and Shibuya about 14. The Ecute mall inside the gates sells ekiben, the station lunch boxes, to take on the bullet train.",
+    "It is also the easiest place in Tokyo to reach Haneda: the airport lists Shinagawa at about 18 minutes by train, and the Narita Express stops here too. Both hotels here are on the Takanawa side, three and seven minutes from the Takanawa Exit by their own pages."
+   ],
+   "facts": [
+    "The Tokaido Shinkansen to Nagoya, Kyoto and Osaka stops here, and GO TOKYO says the station is not as busy as Tokyo Station.",
+    "Haneda is about 18 minutes by train (Haneda Airport's own estimate); the Narita Express and Keikyu's through-trains to Narita stop here too.",
+    "The airport bus to Narita stops at the big hotels, such as Tokyo Marriott Hotel, not at the station, and there is no airport bus to Haneda from this area: take the Keikyu Line.",
+    "Sengakuji, the temple where the 47 Ronin and their lord are buried, is the next stop on the Keikyu Line."
+   ],
+   "facts_source": "From GO TOKYO, Haneda Airport, Narita Airport, the Airport Limousine's stop list and the hotels' own pages, read on 17 December 2026.",
+   "empty": {
+    "premium": {
+     "line": "No hotel in Shinagawa has passed our premium checks yet.",
+     "see": [
+      "tokyostation",
+      "shibuya"
+     ]
+    },
+    "luxury": {
+     "line": "No hotel in Shinagawa has passed our luxury checks yet.",
+     "see": [
+      "tokyostation",
+      "shibuya"
+     ]
+    }
+   },
+   "hotels": [
+    {
+     "id": "exhotel",
+     "tier": "budget",
+     "name": "Keikyu EX Hotel Takanawa",
+     "kind": "Business hotel",
+     "site": "keikyu-exhotel.jp",
+     "address": "4-10-8 Takanawa, Minato-ku, Tokyo",
+     "walk": "About 3 minutes from Shinagawa Station Takanawa Exit (JR and Keikyu).",
+     "checkin": "15:00",
+     "checkout": "10:00 (twin rooms 12:00)",
+     "luggage": "Held on your check-in day; after check-out only if you collect by 23:00 that day.",
+     "limo": "",
+     "badges": [
+      "3 minutes from the station",
+      "Renovated 2026"
+     ],
+     "facts": [
+      "Reopened after renovation on 27 February 2026; a coffee machine and an amenity corner in the lobby.",
+      "A 24-hour front desk, and a room key is needed for the lifts to guest floors.",
+      "Closed all day on 20 February 2027 for an electrical inspection: no bags held that day."
+     ],
+     "suits": "Travellers catching an early Shinkansen or a Keikyu train to Haneda who want a simple, recently renovated room three minutes from the station.",
+     "url": "https://www.keikyu-exhotel.jp/en/hotel/takanawa/",
+     "confirmed": ""
+    },
+    {
+     "id": "tobu",
+     "tier": "budget",
+     "name": "Shinagawa Tobu Hotel",
+     "kind": "Hotel",
+     "site": "tobuhotel.co.jp",
+     "address": "4-7-6 Takanawa, Minato-ku, Tokyo",
+     "walk": "About 7 minutes from Shinagawa Station Takanawa Exit, up the Zakurozaka slope; 7 minutes from Takanawadai Station Exit A1 (Toei Asakusa Line).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held free on your check-in or check-out day.",
+     "limo": "",
+     "badges": [
+      "Rooms for four",
+      "Guests-only lounge"
+     ],
+     "facts": [
+      "A guests-only lounge and a coin laundry on the 2nd floor.",
+      "Rooms from 14 square metres up to 38 for four; every room non-smoking.",
+      "Breakfast in its Italian restaurant on the ground floor; preschool children stay free sharing a bed."
+     ],
+     "suits": "Families and travellers who want a bit more room and a quiet street up the slope from the station.",
+     "url": "https://www.tobuhotel.co.jp/shinagawa/",
+     "confirmed": ""
+    }
+   ]
   }
  ]
 }
