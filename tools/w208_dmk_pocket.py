@@ -31,7 +31,8 @@ CHECKED = "16 December 2026"
 NAME = "Don Mueang Airport Pocket Guide"
 DESC = ("Don Mueang Airport (DMK) in your pocket, offline: which terminal, arrival steps, the train, bus and taxi into "
         "Bangkok, ATMs, money exchange and SIM cards, Wi-Fi, help and connecting flights. By PackSmart.")
-ESIM = "https://airalo.tpx.li/zN9sG7t2"            # the Thailand eSIM page (same link as the /thailand hub)
+ESIM = "https://airalo.tpo.lu/prwfnFBe"
+TRANSFER = "https://tpo.lu/qC7T0DP8"        # private airport transfer (Welcome Pickups home page; w121 gives each page its own Sub ID, B337)            # the Thailand eSIM page (same link as the /thailand hub)
 BAGS = "https://radicalstorage.tpx.li/Tdcc7HEY"    # luggage storage in Bangkok (the Thailand guide's link)
 NOTES = ["donmueang-sources.md", "bangkok-airports-sources.md", "entry-sources.md", "money-safety-sources.md",
          "suvarnabhumi-sources.md"]
@@ -110,7 +111,9 @@ TOWN = "".join([
         "<b>Terminal 1, Level 1, Door 8</b> and <b>Terminal 2, Level 1, next to Gate 15</b>, 24 hours.",
         "The meter, plus a <b>50 baht fee</b> for the driver, plus any expressway tolls.",
         "Big bags: no more than 21 baht for a bag over 26 inches."]) +
-        read("\"Taxi-Meter\"")),
+        read("\"Taxi-Meter\"") +
+        '<p class="alt">Rather be met? A private transfer is booked before you fly, also for the trip back to the airport.</p>' +
+        partner(TRANSFER, "Private airport transfer", "A driver meets you in arrivals, fixed price paid ahead", "dmk-pocket-transfer")),
     card("phone", "Grab (ride-hailing)", "<p>Service counter at <b>Terminal 2, 1st floor, Gate 14</b>. Fares as shown in the Grab app.</p>" +
         read("\"Grab\"")),
     card("bus", "Airport buses A1 to A4", ul([

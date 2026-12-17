@@ -15,7 +15,10 @@ SW = ("https://safetywing.com/nomad-insurance?referenceID=26492686&amp;campaign=
       "&amp;utm_campaign=ari---blog---destinations---dec-2026&amp;utm_source=26492686&amp;utm_medium=Ambassador")
 NEXT = [  # key, icon name (tile_icons.DRAW), what, why, button, link, partner
     ("esim", "phone", "Mobile data from the moment you land", "A 7-day Thailand eSIM is set up on your phone before you fly.",
-     "See the Thailand eSIM", "https://airalo.tpx.li/zN9sG7t2", True),
+     "See the Thailand eSIM", "https://airalo.tpo.lu/prwfnFBe", True),
+    ("transfer", "car", "A driver waiting when you land",
+     "A private airport transfer, booked before you fly: met in arrivals, at a fixed price paid in advance.",
+     "Book an airport transfer", "https://tpo.lu/qC7T0DP8", True),
     ("insurance", "shield", "Travel medical insurance",
      "Not a visa requirement. The Tourism Authority of Thailand: travel insurance is essential for covering medical emergencies.",
      "Get a travel medical insurance quote", SW, True),

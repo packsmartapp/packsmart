@@ -34,7 +34,8 @@ CHECKED = "16 December 2026"
 NAME = "Suvarnabhumi Airport Pocket Guide"
 DESC = ("Suvarnabhumi Airport (BKK) in your pocket, offline: arrival steps, the train, taxi and bus into Bangkok, "
         "ATMs, money exchange and SIM cards, Wi-Fi, help and connecting flights. By PackSmart.")
-ESIM = "https://airalo.tpx.li/zN9sG7t2"            # the Thailand eSIM page (same link as the /thailand hub)
+ESIM = "https://airalo.tpo.lu/prwfnFBe"
+TRANSFER = "https://tpo.lu/qC7T0DP8"        # private airport transfer (Welcome Pickups home page; w121 gives each page its own Sub ID, B337)            # the Thailand eSIM page (same link as the /thailand hub)
 BAGS = "https://radicalstorage.tpx.li/Tdcc7HEY"    # luggage storage in Bangkok (the Thailand guide's link)
 NOTES = ["suvarnabhumi-sources.md", "bangkok-airports-sources.md", "entry-sources.md", "money-safety-sources.md"]
 
@@ -92,7 +93,9 @@ TOWN = "".join([
     card("car", "AOT Limousine", ul([
         "Counters on <b>Level 2</b>, in the domestic and international arrival halls, 24 hours. Walk-in only.",
         "Airports of Thailand lists fixed fares <b>from 550 baht</b> (eco sedan) up to 1,300 baht (luxury sedan)."]) +
-        src_line("Airports of Thailand, read 16 December 2026.")),
+        src_line("Airports of Thailand, read 16 December 2026.") +
+        '<p class="alt">Rather be met? A private transfer is booked before you fly, also for the trip back to the airport.</p>' +
+        partner(TRANSFER, "Private airport transfer", "A driver meets you in arrivals, fixed price paid ahead", "bkk-pocket-transfer")),
     card("bus", "Buses", ul([
         "<b>S1</b> to Khao San Road (Sanam Luang): <b>Level 1, Gate 7</b> (inner curb), 06:00 to 20:00.",
         "From the Public Transportation Center: 554 to Rangsit (05:30 to 22:00), S6 (555) to Krung Thep Aphiwat, the main train station (05:30 to 24:00), 558 to Central Rama 2 (04:45 to 22:30). Vans to Min Buri, Future Park Rangsit and BTS On Nut.",

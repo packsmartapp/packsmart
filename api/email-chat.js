@@ -496,7 +496,7 @@ async function sendBudget(req, res, b, email, country, origin) {
 // labelled. 3 an hour per address, like the Japan budget email.
 const TB_SW = 'ari---newsletter---budget-th-email---dec-2026';
 const TB_NEXT = [   // [what, button, link, partner]
-  ['Mobile data from the moment you land', 'See the Thailand eSIM', 'https://airalo.tpx.li/zN9sG7t2', true],
+  ['Mobile data from the moment you land', 'See the Thailand eSIM', 'https://airalo.tpo.lu/eTyPfj8p', true],
   ['Travel medical insurance (not a visa requirement)', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + TB_SW + '&utm_campaign=' + TB_SW + '&utm_source=26492686&utm_medium=Ambassador', true],
   ['Rather pay once for the whole trip?', 'Compare guided multi-day Thailand tours', 'https://www.tourradar.com/d/thailand?utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=ps-thailandbudget-email-tours', true],
   ['Flights to Thailand', 'Compare flights', '/flights?src=budget_email', false]];
@@ -1166,7 +1166,7 @@ async function sendVisa(req, res, b, email, origin) {
 // labelled, never in the verdict. 3 an hour per address, like the Japan visa email.
 const TV_SW = 'ari---newsletter---visa-th-email---dec-2026';
 const TV_NEXT = [   // [what, why, button, link, partner]
-  ['Mobile data from the moment you land', 'A 7-day Thailand eSIM is set up on your phone before you fly.', 'See the Thailand eSIM', 'https://airalo.tpx.li/zN9sG7t2', true],
+  ['Mobile data from the moment you land', 'A 7-day Thailand eSIM is set up on your phone before you fly.', 'See the Thailand eSIM', 'https://airalo.tpo.lu/eTyPfj8p', true],
   ['Travel medical insurance', 'Not a visa requirement. The Tourism Authority of Thailand: travel insurance is essential for covering medical emergencies.', 'Get a travel medical insurance quote', 'https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=' + TV_SW + '&utm_campaign=' + TV_SW + '&utm_source=26492686&utm_medium=Ambassador', true],
   ['What your trip will cost', 'Temples, parks, boats and trains at official prices, with your own hotel and food figures.', 'Open the Thailand trip cost calculator', '/thailand-budget?src=visa_email_th', false],
   ['Pack for the heat and the temples', 'Our Thailand guide: what to wear, money and the seasons.', 'Read the Thailand guide', '/blog/thailand-travel-packing-guide?src=visa_email_th', false]];

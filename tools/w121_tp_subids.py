@@ -24,7 +24,9 @@ import urllib.request
 
 ROOT = os.getcwd()
 MAP = os.path.join(ROOT, "tools", "tp_subid_links.json")
-LINK = re.compile(r"https://[a-z0-9]+\.tpo\.lu/[A-Za-z0-9]+")
+LINK = re.compile(r"https://[a-z0-9]+\.tpo\.lu/[A-Za-z0-9]+|https://tpo\.lu/qC7T0DP8")
+# (B337, 17 Dec 2026) plus one bare tpo.lu link, the Thailand pages' airport transfer (Welcome Pickups); the other bare
+# tpo.lu links were made with their Sub IDs and are left alone
 API = "https://api.travelpayouts.com/links/v1/create"
 DRY = "--dry-run" in sys.argv
 

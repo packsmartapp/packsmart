@@ -352,7 +352,7 @@ def build(c):
     tabs = "".join('<button type="button" class="tab%s" id="t-%s" role="tab" aria-controls="p-%s" aria-selected="%s" data-t="%s">%s<span>%s</span></button>'
                    % (" on" if i == 0 else "", t, t, "true" if i == 0 else "false", t, ic(icon), label)
                    for i, (t, label, icon, _) in enumerate(tabs_))
-    if re.search(r"https?://(?!(?:airalo|radicalstorage)\.tpx\.li)", panels):
+    if re.search(r"https?://(?!(?:airalo|radicalstorage)\.tpx\.li|(?:airalo\.)?tpo\.lu)", panels):
         die(w, "an outbound link other than a partner link in the panels (D59)")
 
     def sub(s):

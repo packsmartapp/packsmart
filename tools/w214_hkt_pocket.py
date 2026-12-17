@@ -30,7 +30,8 @@ CHECKED = "16 December 2026"
 NAME = "Phuket Airport Pocket Guide"
 DESC = ("Phuket Airport (HKT) in your pocket, offline: which terminal, the Smart Bus to Patong and the beaches, the bus "
         "to Phuket Town, taxis, ATMs, SIM cards, Wi-Fi, help and connections. By PackSmart.")
-ESIM = "https://airalo.tpx.li/zN9sG7t2"            # the Thailand eSIM page (same link as the /thailand hub)
+ESIM = "https://airalo.tpo.lu/prwfnFBe"
+TRANSFER = "https://tpo.lu/qC7T0DP8"        # private airport transfer (Welcome Pickups home page; w121 gives each page its own Sub ID, B337)            # the Thailand eSIM page (same link as the /thailand hub)
 NOTES = ["phuket-sources.md", "entry-sources.md", "money-safety-sources.md", "suvarnabhumi-sources.md"]
 AOT = "Airports of Thailand"
 
@@ -131,7 +132,9 @@ TOWN = "".join([
         "<b>Metered taxi</b> (EVme): Domestic terminal, Floor 1, 24 hours. From <b>150 baht</b> for the first 2 km, plus a <b>100 baht airport fee</b> (a Ministry of Transport rule).",
         "<b>Fixed-price counters</b>, Floor 1 arrivals, until midnight. Airports of Thailand lists: a limousine at 650 baht into Phuket Town, 800 to Patong, 1,000 to Kata, 900 to Rawai; a minibus at 150 to Town, 180 to Patong, 200 to Kata and Rawai.",
         "The pages do not say whether a fare is per person or per car: ask at the counter before you pay."]) +
-        read("\"EVme VIP Taxi\", \"Minibus-Taxi\" and \"P.M.K. Taxi Minibus\"")),
+        read("\"EVme VIP Taxi\", \"Minibus-Taxi\" and \"P.M.K. Taxi Minibus\"") +
+        '<p class="alt">Rather be met? A private transfer is booked before you fly, also for the trip back to the airport.</p>' +
+        partner(TRANSFER, "Private airport transfer", "A driver meets you in arrivals, fixed price paid ahead", "hkt-pocket-transfer")),
     card("phone", "Grab (ride-hailing)", "<p>Counter at <b>Entrance 1</b>, Floor 1 arrivals, until midnight. Fares as shown in the Grab app.</p>" +
         read("\"Grab\"")),
 ])

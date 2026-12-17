@@ -533,7 +533,7 @@ body = body.replace("<!--TOURS-->", tours_card.card(
     "tours-thailandbudget", TR, "Thailand", "Rather pay once for the whole trip?",
     "Compare guided multi-day Thailand tours: a set route at one price. Check what each tour includes.",
     "Compare Thailand tours"), 1)
-tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "safetywing.com"))
+tp.no_outbound(W, body, ("www.tourradar.com", "airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com"))
 page = tp.assemble(W, TITLE, DESC, URL, LD, css, body, SCRIPT)
 changed = tp.write(OUT, page)
 if tp.write(MOD, MOD_JS):

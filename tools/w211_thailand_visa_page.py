@@ -254,7 +254,7 @@ body = body.replace("<!--SCENE-->", hero_scene.scene("passport-arrival"), 1)
 body = body.replace("<!--VISA-->", thailand_visa_block.block(
     tile_icons.DRAW, '<a href="/thailand?src=visa_th#ask" style="color:#a3242c;">Ask Packy on the Thailand hub</a>'), 1)
 body = body.replace("<!--BUDGET-->", budget_banner_th.html("visa_th"), 1)
-tp.no_outbound(W, body, ("airalo.tpx.li", "safetywing.com"))
+tp.no_outbound(W, body, ("airalo.tpx.li", "airalo.tpo.lu", "tpo.lu", "safetywing.com"))
 page = tp.assemble(W, TITLE, DESC, URL, LD, css, body, SCRIPT)
 changed = tp.write(OUT, page)
 tp.sitemap(W, URL)

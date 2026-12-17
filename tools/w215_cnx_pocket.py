@@ -30,7 +30,8 @@ CHECKED = "16 December 2026"
 NAME = "Chiang Mai Airport Pocket Guide"
 DESC = ("Chiang Mai Airport (CNX) in your pocket, offline: arrival steps, the City Bus, vans, taxis and Grab into the "
         "old city and Nimman, ATMs, SIM cards, Wi-Fi, help and your flight out. By PackSmart.")
-ESIM = "https://airalo.tpx.li/zN9sG7t2"            # the Thailand eSIM page (same link as the /thailand hub)
+ESIM = "https://airalo.tpo.lu/prwfnFBe"
+TRANSFER = "https://tpo.lu/qC7T0DP8"        # private airport transfer (Welcome Pickups home page; w121 gives each page its own Sub ID, B337)            # the Thailand eSIM page (same link as the /thailand hub)
 NOTES = ["chiangmai-sources.md", "entry-sources.md", "money-safety-sources.md", "suvarnabhumi-sources.md"]
 AOT = "Airports of Thailand"
 
@@ -126,7 +127,9 @@ TOWN = "".join([
         "<b>Taxi Meter</b>: the meter plus a <b>50 baht fee</b> for the driver (a Ministry of Transport rule). Listed until 23:00. Phone 053 271 371.",
         "<b>Airport Taxi</b>: a fixed price set at the airport, paid at the counter; Airports of Thailand lists no fares. Listed until midnight. Phone 053 201 307.",
         "Landing late? Airports of Thailand gives closing times only, so ask at the counter which one is still running."]) +
-        read("\"Taxi Meter\" and \"Airport Taxi\"")),
+        read("\"Taxi Meter\" and \"Airport Taxi\"") +
+        '<p class="alt">Rather be met? A private transfer is booked before you fly, also for the trip back to the airport.</p>' +
+        partner(TRANSFER, "Private airport transfer", "A driver meets you in arrivals, fixed price paid ahead", "cnx-pocket-transfer")),
     card("phone", "Grab (ride-hailing)", "<p>Pick-up at the marked points in the <b>car park by the Domestic terminal</b>, Floor 1, 24 hours. Fares as shown in the Grab app.</p>" +
         read("\"Grab Taxi pick-up and drop-off points\"")),
 ])
