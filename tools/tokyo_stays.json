@@ -42,7 +42,8 @@
       "An ATM by the convenience store on the 1st floor."
      ],
      "suits": "Solo travellers and couples who want a private room on a budget, and early flights.",
-     "trip_id": "994914"
+     "url": "https://en.washington-hotels.jp/shinjuku/",
+     "confirmed": ""
     },
     {
      "id": "bookandbed",
@@ -65,14 +66,14 @@
       "Guests must be 3 or older, and the person booking 18 or older."
      ],
      "suits": "Solo travellers and book lovers who want one memorable night. Nightlife is close, and so is the noise.",
-     "trip_id": "16019585"
+     "url": "https://bookandbedtokyo.com/en/shinjuku/",
+     "confirmed": ""
     },
     {
      "id": "tokyustay",
      "tier": "budget",
      "name": "Tokyu Stay Shinjuku",
      "kind": "Apartment-style hotel",
-     "trip_id": "2509720",
      "site": "tokyustay.co.jp",
      "address": "3-7-1 Shinjuku, Shinjuku-ku, Tokyo",
      "walk": "8 minutes from JR Shinjuku Station's East Exit; 1 minute from Shinjuku-sanchome Station. East side, Shinjuku-sanchome end.",
@@ -89,14 +90,15 @@
       "A washer-dryer, microwave and mini kitchen in some room types.",
       "A breakfast buffet from 7:00 to 11:00."
      ],
-     "suits": "Longer stays and families who want to wash clothes in the room; 1 minute from the subway."
+     "suits": "Longer stays and families who want to wash clothes in the room; 1 minute from the subway.",
+     "url": "https://www.tokyustay.co.jp/en/hotel/shinjuku-tokyo/",
+     "confirmed": ""
     },
     {
      "id": "villafontaine",
      "tier": "budget",
      "name": "Hotel Villa Fontaine Tokyo-Shinjuku",
      "kind": "Business hotel",
-     "trip_id": "749516",
      "site": "hvf.jp",
      "address": "2-40-9 Kabukicho, Shinjuku-ku, Tokyo",
      "walk": "9 minutes from Shinjuku Station's East Exit; 3 minutes from Seibu-Shinjuku Station's north exit. North edge of Kabukicho.",
@@ -112,7 +114,9 @@
       "Breakfast at a coffee shop nearby, run with the hotel.",
       "Bags can be sent to Haneda or Narita for you (a paid service)."
      ],
-     "suits": "Couples and solo travellers who want a quieter business hotel at the edge of Kabukicho. It is 14 minutes on foot from Busta, so not the pick for an early bus."
+     "suits": "Couples and solo travellers who want a quieter business hotel at the edge of Kabukicho. It is 14 minutes on foot from Busta, so not the pick for an early bus.",
+     "url": "https://www.hvf.jp/eng/shinjuku/",
+     "confirmed": ""
     },
     {
      "id": "blossom",
@@ -135,7 +139,8 @@
       "Breakfast with Kyushu ingredients at the restaurant on the 1st floor."
      ],
      "suits": "First-timers, and anyone catching a highway bus or an early airport bus from Busta.",
-     "trip_id": "1857678"
+     "url": "https://www.jrk-hotels.co.jp/Shinjuku/",
+     "confirmed": ""
     },
     {
      "id": "sunroute",
@@ -159,7 +164,8 @@
       "Children under 7 sharing a bed stay at no charge, one per bed; cots for under-2s on request."
      ],
      "suits": "First-timers, families with small children, and early flights.",
-     "trip_id": "688313"
+     "url": "https://sotetsu-hotels.com/en/sunroute/plazashinjuku/",
+     "confirmed": ""
     },
     {
      "id": "gracery",
@@ -183,14 +189,14 @@
       "No ATM inside: the 7-Eleven on the building's 1st floor has one."
      ],
      "suits": "First-timers who want to be in the middle of the lights, Godzilla fans with kids, and late arrivals.",
-     "trip_id": "1841600"
+     "url": "https://en.gracery.com/shinjuku/",
+     "confirmed": ""
     },
     {
      "id": "groove",
      "tier": "premium",
      "name": "HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel",
      "kind": "Lifestyle city hotel",
-     "trip_id": "104599557",
      "site": "panpacific.com",
      "address": "1-29-1 Kabukicho, Shinjuku-ku, Tokyo",
      "walk": "7 minutes from Shinjuku Station; 1 minute from Seibu-Shinjuku Station. East side, in Tokyu Kabukicho Tower.",
@@ -206,14 +212,15 @@
       "An open-air rooftop terrace.",
       "Dining, a bar and a gelato counter on the 17th floor."
      ],
-     "suits": "Younger couples and friends who like design and nightlife."
+     "suits": "Younger couples and friends who like design and nightlife.",
+     "url": "https://www.panpacific.com/en/hotels-and-resorts/hotel-groove-shinjuku.html",
+     "confirmed": ""
     },
     {
      "id": "prince",
      "tier": "premium",
      "name": "Shinjuku Prince Hotel",
      "kind": "City hotel",
-     "trip_id": "994923",
      "site": "princehotels.com",
      "address": "1-30-1 Kabukicho, Shinjuku-ku, Tokyo",
      "walk": "5 minutes from Shinjuku Station; Seibu-Shinjuku Station is on the hotel's 2nd floor. East side.",
@@ -229,7 +236,9 @@
       "A Foreign Visitor Information Center at the bell desk: sightseeing help in several languages and Tokyo Subway Tickets.",
       "A guest lounge for staying guests, 6:30 to 21:00."
      ],
-     "suits": "First-timers who want a full-service hotel on top of a station, with help at the desk for sightseeing."
+     "suits": "First-timers who want a full-service hotel on top of a station, with help at the desk for sightseeing.",
+     "url": "https://www.princehotels.com/shinjuku/",
+     "confirmed": ""
     },
     {
      "id": "keioplaza",
@@ -253,7 +262,8 @@
       "Family rooms for 3 to 5, and 13 wheelchair-accessible rooms (ask when booking)."
      ],
      "suits": "Families, first-timers who want a big full-service hotel, wheelchair users and early flights.",
-     "trip_id": "994639"
+     "url": "https://www.keioplaza.co.jp/en/",
+     "confirmed": ""
     },
     {
      "id": "hyattregency",
@@ -277,7 +287,8 @@
       "A spa and fitness centre."
      ],
      "suits": "Couples and business travellers who want a calm west-side base, close to the Oedo Line for Roppongi.",
-     "trip_id": "994617"
+     "url": "https://hyattregencytokyo.com/en/",
+     "confirmed": ""
     },
     {
      "id": "bellustar",
@@ -301,7 +312,8 @@
       "A spa (extra fee) and a gym; no swimming pool."
      ],
      "suits": "Special occasions and couples who want the view, with the nightlife on the doorstep.",
-     "trip_id": "100003580"
+     "url": "https://www.panpacific.com/en/hotels-and-resorts/bellustar-tokyo.html",
+     "confirmed": ""
     }
    ]
   },
@@ -345,7 +357,8 @@
       "Check-out is at 10:00, earlier than most."
      ],
      "suits": "Solo travellers and couples who want a plain room 2 minutes from the station, on the quieter Miyamasuzaka side.",
-     "trip_id": "759797"
+     "url": "https://www.tokyuhotels.co.jp/en/shibuya-r/",
+     "confirmed": ""
     },
     {
      "id": "mets",
@@ -368,7 +381,8 @@
       "Building work next door, with noise and vibration, from 1 June 2026 to 15 March 2027 (planned)."
      ],
      "suits": "Travellers coming on the Narita Express who want a simple room by the New South Exit, and families with a small child.",
-     "trip_id": "5622997"
+     "url": "https://www.hotelmets.jp/en/shibuya/",
+     "confirmed": ""
     },
     {
      "id": "stayshinminami",
@@ -391,7 +405,8 @@
       "No breakfast buffet: a snack stand opens on the front desk floor from late December 2026."
      ],
      "suits": "Longer stays and families who want to wash clothes in the room.",
-     "trip_id": "1395193"
+     "url": "https://www.tokyustay.co.jp/en/hotel/shibuya-shin-minamiguchi-tokyo/",
+     "confirmed": ""
     },
     {
      "id": "tokyustay",
@@ -413,7 +428,8 @@
       "On the quieter Shinsen side, past Dogenzaka."
      ],
      "suits": "Longer stays on a budget, a little away from the crowds.",
-     "trip_id": "687269"
+     "url": "https://www.tokyustay.co.jp/en/hotel/shibuya-tokyo/",
+     "confirmed": ""
     },
     {
      "id": "millennials",
@@ -436,7 +452,8 @@
       "No guests under 18. The front desk closes from 23:00 to 7:00, but staff are on duty all night."
      ],
      "suits": "Solo travellers and friends over 18 who want a modern pod rather than a dorm.",
-     "trip_id": "15221939"
+     "url": "https://www.livelyhotels.com/en/themillennialsshibuya/",
+     "confirmed": ""
     },
     {
      "id": "excel",
@@ -460,7 +477,8 @@
       "A guests-only fitness room, 6:00 to 22:00."
      ],
      "suits": "First-timers and anyone with big bags: it is connected to the station and the airport bus comes to the door.",
-     "trip_id": "994472"
+     "url": "https://www.tokyuhotels.co.jp/en/shibuya-e/",
+     "confirmed": ""
     },
     {
      "id": "stream",
@@ -484,7 +502,8 @@
       "Formerly Shibuya Stream Excel Hotel Tokyu."
      ],
      "suits": "Couples and friends who want a design hotel on the calmer south side, by the Shibuya River walk.",
-     "trip_id": "22564082"
+     "url": "https://www.tokyuhotels.co.jp/en/shibuyastream/",
+     "confirmed": ""
     },
     {
      "id": "granbell",
@@ -508,7 +527,8 @@
       "On 6 January 2027 power and water are off from 11:30 to 16:00, so check-in that day is from 16:00."
      ],
      "suits": "Couples and solo travellers who want a design room at a mid-range level.",
-     "trip_id": "686255"
+     "url": "https://en.granbellhotel.jp/shibuya/",
+     "confirmed": ""
     },
     {
      "id": "sequence",
@@ -531,7 +551,8 @@
       "The Miyashita Park entrance closes from 23:00 to 8:00; use the hotel lifts at the Jingu 6 crossing then."
      ],
      "suits": "Friends and families (bunk rooms for up to six) and late risers, between Shibuya and Harajuku.",
-     "trip_id": "52170500"
+     "url": "https://www.sequencehotels.com/miyashita-park/eng/",
+     "confirmed": ""
     },
     {
      "id": "cerulean",
@@ -555,7 +576,8 @@
       "A Noh theatre and a jazz club in the building."
      ],
      "suits": "Special occasions and early flights: a full-service tower hotel with the airport bus at the door.",
-     "trip_id": "994633"
+     "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/",
+     "confirmed": ""
     },
     {
      "id": "trunk",
@@ -578,7 +600,8 @@
       "A restaurant, lounge and shop on the ground floor."
      ],
      "suits": "Couples and design lovers who want a small hotel between Shibuya and Harajuku rather than a tower.",
-     "trip_id": "8338454"
+     "url": "https://catstreet.trunk-hotel.com/",
+     "confirmed": ""
     }
    ]
   },

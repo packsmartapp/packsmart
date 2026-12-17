@@ -8,9 +8,13 @@ area facts from the area's station note (docs/research/shinjuku-sources.md). No 
 the tiers are by kind of hotel (hostel, capsule and business hotels; city hotels; luxury hotels), not by price.
 
 Each hotel card: kind, the hotel's own access words, check-in and check-out, luggage, whether the airport bus stops at
-the door, two or three facts, who it suits (our words), the hotel's site named in plain text (D59), and one button
-"See prices for your dates (partner link)" to that hotel's own Trip.com page by its hotel ID (our direct account,
-Allianceid 8011242, SID 303108282, trip_sub1 stays-<area>-<id>), rel="nofollow noopener sponsored". Each card carries
+the door, two or three facts, who it suits (our words), and one button "Hotel's own website" to the hotel's own site
+(D88, 17 Dec 2026, owner: no booking partner on this page; the listing opens a conversation with each hotel, and a
+reader sent to its own site is a direct booking it pays no commission on; an exception to D59 that w97 allows only for
+the exact addresses in tools/tokyo_stays.json). The link carries utm_source=packsmartapp.com, so the hotel sees our
+visits in its own analytics, and sends the referrer. A hotel that confirms its facts gets "confirmed" (the date) in the
+JSON and a "Facts confirmed by the hotel" line on its card; a hotel that asks to be removed is removed; a hotel that
+does not reply stays (the facts are from its own site). Each card carries
 data-ps-placement="stays-<area>-<id>", so GA4's affiliate_view and affiliate_interact count views and taps per hotel
 (the numbers a hotel will want to see before it pays to be featured). Area tabs and tier tabs are buttons; every card
 is in the HTML (search engines read the hidden tabs too). A tab is kept in the address (#shinjuku-luxury).
@@ -34,9 +38,8 @@ DATA = os.path.join(ROOT, "tools", "tokyo_stays.json")
 TITLE = "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury | PackSmart"
 DESC = ("Tokyo hotels area by area, starting with %s: budget, premium and luxury picks with the walk from the "
         "station, luggage help and the airport bus, from each hotel's own site.")  # %s: the live areas, filled below
-# each hotel's own Trip.com page (its hotel ID, from docs/research/tokyo-stays/); 17 Dec 2026 the keyword search
-# in city 228 did not land on the hotel (owner), so a hotel without an ID fails the build
-TRIP = "https://www.trip.com/hotels/detail/?hotelId=%s&amp;Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=%s"
+# the hotel's own website (D88); utm tags so the hotel sees PackSmart in its own analytics
+UTM = "utm_source=packsmartapp.com&amp;utm_medium=referral&amp;utm_campaign=where-to-stay-in-tokyo"
 TIERS = [("budget", "Budget", "Hostels, capsule hotels and simple business hotels"),
          ("premium", "Premium", "Full-service city hotels"),
          ("luxury", "Luxury", "Five-star hotels with the views and the service")]
@@ -67,11 +70,13 @@ for a in live:
         if n < 2:
             die("%s: only %d %s hotels" % (a["key"], n, t))
     for h in a["hotels"]:
-        for k in ("id", "name", "tier", "kind", "site", "walk", "checkin", "checkout", "luggage", "facts", "suits", "trip_id"):
+        for k in ("id", "name", "tier", "kind", "site", "walk", "checkin", "checkout", "luggage", "facts", "suits", "url"):
             if not h.get(k):
                 die("%s/%s: missing %s" % (a["key"], h.get("id"), k))
-        if not re.fullmatch(r"\d{4,10}", str(h["trip_id"])):
-            die("%s/%s: trip_id is not a Trip.com hotel number" % (a["key"], h["id"]))
+        if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}/[^\s\"'<>&]*", h["url"]):
+            die("%s/%s: url is not a plain https address" % (a["key"], h["id"]))
+        if h.get("confirmed") and not re.fullmatch(r"\d{1,2} [A-Z][a-z]+ 20\d\d", h["confirmed"]):
+            die("%s/%s: confirmed must be a date like 20 December 2026" % (a["key"], h["id"]))
         if re.search(r"[¥$€]|\byen\b|\bJPY\b", json.dumps(h, ensure_ascii=False), re.I):
             die("%s/%s: a price in the hotel's words" % (a["key"], h["id"]))
 
@@ -169,7 +174,7 @@ body{background:var(--ts-paper)}
 .ts-card ul{margin:0 0 8px;padding-left:1.05rem;font-size:.9rem;line-height:1.45}
 .ts-suits{font-size:.88rem;color:#555;margin:0 0 10px}
 .ts-suits b{color:var(--ts-navy)}
-.ts-site{font-size:.78rem;color:#8a889a;margin:0 0 10px}
+.ts-ok{display:flex;gap:6px;align-items:center;margin:-2px 0 8px;font-size:.84rem;font-weight:700;color:#0a8f78}
 .ts-btn{margin-top:auto;display:block;text-align:center;background:var(--ts-red);color:#fff;font-weight:700;text-decoration:none;
  border-radius:999px;padding:10px 14px;font-size:.95rem;line-height:1.2;white-space:nowrap}
 .ts-btn small{display:block;font-weight:500;font-size:.72rem;opacity:.85;margin-top:2px}
@@ -200,12 +205,14 @@ for a in live:
             pos += 1
             LD["itemListElement"].append({"@type": "ListItem", "position": pos,
                                           "item": {"@type": "Hotel", "name": h["name"],
-                                                   "address": h.get("address") or "Tokyo, Japan"}})
+                                                   "address": h.get("address") or "Tokyo, Japan", "url": h["url"]}})
 LDS = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(LD, ensure_ascii=False).replace("</", "<\\/")
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
 head = head.replace("</head>", FONT + CSS + LDS + "</head>", 1)
 
+TICK = ('<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0a8f78"/>'
+        '<path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 PIN = ('<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" '
        'fill="#E94560"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>')
 
@@ -244,28 +251,29 @@ def summary():
 
 def card(a, h):
     sub = "stays-%s-%s" % (a["key"], h["id"])
-    url = TRIP % (h["trip_id"], sub)
+    url = e(h["url"]) + ("&amp;" if "?" in h["url"] else "?") + UTM
+    ok = ('<p class="ts-ok">%s<span>Facts confirmed by the hotel, %s</span></p>' % (TICK, e(h["confirmed"]))) if h.get("confirmed") else ""
+    host = re.sub(r"^www\.", "", h["url"].split("/")[2])
     bus = h.get("limo")
     badges = []
     for b in h.get("badges", []):
         badges.append('<span class="ts-badge">%s</span>' % e(b))
     facts = "".join("<li>%s</li>" % e(f) for f in h["facts"])
     return ('<article class="ts-card" data-ps-placement="%s">'
-            '<span class="ts-kind">%s</span><h3>%s</h3>'
+            '<span class="ts-kind">%s</span><h3>%s</h3>%s'
             '<p class="ts-walk">%s<span>%s</span></p>'
             '%s%s'
             '<dl><dt>Check-in</dt><dd>%s</dd><dt>Check-out</dt><dd>%s</dd><dt>Luggage</dt><dd>%s</dd></dl>'
             '<ul>%s</ul>'
             '<p class="ts-suits"><b>Suits:</b> %s</p>'
-            '<p class="ts-site">The hotel&rsquo;s own site: %s</p>'
-            '<a class="ts-btn" href="%s" target="_blank" rel="nofollow noopener sponsored" '
+            '<a class="ts-btn" href="%s" target="_blank" rel="noopener" '
             'onclick="if(window.gtag)gtag(\'event\',\'stay_click\',{area:\'%s\',hotel:\'%s\',tier:\'%s\'})">'
-            'See prices for your dates<small>partner link</small></a></article>') % (
-        sub, e(h["kind"]), e(h["name"]), PIN, e(h["walk"]),
+            'Hotel&rsquo;s own website<small>%s</small></a></article>') % (
+        sub, e(h["kind"]), e(h["name"]), ok, PIN, e(h["walk"]),
         ('<p class="ts-bus">%s<span><b>Airport bus:</b> %s<small>From the hotel&rsquo;s own site</small></span></p>' % (BUS, e(bus))) if bus else "",
         '<div class="ts-badges">%s</div>' % "".join(badges) if badges else "",
-        e(h["checkin"]), e(h["checkout"]), e(h["luggage"]), facts, e(h["suits"]), e(h["site"]),
-        url, a["key"], h["id"], h["tier"])
+        e(h["checkin"]), e(h["checkout"]), e(h["luggage"]), facts, e(h["suits"]),
+        url, a["key"], h["id"], h["tier"], e(host))
 
 
 body = ['<main class="ts">',
@@ -273,8 +281,8 @@ body = ['<main class="ts">',
         '<h1>Where to stay in Tokyo</h1>',
         '<p>Pick the area first, then the hotel. For each one: how far it is from the station in the hotel&rsquo;s own words, '
         'whether it holds your bags, and whether the airport bus stops at the door.</p>',
-        '<p>Facts from each hotel&rsquo;s own website, checked %s. No prices: they change by the night, so the button shows '
-        'today&rsquo;s.</p></div>%s</div>%s</section>' % (e(data["checked"]), summary(), skyline()),
+        '<p>Facts from each hotel&rsquo;s own website, checked %s. No prices: they change by the night, so check them '
+        'on the hotel&rsquo;s own site.</p></div>%s</div>%s</section>' % (e(data["checked"]), summary(), skyline()),
         '<div class="ts-wrap">',
         '<div class="ts-areas" role="tablist" aria-label="Tokyo areas">']
 for a in areas:
@@ -318,9 +326,9 @@ for a in live:
         body.append('</div></div>')
     body.append('</section>')
 
-body.append('<p class="ts-note">Booking buttons are partner links: if you book through one we may earn a commission, at no '
-            'extra cost to you. No hotel paid to be on this page. Hotels change their rules: check check-in times and luggage '
-            'help with the hotel before you go.</p>')
+body.append('<p class="ts-note">Each button goes to the hotel&rsquo;s own website, so you book with the hotel itself. '
+            'We earn nothing from these links, and no hotel paid to be on this page. Hotels change their rules: check check-in '
+            'times and luggage help with the hotel before you go.</p>')
 body.append('<section class="ts-how"><h2>How we pick</h2><p>About ten minutes&rsquo; walk from the area&rsquo;s main station at most, '
             'a spread of kinds and sides of the station, and only facts the hotel states on its own website (or, for the airport bus, '
             'the bus company&rsquo;s own stop list), with the date we read them. Tiers go by kind of hotel, not by price.</p></section>')

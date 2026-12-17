@@ -41,7 +41,7 @@ Run order: after w93 and before w72 (w72 is last). Regenerating a page brings it
 w97 after any page generator:  python3 tools/w97_no_outbound_links.py   (--list prints every link it would remove)
 Idempotent: a second run changes nothing.
 """
-import ast, collections, glob, os, re, sys
+import ast, collections, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
@@ -66,6 +66,10 @@ OWN_PAGES = {"ko-fi.com", "www.ko-fi.com"}   # only ko-fi.com/packsmartapp, our 
 # our own social profiles, exactly these (D62, 2 Dec 2026, w128): host -> path
 OWN_PROFILES = {"www.instagram.com": "/packsmart_app/", "www.facebook.com": "/packsmartapp", "x.com": "/packsmartapp",
                 "www.youtube.com": "/@packsmartapp", "www.pinterest.com": "/packsmartapp/"}
+# the hotels' own websites on /where-to-stay-in-tokyo, exactly the addresses in tools/tokyo_stays.json (D88, 17 Dec 2026:
+# the listing sends readers to the hotel itself; only these exact addresses, any other link to these sites is unwrapped)
+_stays = json.load(open(os.path.join(ROOT, "tools", "tokyo_stays.json"), encoding="utf-8"))
+HOTEL_SITES = {h["url"] for a in _stays["areas"] for h in a.get("hotels", [])}
 SHARE = [("wa.me", ""), ("api.whatsapp.com", ""), ("twitter.com", "/intent/"), ("x.com", "/intent/"),
          ("www.facebook.com", "/sharer"), ("facebook.com", "/sharer"), ("www.linkedin.com", "/sharing/"),
          ("linkedin.com", "/sharing/"), ("pinterest.com", "/pin/create"), ("www.pinterest.com", "/pin/create")]
@@ -80,6 +84,8 @@ def kind(url):
     bare = host[4:] if host.startswith("www.") else host
     if host in OWN:
         return "own"
+    if url.replace("\\/", "/").split("?")[0] in HOTEL_SITES:
+        return "hotel"   # a listed hotel's own site, on the stays page (D88)
     if (host in PARTNER_DOMAINS or bare in PARTNER_DOMAINS or host.endswith((".tpx.li", ".tpo.lu"))
             or host == "tp.media" or host.endswith("safetywing.com")):
         return "partner"
@@ -278,7 +284,7 @@ def main():
     print("w97 done. %d link(s) removed on %d page(s) (%s); %d file(s) changed." % (
         sum(removed.values()), len(removed_by_file), ", ".join("%s %d" % kv for kv in sorted(removed.items())) or "none", len(changed)))
     print("w97 check: no outbound links except own %d, partner %d, share %d, licence credit %d." % (
-        kept["own"], kept["partner"], kept["share"], kept["licence"]))
+        kept["own"], kept["partner"], kept["share"], kept["licence"]) + (" Hotels' own sites (D88) %d." % kept["hotel"]))
 
 
 if __name__ == "__main__":
