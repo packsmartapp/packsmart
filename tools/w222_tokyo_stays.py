@@ -32,8 +32,8 @@ OUT = os.path.join(PUB, "where-to-stay-in-tokyo.html")
 URL = "https://www.packsmartapp.com/where-to-stay-in-tokyo"
 DATA = os.path.join(ROOT, "tools", "tokyo_stays.json")
 TITLE = "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury | PackSmart"
-DESC = ("Tokyo hotels area by area, starting with Shinjuku: budget, premium and luxury picks with the walk from the "
-        "station, luggage help and the airport bus, from each hotel's own site.")
+DESC = ("Tokyo hotels area by area, starting with %s: budget, premium and luxury picks with the walk from the "
+        "station, luggage help and the airport bus, from each hotel's own site.")  # %s: the live areas, filled below
 # each hotel's own Trip.com page (its hotel ID, from docs/research/tokyo-stays/); 17 Dec 2026 the keyword search
 # in city 228 did not land on the hotel (owner), so a hotel without an ID fails the build
 TRIP = "https://www.trip.com/hotels/detail/?hotelId=%s&amp;Allianceid=8011242&amp;SID=303108282&amp;trip_sub1=%s"
@@ -56,6 +56,11 @@ areas = data["areas"]
 live = [a for a in areas if a.get("live")]
 if not live:
     die("no live area in tools/tokyo_stays.json")
+# 17 Dec 2026 (Shibuya added): the description, summary box and skyline count every live area
+def names(xs):
+    xs = [x["name"] for x in xs]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+DESC = DESC % names(live)
 for a in live:
     for t, _, _ in TIERS:
         n = sum(1 for h in a["hotels"] if h["tier"] == t)
@@ -230,12 +235,11 @@ def skyline():
 
 
 def summary():
-    a = live[0]
-    n = len(a["hotels"])
-    bus = sum(1 for h in a["hotels"] if h.get("limo"))
-    rows = "".join("<li><i>%d</i> %s</li>" % (sum(1 for h in a["hotels"] if h["tier"] == t), label) for t, label, _ in TIERS)
+    hs = [h for a in live for h in a["hotels"]]
+    bus = sum(1 for h in hs if h.get("limo"))
+    rows = "".join("<li><i>%d</i> %s</li>" % (sum(1 for h in hs if h["tier"] == t), label) for t, label, _ in TIERS)
     return ('<aside class="ts-sum" aria-label="On this page"><b>%d</b><span>hotels in %s so far</span><ul>%s'
-            '<li><i>%d</i> say the airport bus stops at or near the door</li></ul></aside>' % (n, e(a["name"]), rows, bus))
+            '<li><i>%d</i> say the airport bus stops at or near the door</li></ul></aside>' % (len(hs), e(names(live)), rows, bus))
 
 
 def card(a, h):
@@ -288,9 +292,14 @@ for a in live:
     for p in a["intro"]:
         body.append("<p>%s</p>" % e(p))
     if a.get("pocket"):
-        body.append('<div class="ts-pg"><img src="/images/%s-icon-192.png" alt="" width="40" height="40" loading="lazy">'
+        # the guide's own icon from its manifest (names differ: shinjuku-icon-192, shibuya-icon-v2-192)
+        man = json.load(open(os.path.join(PUB, "%s-pocket.webmanifest" % a["pocket"]), encoding="utf-8"))
+        icon = next((i["src"] for i in man["icons"] if i.get("sizes") == "192x192"), None) or die("no 192 icon for %s" % a["pocket"])
+        if not os.path.isfile(os.path.join(PUB, icon.lstrip("/").split("?")[0])):
+            die("icon %s missing" % icon)
+        body.append('<div class="ts-pg"><img src="%s" alt="" width="40" height="40" loading="lazy">'
                     '<span>Staying here? Keep the <a href="/%s-pocket?src=stays">%s Pocket Guide</a> on your phone: exits, '
-                    'lockers, cash and the last trains. No app, works offline.</span></div>' % (a["pocket"], a["pocket"], e(a["pocket_name"])))
+                    'lockers, cash and the last trains. No app, works offline.</span></div>' % (e(icon), a["pocket"], e(a["pocket_name"])))
     body.append('</div><aside class="ts-facts"><h3>Good to know in %s</h3><ul>' % e(a["name"]))
     for f in a["facts"]:
         body.append("<li>%s</li>" % e(f))

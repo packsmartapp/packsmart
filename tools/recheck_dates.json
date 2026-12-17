@@ -381,6 +381,30 @@
       "what": "Shinjuku hotels: check-in, luggage and airport bus facts (read 17 Dec 2026), and whether the bus company's stop list confirms the hotels' bus lines",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shinjuku-stays-sources.md",
       "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Shinjuku route pages; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2026-12-31",
+      "what": "Tokyu Stay Shibuya Shin-Minamiguchi: whether its snack stand (planned from late December 2026) has opened",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shibuya-stays-sources.md",
+      "how": "Re-read the hotel's Japanese page; drop the 'snack stand opens from late December 2026' fact or reword it, re-run w222."
+    },
+    {
+      "due": "2027-01-10",
+      "what": "Shibuya Granbell Hotel's power cut (6 Jan 2027) and Cerulean Tower's pool closure (4 to 9 Jan 2027) are over: remove both lines from the cards",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shibuya-stays-sources.md",
+      "how": "Edit the two hotels' facts in tools/tokyo_stays.json (a new fact from their own sites if one fits), re-run w222."
+    },
+    {
+      "due": "2027-03-16",
+      "what": "JR-East Hotel Mets Shibuya: the building work next door was planned to end 15 Mar 2027",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shibuya-stays-sources.md",
+      "how": "Re-read the hotel's notice; remove or update the building work fact, re-run w222."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Shibuya hotels: check-in, luggage and airport bus facts (read 17 Dec 2026), and whether the bus company's stop list confirms the hotels' bus lines",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shibuya-stays-sources.md",
+      "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Shibuya route pages; update the note and the JSON, re-run w222."
     }
   ]
 }

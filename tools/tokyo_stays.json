@@ -307,7 +307,280 @@
   },
   {
    "key": "shibuya",
-   "name": "Shibuya"
+   "name": "Shibuya",
+   "jp": "渋谷",
+   "live": true,
+   "pocket": "shibuya",
+   "pocket_name": "Shibuya Station",
+   "intro": [
+    "Shibuya suits a first trip if you want the city's lights on your doorstep. It is 7 minutes from Shinjuku on the Yamanote Line, the Narita Express stops here, and the airport buses stop right outside the West Exit.",
+    "Pick your side of the station. Dogenzaka, west of the Scramble Crossing, is the busiest and liveliest at night. The south side by Shibuya Stream and Sakuragaoka is newer and calmer. North, by Miyashita Park and Cat Street, you can walk to Harajuku in about 20 minutes."
+   ],
+   "facts": [
+    "The Narita Express leaves from tracks 3 and 4: follow the signs. The last one to Narita on weekdays is at 19:45, about 80 minutes to Terminal 1.",
+    "Airport buses to Narita and Haneda stop right in front of the JR West Exit, by the Shibuya Fukuras building.",
+    "shibuya-san, on the ground floor of Shibuya Fukuras, holds bags (10:00 to 19:30), changes money and has tourist information in English.",
+    "SHIBUYA SKY's entrance is on the 14th floor of Shibuya Scramble Square, not the Sky Lobby in Shibuya Hikarie. Leave suitcases in a locker before you go up."
+   ],
+   "facts_source": "From JR East's Shibuya timetable (December 2026), the Shibuya City Tourism Association, shibuya-san's and SHIBUYA SKY's own sites, read 4 December 2026.",
+   "hotels": [
+    {
+     "id": "tokyurei",
+     "tier": "budget",
+     "name": "Shibuya Tokyu REI Hotel",
+     "kind": "Business hotel",
+     "site": "tokyuhotels.co.jp",
+     "address": "1-24-10 Shibuya, Shibuya-ku, Tokyo",
+     "walk": "2 minutes from the Miyamasuzaka Exit (JR and Ginza Line), right outside Exit B2. Next to Bic Camera, east side.",
+     "checkin": "15:00",
+     "checkout": "10:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "badges": [
+      "Self check-in",
+      "Non-smoking"
+     ],
+     "facts": [
+      "Self check-in machines in Japanese, English, Chinese and Korean.",
+      "Coin laundry and a 24-hour microwave on the 5th floor.",
+      "Check-out is at 10:00, earlier than most."
+     ],
+     "suits": "Solo travellers and couples who want a plain room 2 minutes from the station, on the quieter Miyamasuzaka side.",
+     "trip_id": "759797"
+    },
+    {
+     "id": "mets",
+     "tier": "budget",
+     "name": "JR-East Hotel Mets Shibuya",
+     "kind": "Business hotel",
+     "site": "hotelmets.jp",
+     "address": "3-29-17 Shibuya, Shibuya-ku, Tokyo",
+     "walk": "4 minutes from the JR New South Gate, 5 minutes from Exit C2. South side.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "On the day you arrive, and after check-out until midnight that day.",
+     "badges": [
+      "Currency exchange",
+      "Coin laundry"
+     ],
+     "facts": [
+      "A currency exchange machine and a guest lounge with coffee.",
+      "Coin laundry takes cash only (change at the front desk).",
+      "Building work next door, with noise and vibration, from 1 June 2026 to 15 March 2027 (planned)."
+     ],
+     "suits": "Travellers coming on the Narita Express who want a simple room by the New South Exit, and families with a small child.",
+     "trip_id": "5622997"
+    },
+    {
+     "id": "stayshinminami",
+     "tier": "budget",
+     "name": "Tokyu Stay Shibuya Shin-Minamiguchi",
+     "kind": "Apartment-style hotel",
+     "site": "tokyustay.co.jp",
+     "address": "3-26-21 Shibuya, Shibuya-ku, Tokyo",
+     "walk": "6 minutes from the JR New South Exit, 7 from the East Exit. South side.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Before check-in, and after check-out the same day.",
+     "badges": [
+      "Washer-dryer in the room",
+      "24-hour front desk"
+     ],
+     "facts": [
+      "A washer-dryer in every room, a kitchenette in some.",
+      "A family room for three with a bunk bed.",
+      "No breakfast buffet: a snack stand opens on the front desk floor from late December 2026."
+     ],
+     "suits": "Longer stays and families who want to wash clothes in the room.",
+     "trip_id": "1395193"
+    },
+    {
+     "id": "tokyustay",
+     "tier": "budget",
+     "name": "Tokyu Stay Shibuya",
+     "kind": "Apartment-style hotel",
+     "site": "tokyustay.co.jp",
+     "address": "8-14 Shinsencho, Shibuya-ku, Tokyo",
+     "walk": "8 minutes from Exit A0, 10 minutes from the JR West Exit, 3 minutes from Shinsen Station. West side.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Before check-in, and after check-out the same day.",
+     "badges": [
+      "Washer-dryer in the room",
+      "24-hour front desk"
+     ],
+     "facts": [
+      "Washer-dryer and a microwave in the rooms, a kitchenette in some.",
+      "On the quieter Shinsen side, past Dogenzaka."
+     ],
+     "suits": "Longer stays on a budget, a little away from the crowds.",
+     "trip_id": "687269"
+    },
+    {
+     "id": "millennials",
+     "tier": "budget",
+     "name": "The Millennials Shibuya",
+     "kind": "Capsule hotel",
+     "site": "livelyhotels.com",
+     "address": "1-20-13 Jinnan, Shibuya-ku, Tokyo",
+     "walk": "6 minutes from the JR station. Jinnan, north side.",
+     "checkin": "15:00 to 1:00",
+     "checkout": "10:00",
+     "luggage": "From 7:00 on the day you arrive until 23:00 on the day you leave.",
+     "badges": [
+      "18 and over",
+      "Female rooms"
+     ],
+     "facts": [
+      "Pods you control from an iPod handed over at check-in.",
+      "Free coffee and tea in the 4th-floor lounge, day and night.",
+      "No guests under 18. The front desk closes from 23:00 to 7:00, but staff are on duty all night."
+     ],
+     "suits": "Solo travellers and friends over 18 who want a modern pod rather than a dorm.",
+     "trip_id": "15221939"
+    },
+    {
+     "id": "excel",
+     "tier": "premium",
+     "name": "Shibuya Excel Hotel Tokyu",
+     "kind": "City hotel",
+     "site": "tokyuhotels.co.jp",
+     "address": "1-12-2 Dogenzaka, Shibuya-ku, Tokyo (in Shibuya Mark City East)",
+     "walk": "Connected to the station: 3 minutes from the JR Central Gate, 1 minute from Exit A5. West side.",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "to the hotel from Narita and Haneda; book the bus to Narita online in advance",
+     "badges": [
+      "Connected to the station",
+      "Scramble views"
+     ],
+     "facts": [
+      "Views over the Scramble Crossing from rooms and restaurants.",
+      "A new 25th-floor floor, SHIBUYA PANORAMA, opened on 30 November 2026.",
+      "A guests-only fitness room, 6:00 to 22:00."
+     ],
+     "suits": "First-timers and anyone with big bags: it is connected to the station and the airport bus comes to the door.",
+     "trip_id": "994472"
+    },
+    {
+     "id": "stream",
+     "tier": "premium",
+     "name": "SHIBUYA STREAM HOTEL",
+     "kind": "Design hotel",
+     "site": "tokyuhotels.co.jp",
+     "address": "3-21-3 Shibuya, Shibuya-ku, Tokyo",
+     "walk": "Connected to the JR New South Exit and Exit C2, about 1 to 2 minutes. Lobby on the 4th floor. South side.",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "to Cerulean Tower, with a free taxi from there to the hotel (ask at the 1st-floor porter desk)",
+     "badges": [
+      "Connected to the station",
+      "Non-smoking"
+     ],
+     "facts": [
+      "Shared rooms on each floor where guests borrow clothes-care goods, sports gear and cooking tools.",
+      "A bar and restaurant on the lobby floor.",
+      "Formerly Shibuya Stream Excel Hotel Tokyu."
+     ],
+     "suits": "Couples and friends who want a design hotel on the calmer south side, by the Shibuya River walk.",
+     "trip_id": "22564082"
+    },
+    {
+     "id": "granbell",
+     "tier": "premium",
+     "name": "Shibuya Granbell Hotel",
+     "kind": "Design hotel",
+     "site": "granbellhotel.jp",
+     "address": "15-17 Sakuragaokacho, Shibuya-ku, Tokyo",
+     "walk": "About 3 minutes from the JR New South Gate. Sakuragaoka, south side.",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "For staying guests, on arrival and departure.",
+     "limo": "to Cerulean Tower Tokyu Hotel, about 4 minutes' walk away",
+     "badges": [
+      "24-hour front desk",
+      "Currency exchange"
+     ],
+     "facts": [
+      "Each room has its own artwork and design.",
+      "A 24-hour currency exchange machine on the 1st floor. No English TV channels.",
+      "On 6 January 2027 power and water are off from 11:30 to 16:00, so check-in that day is from 16:00."
+     ],
+     "suits": "Couples and solo travellers who want a design room at a mid-range level.",
+     "trip_id": "686255"
+    },
+    {
+     "id": "sequence",
+     "tier": "premium",
+     "name": "sequence MIYASHITA PARK",
+     "kind": "Design hotel",
+     "site": "sequencehotels.com",
+     "address": "6-20-10 Jingumae, Shibuya-ku, Tokyo (MIYASHITA PARK North)",
+     "walk": "3 minutes from Exit B1, 7 minutes from the JR Hachiko Exit. North side, on top of Miyashita Park.",
+     "checkin": "17:00",
+     "checkout": "14:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "badges": [
+      "Late check-out",
+      "Bunk rooms for up to 6"
+     ],
+     "facts": [
+      "Check-in at 17:00 and check-out at 14:00.",
+      "Cards or QR payments only (Alipay, WeChat, LINE Pay, PayPay): no cash.",
+      "The Miyashita Park entrance closes from 23:00 to 8:00; use the hotel lifts at the Jingu 6 crossing then."
+     ],
+     "suits": "Friends and families (bunk rooms for up to six) and late risers, between Shibuya and Harajuku.",
+     "trip_id": "52170500"
+    },
+    {
+     "id": "cerulean",
+     "tier": "luxury",
+     "name": "Cerulean Tower Tokyu Hotel",
+     "kind": "Luxury hotel",
+     "site": "tokyuhotels.co.jp",
+     "address": "26-1 Sakuragaokacho, Shibuya-ku, Tokyo",
+     "walk": "About 5 minutes from the JR West Exit, on Route 246. Sakuragaoka, south side.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Held for staying guests, with a resting room before check-in and after check-out (7:00 to 22:00).",
+     "limo": "to the hotel from Narita and Haneda; book the bus to Narita online in advance",
+     "badges": [
+      "Indoor pool",
+      "Mt Fuji on clear days"
+     ],
+     "facts": [
+      "All rooms are on floors 19 to 37; on clear days Mt Fuji shows from west-facing windows.",
+      "An indoor pool for guests 18 and over, closed 4 to 9 January 2027.",
+      "A Noh theatre and a jazz club in the building."
+     ],
+     "suits": "Special occasions and early flights: a full-service tower hotel with the airport bus at the door.",
+     "trip_id": "994633"
+    },
+    {
+     "id": "trunk",
+     "tier": "luxury",
+     "name": "TRUNK(HOTEL) CAT STREET",
+     "kind": "Boutique hotel",
+     "site": "catstreet.trunk-hotel.com",
+     "address": "5-31 Jingumae, Shibuya-ku, Tokyo",
+     "walk": "5 minutes from Exit B1, 7 minutes from Meiji-jingumae (Harajuku). Cat Street, north side.",
+     "checkin": "15:00 to 0:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "badges": [
+      "24-hour front desk",
+      "Small hotel"
+     ],
+     "facts": [
+      "Every room is one of a kind, with its own interior and artwork.",
+      "A minibar of Shibuya-made snacks and drinks.",
+      "A restaurant, lounge and shop on the ground floor."
+     ],
+     "suits": "Couples and design lovers who want a small hotel between Shibuya and Harajuku rather than a tower.",
+     "trip_id": "8338454"
+    }
+   ]
   },
   {
    "key": "tokyostation",
