@@ -28,6 +28,7 @@ import tours_card  # noqa: E402
 import tile_icons  # noqa: E402
 import korea_page as kp  # noqa: E402
 import korea_hero  # noqa: E402
+import korea_visa_block  # noqa: E402
 
 TITLE = "South Korea Travel Hub: K-ETA, Airports, Transport | PackSmart"
 DESC = ("South Korea from official sources: visa-free entry and the K-ETA, Incheon to Seoul by AREX and bus, "
@@ -66,10 +67,11 @@ for name in re.findall(r"\{\{ICON:(\w+)\}\}", body):
     if name not in tile_icons.DRAW:
         kp.die(W, "tile_icons has no drawing called " + name)
     body = body.replace("{{ICON:%s}}" % name, tile_icons.DRAW[name])
-for ph in ("<!--HERO-->", "<!--TOURS-->"):
+for ph in ("<!--HERO-->", "<!--TOURS-->", "<!--VISA-->"):
     if body.count(ph) != 1:
         kp.die(W, "tools/korea_hub_body.html: the %s placeholder was not found once" % ph)
 body = kp.backdrop_html() + body
+body = body.replace("<!--VISA-->", korea_visa_block.block(tile_icons.DRAW), 1)  # (B344) the visa check
 body = body.replace("{{FACE}}", korea_hero.packy_face(), 1)
 i_ask = body.find('<section class="kr-ask"'); j_ask = body.find("</section>", i_ask) + len("</section>")
 if i_ask < 0 or j_ask < i_ask:

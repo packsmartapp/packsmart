@@ -56,6 +56,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_th_budget.js`
 - `api/_thailand_kb.js`
 - `api/_visa.js`
+- `api/_visa_kr.js`
 - `api/_visa_th.js`
 - `api/_winter.js`
 - `api/ask.js`
@@ -305,6 +306,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `indexnow.py` | Tell Bing (and the other IndexNow search engines) which pages changed, 13 Dec 2026 (B271). |
 | `korea_hero.py` | korea_hero: the "Welcome to South Korea" hero of /south-korea (w218), 17 Dec 2026. |
 | `korea_page.py` | korea_page: the shared frame of the South Korea hub (/south-korea from w218), 17 Dec 2026; a copy of thailand_page. |
+| `korea_visa_block.py` | The South Korea visa check block for /south-korea (17 Dec 2026, B344), used by w218. Data from api/_visa_kr.js (rules |
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
@@ -347,6 +349,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `tp_subid_links.json` | data file read by the scripts above |
 | `trip_eval.mjs` | data file read by the scripts above |
 | `visa_eval.mjs` | data file read by the scripts above |
+| `visa_kr_eval.mjs` | data file read by the scripts above |
 | `visa_th_eval.mjs` | data file read by the scripts above |
 | `w175_photos.json` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
