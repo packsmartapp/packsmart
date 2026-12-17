@@ -293,6 +293,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w216_thailand_safetywing.py` | w216: the SafetyWing travel medical insurance box, with the PACKSMART26 reward code, on the three Thailand pages |
 | `w217_korea_ask_kb.py` | w217: the knowledge for Packy in South Korea (/api/ask with country "korea"), built from the official-source research |
 | `w218_korea_hub.py` | w218: build public/south-korea.html, the South Korea travel hub (17 Dec 2026, B341). |
+| `w219_korea_hub_links.py` | w219: links into the /south-korea hub (17 Dec 2026, B342, owner: "Add Korea hub links"), like w213 for Thailand. |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_th.py` | budget_banner_th: the "What will your Thailand trip cost?" banner for /thailand (w205), linking the trip cost |

@@ -119,7 +119,7 @@ def build():
             "k": c["key"], "iso": str(c["iso"]).zfill(3), "name": g["name"], "region": REGION_OF[g["region"]],
             "places": text(g["places"]), "scene": write_scene(g["scene"]), "c": "#" + g["c2"],
             "facts": [[text(x[1]), text(x[2]), c["guide"] and "/blog/%s#%s" % (c["guide"], x[3])] for x in q],
-            "pages": c["pages"], "dot": world["dots"][c["key"]], "hub": c.get("hub"),
+            "pages": c["pages"], "dot": world["dots"][c["key"]], "hub": c.get("hub"), "lab": c.get("lab"),
         })
     jp_places = []
     pocket = 0
@@ -158,10 +158,12 @@ def build():
     # (16 Dec 2026, B326, owner: "how does a user come to Thailand hub from here"); a tap on it opens the country card
     def hublab(c):
         wd = 18 + 7 * len(c["name"])   # the country's name, not "hub" (owner, 17 Dec 2026)
+        # "lab": "up" (South Korea, B342) draws the label above-left: below-left would sit on China and its dot
+        line, ry = ("M-2 -4L-24 -40", -62) if c.get("lab") == "up" else ("M-2 4L-24 48", 46)
         return ('<g class="hm-hl" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><g class="hm-jlab hm-hlab">'
-                '<path class="hm-hline" d="M-2 4L-24 48"/><rect x="%d" y="46" width="%d" height="22" rx="11"/>'
-                '<text x="%d" y="61">%s</text></g></g></g>'
-                % (c["k"], c["dot"][0], c["dot"][1], -14 - wd, wd, -14 - wd + 9, html.escape(c["name"])))
+                '<path class="hm-hline" d="%s"/><rect x="%d" y="%d" width="%d" height="22" rx="11"/>'
+                '<text x="%d" y="%d">%s</text></g></g></g>'
+                % (c["k"], c["dot"][0], c["dot"][1], line, -14 - wd, ry, wd, -14 - wd + 9, ry + 15, html.escape(c["name"])))
     hublabs = "".join(hublab(c) for c in countries if c.get("hub"))
     dots = "".join(
         '<g class="hm-dot%s" data-k="%s" transform="translate(%s %s)"><g class="hm-ds"><circle class="hm-hit" r="14"/>'

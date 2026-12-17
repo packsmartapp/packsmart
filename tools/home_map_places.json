@@ -20,7 +20,7 @@
     {"key": "lk", "iso": 144, "lat": 6.93, "lon": 79.86, "guide": "sri-lanka-travel-packing-guide", "pages": [["/blog/sri-lanka-travel-packing-guide", "Travel & packing guide"]]},
     {"key": "az", "iso": 31, "lat": 40.41, "lon": 49.87, "guide": "baku-travel-packing-guide", "pages": [["/blog/baku-travel-packing-guide", "Baku travel & packing guide"]]},
     {"key": "np", "iso": 524, "lat": 27.72, "lon": 85.32, "guide": "nepal-travel-packing-guide", "pages": [["/blog/nepal-travel-packing-guide", "Travel & packing guide"]]},
-    {"key": "kr", "iso": 410, "lat": 37.57, "lon": 126.98, "guide": "south-korea-travel-packing-guide", "pages": [["/blog/south-korea-travel-packing-guide", "Travel & packing guide"]]},
+    {"key": "kr", "iso": 410, "lat": 37.57, "lon": 126.98, "guide": "south-korea-travel-packing-guide", "lab": "up", "hub": ["/south-korea", "All about South Korea", "K-ETA, Incheon to Seoul and Ask Packy"], "pages": [["/blog/south-korea-travel-packing-guide", "Travel & packing guide"]]},
     {"key": "cn", "iso": 156, "lat": 39.90, "lon": 116.40, "guide": "china-travel-packing-guide", "pages": [["/blog/china-travel-packing-guide", "Travel & packing guide"]]},
     {"key": "au", "iso": 36, "lat": -33.87, "lon": 151.21, "guide": "australia-travel-packing-guide", "pages": [["/blog/australia-travel-packing-guide", "Travel & packing guide"]]},
     {"key": "nz", "iso": 554, "lat": -41.29, "lon": 174.78, "guide": "new-zealand-travel-packing-guide", "pages": [["/blog/new-zealand-travel-packing-guide", "Travel & packing guide"]]},
