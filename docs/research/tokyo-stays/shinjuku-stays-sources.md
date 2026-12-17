@@ -303,3 +303,22 @@ Read 17 Dec 2026. Each ID was confirmed by opening `https://www.trip.com/hotels/
 | BELLUSTAR TOKYO, A Pan Pacific Hotel | Luxury | 100003580 | `https://us.trip.com/hotels/tokyo-hotel-detail-100003580/bellustar-tokyo/` | yes: "1 Chome-29-1 Kabukicho", title names Bellustar |
 
 For the page's buttons, the `?hotelId=<ID>` form loaded for every hotel; the slug form is what search engines show. Which form keeps `trip_sub1` and the affiliate parameters through Trip.com's redirects is not checked here (that is the link builder's job).
+
+## Guest ratings (read 17 Dec 2026)
+
+Trip.com's public guest score for each pick, out of 10, with its review count, read from the hotel's Trip.com page (`https://www.trip.com/hotels/detail/?hotelId=<ID>`, the page's own `ratingValue` and `reviewCount`) on 17 Dec 2026. Used to pick, not shown on the page (D88, D89). The bar to stay listed: 8.0 or more from at least 100 reviews; a hotel below it is flagged for the owner, not dropped automatically. A second source (Google Maps, from the owner's screenshots) is not read yet.
+
+| Hotel | Tier | Trip.com ID | Score /10 | Reviews | Meets the bar |
+|---|---|---|---|---|---|
+| Shinjuku Washington Hotel | Budget | 994914 | 8.6 | 6636 | yes |
+| BOOK AND BED TOKYO SHINJUKU | Budget | 16019585 | 7.9 | 222 | **no** (score below 8.0) |
+| Tokyu Stay Shinjuku | Budget | 2509720 | 9.2 | 503 | yes |
+| Hotel Villa Fontaine Tokyo-Shinjuku | Budget | 749516 | 8.9 | 265 | yes |
+| JR Kyushu Hotel Blossom Shinjuku | Premium | 1857678 | 9.1 | 1082 | yes |
+| Hotel Sunroute Plaza Shinjuku | Premium | 688313 | 9.2 | 2087 | yes |
+| Hotel Gracery Shinjuku | Premium | 1841600 | 8.9 | 3098 | yes |
+| HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel | Premium | 104599557 | 9.3 | 1601 | yes |
+| Shinjuku Prince Hotel | Premium | 994923 | 9.1 | 1971 | yes |
+| Keio Plaza Hotel Tokyo | Luxury | 994639 | 9.1 | 3595 | yes |
+| Hyatt Regency Tokyo | Luxury | 994617 | 9.1 | 799 | yes |
+| BELLUSTAR TOKYO, A Pan Pacific Hotel | Luxury | 100003580 | 9.5 | 269 | yes |

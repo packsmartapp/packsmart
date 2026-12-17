@@ -263,3 +263,21 @@ Read 17 Dec 2026. Each ID was confirmed by opening `https://www.trip.com/hotels/
 | TRUNK(HOTEL) CAT STREET | Luxury | 8338454 | `https://uk.trip.com/hotels/tokyo-hotel-detail-8338454/hotel` | yes: title "Trunk(Hotel)Cat Street in Tokyo - ..."; "5-chōme-31-31 Jingūmae, Shibuya Ward, Tokyo, 150-0001". Not TRUNK(HOTEL) YOYOGI PARK (109482529). |
 
 For the page's buttons, the `?hotelId=<ID>` form loaded for every hotel; the slug form is what search engines show. Which form keeps `trip_sub1` and the affiliate parameters through Trip.com's redirects is not checked here (that is the link builder's job).
+
+## Guest ratings (read 17 Dec 2026)
+
+Trip.com's public guest score for each pick, out of 10, with its review count, read from the hotel's Trip.com page (`https://www.trip.com/hotels/detail/?hotelId=<ID>`, the page's own `ratingValue` and `reviewCount`) on 17 Dec 2026. Used to pick, not shown on the page (D88, D89). The bar to stay listed: 8.0 or more from at least 100 reviews; a hotel below it is flagged for the owner, not dropped automatically. A second source (Google Maps, from the owner's screenshots) is not read yet.
+
+| Hotel | Tier | Trip.com ID | Score /10 | Reviews | Meets the bar |
+|---|---|---|---|---|---|
+| Shibuya Tokyu REI Hotel | Budget | 759797 | 9 | 435 | yes |
+| JR-East Hotel Mets Shibuya | Budget | 5622997 | 9.1 | 280 | yes |
+| Tokyu Stay Shibuya Shin-Minamiguchi | Budget | 1395193 | 9 | 291 | yes |
+| Tokyu Stay Shibuya | Budget | 687269 | 9.1 | 148 | yes |
+| The Millennials Shibuya | Budget | 15221939 | 9.2 | 122 | yes |
+| Shibuya Excel Hotel Tokyu | Premium | 994472 | 9.2 | 706 | yes |
+| SHIBUYA STREAM HOTEL | Premium | 22564082 | 9.4 | 491 | yes |
+| Shibuya Granbell Hotel | Premium | 686255 | 8.6 | 256 | yes |
+| sequence MIYASHITA PARK | Premium | 52170500 | 8.5 | 332 | yes |
+| Cerulean Tower Tokyu Hotel | Luxury | 994633 | 9.4 | 433 | yes |
+| TRUNK(HOTEL) CAT STREET | Luxury | 8338454 | 8.9 | 46 | **no** (fewer than 100 reviews) |

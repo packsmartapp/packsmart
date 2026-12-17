@@ -405,6 +405,12 @@
       "what": "Shibuya hotels: check-in, luggage and airport bus facts (read 17 Dec 2026), and whether the bus company's stop list confirms the hotels' bus lines",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shibuya-stays-sources.md",
       "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Shibuya route pages; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Tokyo stays: the three-monthly review (guest scores and review counts for every listed hotel, drop any below the bar, look for well-rated newcomers), then move 'reviewed' and 'next_review'",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/*-stays-sources.md (Guest ratings)",
+      "how": "Re-read each hotel's Trip.com page (ratingValue, reviewCount) into the notes; owner decides drops and additions; set reviewed to the day and next_review three months on, re-run w222."
     }
   ]
 }

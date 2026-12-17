@@ -64,6 +64,9 @@ def names(xs):
     xs = [x["name"] for x in xs]
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 DESC = DESC % names(live)
+for k in ("reviewed", "next_review"):
+    if not data.get(k):
+        die("tools/tokyo_stays.json: missing %s" % k)
 for a in live:
     for t, _, _ in TIERS:
         n = sum(1 for h in a["hotels"] if h["tier"] == t)
@@ -182,6 +185,10 @@ body{background:var(--ts-paper)}
 .ts-note{font-size:.84rem;color:#666;line-height:1.55;margin:18px 0 0}
 .ts-how{background:#fff;border:1px solid var(--ts-line);border-radius:14px;padding:16px 18px;margin:26px 0 0;line-height:1.6}
 .ts-how h2{font-size:1.15rem;margin:0 0 .4rem;color:var(--ts-navy)}
+.ts-how ol{margin:.4rem 0 .8rem;padding-left:1.3rem}.ts-how li{margin:0 0 .45rem}.ts-how li b{color:var(--ts-navy)}
+.ts-howlead{margin:0 0 .2rem}
+.ts-review{display:flex;flex-wrap:wrap;gap:8px 18px;background:#eef6f4;border-radius:10px;padding:10px 14px;margin:0 0 .8rem;font-size:.92rem;color:#24414a}
+.ts-hero .ts-rv{font-size:.9rem;opacity:.9}.ts-hero .ts-rv a{color:#fff;text-decoration:underline}
 .ts-soon{background:#fff;border:1px dashed var(--ts-line);border-radius:14px;padding:22px;text-align:center;color:#666}
 @media(max-width:760px){
  .ts-intro{grid-template-columns:minmax(0,1fr)}
@@ -282,7 +289,8 @@ body = ['<main class="ts">',
         '<p>Pick the area first, then the hotel. For each one: how far it is from the station in the hotel&rsquo;s own words, '
         'whether it holds your bags, and whether the airport bus stops at the door.</p>',
         '<p>Facts from each hotel&rsquo;s own website, checked %s. No prices: they change by the night, so check them '
-        'on the hotel&rsquo;s own site.</p></div>%s</div>%s</section>' % (e(data["checked"]), summary(), skyline()),
+        'on the hotel&rsquo;s own site.</p><p class="ts-rv">Reviewed every three months, last on %s. '
+        '<a href="#how-we-pick">How we pick</a></p></div>%s</div>%s</section>' % (e(data["checked"]), e(data["reviewed"]), summary(), skyline()),
         '<div class="ts-wrap">',
         '<div class="ts-areas" role="tablist" aria-label="Tokyo areas">']
 for a in areas:
@@ -329,9 +337,23 @@ for a in live:
 body.append('<p class="ts-note">Each button goes to the hotel&rsquo;s own website, so you book with the hotel itself. '
             'We earn nothing from these links, and no hotel paid to be on this page. Hotels change their rules: check check-in '
             'times and luggage help with the hotel before you go.</p>')
-body.append('<section class="ts-how"><h2>How we pick</h2><p>About ten minutes&rsquo; walk from the area&rsquo;s main station at most, '
-            'a spread of kinds and sides of the station, and only facts the hotel states on its own website (or, for the airport bus, '
-            'the bus company&rsquo;s own stop list), with the date we read them. Tiers go by kind of hotel, not by price.</p></section>')
+# "How we pick" (17 Dec 2026, B352, owner: "an incredibly important section"): what we actually do, nothing more.
+# Guest ratings are read from one major booking site (docs/research/tokyo-stays/<area>-stays-sources.md, "Guest
+# ratings"); say "sites" only once a second source is read. Scores are used to pick, never shown (D89).
+body.append('<section class="ts-how" id="how-we-pick"><h2>How we pick</h2>'
+            '<p class="ts-howlead">Four things decide which hotels are here, and the list changes as they change.</p><ol>'
+            '<li><b>Close to the station.</b> About ten minutes&rsquo; walk at most, in the hotel&rsquo;s own words, '
+            'spread around the sides of the station.</li>'
+            '<li><b>Facts from the hotel itself.</b> Check-in, luggage and the airport bus, read on the hotel&rsquo;s own '
+            'website, with the date we read them.</li>'
+            '<li><b>Rated well by guests.</b> We read each hotel&rsquo;s public guest rating and number of reviews on a '
+            'major booking site. A hotel needs a good score from enough reviews to stay on the list.</li>'
+            '<li><b>Reviewed every three months.</b> Hotels whose ratings slip drop off, and hotels guests rate well '
+            'come in.</li></ol>'
+            '<p class="ts-review"><span>Last reviewed: <b>%s</b></span><span>Next review: <b>%s</b></span></p>'
+            '<p>No hotel can pay to be listed. A hotel can confirm its facts with us, which adds &ldquo;Facts confirmed '
+            'by the hotel&rdquo; to its card, but that does not decide whether it is listed. Tiers go by kind of hotel, '
+            'not by price.</p></section>' % (e(data["reviewed"]), e(data["next_review"])))
 body.append('</div>')
 body.append(r"""<script>(function(){
 function pick(area,tier){
