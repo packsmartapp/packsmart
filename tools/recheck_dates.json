@@ -513,6 +513,24 @@
       "what": "Roppongi hotels: check-in, luggage and walking facts (read 17 Dec 2026); whether the Haneda airport bus to Roppongi is back; Grand Hyatt's check-in and luggage rules (hyatt.com unreadable from the sandbox); APA, Roppongi Hotel S and BASE LAYER HOTEL ROPPONGI (opens 28 Dec 2026) as budget picks",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md",
       "how": "Re-read each hotel's own pages and limousinebus.co.jp's stops; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Tokyo stays: notices under D91: Keio Plaza's ransomware investigation (leak not confirmed on 26 Sep 2026), Tokyu Hotels' inquiry-form notice (14 Dec 2026), the Tokyu Stay chain site's security maintenance (down on 17 Dec 2026), Tokyu Stay Ikebukuro as an Ikebukuro premium pick",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shinjuku-, shibuya- and ikebukuro-stays-sources.md",
+      "how": "Re-read each notice; drop a hotel only if its own page now says guest data was or may have been leaked (D91), with the owner's OK."
+    },
+    {
+      "due": "2027-01-13",
+      "what": "Ikebukuro: DEL style's power cut on 12 Jan 2027 is over",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ikebukuro-stays-sources.md",
+      "how": "Remove that fact from DEL style; re-run w222."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Ikebukuro hotels: check-in, luggage and walking facts (read 17 Dec 2026); whether a premium or luxury hotel now passes (Hotel Metropolitan, Sunshine City Prince and Tokyu Stay Ikebukuro were out on 17 Dec 2026)",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ikebukuro-stays-sources.md",
+      "how": "Re-read each hotel's own pages and limousinebus.co.jp's Ikebukuro stops; update the note and the JSON, re-run w222."
     }
   ]
 }

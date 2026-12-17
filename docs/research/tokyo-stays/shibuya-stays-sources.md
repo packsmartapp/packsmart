@@ -281,3 +281,8 @@ Trip.com's public guest score for each pick, out of 10, with its review count, r
 | sequence MIYASHITA PARK | Premium | 52170500 | 8.5 | 332 | yes |
 | Cerulean Tower Tokyu Hotel | Luxury | 994633 | 9.4 | 433 | yes |
 | TRUNK(HOTEL) CAT STREET | Luxury | 8338454 | 8.9 | 46 | **no** (fewer than 100 reviews): kept 17 Dec 2026 (owner), a small hotel with a high score; watch at the next review |
+
+## Notices read 17 Dec 2026 (kept and flagged, D91)
+- **Tokyu Hotels** (Shibuya Tokyu REI Hotel, Shibuya Excel Hotel Tokyu, SHIBUYA STREAM HOTEL, Cerulean Tower Tokyu Hotel): the chain's top page links "当社が利用する外部システムへの不正アクセスに伴う個人情報漏えいの可能性に関するお詫びとお知らせ" (2026年12月14日, PDF `https://www.tokyuhotels.co.jp/tokyuhotels/information/261214/activalues_ja.pdf`): the outside supplier of its inquiry forms (ActiValues) found unauthorised access on 5 Dec 2026; 6 properties, 2,779 records, "東急ホテルズ：711件"; names, addresses, phone numbers, emails, allergy information and form text entered between 12 Jun and 5 Dec 2026 may have been viewed; no card data. The Shibuya hotels' own pages read the same day show no notice. Kept under D91 (the notice is on the chain page and covers inquiry forms, not the hotel's own page), flagged for the owner.
+- **Tokyu Stay Shibuya** and **Tokyu Stay Shibuya Shin-Minamiguchi**: the chain site returned 503 on 17 Dec 2026 (security maintenance, no breach stated). Kept, flagged.
+

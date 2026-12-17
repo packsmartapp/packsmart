@@ -23,31 +23,6 @@
    "facts_source": "From JR East's Shinjuku timetable (December 2026), Busta Shinjuku's own site and GO TOKYO, read 22 November to 5 December 2026.",
    "hotels": [
     {
-     "id": "washington",
-     "tier": "budget",
-     "name": "Shinjuku Washington Hotel",
-     "kind": "Business hotel",
-     "site": "washington-hotels.jp",
-     "address": "3-2-9 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
-     "walk": "About 8 minutes from the JR South Exit, by an underground passage (open 6:00 to 22:45). West side.",
-     "checkin": "14:00",
-     "checkout": "11:00",
-     "luggage": "A guests-only self-service cloakroom in the lobby, on the day only.",
-     "limo": "to Narita and Haneda from the front entrance",
-     "badges": [
-      "24-hour front desk",
-      "Ladies' floor"
-     ],
-     "facts": [
-      "1,281 rooms, with self check-in kiosks.",
-      "Coin laundry for guests and a 24-hour microwave.",
-      "An ATM by the convenience store on the 1st floor."
-     ],
-     "suits": "Solo travellers and couples who want a private room on a budget, and early flights.",
-     "url": "https://en.washington-hotels.jp/shinjuku/",
-     "confirmed": ""
-    },
-    {
      "id": "tokyustay",
      "tier": "budget",
      "name": "Tokyu Stay Shinjuku",
@@ -143,31 +118,6 @@
      ],
      "suits": "First-timers, families with small children, and early flights.",
      "url": "https://sotetsu-hotels.com/en/sunroute/plazashinjuku/",
-     "confirmed": ""
-    },
-    {
-     "id": "gracery",
-     "tier": "premium",
-     "name": "Hotel Gracery Shinjuku",
-     "kind": "City hotel",
-     "site": "gracery.com",
-     "address": "1-19-1 Kabukicho, Shinjuku-ku, Tokyo",
-     "walk": "5 minutes from JR Shinjuku Station's East Exit; 3 minutes from Seibu-Shinjuku Station. East side, Kabukicho.",
-     "checkin": "14:00 (until 2:00 at night)",
-     "checkout": "11:00",
-     "luggage": "The front desk on the 8th floor holds bags.",
-     "limo": "Narita and Haneda, from Tokyu Kabukicho Tower, about 2 minutes' walk",
-     "badges": [
-      "24-hour front desk",
-      "Late check-in"
-     ],
-     "facts": [
-      "970 rooms on 30 floors; the lobby is on the 8th floor.",
-      "The Godzilla head is on the building, with Godzilla rooms and a lounge that looks onto it.",
-      "No ATM inside: the 7-Eleven on the building's 1st floor has one."
-     ],
-     "suits": "First-timers who want to be in the middle of the lights, Godzilla fans with kids, and late arrivals.",
-     "url": "https://en.gracery.com/shinjuku/",
      "confirmed": ""
     },
     {

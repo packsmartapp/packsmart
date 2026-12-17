@@ -324,3 +324,9 @@ Trip.com's public guest score for each pick, out of 10, with its review count, r
 | Keio Plaza Hotel Tokyo | Luxury | 994639 | 9.1 | 3595 | yes |
 | Hyatt Regency Tokyo | Luxury | 994617 | 9.1 | 799 | yes |
 | BELLUSTAR TOKYO, A Pan Pacific Hotel | Luxury | 100003580 | 9.5 | 269 | yes |
+
+## Dropped on 17 Dec 2026 (guest-data notices, D91)
+- **Shinjuku Prince Hotel**: Seibu Holdings and Seibu Prince Hotels Worldwide, "Apology and Notice Regarding Unauthorized Access to SEIBU PRINCE CLUB Member Information" (7 Dec 2026): "It has been confirmed that part of the SEIBU PRINCE CLUB member information has been leaked to the outside."; "Approximately 2.86 million people". Group-wide. Dropped.
+- **Shinjuku Washington Hotel** and **Hotel Gracery Shinjuku** (Fujita Kanko): each hotel's own Japanese page shows "【重要なお知らせ】お客さま情報の漏えいに関しまして" (and a follow-up, "（続報）") = an important notice about the leak of guest information. Dropped.
+- **Kept and flagged:** Keio Plaza Hotel Tokyo: "ランサムウェア攻撃によるシステム障害に関するお知らせとお詫び" (2026.09.26) = a system failure from a ransomware attack; "情報漏洩の事実について現在確認できておりません" = no leak confirmed so far; re-check. Tokyu Stay Shinjuku: the chain site returned 503 on 17 Dec 2026 (security maintenance, no breach stated).
+
