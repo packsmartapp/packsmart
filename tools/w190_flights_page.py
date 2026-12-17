@@ -1,15 +1,16 @@
 """w190: build public/flights.html, "Flights", in the look of /tours and /activities (12 Dec 2026, B227, owner: "flights
 and hotels are not done", then "yes, build flights").
 
-Since 17 Dec 2026 (B334, D87, owner: "Start the switch") every flight link goes to Trip.com, our direct partner
-(Allianceid 8011242, SID 303108282, the same account as /hotels), not Aviasales: in the owner's price check on 17 Dec
-2026 Trip.com was about 10% cheaper on every matching flight (Delhi-Tokyo, Mumbai-Bangkok), and Aviasales, a
-metasearch, paid nothing on low-cost airlines such as IndiGo.
+Since 17 Dec 2026 (B334, D87, owner: "Start the switch", then Kiwi.com after reading both commission plans) every
+flight link goes to Kiwi.com through Travelpayouts, not Aviasales: Aviasales, a metasearch, paid nothing on low-cost
+airlines such as IndiGo, while Kiwi.com pays its rate on every purchase made within the cookie lifetime (its program
+terms, 2.1-2.2), by PayPal through Travelpayouts. Trip.com was checked too and pays 0.5% of the fare before tax on
+international flights. The links are Travelpayouts redirects (tp.media/r, p=4136, campaign_id=111, marker 711400)
+with a sub_id per placement, built here so the search form can make one for any route and dates.
 
 What is on it:
-- a flight search of our own (from, to, dates, travellers): it opens Trip.com's flight results for those dates
-  (/flights/showfarefirst, trip_sub1 "flightspage-search"); a city we do not list, or typed as a 3-letter code that is
-  not ours, opens Trip.com's flight search page to finish there. The white-label search (wl_id=15248) and the price
+- a flight search of our own (from, to, dates, travellers): it opens Kiwi.com's results for that route and those
+  dates (sub_id "flightspage-search"); a city we do not list opens Kiwi.com's own search to finish there. The white-label search (wl_id=15248) and the price
   calendar widget are gone with Aviasales;
 - "Popular routes": pick where you fly from (London, Paris, New York, Toronto, Dubai, Singapore, Sydney, Kuala Lumpur,
   Manila, Jakarta, Delhi, Mumbai, Bengaluru; Paris, Toronto, Dubai and Sydney added 12 Dec 2026, B239, their routes checked
@@ -19,10 +20,11 @@ What is on it:
   aviasales.com/?origin=<IATA>&destination=<IATA>, which shows the cheapest dates for that route with no dates to type.
   The links are in tools/flight_routes.json (made once; also listed in tools/tp_subid_links.json so w121 leaves them).
   Every route was opened in a browser on 12 Dec 2026 and showed fares; routes that did not (Mumbai-Seoul, Kuala Lumpur-
-  Bangkok, Manila-Sapporo, Jakarta-Osaka) are not used. Since 17 Dec 2026 each card links Trip.com's route page
-  /flights/<from>-to-<to>/airfares-<o>-<d>/ (CITY below gives Trip.com's city code and the name in the address),
-  trip_sub1 "flights-<o>-<d>"; tools/flight_routes.json is now just the list of routes. To add a route: add it there
-  and to ORDER, and open its Trip.com page in a browser to see it shows fares.
+  Bangkok, Manila-Sapporo, Jakarta-Osaka) are not used. Since 17 Dec 2026 each card opens Kiwi.com's search for
+  the route with any dates (/en/search/results/<from>/<to>/anytime/anytime/), sub_id "flights-<o>-<d>"; KIWI below
+  gives each city's name in Kiwi.com's addresses (checked 17 Dec 2026: each one opened "<From> - <To> trips"; a wrong
+  one falls back to Kiwi.com's home page). tools/flight_routes.json is now just the list of routes. To add a route:
+  add it there and to ORDER, and a new city to KIWI after opening its address.
 - the "from" fares on the cards (api/route-fares.js) still come from Travelpayouts' flight price data (recent searches
   across booking sites), said as such on the page.
 - No hotel box since 12 Dec 2026 (owner: "not required now in flights page, as we have a dedicated hotels page"):
@@ -39,6 +41,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import w187_tours_page as T  # noqa: E402  the look, the hero and the scenes
@@ -51,7 +54,9 @@ ROUTES = os.path.join(ROOT, "tools", "flight_routes.json")
 TITLE = "Flights: Search Fares and Popular Routes | PackSmart"
 DESC = ("Search flights, or start from a popular route from London, Paris, New York, Toronto, Dubai, Singapore, "
         "Sydney, Asia or India and see the cheapest dates.")
-TRIP = "Allianceid=8011242&SID=303108282"   # our Trip.com affiliate account (the same as /hotels)
+# Kiwi.com through Travelpayouts (program 4136, campaign 111); the sub_id goes after it, the encoded Kiwi.com address last
+TP = "https://tp.media/r?campaign_id=111&marker=711400&p=4136&trs=508747&sub_id="
+KIWI_HOME = "https://www.kiwi.com/en/"
 
 # where you fly from: code, name, the time zones that pick it first
 FROM = [
@@ -110,30 +115,36 @@ ORDER = {
     "SYD": "TYO BKK DPS SIN SEL HAN KUL SGN LON",
 }
 HERO_FAN = ("selfie-pisa", "selfie-wall", "selfie-london")  # selfies at Pisa, the Great Wall and Tower Bridge (owner, 12 Dec 2026)
-# Trip.com's city code and the name in its route addresses, for every code on the page (Jakarta and Baku by city code)
-CITY = {
-    "LON": ("lon", "london"), "PAR": ("par", "paris"), "NYC": ("nyc", "new-york"), "YTO": ("yto", "toronto"),
-    "DXB": ("dxb", "dubai"), "SIN": ("sin", "singapore"), "SYD": ("syd", "sydney"), "KUL": ("kul", "kuala-lumpur"),
-    "MNL": ("mnl", "manila"), "CGK": ("jkt", "jakarta"), "DEL": ("del", "delhi"), "BOM": ("bom", "mumbai"),
-    "BLR": ("blr", "bangalore"), "TYO": ("tyo", "tokyo"), "OSA": ("osa", "osaka"), "SPK": ("spk", "sapporo"),
-    "FUK": ("fuk", "fukuoka"), "OKA": ("oka", "okinawa"), "BKK": ("bkk", "bangkok"), "DPS": ("dps", "bali"),
-    "SGN": ("sgn", "ho-chi-minh-city"), "HAN": ("han", "hanoi"), "SEL": ("sel", "seoul"), "CMB": ("cmb", "colombo"),
-    "KTM": ("ktm", "kathmandu"), "MLE": ("mle", "male"), "GYD": ("bak", "baku"), "ROM": ("rom", "rome"),
-    "BCN": ("bcn", "barcelona"), "LIS": ("lis", "lisbon"), "ATH": ("ath", "athens"), "ZRH": ("zrh", "zurich"),
-    "CUN": ("cun", "cancun"), "MEX": ("mex", "mexico-city"), "SJO": ("sjo", "san-jose"),
+# each city's name in Kiwi.com's search addresses (checked 17 Dec 2026, see the docstring)
+KIWI = {
+    "LON": "london-united-kingdom", "PAR": "paris-france", "NYC": "new-york-city-new-york-united-states",
+    "YTO": "toronto-ontario-canada", "DXB": "dubai-united-arab-emirates", "SIN": "singapore-singapore",
+    "SYD": "sydney-new-south-wales-australia", "KUL": "kuala-lumpur-malaysia", "MNL": "manila-philippines",
+    "CGK": "jakarta-indonesia", "DEL": "delhi-india", "BOM": "mumbai-india", "BLR": "bengaluru-india",
+    "TYO": "tokyo-japan", "OSA": "osaka-japan", "SPK": "sapporo-japan", "FUK": "fukuoka-japan",
+    "OKA": "okinawa-island-japan", "BKK": "bangkok-thailand", "DPS": "denpasar-indonesia",
+    "SGN": "ho-chi-minh-city-vietnam", "HAN": "hanoi-vietnam", "SEL": "seoul-south-korea", "CMB": "colombo-sri-lanka",
+    "KTM": "kathmandu-nepal", "MLE": "male-maldives", "GYD": "baku-azerbaijan", "ROM": "rome-italy",
+    "BCN": "barcelona-spain", "LIS": "lisbon-portugal", "ATH": "athens-greece", "ZRH": "zurich-switzerland",
+    "CUN": "cancun-mexico", "MEX": "mexico-city-mexico", "SJO": "san-jose-costa-rica",
 }
 
 
-def trip_route(o, d):
-    (oc, on), (dc, dn) = CITY[o], CITY[d]
-    return "https://www.trip.com/flights/%s-to-%s/airfares-%s-%s/?%s&trip_sub1=flights-%s-%s" % (on, dn, oc, dc, TRIP, oc, dc)
+def kiwi(sub, url):
+    """A Travelpayouts link to a Kiwi.com address with our sub_id."""
+    return TP + sub + "&u=" + urllib.parse.quote(url, safe="")
+
+
+def kiwi_route(o, d):
+    return kiwi("flights-%s-%s" % (o.lower(), d.lower()),
+                "https://www.kiwi.com/en/search/results/%s/%s/anytime/anytime/" % (KIWI[o], KIWI[d]))
 
 
 FAQ = [
     ("What does this page do?",
      "It opens a partner's flight booking site with the flights for your route and dates. The popular routes open the "
-     "partner's page for that route, with its fares by month, so you can see when it is cheaper to fly before you "
-     "choose dates."),
+     "partner's search for that route with flexible dates, so you can see when it is cheaper to fly before you choose "
+     "yours."),
     ("Does PackSmart sell tickets?",
      "No. PackSmart does not sell tickets or take payments. You compare fares and book on the partner's site, under "
      "its terms. The search and the route cards are partner links: PackSmart may earn a "
@@ -208,7 +219,7 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 JS = """<script>
 (function(){
   // our own flight search: opens the partner's results for the route and dates (17 Dec 2026, B334)
-  var f = document.getElementById('flForm'), C0 = __CODES__, TRIP = __TRIP__, CODES = {};
+  var f = document.getElementById('flForm'), C0 = __CODES__, TP = __TP__, HOME = __HOME__, CODES = {};
   for (var n in C0) CODES[n.toLowerCase()] = C0[n];
   if (f) {
     var dd = document.getElementById('flDd'), rd = document.getElementById('flRd');
@@ -216,24 +227,19 @@ JS = """<script>
     var day = function (x) { return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
     var t0 = new Date(); dd.min = rd.min = day(t0);
     dd.addEventListener('change', function () { rd.min = dd.value || day(t0); if (rd.value && rd.value < dd.value) rd.value = ''; });
-    var code = function (v) {
-      v = (v || '').trim(); var k = v.toLowerCase();
-      if (CODES[k]) return CODES[k];
-      if (/^[a-z]{3}$/i.test(v)) return k;
-      return '';
-    };
+    var slug = function (v) { return CODES[(v || '').trim().toLowerCase()] || ''; };
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var o = code(f.elements.from.value), d = code(f.elements.to.value), err = document.getElementById('flErr'), u;
+      var o = slug(f.elements.from.value), d = slug(f.elements.to.value), err = document.getElementById('flErr'), u;
       err.hidden = true;
       if (o && d && o === d) { err.textContent = 'Pick two different cities.'; err.hidden = false; return; }
-      if (o && d && dd.value) {
-        u = 'https://www.trip.com/flights/showfarefirst?dcity=' + o + '&acity=' + d + '&ddate=' + dd.value +
-            (rd.value ? '&rdate=' + rd.value + '&triptype=rt' : '&triptype=ow') + '&class=y&quantity=' + f.elements.pax.value +
-            '&searchboxarg=t&' + TRIP + '&trip_sub1=flightspage-search';
+      if (o && d) {
+        u = 'https://www.kiwi.com/en/search/results/' + o + '/' + d + '/' + (dd.value || 'anytime') + '/' +
+            (rd.value ? rd.value : (dd.value ? 'no-return' : 'anytime')) + '/?adults=' + f.elements.pax.value;
       } else {
-        u = 'https://www.trip.com/flights/?' + TRIP + '&trip_sub1=flightspage-search';
+        u = HOME;
       }
+      u = TP + 'flightspage-search&u=' + encodeURIComponent(u);
       if (typeof gtag === 'function') gtag('event', 'flights_search', { from: o || 'other', to: d || 'other', placement: 'flightspage-search' });
       var w = window.open(u, '_blank', 'noopener');
       if (!w) location.href = u;
@@ -294,9 +300,9 @@ def routes():
         if not re.fullmatch(r"[A-Z]{3}-[A-Z]{3}", k) or k in r:
             die("flight_routes.json: bad or repeated route %s" % k)
         o, d = k.split("-")
-        if o not in CITY or d not in CITY:
-            die("no Trip.com city code for " + k)
-        r[k] = trip_route(o, d)
+        if o not in KIWI or d not in KIWI:
+            die("no Kiwi.com address name for " + k)
+        r[k] = kiwi_route(o, d)
     return r
 
 
@@ -312,19 +318,19 @@ def route_card(o, oname, d, link):
             '<span class="fl-fare" data-d="%s" hidden></span>'
             '<div class="fl-pass"><div><b>%s</b><small>%s</small></div><span class="fl-path" aria-hidden="true">%s</span>'
             '<div class="fl-r"><b>%s</b><small>%s</small></div></div>'
-            '<h3>%s</h3><p class="fl-c">%s</p><span class="fl-sp"></span><span class="fl-go">See fares by month &rarr;</span></a>'
+            '<h3>%s</h3><p class="fl-c">%s</p><span class="fl-sp"></span><span class="fl-go">See the cheapest dates &rarr;</span></a>'
             % (d, link, T.pic(scene), d, o, esc(oname), PLANE, d, esc(name), esc(name) + ", " + esc(country),
                "Return flights from " + esc(oname)))
 
 
 def codes():
-    """City name (lower case, as typed) to Trip.com's city code, for the search form: our cities and their codes."""
+    """City name (as shown in the list) and code to its Kiwi.com address name, for the search form."""
     out = {}
     names = dict((o, n) for o, n, _ in FROM)
     names.update((d, v[0]) for d, v in TO.items())
-    for k, (c, _) in CITY.items():
-        out[names[k]] = c
-        out[k.lower()] = c
+    for k, slug in KIWI.items():
+        out[names[k]] = slug
+        out[k.lower()] = slug
     return out
 
 
@@ -365,7 +371,7 @@ def build_body(r):
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Flights</p>'
             '<h1>Find your flight, then the cheapest dates to fly</h1>'
             '<p class="tp-lead">Search your route and dates below, or start from a popular route: each one opens its '
-            'fares by month, so you can see when it is cheaper to fly before you choose dates.</p>'
+            'flexible-date search, so you can see when it is cheaper to fly before you choose dates.</p>'
             '<ul class="tp-jump"><li><a href="#routes">Popular routes</a></li>'
             '<li><a href="/hotels?src=flights">Hotels</a></li><li><a href="/activities?src=flights">Attractions</a></li></ul>'
             '<p class="tp-note">The search and the route cards are partner links: PackSmart may earn a '
@@ -440,11 +446,11 @@ def main():
         die("about.html: </head> or </body> not found once")
     head = head.replace("</head>", T.FONTS + T.CSS + CSS + jsonld() + "</head>", 1)
     tz = {z: o for o, _, zs in FROM for z in zs}
-    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CODES__", json.dumps(codes())).replace("__TRIP__", json.dumps(TRIP)) + T.placement_script().rstrip() + "\n</body>", 1)
+    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CODES__", json.dumps(codes())).replace("__TP__", json.dumps(TP)).replace("__HOME__", json.dumps(KIWI_HOME)) + T.placement_script().rstrip() + "\n</body>", 1)
     cities = "".join('<option value="%s"></option>' % esc(n) for n in sorted(codes()) if len(n) > 3)
     pax = "".join('<option%s>%d</option>' % (" selected" if i == 1 else "", i) for i in range(1, 10))
     page = head + build_body(r).replace("__CITIES__", cities).replace("__PAX__", pax) + tail
-    if "aviasales" in page or "tp.media" in page:
+    if "aviasales" in page or "p=4041" in page or "wl_id=15248" in page:
         die("flights.html: an Aviasales link or widget is left")
     if page.count('id="nav"') != 1 or page.count('<footer class="footer">') != 1:
         die("flights.html: menu or footer not found exactly once")

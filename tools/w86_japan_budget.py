@@ -304,7 +304,7 @@ LINKS = {
     "tours": ["Compare guided multi-day Japan tours", "https://www.tourradar.com/d/japan?utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=budget-tours", True],
     "tours_family": ["Compare family-friendly multi-day Japan tours", "https://www.tourradar.com/srp/d-japan?age_range=13-17%2C7-12&adults=2&children=2&utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=family-tours", True],
     "esim": ["See eSIM data plans for Japan", "https://airalo.tpo.lu/u2N5qgJl", True],
-    "flights": ["Search flights", "https://www.trip.com/flights/?Allianceid=8011242&SID=303108282&trip_sub1=budget-flights", True],   # Trip.com flights (17 Dec 2026, B334, D87)
+    "flights": ["Search flights", "https://tp.media/r?campaign_id=111&marker=711400&p=4136&trs=508747&sub_id=budget-flights&u=https%3A%2F%2Fwww.kiwi.com%2Fen%2F", True],   # Kiwi.com flights through Travelpayouts (17 Dec 2026, B334, D87)
     "cars": ["Compare rental car prices", "https://discovercars.tpo.lu/boS5HCXO", True],   # the rental car partner's Travelpayouts link (owner, 29 Nov 2026)
     "hotels": ["Compare hotel prices", "https://www.trip.com/t/EcsTc1Ml6U2", True],   # the Japan hotel link already on the Japan articles (D46 keeps it for hotels); fallback
     "hotels_nt": ["Hotels in Tokyo", "https://www.trip.com/t/e4IyfbKsLX2", True],   # trip_sub1 budget-hotels-tokyo (owner, 28 Nov 2026)

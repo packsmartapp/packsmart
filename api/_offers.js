@@ -42,9 +42,9 @@ export const OFFERS = [
       'hokkaido-airport': ['Lockers and bag delivery at New Chitose', '/blog/new-chitose-airport-guide#luggage', false] } },
   { id: 'hotel', rx: /hotel|\bstay\b|accommodation|where to sleep/, regions: ['hokkaido'], label: 'Hotels by Sapporo Station', url: '/blog/sapporo-station-guide#hotels', partner: false },
   { id: 'tour', rx: /\btours?\b|day trip|guided|excursion|ski (lesson|tour|pass)|lift ticket/, regions: ['tokyo', 'kansai', 'hokkaido', ''], partner: true, gyg: true },
-  // flights (owner, 3 Dec 2026; Trip.com since 17 Dec 2026, B334, D87): a flight search on the flights partner for questions about booking or comparing
+  // flights (owner, 3 Dec 2026; Kiwi.com through Travelpayouts since 17 Dec 2026, B334, D87): a flight search on the flights partner for questions about booking or comparing
   // flights, not about arriving, connecting or getting from an airport
-  { id: 'flights', rx: /\bflights?\b|\bfly(?:ing)? (?:from|to|between)|airfare|plane tickets?|low.?cost (?:carrier|airline)|\blcc\b|domestic (?:airline|flight)/, not: /arriv|land(?:s|ed|ing)?\b|connect|transit|terminal|airport to|from the airport|to the airport|baggage claim|immigration|customs|duty.?free|jet ?lag|sick|bag|luggage|stopover/, label: 'Compare flight prices', url: 'https://www.trip.com/flights/?Allianceid=8011242&SID=303108282&trip_sub1=packy-flights', partner: true },
+  { id: 'flights', rx: /\bflights?\b|\bfly(?:ing)? (?:from|to|between)|airfare|plane tickets?|low.?cost (?:carrier|airline)|\blcc\b|domestic (?:airline|flight)/, not: /arriv|land(?:s|ed|ing)?\b|connect|transit|terminal|airport to|from the airport|to the airport|baggage claim|immigration|customs|duty.?free|jet ?lag|sick|bag|luggage|stopover/, label: 'Compare flight prices', url: 'https://tp.media/r?campaign_id=111&marker=711400&p=4136&trs=508747&sub_id=packy-flights&u=https%3A%2F%2Fwww.kiwi.com%2Fen%2F', partner: true },
   // a ticketed attraction named in the question (owner, 2 Dec 2026: "why not provide a link of the ticket if available"):
   // a search for that attraction's tickets on the tours partner; the list (ATTRACTIONS, below) is only attractions that
   // sell entry tickets; not Ghibli Park (official sales only) and not train or bus tickets

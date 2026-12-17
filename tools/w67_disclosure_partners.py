@@ -44,6 +44,7 @@ PARTNERS = [
     ("Japan Bullet Train", "Shinkansen tickets"),
     ("12Go", "trains, buses and ferries in Asia; our booking page book.packsmartapp.com is run by 12Go"),
     ("Trip.com", "hotels and flights"),
+    ("Kiwi.com", "flights"),
     ("TourRadar", "guided multi-day tours"),
     ("Arigato Travel", "food, sake and city tours in Japan"),
     ("Viator", "tours, activities and attraction tickets"),
@@ -57,7 +58,7 @@ DOMAIN_TO_PARTNER = {
     "p.sakuramobile.jp": "Sakura Mobile", "radicalstorage.tpx.li": "Radical Storage", "economybookings.tpx.li": "EconomyBookings",
     "japan-bullettrain.com": "Japan Bullet Train", "trip.com": "Trip.com", "book.packsmartapp.com": "12Go",
     "airalo.tpo.lu": "Airalo", "gigsky.tpo.lu": "GigSky", "yesim.tpo.lu": "Yesim", "saily.tpo.lu": "Saily", "radicalstorage.tpo.lu": "Radical Storage", "discovercars.tpo.lu": "DiscoverCars", "tpo.lu": "Welcome Pickups",   # newer Travelpayouts short links (27 Nov: Packy's own, with Sub IDs)
-    "tpx.li": "Welcome Pickups", "welcomepickups.com": "Welcome Pickups", "tourradar.com": "TourRadar", "tours.arigatojapan.co.jp": "Arigato Travel", "mayamobile.pxf.io": "Maya Mobile",   # https://tpx.li/qYFLwgZ8 (Welcome Pickups); widgets load from tp.media/tpwdg.com (scripts, not links)
+    "www.kiwi.com": "Kiwi.com", "kiwi.com": "Kiwi.com", "tpx.li": "Welcome Pickups", "welcomepickups.com": "Welcome Pickups", "tourradar.com": "TourRadar", "tours.arigatojapan.co.jp": "Arigato Travel", "mayamobile.pxf.io": "Maya Mobile",   # https://tpx.li/qYFLwgZ8 (Welcome Pickups); widgets load from tp.media/tpwdg.com (scripts, not links)
     "aviasales.tpo.lu": "Aviasales", "airalo.tpo.lu": "Airalo", "gigsky.tpo.lu": "GigSky", "yesim.tpo.lu": "Yesim", "saily.tpo.lu": "Saily", "radicalstorage.tpo.lu": "Radical Storage", "discovercars.tpo.lu": "DiscoverCars", "tpo.lu": "Welcome Pickups",   # newer Travelpayouts short links (27 Nov: Packy's own, with Sub IDs)
     "viator.com": "Viator",   # 2 Dec 2026: a direct partner the owner joined (pays by PayPal, D63)
     "kiwitaxi.tpo.lu": "Kiwitaxi",   # 2 Dec 2026: the Hiroshima Station guide's private transfer line
