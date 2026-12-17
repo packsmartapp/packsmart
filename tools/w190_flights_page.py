@@ -29,7 +29,8 @@ What is on it:
   fares were looked up; each card shows the month of its lowest fare ("Cheapest found in March") and then opens the
   search for that month; after a search, a "Now find your stay" step with the owner's Trip.com city link
   (tools/hotel_links.json) or /hotels; four more questions in "Good to know" (fare age, cheapest month, self-transfer,
-  cabin bags). Also fixed: window.open with 'noopener' always returns null, so the search used to send this page to
+  cabin bags). B336: the hotel step opens Trip.com's hotel list for the city with the trip's dates
+  and travellers where Trip.com's city number is known (STAY_ID). Also fixed: window.open with 'noopener' always returns null, so the search used to send this page to
   the partner as well as opening the new tab.
 - the "from" fares on the cards (api/route-fares.js) still come from Travelpayouts' flight price data (recent searches
   across booking sites), said as such on the page.
@@ -275,6 +276,10 @@ JS = """<script>
       if (typeof gtag === 'function') gtag('event', 'flights_search', { from: o || 'other', to: d || 'other', placement: 'flightspage-search' });
       var dn = (f.elements.to.value || '').trim(), hk = STAY[d], st = document.getElementById('flStay');
       if (st && hk) {
+        if (hk.indexOf('city=') > 0) {
+          if (dd.value && rd.value) hk += '&checkin=' + dd.value + '&checkout=' + rd.value;
+          hk += '&adult=' + f.elements.pax.value;
+        }
         document.getElementById('flStayA').href = hk;
         document.getElementById('flStayA').textContent = 'Hotels in ' + dn.replace(/^./, function (c) { return c.toUpperCase(); }) + ' (partner link)';
         document.getElementById('flStayT').textContent = 'Now find your stay.';
@@ -415,6 +420,17 @@ STAY_KEY = {"london-united-kingdom": "london", "paris-france": "paris", "new-yor
             "zurich-switzerland": "zurich", "mexico-city-mexico": "mexicocity", "san-jose-costa-rica": "costarica"}
 
 
+# Trip.com's own city numbers for its hotel list (trip.com/hotels/list?city=N&checkin=&checkout=&adult=), each checked
+# 17 Dec 2026 by the page title ("<City> Hotels - Where to stay in <City>"); the list keeps the dates (B336). Cities not
+# here (Mexico City, Baku, the Maldives: no number found) keep the owner's undated city link.
+STAY_ID = {"london": 338, "paris": 192, "newyork": 633, "toronto": 461, "dubai": 220, "singapore": 73, "sydney": 501,
+           "kualalumpur": 315, "tokyo": 228, "osaka": 219, "sapporo": 641, "fukuoka": 248, "okinawa": 92573,
+           "bangkok": 359, "bali": 723, "hochiminh": 301, "hanoi": 286, "seoul": 274, "colombo": 810,
+           "kathmandu": 304, "rome": 343, "barcelona": 40795, "lisbon": 1231, "athens": 710, "zurich": 434,
+           "costarica": 1250}
+TRIP_LIST = "https://www.trip.com/hotels/list?Allianceid=8011242&SID=303108282&trip_sub1=flightspage-stay&city="
+
+
 def stay():
     links = json.load(open(os.path.join(ROOT, "tools", "hotel_links.json"), encoding="utf-8"))
     out = {}
@@ -424,7 +440,7 @@ def stay():
         u = links[key]["url"]
         if not u.startswith("https://www.trip.com/t/"):
             die("hotel step: %s is not a Trip.com link" % key)
-        out[slug] = u
+        out[slug] = TRIP_LIST + str(STAY_ID[key]) if key in STAY_ID else u
     return out
 
 
