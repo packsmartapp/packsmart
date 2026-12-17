@@ -549,6 +549,24 @@
       "what": "Shinagawa hotels: check-in, luggage and walking facts (read 17 Dec 2026)",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shinagawa-stays-sources.md",
       "how": "Re-read each hotel's own pages and limousinebus.co.jp's Shinagawa stops; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-03-01",
+      "what": "Hakuba stays: the Happo–Echoland evening bus ends 28 Feb 2027; take it out of the Happo facts",
+      "where": "/where-to-stay-in-hakuba (tools/hakuba_stays.json), docs/research/hakuba-stays/hakuba-stays-sources.md",
+      "how": "Edit the Happo facts in tools/hakuba_stays.json, re-run w222 --place hakuba."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Hakuba stays: Tsugaike ropeway 2026-27 operation was 'to be announced'",
+      "where": "/where-to-stay-in-hakuba (tools/hakuba_stays.json), docs/research/hakuba-stays/hakuba-stays-sources.md",
+      "how": "Re-read Tsugaike Mountain Resort's lift page; update the Tsugaike fact and the note, re-run w222 --place hakuba."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Hakuba hotels: quarterly review (ratings, check-in, luggage, shuttles; read 17 Dec 2026)",
+      "where": "/where-to-stay-in-hakuba (tools/hakuba_stays.json), docs/research/hakuba-stays/hakuba-stays-sources.md",
+      "how": "Re-read each hotel's own pages and its guest rating; update the note and the JSON (reviewed, next_review), re-run w222 --place hakuba."
     }
   ]
 }

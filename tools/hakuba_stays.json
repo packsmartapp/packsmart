@@ -1,0 +1,342 @@
+{
+ "checked": "17 December 2026",
+ "reviewed": "17 December 2026",
+ "next_review": "17 March 2027",
+ "areas": [
+  {
+   "key": "happo",
+   "name": "Happo",
+   "jp": "八方",
+   "live": true,
+   "intro": [
+    "Happo is the busiest base in the Hakuba Valley: a village of hotels, restaurants and bars at the foot of Happo-one, with the Happo Bus Terminal at its centre, where the express buses from Nagano Station and Shinjuku end. Wadano, along the Sakka slope, is a short walk up from the village; Echoland is further out, a shuttle ride from the lifts, with its own restaurants and a night bus to Happo in winter.",
+    "The bus terminal's information centre speaks English and has coin lockers, but it does not hold bags: send luggage straight to your hotel, or pick a hotel that collects you at the terminal. Free resort shuttles run from the hotels to the lifts in winter. Keep the noise down at night: Hakuba Village has a manners ordinance."
+   ],
+   "facts": [
+    "The express buses from Nagano Station and from Shinjuku end at the Happo Bus Terminal.",
+    "The Happo Information Center speaks English and has coin lockers, but does not keep bags: send luggage to your hotel.",
+    "Free resort shuttles run from the hotels to the lifts from 19 December 2026 to 28 March 2027, and an evening bus links Happo and Echoland until 28 February 2027.",
+    "Happo-one's season runs to 5 May 2027; its longest run is 8,000 metres and the top 1,831 metres up."
+   ],
+   "facts_source": "From the Hakuba Valley Promotion Board, Hakuba Village, Hakuba Happo-one, Alpico Kotsu, JNTO and the hotels' own pages, read on 17 December 2026.",
+   "hotels": [
+    {
+     "confirmed": "",
+     "limo": "",
+     "id": "paipu",
+     "tier": "budget",
+     "name": "Hotel Paipu no Kemuri",
+     "kind": "Ski hotel",
+     "site": "paipunokemuri.com",
+     "address": "4403-2 Hokujo, Hakuba-mura, Nagano",
+     "walk": "About 1 minute on foot to the Shirakaba slope and about 5 minutes to the Happo-one gondola.",
+     "checkin": "15:00",
+     "checkout": "10:00",
+     "luggage": "Held at the front desk before check-in and after check-out (no valuables or food).",
+     "badges": [
+      "1 minute to the slope",
+      "Dinner buffet"
+     ],
+     "facts": [
+      "A dinner buffet with drinks included, and a breakfast buffet with croissants baked in the hotel.",
+      "A drying room, winter ski lockers, a changing room and a laundry.",
+      "A bath heated with stones from Tamagawa Onsen; it says plainly it is not a hot spring."
+     ],
+     "suits": "Skiers on a budget who want the Happo-one gondola within five minutes and dinner included.",
+     "url": "https://paipunokemuri.com/hakuba/"
+    },
+    {
+     "confirmed": "",
+     "limo": "Free shuttle, booked ahead with the concierge, to the Happo-one and Iwatake resorts and to the group's restaurants and bars.",
+     "id": "evo",
+     "tier": "budget",
+     "name": "evo Hotel Hakuba",
+     "kind": "Small onsen hotel",
+     "site": "evohotel.com",
+     "address": "5736 Hokujo, Hakuba-mura, Nagano",
+     "walk": "Right next to the Happo Bus Terminal.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Bags and snow gear stored until check-in (no valuables, food or dangerous items).",
+     "badges": [
+      "Next to the bus terminal",
+      "Boot warmers"
+     ],
+     "facts": [
+      "A 27-room hotel with men's and women's onsen baths.",
+      "Heated gear storage with boot warmers.",
+      "Continental breakfast included; rooms of 10 to 29 square metres."
+     ],
+     "suits": "Skiers arriving by bus who want a small onsen hotel at the terminal and a shuttle to the lifts.",
+     "url": "https://www.evohotel.com/hakuba"
+    },
+    {
+     "confirmed": "",
+     "limo": "Free shuttle to and from Hakuba Station and the Happo Bus Terminal, 8:00 to 20:00, booked ahead.",
+     "id": "tokyu",
+     "tier": "premium",
+     "name": "Hakuba Tokyu Hotel",
+     "kind": "Resort hotel",
+     "site": "tokyuhotels.co.jp",
+     "address": "4688 Hokujo, Hakuba-mura, Nagano",
+     "walk": "About 3 minutes by the hotel's shuttle from the Happo Bus Terminal, 8 minutes from Hakuba Station; the walk to the lifts is not stated.",
+     "checkin": "Not stated on its site: ask the hotel.",
+     "checkout": "Not stated on its site: ask the hotel.",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "badges": [
+      "Natural hot spring",
+      "Shuttle from the bus"
+     ],
+     "facts": [
+      "A large bath with an open-air bath on natural Hakuba Happo Onsen water.",
+      "Ski and snowboard rental in the hotel in winter.",
+      "A French restaurant, and two top-floor rooms with Alps views."
+     ],
+     "suits": "Couples and families who want a full hotel with an onsen and dinner on site, and don't mind a short shuttle to the lifts.",
+     "url": "https://www.tokyuhotels.co.jp/en/hakuba-h/"
+    },
+    {
+     "confirmed": "",
+     "limo": "",
+     "id": "thehappo",
+     "tier": "premium",
+     "name": "THE HAPPO",
+     "kind": "Hotel",
+     "site": "hakubahospitalitygroup.com",
+     "address": "5090-1 Hokujo, Hakuba-mura, Nagano",
+     "walk": "About 200 metres from the Happo-one resort.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Bags and snow gear stored until check-in (no valuables, food or dangerous items).",
+     "badges": [
+      "200 m to Happo-one",
+      "In-house onsen"
+     ],
+     "facts": [
+      "Calls itself Hakuba's newest and most modern hotel.",
+      "An onsen in the hotel; rooms of 24 to 44 square metres.",
+      "A safe in every room, and a convenience store a minute's walk away."
+     ],
+     "suits": "Skiers who want to walk to Happo-one from a modern hotel in the middle of the village.",
+     "url": "https://hakubahospitalitygroup.com/winter/stays/hotels/the-happo/"
+    },
+    {
+     "confirmed": "",
+     "limo": "Free shuttle to and from Hakuba Station for check-in and check-out.",
+     "id": "summit",
+     "tier": "premium",
+     "name": "Summit Views Hakuba",
+     "kind": "Hotel",
+     "site": "summitviewshakuba.com",
+     "address": "5246 Hokujo, Hakuba-mura, Nagano",
+     "walk": "In the heart of Happo village, steps from the Nakiyama lifts of Happo-one.",
+     "checkin": "Not stated on its site: ask the hotel.",
+     "checkout": "Not stated on its site: ask the hotel.",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "badges": [
+      "By the Nakiyama lifts",
+      "Hot-spring bath"
+     ],
+     "facts": [
+      "A bath on Hakuba Happo Onsen water for staying guests, with a sauna.",
+      "A drying room and ski storage open 24 hours.",
+      "An English-speaking concierge and a coin laundry."
+     ],
+     "suits": "Skiers arriving by train who want an onsen and the Happo-one lifts at the door.",
+     "url": "https://summitviewshakuba.com/"
+    },
+    {
+     "confirmed": "",
+     "limo": "Free shuttle to and from the Happo Bus Terminal, and winter shuttles to three resorts.",
+     "id": "lavigne",
+     "tier": "premium",
+     "name": "Hotel La Vigne Hakuba by Onko Chishin",
+     "kind": "Apartment hotel",
+     "site": "by-onko-chishin.com",
+     "address": "3020-1116 Hokujo, Hakuba-mura, Nagano (Echoland)",
+     "walk": "In Echoland; winter shuttle buses to Happo-one, Hakuba Goryu and Hakuba47, and a free shuttle to the Happo Bus Terminal.",
+     "checkin": "15:00 to 20:00",
+     "checkout": "11:00",
+     "luggage": "Held before check-in and after check-out.",
+     "badges": [
+      "Kitchen in every room",
+      "Shuttles to three resorts"
+     ],
+     "facts": [
+      "Every room has a full kitchen and a washer-dryer.",
+      "A ski rental shop next door.",
+      "No hot spring in the hotel; the nearest public baths are 13 and 18 minutes' walk."
+     ],
+     "suits": "Families and groups who want apartment space in Echoland and a shuttle to Happo, Goryu and Hakuba47.",
+     "url": "https://lavigne.by-onko-chishin.com/en/"
+    },
+    {
+     "confirmed": "",
+     "limo": "Private shuttles: pick-up at Hakuba Station or the Happo Bus Terminal, and to the group's restaurants.",
+     "id": "laneige",
+     "tier": "luxury",
+     "name": "Hotel La Neige",
+     "kind": "Boutique hotel",
+     "site": "hotellaneige.com",
+     "address": "4744 Hokujo, Hakuba-mura, Nagano (Wadano)",
+     "walk": "In Upper Wadano, just across the Sakka slope.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Bags and snow gear stored until check-in (no valuables, food or dangerous items).",
+     "badges": [
+      "Ski butlers",
+      "Steps from the Sakka slope"
+     ],
+     "facts": [
+      "Ski butlers who warm your boots and carry your gear.",
+      "25 individually designed rooms.",
+      "A French restaurant and a bar in the hotel."
+     ],
+     "suits": "Couples and groups who want a small, serviced luxury hotel with dinner in house.",
+     "url": "https://hotellaneige.com/winter/"
+    }
+   ]
+  },
+  {
+   "key": "goryu",
+   "name": "Goryu",
+   "jp": "五竜",
+   "live": true,
+   "intro": [
+    "Goryu is the quieter south end of the Hakuba Valley, in the Kamishiro district: Hakuba Goryu and Hakuba47 share one mountain, with Escal Plaza at the foot as the bus stop, ticket office and information centre. The express buses from Nagano Station and Shinjuku stop there, and Goryu has night skiing in the main season.",
+    "Places to stay here are mostly small pensions and lodges. For more hotels, restaurants and bars, stay in Happo, a valley shuttle ride away."
+   ],
+   "facts": [
+    "The express buses from Nagano Station and Shinjuku stop at Goryu Escal Plaza.",
+    "The Escal Plaza information centre is open 24 hours from 19 December 2026 to 28 March 2027, with lockers and a courier service for skis and boards.",
+    "Hakuba Goryu has night skiing from 19 December 2026 to 19 March 2027; Goryu and Hakuba47 lift tickets need a refundable card deposit.",
+    "In winter the express bus does not carry passengers between Goryu and Cortina: take the valley shuttle."
+   ],
+   "facts_source": "From Hakuba Goryu, the Hakuba Valley Promotion Board, Alpico Kotsu and the hotel's own pages, read on 17 December 2026.",
+   "empty": {
+    "premium": {
+     "line": "No hotel in Goryu has passed our premium checks yet.",
+     "see": [
+      "happo"
+     ]
+    },
+    "luxury": {
+     "line": "No hotel in Goryu has passed our luxury checks yet.",
+     "see": [
+      "happo"
+     ]
+    }
+   },
+   "hotels": [
+    {
+     "confirmed": "",
+     "limo": "",
+     "id": "obergurgl",
+     "tier": "budget",
+     "name": "Pension Obergurgl",
+     "kind": "Pension",
+     "site": "obergurgl.jp",
+     "address": "22203-67 Kamishiro, Hakuba-mura, Nagano",
+     "walk": "180 metres, a 7-minute walk, to Hakuba Goryu.",
+     "checkin": "15:00 (last 20:00)",
+     "checkout": "10:00",
+     "luggage": "Not stated on its site: ask the pension. Parking is allowed before check-in and after check-out.",
+     "badges": [
+      "180 m to Goryu",
+      "Family lofts"
+     ],
+     "facts": [
+      "Family loft rooms for up to six.",
+      "A garden restaurant; breakfast on request.",
+      "Dogs welcome only from mid-April to mid-November, not in the ski season."
+     ],
+     "suits": "Families who want a small pension a short walk from Goryu.",
+     "url": "https://obergurgl.jp/"
+    }
+   ]
+  },
+  {
+   "key": "tsugaike",
+   "name": "Tsugaike",
+   "jp": "栂池",
+   "live": true,
+   "intro": [
+    "Tsugaike Kogen is the north end of the Hakuba Valley, in Otari village: a small resort village at the foot of the Eve gondola. The express bus from Nagano stops in the village, and free valley shuttles link it with Happo and Goryu in the main season.",
+    "Places to stay here are small and mostly simple. GranJam says there is no ATM nearby and locks its door at 23:00, so bring cash and plan your evenings."
+   ],
+   "facts": [
+    "Tsugaike Kogen is in Otari village, not Hakuba village; the express bus from Nagano stops at Tsugaike Kogen.",
+    "The gondola is called Eve; the resort says two pair lifts are suspended this season and its ropeway's 2026-27 operation is still to be announced.",
+    "The free Line-T shuttle runs from 18 December 2026 to 28 March 2027, and the V2 shuttle links Tsugaike with Happo and Goryu from 23 December 2026 to 8 March 2027.",
+    "There is no ATM near GranJam, by its own page: bring cash."
+   ],
+   "facts_source": "From Tsugaike Mountain Resort, the Hakuba Valley Promotion Board, Alpico Kotsu and the hotels' own pages, read on 17 December 2026.",
+   "empty": {
+    "premium": {
+     "line": "No hotel in Tsugaike has passed our premium checks yet.",
+     "see": [
+      "happo"
+     ]
+    },
+    "luxury": {
+     "line": "No hotel in Tsugaike has passed our luxury checks yet.",
+     "see": [
+      "happo"
+     ]
+    }
+   },
+   "hotels": [
+    {
+     "confirmed": "",
+     "limo": "",
+     "id": "granjam",
+     "tier": "budget",
+     "name": "Hotel GranJam Tsugaike",
+     "kind": "Ski hotel",
+     "site": "granjam.jp",
+     "address": "639-1 Chikuni-otsu, Otari-mura, Nagano",
+     "walk": "5 minutes on foot to the Tsugaike gondola base station.",
+     "checkin": "15:00 (call if after 17:00)",
+     "checkout": "10:00",
+     "luggage": "From 7:00 you can leave bags in the changing room before check-in; after check-out, coin lockers only.",
+     "badges": [
+      "Hot spring",
+      "5 minutes to the gondola"
+     ],
+     "facts": [
+      "Men's and women's baths on natural hot-spring water.",
+      "A Japanese dinner of several courses in winter.",
+      "Lift tickets at a discount from the front desk; no entry from 23:00 to 7:00."
+     ],
+     "suits": "Couples and families who want an onsen and a Japanese dinner at Tsugaike.",
+     "url": "https://granjam.jp/"
+    },
+    {
+     "confirmed": "",
+     "limo": "",
+     "id": "unplan",
+     "tier": "budget",
+     "name": "UNPLAN Village Hakuba",
+     "kind": "Hostel",
+     "site": "unplan.jp",
+     "address": "12840-1 Chikuni-otsu, Otari-mura, Nagano",
+     "walk": "Check in a minute's walk from the Tsugaike Kogen bus stop; the second building is next to the Karamatsu slope.",
+     "checkin": "From 15:00 (self check-in after 18:00)",
+     "checkout": "10:00",
+     "luggage": "Before 15:00 in the storage room; after check-out at the front desk until 18:00.",
+     "badges": [
+      "By the bus stop",
+      "Private sauna"
+     ],
+     "facts": [
+      "Mixed and female-only dorms (15 and over) and private rooms.",
+      "A private sauna, a café and a shared kitchen.",
+      "A bar open in winter; no curfew."
+     ],
+     "suits": "Solo travellers and friends on a tight budget.",
+     "url": "https://unplan.jp/hakuba"
+    }
+   ]
+  }
+ ]
+}

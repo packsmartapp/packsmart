@@ -339,6 +339,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `budget_examples.json` | data file read by the scripts above |
 | `budget_examples.mjs` | data file read by the scripts above |
 | `flight_routes.json` | data file read by the scripts above |
+| `hakuba_stays.json` | data file read by the scripts above |
 | `home_map_geo.json` | data file read by the scripts above |
 | `home_map_geo.mjs` | data file read by the scripts above |
 | `home_map_places.json` | data file read by the scripts above |
@@ -367,7 +368,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (30):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea-budget.html`, `south-korea.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`, `where-to-stay-in-tokyo.html`
+**Top-level pages (31):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea-budget.html`, `south-korea.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`, `where-to-stay-in-hakuba.html`, `where-to-stay-in-tokyo.html`
 
 **Pocket Guides (21):** `bkk-pocket.html`, `cnx-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `hkt-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.

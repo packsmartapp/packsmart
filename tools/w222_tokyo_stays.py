@@ -32,17 +32,58 @@ import sys
 
 ROOT = os.getcwd()
 PUB = os.path.join(ROOT, "public")
-OUT = os.path.join(PUB, "where-to-stay-in-tokyo.html")
-URL = "https://www.packsmartapp.com/where-to-stay-in-tokyo"
-DATA = os.path.join(ROOT, "tools", "tokyo_stays.json")
-TITLE = "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury | PackSmart"
-DESC = ("Tokyo hotels area by area, starting with %s: budget, premium and luxury picks with the walk from the "
-        "station, luggage help and the airport bus, from each hotel's own site.")  # %s: the live areas, filled below
+# One generator, two pages (B359, 17 Dec 2026): Tokyo by default; "--place hakuba" builds /where-to-stay-in-hakuba from
+# tools/hakuba_stays.json with Hakuba's own words (tools/w223_hakuba_stays.py runs it). Everything else is shared.
+PLACES = {
+    "tokyo": {
+        "slug": "where-to-stay-in-tokyo", "data": "tokyo_stays.json", "name": "Tokyo",
+        "title": "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury | PackSmart",
+        "desc": ("Tokyo hotels area by area, starting with %s: budget, premium and luxury picks with the walk from the "
+                 "station, luggage help and the airport bus, from each hotel's own site."),
+        "tiers": [("budget", "Budget", "Hostels, capsule hotels and simple business hotels"),
+                  ("premium", "Premium", "Full-service city hotels"),
+                  ("luxury", "Luxury", "Five-star hotels with the views and the service")],
+        "lead": ('Pick the area first, then the hotel. For each one: how far it is from the station in the hotel&rsquo;s own words, '
+                 'whether it holds your bags, and whether the airport bus stops at the door.'),
+        "bus_sum": "say the airport bus stops at or near the door", "bus_label": "Airport bus",
+        "how1": ('<li><b>Close to the station.</b> About ten minutes&rsquo; walk at most, in the hotel&rsquo;s own words, '
+                 'spread around the sides of the station.</li>'),
+        "how2": ('<li><b>Facts from the hotel itself.</b> Check-in, luggage and the airport bus, read on the hotel&rsquo;s own '
+                 'website, with the date we read them.</li>'),
+        "min_tier": 2, "pg_line": "exits, lockers, cash and the last trains",
+    },
+    "hakuba": {
+        "slug": "where-to-stay-in-hakuba", "data": "hakuba_stays.json", "name": "Hakuba",
+        "title": "Where to Stay in Hakuba: Hotels and Lodges by Area | PackSmart",
+        "desc": ("Hakuba hotels and lodges area by area, starting with %s: budget, premium and luxury picks with the walk "
+                 "to the lifts, luggage help and shuttles, from each hotel's own site."),
+        "tiers": [("budget", "Budget", "Lodges, pensions, hostels and simple hotels"),
+                  ("premium", "Premium", "Full-service hotels and serviced apartments"),
+                  ("luxury", "Luxury", "The valley’s top hotels")],
+        "lead": ('Pick the area first, then the place to stay. For each one: how far it is from the lifts or the bus stop in its '
+                 'own words, whether it holds your bags, and whether it runs its own shuttle.'),
+        "bus_sum": "say they run their own shuttle", "bus_label": "Own shuttle",
+        "how1": ('<li><b>Close to the lifts or the bus.</b> In the areas skiers stay in, with the walk or shuttle to the '
+                 'slopes in the hotel&rsquo;s own words.</li>'),
+        "how2": ('<li><b>Facts from the hotel itself.</b> Check-in, luggage and shuttles, read on the hotel&rsquo;s own '
+                 'website, with the date we read them.</li>'),
+        # Hakuba's lodges are small: one good place can stand alone in a tier (B359; Tokyo needs two)
+        "min_tier": 1, "pg_line": "the buses, the lifts and help in the valley",
+    },
+}
+PLACE = sys.argv[sys.argv.index("--place") + 1] if "--place" in sys.argv else "tokyo"
+if PLACE not in PLACES:
+    print("ABORT w222: unknown place %s" % PLACE)
+    sys.exit(1)
+P = PLACES[PLACE]
+OUT = os.path.join(PUB, P["slug"] + ".html")
+URL = "https://www.packsmartapp.com/" + P["slug"]
+DATA = os.path.join(ROOT, "tools", P["data"])
+TITLE = P["title"]
+DESC = P["desc"]  # %s: the live areas, filled below
 # the hotel's own website (D88); utm tags so the hotel sees PackSmart in its own analytics
-UTM = "utm_source=packsmartapp.com&amp;utm_medium=referral&amp;utm_campaign=where-to-stay-in-tokyo"
-TIERS = [("budget", "Budget", "Hostels, capsule hotels and simple business hotels"),
-         ("premium", "Premium", "Full-service city hotels"),
-         ("luxury", "Luxury", "Five-star hotels with the views and the service")]
+UTM = "utm_source=packsmartapp.com&amp;utm_medium=referral&amp;utm_campaign=" + P["slug"]
+TIERS = P["tiers"]
 
 
 def die(msg):
@@ -58,7 +99,7 @@ data = json.load(open(DATA, encoding="utf-8"))
 areas = data["areas"]
 live = [a for a in areas if a.get("live")]
 if not live:
-    die("no live area in tools/tokyo_stays.json")
+    die("no live area in tools/%s" % P["data"])
 # 17 Dec 2026 (Shibuya added): the description, summary box and skyline count every live area
 def names(xs):
     xs = [x.get("short", x["name"]) for x in xs]
@@ -66,7 +107,7 @@ def names(xs):
 DESC = DESC % names(live)
 for k in ("reviewed", "next_review"):
     if not data.get(k):
-        die("tools/tokyo_stays.json: missing %s" % k)
+        die("tools/%s: missing %s" % (P["data"], k))
 for a in live:
     for t, _, _ in TIERS:
         n = sum(1 for h in a["hotels"] if h["tier"] == t)
@@ -80,7 +121,7 @@ for a in live:
                     die("%s: empty %s points to %s, which has no live %s hotels" % (a["key"], t, k, t))
             if not emp.get("line") or not emp.get("see"):
                 die("%s: empty %s needs a line and a see list" % (a["key"], t))
-        elif n < 2:
+        elif n < P["min_tier"]:
             die("%s: only %d %s hotels" % (a["key"], n, t))
     for h in a["hotels"]:
         for k in ("id", "name", "tier", "kind", "site", "walk", "checkin", "checkout", "luggage", "facts", "suits", "url"):
@@ -215,7 +256,7 @@ body{background:var(--ts-paper)}
 """
 
 LD = {"@context": "https://schema.org", "@type": "ItemList",
-      "name": "Where to stay in Tokyo: hotels by area",
+      "name": "Where to stay in %s: hotels by area" % P["name"],
       "itemListElement": []}
 pos = 0
 for a in live:
@@ -224,7 +265,7 @@ for a in live:
             pos += 1
             LD["itemListElement"].append({"@type": "ListItem", "position": pos,
                                           "item": {"@type": "Hotel", "name": h["name"],
-                                                   "address": h.get("address") or "Tokyo, Japan", "url": h["url"]}})
+                                                   "address": h.get("address") or "%s, Japan" % P["name"], "url": h["url"]}})
 LDS = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(LD, ensure_ascii=False).replace("</", "<\\/")
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
@@ -260,12 +301,45 @@ def skyline():
     return "".join(out)
 
 
+# Hakuba: the Northern Alps at dusk over the valley, snow on the peaks, lit chalet windows (our own drawing)
+def mountains():
+    out = ['<svg class="ts-sky" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">',
+           '<defs><linearGradient id="tsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0f23"/>'
+           '<stop offset="1" stop-color="#2a2552"/></linearGradient></defs><rect width="1200" height="200" fill="url(#tsg)"/>',
+           '<circle cx="980" cy="56" r="22" fill="#E94560" opacity=".85"/>']
+    # far range: the peaks with snow caps
+    peaks = [(-40, 150), (90, 62), (210, 120), (330, 40), (470, 110), (590, 52), (720, 104), (850, 30), (990, 96), (1110, 58), (1260, 150)]
+    pts = " ".join("%d,%d" % p for p in peaks)
+    out.append('<polygon points="%s 1260,200 -40,200" fill="#2f2c5c"/>' % pts)
+    for (x0, y0), (x1, y1), (x2, y2) in zip(peaks, peaks[1:], peaks[2:]):
+        if y1 < y0 and y1 < y2:   # a summit: a snow cap a third of the way down each side
+            out.append('<polygon points="%d,%d %d,%d %d,%d %d,%d %d,%d" fill="#eef1fb" opacity=".92"/>' % (
+                x1 + (x0 - x1) * .3, y1 + (y0 - y1) * .3, x1, y1, x1 + (x2 - x1) * .3, y1 + (y2 - y1) * .3,
+                x1 + (x2 - x1) * .14, y1 + (y2 - y1) * .22, x1 + (x0 - x1) * .12, y1 + (y0 - y1) * .24))
+    # near ridge and the snowy valley floor
+    out.append('<path d="M0 160 Q150 128 300 150 T600 146 T900 152 T1200 140 V200 H0Z" fill="#1b1a3a"/>')
+    out.append('<path d="M0 184 Q300 172 600 182 T1200 178 V200 H0Z" fill="#dfe4f2"/>')
+    # small firs and chalets with lit windows
+    for x in range(30, 1200, 74):
+        h = 18 + (x * 7) % 14
+        out.append('<polygon points="%d,%d %d,%d %d,%d" fill="#14132c"/>' % (x, 176 - h, x - 8, 178, x + 8, 178))
+    for x in (160, 420, 640, 880, 1080):
+        out.append('<rect x="%d" y="160" width="34" height="20" fill="#24224a"/><polygon points="%d,162 %d,146 %d,162" fill="#eef1fb"/>'
+                   '<rect x="%d" y="166" width="7" height="7" fill="#f5d27a"/><rect x="%d" y="166" width="7" height="7" fill="#f5d27a" opacity=".7"/>'
+                   % (x, x - 5, x + 17, x + 39, x + 6, x + 21))
+    out.append('</svg>')
+    return "".join(out)
+
+
+SCENE = mountains if PLACE == "hakuba" else skyline
+
+
 def summary():
     hs = [h for a in live for h in a["hotels"]]
     bus = sum(1 for h in hs if h.get("limo"))
     rows = "".join("<li><i>%d</i> %s</li>" % (sum(1 for h in hs if h["tier"] == t), label) for t, label, _ in TIERS)
     return ('<aside class="ts-sum" aria-label="On this page"><b>%d</b><span>hotels in %s so far</span><ul>%s'
-            '<li><i>%d</i> say the airport bus stops at or near the door</li></ul></aside>' % (len(hs), e(names(live)), rows, bus))
+            '<li><i>%d</i> %s</li></ul></aside>' % (len(hs), e(names(live)), rows, bus, P["bus_sum"]))
 
 
 def card(a, h):
@@ -289,7 +363,7 @@ def card(a, h):
             'onclick="if(window.gtag)gtag(\'event\',\'stay_click\',{area:\'%s\',hotel:\'%s\',tier:\'%s\'})">'
             'Hotel&rsquo;s own website<small>%s</small></a></article>') % (
         sub, e(h["kind"]), e(h["name"]), ok, PIN, e(h["walk"]),
-        ('<p class="ts-bus">%s<span><b>Airport bus:</b> %s<small>From the hotel&rsquo;s own site</small></span></p>' % (BUS, e(bus))) if bus else "",
+        ('<p class="ts-bus">%s<span><b>%s:</b> %s<small>From the hotel&rsquo;s own site</small></span></p>' % (BUS, P["bus_label"], e(bus))) if bus else "",
         '<div class="ts-badges">%s</div>' % "".join(badges) if badges else "",
         e(h["checkin"]), e(h["checkout"]), e(h["luggage"]), facts, e(h["suits"]),
         url, a["key"], h["id"], h["tier"], e(host))
@@ -297,14 +371,13 @@ def card(a, h):
 
 body = ['<main class="ts">',
         '<section class="ts-hero"><div class="ts-hero-in"><div><span class="ts-kicker">Hotels by area</span>',
-        '<h1>Where to stay in Tokyo</h1>',
-        '<p>Pick the area first, then the hotel. For each one: how far it is from the station in the hotel&rsquo;s own words, '
-        'whether it holds your bags, and whether the airport bus stops at the door.</p>',
+        '<h1>Where to stay in %s</h1>' % P["name"],
+        '<p>%s</p>' % P["lead"],
         '<p>Facts from each hotel&rsquo;s own website, checked %s. No prices: they change by the night, so check them '
         'on the hotel&rsquo;s own site.</p><p class="ts-rv">Reviewed every three months, last on %s. '
-        '<a href="#how-we-pick">How we pick</a></p></div>%s</div>%s</section>' % (e(data["checked"]), e(data["reviewed"]), summary(), skyline()),
+        '<a href="#how-we-pick">How we pick</a></p></div>%s</div>%s</section>' % (e(data["checked"]), e(data["reviewed"]), summary(), SCENE()),
         '<div class="ts-wrap">',
-        '<div class="ts-areas" role="tablist" aria-label="Tokyo areas">']
+        '<div class="ts-areas" role="tablist" aria-label="%s areas">' % P["name"]]
 for a in areas:
     if a.get("live"):
         body.append('<button class="ts-area" role="tab" id="tab-%s" aria-controls="area-%s" aria-selected="%s" data-area="%s">%s</button>'
@@ -326,8 +399,8 @@ for a in live:
         if not os.path.isfile(os.path.join(PUB, icon.lstrip("/").split("?")[0])):
             die("icon %s missing" % icon)
         body.append('<div class="ts-pg"><img src="%s" alt="" width="40" height="40" loading="lazy">'
-                    '<span>Staying here? Keep the <a href="/%s-pocket?src=stays">%s Pocket Guide</a> on your phone: exits, '
-                    'lockers, cash and the last trains. No app, works offline.</span></div>' % (e(icon), a["pocket"], e(a["pocket_name"])))
+                    '<span>Staying here? Keep the <a href="/%s-pocket?src=stays">%s Pocket Guide</a> on your phone: %s'
+                    '. No app, works offline.</span></div>' % (e(icon), a["pocket"], e(a["pocket_name"]), P["pg_line"]))
     body.append('</div><aside class="ts-facts"><h3>Good to know in %s</h3><ul>' % e(a["name"]))
     for f in a["facts"]:
         body.append("<li>%s</li>" % e(f))
@@ -359,10 +432,7 @@ body.append('<p class="ts-note">Each button goes to the hotel&rsquo;s own websit
 # ratings"); say "sites" only once a second source is read. Scores are used to pick, never shown (D89).
 body.append('<section class="ts-how" id="how-we-pick"><h2>How we pick</h2>'
             '<p class="ts-howlead">Four things decide which hotels are here, and the list changes as they change.</p><ol>'
-            '<li><b>Close to the station.</b> About ten minutes&rsquo; walk at most, in the hotel&rsquo;s own words, '
-            'spread around the sides of the station.</li>'
-            '<li><b>Facts from the hotel itself.</b> Check-in, luggage and the airport bus, read on the hotel&rsquo;s own '
-            'website, with the date we read them.</li>'
+            + P["how1"] + P["how2"] +
             '<li><b>Rated well by guests.</b> We read each hotel&rsquo;s public guest rating and number of reviews on a '
             'major booking site. A hotel needs a good score from enough reviews to stay on the list.</li>'
             '<li><b>Reviewed every three months.</b> Hotels whose ratings slip drop off, and hotels guests rate well '
@@ -411,4 +481,22 @@ if "<loc>%s</loc>" % URL not in sm:
         die("sitemap.xml: </urlset> not found once")
     sm = sm.replace("</urlset>", "  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-17</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>" % URL, 1)
     open(sm_path, "w", encoding="utf-8").write(sm)
-print("w222 done. /where-to-stay-in-tokyo, %d live area(s), %d hotels%s" % (len(live), pos, "" if page == old else " (written)"))
+# B359: a line in the Hakuba article (w112) after "Arriving", where it says to send bags to your hotel.
+# Re-run w222 --place hakuba after w112.
+if PLACE == "hakuba":
+    ap = os.path.join(PUB, "blog", "hakuba.html")
+    art = open(ap, encoding="utf-8").read()
+    if "ps-hkstays-link" not in art:
+        anchor = '<h2 id="around">'
+        if art.count(anchor) != 1:
+            die("hakuba.html: the Getting around heading not found once")
+        line = ('<p class="ps-hkstays-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;'
+                'border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">Choosing a base? Our '
+                '<a href="/where-to-stay-in-hakuba?src=art_hakuba" style="color:#00C9A7;text-decoration:underline;">'
+                'where to stay in Hakuba</a> page lists hotels and lodges in Happo, Goryu and Tsugaike, '
+                'with which ones hold your bags and which run their own shuttle.</p>\n\n')
+        art = art.replace(anchor, line + anchor)
+        open(ap, "w", encoding="utf-8").write(art)
+        print("w222: link added to /blog/hakuba")
+
+print("w222 done. /%s, %d live area(s), %d hotels%s" % (P["slug"], len(live), pos, "" if page == old else " (written)"))
