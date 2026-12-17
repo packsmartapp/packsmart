@@ -23,6 +23,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `add-ga4-fix.sh`
 - `add-ga4.sh`
 - `add-schema.sh`
+- `as_390.png`
 - `dd.png`
 - `package-lock.json`
 - `package.json`

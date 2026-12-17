@@ -441,6 +441,42 @@
       "what": "Tokyo Station and Ginza hotels: check-in, luggage and airport bus facts (read 17 Dec 2026), and the bus company's stop list",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md",
       "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Tokyo Station and Ginza pages; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-01-09",
+      "what": "Asakusa: OMO3's building closure (5-7 Jan 2027) and The Gate Hotel's closed night (7 Jan 2027) are over: remove both lines",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
+      "how": "Edit the two hotels' facts in tools/tokyo_stays.json, re-run w222."
+    },
+    {
+      "due": "2027-01-22",
+      "what": "Dormy Inn EXPRESS Asakusa's power cut (21 Jan 2027) is over: remove that line",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
+      "how": "Edit its facts, re-run w222."
+    },
+    {
+      "due": "2027-02-13",
+      "what": "Ryokan Asakusa Shigetsu's closure (12 Jan to 5 Feb 2027) and bath works (to 12 Feb) are over: remove the line",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
+      "how": "Re-read the inn's news; edit its facts, re-run w222."
+    },
+    {
+      "due": "2027-02-27",
+      "what": "Dormy Inn EXPRESS Asakusa: building work next door planned to end 26 Feb 2027",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
+      "how": "Re-read the hotel's notice; remove or update the line, re-run w222."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Asakusa: Richmond Hotel Premier Asakusa International's chain site was in emergency maintenance on 17 Dec 2026 ('serious vulnerability'); Hotel Keihan's site was offline for a long period to 13 Nov 2026 with no reason given",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
+      "how": "Re-read both chains' notices; if Richmond is back with no breach reported, offer it to the owner; if Keihan reports a breach, drop it with the owner's OK."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Asakusa hotels: check-in, luggage and airport bus facts (read 17 Dec 2026); whether Asakusa View Hotel's room renewal (named on Trip.com, Oct 2026) shows on its own site",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
+      "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Asakusa View Hotel stop; update the note and the JSON, re-run w222."
     }
   ]
 }
