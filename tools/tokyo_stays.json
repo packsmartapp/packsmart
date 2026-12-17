@@ -48,30 +48,6 @@
      "confirmed": ""
     },
     {
-     "id": "bookandbed",
-     "tier": "budget",
-     "name": "BOOK AND BED TOKYO SHINJUKU",
-     "kind": "Hostel",
-     "site": "bookandbedtokyo.com",
-     "address": "Kabukicho APM Bldg. 8F, 1-27-5 Kabukicho, Shinjuku-ku, Tokyo",
-     "walk": "8 minutes from Shinjuku Station's East Exit; 1 minute from Seibu-Shinjuku Station. East side, Kabukicho.",
-     "checkin": "16:00",
-     "checkout": "11:00",
-     "luggage": "Holds bags before check-in, and after check-out until 16:00 at no charge (a fee after that).",
-     "limo": "",
-     "badges": [
-      "24-hour front desk"
-     ],
-     "facts": [
-      "Beds built into bookshelves, on the 8th floor with night views.",
-      "Showers open 24 hours, except 11:00 to 12:00 for cleaning.",
-      "Guests must be 3 or older, and the person booking 18 or older."
-     ],
-     "suits": "Solo travellers and book lovers who want one memorable night. Nightlife is close, and so is the noise.",
-     "url": "https://bookandbedtokyo.com/en/shinjuku/",
-     "confirmed": ""
-    },
-    {
      "id": "tokyustay",
      "tier": "budget",
      "name": "Tokyu Stay Shinjuku",

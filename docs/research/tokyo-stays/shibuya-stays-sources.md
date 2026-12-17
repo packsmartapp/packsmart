@@ -280,4 +280,4 @@ Trip.com's public guest score for each pick, out of 10, with its review count, r
 | Shibuya Granbell Hotel | Premium | 686255 | 8.6 | 256 | yes |
 | sequence MIYASHITA PARK | Premium | 52170500 | 8.5 | 332 | yes |
 | Cerulean Tower Tokyu Hotel | Luxury | 994633 | 9.4 | 433 | yes |
-| TRUNK(HOTEL) CAT STREET | Luxury | 8338454 | 8.9 | 46 | **no** (fewer than 100 reviews) |
+| TRUNK(HOTEL) CAT STREET | Luxury | 8338454 | 8.9 | 46 | **no** (fewer than 100 reviews): kept 17 Dec 2026 (owner), a small hotel with a high score; watch at the next review |

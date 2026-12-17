@@ -62,7 +62,9 @@ Tier: **Budget** (hostel, independent). Reason: it calls itself "IMANO TOKYO HOS
 - Note: the page carries a notice of possible unauthorised access to its booking system ("TEMAIRAZU"); it asks guests to confirm bookings directly (shinjuku@imano.jp). Worth knowing before we link or list it.
 - Who it suits (ours): solo travellers and backpackers, women wanting a female dorm, groups of up to five in the family room; Shinjuku-sanchome side, quieter than Kabukicho.
 
-## BOOK AND BED TOKYO SHINJUKU
+## Dropped: BOOK AND BED TOKYO SHINJUKU
+Dropped 17 Dec 2026 (owner): guest score 7.9 out of 10, below the bar (see Guest ratings). Kept here as a record; reconsider at the next review.
+
 Tier: **Budget** (hostel). Reason: it calls itself "The bookstore you can sleep in"; beds built into bookshelves, shared showers.
 
 - Official site: `https://bookandbedtokyo.com/en/shinjuku/`
@@ -311,7 +313,7 @@ Trip.com's public guest score for each pick, out of 10, with its review count, r
 | Hotel | Tier | Trip.com ID | Score /10 | Reviews | Meets the bar |
 |---|---|---|---|---|---|
 | Shinjuku Washington Hotel | Budget | 994914 | 8.6 | 6636 | yes |
-| BOOK AND BED TOKYO SHINJUKU | Budget | 16019585 | 7.9 | 222 | **no** (score below 8.0) |
+| BOOK AND BED TOKYO SHINJUKU | Budget | 16019585 | 7.9 | 222 | **no** (score below 8.0): dropped 17 Dec 2026 (owner: "Drop BOOK AND BED only") |
 | Tokyu Stay Shinjuku | Budget | 2509720 | 9.2 | 503 | yes |
 | Hotel Villa Fontaine Tokyo-Shinjuku | Budget | 749516 | 8.9 | 265 | yes |
 | JR Kyushu Hotel Blossom Shinjuku | Premium | 1857678 | 9.1 | 1082 | yes |
