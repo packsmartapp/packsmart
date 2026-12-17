@@ -104,6 +104,7 @@ FAQ = [
 
 CSS = """<style id="ho-css">
 .ho-go{gap:8px}
+.ho-area{display:block;margin-top:6px;color:#0a8f78;font-weight:700;text-decoration:underline}
 .ho-city{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#E94560;color:#fff;font-weight:700;font-size:.9rem;line-height:1.2;text-decoration:none;border:1.5px solid #E94560}
 .ho-city:hover{background:#c9334d;border-color:#c9334d}
 .ho-city+.ho-city{background:rgba(255,255,255,.55);color:#c42e4a}
@@ -153,6 +154,10 @@ def card(key, name, cities, links):
                  % (links[k]["url"], esc(lab)))
     line = ("Hotels, hostels and apartments in %s." % cities[0][0] if len(cities) == 1
             else "Hotels, hostels and apartments.")
+    # 17 Dec 2026 (B349): our own Tokyo hotels-by-area page, under the Tokyo card's city button
+    if key == "kanto":
+        line += (' <a class="ho-area" href="/where-to-stay-in-tokyo?src=hotels" '
+                 'onclick="if(window.gtag)gtag(\'event\',\'stays_link\',{from:\'hotels\'})">Where to stay in Tokyo, area by area &rarr;</a>')
     return ('<div class="tp-card" data-ps-placement="hotelspage-%s">%s<h3>%s</h3><p class="ho-line">%s</p>'
             '<div class="tp-go ho-go">%s</div></div>' % (key, T.pic(key), esc(name), line, btns))
 
