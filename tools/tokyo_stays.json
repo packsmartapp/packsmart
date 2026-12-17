@@ -1226,7 +1226,233 @@
   },
   {
    "key": "ueno",
-   "name": "Ueno"
+   "name": "Ueno",
+   "jp": "上野",
+   "live": true,
+   "pocket": "ueno",
+   "pocket_name": "Ueno Station",
+   "intro": [
+    "Ueno suits a trip that starts at Narita: the Skyliner runs straight to Keisei Ueno, and Ueno Park, its museums and the zoo are on the doorstep. Asakusa is a short ride away on the Ginza Line.",
+    "Keisei Ueno, for the airport trains, is its own station, separate from JR Ueno, so check which one your hotel names. The streets south of the park, around Ameyoko and Okachimachi, are busy and full of food; the Shinobazu Pond and Yanaka side is calmer."
+   ],
+   "facts": [
+    "The Skyliner runs from Narita Airport Terminal 2 and 3 to Keisei Ueno in as little as 41 minutes.",
+    "A Tokyo Tourist Information Center sits in front of Keisei Ueno's ticket gate, open 9:30 to 18:30 every day.",
+    "Ueno Park is 2 minutes from JR Ueno (use the Park Exit or the Panda Bridge) and 1 minute from Keisei Ueno. It is open 5:00 to 23:00.",
+    "The park has about 1,200 cherry trees, and lotus covers Shinobazu Pond in late July."
+   ],
+   "facts_source": "From Keisei's Skyliner pages, GO TOKYO, the Tokyo Metropolitan Government's Ueno Park pages and JR East's station map, read between 23 November and 5 December 2026.",
+   "empty": {
+    "luxury": {
+     "line": "No hotel in Ueno has passed our luxury checks yet.",
+     "see": [
+      "asakusa",
+      "tokyostation"
+     ]
+    }
+   },
+   "hotels": [
+    {
+     "id": "dormy",
+     "tier": "budget",
+     "name": "Dormy Inn Ueno-Okachimachi",
+     "kind": "Business hotel",
+     "site": "dormy-hotels.com",
+     "address": "6-7-22 Ueno, Taito-ku, Tokyo",
+     "walk": "1 minute from Exit A8 of Ueno-Hirokoji and Ueno-Okachimachi (Ginza and Oedo lines), 5 minutes from JR Ueno (Hirokoji Exit), 6 minutes from Keisei Ueno for the Skyliner.",
+     "checkin": "15:00 (the chain's usual time)",
+     "checkout": "11:00 (the chain's usual time)",
+     "luggage": "Bags the hotel agrees to are held before check-in and after check-out; no valuables or fragile items (the chain's own words).",
+     "limo": "",
+     "badges": [
+      "Top-floor bath",
+      "Ameyoko a minute away"
+     ],
+     "facts": [
+      "A top-floor bath with a half-open-air pool, separate for men and women, with a sauna and a cold plunge.",
+      "Free late-night ramen from 21:30 to 23:00 every day.",
+      "Rooms of 13 to 15 square metres."
+     ],
+     "suits": "Budget travellers who want a hot bath after a day in Ueno Park, a minute from the subway and next to Ameyoko.",
+     "url": "https://dormy-hotels.com/dormyinn/hotels/ueno/",
+     "confirmed": ""
+    },
+    {
+     "id": "fresaokachimachi",
+     "tier": "budget",
+     "name": "Sotetsu Fresa Inn Ueno-Okachimachi",
+     "kind": "Business hotel",
+     "site": "sotetsu-hotels.com",
+     "address": "1-20-8 Ueno, Taito-ku, Tokyo",
+     "walk": "1 minute from Ueno-Hirokoji Exit A4 (Ginza Line), 3 minutes from JR Okachimachi (North Exit), 5 minutes from Keisei Ueno, 7 minutes from JR Ueno (Shinobazu Exit).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk before check-in and after check-out, on the same day only, never overnight.",
+     "limo": "",
+     "badges": [
+      "Card or QR only",
+      "Self check-in"
+     ],
+     "facts": [
+      "Cashless only: pay by card or QR code. The coin laundry takes cash only.",
+      "Self check-in machines, microwaves and a breakfast box in the ground-floor cafe.",
+      "No breakfast from 31 December 2026 to 4 January 2027; back from 5 January."
+     ],
+     "suits": "Budget travellers who want a plain room between Ameyoko and Shinobazu Pond; not for travellers paying cash.",
+     "url": "https://sotetsu-hotels.com/fresa-inn/okachimachi/",
+     "confirmed": ""
+    },
+    {
+     "id": "resol",
+     "tier": "budget",
+     "name": "Hotel Resol Ueno",
+     "kind": "Business hotel",
+     "site": "resol-hotel.jp",
+     "address": "7-2-9 Ueno, Taito-ku, Tokyo",
+     "walk": "1 minute from JR Ueno (Asakusa or Iriya Exit) and from Exit 9 of the Ginza and Hibiya lines, 6 minutes from Keisei Ueno.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk before check-in and after check-out.",
+     "limo": "",
+     "badges": [
+      "Shoes-off rooms",
+      "No breakfast"
+     ],
+     "facts": [
+      "Rooms are shoes-off, 15 to 20 square metres.",
+      "A gallery of Ueno-inspired works by up-and-coming artists, and a coin laundry.",
+      "No breakfast in the hotel since April 2026."
+     ],
+     "suits": "Couples and solo travellers who want a calm, design-minded room right by JR Ueno, and will eat breakfast out.",
+     "url": "https://en.www.resol-hotel.jp/ueno/",
+     "confirmed": ""
+    },
+    {
+     "id": "stella",
+     "tier": "budget",
+     "name": "Hotel Sunroute \"Stella\" Ueno",
+     "kind": "Business hotel",
+     "site": "sotetsu-hotels.com",
+     "address": "7-7-1 Ueno, Taito-ku, Tokyo",
+     "walk": "2 minutes from JR Ueno (Asakusa Exit) and from Exit 9 of the Ginza and Hibiya lines, 5 minutes from the Keisei line.",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "",
+     "badges": [
+      "Simmons beds",
+      "Coin laundry"
+     ],
+     "facts": [
+      "Simmons beds, down duvets and smart TVs in every room.",
+      "Single rooms from 14.6 square metres, some in a modern Japanese style.",
+      "A Western restaurant and a coin laundry."
+     ],
+     "suits": "Solo travellers who want a simple room two minutes from JR Ueno, for the Shinkansen north or an early start.",
+     "url": "https://sotetsu-hotels.com/sunroute/stellarueno/",
+     "confirmed": ""
+    },
+    {
+     "id": "mgueno",
+     "tier": "premium",
+     "name": "Mitsui Garden Hotel Ueno",
+     "kind": "City hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "3-19-7 Higashi-ueno, Taito-ku, Tokyo",
+     "walk": "2 minutes from JR Ueno (Asakusa Exit), 1 minute from Exit 1 of the Ginza and Hibiya lines, 6 minutes from Keisei Ueno for the Skyliner.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site; the chain offers same-day luggage delivery to the airport for a fee.",
+     "limo": "",
+     "badges": [
+      "Panda Rooms",
+      "Closed 6 Jan 2027"
+     ],
+     "facts": [
+      "A floor of Panda Rooms, all decorated with panda motifs; rooms for up to three.",
+      "An Italian restaurant on the 1st floor; breakfast with Western, Japanese and vegetarian choices.",
+      "Closed for one day on 6 January 2027: no one may stay after 11:00 that day; check-in on 7 January from 15:00."
+     ],
+     "suits": "Families and first-timers who want a polished room by JR Ueno, a restaurant downstairs, and panda rooms for the children.",
+     "url": "https://www.gardenhotels.co.jp/ueno/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "mondaypremium",
+     "tier": "premium",
+     "name": "hotel MONday Premium Ueno-Okachimachi",
+     "kind": "City hotel",
+     "site": "hotel-monday.com",
+     "address": "3-41-7 Taito, Taito-ku, Tokyo",
+     "walk": "About 1 minute from Naka-Okachimachi Exit 1 (Hibiya Line); within 5 minutes of JR Okachimachi, Ueno-Okachimachi (Oedo Line) and Ueno-Hirokoji (Ginza Line).",
+     "checkin": "15:00",
+     "checkout": "10:00",
+     "luggage": "Held free before check-in and after check-out; collect them the same day. No valuables, fragile items or food.",
+     "limo": "",
+     "badges": [
+      "Skytree breakfast view",
+      "Rooms for groups"
+     ],
+     "facts": [
+      "Breakfast on the top floor, looking out at Tokyo Skytree.",
+      "Rooms suited to groups.",
+      "The entrance is locked after midnight: use the intercom, and tell the hotel if you will arrive after midnight."
+     ],
+     "suits": "Friends and families who want a smart room between Ueno and Akihabara, with four lines within five minutes.",
+     "url": "https://hotel-monday.com/en/okachimachi/",
+     "confirmed": ""
+    },
+    {
+     "id": "tabiueno",
+     "tier": "premium",
+     "name": "TABI Ueno",
+     "kind": "Apartment hotel",
+     "site": "hotel-monday.com",
+     "address": "2-19-6 Higashi-Ueno, Taito-ku, Tokyo",
+     "walk": "About 3 minutes from JR Ueno (Panda Bridge exit), 1 minute from Exit 3 of the Ginza and Hibiya lines, 6 minutes from Keisei Ueno.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held free before check-in and after check-out; collect them the same day. No valuables, fragile items or food.",
+     "limo": "",
+     "badges": [
+      "Rooms for up to 6",
+      "Opened April 2026"
+     ],
+     "facts": [
+      "Rooms of about 38 to 40 square metres for up to six, with a kitchen (no hob) and a washer-dryer.",
+      "No breakfast.",
+      "The entrance is locked after midnight: use the intercom, and tell the hotel if you will arrive after midnight."
+     ],
+     "suits": "Families and groups of up to six who want one big room with a kitchen and a washer near JR Ueno.",
+     "url": "https://hotel-monday.com/en/tabi/locations/ueno/",
+     "confirmed": ""
+    },
+    {
+     "id": "mondayapart",
+     "tier": "premium",
+     "name": "MONday Apart Premium Ueno",
+     "kind": "Apartment hotel",
+     "site": "hotel-monday.com",
+     "address": "1-7-6 Kitaueno, Taito-ku, Tokyo",
+     "walk": "6 to 10 minutes from JR Ueno (Iriya Exit), as its pages say; about 6 minutes from Iriya (Hibiya Line).",
+     "checkin": "15:00",
+     "checkout": "10:00",
+     "luggage": "Held free before check-in and after check-out; collect them the same day. No valuables, fragile items or food.",
+     "limo": "",
+     "badges": [
+      "Kitchen and washer",
+      "Tatami corner"
+     ],
+     "facts": [
+      "Rooms for up to six, some with a raised tatami area.",
+      "An IH kitchen, rice cooker, washer-dryer and large fridge in each room.",
+      "The entrance is locked after midnight: use the intercom, and tell the hotel if you will arrive after midnight."
+     ],
+     "suits": "Families who want to cook and do laundry, with a tatami corner for small children, on the quieter north side of Ueno.",
+     "url": "https://hotel-monday.com/en/apartment/ueno/",
+     "confirmed": ""
+    }
+   ]
   },
   {
    "key": "roppongi",

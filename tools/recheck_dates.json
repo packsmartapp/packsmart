@@ -477,6 +477,24 @@
       "what": "Asakusa hotels: check-in, luggage and airport bus facts (read 17 Dec 2026); whether Asakusa View Hotel's room renewal (named on Trip.com, Oct 2026) shows on its own site",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md",
       "how": "Re-read each hotel's own access, FAQ and luggage pages and limousinebus.co.jp's Asakusa View Hotel stop; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-01-07",
+      "what": "Ueno: Mitsui Garden Hotel Ueno's one-day closure on 6 Jan 2027 and Sotetsu Fresa Inn Ueno-Okachimachi's breakfast break (31 Dec 2026 to 4 Jan 2027) are over",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ueno-stays-sources.md",
+      "how": "Remove the closure badge and fact from Mitsui Garden and the breakfast line from Fresa Inn; re-run w222."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Ueno: Sotetsu Hotels' site and member system notice (both Sotetsu hotels in Ueno, as in Tokyo Station)",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ueno-stays-sources.md",
+      "how": "Re-read Sotetsu's notice; if a breach is reported, drop both with the owner's OK."
+    },
+    {
+      "due": "2027-03-17",
+      "what": "Ueno hotels: check-in, luggage and walking facts (read 17 Dec 2026); whether a luxury hotel now passes our checks (GRAND MONday Ueno Okachimachi had 42 reviews)",
+      "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ueno-stays-sources.md",
+      "how": "Re-read each hotel's own access, FAQ and luggage pages; update the note and the JSON, re-run w222."
     }
   ]
 }

@@ -70,7 +70,17 @@ for k in ("reviewed", "next_review"):
 for a in live:
     for t, _, _ in TIERS:
         n = sum(1 for h in a["hotels"] if h["tier"] == t)
-        if n < 2:
+        # an area may leave a tier empty when nothing passed our checks (D90, B355): it names where to look instead
+        emp = a.get("empty", {}).get(t)
+        if emp:
+            if n:
+                die("%s: %s is marked empty but has %d hotels" % (a["key"], t, n))
+            for k in emp.get("see", []):
+                if not any(b["key"] == k and sum(1 for h in b["hotels"] if h["tier"] == t) for b in live):
+                    die("%s: empty %s points to %s, which has no live %s hotels" % (a["key"], t, k, t))
+            if not emp.get("line") or not emp.get("see"):
+                die("%s: empty %s needs a line and a see list" % (a["key"], t))
+        elif n < 2:
             die("%s: only %d %s hotels" % (a["key"], n, t))
     for h in a["hotels"]:
         for k in ("id", "name", "tier", "kind", "site", "walk", "checkin", "checkout", "luggage", "facts", "suits", "url"):
@@ -160,6 +170,8 @@ body{background:var(--ts-paper)}
 .ts-tier small{display:block;font-weight:500;font-size:.74rem;color:#8a889a;margin-top:2px}
 .ts-tierp p.ts-tierline{margin:0 0 12px;color:#555;font-size:.95rem}
 .ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ts-empty{grid-column:1/-1;margin:0;padding:16px 18px;background:#fff;border:1px dashed #b9c6c2;border-radius:12px;font-size:1rem;line-height:1.55}
+.ts-empty a{color:#0a8f78;font-weight:700}
 .ts-card{background:#fff;border:1px solid var(--ts-line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0}
 .ts-card h3{font-size:1.12rem;line-height:1.25;color:var(--ts-navy);margin:0 0 2px;text-wrap:balance}
 .ts-kind{font-size:.76rem;font-weight:700;color:var(--ts-tealdk);text-transform:uppercase;letter-spacing:.04em}
@@ -323,14 +335,19 @@ for a in live:
     body.append('<div class="ts-tiers" role="tablist" aria-label="%s hotels by kind">' % e(a["name"]))
     for i, (t, label, line) in enumerate(TIERS):
         n = sum(1 for h in a["hotels"] if h["tier"] == t)
-        body.append('<button class="ts-tier" role="tab" id="tt-%s-%s" aria-controls="tp-%s-%s" aria-selected="%s" data-tier="%s">%s<small>%d hotels</small></button>'
-                    % (a["key"], t, a["key"], t, "true" if i == 0 else "false", t, label, n))
+        body.append('<button class="ts-tier" role="tab" id="tt-%s-%s" aria-controls="tp-%s-%s" aria-selected="%s" data-tier="%s">%s<small>%s</small></button>'
+                    % (a["key"], t, a["key"], t, "true" if i == 0 else "false", t, label, ("%d hotels" % n) if n else "none yet"))
     body.append('</div>')
     for i, (t, label, line) in enumerate(TIERS):
         body.append('<div class="ts-tierp" id="tp-%s-%s" role="tabpanel" aria-labelledby="tt-%s-%s"%s><p class="ts-tierline">%s.</p><div class="ts-grid">'
                     % (a["key"], t, a["key"], t, "" if i == 0 else " hidden", e(line)))
         for h in [h for h in a["hotels"] if h["tier"] == t]:
             body.append(card(a, h))
+        emp = a.get("empty", {}).get(t)
+        if emp:
+            see = [b for k in emp["see"] for b in live if b["key"] == k]
+            links = " or ".join('<a href="#%s-%s">%s</a>' % (b["key"], t, e(b["name"])) for b in see)
+            body.append('<p class="ts-empty">%s For %s nearby, see %s.</p>' % (e(emp["line"]), e(label.lower()), links))
         body.append('</div></div>')
     body.append('</section>')
 
@@ -370,7 +387,9 @@ document.querySelectorAll('.ts-area[data-area]').forEach(function(b){b.addEventL
  pick(a,cur(a));try{history.replaceState(null,'','#'+a)}catch(e){}});});
 document.querySelectorAll('.ts-tier').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.ts-panel').id.slice(5),t=b.getAttribute('data-tier');
  pick(a,t);try{history.replaceState(null,'','#'+a+'-'+t)}catch(e){}if(window.gtag)gtag('event','stay_tier',{area:a,tier:t});});});
-var m=/^#([a-z]+)(?:-(budget|premium|luxury))?$/.exec(location.hash);if(m)pick(m[1],m[2]||'budget');
+function fromHash(go){var m=/^#([a-z]+)(?:-(budget|premium|luxury))?$/.exec(location.hash);if(!m)return;pick(m[1],m[2]||'budget');
+ if(go){var t=document.querySelector('.ts-areas');if(t)t.scrollIntoView({block:'start'});}}
+fromHash(false);window.addEventListener('hashchange',function(){fromHash(true);});
 })();</script>""")
 # the GA4 placement script, the same as w179's (affiliate_view per card once half on screen, affiliate_interact on a tap)
 w179 = open(os.path.join(ROOT, "tools", "w179_placement_script.py"), encoding="utf-8").read()
