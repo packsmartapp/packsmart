@@ -44,11 +44,9 @@ PARTNERS = [
     ("Japan Bullet Train", "Shinkansen tickets"),
     ("12Go", "trains, buses and ferries in Asia; our booking page book.packsmartapp.com is run by 12Go"),
     ("Trip.com", "hotels and flights"),
-    ("Kiwi.com", "flights"),
     ("TourRadar", "guided multi-day tours"),
     ("Arigato Travel", "food, sake and city tours in Japan"),
     ("Viator", "tours, activities and attraction tickets"),
-    ("Aviasales", "flight search"),
 ]
 FOOT = "Plus flight and hotel price search powered by Travelpayouts"
 KEEP_PILLS = []   # Tripadvisor pill removed 23 Nov 2026 (owner): nothing on the site links to Tripadvisor

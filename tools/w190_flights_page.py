@@ -1,10 +1,16 @@
 """w190: build public/flights.html, "Flights", in the look of /tours and /activities (12 Dec 2026, B227, owner: "flights
 and hotels are not done", then "yes, build flights").
 
+Since 17 Dec 2026 (B334, D87, owner: "Start the switch") every flight link goes to Trip.com, our direct partner
+(Allianceid 8011242, SID 303108282, the same account as /hotels), not Aviasales: in the owner's price check on 17 Dec
+2026 Trip.com was about 10% cheaper on every matching flight (Delhi-Tokyo, Mumbai-Bangkok), and Aviasales, a
+metasearch, paid nothing on low-cost airlines such as IndiGo.
+
 What is on it:
-- the flight search the page always had: the partner's white-label search (tpwdg.com/wl_web/main.js?wl_id=15248, marker
-  711400), its results under it (#tpwl-tickets); when the address carries ?flightSearch= the page shows only the search
-  and its results, as before;
+- a flight search of our own (from, to, dates, travellers): it opens Trip.com's flight results for those dates
+  (/flights/showfarefirst, trip_sub1 "flightspage-search"); a city we do not list, or typed as a 3-letter code that is
+  not ours, opens Trip.com's flight search page to finish there. The white-label search (wl_id=15248) and the price
+  calendar widget are gone with Aviasales;
 - "Popular routes": pick where you fly from (London, Paris, New York, Toronto, Dubai, Singapore, Sydney, Kuala Lumpur,
   Manila, Jakarta, Delhi, Mumbai, Bengaluru; Paris, Toronto, Dubai and Sydney added 12 Dec 2026, B239, their routes checked
   in a browser that day (Sydney-Osaka and Toronto-San Jose showed no fares, not used); ?from=<code> or the visitor's time zone picks one first, a zone with no exact match by its region (REGION),
@@ -13,12 +19,12 @@ What is on it:
   aviasales.com/?origin=<IATA>&destination=<IATA>, which shows the cheapest dates for that route with no dates to type.
   The links are in tools/flight_routes.json (made once; also listed in tools/tp_subid_links.json so w121 leaves them).
   Every route was opened in a browser on 12 Dec 2026 and showed fares; routes that did not (Mumbai-Seoul, Kuala Lumpur-
-  Bangkok, Manila-Sapporo, Jakarta-Osaka) are not used. To add a route: open the route page, check it shows "Cheapest
-  tickets" with fares, make the link through the API with sub ID "flights", add it to both json files.
-- a price calendar under the route cards (#calendar, owner 12 Dec 2026: "yes, add the price calendar"): the flight
-  partner's calendar widget (tp.media, promo 4041, Sub ID "flightscal" after the marker) for one route, the place picked
-  above and a destination from its cards; it loads only when it comes near the screen, and redraws on a new choice
-  (GA4 flights_calendar). A day opens the partner's search for those dates, tracked.
+  Bangkok, Manila-Sapporo, Jakarta-Osaka) are not used. Since 17 Dec 2026 each card links Trip.com's route page
+  /flights/<from>-to-<to>/airfares-<o>-<d>/ (CITY below gives Trip.com's city code and the name in the address),
+  trip_sub1 "flights-<o>-<d>"; tools/flight_routes.json is now just the list of routes. To add a route: add it there
+  and to ORDER, and open its Trip.com page in a browser to see it shows fares.
+- the "from" fares on the cards (api/route-fares.js) still come from Travelpayouts' flight price data (recent searches
+  across booking sites), said as such on the page.
 - No hotel box since 12 Dec 2026 (owner: "not required now in flights page, as we have a dedicated hotels page"):
   hotels live on /hotels (w191); the disclosure line links there.
 
@@ -45,7 +51,7 @@ ROUTES = os.path.join(ROOT, "tools", "flight_routes.json")
 TITLE = "Flights: Search Fares and Popular Routes | PackSmart"
 DESC = ("Search flights, or start from a popular route from London, Paris, New York, Toronto, Dubai, Singapore, "
         "Sydney, Asia or India and see the cheapest dates.")
-WL = '<script type="module" src="https://tpwdg.com/wl_web/main.js?wl_id=15248"></script>\n'
+TRIP = "Allianceid=8011242&SID=303108282"   # our Trip.com affiliate account (the same as /hotels)
 
 # where you fly from: code, name, the time zones that pick it first
 FROM = [
@@ -104,25 +110,37 @@ ORDER = {
     "SYD": "TYO BKK DPS SIN SEL HAN KUL SGN LON",
 }
 HERO_FAN = ("selfie-pisa", "selfie-wall", "selfie-london")  # selfies at Pisa, the Great Wall and Tower Bridge (owner, 12 Dec 2026)
-# the flight partner's price calendar widget (Travelpayouts widgets, promo 4041), Sub ID "flightscal" after the marker,
-# our colours, round trip 7 to 14 days; __O__ and __D__ are filled in by the page's script
-CAL = ("https://tp.media/content?currency=usd&trs=508747&shmarker=711400.flightscal&searchUrl=www.aviasales.com%2Fsearch"
-       "&locale=en&powered_by=false&origin=__O__&destination=__D__&one_way=false&only_direct=false&period=year"
-       "&range=7%2C14&primary=%2300C9A7&color_background=%23ffffff&dark=%230f0f23&light=%23FFFFFF&achieve=%23E94560"
-       "&promo_id=4041&campaign_id=100")
+# Trip.com's city code and the name in its route addresses, for every code on the page (Jakarta and Baku by city code)
+CITY = {
+    "LON": ("lon", "london"), "PAR": ("par", "paris"), "NYC": ("nyc", "new-york"), "YTO": ("yto", "toronto"),
+    "DXB": ("dxb", "dubai"), "SIN": ("sin", "singapore"), "SYD": ("syd", "sydney"), "KUL": ("kul", "kuala-lumpur"),
+    "MNL": ("mnl", "manila"), "CGK": ("jkt", "jakarta"), "DEL": ("del", "delhi"), "BOM": ("bom", "mumbai"),
+    "BLR": ("blr", "bangalore"), "TYO": ("tyo", "tokyo"), "OSA": ("osa", "osaka"), "SPK": ("spk", "sapporo"),
+    "FUK": ("fuk", "fukuoka"), "OKA": ("oka", "okinawa"), "BKK": ("bkk", "bangkok"), "DPS": ("dps", "bali"),
+    "SGN": ("sgn", "ho-chi-minh-city"), "HAN": ("han", "hanoi"), "SEL": ("sel", "seoul"), "CMB": ("cmb", "colombo"),
+    "KTM": ("ktm", "kathmandu"), "MLE": ("mle", "male"), "GYD": ("bak", "baku"), "ROM": ("rom", "rome"),
+    "BCN": ("bcn", "barcelona"), "LIS": ("lis", "lisbon"), "ATH": ("ath", "athens"), "ZRH": ("zrh", "zurich"),
+    "CUN": ("cun", "cancun"), "MEX": ("mex", "mexico-city"), "SJO": ("sjo", "san-jose"),
+}
+
+
+def trip_route(o, d):
+    (oc, on), (dc, dn) = CITY[o], CITY[d]
+    return "https://www.trip.com/flights/%s-to-%s/airfares-%s-%s/?%s&trip_sub1=flights-%s-%s" % (on, dn, oc, dc, TRIP, oc, dc)
+
 
 FAQ = [
     ("What does this page do?",
-     "It searches flights for your route and dates through a partner's flight search, which compares fares from airlines "
-     "and booking sites. The popular routes open the cheapest dates the search has found for that route, so you can see "
-     "when it is cheaper to fly before you choose dates."),
+     "It opens a partner's flight booking site with the flights for your route and dates. The popular routes open the "
+     "partner's page for that route, with its fares by month, so you can see when it is cheaper to fly before you "
+     "choose dates."),
     ("Does PackSmart sell tickets?",
-     "No. PackSmart does not sell tickets or take payments. You compare fares on the partner's search and book with the "
-     "airline or booking site you choose. The search and the route cards are partner links: PackSmart may earn a "
+     "No. PackSmart does not sell tickets or take payments. You compare fares and book on the partner's site, under "
+     "its terms. The search and the route cards are partner links: PackSmart may earn a "
      "commission at no extra cost to you."),
     ("Why did the fare change when I opened it?",
-     "Fares change often, and the cheapest dates come from recent searches, so the fare can differ when you pick your "
-     "dates. Check the total with bags and seats on the booking page before you pay."),
+     "Fares change often, and the \u201cfrom\u201d fares on the cards come from recent searches, so the fare can differ "
+     "when you pick your dates. Check the total with bags and seats on the booking page before you pay."),
     ("Do I need a visa?",
      "It depends on your passport, where you live and every country on the way, including transit stops. Check the "
      "official rules for each country before you book. For Japan, our visa check tells you from your passport."),
@@ -130,7 +148,6 @@ FAQ = [
 
 CSS = """<style id="fl-css">
 .fl-search{padding:44px 0 10px;position:relative;z-index:2}
-.tp-box ul{list-style:disc outside}  /* the flight search widget loads a page-wide reset (@layer isolation) that drops list bullets */
 .fl-box{background:#fff;border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -30px rgba(15,15,35,.55),0 10px 24px -16px rgba(15,15,35,.25)}
 .fl-box>p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
 /* the search as a boarding pass (owner, 12 Dec 2026: "make it look cooler"): a navy stub with the title and a barcode, a perforated tear line, the search below */
@@ -146,12 +163,20 @@ CSS = """<style id="fl-css">
 .fl-tear::before{left:-34px}.fl-tear::after{right:-34px}
 .fl-in{padding:12px 20px 16px}
 .fl-in>p.fl-tip{margin:0 0 6px;color:var(--muted);font-size:.85rem}
-#tpwl-search{min-height:120px}
-#tpwl-tickets{min-height:0}
+/* our own search form (17 Dec 2026, B334) */
+.fl-form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 110px auto;gap:10px;align-items:end;margin:0}
+.fl-form label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);min-width:0}
+.fl-form input,.fl-form select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:1rem;color:var(--ink);height:48px;padding:0 12px;border:1.5px solid #d9d4ea;border-radius:12px;background:#fff;min-width:0}
+.fl-form input:focus,.fl-form select:focus{outline:none;border-color:#00C9A7;box-shadow:0 0 0 3px rgba(0,201,167,.18)}
+.fl-form button{font:inherit;font-weight:700;font-size:1rem;height:48px;padding:0 20px;border:0;border-radius:12px;background:#E94560;color:#fff;cursor:pointer;white-space:nowrap}
+.fl-form button:hover{background:#c42e4a}
+.fl-err{color:#c42e4a;font-size:.85rem;margin:8px 0 0;font-weight:700}
+@media (max-width:980px){.fl-form{grid-template-columns:1fr 1fr}.fl-form button{grid-column:1/-1}}
+@media (max-width:420px){.fl-form{gap:8px}}
 .fl-disc{font-size:.8rem;color:#6b7080;margin:12px 0 0;line-height:1.5}
 .fl-disc a,.tp-faq a{color:#00866f;font-weight:700}
 .fl-from{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
-.fl-from button,.fl-to button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 15px;border-radius:999px;border:1.5px solid #E94560;background:rgba(255,255,255,.6);color:#c42e4a;cursor:pointer;line-height:1.2}
+.fl-from button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 15px;border-radius:999px;border:1.5px solid #E94560;background:rgba(255,255,255,.6);color:#c42e4a;cursor:pointer;line-height:1.2}
 .fl-from button:hover{background:#fff}
 .fl-from button[aria-pressed="true"]{background:#E94560;color:#fff}
 .fl-lab{font-weight:700;margin:0 0 10px;color:var(--ink)}
@@ -177,30 +202,44 @@ a.tp-card.fl-rt{color:inherit;text-decoration:none;gap:0;padding-bottom:14px}
 .fl-rt .fl-go{margin-top:auto;padding-top:10px;border-top:2px dashed rgba(15,15,35,.12);color:#c42e4a;font-weight:700;font-size:.92rem}
 .fl-rt .fl-sp{flex:1;min-height:10px}
 .fl-rt:hover .fl-go{text-decoration:underline}
-/* the price calendar under a departure board (owner: "make it look cooler"): the route in big codes, destination chips */
-.fl-cal{margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -30px rgba(15,15,35,.5)}
-.fl-board{color:#fff;padding:18px 20px 16px;background:radial-gradient(50% 120% at 100% 0%,rgba(233,69,96,.28),transparent 60%),linear-gradient(120deg,#13142e,#24275a)}
-.fl-board .fl-k{color:#5ee6cc;font-weight:700;font-size:.85rem;margin:0 0 6px}
-.fl-board h3{margin:0;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.fl-board h3 span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 10px}
-.fl-board h3 svg{width:30px;height:22px;fill:#E94560}
-.fl-board p{margin:10px 0 0;color:#c9cce6;font-size:.9rem;line-height:1.45}
-.fl-to{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.fl-to button{border-color:rgba(255,255,255,.35);background:transparent;color:#fff;font-size:.86rem;padding:7px 12px}
-.fl-to button:hover{background:rgba(255,255,255,.1)}
-.fl-to button[aria-pressed="true"]{background:#00C9A7;border-color:#00C9A7;color:#0f0f23}
-#flCal{min-height:420px;padding:6px 4px 0}
-.fl-cal small{display:block;color:#777;font-size:.78rem;padding:4px 20px 14px}
-@media (max-width:760px){.fl-board{padding:16px 14px 14px}#flCal{min-height:380px;padding:4px 0 0}.fl-cal small{padding:4px 14px 12px}}
 @media (max-width:760px){.fl-box{padding:14px 12px 12px}.fl-pass-box{padding:0}.fl-stub{padding:14px}.fl-bar{display:none}.fl-in{padding:10px 12px 14px}.fl-tear{margin:0 14px}.fl-tear::before{left:-26px}.fl-tear::after{right:-26px}}
-body.showing-results .tp-hero,body.showing-results .fl-hide{display:none}
-body.showing-results .fl-search{margin-top:0;padding-top:90px}
 </style>"""
 
 JS = """<script>
 (function(){
-  if (location.search.indexOf('flightSearch') > -1) document.body.classList.add('showing-results');
-  var tz = __TZ__, rg = __RG__, CAL = __CAL__, bar = document.getElementById('flFrom');
+  // our own flight search: opens the partner's results for the route and dates (17 Dec 2026, B334)
+  var f = document.getElementById('flForm'), C0 = __CODES__, TRIP = __TRIP__, CODES = {};
+  for (var n in C0) CODES[n.toLowerCase()] = C0[n];
+  if (f) {
+    var dd = document.getElementById('flDd'), rd = document.getElementById('flRd');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var day = function (x) { return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
+    var t0 = new Date(); dd.min = rd.min = day(t0);
+    dd.addEventListener('change', function () { rd.min = dd.value || day(t0); if (rd.value && rd.value < dd.value) rd.value = ''; });
+    var code = function (v) {
+      v = (v || '').trim(); var k = v.toLowerCase();
+      if (CODES[k]) return CODES[k];
+      if (/^[a-z]{3}$/i.test(v)) return k;
+      return '';
+    };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var o = code(f.elements.from.value), d = code(f.elements.to.value), err = document.getElementById('flErr'), u;
+      err.hidden = true;
+      if (o && d && o === d) { err.textContent = 'Pick two different cities.'; err.hidden = false; return; }
+      if (o && d && dd.value) {
+        u = 'https://www.trip.com/flights/showfarefirst?dcity=' + o + '&acity=' + d + '&ddate=' + dd.value +
+            (rd.value ? '&rdate=' + rd.value + '&triptype=rt' : '&triptype=ow') + '&class=y&quantity=' + f.elements.pax.value +
+            '&searchboxarg=t&' + TRIP + '&trip_sub1=flightspage-search';
+      } else {
+        u = 'https://www.trip.com/flights/?' + TRIP + '&trip_sub1=flightspage-search';
+      }
+      if (typeof gtag === 'function') gtag('event', 'flights_search', { from: o || 'other', to: d || 'other', placement: 'flightspage-search' });
+      var w = window.open(u, '_blank', 'noopener');
+      if (!w) location.href = u;
+    });
+  }
+  var tz = __TZ__, rg = __RG__, bar = document.getElementById('flFrom');
   if (!bar) return;
   var btns = bar.querySelectorAll('button'), panels = document.querySelectorAll('.fl-panel');
   function pick(code, track) {
@@ -212,34 +251,6 @@ JS = """<script>
     return true;
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-o'), true); }); });
-  // the price calendar: one route at a time, the destinations of the place picked above; loads when it comes near the screen
-  var tos = document.getElementById('flTo'), box = document.getElementById('flCal'), from = '', to = '', seen = false;
-  var bo = document.getElementById('flBo'), bd = document.getElementById('flBd');
-  function draw() {
-    if (bo) { bo.textContent = from; bd.textContent = to; }
-    if (!seen || !from || !to) return;
-    box.innerHTML = '';
-    var sc = document.createElement('script');
-    sc.async = true; sc.charset = 'utf-8';
-    sc.src = CAL.replace('__O__', from).replace('__D__', to);
-    box.appendChild(sc);
-  }
-  function setTo(d) {
-    to = d;
-    tos.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === d ? 'true' : 'false'); });
-  }
-  function fill(code) {
-    from = code; var keep = to; tos.innerHTML = '';
-    var first = '';
-    document.querySelectorAll('.fl-panel[data-o="' + code + '"] .fl-rt').forEach(function (a) {
-      var d = a.getAttribute('data-d'), li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-d', d); b.textContent = a.querySelector('.fl-r small').textContent;
-      b.addEventListener('click', function () { setTo(d); draw(); if (typeof gtag === 'function') gtag('event', 'flights_calendar', { from: from, to: d }); });
-      li.appendChild(b); tos.appendChild(li); if (!first) first = d;
-    });
-    setTo(keep && tos.querySelector('button[data-d="' + keep + '"]') ? keep : first);
-    draw();
-  }
   // live "from" fares on the route cards (api/route-fares.js), once per departure city; the cards work without them
   var fares = {};
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
@@ -257,11 +268,7 @@ JS = """<script>
     }).catch(function () {});
   }
   var p0 = pick;
-  pick = function (code, track) { var ok = p0(code, track); if (ok) { loadFares(code); if (tos && box) fill(code); } return ok; };
-  if (tos && box) {
-    var go = function () { if (!seen) { seen = true; draw(); } };
-    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '400px' }); io.observe(box); } else go();
-  }
+  pick = function (code, track) { var ok = p0(code, track); if (ok) loadFares(code); return ok; };
   var q = (new URLSearchParams(location.search).get('from') || '').toUpperCase(), z = '';
   try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   var r = tz[z] || '';
@@ -282,10 +289,14 @@ def esc(s):
 
 
 def routes():
-    r = json.load(open(ROUTES, encoding="utf-8"))
-    for k, link in r.items():
-        if not re.fullmatch(r"[A-Z]{3}-[A-Z]{3}", k) or not re.fullmatch(r"https://aviasales\.tpo\.lu/[A-Za-z0-9]+", link):
-            die("flight_routes.json: bad entry %s %s" % (k, link))
+    r = {}
+    for k in json.load(open(ROUTES, encoding="utf-8")):
+        if not re.fullmatch(r"[A-Z]{3}-[A-Z]{3}", k) or k in r:
+            die("flight_routes.json: bad or repeated route %s" % k)
+        o, d = k.split("-")
+        if o not in CITY or d not in CITY:
+            die("no Trip.com city code for " + k)
+        r[k] = trip_route(o, d)
     return r
 
 
@@ -301,9 +312,20 @@ def route_card(o, oname, d, link):
             '<span class="fl-fare" data-d="%s" hidden></span>'
             '<div class="fl-pass"><div><b>%s</b><small>%s</small></div><span class="fl-path" aria-hidden="true">%s</span>'
             '<div class="fl-r"><b>%s</b><small>%s</small></div></div>'
-            '<h3>%s</h3><p class="fl-c">%s</p><span class="fl-sp"></span><span class="fl-go">See the cheapest dates &rarr;</span></a>'
+            '<h3>%s</h3><p class="fl-c">%s</p><span class="fl-sp"></span><span class="fl-go">See fares by month &rarr;</span></a>'
             % (d, link, T.pic(scene), d, o, esc(oname), PLANE, d, esc(name), esc(name) + ", " + esc(country),
                "Return flights from " + esc(oname)))
+
+
+def codes():
+    """City name (lower case, as typed) to Trip.com's city code, for the search form: our cities and their codes."""
+    out = {}
+    names = dict((o, n) for o, n, _ in FROM)
+    names.update((d, v[0]) for d, v in TO.items())
+    for k, (c, _) in CITY.items():
+        out[names[k]] = c
+        out[k.lower()] = c
+    return out
 
 
 def write_api_routes(r):
@@ -342,8 +364,8 @@ def build_body(r):
     return ('<main class="tp"><div class="tp-fly" aria-hidden="true"><i></i></div>'
             '<section class="tp-hero">' + T.walkers() + '<div class="tp-wrap"><div><p class="tp-kick">Flights</p>'
             '<h1>Find your flight, then the cheapest dates to fly</h1>'
-            '<p class="tp-lead">Search your route and dates below, or start from a popular route: each one shows the '
-            'cheapest dates found for it, before you choose yours.</p>'
+            '<p class="tp-lead">Search your route and dates below, or start from a popular route: each one opens its '
+            'fares by month, so you can see when it is cheaper to fly before you choose dates.</p>'
             '<ul class="tp-jump"><li><a href="#routes">Popular routes</a></li>'
             '<li><a href="/hotels?src=flights">Hotels</a></li><li><a href="/activities?src=flights">Attractions</a></li></ul>'
             '<p class="tp-note">The search and the route cards are partner links: PackSmart may earn a '
@@ -352,20 +374,23 @@ def build_body(r):
             '<div class="fl-stub"><span class="fl-ic" aria-hidden="true">__PLANE__</span><div><h2>Search flights</h2>'
             '<small>Any route, any dates</small></div><span class="fl-bar" aria-hidden="true"></span></div>'
             '<div class="fl-tear" aria-hidden="true"></div><div class="fl-in">'
-            '<p class="fl-tip">Change the language and currency inside the search.</p>'
-            '<div id="tpwl-search"></div><div id="tpwl-tickets"></div>'
-            '<p class="fl-disc">PackSmart is not a travel agency. The flight search is run by a partner: when you pick a '
-            'result, you book on the airline&rsquo;s or booking site&rsquo;s own page, under its terms. Fares change '
-            'often. <a href="/terms">Full terms</a></p></div></div></div></section>'
+            '<form class="fl-form" id="flForm" novalidate>'
+            '<label for="flO">From<input id="flO" name="from" list="flCities" autocomplete="off" placeholder="City" required></label>'
+            '<label for="flD">To<input id="flD" name="to" list="flCities" autocomplete="off" placeholder="City" required></label>'
+            '<label for="flDd">Depart<input id="flDd" name="ddate" type="date" required></label>'
+            '<label for="flRd">Return (optional)<input id="flRd" name="rdate" type="date"></label>'
+            '<label for="flPax">Travellers<select id="flPax" name="pax">__PAX__</select></label>'
+            '<button type="submit">Search flights</button></form>'
+            '<datalist id="flCities">__CITIES__</datalist>'
+            '<p class="fl-err" id="flErr" role="alert" hidden></p>'
+            '<p class="fl-disc">Opens the partner&rsquo;s flight search in a new tab (partner link). PackSmart is not a '
+            'travel agency: you book on the partner&rsquo;s site, under its terms. Fares change often. '
+            '<a href="/terms">Full terms</a></p></div></div></div></section>'
             '<section class="tp-sec fl-hide" id="routes"><div class="tp-wrap"><h2>Popular routes</h2>'
             '<p class="fl-lab">Where do you fly from?</p><ul class="fl-from" id="flFrom">%s</ul>'
             '<p class="fl-note" id="flNote" hidden>&ldquo;From&rdquo; fares are the lowest return fares found in recent '
-            'searches, in US dollars. They change often; the dates and the final fare are on the partner&rsquo;s page.</p>%s'
-            '<div class="fl-cal" id="calendar" data-ps-placement="flightspage-calendar"><div class="fl-board">'
-            '<p class="fl-k">Price calendar</p><h3 aria-live="polite"><span id="flBo">DEL</span>__PLANE__<span id="flBd">TYO</span></h3>'
-            '<p>Fares found for each month and day, for a round trip of 7 to 14 days. Tap a month to see its days, '
-            'then a day to search it (partner search).</p><ul class="fl-to" id="flTo" aria-label="Destination"></ul></div>'
-            '<div id="flCal"></div><small>Fares come from recent searches and change often.</small></div></div></section>'
+            'flight searches across booking sites, in US dollars. They change often; the dates and the final fare are on '
+            'the partner&rsquo;s page.</p>%s</div></section>'
             '<section class="tp-fit fl-hide"><div class="tp-wrap"><div class="tp-box"><h2>Before you book</h2><ul>'
             '<li>check the total with bags and seats</li><li>check the entry and transit rules for every stop</li>'
             '<li>leave time between flights on separate tickets</li></ul></div></div></section>'
@@ -413,13 +438,17 @@ def main():
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", head, flags=re.S)
     if head.count("</head>") != 1 or tail.count("</body>") != 1:
         die("about.html: </head> or </body> not found once")
-    head = head.replace("</head>", WL + T.FONTS + T.CSS + CSS + jsonld() + "</head>", 1)
+    head = head.replace("</head>", T.FONTS + T.CSS + CSS + jsonld() + "</head>", 1)
     tz = {z: o for o, _, zs in FROM for z in zs}
-    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CAL__", json.dumps(CAL)) + T.placement_script().rstrip() + "\n</body>", 1)
-    page = head + build_body(r) + tail
+    tail = tail.replace("</body>", JS.replace("__TZ__", json.dumps(tz)).replace("__RG__", json.dumps(REGION)).replace("__CODES__", json.dumps(codes())).replace("__TRIP__", json.dumps(TRIP)) + T.placement_script().rstrip() + "\n</body>", 1)
+    cities = "".join('<option value="%s"></option>' % esc(n) for n in sorted(codes()) if len(n) > 3)
+    pax = "".join('<option%s>%d</option>' % (" selected" if i == 1 else "", i) for i in range(1, 10))
+    page = head + build_body(r).replace("__CITIES__", cities).replace("__PAX__", pax) + tail
+    if "aviasales" in page or "tp.media" in page:
+        die("flights.html: an Aviasales link or widget is left")
     if page.count('id="nav"') != 1 or page.count('<footer class="footer">') != 1:
         die("flights.html: menu or footer not found exactly once")
-    for need in ('id="tpwl-search"', 'id="tpwl-tickets"', "wl_id=15248"):
+    for need in ('id="flForm"', 'id="flCities"'):
         if page.count(need) != 1:
             die("flights.html: %s not found the expected number of times" % need)
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""

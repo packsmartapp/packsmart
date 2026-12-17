@@ -304,7 +304,7 @@ LINKS = {
     "tours": ["Compare guided multi-day Japan tours", "https://www.tourradar.com/d/japan?utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=budget-tours", True],
     "tours_family": ["Compare family-friendly multi-day Japan tours", "https://www.tourradar.com/srp/d-japan?age_range=13-17%2C7-12&adults=2&children=2&utm_source=partner-traveller-1471305&utm_medium=ambassador&utm_campaign=family-tours", True],
     "esim": ["See eSIM data plans for Japan", "https://airalo.tpo.lu/u2N5qgJl", True],
-    "flights": ["Search flights", "https://aviasales.tpo.lu/E6VxsbuE", True],
+    "flights": ["Search flights", "https://www.trip.com/flights/?Allianceid=8011242&SID=303108282&trip_sub1=budget-flights", True],   # Trip.com flights (17 Dec 2026, B334, D87)
     "cars": ["Compare rental car prices", "https://discovercars.tpo.lu/boS5HCXO", True],   # the rental car partner's Travelpayouts link (owner, 29 Nov 2026)
     "hotels": ["Compare hotel prices", "https://www.trip.com/t/EcsTc1Ml6U2", True],   # the Japan hotel link already on the Japan articles (D46 keeps it for hotels); fallback
     "hotels_nt": ["Hotels in Tokyo", "https://www.trip.com/t/e4IyfbKsLX2", True],   # trip_sub1 budget-hotels-tokyo (owner, 28 Nov 2026)
@@ -312,7 +312,7 @@ LINKS = {
     "hotels_no": ["Hotels in Osaka", "https://www.trip.com/t/1OsGXPLsLX2", True],   # trip_sub1 budget-hotels-osaka (owner, 28 Nov 2026)
     "hotels_nf": ["Hotels in Fukuoka", "https://www.trip.com/t/3hasj7GSNX2", True],
     "hotels_nhr": ["Hotels in Hiroshima", "https://www.trip.com/t/fTed7Og2OX2", True],   # trip_sub1 budget-hotels-hiroshima (owner, 1 Dec 2026)   # trip.com tracked link for Fukuoka (owner, 30 Nov 2026)
-    "hotels_nh": ["Hotels in Sapporo", "https://www.trip.com/t/Fs5qalMsLX2", True],   # trip_sub1 budget-hotels-sapporo (owner, 28 Nov 2026)   # Aviasales, Sub ID budget-flights (28 Nov 2026)
+    "hotels_nh": ["Hotels in Sapporo", "https://www.trip.com/t/Fs5qalMsLX2", True],   # trip_sub1 budget-hotels-sapporo (owner, 28 Nov 2026)
     "jrpass": ["Japan Rail Pass", "https://www.getyourguide.com/s/?q=japan%20rail%20pass&partner_id=D7IXONS&cmp=ps-budget-jrpass", True],
     "insurance": ["Get a travel medical insurance quote", "https://safetywing.com/nomad-insurance?referenceID=26492686&campaign=ari---website---trip-planner---dec-2026&utm_campaign=ari---website---trip-planner---dec-2026&utm_source=26492686&utm_medium=Ambassador", True],   # the planner's own campaign (owner created it 1 Dec 2026)
 }

@@ -340,7 +340,7 @@ async function sendWords(req, res, b, email, country, origin) {
 // The calculator's settings come in as its own short query string (letters, numbers, = and &) and are checked here; the
 // partner links are fixed below (the same Sub IDs as the page; w86 checks they match).
 const BUDGET_LINKS = [
-  ['flights', 'Flights', 'Search flights', 'https://aviasales.tpo.lu/45WKB8x7'],
+  ['flights', 'Flights', 'Search flights', 'https://www.trip.com/flights/?Allianceid=8011242&SID=303108282&trip_sub1=budget-flights'],
   ['hotels_nt', 'Hotels in Tokyo (book early)', 'Compare hotel prices in Tokyo', 'https://www.trip.com/t/e4IyfbKsLX2'],
   ['hotels_nk', 'Hotels in Kyoto (book early)', 'Compare hotel prices in Kyoto', 'https://www.trip.com/t/4JsycAMsLX2'],
   ['hotels_no', 'Hotels in Osaka (book early)', 'Compare hotel prices in Osaka', 'https://www.trip.com/t/1OsGXPLsLX2'],
