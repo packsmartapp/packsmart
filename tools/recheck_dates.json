@@ -531,6 +531,12 @@
       "what": "Ikebukuro hotels: check-in, luggage and walking facts (read 17 Dec 2026); whether a premium or luxury hotel now passes (Hotel Metropolitan, Sunshine City Prince and Tokyu Stay Ikebukuro were out on 17 Dec 2026)",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ikebukuro-stays-sources.md",
       "how": "Re-read each hotel's own pages and limousinebus.co.jp's Ikebukuro stops; update the note and the JSON, re-run w222."
+    },
+    {
+      "due": "2027-01-05",
+      "what": "Shinagawa stays (held, owner: \"Hold until 5 Jan\"): only 2 budget picks on 17 Dec 2026; re-read InterContinental Tokyo Shinagawa, Tokyo Marriott, JW Marriott Hotel Tokyo, Tokyu Stay Takanawa, Toyoko Inn and APA for facts and D91 notices",
+      "where": "docs/research/tokyo-stays/shinagawa-stays-sources.md, tools/tokyo_stays.json",
+      "how": "If Premium or Luxury can be filled, add the area (live) to the JSON, re-run w222 and the chain; else ask the owner again."
     }
   ]
 }
