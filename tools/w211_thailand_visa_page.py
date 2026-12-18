@@ -41,7 +41,7 @@ import budget_banner_th  # noqa: E402
 W = "w211"
 OUT = os.path.join(PUB, "thailand-visa.html")
 URL = "https://www.packsmartapp.com/thailand-visa"
-TITLE = "Do I Need a Visa for Thailand? Rules by Passport | PackSmart"
+TITLE = "Thailand Visa Requirements 2027: Do I Need a Visa? | PackSmart"
 DESC = ("Who can visit Thailand without a visa from 15 September 2026, for how long, the free TDAC arrival card and the e-visa. Check your passport on official rules.")
 NOTE = os.path.join(ROOT, "docs", "research", "thailand", "entry-sources.md")
 GUIDE = os.path.join(PUB, "blog", "thailand-travel-packing-guide.html")
