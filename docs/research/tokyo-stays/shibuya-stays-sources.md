@@ -8,7 +8,7 @@ Picks (17 Dec 2026): within about 10 minutes' walk of Shibuya Station, spread we
 
 | Tier | West (Dogenzaka, Shinsen) | South (Sakuragaoka, Stream, New South Exit) | North and east (Miyamasuzaka, Miyashita Park, Jinnan, Cat Street) |
 |---|---|---|---|
-| Budget (5) | Tokyu Stay Shibuya | JR-East Hotel Mets Shibuya; Tokyu Stay Shibuya Shin-Minamiguchi | Shibuya Tokyu REI Hotel; The Millennials Shibuya |
+| Budget (4) | (Tokyu Stay Shibuya dropped 18 Dec 2026) | JR-East Hotel Mets Shibuya; Tokyu Stay Shibuya Shin-Minamiguchi | Shibuya Tokyu REI Hotel; The Millennials Shibuya |
 | Premium (4) | Shibuya Excel Hotel Tokyu | SHIBUYA STREAM HOTEL; Shibuya Granbell Hotel | sequence MIYASHITA PARK |
 | Luxury (2) | | Cerulean Tower Tokyu Hotel | TRUNK(HOTEL) CAT STREET |
 
@@ -82,6 +82,8 @@ Tier: **Budget** (apartment-style business hotel, Tokyu Stay chain). Reason: pla
 - Who it suits (ours): longer stays and families who want to wash clothes in the room; south side, a short walk to Ebisu-bound streets.
 
 ## Tokyu Stay Shibuya
+
+**Dropped 18 Dec 2026 (D91, owner: "Drop Tokyu Stay Shibuya").** The Tokyu Stay chain's notice "メール誤送信による個人情報漏えいに関するお詫びとお知らせ" (3 April 2026, read 18 Dec 2026) says an employee emailed guest data by mistake to one employee of a contractor, who deleted it: names, some employers and booking details (booking number, hotel, room type, dates) of guests who stayed 1 Apr 2025 to 31 Jan 2026 at Tokyu Stay Osaka Hommachi, Tokyu Stay Mercure Osaka Namba and "東急ステイ渋谷" (this hotel); 95,986 people; no misuse confirmed. The notice is on the chain's news page, not the hotel's; dropped because it names this hotel's bookings, as with the Rihga hotels in Shiodome. Tokyu Stay Shibuya Shin-Minamiguchi is not named and stays.
 Tier: **Budget** (apartment-style business hotel, Tokyu Stay chain). Reason: as above; quieter Shinsen side.
 
 - Official site: `https://www.tokyustay.co.jp/hotel/SIB/` (English: `https://www.tokyustay.co.jp/e/hotel/SIB/`)

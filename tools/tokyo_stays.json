@@ -313,29 +313,6 @@
      "confirmed": ""
     },
     {
-     "id": "tokyustay",
-     "tier": "budget",
-     "name": "Tokyu Stay Shibuya",
-     "kind": "Apartment-style hotel",
-     "site": "tokyustay.co.jp",
-     "address": "8-14 Shinsencho, Shibuya-ku, Tokyo",
-     "walk": "8 minutes from Exit A0, 10 minutes from the JR West Exit, 3 minutes from Shinsen Station. West side.",
-     "checkin": "15:00",
-     "checkout": "11:00",
-     "luggage": "Before check-in, and after check-out the same day.",
-     "badges": [
-      "Washer-dryer in the room",
-      "24-hour front desk"
-     ],
-     "facts": [
-      "Washer-dryer and a microwave in the rooms, a kitchenette in some.",
-      "On the quieter Shinsen side, past Dogenzaka."
-     ],
-     "suits": "Longer stays on a budget, a little away from the crowds.",
-     "url": "https://www.tokyustay.co.jp/en/hotel/shibuya-tokyo/",
-     "confirmed": ""
-    },
-    {
      "id": "millennials",
      "tier": "budget",
      "name": "The Millennials Shibuya",
