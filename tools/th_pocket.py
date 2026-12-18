@@ -289,7 +289,7 @@ PAGE_HTML = """<!DOCTYPE html>
 <div class="how" id="instHow"><b>iPhone and iPad (Safari):</b> tap Share, then <b>Add to Home Screen</b>. <b>Android (Chrome):</b> tap the &#8942; menu, then <b>Add to Home screen</b>.
 <ol><li>Open it once from the new icon while you are online.</li><li>Wait for <b>Ready offline &check;</b> at the top.</li></ol></div></div>
 <main class="panels" id="panels">%(panels)s
-<p class="foot">Facts from @FOOTSRC@, read %(checked)s. Rules, fares and hours change: check on the spot. <a href="/how-we-check?src=pk_@K@">How we check facts</a> &middot; <a href="/privacy">Privacy</a><br>No app, no sign-up. By <a href="/?src=pk_@K@">PackSmart</a>.</p>
+<p class="foot">Facts from @FOOTSRC@, read %(checked)s. Rules, fares and hours change: check on the spot. <a href="/how-we-check?src=pk_@K@">How we check facts</a> &middot; <a href="/privacy-policy">Privacy</a><br>No app, no sign-up. By <a href="/?src=pk_@K@">PackSmart</a>.</p>
 </main>
 <nav class="tabs" role="tablist" aria-label="Sections">%(tabs)s</nav>
 <a class="wa" id="waShare" href="https://wa.me/?text=%(wa)s" target="_blank" rel="noopener">Send to a buddy</a>
