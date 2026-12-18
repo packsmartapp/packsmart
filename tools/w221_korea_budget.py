@@ -39,8 +39,7 @@ import korea_visa_block  # noqa: E402
 
 W = "w221"
 TITLE = "South Korea Trip Cost Calculator: Official Prices | PackSmart"
-DESC = ("Add up a South Korea trip: Seoul's palaces, N Seoul Tower, the AREX train, the Climate Card, the KORAIL PASS "
-        "and Jeju sights at their official prices, plus your own hotel and food. Checked 17 December 2026.")
+DESC = ("Add up a South Korea trip: Seoul's palaces, N Seoul Tower, the AREX, the KORAIL PASS and Jeju sights at official prices, plus your own hotel and food.")
 TR = ("https://www.tourradar.com/d/south-korea?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador"
       "&amp;utm_campaign=ps-southkoreabudget-tours")
 TR_TOP = TR.replace("ps-southkoreabudget-tours", "ps-southkoreabudget-tours-top")

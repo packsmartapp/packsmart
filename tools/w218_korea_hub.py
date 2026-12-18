@@ -32,8 +32,7 @@ import budget_banner_kr  # noqa: E402
 import korea_visa_block  # noqa: E402
 
 TITLE = "South Korea Travel Hub: K-ETA, Airports, Transport | PackSmart"
-DESC = ("South Korea from official sources: visa-free entry and the K-ETA, Incheon to Seoul by AREX and bus, "
-        "T-money, KTX, money, help numbers and seasons. Checked 17 December 2026.")
+DESC = ("South Korea from official sources: visa-free entry and the K-ETA, Incheon to Seoul, T-money, KTX, money, help numbers and seasons. Checked 17 December 2026.")
 TR = ("https://www.tourradar.com/d/south-korea?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador"
       "&amp;utm_campaign=ps-koreahub-tours")
 W = "w218"

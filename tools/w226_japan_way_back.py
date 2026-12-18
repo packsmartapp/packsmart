@@ -17,7 +17,15 @@ This script:
    ?src=pk_<key>, pgTrack `pg_hub`.
 3. Shows the trip cost calculator's "< Japan" link on phones too (w86 hides it below 700px).
 
-Run after the page generators, w76, w93, w86, w222, w224 and w223; then w97, w72, w200. Idempotent (markers), asserting.
+B384 (18 Dec 2026, owner: "We have to do the thailand and korea, but first let,s finish Japan one"): the same way back for
+the Thailand and South Korea pages. A "🇹🇭 Thailand" or "🇰🇷 South Korea" pill after the logo on their articles
+(data-country="thailand" or "south-korea"), hubs (as current), the Thailand visa page and the two trip cost calculators
+(?src=nav_th / nav_kr, GA4 `nav_thailand` / `nav_korea`), and the same slim "< Thailand hub" line at the top of the first
+tab ("Arriving") of the four Thai airport Pocket Guides (bkk, dmk, hkt, cnx; their hub card sits lower, in a later tab).
+The two calculators already show their back link on phones.
+
+Run after the page generators, w76, w93, w86, w222, w224 and w223, and after w205, w206, w207, w208, w211, w214, w215, w218,
+w221 and w213; then w97, w72, w200. Idempotent (markers), asserting.
 """
 import glob, json, os, re, sys
 
@@ -38,33 +46,50 @@ PILL_CSS = ('<style id="ps-jpsec-css">.ps-jpsec{display:inline-flex;align-items:
 RE_PILL = re.compile(r'<!-- ps-jpsec -->.*?<!-- /ps-jpsec -->', re.S)
 
 
-def pill(page, current):
+# country: (hub slug, flag, label, src, GA4 event)
+COUNTRY = {"japan": ("japan", "&#127471;&#127477;", "Japan", "nav_jp", "nav_japan"),
+           "thailand": ("thailand", "&#127481;&#127469;", "Thailand", "nav_th", "nav_thailand"),
+           "south-korea": ("south-korea", "&#127472;&#127479;", "South Korea", "nav_kr", "nav_korea")}
+
+
+def pill(page, current, country="japan"):
+    hub, flag, label, src, ev = COUNTRY[country]
     if current:
-        inner = '<span class="ps-jpsec" aria-current="page">&#127471;&#127477; Japan</span>'
+        inner = '<span class="ps-jpsec" aria-current="page">%s %s</span>' % (flag, label)
     else:
-        inner = ('<a class="ps-jpsec" href="/japan?src=nav_jp" aria-label="Japan hub" onclick="try{if(window.gtag)gtag(\'event\',\'nav_japan\','
-                 '{from:\'%s\'})}catch(e){}">&#127471;&#127477; Japan</a>' % page)
+        inner = ('<a class="ps-jpsec" href="/%s?src=%s" aria-label="%s hub" onclick="try{if(window.gtag)gtag(\'event\',\'%s\','
+                 '{from:\'%s\'})}catch(e){}">%s %s</a>' % (hub, src, label, ev, page, flag, label))
     return '<!-- ps-jpsec -->' + inner + '<!-- /ps-jpsec -->'
 
 
-def japan_pages():
+EXTRA = {"japan": ("japan.html", "where-to-stay-in-tokyo.html", "where-to-eat-in-tokyo.html",
+                   "where-to-stay-in-hakuba.html", "where-to-eat-in-hakuba.html"),
+         "thailand": ("thailand.html", "thailand-visa.html", "thailand-budget.html"),
+         "south-korea": ("south-korea.html", "south-korea-budget.html")}
+
+
+def country_pages():
     out = []
     for f in sorted(glob.glob(os.path.join(PUB, "blog", "*.html"))):
-        if 'data-country="japan"' in open(f, encoding="utf-8").read():
-            out.append(f)
-    out += [os.path.join(PUB, n) for n in ("japan.html", "where-to-stay-in-tokyo.html", "where-to-eat-in-tokyo.html",
-                                          "where-to-stay-in-hakuba.html", "where-to-eat-in-hakuba.html")]
+        s = open(f, encoding="utf-8").read()
+        for c in COUNTRY:
+            if 'data-country="%s"' % c in s:
+                out.append((f, c))
+    for c, names in EXTRA.items():
+        out += [(os.path.join(PUB, n), c) for n in names]
     return out
 
 
 n_pill = 0
-for f in japan_pages():
+counts = {}
+for f, country in country_pages():
     s = open(f, encoding="utf-8").read()
     page = os.path.splitext(os.path.basename(f))[0]
     new = RE_PILL.sub("", s)
     if new.count(BRAND) != 1:
         die("%s: the logo link was not found once" % f)
-    new = new.replace(BRAND, BRAND + pill(page, page == "japan"), 1)
+    new = new.replace(BRAND, BRAND + pill(page, page == COUNTRY[country][0], country), 1)
+    counts[country] = counts.get(country, 0) + 1
     new = re.sub(r'<style id="ps-jpsec-css">.*?</style>', "", new, flags=re.S)
     if "</head>" not in new:
         die("%s: no </head>" % f)
@@ -103,6 +128,25 @@ for g in reg:
         open(f, "w", encoding="utf-8").write(new)
     n_pg += 1
 
+# the Thai airport Pocket Guides (th_pocket.py; not in pocket_guides.json): the same line at the top of the first tab
+for k in ("bkk", "dmk", "hkt", "cnx"):
+    f = os.path.join(PUB, "%s-pocket.html" % k)
+    s = open(f, encoding="utf-8").read()
+    new = RE_PG.sub("", s)
+    end = '<div class="panel" id="p-arrive" role="tabpanel" aria-labelledby="t-arrive">'
+    if new.count(end) != 1:
+        die("%s: the Arriving tab was not found once" % f)
+    card = ('<!-- ps-pg-hub -->%s<a id="psHub" hidden href="/thailand?src=pk_%s" onclick="try{if(window.pgTrack)pgTrack(\'pg_hub\',{from:\'%s\'});}catch(e){}">'
+            '<b>&lsaquo; Thailand hub</b><span>&middot; plan the rest of your trip</span></a>'
+            '<script>(function(){var e=document.getElementById("psHub");var app=false;try{app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(x){}'
+            'function v(){e.hidden=app||!navigator.onLine;}v();addEventListener("online",v);addEventListener("offline",v);})();</script><!-- /ps-pg-hub -->\n'
+            % (PG_CSS.replace('"Nunito",sans-serif', '"Nunito","Fredoka",sans-serif').replace('#psHub b{color:#0a8f78}', '#psHub b{color:var(--red,#a3242c)}')
+               .replace('border:1px solid rgba(31,41,55,.15)', 'border:1px solid var(--line,#ecd9c4)'), k, k))
+    new = new.replace(end, end + card, 1)
+    if new != s:
+        open(f, "w", encoding="utf-8").write(new)
+    n_pg += 1
+
 # ---- 3. the trip cost calculator's back link on phones ----
 f = os.path.join(PUB, "japan-budget.html")
 s = open(f, encoding="utf-8").read()
@@ -114,4 +158,5 @@ new = new.replace("</head>", '<style id="ps-jpback-css">@media(max-width:700px){
 if new != s:
     open(f, "w", encoding="utf-8").write(new)
 
-print("w226 done: Japan pill on %d pages, hub line in %d Pocket Guides, calculator back link on phones." % (n_pill, n_pg))
+print("w226 done: country pill on %d pages (%s), hub line in %d Pocket Guides, calculator back link on phones."
+      % (n_pill, ", ".join("%s %d" % kv for kv in sorted(counts.items())), n_pg))

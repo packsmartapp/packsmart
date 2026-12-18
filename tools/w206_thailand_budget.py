@@ -38,8 +38,7 @@ import thailand_visa_block  # noqa: E402
 
 W = "w206"
 TITLE = "Thailand Trip Cost Calculator: Official Prices | PackSmart"
-DESC = ("Add up a Thailand trip: the Grand Palace, Wat Pho, national park fees, island ferries and Bangkok's trains at "
-        "their official prices, plus your own hotel and food. Checked 16 December 2026.")
+DESC = ("Add up a Thailand trip: the Grand Palace, Wat Pho, park fees, island ferries and Bangkok's trains at official prices, plus your own hotel and food.")
 TR = ("https://www.tourradar.com/d/thailand?utm_source=partner-traveller-1471305&amp;utm_medium=ambassador"
       "&amp;utm_campaign=ps-thailandbudget-tours")
 # (B323, 16 Dec 2026) the slim package row at the end of step 1, as on the Japan planner (budget-tours-top sends most of
