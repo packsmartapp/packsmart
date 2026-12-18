@@ -308,6 +308,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w225_eats_links.py` | w225: a "where to eat" line under the stays banner on three Japan articles (18 Dec 2026, B370, owner: "Add the links"). |
 | `w226_japan_way_back.py` | w226: a way back to the Japan hub from every Japan page (B379, 18 Dec 2026). |
 | `w227_family_list.py` | w227: the family packing list as a list you tick, print and email, on /blog/family-summer-vacation-packing-list |
+| `w228_list_partner_lines.py` | w228: partner offers we can measure on the evergreen packing lists (B388, 18 Dec 2026, from the GA4 review). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |

@@ -248,6 +248,26 @@
       "source": "/blog/nepal-travel-packing-guide-from-india.html",
       "destination": "/blog/nepal-travel-packing-guide",
       "permanent": true
+    },
+    {
+      "source": "/japan/where-to-stay-in-tokyo",
+      "destination": "/where-to-stay-in-tokyo",
+      "permanent": true
+    },
+    {
+      "source": "/japan/hakuba",
+      "destination": "/blog/hakuba",
+      "permanent": true
+    },
+    {
+      "source": "/korea",
+      "destination": "/south-korea",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
     }
   ],
   "headers": [
