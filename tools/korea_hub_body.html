@@ -61,6 +61,10 @@ body.ps-c-kr{background:#fbf8f1}
 .kr .kr-ic{flex:none;width:46px;height:46px;display:block}
 .kr .kr-start b{display:block;font-size:1.02rem;margin:2px 0 3px}
 .kr .kr-start span{display:block;font-size:.88rem;color:#555;line-height:1.45}
+/* B385: Start here in groups; on phones the Pocket Guides and tools are small tiles, two to a row */
+.kr .kr-sh{font-size:1rem;margin:18px 0 8px;color:var(--kr-ink)}.kr .kr-sh:first-of-type{margin-top:6px}
+.kr .kr-start small{display:none}
+@media (max-width:600px){.kr .kr-start.cmp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kr .kr-start.cmp a{flex-direction:column;gap:6px;padding:12px}.kr .kr-start.cmp .kr-ic{width:34px;height:34px}.kr .kr-start.cmp b{font-size:.95rem;line-height:1.25;margin:0}.kr .kr-start.cmp div>span{display:none}.kr .kr-start.cmp b i{display:none}.kr .kr-start.cmp small{display:block;font-size:.78rem;color:#666;margin-top:2px}}
 .kr a.kr-pg{display:inline-block;background:#1f4e8c;color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:10px 18px;margin:4px 8px 8px 0;font-size:.95rem;line-height:1.3}
 .kr a.kr-pg:hover{background:#173a6a}
 /* fact cards: white, a coloured top edge that turns red, gold, teal */
@@ -145,8 +149,12 @@ body.ps-c-kr footer.footer{position:relative;background:#faf8f4!important}}
 
 <h2 id="start">Start here</h2>
 <p class="kr-sub">Our South Korea pages, and the tools that help with any trip.</p>
+<h3 class="kr-sh">Read before you go</h3>
 <div class="kr-start">
 <a href="/blog/south-korea-travel-packing-guide?src=hub_korea"><span class="kr-ic">{{ICON:suitcase}}</span><div><b>South Korea travel guide</b><span>What to pack for each season, Seoul, Busan and Jeju, money and getting around.</span></div></a>
+</div>
+<h3 class="kr-sh">Plan and book</h3>
+<div class="kr-start cmp">
 <a href="/tours?src=hub_korea#asia"><span class="kr-ic">{{ICON:bus}}</span><div><b>Guided tour packages</b><span>Set routes you book once, by country.</span></div></a>
 <a href="/flights?src=hub_korea"><span class="kr-ic">{{ICON:plane}}</span><div><b>Flights</b><span>Compare flights to Seoul and Busan.</span></div></a>
 <a href="/hotels?src=hub_korea"><span class="kr-ic">{{ICON:house}}</span><div><b>Hotels</b><span>Places to stay in Seoul and beyond.</span></div></a>
