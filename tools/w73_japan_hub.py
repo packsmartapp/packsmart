@@ -32,8 +32,8 @@ URL = "https://www.packsmartapp.com/japan"
 TODAY = datetime.date.today().isoformat()
 
 TITLE = "Japan Travel Guides: Airports, Stations, Pocket Guides &amp; Itineraries | PackSmart"
-DESC = ("Every PackSmart guide for Japan in one place: trip planning, the Narita, Haneda, Kansai and New Chitose airports, "
-        "Tokyo, Kyoto, Osaka, Nagoya, Kanazawa, Takayama, Sapporo, Hiroshima and Hakata stations, and Pocket Guides that work offline.")
+DESC = ("Every PackSmart guide for Japan in one place: plan the trip, check your visa and costs, and save offline "
+        "Pocket Guides for its airports and stations.")
 
 PLAN = ["japan-travel-packing-guide", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide"]
 ARRIVE = ["narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide"]

@@ -25,8 +25,8 @@ URL = "%s/blog/%s" % (SITE, SLUG)
 TODAY = "2026-11-19"
 H1 = "Kyoto Travel Guide 2026: Private Guide, Tea Ceremony, Nara and Amanohashidate"
 TITLE = "Kyoto Travel Guide 2026: Private Guide, Tea Ceremony, Nara and Amanohashidate | PackSmart"
-DESC = ("Plain-English Kyoto travel guide: a private guide and car, a tea ceremony, day trips to Nara and to Amanohashidate "
-        "and Ine, the main sights with opening times, and manners in Gion.")
+DESC = ("Kyoto travel guide in plain English: the main sights with opening times, a tea ceremony, day trips to Nara "
+        "and Amanohashidate, and manners in Gion.")
 KEYWORDS = ("Kyoto travel guide, Kyoto private guide with car, Kyoto tea ceremony, Kyoto to Nara day trip, Kyoto to Amanohashidate, "
             "Ine Funaya from Kyoto, things to do in Kyoto, Fushimi Inari, Kiyomizu-dera, Kinkaku-ji, Nijo Castle, Gion manners")
 HERO = "/images/kyoto-travel-guide-hero.jpg"

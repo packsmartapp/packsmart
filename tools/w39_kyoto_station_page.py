@@ -30,8 +30,8 @@ TODAY = "2026-11-19"
 
 TITLE = "Kyoto Station Guide 2026: Exits, Platforms, Buses, Luggage & Trains | PackSmart"
 H1 = "Kyoto Station Guide 2026: Exits, Platforms, Buses and Luggage"
-DESC = ("Plain-English Kyoto Station guide: Central vs Hachijo exit, Shinkansen and local train platforms, "
-        "subway, city buses and Kintetsu, luggage lockers and delivery, tourist information and help for older travellers.")
+DESC = ("Kyoto Station guide: Central vs Hachijo exit, Shinkansen and local platforms, subway, city buses, "
+        "lockers and luggage delivery, and where to get help.")
 KEYWORDS = ("Kyoto Station guide, Kyoto Station exits, Kyoto Station Hachijo exit, Kyoto Station Central exit, Kyoto Station platforms, "
             "Kyoto Station luggage, Kyoto Station coin lockers, Kyoto Station bus stops, Kyoto Station subway, Haruka platform Kyoto Station, Kintetsu Kyoto Station")
 def die(msg):

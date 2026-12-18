@@ -39,8 +39,8 @@ PLACES = {
     "tokyo": {
         "slug": "where-to-stay-in-tokyo", "data": "tokyo_stays.json", "name": "Tokyo",
         "title": "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury | PackSmart",
-        "desc": ("Tokyo hotels area by area, starting with %s: budget, premium and luxury picks with the walk from the "
-                 "station, luggage help and the airport bus, from each hotel's own site."),
+        "desc": ("Tokyo hotels area by area, from Shinjuku and Shibuya to Asakusa: budget, premium and luxury picks with "
+                 "the walk from the station and the airport bus."),
         "tiers": [("budget", "Budget", "Hostels, capsule hotels and simple business hotels"),
                   ("premium", "Premium", "Full-service city hotels"),
                   ("luxury", "Luxury", "Five-star hotels with the views and the service")],
@@ -56,8 +56,8 @@ PLACES = {
     "hakuba": {
         "slug": "where-to-stay-in-hakuba", "data": "hakuba_stays.json", "name": "Hakuba",
         "title": "Where to Stay in Hakuba: Hotels and Lodges by Area | PackSmart",
-        "desc": ("Hakuba hotels and lodges area by area, starting with %s: budget, premium and luxury picks with the walk "
-                 "to the lifts, luggage help and shuttles, from each hotel's own site."),
+        "desc": ("Hakuba hotels and lodges in %s: budget, premium and luxury picks with the walk to the lifts, "
+                 "luggage help and shuttles."),
         "tiers": [("budget", "Budget", "Lodges, pensions, hostels and simple hotels"),
                   ("premium", "Premium", "Full-service hotels and serviced apartments"),
                   ("luxury", "Luxury", "The valley’s top hotels")],
@@ -113,7 +113,7 @@ if not live:
 def names(xs):
     xs = [x.get("short", x["name"]) for x in xs]
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-DESC = DESC % names(live)
+DESC = DESC % names(live) if "%s" in DESC else DESC   # B383: Tokyo names its areas in words
 for k in ("reviewed", "next_review"):
     if not data.get(k):
         die("tools/%s: missing %s" % (P["data"], k))

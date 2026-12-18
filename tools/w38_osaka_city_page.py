@@ -24,8 +24,8 @@ TODAY = "2026-11-19"
 MODIFIED = "2026-11-20"
 H1 = "Osaka Travel Guide 2026: Private Car, Kobe Beef, Sumo and Day Trips"
 TITLE = "Osaka Travel Guide 2026: Private Car, Kobe Beef, Sumo and Day Trips | PackSmart"
-DESC = ("Plain-English Osaka travel guide: a private car with driver, Kobe beef and sake tours, a sumo show with wagyu "
-        "sukiyaki, day trips to Himeji, Kobe, Koyasan and Hiroshima, plus the main sights and food.")
+DESC = ("Osaka travel guide in plain English: the main sights and food, Kobe beef and sake tours, a sumo show, "
+        "and day trips to Himeji, Kobe, Koyasan and Hiroshima.")
 KEYWORDS = ("Osaka travel guide, Osaka private car with driver, Kobe beef and sake tour from Osaka, Osaka sumo show wagyu sukiyaki, "
             "day trips from Osaka, Osaka to Himeji, Osaka to Koyasan, Osaka to Hiroshima Miyajima, things to do in Osaka, "
             "Osaka Castle, Dotonbori, Umeda Sky Building, Kaiyukan, USJ")

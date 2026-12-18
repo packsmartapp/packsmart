@@ -46,8 +46,8 @@ READ_MIN = 10   # as the other station guides: a reference page people scan, not
 
 TITLE = "Ueno Station Guide 2026: Exits, Skyliner to Narita, Ueno Park & Cherry Blossoms | PackSmart Blog"
 H1 = "Ueno Station Guide 2026: Exits, Skyliner to Narita, Ueno Park and Cherry Blossoms"
-DESC = ("Plain-English Ueno Station guide: which gate for Ueno Park, JR platforms by floor, the Skyliner to Narita "
-        "(not JR's Narita Line), Metro, lockers and cherry blossoms.")
+DESC = ("Ueno Station guide: which gate for Ueno Park, JR platforms by floor, the Skyliner to Narita, "
+        "the Metro, lockers and cherry blossoms.")
 KEYWORDS = ("Ueno Station guide, Ueno Station exits, Ueno Station Park exit, Ueno Station platforms, Skyliner Ueno to Narita, "
             "Keisei Ueno, Ueno Park cherry blossoms, Ueno Station coin lockers, Ueno Station Shinkansen, Ueno Station lost and found")
 

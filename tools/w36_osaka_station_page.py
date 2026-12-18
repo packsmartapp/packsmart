@@ -30,8 +30,8 @@ TODAY = "2026-11-19"
 
 TITLE = "Osaka Station Guide 2026: Shin-Osaka, Umeda, Platforms & Luggage | PackSmart"
 H1 = "Osaka Station Guide 2026: Shin-Osaka, Osaka/Umeda and Getting Between Them"
-DESC = ("Plain-English Osaka station guide: Shin-Osaka (bullet trains) vs Osaka/Umeda, how to get between them, "
-        "platforms, luggage and lockers, ICOCA, tourist information and help for older travellers.")
+DESC = ("Osaka station guide in plain English: Shin-Osaka (bullet trains) vs Osaka/Umeda, getting between them, "
+        "platforms, lockers, ICOCA and where to get help.")
 KEYWORDS = ("Osaka station guide, Shin-Osaka station guide, Osaka Umeda station, Shin-Osaka vs Osaka station, Shin-Osaka to Umeda, "
             "Shinkansen Shin-Osaka platforms, Osaka station luggage lockers, Osaka station tourist information, Umeda station exits, ICOCA Osaka")
 def die(msg):

@@ -74,7 +74,7 @@ SWBOX = grab(r"<!-- SAFETYWING INSURANCE WIDGET -->.*?(?=<footer class=\"footer\
 TAIL = grab(r'<footer class="footer">.*</html>', "footer and closing scripts")
 
 TITLE = "Travel Medical Insurance for Japan: SafetyWing Essential Explained for Visitors (2026)"
-DESC = "Visiting Japan? How travel medical insurance works there, what SafetyWing Essential, Essential Annual and Complete cover, what they don't, and what to do if you need a doctor."
+DESC = "Visiting Japan? How travel medical insurance works there, what SafetyWing's plans cover and don't, and what to do if you need a doctor."
 
 FAQ = [
     ("Can I buy travel medical insurance after I've arrived in Japan?",

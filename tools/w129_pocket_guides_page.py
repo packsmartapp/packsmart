@@ -74,8 +74,8 @@ head, tail = about[:i_hero], about[i_foot:]
 
 N = len(guides)
 TITLE = "Pocket Guides: Japan and Thailand Stations and Airports | PackSmart"
-DESC = ("All %d PackSmart Pocket Guides for Japan's stations and airports and Thailand's airports: exits, cash, SIM and help. "
-        "No app, works offline once added to your Home Screen.") % N
+DESC = ("All %d PackSmart Pocket Guides for stations and airports in Japan and Thailand: exits, cash, SIM and help. "
+        "No app, works offline from your Home Screen.") % N
 
 
 def swap(s, rx, new, what):

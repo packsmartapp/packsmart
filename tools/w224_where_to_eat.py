@@ -36,13 +36,13 @@ from stays_scenes import skyline, mountains   # noqa: E402  (the drawings the st
 PLACES = {
     "tokyo": {"slug": "where-to-eat-in-tokyo", "data": "tokyo_eats.json", "name": "Tokyo", "stays": "where-to-stay-in-tokyo",
               "title": "Where to Eat in Tokyo: Restaurants by Area and Food Type | PackSmart",
-              "desc": ("Where to eat in Tokyo, area by area, starting with %s: ramen, sushi, izakaya and more, each with the "
-                       "walk from the station, bookings and payment, from each restaurant's own site."),
+              "desc": ("Where to eat in Tokyo, area by area from %s: ramen, sushi, izakaya and more, with the walk from "
+                       "the station, bookings and payment."),
               "near": "station"},
     "hakuba": {"slug": "where-to-eat-in-hakuba", "data": "hakuba_eats.json", "name": "Hakuba", "stays": "where-to-stay-in-hakuba",
                "title": "Where to Eat in Hakuba: Restaurants by Area and Food Type | PackSmart",
-               "desc": ("Where to eat in Hakuba, area by area, starting with %s: soba, ramen, izakaya and more, each with the "
-                        "walk or shuttle, bookings and payment, from each restaurant's own site."),
+               "desc": ("Where to eat in Hakuba, area by area from %s: soba, ramen, izakaya and more, with the walk or "
+                        "shuttle, bookings and payment."),
                "near": "lifts or the bus stop"},
 }
 # food types: key -> label (tab order)
