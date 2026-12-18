@@ -47,8 +47,8 @@ PLACES = {
 # food types: key -> label (tab order)
 TYPES = [("ramen", "Ramen and tsukemen"), ("soba", "Soba and udon"), ("sushi", "Sushi"), ("izakaya", "Izakaya"),
          ("yakitori", "Yakitori"), ("tonkatsu", "Tonkatsu"), ("tempura", "Tempura"), ("yakiniku", "Yakiniku and beef"),
-         ("kaiseki", "Kaiseki and Japanese dinners"), ("french", "French and European"), ("western", "Pizza and Western"), ("cafe", "Cafes and sweets"),
-         ("vegetarian", "Vegetarian")]
+         ("kaiseki", "Kaiseki and Japanese dinners"), ("french", "French and European"), ("western", "Pizza and Western"), ("curry", "Curry"), ("cafe", "Cafes and sweets"),
+         ("vegetarian", "Vegetarian and vegan")]
 TYPE_LABEL = dict(TYPES)
 BANDS = {"cheap": ("Cheap eats", 1), "mid": ("Mid-range", 2), "special": ("Special night out", 3)}
 
@@ -106,8 +106,8 @@ for a in live:
             die("%s/%s: unknown type %s" % (a["key"], h["id"], h["type"]))
         if h["band"] not in BANDS:
             die("%s/%s: unknown band %s" % (a["key"], h["id"], h["band"]))
-        if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}/[^\s\"'<>&]*", h["url"]):
-            die("%s/%s: url is not a plain https address" % (a["key"], h["id"]))
+        if not re.fullmatch(r"https?://[a-z0-9.-]+\.[a-z]{2,}/[^\s\"'<>&]*", h["url"]):
+            die("%s/%s: url is not a plain web address" % (a["key"], h["id"]))
         if "utm_" in h["url"]:
             die("%s/%s: the generator adds the utm tags itself" % (a["key"], h["id"]))
         if h.get("url_kind", "site") not in ("site", "booking"):
@@ -150,6 +150,7 @@ if not m:
     die("w222's CSS not found")
 FONT = '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" id="ts-font">\n'
 CSS = ('<style id="ts-css">' + m.group(1) + """
+.ts-card[hidden]{display:none!important}
 .te-types{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .te-types::-webkit-scrollbar{display:none}
 .te-type{flex:none;font:700 .88rem 'DM Sans',sans-serif;border:1.5px solid var(--ts-line);background:#fff;color:var(--ts-ink);border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap}
