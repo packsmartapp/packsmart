@@ -1345,6 +1345,8 @@ document.addEventListener('click', function(e) {
   window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME')eng(a.closest('[data-ps-placement]'));},0);});
 })();
 </script>
+<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
+<script src="/packy.js?v=4b7940f3f2" data-country="japan" data-topic="japan" data-starters="himeji" defer></script>
 <!-- ps-budget-float -->
 <style>
 .ps-bf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:stretch;
@@ -1360,13 +1362,16 @@ document.addEventListener('click', function(e) {
 .ps-bf:hover .s{background:#E94560;color:#fff}.ps-bf:focus-visible{outline:3px solid #E94560;outline-offset:3px;border-radius:16px}
 @media (max-width:600px){.ps-bf{left:12px}}
 @media print{.ps-bf{display:none!important}}
+/* B381: the page's end clears the Pocket Guide bar and Packy above it, so the footer's last links can be tapped */
+html.ps-pb body{padding-bottom:0!important}html.ps-pb .footer{padding-bottom:190px!important}
 @media (prefers-reduced-motion:reduce){.ps-bf{transition:none}}
 </style>
 <a class="ps-bf" id="psBf" href="/japan-budget?src=float_budget" aria-label="My Japan trip planner: work out what your trip costs"><span class="m"><i aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><path d="M16 6h32v52l-6-4-5 4-5-4-5 4-5-4-6 4z" fill="#fff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 18h20M22 26h20M22 34h12" fill="none" stroke="#1f2937" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="32" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2937">¥</text></svg></i><span>Trip planner</span></span><span class="s" aria-hidden="true">→</span></a>
 <script>(function(){var b=document.getElementById('psBf');if(!b)return;var banner=false,bar=document.getElementById('psPocketBar');
-function upd(){var on=scrollY>150&&!banner;b.classList.toggle('on',on);
- /* stay clear of a guide's bottom "Pocket Guide" bar, as Packy does */
- var lift=(bar&&bar.classList.contains('on'))?bar.getBoundingClientRect().height:0;b.style.bottom=lift?(lift+12)+'px':'';
+function upd(){
+ /* one bottom promo at a time (B381, 18 Dec 2026): while a guide's "Get the Pocket Guide" bar is up, the ticket steps aside
+    instead of stacking above it with Packy (on phones the three covered a third of the screen) */
+ var barOn=!!(bar&&bar.classList.contains('on'));var on=scrollY>150&&!banner&&!barOn;b.classList.toggle('on',on);
  /* the same size as Packy's button */
  var k=document.querySelector('.pk-fab');if(k&&!k.hidden){var r=k.getBoundingClientRect();if(r.width){b.style.width=Math.max(150,Math.round(r.width))+'px';b.style.height=Math.round(r.height)+'px';}}}
 if(bar&&'MutationObserver' in window)new MutationObserver(upd).observe(bar,{attributes:true,attributeFilter:['class']});
@@ -1375,7 +1380,5 @@ var vis={};['.jp-bud','.ps-save'].forEach(function(q){var t=document.querySelect
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,1500);upd();
 b.addEventListener('click',function(){try{if(window.gtag)gtag('event','budget_float',{event_category:'navigation',status:location.pathname});}catch(e){}});})();</script>
 <!-- /ps-budget-float -->
-<script id="ps-tscroll-js">(function(){function f(){document.querySelectorAll(".ps-tscroll").forEach(function(b){b.classList.toggle("ps-tscroll-more",b.scrollWidth>b.clientWidth+2&&b.scrollLeft+b.clientWidth<b.scrollWidth-2)})}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("ps-tscroll"))f()},true);addEventListener("resize",f);if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);addEventListener("load",f)})();</script>
-<script src="/packy.js?v=4b7940f3f2" data-country="japan" data-topic="japan" data-starters="himeji" defer></script>
 </body>
 </html>
