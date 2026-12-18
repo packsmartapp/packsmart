@@ -1312,6 +1312,70 @@ def places_html():
             + PLACES_JS.replace("%%DEF%%", PLACE_DEFAULT))
 
 
+# One "Save a Pocket Guide" section (B375, 18 Dec 2026, owner: "This also is taking up a lot of space... The main purpose
+# of the hub is to host everything and not show everything"): in place of the airport tickets, the 12 station tiles and the
+# Pocket Guides band, the 4 airports and 4 main stations as compact tiles, the other stations as one line of links and
+# "All 17 Pocket Guides". Keeps the anchors #pocket-hub (emails, Packy), #arriving and #stations, the ?src=hub_japan
+# links and data-pass (GA4 pass_tap for airports, ticket_tap for stations, by the jp-tk class), and each tile's name
+# links the full article.
+MAIN_ST = ["tokyo", "shinjuku", "kyoto", "osaka"]
+MORE_ST = ["shibuya", "ueno", "sapporo", "nagoya", "hiroshima", "hakata", "kanazawa", "takayama", "miyajima"]
+MORE_SLUG = {"miyajima": "hiroshima-to-miyajima"}
+PG_CSS = """
+.jp-pgs-h{text-align:center;margin:0 0 1rem}.jp-pgs-h p{margin:.35rem auto 0;color:#5a6378;font-size:.92rem;max-width:640px}
+.jp-pgs-box{background:#fff;border:1px solid #E1F2EE;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(15,15,35,.05)}
+.jp-pgs-sub{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0a8f78;scroll-margin-top:90px}
+.jp-pgs-sub:after{content:"";flex:1;height:1px;background:#E1F2EE}.jp-pgs-sub span{color:#E94560}
+.jp-pgs-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.jp-pg{min-width:0;display:flex;flex-direction:column;gap:8px;background:#fbfdfc;border:1px solid #E1F2EE;border-radius:14px;padding:11px 12px}
+.jp-pg-t{display:flex;align-items:center;gap:10px;min-width:0}.jp-pg-t img{flex:none;width:42px;height:42px;border-radius:11px;box-shadow:0 3px 8px rgba(15,15,35,.15)}
+.jp-pg-t div{min-width:0;line-height:1.3}.jp-pg-n{display:block;font-weight:800;font-size:.98rem;line-height:1.2;color:#0f0f23;text-decoration:underline;text-decoration-color:#BFEDE3;text-underline-offset:3px}
+.jp-pg-n:hover{color:#0a8f78}.jp-pg-t small{display:block;font-size:.78rem;color:#5a6378;line-height:1.3;margin-top:2px}
+.jp-pg-c{font-size:.72rem;color:#c62f4b;font-weight:700}.jp-pg-c span{margin-right:3px}
+.jp-pg-s{display:block;text-align:center;background:#00C9A7;color:#fff!important;font-weight:800;font-size:.88rem;border-radius:99px;padding:8px 10px;text-decoration:none!important;margin-top:auto}
+.jp-pg-s:hover{background:#00a98c}
+.jp-pgs-more{margin:0;font-size:.9rem;line-height:2;color:#3d4659}.jp-pgs-more b{color:#0f0f23;margin-right:4px}
+.jp-pgs-more a{color:#0a8f78;font-weight:700;white-space:nowrap}
+.jp-pgs-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid #EAF3F0}
+.jp-pgs-all{font-weight:800;color:#0f0f23;background:#fff;border:2px solid #0f0f23;border-radius:99px;padding:7px 16px;text-decoration:none;white-space:nowrap}
+.jp-pgs-foot .jp-pass-ask{font-size:.86rem}
+@media (max-width:900px){.jp-pgs-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.jp-pgs-box{padding:10px;border-radius:16px}.jp-pgs-g{grid-template-columns:1fr;gap:6px;margin-bottom:12px}.jp-pg{flex-direction:row;align-items:center;gap:8px;padding:8px 10px}.jp-pg-t{flex:1;gap:10px}.jp-pg-t img{width:36px;height:36px;border-radius:9px}.jp-pg-n{font-size:.94rem}.jp-pg-t div{line-height:1.25}.jp-pg-t small{font-size:.74rem;line-height:1.3;margin-top:1px}.jp-pg-s{flex:none;margin:0;padding:8px 14px;font-size:.84rem}.jp-pg-sv{display:none}.jp-pgs-foot{justify-content:center;text-align:center}}
+"""
+
+
+def pocket_section():
+    gs = {g["key"]: g for g in json.load(open(os.path.join(ROOT, "tools", "pocket_guides.json"), encoding="utf-8"))["guides"]}
+    def chk(key):
+        d = checked_on(key).split()
+        return '<small class="jp-pg-c"><span lang="ja">確認</span>%s %s %s</small>' % (d[0], d[1][:3], d[2])
+    def tile(key, href, name, sub, cls=""):
+        g = gs[key]
+        return ('<div class="jp-pg%s"><div class="jp-pg-t"><img src="/images/%s" alt="" width="42" height="42" loading="lazy"><div>'
+                '<a class="jp-pg-n" href="%s">%s</a><small>%s</small>%s</div></div>'
+                '<a class="jp-pg-s" href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">&#128242; Save<span class="jp-pg-sv"> to my phone</span></a></div>'
+                % (cls, g["icon"], href, name, sub, chk(key), key, key, g["name"]))
+    air = "".join(tile(pk, "/blog/" + slug, name.replace(" Airport", ""), "%s &middot; for %s" % (code, serves))
+                  for code, name, serves, line, pk, slug, q in PASSES)
+    st = "".join(tile(k, "/blog/%s-station-guide" % k, gs[k]["name"].replace(" Station", "").replace("Shin-Osaka and Umeda", "Shin-Osaka &amp; Umeda"),
+                      "In %s" % gs[k]["stop"], " jp-tk") for k in MAIN_ST)
+    for k in MAIN_ST + MORE_ST:
+        if k not in gs:
+            die("pocket guide %s not in pocket_guides.json" % k)
+    listed = {pk for _c, _n, _s, _l, pk, _sl, _q in PASSES} | set(MAIN_ST) | set(MORE_ST)
+    if set(gs) - listed:
+        die("Pocket Guides not on the hub: %s (add them to MAIN_ST or MORE_ST)" % ", ".join(sorted(set(gs) - listed)))
+    more = " &middot; ".join('<a href="/blog/%s">%s</a>' % (MORE_SLUG.get(k, k + "-station-guide"), gs[k]["name"].replace(" Station", "")) for k in MORE_ST)
+    return ('<section class="jp-sec jp-pgs" id="pocket-hub" aria-labelledby="jpPgT"><div class="jp-pgs-h jp-sec-h">'
+            '<span class="jp-kick"><span lang="ja">ポケット</span> · Pocket Guides</span><h2 id="jpPgT">Save a Pocket Guide</h2>'
+            '<p>Pick your airport or station, save its guide to your phone, and open it offline when you get there: exits, lockers, ATMs, platforms, first and last trains. No app.</p></div>'
+            '<div class="jp-pgs-box"><h3 class="jp-pgs-sub" id="arriving"><span lang="ja">空港</span> Landing at</h3><div class="jp-pgs-g">' + air + '</div>'
+            '<h3 class="jp-pgs-sub" id="stations"><span lang="ja">駅</span> Main stations</h3><div class="jp-pgs-g">' + st + '</div>'
+            '<p class="jp-pgs-more"><b>More stations:</b> ' + more + '</p>'
+            '<div class="jp-pgs-foot"><a class="jp-pgs-all" href="/pocket-guides">All %d Pocket Guides &rarr;</a>'
+            '<button type="button" class="jp-pass-ask" data-q="How do I get mobile data when I land in Japan? SIM, eSIM or pocket Wi-Fi?">&#128246; Need data when you land? Ask Packy</button></div></div></section>' % len(gs))
+
+
 def pocket_band():
     """The Pocket Guides as one slim band (owner, 7 Dec 2026), in place of the large block copied from Travel
     Essentials. Keeps id="pocket-hub" (emails and other pages link to /japan#pocket-hub) and the ?src=hub_japan links."""
@@ -1413,7 +1477,7 @@ LOWER_CSS += """
 .jp-pls{grid-template-columns:1fr;gap:8px}.jp-pl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:10px 12px}.jp-pl>*{grid-column:1}.jp-pl-a{grid-column:2;grid-row:1/span 3;align-self:center;flex-direction:column;margin:0}
 .jp-pk{padding:14px}.jp-pk h2{font-size:1.35rem}}
 """
-HERO_CSS += LOWER_CSS + SSN_CSS
+HERO_CSS += LOWER_CSS + SSN_CSS + PG_CSS
 
 HERO_CSS += (".jp-mini{position:fixed;left:0;right:0;top:72px;z-index:90;background:#FDF0F2 " + SEIGAIHA + ";border-bottom:1px solid #F3D3DA;"
  "box-shadow:0 10px 26px rgba(15,15,35,.10);transform:translateY(-130%);visibility:hidden;transition:transform .28s ease,visibility .28s}"
@@ -1435,11 +1499,9 @@ body = """<div class="page-wrapper">
     """ + hero_html() + """
     """ + HERO_JS + """
     """ + plan_html() + """
-    """ + passes_html() + """
-    """ + stations_html() + """
+    """ + pocket_section() + """
     """ + places_html() + """
     """ + season_html() + """
-    """ + pocket_band() + """
 </div>
 
 """
