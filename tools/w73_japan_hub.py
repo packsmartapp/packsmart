@@ -1159,7 +1159,7 @@ def line_icon(e):
 # facts live only here; #newyear opens it); the blossoms card points to the cherry blossom article, which keeps the
 # full tracker (w167), so the hub no longer carries the tracker, its tips or its script.
 SSN_CSS = """
-.jp-ssn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.jp-ssn-g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}   /* B376: one box each, stacked */
 .jp-ssn-g>:only-child{grid-column:1/-1}
 .jp-ssn-c{min-width:0;background:#fff;border:1px solid #E1F2EE;border-radius:18px;box-shadow:0 6px 18px rgba(15,15,35,.05);scroll-margin-top:200px}
 .jp-ssn-c>summary{list-style:none;cursor:pointer}.jp-ssn-c>summary::-webkit-details-marker{display:none}
@@ -1171,7 +1171,7 @@ SSN_CSS = """
 .jp-ssn-go{flex:none;align-self:center;font-size:.84rem;font-weight:800;color:#0f0f23;background:#00C9A7;border-radius:999px;padding:7px 13px;white-space:nowrap}
 .jp-ssn-c[open] .jp-ssn-go{background:#E6FAF5}.jp-ssn-c[open] .jp-ssn-go:after{content:" \\2715"}
 .jp-ssn-in{padding:0 14px 14px}.jp-ssn-note{font-size:.82rem;color:#5a6378;margin:0 4px 10px}
-.jp-ssn .jp-ny.jp-ny-c{grid-template-columns:1fr;gap:8px;max-width:none}.jp-ssn .jp-ny li{box-shadow:none;background:#F7FCFA}
+.jp-ssn .jp-ny.jp-ny-c{grid-template-columns:1fr;gap:8px;max-width:none}@media (min-width:761px){.jp-ssn .jp-ny.jp-ny-c{grid-template-columns:repeat(2,minmax(0,1fr))}}.jp-ssn .jp-ny li{box-shadow:none;background:#F7FCFA}
 .jp-ssn .jp-esim-line{text-align:left;margin:12px 4px 0;font-size:.88rem}
 .jp-ssn-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 18px 14px;margin:0}
 .jp-ssn-btn{font-size:.9rem;font-weight:800;color:#fff;background:#E94560;border-radius:999px;padding:9px 16px;text-decoration:none}.jp-ssn-btn:hover{background:#d63a55}
