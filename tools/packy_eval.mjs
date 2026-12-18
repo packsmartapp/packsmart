@@ -363,6 +363,15 @@ const CASES = [
   // 2 Dec 2026: the owner's question bank (packy_japan_questions.csv), the gaps filled by the customs, accessibility,
   // safety and family/dietary notes; each looks for a phrase from the official note that answers it
   ["Do I have to use Visit Japan Web?", '', /Visit\ Japan\ Web/i],   // PK056
+  // 18 Dec 2026 (w230): the Visit Japan Web page's readers' questions, cold
+  ["Is there a Visit Japan Web app?", '', /does not provide any apps/i],
+  ["Can I show a screenshot of my Visit Japan Web QR code at immigration?", '', /screenshot/i],
+  ["My phone has no internet at the airport, will the Visit Japan Web QR code still work?", '', /stay logged in|offline/i],
+  ["Do my kids need their own Visit Japan Web QR code?", '', /family members|one person at a time/i],
+  ["How many days should I put for length of stay on the arrival card?", '', /90 or less/i],
+  ["Is Visit Japan Web free or do I have to pay a fee?", '', /pay some fees|never request/i],
+  ["I changed my hotel after filling in Visit Japan Web, what do I do?", '', /not be automatically updated|create the QR code again|Edit/i],
+  ["Which airports have the integrated kiosk for immigration and customs?", '', /Integrated K(IOSK|iosk)/i],
   ["Can I use the customs e-gate?", '', /IC\ passport\ for\ the\ e\-Gate/i],   // PK057
   ["How much alcohol and how many cigarettes can I bring in duty free?", '', /Duty-free allowance|3 bottles/i],   // PK058
   ["Do I need to declare cash? How much is too much?", '', /more\ than\ 1\ million\ yen/i],   // PK059

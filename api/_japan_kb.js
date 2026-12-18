@@ -20058,5 +20058,246 @@ export default [
 "t": "uk rail > UK long-distance train times (official source) > National Express coach timetables",
 "x": "- Route 540, London to Manchester (Mon-Thu): London Victoria 07:30 to Manchester Coach Station (Chorlton Street) 12:10 (4 hours 40 minutes), 09:00 to 13:50, 11:30 to 16:30, 17:00 to 22:10 (5 hours 10 minutes), 20:00 to 00:30 (4 hours 30 minutes).\n- Fares were not read; the article gives none.",
 "u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy)",
+"x": "Japanese government page: the Digital Agency's Visit Japan Web pages (services.digital.go.jp, www.digital.go.jp), the\nVisit Japan Web Instruction Manual (www.vjw.digital.go.jp, Version 3.17, 1 November 2026), the Visit Japan Web site's\nown FAQ and English screen wording (read from the site's published files, see \"Sources\"), Japan Customs\n(www.customs.go.jp), the Immigration Services Agency of Japan (ISA, www.moj.go.jp/isa, Japanese only; quotes from it\nare translated faithfully and marked \"(translated)\") and JNTO (www.japan.travel). Nothing comes from a blog, an agent\nor a look-alike site. Rules and screens change: the page and Packy should say \"check the current rules\" and name the\nofficial page in plain text (no link, D59). Related notes: `japan-basics-sources.md` section 5 (entry basics),\n`japan-customs-medicines-sources.md` (\"Declaring at customs\"), `japan-everyday-sources.md` (\"Tax refund at the airport\nwith Visit Japan Web\") and `etiquette-sources.md` section 11 (the 1 Nov 2026 refund method).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > Sources (all read 18 Dec 2026)",
+"x": "- Digital Agency, \"Visit Japan Web\" (services site, the official info page): https://services.digital.go.jp/en/visit-japan-web\n- Digital Agency, \"How to use | Visit Japan Web\": https://services.digital.go.jp/en/visit-japan-web/guide\n- Digital Agency, Visit Japan Web announcements: https://services.digital.go.jp/en/visit-japan-web/news (items read:\n  20231214-01, 20240125-01, 20240307-01, 20250605-01, 20261102-01, 20261111-01, 20261202-01; the 2 Jun 2025 item\n  \"The substitute entry function was discontinued\" is listed but its page returned 404)\n- Digital Agency, \"Visit Japan Web\" policy page (last updated 16 Jul 2024): https://www.digital.go.jp/en/policies/visit_japan_web",
+"u": [
+"https://services.digital.go.jp/en/visit-japan-web",
+"https://services.digital.go.jp/en/visit-japan-web/guide",
+"https://services.digital.go.jp/en/visit-japan-web/news",
+"https://www.digital.go.jp/en/policies/visit_japan_web"
+]
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > Sources (all read 18 Dec 2026)",
+"x": "- Visit Japan Web Instruction Manual, Version 3.17, November 1, 2026 (English, HTML):\n  https://www.vjw.digital.go.jp/manual/main/visitjapanweb_manual_en.html . The manual itself warns: \"This document is\n  based on information current as of the date it was created and may contain information for features and windows\n  that differ from the actual Visit Japan Web.\"\n- Visit Japan Web FAQ (the \"About using Visit Japan Web\" link on the info page, https://www.vjw.digital.go.jp/main/#/vjwpco011-en).\n  The page is an app that builds itself in the browser; its 25 English questions and answers were read from the\n  site's own published script (main.a7baa500d49a05e2.js), not from a rendered page.",
+"u": [
+"https://www.vjw.digital.go.jp/manual/main/visitjapanweb_manual_en.html",
+"https://www.vjw.digital.go.jp/main/#/vjwpco011-en"
+]
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > Sources (all read 18 Dec 2026)",
+"x": "- Visit Japan Web English screen wording, https://www.vjw.digital.go.jp/main/assets/i18n/en.json (the site's own text\n  file for its screens). Facts taken only from here are marked \"(VJW screen text)\": the words are official, but where\n  on which screen they appear was not seen.\n- Japan Customs, \"Procedures of Passenger Clearance\": https://www.customs.go.jp/english/summary/passenger.htm\n- Japan Customs, \"Declaration of Accompanied Articles and Unaccompanied Articles\":\n  https://www.customs.go.jp/english/passenger/declaration/declaration_app.html\n- Japan Customs, \"The Electronic Customs Declaration Gates (e-Gates) are available at 7 International Airports\":\n  https://www.customs.go.jp/english/passenger/egate.htm",
+"u": [
+"https://www.vjw.digital.go.jp/main/assets/i18n/en.json",
+"https://www.customs.go.jp/english/summary/passenger.htm",
+"https://www.customs.go.jp/english/passenger/declaration/declaration_app.html",
+"https://www.customs.go.jp/english/passenger/egate.htm"
+]
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > Sources (all read 18 Dec 2026)",
+"x": "- Japan Customs, \"Immigration and Customs procedures in one! (Integrated KIOSKs)\":\n  https://www.customs.go.jp/english/passenger/Pilot_kiosk.htm , with its PDFs kiosk_1.pdf (overview), kiosk_2.pdf\n  (start dates) and kiosk_3.pdf (operating hours), both dated 11 Dec 2026 in the file data, same folder.\n- Japan Customs, \"Online Procedure Details (Tax Exemption (Refund) Program for Foreign Visitors)\":\n  https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html\n- ISA, 入国審査時には「外国人入国記録」をご提出ください (Please submit the \"Disembarkation Card for Foreigner\" at\n  immigration): https://www.moj.go.jp/isa/immigration/procedures/translation.html\n- ISA, 共同キオスクの運用について（お知らせ） (Operation of the Integrated Kiosks): https://www.moj.go.jp/isa/06_00024.html\n- ISA, English translation sheet of the paper ED card (外国人入国記録用紙（英語）): https://www.moj.go.jp/isa/content/930002134.pdf",
+"u": [
+"https://www.customs.go.jp/english/passenger/Pilot_kiosk.htm",
+"https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html",
+"https://www.moj.go.jp/isa/immigration/procedures/translation.html",
+"https://www.moj.go.jp/isa/06_00024.html",
+"https://www.moj.go.jp/isa/content/930002134.pdf"
+]
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > Sources (all read 18 Dec 2026)",
+"x": "- ISA, 外国人の上陸手続 (Landing procedure for foreign nationals, Immigration Act art. 6, 7, 10, 11):\n  https://www.moj.go.jp/isa/immigration/procedures/zyouriku_00001.html\n- JNTO, \"Customs and Duty\": https://www.japan.travel/en/plan/customs-and-duty/\n- JNTO, \"Visa Information\": https://www.japan.travel/en/plan/visa-info/",
+"u": [
+"https://www.moj.go.jp/isa/immigration/procedures/zyouriku_00001.html",
+"https://www.japan.travel/en/plan/customs-and-duty/",
+"https://www.japan.travel/en/plan/visa-info/"
+]
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 1. What Visit Japan Web is, who runs it, required or not, cost, languages",
+"x": "- What it is: \"This is a service that allows you to perform arrival procedures(immigration, customs) and \"Tax-free\n  shopping service\" online.\" \"It can be used not only by those entering the country from overseas but also by those\n  returning to Japan.\" \"By registering the information necessary for immigration procedures in advance and presenting\n  the 2D code at the time of immigration procedures, you can go through the immigration procedures smoothly.\"\n  \"Foreigners can also use it for tax-free purchases during their stay in Japan.\" (Digital Agency, VJW info page)\n- Who runs it: the Digital Agency, Government of Japan (\"© Digital Agency, Government of Japan\"; the policy page sits\n  on digital.go.jp). ISA: \"Visit Japan Web is a web service provided by the Digital Agency\" (translated; ISA, Integrated\n  Kiosks page).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 1. What Visit Japan Web is, who runs it, required or not, cost, languages",
+"x": "- It is a website, not an app: \"This service does not provide any apps.\" The Digital Agency warned on 14 Dec 2023:\n  \"Suspicious apps such as \"Visit Japan Web Info\" were found ... If you have downloaded any suspicious application,\n  please uninstall it immediately.\" (Digital Agency announcement, 14 Dec 2023) The manual explains how to add the site\n  to the Home Screen for offline use (section 5 below).\n- The official addresses: the info page moved to https://services.digital.go.jp/en/visit-japan-web/ on 7 Mar 2024\n  (announcement); the service itself (login) is https://www.vjw.digital.go.jp/ (linked as \"Start using the service\n  now\" on the info page and by Japan Customs). Emails come from the domain \"@vjw.digital.go.jp\" (manual 2-1).",
+"u": [
+"https://services.digital.go.jp/en/visit-japan-web/",
+"https://www.vjw.digital.go.jp/"
+]
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 1. What Visit Japan Web is, who runs it, required or not, cost, languages",
+"x": "- Fees / fake sites: \"We have found the site that requires Visit Japan Web users to pay some kinds of application fee.\n  It should be noted that the Digital Agency Japan never request Visit Japan Web users to pay some fees.\"\n  (Digital Agency announcement, 5 Jun 2025). The terms of use say only that \"The cost of acquiring or renewing the\n  passport required to use this Service and all other costs related to the use of this Service shall be borne by the\n  user\" (VJW screen text, Terms of Use); no page states a fee for the service.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 1. What Visit Japan Web is, who runs it, required or not, cost, languages",
+"x": "- Required or optional:\n  - JNTO: \"Is advance registration through the Visit Japan Website required? Registration is not required, but advance\n    registration makes procedures like tax-free shopping more convenient\" (JNTO, Visa Information).\n  - Customs: \"Japan Customs recommends submitting declarations electronically via the \"Visit Japan Web\".\" \"The\n    existing paper version of the Customs Declaration Form can still be used, and can also be printed out (on A4 sized\n    paper) in advance.\" (Japan Customs, Declaration page)\n  - Immigration (translated): ISA \"recommends\" submitting the ED card electronically with Visit Japan Web \"for smooth\n    entry procedures\"; \"※You still need to be examined by an immigration inspector.\" Even people who could use it\n    should \"submit the paper Disembarkation Card for Foreigner if, for example, you are not used to operating a\n    smartphone.\" (ISA, ED card page)\n  - In plain words: recommended, not required; the paper ED card and paper customs form are still accepted.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 1. What Visit Japan Web is, who runs it, required or not, cost, languages",
+"x": "- Languages: \"Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Vietnamese, Thai, German, French\"\n  (VJW FAQ, \"What languages are supported by the Service.\"; the manual 1-1 lists the same nine). The info pages on\n  services.digital.go.jp are in Japanese, English, Korean and both Chinese scripts.\n- Browsers: \"Use the most recent versions of the following browsers ... iOS: Safari, Google Chrome; Android: Google\n  Chrome; PC: Google Chrome\" (VJW FAQ).\n- Phone needed at the airport: \"Although you can register the information necessary for immigration procedures from a\n  PC, you will need to present your 2D code at the time of immigration procedures using your smartphone or tablet.\"\n  (Digital Agency, VJW info page)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 1. What Visit Japan Web is, who runs it, required or not, cost, languages",
+"x": "- Help: \"Please use the chatbot for inquiries.\" (VJW info page; chatbot at chatbot.vjw.digital.go.jp). In the app, the\n  \"?\" icon in each screen's header opens \"FAQ/Inquiries\" (\"Check FAQ\" or \"Start a chat session now\") (manual 1-2).\n- Data kept: \"Your account and registration data will be deleted from the system one and a half years after your last\n  login. The data submitted to each administrative agency will be saved according to the rules of each organization.\"\n  (VJW FAQ). Deleting the account does not delete \"information submitted to each administrative agency\" (manual 2-5).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 2. What it covers, and where the codes work",
+"x": "- On the \"Japan Entry/Return Procedure\" screen (for foreign visitors): \"Quarantine (Confirmation of Health\n  Condition)\", \"Immigration clearance and Customs declaration\", \"Link VISA (Optional)\", \"Display QR Code\" (manual\n  chapters 4 to 7). Separately on the Home screen: \"Procedure for Tax-Free Shopping and Tax Refund\" (chapter 9) and\n  three information links, \"Travel insurance (strongly recommended)\", \"Natural disaster information notice\" and\n  \"Official guide for traveling Japan\", which open JNTO sites (chapter 10).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 2. What it covers, and where the codes work",
+"x": "- Immigration: you register the \"Disembarkation Card For Foreigner\" (the ED card). Customs: the \"Declaration of\n  Accompanied Articles and Unaccompanied Articles\". Since 25 Jan 2024 one code does both: \"both procedures were made\n  available with one unified 2D code\"; \"The 2D code before the change cannot be used.\" (Digital Agency announcement,\n  25 Jan 2024). Japan Customs: \"2D codes created by the Customs Declaration App can no longer be effective since that\n  date.\" (Customs, e-Gate page)\n- Quarantine: answering the health questions shows \"a message from the Ministry of Health, Labour and Welfare\n  (quarantine station) ... Answers will not be registered in this service.\" (VJW FAQ). Since 29 April 2023 no vaccination\n  or pre-departure test certificate is needed and the \"Quarantine Procedures (Fast Track)\" button was removed (Digital\n  Agency announcement, 28 Apr 2023).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 2. What it covers, and where the codes work",
+"x": "- Visa: VJW does not apply for a visa. \"Check whether or not you need a VISA to enter Japan using the following\n  website\" (MOFA's visa page); \"If you have applied for a VISA online, you can check your grant notification after\n  registering planned entry/return.\" (VJW FAQ). Linking a visa is \"Optional\" (manual chapter 5).\n- Tax-free shopping and refund: see section 6.\n- Where the immigration and customs code is shown: \"The 2D Code for immigration clearance and customs declaration can\n  be used at the immigration counter, and at the electronic declaration terminal or inspection table for customs\n  declaration. After completing the declaration at the electronic declaration terminal, you can use the electronic\n  declaration gate.\" (Digital Agency, How to use, STEP 4)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 2. What it covers, and where the codes work",
+"x": "- Customs e-Gates (electronic declaration terminals and gates), seven airports: \"New Chitose Airport, Narita\n  International Airport, Haneda Airport, Chubu Centrair International Airport, Kansai International Airport, Fukuoka\n  Airport, Naha Airport.\" (Japan Customs, e-Gate page, read 18 Dec 2026). \"Electronic declaration can also be carried\n  out at some customs inspection desk equipped with electronic declaration terminal for inspection desk.\" (Customs,\n  Declaration page)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 2. What it covers, and where the codes work",
+"x": "- Integrated Kiosks (immigration and customs in one), from the ISA table (translated; dates in the Japanese era\n  converted) and the Customs PDFs, read 18 Dec 2026:\n  - Kansai Terminal 1: from 1 Apr 2025, arrival route and inside the immigration hall, 08:00 to 22:00.\n  - Kansai Terminal 2: from 1 Apr 2025, inside the immigration hall, 09:00 to 21:00.\n  - Haneda Terminal 2: from 1 Apr 2025, arrival route and inside the immigration hall, 04:30 to 23:30.\n  - Haneda Terminal 3: from 11 Apr 2025, arrival route and inside the immigration hall, 24 hours.\n  - Narita Terminals 1 and 2: from 24 Sep 2026 (令和8年9月24日), arrival route and inside the immigration hall,\n    07:00 to 21:30.\n  - Narita Terminal 3: from 7 Apr 2025, arrival route, 07:00 to 21:30.\n  - Fukuoka: from 1 Dec 2025, arrival route and inside the immigration hall, 07:00 to 21:00.\n  - \"Operating hours may change depending on passenger flight schedules\" (translated; ISA). Customs adds: for kiosks\n    \"inside the Immigration Inspection Area, please contact the Immigration Services Agency of Japan.\"",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 2. What it covers, and where the codes work",
+"x": "- Which airports and seaports accept the code at the immigration counter: no official page read today gives a list\n  (see \"Not verified\"). The How to use page and the FAQ speak of \"the immigration counter\" / \"Immigration clearance\n  counters ... in airports\" without naming airports.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 3. Before you start: when, what to have ready, account, passport, family",
+"x": "- When: ISA (translated): \"For smooth immigration examination, please enter it before you arrive at the immigration\n  inspection area.\" (ISA, ED card page). Plans: \"You can register plans up to December 31 the following year\" and \"up\n  to 100 schedules for planned entry/return\" (manual 4-1). No official page read gives a minimum or maximum number of\n  hours or days before arrival.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 3. Before you start: when, what to have ready, account, passport, family",
+"x": "- What you need (from the manual's fields):\n  - An email address and a password: \"An email address and password are required to create an account.\" Password \"10\n    characters or more and must be a combination of uppercase Latin alphabet + lowercase Latin alphabet + numerical\n    values + symbols\" (manual 2-1).\n  - Your passport: \"The passport, etc. used for input must be valid, not expired, and legitimate.\" (VJW screen text).\n    Fields: passport number, surname, given name, nationality, date of birth, date of expiry (manual 3-1 (6)). A warning\n    shows if the passport has less than 6 months left (\"Check remaining length of passport\") (manual 3-1).\n  - Occupation and home address (country and city) (manual 3-1 (7)).\n  - Your flight: \"Airline company name\" and \"Flight number (numbers only)\", or \"Boarded flight number\" for \"ZZ: OTHER\n    AIRLINE\"; \"Point of embarkation\"; \"Planned arrival date in Japan\" (manual 4-1 (6)). On the ED card screen the field\n    is \"Last flight No.\" and \"For codeshare flights, please enter the main operating flight.\" (manual 7-1 (4))\n  - Your address in Japan (accommodation): postal code, prefecture, city, address, \"Hotel name, place of stay\", and a\n    phone number (\"TEL: Enter your telephone number in Japan\") (manual 4-1 (7), 7-1 (5)).\n  - Purpose of visit and intended length of stay (years, months, days) (manual 7-1 (6), (7)).\n  - For customs: quantities of alcohol, cigarettes, heat-not-burn, cigars, other tobacco and perfume, and any other\n    goods over 10,000 yen per item (manual 7-1 (12), (13)).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 3. Before you start: when, what to have ready, account, passport, family",
+"x": "- Create an account (manual 2-1): \"Create an account\" on the Login Screen, tick \"I agree to the Terms of Use\" and \"I\n  agree to the Privacy Policy\", \"Next\", enter email and password, pass the hCaptcha check, then enter the confirmation\n  code sent by email and click \"Create an account\". \"Keep this screen open until the account creation prosess is\n  complete. If you close this screen, the confirmation code will be invalidated\". If no email arrives: check spam, do\n  not block \"@vjw.digital.go.jp\", check the address; \"Reissue confirmation code\". Since 11 Nov 2026 there is \"guidance\n  for users who choose email address verification during account creation\" (announcement), i.e. hCaptcha's email\n  option instead of the picture check (\"hCaptcha Accessibility Access\", manual 2-1).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 3. Before you start: when, what to have ready, account, passport, family",
+"x": "- Multi-factor authentication: \"Multi-factor authentication is optional. Visit Japan Web can be used normally without\n  setting.\" (manual 2-2-1). If set, the code comes from an authenticator app (Google Authenticator, Microsoft\n  Authenticator), not by email (VJW FAQ). If you lose the phone without turning it off: \"please delete your account and\n  create an account.\" (VJW FAQ)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 3. Before you start: when, what to have ready, account, passport, family",
+"x": "- Register yourself (\"Your Details\", manual 3-1): first the \"Entry/return procedure category\" (Japanese passport? re-entry\n  permit? A visitor answers \"No\" to both), then the passport: \"Scan with camera\" (recommended, reads the passport by\n  OCR) or \"Enter information yourself\". Scan tip: \"Align your passport with the white guide frame ... The scan might\n  not complete successfully due to reflected light ... If the scan fails, click \"Start camera\" and try scanning your\n  passport again.\" \"Check that the automatically entered details are correct.\" Names: \"Enter this within 39\n  characters\", Latin letters, numbers, comma, hyphen, period and spaces. Then basic information, then \"Register\";\n  \"Registration complete.\" A visitor then gets \"Check whether or not you need to apply for a visa\".",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 3. Before you start: when, what to have ready, account, passport, family",
+"x": "- Family and children (manual 3-3, FAQ):\n  - \"You can register up to 10 family members traveling with you.\" \"When a family member undergoes immigration\n    procedures at the same time can be registered as family members traveling with you.\" (manual 3-3)\n  - \"In order to use Visit Japan Web, one account is required for each person, so in principle, please create an\n    account with a different email address for each person. However, When a family member undergoes immigration\n    procedures at the same time, they can register as accompanying family members in the account of the\n    representative and create QR Codes for the accompanying family members in one account.\" (VJW FAQ)\n  - \"You cannot create multiple accounts at the same time with a single email address.\" (VJW FAQ)\n  - \"Entry and return procedures will be processed one person at a time. Please register the information required for\n    the procedure, also for accompanying family members, one person at a time.\" (manual 3-3, 4-1)\n  - ISA (translated): \"Please also enter accompanying family members' information in Visit Japan Web one person at a\n    time and create and show a 2D code for each.\" (ISA, ED card page)\n  - No page read gives a minimum age; children are registered as family members. At the gates: \"a child less than 100\n    cm tall is able to pass through the gate with a family member\" (Customs e-Gate page); the Integrated Kiosks: \"persons\n    under 135 cm in height are not eligible to use the system\" (Customs kiosk page).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 4. The steps, in the official order",
+"x": "The Digital Agency's \"How to use\" page (read 18 Dec 2026):\n- \"STEP 0 : Create an Account/Login. You need an email address to create an account.\"\n- \"STEP 1 : Register User Information. Register your personal information, such as passport information.\"\n- \"STEP 2 : Register Entry/Return Plan. Register your entry/return plan.\"\n- \"STEP 3 : Enter Entry/Return Procedures Information. Click your registered plan, and enter the information required\n  for entry/return procedures.\" Quarantine: \"Answer the questions in \"Quarantine (Confirmation of Health Condition)\" on\n  the procedure page\". \"Immigration Clearance and Customs Declaration: Register your information in \"Immigration\n  clearance and Customs declaration\" on the procedure page.\"\n- \"STEP 4 : Display the 2D Code During Entry/Return Procedures. Display the 2D Code from the procedure page.\"",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 4. The steps, in the official order",
+"x": "The manual's screens and buttons for a foreign visitor (Version 3.17):\n1. Login Screen: \"Create an account\" (2-1); then \"Login\" with email and password (2-2); optional multi-factor set-up\n   (\"Yes\"/\"No\", \"Next\").\n2. Home Screen, \"Your Details\": category, passport (scan or type), basic information, \"Register\" (3-1). Optional:\n   \"Details of family members traveling with you\", \"Add\" (3-3).\n3. Home Screen, \"Register new planned entry/return\" (4-1): choose \"Copy registered entry/return details\", \"Copy details\n   from VISA application\" or \"Proceed to registration without copying details\"; then \"Trip name\" (optional; blank uses\n   the arrival date), \"Planned arrival date in Japan\", \"Airline company name\", \"Flight number\", \"Point of\n   embarkation\" (a link \"If you are connecting multiple flights\" opens help); then \"Address in Japan (Accommodation)\";\n   then tick the family members with you; \"Confirm entered details\", \"Register plan\". \"Registered planned\n   entry/return\". Click \"To entry/return procedure\".\n4. \"Japan Entry/Return Procedure Screen\" (4-1 (11)): optional \"Link VISA\" (enter the visa issue number, \"Obtain VISA\n   details\") (5-1); \"Quarantine (Confirmation of Health Condition)\" questions (6-1).\n5. \"Immigration clearance and Customs declaration\" (7-1): a dialog explains the process (link \"Examples of electronic\n   declaration at Immigration clearance and Customs declaration\"), \"Next\"; then:\n   - Basic information: occupation, home country and city, \"Date of Arrival in Japan\", \"Last flight No.\", \"Point of\n     embarkation\" (filled in from the plan; edits here do not change the plan).\n   - Address in Japan (Accommodation), \"TEL\".\n   - \"Disembarkation Card For Foreigner - Immigration information to Japan\": \"Purpose of visit\"; \"Intended length of\n     stay in Japan\" (years 0 to 5, months 0 to 12, days 0 to 180).\n   - \"Disembarkation Card For Foreigner - Questions\": \"Yes\"/\"No\" to each. The paper card's three questions are: \"Have\n     you ever been deported from Japan, have you ever departed from Japan under a departure order, or have you ever been\n     denied entry to Japan?\"; \"Have you ever been found guilty in a criminal case in Japan or in another country?\"; \"Do\n     you presently have in your possession narcotics, marijuana, opium, stimulants, or other controlled substances,\n     firearms, crossbow, swords, explosives or other such items?\" (ISA, English ED card sheet). That the VJW screen asks\n     the same three in the same words was not seen (screen images only).\n   - If family members are on the plan: \"Input for accompanying family members at the same time\" (\"Yes\" lets their\n     customs answers copy yours; it overwrites any already registered).\n   - Customs \"Questions 1/5 to 4/5\" and \"Question 5/5\" (unaccompanied articles, with quantity; \"If you are unsure of the\n     quantity, enter \"0\"\"), \"Personal Effects\" (alcohol bottles, cigarettes, heat-not-burn boxes, cigars, other tobacco\n     in g, perfume in oz), \"Other article names\" (\"Items purchased for personal use do not need to be entered if they have\n     a market value of 10,000 yen or less per item\"; up to 8 items, with currency).\n   - \"Entered Details Confirmation\": tick \"The above entry is true and correct\", \"Register\". \"Registration complete.\"\n6. Show the code (7-3): \"Display QR Code\" opens the \"Procedure Guide Dialog\"; \"After reviewing the precautions, click\n   \"Agree and display the QR Code\"\". By showing it, \"the person is deemed to have consented to the following: The\n   contents of the declaration is true and correct; If the declaration is false, the status of residence may be revoked\"\n   (VJW screen text). For a family, pick each person from the drop-down \"Persons subject to Immigration clearance and\n   Customs declaration\".",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 4. The steps, in the official order",
+"x": "- ISA's own two-step version (translated): \"1. Enter the Disembarkation Card for Foreigner. 2. Display the 2D code and\n  show it to the immigration inspector.\" (ISA, ED card page)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Order on arrival, as Customs and ISA describe it: immigration first (show passport and the code at the counter, or\n  use an Integrated Kiosk where there is one), then baggage claim, then customs (the electronic declaration terminal,\n  then the e-Gate or the inspection desk).\n- Immigration counter: \"The following information is scanned at the immigration clearance counter. Passport; QR Code\n  for the Visit Japan Web service\" (VJW screen text). The law still applies: a foreign national must be examined by an\n  immigration inspector and give fingerprints and a face photo unless exempt (translated; ISA, landing procedure page).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Integrated Kiosk (Narita, Haneda, Kansai, Fukuoka): \"By scanning the 2D code and IC passport at Integrated KIOSKs and\n  following the instructions, the necessary information for customs and immigration procedures can be provided\n  electronically all at once.\" \"When the procedure is completed at Integrated KIOSKs, the alphabet (a, b, c, d) is\n  displayed. Please follow the alphabetical marks\". \"Integrated KIOSKs users can promptly complete immigration\n  procedures at a dedicated booth.\" Non-IC passports can use the kiosk but then \"cannot use the electronic declaration\n  gate\". Every person, family included, \"one by one\". (Customs, Integrated KIOSKs page) The kiosk takes fingerprints\n  from foreign nationals as well as photos (translated; ISA kiosk page).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Customs e-Gate: \"Passengers must hold their IC passport and the 2D code over the terminal scanner, and follow its\n  guidance\"; \"make customs declarations electronically by using an electronic declaration terminal during the waiting\n  times for checked baggage\". \"It is necessary to have an IC passport for the e-Gate.\" Remove \"masks, sunglasses, or any\n  item covering face\". \"Even when passengers declare electrically, their baggage may be inspected by Customs officers.\"\n  Carts and wheelchairs can go through. Face photos are \"deleted immediately after passengers pass through the gate\".\n  (Customs, e-Gate page)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Screenshots: ISA (translated): \"※The QR code can also be used as a screenshot. However, please note: if there is any\n  correction to the registered information, you must correct the registered information and create the QR code\n  again.\" (ISA, ED card page; the Integrated Kiosk page says the same of the 2D code). VJW screen text: \"A screenshot\n  of the QR Code can also be accepted\"; \"If there are any corrections to the registered information, a new QR Code\n  should be created\". Not for tax-free: \"Display the Tax-Free 2D Code when tax-free shopping ... Screenshots cannot be\n  used.\" (Digital Agency, How to use)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- No data or no signal:\n  - \"To use this service offline, you must have connected to the Internet and logged in to Visit Japan Web, and stay\n    logged in. If you stay logged in, QR code for Entry/return can be used offline.\" \"Please use the free Wi-Fi at the\n    airport and connect to the internet.\" (VJW FAQ)\n  - \"If you register from an airplane or other location and planning to use the app offline, stay logged in\"; \"If you\n    logout while you are offline, the data you are inputting may be lost\"; \"a network connection is required to login\n    again\" (VJW screen text).\n  - Offline set-up (manual, Appendix): iPhone/Safari \"Add to Home Screen\"; Android/Chrome \"Add Visit Japan Web to the\n    Home Screen\" / \"Install\"; PC/Chrome \"Install Visit Japan Web\". Offline you can see registered plans, register or edit\n    the immigration and customs details, and show the code, but not create an account, register your details, add a new\n    plan, link a visa or edit family members; \"For Chapters 4, 6, 7, 8 and 9, you need to login online in advance to\n    operate offline.\"\n  - Editing family members on the immigration and customs form needs a connection (VJW FAQ).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- No phone, or it does not work: the paper forms are still accepted. Customs: \"Customs declaration forms are available\n  on the plane, the ship, or at Customs.\" (Customs, Procedures of Passenger Clearance); \"The existing paper version ...\n  can still be used, and can also be printed out (on A4 sized paper) in advance\" (Customs, Declaration page). ISA\n  (translated): submit \"the paper Disembarkation Card for Foreigner\" if you are not used to a smartphone; the paper card\n  comes in Japanese-English-Chinese (traditional), Japanese-English-Chinese (simplified) and Japanese-English-Korean\n  versions, with explanation sheets in nine languages, and must be filled in \"in English or Japanese\" (ISA, ED card page).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Who cannot use the electronic ED card (translated, ISA ED card page): it is for \"foreign nationals entering Japan\n  newly\"; \"re-entry (including special re-entry), special landing (特例上陸), persons under the Japan-US SOFA, the UN\n  Forces SOFA and the RAA are not eligible.\" The page does not say which travellers count as \"special landing\"; do not\n  explain it beyond the quoted words (see \"Not verified\"). Crew: the customs\n  duty-free allowance on the VJW form is \"for each person, other than crew members\" (VJW screen text).\n- Residents and Japanese nationals: the \"Entry/return procedure category\" splits them off. Those with a Japanese\n  passport or a re-entry permit get only the customs declaration (\"Declaration of Accompanied Articles and Unaccompanied\n  Articles\", manual chapter 8), not the ED card, and do not see the tax-free menu (manual 9-1).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Transit / connecting flights: the plan screen has a help link \"If you are connecting multiple flights\" (manual 4-1).\n  Its exact instruction could not be read as one text (see \"Not verified\"). No official page read covers airside\n  transit passengers who do not enter Japan.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 5. On arrival",
+"x": "- Repeat visitors, priority lane (VJW screen text, not described in the manual or on any ISA page read): \"If you have\n  entered Japan at least once within the past year from your current date of arrival in Japan, you can use the priority\n  lane for immigration clearance\"; you \"need to scan the QR Code on the landing permission seal on your passport from\n  your previous entry into Japan within the last year\"; \"you need to be connected to the network in order to scan the\n  QR Code\"; \"If your passport has been replaced, the landing permission seal on the previous passport will not be\n  applicable\"; \"Your spouse, children, and parents (family members within one degree of kinship) can also use the\n  priority lane with you\"; you present \"the QR Code for the priority lane at the entrance to the immigration clearance\n  area\". Which airports have the lane was not found.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 6. Tax-free shopping and the tax refund (briefly; details in `japan-everyday-sources.md`)",
+"x": "- Who: \"Eligible users are foreign nationals whose status of residence is Temporary Visitor, Diplomat, or Official.\"\n  \"To create a Tax-Free 2D Code for tax-free shopping, you must register your passport facial image and landing\n  permission seal details. In addition, to use Visit Japan Web for online customs confirmation on departure, you must\n  register your landing permission seal details.\" (Digital Agency, How to use)\n- When: after you land. \"If you were unable to use Visit Japan Web when entering Japan, it can be used after you\n  enter.\" The landing permission seal is the sticker immigration puts in your passport; you scan its QR code with the\n  phone camera (\"Landing permission seal details\" button); it fails if the passport number or nationality does not\n  match your registered details, if the status is not eligible, or if the period of stay has expired. (manual 9-1)",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 6. Tax-free shopping and the tax refund (briefly; details in `japan-everyday-sources.md`)",
+"x": "- In the shop: show the \"Tax-Free QR Code\" only \"at shops that support the Tax-Free 2D Code\"; \"Screenshots cannot be\n  used.\" (How to use). \"Note that this is not a replacement for the user's passport, residence card or proof of\n  immigration. Please make sure to have the required documentation.\" (VJW FAQ). Creating or updating the code needs a\n  connection; once shown online it \"can be displayed offline until expiration\" (manual, Appendix; VJW FAQ).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 6. Tax-free shopping and the tax refund (briefly; details in `japan-everyday-sources.md`)",
+"x": "- Leaving Japan: \"Upon departure, use Visit Japan Web to complete online customs confirmation for goods purchased\n  tax-free. Click the \"Tax Refund procedure\" button to open a separate page.\" (How to use). Seven airports: \"New\n  Chitose, Narita, Haneda, Chubu, Kansai, Fukuoka, and Naha\" (Digital Agency announcement, 2 Nov 2026). Japan Customs,\n  read 18 Dec 2026: \"The Visit Japan Web procedure must be completed before check-in (baggage drop) by connecting to the\n  dedicated Wi-Fi network in the international departure lobby (before entering the security checkpoint). SSID:\n  Customs_WiFi_For_TaxRefund PW: jcustoms\" (Customs, Online Procedure Details). Note: the \"before check-in (baggage\n  drop)\" wording is new since the 3 Dec 2026 reading in `japan-everyday-sources.md`.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 7. Common mistakes and FAQ items (official wording)",
+"x": "- Length of stay (translated, ISA ED card page): \"Mistakes in entering the number of days of stay are frequent, so\n  please be careful. (If you wish to land for a short stay (sightseeing, business, visiting relatives, etc.), enter a\n  number of days of 90 or less in the days field.)\"\n- Editing your details does not update the form: \"Even if Basic Information is revised, the registered information on\n  Immigration clearance and Customs declaration will not be automatically updated. Therefore, revise Immigration\n  clearance and Customs declaration in the same way.\" (manual 3-1 (9))",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 7. Common mistakes and FAQ items (official wording)",
+"x": "- Editing after you register: open \"Immigration clearance and Customs declaration\" again, click \"Edit\" on the section,\n  tick \"The above entry is true and correct\", \"Update\" (manual 7-2); or \"Confirm the contents of the declaration\" in the\n  Procedure Guide before the code shows (manual 7-3). After a change, a screenshot of the old code is out of date:\n  create the code again (ISA).\n- Names: the passport scan fills the fields; \"Check that the automatically entered details are correct. If there is an\n  error, scan your passport again, or correct the details manually.\" (manual 3-1 (6)). For tax-free, the landing seal\n  must match the registered passport number and nationality (manual 9-1). No official page read covers a mismatch\n  between VJW and the airline booking.",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 7. Common mistakes and FAQ items (official wording)",
+"x": "- Code shows no QR / wrong person: on the QR Code screen, pick the person from the drop-down (manual 7-3). The FAQ\n  suggests clearing the browser cache (steps for Safari and Chrome) for display problems (VJW FAQ, \"How to clear the\n  browser cache?\").\n- Cannot log in: check spelling; \"When you forgot your password\" resets it; check spam and do not block\n  \"@vjw.digital.go.jp\" (VJW FAQ).\n- Several trips: each trip is a \"planned entry/return\" (up to 100); a new one can copy an earlier one (\"Copy\n  registered entry/return details\") (manual 4-1). Your account stays; it is deleted 1.5 years after the last login (FAQ).\n- Family on one account: only for people who go through immigration at the same time (FAQ, manual 3-3).\n- An old customs-app code: \"2D codes created by the Customs Declaration App can no longer be effective\" (Customs).",
+"u": []
+},
+{
+"t": "visit japan web > Visit Japan Web, step by step: official sources (for the \"How to use Visit Japan Web\" page and Packy) > 7. Common mistakes and FAQ items (official wording)",
+"x": "- Expired passport: \"Passport expired\" shows and \"Your passport has expired. Please register a new passport.\" (manual\n  3-1; VJW screen text). After a new passport, the tax-free landing seal details must be updated (manual 9-1).\n- Fake sites and apps: there is no VJW app and no fee (Digital Agency, 14 Dec 2023 and 5 Jun 2025).",
+"u": []
 }
 ];

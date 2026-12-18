@@ -616,32 +616,6 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 .ps-pickups [id^="powered_by_"] button[type="submit"] *{color:inherit!important}
 .ps-pickups [id^="powered_by_"] button[type="submit"]:hover,.ps-pickups [id^="powered_by_"] button[type="submit"]:focus-visible{background:#00C9A7!important;color:#fff!important}
 </style>
-<style id="ps-hubc-css">
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
-.hubc{max-width:800px;margin:2.6rem auto 0;padding:0 2rem;box-sizing:border-box}
-:is(.content,.article) .hubc{max-width:none;padding:0}
-@media (min-width:1200px){:is(.content,.article) .hubc-in{grid-template-columns:260px minmax(0,1fr);gap:28px;padding:22px 28px 22px 22px}}
-.hubc-in{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;background:#FDF0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%2300C9A7' stroke-opacity='.16'%3E%3Cpath d='M0 20a10 10 0 0 1 20 0M5 20a5 5 0 0 1 10 0M20 20a10 10 0 0 1 20 0M25 20a5 5 0 0 1 10 0M-10 10a10 10 0 0 1 20 0M10 10a10 10 0 0 1 20 0M30 10a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");border:1px solid #F3D3DA;border-radius:22px;padding:20px 24px 20px 20px;text-decoration:none!important;color:#0f0f23;overflow:hidden;box-shadow:0 10px 30px rgba(233,69,96,.08);transition:transform .2s,box-shadow .2s}
-.hubc-in:hover,.hubc-in:focus-visible{transform:translateY(-2px);box-shadow:0 16px 38px rgba(233,69,96,.16)}
-.hubc-art{position:relative;display:block;background:linear-gradient(180deg,#fff7f0 0%,#fde6ea 100%);border-radius:16px;overflow:hidden;aspect-ratio:11/8}
-.hubc-art svg{display:block;width:100%;height:100%}
-.hubc-pt{position:absolute;top:-10px;width:9px;height:9px;background:#F7A8BC;border-radius:9px 0 9px 0;opacity:.9;animation:hubcFall linear infinite}
-@keyframes hubcFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-30px,170px) rotate(300deg);opacity:.2}}
-@media (prefers-reduced-motion:reduce){.hubc-pt{animation:none;display:none}.hubc-in{transition:none}}
-.hubc-txt{display:block;min-width:0}
-.hubc-k{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0a8f78;background:#fff;border:1px solid #BFEDE3;border-radius:999px;padding:4px 11px;margin-bottom:8px}
-.hubc-t{display:block;font-size:1.45rem;line-height:1.2;font-weight:700;margin:0 0 6px;color:#0f0f23!important}
-.hubc-t em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#E94560;font-size:1.2em}
-.hubc-p{display:block;font-size:.93rem;line-height:1.55;color:#4a5160!important;margin:0 0 10px}
-.hubc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.hubc-chips i{font-style:normal;font-size:.78rem;font-weight:600;color:#0f0f23;background:#fff;border:1px solid #F3D3DA;border-radius:999px;padding:4px 10px}
-.hubc-btn{display:inline-block;font-weight:700;font-size:.95rem;color:#0f0f23;background:#fff;border:2px solid #00C9A7;border-radius:10px;padding:10px 18px;transition:background .15s,color .15s}
-.hubc-in:hover .hubc-btn,.hubc-in:focus-visible .hubc-btn{background:#00C9A7;color:#fff}
-@media (max-width:640px){.hubc{padding:0 1rem}:is(.content,.article) .hubc{padding:0}
- .hubc-in{grid-template-columns:1fr;gap:14px;padding:14px 14px 18px}
- .hubc-art{aspect-ratio:auto;height:160px}
- .hubc-t{font-size:1.25rem}.hubc-btn{display:block;text-align:center}}
-</style>
 <style id="ps-bud-css">
 .jp-bud{display:grid;grid-template-columns:minmax(0,1fr) 270px;margin:0 0 22px;border-radius:22px;text-decoration:none;color:#0f0f23;box-shadow:0 12px 30px rgba(15,15,35,.15);transition:transform .15s}
 .jp-bud:hover{transform:translateY(-2px)}
@@ -670,6 +644,32 @@ body[data-season=winter] .jp-petal path{fill:#fff;stroke:#D6E2EC}body[data-seaso
 fbq('init','364292864492493');fbq('track','PageView');
 var of=window.fetch;if(!of)return;window.fetch=function(u,o){var p=of.apply(this,arguments);try{if(String(u).indexOf('/api/email-chat')>=0&&o&&o.method==='POST'){var bd=JSON.parse(o.body||'{}');var tip=bd.update===true&&bd.tips===true;if(bd.email&&(tip||!bd.update)){var k=String(tip?(bd.from||'chat'):(bd.kind||'chat')).replace(/[^a-z_-]/g,'').slice(0,30);p.then(function(r){return r.clone().json();}).then(function(j){if(j&&j.ok){if(tip)fbq('track','Lead',{content_name:k});else fbq('trackCustom','EmailSent',{content_name:k});}}).catch(function(){});}}}catch(e){}return p;};})();
 document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!window.fbq)return;var pl=a.closest('[data-ps-placement]'),h='';try{h=new URL(a.href,location.href).hostname.replace(/^www\./,'');}catch(x){}fbq('trackCustom','PartnerClick',{content_name:String(pl?pl.getAttribute('data-ps-placement'):'link').slice(0,60),content_category:h.slice(0,60)});}catch(x){}},true);</script><!-- ps-meta-pixel:end -->
+<style id="ps-hubc-css">
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+.hubc{max-width:800px;margin:2.6rem auto 0;padding:0 2rem;box-sizing:border-box}
+:is(.content,.article) .hubc{max-width:none;padding:0}
+@media (min-width:1200px){:is(.content,.article) .hubc-in{grid-template-columns:260px minmax(0,1fr);gap:28px;padding:22px 28px 22px 22px}}
+.hubc-in{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;background:#FDF0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%2300C9A7' stroke-opacity='.16'%3E%3Cpath d='M0 20a10 10 0 0 1 20 0M5 20a5 5 0 0 1 10 0M20 20a10 10 0 0 1 20 0M25 20a5 5 0 0 1 10 0M-10 10a10 10 0 0 1 20 0M10 10a10 10 0 0 1 20 0M30 10a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");border:1px solid #F3D3DA;border-radius:22px;padding:20px 24px 20px 20px;text-decoration:none!important;color:#0f0f23;overflow:hidden;box-shadow:0 10px 30px rgba(233,69,96,.08);transition:transform .2s,box-shadow .2s}
+.hubc-in:hover,.hubc-in:focus-visible{transform:translateY(-2px);box-shadow:0 16px 38px rgba(233,69,96,.16)}
+.hubc-art{position:relative;display:block;background:linear-gradient(180deg,#fff7f0 0%,#fde6ea 100%);border-radius:16px;overflow:hidden;aspect-ratio:11/8}
+.hubc-art svg{display:block;width:100%;height:100%}
+.hubc-pt{position:absolute;top:-10px;width:9px;height:9px;background:#F7A8BC;border-radius:9px 0 9px 0;opacity:.9;animation:hubcFall linear infinite}
+@keyframes hubcFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-30px,170px) rotate(300deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.hubc-pt{animation:none;display:none}.hubc-in{transition:none}}
+.hubc-txt{display:block;min-width:0}
+.hubc-k{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0a8f78;background:#fff;border:1px solid #BFEDE3;border-radius:999px;padding:4px 11px;margin-bottom:8px}
+.hubc-t{display:block;font-size:1.45rem;line-height:1.2;font-weight:700;margin:0 0 6px;color:#0f0f23!important}
+.hubc-t em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#E94560;font-size:1.2em}
+.hubc-p{display:block;font-size:.93rem;line-height:1.55;color:#4a5160!important;margin:0 0 10px}
+.hubc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.hubc-chips i{font-style:normal;font-size:.78rem;font-weight:600;color:#0f0f23;background:#fff;border:1px solid #F3D3DA;border-radius:999px;padding:4px 10px}
+.hubc-btn{display:inline-block;font-weight:700;font-size:.95rem;color:#0f0f23;background:#fff;border:2px solid #00C9A7;border-radius:10px;padding:10px 18px;transition:background .15s,color .15s}
+.hubc-in:hover .hubc-btn,.hubc-in:focus-visible .hubc-btn{background:#00C9A7;color:#fff}
+@media (max-width:640px){.hubc{padding:0 1rem}:is(.content,.article) .hubc{padding:0}
+ .hubc-in{grid-template-columns:1fr;gap:14px;padding:14px 14px 18px}
+ .hubc-art{aspect-ratio:auto;height:160px}
+ .hubc-t{font-size:1.25rem}.hubc-btn{display:block;text-align:center}}
+</style>
 <style id="ps-jpsec-css">.ps-jpsec{display:inline-flex;align-items:center;gap:5px;margin:0 auto 0 12px;padding:5px 11px;border-radius:99px;font:700 .82rem/1 "DM Sans",sans-serif;letter-spacing:.01em;text-decoration:none!important;color:#E94560!important;background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.4);white-space:nowrap;flex:none}a.ps-jpsec:hover{background:#E94560;color:#fff!important}.ps-jpsec[aria-current]{cursor:default}@media(max-width:360px){.ps-jpsec{margin-left:8px;padding:4px 9px;font-size:.78rem}}</style></head>
 <body>
 <!-- jp-guide-bg -->
@@ -1330,6 +1330,7 @@ try{if(window.gtag)gtag('event','pg_article_tap',{event_category:'engagement',to
 <p>Yes. Look for the network called AirportFreeWiFi-Kansai. The airport lists it for Terminal 1, the bus station, the railway station, Aeroplaza and Terminal 2, with a few gaps along the international arrival route. It is fine for quick messages, not for a full day of maps and apps.</p>
 <h3>Do I need Visit Japan Web?</h3>
 <p>It is not required, because you can still use paper forms. But registering on the free Visit Japan Web site before you fly lets you show QR codes for immigration and customs, which can speed up your arrival.</p>
+<p class="ps-vjwpage-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">How to fill it in, screen by screen: <a href="/blog/visit-japan-web-guide?src=kansai_faq" style="color:#00C9A7;text-decoration:underline;">Visit Japan Web step by step</a>.</p>
 <h3>Where can I buy an ICOCA card at Kansai Airport?</h3>
 <p>The airport says ICOCA is sold at the JR or Nankai Kansai Airport Station, outside Terminal 1 on the 2nd floor. JR West ticket machines sell ICOCA too. We did not find an official page saying Welcome Suica is sold at Kansai Airport.</p>
 <h3>Is there a prayer room at Kansai Airport?</h3>

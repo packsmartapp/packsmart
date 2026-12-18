@@ -72,6 +72,7 @@ JAPAN = {  # the w77 pages
     "hakodate-guide",   # 5 Dec 2026 (w160)
     "okinawa-guide",   # 5 Dec 2026 (w161)
     "do-i-need-a-visa-for-japan",   # 7 Dec 2026 (w164)
+    "visit-japan-web-guide",   # 18 Dec 2026 (w230)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "japan-travel-medical-insurance",   # 2 Dec 2026 (w90, published)
 }
@@ -168,11 +169,12 @@ for path in sorted(glob.glob(os.path.join(BLOG, "*.html"))):
         continue
     line = new.rfind("\n", 0, at) + 1
     new = new[:line] + card(kind) + new[line:]
-    heads = list(re.finditer(r"(?m)^[ \t]*</head>", new))
+    heads = list(re.finditer(r"</head>", new))   # anywhere on its line: w226 puts its CSS just before it (18 Dec 2026)
     if len(heads) != 1:
         problems.append(slug + " (</head>)")
         continue
-    new = new[:heads[0].start()] + CSS + new[heads[0].start():]
+    _h = new.rfind("\n", 0, heads[0].start()) + 1   # the start of the </head> line, before any CSS w226 put there
+    new = new[:_h] + CSS + new[_h:]
     counts[kind] += 1
     if new != s:
         plans[path] = new

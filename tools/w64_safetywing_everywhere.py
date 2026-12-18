@@ -65,6 +65,7 @@ TARGETS = [
     "hakodate-guide",   # 5 Dec 2026 (w160)
     "okinawa-guide",   # 5 Dec 2026 (w161)
     "do-i-need-a-visa-for-japan",   # 7 Dec 2026 (w164)
+    "visit-japan-web-guide",   # 18 Dec 2026 (w230)
     "japan-itinerary-10-14-days",   # 4 Dec 2026 (w141)
     "kyoto-travel-guide", "osaka-travel-guide",
     "budget-travel-destinations-2026", "carry-on-packing-list",

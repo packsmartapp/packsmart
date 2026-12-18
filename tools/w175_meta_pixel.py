@@ -50,6 +50,8 @@ for p in pages:
         new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: BLOCK, s, count=1, flags=re.S)
     else:
         heads = list(re.finditer(r"(?m)^[ \t]*</head>", s))   # the real one, not '</head>' inside a script string
+        if not heads:   # w226 may have put its CSS on the same line, just before </head> (18 Dec 2026): use that line's start
+            heads = [h for h in re.finditer(r"(?m)^<style id=\"ps-jpsec-css\">[^\n]*</head>", s)]
         assert len(heads) == 1, "no single </head> line in " + p
         new = s[:heads[0].start()] + BLOCK + "\n" + s[heads[0].start():]
     if new != s:
