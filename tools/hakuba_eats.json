@@ -1,0 +1,152 @@
+{
+ "checked": "18 December 2026",
+ "reviewed": "18 December 2026",
+ "next_review": "18 March 2027",
+ "areas": [
+  {
+   "key": "happo",
+   "name": "Happo and Echoland",
+   "short": "Happo",
+   "jp": "八方",
+   "live": true,
+   "stays_key": "happo",
+   "intro": [
+    "Most of Hakuba's restaurants sit around Happo village, Wadano and Echoland, all within a short shuttle or taxi ride of each other. Many open only for the ski season, some only for lunch or only for dinner, and several of the best-known book up weeks ahead around Christmas and New Year.",
+    "These are the places that pass our rule and say what they need to on their own website or booking page. Two are further out and are best reached by taxi: the yakiniku restaurant near Hakuba Station and the French dinner in the Misorano villa area."
+   ],
+   "facts": [
+    "Book dinner ahead in the peak weeks; walk-in places fill early after the lifts close.",
+    "Several places open only in winter or keep shorter days in spring and autumn: check the restaurant's own page before you go.",
+    "An evening bus links Happo and Echoland until 28 February 2027."
+   ],
+   "facts_source": "From the restaurants' own websites and booking pages, and Alpico Kotsu, read on 17 and 18 December 2026.",
+   "places": [
+    {
+     "id": "ringoya",
+     "name": "Soba Kobo Ringoya",
+     "jp": "そば工房 林檎舎",
+     "type": "soba",
+     "band": "cheap",
+     "address": "5289 Hokujo, Hakuba-mura, Nagano",
+     "walk": "About 3 minutes on foot from the Hakuba Happo bus stop, and about 10 minutes from the Happo-one Adam gondola.",
+     "booking": "Lunch is mostly walk-in; groups can ask ahead by phone. There are times it takes no bookings.",
+     "payment": "Cash, credit cards and PayPay.",
+     "closed": "Opening days are posted on its Facebook and Instagram.",
+     "facts": [
+      "Handmade soba with three dips: bonito dashi, oshibori-jiru with squeezed spicy radish and miso, and walnut sauce, its most popular.",
+      "Lunch only, from 11:30; it may close early when the soba runs out.",
+      "Ramps and a toilet roomy enough for a wheelchair."
+     ],
+     "badges": [
+      "Walnut-dip soba",
+      "Lunch only"
+     ],
+     "suits": "A quick local lunch between runs, close to the bus terminal.",
+     "url": "https://sobakoboringoya.com/"
+    },
+    {
+     "id": "soundslike",
+     "name": "Sounds Like Cafe",
+     "type": "cafe",
+     "band": "cheap",
+     "address": "3020-504 Hokujo, Hakuba-mura, Nagano",
+     "walk": "In Echoland, at 3020-504 Hokujo; park only in its own car park.",
+     "booking": "No bookings; it may not answer the phone when busy.",
+     "payment": "Not stated on its site.",
+     "closed": "Weekends open on some days only; closed on public holidays, and for two to three weeks in spring and autumn.",
+     "facts": [
+      "Open weekdays from 9:30 to 16:00; no evening opening.",
+      "Burgers, wraps and rice bowls, including a vegetable burger, with takeout."
+     ],
+     "badges": [
+      "Echoland brunch",
+      "Takeout"
+     ],
+     "suits": "A late breakfast or lunch on a weekday near Echoland.",
+     "url": "https://sounds-like-cafe.com/"
+    },
+    {
+     "id": "hie",
+     "name": "Izakaya Hie",
+     "jp": "居酒屋 稗",
+     "type": "izakaya",
+     "band": "mid",
+     "address": "3020-868 Hokujo, Hakuba-mura, Nagano",
+     "walk": "In Echoland, at 3020-868 Hokujo.",
+     "booking": "Book on its own booking page; when it is full you can join the waiting list there.",
+     "payment": "Not stated on its booking page.",
+     "facts": [
+      "An izakaya with 25 years of history in Hakuba.",
+      "Sashimi and Japanese wagyu among a long menu of dishes to share with drinks."
+     ],
+     "badges": [
+      "25 years in Hakuba"
+     ],
+     "suits": "A relaxed Japanese night out with a group in Echoland.",
+     "url": "https://www.tablecheck.com/en/izakaya-hie",
+     "url_kind": "booking"
+    },
+    {
+     "id": "nakazawa",
+     "name": "Nikusho Nakazawa",
+     "jp": "肉匠 なか澤",
+     "type": "yakiniku",
+     "band": "special",
+     "address": "5595-3 Hokujo, Hakuba-mura, Nagano",
+     "walk": "942 metres from Hakuba Station; a taxi ride from Happo or Echoland.",
+     "booking": "Book on its own booking page; same-day bookings are welcome.",
+     "payment": "Not stated on its booking page.",
+     "facts": [
+      "Yakiniku with fresh, never frozen, wagyu.",
+      "It says it is the area's only yakiniku restaurant with local public health approval to serve raw beef, served yukhoe-style.",
+      "Course menus, with the course pace quicker on request, and platters a la carte."
+     ],
+     "badges": [
+      "Wagyu yakiniku",
+      "Raw beef licence"
+     ],
+     "suits": "A celebration dinner for meat lovers.",
+     "url": "https://www.tablecheck.com/en/nikusho-nakazawa",
+     "url_kind": "booking"
+    },
+    {
+     "id": "traumerei",
+     "name": "Restaurant and Hotel Traumerei",
+     "jp": "トロイメライ",
+     "type": "french",
+     "band": "special",
+     "address": "Misorano villa area, Hakuba-mura, Nagano",
+     "walk": "About 10 minutes by car from Hakuba Station; ask about a pick-up by phone.",
+     "booking": "Dinner is open to guests not staying at the hotel, with a booking in advance.",
+     "payment": "Visa, Mastercard, UC and Saison cards.",
+     "diet": "Tell them about allergies when you book and they cook without those foods.",
+     "facts": [
+      "A French dinner of ten dishes, course only, with the main chosen from five.",
+      "The cooking was handed down by Patrick Pagès, a French chef whose restaurant in Languedoc held a Michelin star.",
+      "Dinner from 18:30, last order 20:00; no sportswear, shorts or sandals."
+     ],
+     "badges": [
+      "Ten-course French",
+      "Book ahead"
+     ],
+     "suits": "Couples marking an occasion, who will take a taxi.",
+     "url": "https://traumerei.jp/"
+    }
+   ]
+  },
+  {
+   "key": "goryu",
+   "name": "Goryu",
+   "jp": "五竜",
+   "live": false,
+   "places": []
+  },
+  {
+   "key": "tsugaike",
+   "name": "Tsugaike",
+   "jp": "栂池",
+   "live": false,
+   "places": []
+  }
+ ]
+}

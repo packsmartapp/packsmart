@@ -303,6 +303,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w221_korea_budget.py` | w221: build public/south-korea-budget.html, the South Korea trip cost calculator (17 Dec 2026, B347). |
 | `w222_tokyo_stays.py` | w222: /where-to-stay-in-tokyo, "Where to stay in Tokyo, area by area" (17 Dec 2026, B349, owner: "start the Shinjuku |
 | `w223_stays_links.py` | w223: banners into our where-to-stay pages (17 Dec 2026; B360 lines, B361 banners, owner: "most readers will definitely |
+| `w224_where_to_eat.py` | w224: /where-to-eat-in-tokyo and /where-to-eat-in-hakuba, "Where to eat, area by area" (18 Dec 2026, B368, D93, |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
@@ -341,6 +342,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `budget_examples.json` | data file read by the scripts above |
 | `budget_examples.mjs` | data file read by the scripts above |
 | `flight_routes.json` | data file read by the scripts above |
+| `hakuba_eats.json` | data file read by the scripts above |
 | `hakuba_stays.json` | data file read by the scripts above |
 | `home_map_geo.json` | data file read by the scripts above |
 | `home_map_geo.mjs` | data file read by the scripts above |
@@ -370,7 +372,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (31):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea-budget.html`, `south-korea.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`, `where-to-stay-in-hakuba.html`, `where-to-stay-in-tokyo.html`
+**Top-level pages (32):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea-budget.html`, `south-korea.html`, `terms.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`, `where-to-eat-in-hakuba.html`, `where-to-stay-in-hakuba.html`, `where-to-stay-in-tokyo.html`
 
 **Pocket Guides (21):** `bkk-pocket.html`, `cnx-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `hkt-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.

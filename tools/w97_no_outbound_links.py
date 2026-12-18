@@ -68,13 +68,14 @@ OWN_PROFILES = {"www.instagram.com": "/packsmart_app/", "www.facebook.com": "/pa
                 "www.youtube.com": "/@packsmartapp", "www.pinterest.com": "/packsmartapp/"}
 # the hotels' own websites on /where-to-stay-in-tokyo, exactly the addresses in tools/tokyo_stays.json (D88, 17 Dec 2026:
 # the listing sends readers to the hotel itself; only these exact addresses, any other link to these sites is unwrapped)
-# (and since B359 the same on /where-to-stay-in-hakuba, from tools/hakuba_stays.json)
+# (and since B359 the same on /where-to-stay-in-hakuba, from tools/hakuba_stays.json; since B368 (D93) the restaurants'
+# own websites on /where-to-eat-in-tokyo and /where-to-eat-in-hakuba, from tools/tokyo_eats.json and hakuba_eats.json)
 HOTEL_SITES = set()
-for _f in ("tokyo_stays.json", "hakuba_stays.json"):
+for _f in ("tokyo_stays.json", "hakuba_stays.json", "tokyo_eats.json", "hakuba_eats.json"):
     _p = os.path.join(ROOT, "tools", _f)
     if os.path.isfile(_p):
         _stays = json.load(open(_p, encoding="utf-8"))
-        HOTEL_SITES |= {h["url"] for a in _stays["areas"] for h in a.get("hotels", [])}
+        HOTEL_SITES |= {h["url"] for a in _stays["areas"] for h in a.get("hotels", []) + a.get("places", [])}
 SHARE = [("wa.me", ""), ("api.whatsapp.com", ""), ("twitter.com", "/intent/"), ("x.com", "/intent/"),
          ("www.facebook.com", "/sharer"), ("facebook.com", "/sharer"), ("www.linkedin.com", "/sharing/"),
          ("linkedin.com", "/sharing/"), ("pinterest.com", "/pin/create"), ("www.pinterest.com", "/pin/create")]
