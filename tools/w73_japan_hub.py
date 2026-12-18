@@ -1353,7 +1353,7 @@ def pocket_section():
         g = gs[key]
         return ('<div class="jp-pg%s"><div class="jp-pg-t"><img src="/images/%s" alt="" width="42" height="42" loading="lazy"><div>'
                 '<a class="jp-pg-n" href="%s">%s</a><small>%s</small>%s</div></div>'
-                '<a class="jp-pg-s" href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone">&#128242; Save<span class="jp-pg-sv"> to my phone</span></a></div>'
+                '<a class="jp-pg-s" href="/%s-pocket?src=hub_japan" data-pass="%s" aria-label="Save the %s Pocket Guide to my phone"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6m-2.6-2.6L12 14l2.6-2.6M10.5 18.5h3"/></svg><span>Save<span class="jp-pg-sv"> to my phone</span></span></a></div>'
                 % (cls, g["icon"], href, name, sub, chk(key), key, key, g["name"]))
     air = "".join(tile(pk, "/blog/" + slug, name.replace(" Airport", ""), "%s &middot; for %s" % (code, serves))
                   for code, name, serves, line, pk, slug, q in PASSES)
@@ -1488,7 +1488,9 @@ GLASS_CSS = """
 .jp-mc:hover,.jp-pg:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 16px 28px -14px rgba(15,15,35,.38)}
 .jp-mc-b li{border-top-color:rgba(15,15,35,.07)}.jp-pgs-sub:after{background:linear-gradient(90deg,rgba(0,201,167,.35),rgba(255,255,255,0))}
 .jp-pgs-foot{border-top-color:rgba(15,15,35,.07)}.jp-pgs-all{background:rgba(255,255,255,.7)}
-.jp-pg-s{box-shadow:0 6px 14px -6px rgba(0,150,125,.55)}
+.jp-pg-s{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;white-space:nowrap;background:rgba(255,255,255,.85);color:#0a8f78!important;border:1.5px solid #00C9A7;font-size:.84rem;padding:6px 14px;box-shadow:none;transition:background .15s,color .15s}
+.jp-pg-s svg{flex:none}.jp-pg-s:hover{background:#00C9A7;color:#fff!important}
+@media (max-width:600px){.jp-pg-s{align-self:center;padding:6px 12px}}
 @media (min-width:761px){.jp-more,.jp-pgs-box{-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}}
 @media (prefers-reduced-motion:reduce){.jp-mc,.jp-pg{transition:none}.jp-mc:hover,.jp-pg:hover{transform:none}}
 """
