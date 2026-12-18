@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry
+sakura_tracker.py: the cherry blossom bloom tracker, once shared by the Japan hub (w73; off the hub since B371, 18 Dec 2026) and the cherry
 blossom article (w167, section #when) since 8 Dec 2026 (owner: the ads land on the article). One copy of the markup,
 CSS and script, so the two never drift.
 

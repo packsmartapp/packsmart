@@ -270,6 +270,13 @@ head = head + HUB_CSS
 
 # ---- nav (as on Travel Essentials) and the Pocket Guide block
 nav = te[te.index("</head>"):te.index('<div class="page-wrapper">')]
+# w193 (13 Dec 2026) gave /travel-essentials the home page's look: a starry header band, flying planes and its own CSS.
+# The hub keeps its own Japan look, so those three are left out here (B371, 18 Dec 2026, found on the first w73 run since).
+nav, _n = re.subn(r'<section class="ps-ih">.*?</section>\s*', "", nav, count=1, flags=re.S)
+nav, _f = re.subn(r'<div class="ps-fly"[^>]*>.*?</div>\s*', "", nav, count=1, flags=re.S)
+head, _c = re.subn(r'<style id="ps-inside-css">.*?</style>\s*', "", head, count=1, flags=re.S)
+if ("ps-ih" in te) != bool(_n) or "ps-ih" in nav or "ps-fly" in nav or "ps-inside-css" in head:
+    die("could not leave out w193's header band, planes or CSS")
 foot = te[te.index('<footer class="footer">'):]
 
 plan_cards = "\n".join(card(blog, s, "blog.html") for s in PLAN)
@@ -874,8 +881,7 @@ BUDGET_CTA = _bud_html("hub_budget", ' data-board="budget_calc"')
 
 MORE = [   # icon, question, link text, url, data-board
     ("🗓️", "Ten days or two weeks?", "Japan itinerary for 10 and 14 days, and the JR Pass sum", "/blog/japan-itinerary-10-14-days?src=hub_plan", "itin14"),
-    # B360 (17 Dec 2026, owner: the stays pages had no way in): our where-to-stay page (the Hakuba tile came off again, owner: "hub page is fine, remove the Hakuba one")
-    ('🏨', 'Which area of Tokyo to stay in?', 'Where to stay in Tokyo: hotels by area, budget to luxury', '/where-to-stay-in-tokyo?src=hub_plan', 'stays_tokyo'),
+    # B360's Tokyo stays tile moved to the "Where to stay and eat" block after Plan (w223, B371, 18 Dec 2026)
     ("🏠", "Moving to Japan or staying a few months?", "Cost of living in Japan, from official figures", "/blog/cost-of-living-japan?src=hub_plan", "living"),
     ("🙇", "First time in Japan?", "Japanese etiquette, and the rules that carry fines", "/blog/japan-etiquette?src=hub_plan", "etiquette"),
     ("♨️", "First time in an onsen?", "How to bathe, tattoos, and the onsen towns we cover", "/blog/japan-onsen-guide?src=hub_plan", "onsen"),
@@ -912,7 +918,7 @@ def plan_html():
             '<p>Visas, seasons, budget, packing and a 7-day route.</p></div>' + BUDGET_CTA + '<div class="jp-plans">' + "".join(out) + '</div>'
             # "More to plan" (owner, 7 Dec 2026): the five quiet lines that grew under the Plan cards (w141, w108, w115, w147,
             # w156) as one strip of small tiles, same links, src and data-board; a new one is a new MORE entry
-            + more_html() + SEASONS_HTML +
+            + more_html() + "\n" + SEASONS_HTML + "\n"
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}
@@ -1071,48 +1077,7 @@ NEWYEAR = [
 SAKURA_FROM = os.environ.get("PS_SAKURA_FROM", "2026-12-07")
 SAKURA_UNTIL = "2027-05-10"
 HANAMI_UNTIL = "2027-04-20"   # the hanami tours stop selling (w120)
-SAKURA_CARDS = [
-    ("🗓️", "Plan for a week, not a day",
-     "In Tokyo the blossoms usually open around 24 March and reach full bloom around 31 March. From first to full bloom is "
-     "about a week from Fukuoka to Kyoto and Osaka, and 4 to 5 days further north (our sum from JMA&rsquo;s averages). "
-     "2026 came early almost everywhere, so don&rsquo;t plan on last year&rsquo;s dates."),
-    ("🧭", "Late, or missed it? Go north",
-     "Hirosaki&rsquo;s cherry festival runs 16 April to 5 May 2027 (Hirosaki&rsquo;s tourism association), and Hakodate and "
-     "Sapporo usually bloom around the start of May."),
-    ("🎟️", "Some spots need booking",
-     "In 2026 Shinjuku Gyoen took timed bookings on its busiest sakura weekends, and Osaka&rsquo;s Japan Mint cherry walk was "
-     "online booking only. Their 2027 dates are not announced yet; the Mint usually sets its week in mid-March."),
-    ("🚆", "Busy days in 2027",
-     "20 to 22 March 2027 is a three-day weekend in Japan, and Golden Week falls on 29 April and 1 to 5 May (Cabinet Office). "
-     "Expect crowds at the famous spots and fuller trains."),
-]
-
-
-# The tracker itself (date picker, city rows, script) lives in tools/sakura_tracker.py since 8 Dec 2026, shared with
-# the cherry blossom article (w167).
-import sakura_tracker
-
-
-def sakura_html():
-    today = datetime.date.today().isoformat()
-    if not (SAKURA_FROM <= today <= SAKURA_UNTIL):
-        return ""
-    from arigato_row import row as _hanami_row
-    cards = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details open><summary><b>%s</b></summary><p>%s</p></details></li>' % ((line_icon(c[0]),) + tuple(c[1:])) for c in SAKURA_CARDS)
-    tours = ""
-    if today < HANAMI_UNTIL:
-        tours = _hanami_row("arigato-hanami-japan", "Cherry blossom tours, spring 2027",
-                            [("Yanaka daytime hanami, Tokyo", "yanaka-hanami"), ("Nakameguro evening hanami, Tokyo", "nakameguro-evening-hanami"),
-                             ("Hanami in Demachiyanagi, Kyoto", "kyoto-evening-hanami"), ("Daytime hanami, Osaka", "osaka-cherry-blossom-daytime")])
-    return ('<section class="jp-sec" id="sakura" aria-labelledby="jpSkT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">桜</span> · Cherry blossoms</span>'
-            '<h2 id="jpSkT">Cherry blossoms 2027</h2>'
-            '<p>Japan&rsquo;s weather agency (JMA) no longer forecasts the blossoms, but it records the day each city&rsquo;s sample tree opens and the day it reaches full bloom. Here are the usual dates, last year&rsquo;s, and 2027&rsquo;s as JMA reports them.</p></div>' +
-            sakura_tracker.html("sakura") +
-            '<ul class="jp-ny jp-sk-tips">' + cards + '</ul>' + sakura_tracker.SCRIPT("sakura") +
-            '<script>try{if(matchMedia("(max-width:640px)").matches)[].forEach.call(document.querySelectorAll(".jp-sk-tips details"),function(d){d.open=false;});}catch(e){}</script>' + tours +
-            '<p class="jp-esim-line">🌸 <a href="/blog/japan-cherry-blossoms-2027?src=hub_sakura" data-board="sakura_hub">Where to see them in 14 cities, hanami manners and what to book &rarr;</a> '
-            '<button type="button" class="jp-pass-ask" data-q="When is cherry blossom season in Japan in 2027, and where should I go?">💬 Ask Packy about the blossoms</button></p></section>')
-
+# The bloom tracker (tools/sakura_tracker.py) left the hub on 18 Dec 2026 (B371): the cherry blossom article keeps it (w167).
 
 # Line icons for the New Year and cherry blossom cards (owner, 7 Dec 2026: the emoji looked dated), keyed by the emoji in
 # the data, drawn like the "More to plan" icons
@@ -1139,18 +1104,77 @@ def line_icon(e):
             'stroke-linecap="round" stroke-linejoin="round">%s</svg>' % LINE_ICONS[e])
 
 
-def newyear_html():
-    import datetime
+
+# "This season" (B371, 18 Dec 2026, owner: "the japan hub page is looking too long ... de-prioritize based on
+# importance"): New Year and the cherry blossoms as two cards after "Day trips and places". New Year folds shut (its
+# facts live only here; #newyear opens it); the blossoms card points to the cherry blossom article, which keeps the
+# full tracker (w167), so the hub no longer carries the tracker, its tips or its script.
+SSN_CSS = """
+.jp-ssn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.jp-ssn-g>:only-child{grid-column:1/-1}
+.jp-ssn-c{min-width:0;background:#fff;border:1px solid #E1F2EE;border-radius:18px;box-shadow:0 6px 18px rgba(15,15,35,.05);scroll-margin-top:200px}
+.jp-ssn-c>summary{list-style:none;cursor:pointer}.jp-ssn-c>summary::-webkit-details-marker{display:none}
+.jp-ssn-top,.jp-ssn-c>summary{display:flex;gap:12px;align-items:flex-start;padding:16px 18px}
+.jp-ssn-i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#E6FAF5;color:#0a8f78}
+.jp-ssn-i.pink{background:#FFE4EA;color:#c62f4b}.jp-ssn-i svg{display:block}
+.jp-ssn-t{flex:1;min-width:0}.jp-ssn-k{display:block;font-size:.76rem;font-weight:800;letter-spacing:.12em;color:#E94560}
+.jp-ssn-t b{display:block;font-size:1.12rem;line-height:1.25;color:#0f0f23;margin:1px 0 3px}.jp-ssn-t small{display:block;font-size:.88rem;line-height:1.45;color:#3d4659}
+.jp-ssn-go{flex:none;align-self:center;font-size:.84rem;font-weight:800;color:#0f0f23;background:#00C9A7;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.jp-ssn-c[open] .jp-ssn-go{background:#E6FAF5}.jp-ssn-c[open] .jp-ssn-go:after{content:" \\2715"}
+.jp-ssn-in{padding:0 14px 14px}.jp-ssn-note{font-size:.82rem;color:#5a6378;margin:0 4px 10px}
+.jp-ssn .jp-ny.jp-ny-c{grid-template-columns:1fr;gap:8px;max-width:none}.jp-ssn .jp-ny li{box-shadow:none;background:#F7FCFA}
+.jp-ssn .jp-esim-line{text-align:left;margin:12px 4px 0;font-size:.88rem}
+.jp-ssn-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 18px 14px;margin:0}
+.jp-ssn-btn{font-size:.9rem;font-weight:800;color:#fff;background:#E94560;border-radius:999px;padding:9px 16px;text-decoration:none}.jp-ssn-btn:hover{background:#d63a55}
+.jp-ssn-tr{padding:0 18px 4px;font-size:.88rem}.jp-ssn-tr .ps-gyg-s{margin:2px 0 12px!important;text-align:left;font-size:.88rem;line-height:1.7}
+@media (max-width:760px){.jp-ssn-g{grid-template-columns:1fr;gap:10px}.jp-ssn-top,.jp-ssn-c>summary{padding:13px 14px}.jp-ssn-a{padding:0 14px 12px}.jp-ssn-tr{padding:0 14px 2px}.jp-ssn-in{padding:0 8px 10px}}
+"""
+SSN_JS = """<script>(function(){var d=document.getElementById('newyear');if(!d)return;
+function o(){if(location.hash==='#newyear'){d.open=true;}}o();window.addEventListener('hashchange',o);
+d.addEventListener('toggle',function(){if(d.open)try{if(window.gtag)gtag('event','hub_japan',{event_category:'engagement',status:'newyear_open',page_path:location.pathname});}catch(e){}});})();</script>"""
+
+
+def newyear_card():
     if datetime.date.today().isoformat() > NEWYEAR_UNTIL:
         return ""
     items = "".join('<li><span class="jp-ny-i" aria-hidden="true">%s</span><details><summary><b>%s</b></summary><p>%s%s <small>Source: %s.</small></p></details></li>'
                     % (line_icon(n[0]), html.escape(n[1]), html.escape(n[2]), (" " + n[4]) if len(n) > 4 else "", html.escape(n[3])) for n in NEWYEAR)
-    return ('<section class="jp-sec" id="newyear" aria-labelledby="jpNyT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">正月</span> · New Year</span>'
-            '<h2 id="jpNyT">New Year in Japan 2026/27</h2>'
-            '<p>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits. Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p></div>'
-            # the eight cards as headlines on every screen (owner, 7 Dec 2026: the hub had grown long); tap one to open it
-            '<ul class="jp-ny jp-ny-c">' + items + '</ul>'
-            '<p class="jp-esim-line">📞 Booking dinners or a ryokan by phone over New Year? <a href="/japan-budget?src=hub_newyear" data-board="budget_newyear">The trip cost calculator has a tip on eSIMs with a Japanese phone number &rarr;</a></p></section>')
+    return ('<details class="jp-ssn-c" id="newyear"><summary><span class="jp-ssn-i" aria-hidden="true">%s</span>'
+            '<span class="jp-ssn-t"><span class="jp-ssn-k"><span lang="ja">正月</span> · New Year</span><b id="jpNyT">New Year in Japan 2026/27</b>'
+            '<small>Travelling between 29 December and 4 January? What closes, cash, trains and shrine visits.</small></span>'
+            '<span class="jp-ssn-go">%d things</span></summary><div class="jp-ssn-in">'
+            '<p class="jp-ssn-note">Checked 1 December 2026 against official sources; times can change, so check each operator&rsquo;s own page.</p>'
+            '<ul class="jp-ny jp-ny-c">%s</ul>\n'
+            '<p class="jp-esim-line">📞 Booking dinners or a ryokan by phone over New Year? <a href="/japan-budget?src=hub_newyear" data-board="budget_newyear">The trip cost calculator has a tip on eSIMs with a Japanese phone number &rarr;</a></p></div></details>'
+            % (line_icon("⛩️"), len(NEWYEAR), items))
+
+
+def sakura_card():
+    today = datetime.date.today().isoformat()
+    if not (SAKURA_FROM <= today <= SAKURA_UNTIL):
+        return ""
+    from arigato_row import row as _hanami_row
+    tours = ""
+    if today < HANAMI_UNTIL:
+        tours = _hanami_row("arigato-hanami-japan", "Cherry blossom tours, spring 2027",
+                            [("Yanaka daytime hanami, Tokyo", "yanaka-hanami"), ("Nakameguro evening hanami, Tokyo", "nakameguro-evening-hanami"),
+                             ("Hanami in Demachiyanagi, Kyoto", "kyoto-evening-hanami"), ("Daytime hanami, Osaka", "osaka-cherry-blossom-daytime")])
+    return ('<div class="jp-ssn-c jp-ssn-sk" id="sakura"><div class="jp-ssn-top"><span class="jp-ssn-i pink" aria-hidden="true">'
+            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">%s</svg></span>'
+            '<span class="jp-ssn-t"><span class="jp-ssn-k"><span lang="ja">桜</span> · Cherry blossoms</span><b id="jpSkT">Cherry blossoms 2027</b>'
+            '<small>In Tokyo they usually open around 24 March and reach full bloom around 31 March (JMA averages). '
+            '2026 came early almost everywhere, so don&rsquo;t plan on last year&rsquo;s dates.</small></span></div>'
+            '<p class="jp-ssn-a"><a class="jp-ssn-btn" href="/blog/japan-cherry-blossoms-2027?src=hub_sakura#when" data-board="sakura_hub">Bloom dates for 14 cities &rarr;</a>'
+            '<button type="button" class="jp-pass-ask" data-q="When is cherry blossom season in Japan in 2027, and where should I go?">💬 Ask Packy</button></p>%s</div>'
+            % (MORE_ICONS["sakura"], ('<div class="jp-ssn-tr">' + tours + '</div>') if tours else ""))
+
+
+def season_html():
+    cards = newyear_card() + sakura_card()
+    if not cards:
+        return ""
+    return ('<section class="jp-sec jp-ssn" id="season" aria-labelledby="jpSsT"><div class="jp-sec-h"><span class="jp-kick"><span lang="ja">季節</span> · This season</span>'
+            '<h2 id="jpSsT">This season in Japan</h2></div><div class="jp-ssn-g">' + cards + '</div></section>' + SSN_JS)
 
 
 # "Day trips and places" (owner, 7 Dec 2026): the article cards that sat under the station tickets and the "Beyond the
@@ -1253,7 +1277,6 @@ LOWER_CSS = """
 .jp-ny{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:980px}
 @media (min-width:1500px){.jp-ny{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
 @media (min-width:641px){.jp-ny summary{pointer-events:none}}
-""" + sakura_tracker.CSS.strip() + """
 .jp-sk-tips{margin-bottom:6px}.jp-sk-tips li>div{min-width:0}
 @media (min-width:1500px){.jp-sk{max-width:none}}
 .jp-ny details{min-width:0;flex:1}.jp-ny summary{list-style:none;cursor:default;display:block}.jp-ny summary::-webkit-details-marker{display:none}
@@ -1341,7 +1364,7 @@ LOWER_CSS += """
 .jp-pls{grid-template-columns:1fr;gap:8px}.jp-pl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:10px 12px}.jp-pl>*{grid-column:1}.jp-pl-a{grid-column:2;grid-row:1/span 3;align-self:center;flex-direction:column;margin:0}
 .jp-pk{padding:14px}.jp-pk h2{font-size:1.35rem}}
 """
-HERO_CSS += LOWER_CSS
+HERO_CSS += LOWER_CSS + SSN_CSS
 
 HERO_CSS += (".jp-mini{position:fixed;left:0;right:0;top:72px;z-index:90;background:#FDF0F2 " + SEIGAIHA + ";border-bottom:1px solid #F3D3DA;"
  "box-shadow:0 10px 26px rgba(15,15,35,.10);transform:translateY(-130%);visibility:hidden;transition:transform .28s ease,visibility .28s}"
@@ -1363,13 +1386,11 @@ body = """<div class="page-wrapper">
     """ + hero_html() + """
     """ + HERO_JS + """
     """ + plan_html() + """
-    """ + newyear_html() + """
-    """ + sakura_html() + """
     """ + passes_html() + """
     """ + stations_html() + """
     """ + places_html() + """
+    """ + season_html() + """
     """ + pocket_band() + """
-    <p class="te-back">Visa rules depend on your passport: many nationalities can visit for up to 90 days without a visa, but check <a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html" target="_blank" rel="noopener">Japan's official visa-exemption list</a> before you book. We also have guides for travellers from particular countries, such as <a href="/blog/japan-travel-packing-guide-from-india">India</a>. Need help that is not about Japan? See <a href="/travel-essentials">Travel Essentials</a>.</p>
 </div>
 
 """

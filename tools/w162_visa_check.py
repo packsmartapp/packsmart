@@ -9,7 +9,7 @@ its JAPAN eVISA rules, in the same words Packy uses (api/_visa.js: PASSPORTS, RE
 No partner link inside the visa answer itself. PackSmart says it is not a visa agent.
 
   Pages:  public/blog/japan-travel-packing-guide-from-india.html, after the visa section's first paragraph (India and
-          India preset); public/japan.html, before the Plan section (no preset; ?nat=&res= from the email fills it in);
+          India preset); public/japan.html, folded inside the Plan section since B371 (no preset; ?nat=&res= from the email fills it in and opens it);
           since 7 Dec 2026 public/blog/do-i-need-a-visa-for-japan.html (w164's markers, no preset, article width); the
           other two pages get a line linking the visa page.
           Between <!-- ps-visa:start --> and <!-- ps-visa:end -->, rebuilt on every run (idempotent).
@@ -139,7 +139,7 @@ def block(where):
     data = json.dumps({"ex": D["ex"], "names": dict(D["pass"]), "resn": dict(D["res"]), "route": D["route"], "rgen": D["rgen"], "col": D["col"], "idn": D["idn"],
                        "src": D["src"], "india": india}, ensure_ascii=False).replace("</", "<\\/")
     guide = "#visa" if india else "/blog/japan-travel-packing-guide-from-india?src=visa_check#visa"
-    return START + "\n" + CSS + """
+    out = START + "\n" + CSS + """
 <div class="vz""" + (" vz-wide" if where == "hub" else "") + """" id="visa-check">
  <div class="vz-card">
   <div class="vz-top">
@@ -236,7 +236,35 @@ try{var q=new URLSearchParams(location.search),qn=q.get('nat'),qr=q.get('res');
 })();
 </script>
 """ + END
+    return fold(out) if where == "hub" else out
 
+
+
+FOLD_CSS = """<style id="vz-fold-css">
+.vz-fold{margin:16px 0 4px;background:#fff;border:1px solid #E1F2EE;border-radius:16px;box-shadow:0 4px 14px rgba(15,15,35,.04)}
+.vz-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px}
+.vz-fold>summary::-webkit-details-marker{display:none}
+.vz-fold-i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#E6FAF5;color:#0a8f78}
+.vz-fold-t{flex:1;min-width:0}.vz-fold-t b{display:block;color:#0f0f23;font-size:1rem}.vz-fold-t small{display:block;color:#5a6378;font-size:.84rem;line-height:1.35}
+.vz-fold-go{flex:none;font-size:.86rem;font-weight:800;color:#0f0f23;background:#00C9A7;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.vz-fold[open] .vz-fold-go{background:#E6FAF5}.vz-fold[open] .vz-fold-go:after{content:" \\2715"}
+.vz-fold>.vz{margin:0;padding:0 10px 10px}
+@media (max-width:560px){.vz-fold>summary{padding:12px}.vz-fold-go{padding:7px 10px}.vz-fold>.vz{padding:0 4px 4px}}
+</style>"""
+FOLD_JS = """<script>(function(){var d=document.getElementById('visa');if(!d)return;
+function o(){try{var q=new URLSearchParams(location.search);if(q.get('nat')||location.hash==='#visa'||location.hash==='#visa-check'){d.open=true;}}catch(e){}}
+o();window.addEventListener('hashchange',o);
+d.addEventListener('toggle',function(){if(d.open)try{if(window.gtag)gtag('event','visa_check',{step:'open',page_path:location.pathname});}catch(e){}});})();</script>"""
+
+
+def fold(b):
+    """The hub's check, folded behind one line (B371)."""
+    k = b.index('<div class="vz vz-wide" id="visa-check">')
+    e = b.rindex(END)
+    return (b[:k] + FOLD_CSS + '<details class="vz-fold" id="visa"><summary>'
+            '<span class="vz-fold-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></span>'
+            '<span class="vz-fold-t"><b>Do you need a visa for Japan?</b><small>Check your passport against Japan&rsquo;s official list</small></span>'
+            '<span class="vz-fold-go">Check</span></summary>' + b[k:e] + '</details>' + FOLD_JS + b[e:])
 
 def put(path, where, anchor, before):
     s = open(path, encoding="utf-8").read()
@@ -254,7 +282,9 @@ def put(path, where, anchor, before):
 
 
 put(INDIA, "india", 'A short-term tourist visa covers a stay of up to 90 days, and there is no visa on arrival. Here\'s how it works:</p>', False)
-put(HUB, "hub", '<section class="jp-sec" id="plan"', True)
+# the hub (B371, 18 Dec 2026, owner: "the japan hub page is looking too long"): the check sits folded inside the Plan
+# section, before "More to plan"; it opens by itself for ?nat= (the visa email's link) or #visa / #visa-check
+put(HUB, "hub", '<div class="jp-more">', True)
 # the visa page (w164, 7 Dec 2026): its generator writes empty markers under "Check your passport"; no preset, article width
 put(os.path.join(PUB, "blog", "do-i-need-a-visa-for-japan.html"), "article", '<h2 id="check">Check your passport</h2>', False)
 # the cherry blossom page (w156, 7 Dec 2026, owner): empty markers under "Do you need a visa?"; article width, no preset,

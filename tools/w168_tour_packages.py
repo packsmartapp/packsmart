@@ -8,7 +8,7 @@ the cherry blossom page and the two general Japan guides. Since 9 Dec 2026 (B139
 (the partner's widget photos show faces), no partner name in our words (D47), "(partner link)".
 
   page                                   goes before                               utm_campaign
-  japan (hub)                            <p class="jp-seas"> in the Plan section   ps-hub-tours
+  japan (hub)                            <p class="jp-seas"> in the Plan section   ps-hub-tours  (one slim line since B371)
   japan-7-day-itinerary-budget           <h2 id="full-budget">                     ps-itin7-tours
   japan-itinerary-10-14-days             <h2 id="jr-pass"> (after the routes)      ps-itin14-tours
   japan-cherry-blossoms-2027             <h2 id="forecast">                        ps-sakura-tours
@@ -48,7 +48,19 @@ PAGES = [
 ]
 
 
+def slim(camp, place):
+    """The hub's version (B371, 18 Dec 2026, owner: the hub is too long): one quiet line inside the Plan section,
+    same link, campaign and placement; tours_card.span() finds it as the one-line <p> version."""
+    return ('<p class="ps-tours-line" data-ps-placement="%s" style="text-align:center;font-size:.9rem;color:#5a6378;margin:14px auto 0;line-height:1.6;">'
+            '&#x1F68C; Rather not book every train and hotel yourself? <a href="%s" target="_blank" rel="nofollow noopener sponsored" '
+            'style="color:#0a8f78;font-weight:700;text-decoration:underline;">Compare guided multi-day Japan tours&nbsp;&rarr;</a> '
+            '<small style="color:#777;">(partner link)</small> &middot; <a href="/tours?src=card_%s" style="color:#0a8f78;font-weight:700;">Other places</a></p>\n'
+            % (place, URL.format(c=camp), place))
+
+
 def line(camp, place, lead):
+    if place == "tours-hub":
+        return slim(camp, place)
     return tours_card.card(place, URL.format(c=camp), KICKER.get(place, "Japan"), LEAD[lead],
                            "Compare guided multi-day Japan tours: a set route you book once. Check what each tour includes.",
                            "Compare Japan tours")

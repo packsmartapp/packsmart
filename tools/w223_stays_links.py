@@ -15,7 +15,7 @@ GA4 `stays_banner` with `from`. It also checks the other ways in: the hub's Toky
 
 B363 (18 Dec 2026, owner: "Yes add banners to those five places"): also the Narita guide (the Tokyo page, "Just
 landed?"), the Haneda guide (#shiodome, the monorail end), Golden Gai (#shinjuku), the Snow Monkey Park ("Going on to
-Hakuba?"), the Japan hub (Tokyo and Hakuba side by side after the Plan section, ps-stays2 markers) and the Tokyo,
+Hakuba?"), the Japan hub (since B371 a compact "Where to stay and eat" block after the Plan section, Tokyo and Hakuba with Hotels and Restaurants buttons, ps-stays2 markers) and the Tokyo,
 Shinjuku, Shibuya and Ueno Pocket Guides (a card after the planner card on the Find tab, online only, GA4 pg_stays,
 `?src=pk_<key>`).
 
@@ -148,12 +148,6 @@ OLD = re.compile(r'<p class="ps-(?:hk)?stays-link"[^>]*>.*?</p>\n\n', re.S)
 BLOCK = re.compile(r'<!--ps-stays:start-->.*?<!--ps-stays:end-->\n\n', re.S)
 
 
-def BLOCK_INNER(b):   # the hub holds two banners in one block: drop their own markers, keep one copy of the CSS
-    b = b.replace("<!--ps-stays:start-->", "").replace("<!--ps-stays:end-->", "")
-    return b.replace(CSS, "") if BLOCK_INNER.seen else (BLOCK_INNER.__setattr__("seen", 1) or b)
-
-
-BLOCK_INNER.seen = 0
 changed = 0
 for slug, anchor, ban in PAGES:
     p = os.path.join(PUB, "blog", slug + ".html")
@@ -166,18 +160,66 @@ for slug, anchor, ban in PAGES:
         open(p, "w", encoding="utf-8").write(t)
         changed += 1
 
-# The Japan hub (B363): Tokyo and Hakuba side by side, right after the Plan section (w73 builds the hub: re-run after w73).
-HUB_CSS = ('<style>.ps-stb2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:8px 0 34px}'
-           '.ps-stb2 .ps-stb{margin:0}@media(min-width:1100px){.ps-stb2{grid-template-columns:repeat(2,minmax(0,1fr))}'
-           '.ps-stb2 .ps-stb{grid-template-columns:minmax(0,1fr)}.ps-stb2 .ps-stb-sky{min-height:0;height:150px}}</style>')
-hub_block = ('<!--ps-stays2:start-->' + HUB_CSS + '<div class="ps-stb2">'
-             + BLOCK_INNER(city_banner("hub")) + BLOCK_INNER(hakuba_banner("hub")) + '</div><!--ps-stays2:end-->\n')
+# The Japan hub: since B371 (18 Dec 2026, owner: "the japan hub page is looking too long") one compact "Where to stay
+# and eat" block right after the Plan section, in place of B363's two big banners: Tokyo and Hakuba, each with a Hotels
+# and a Restaurants button (w224's pages; the live eats areas are counted from their JSON). w73 builds the hub: re-run after w73.
+def eats_live(name):
+    d = json.load(open(os.path.join(ROOT, "tools", name), encoding="utf-8"))
+    return [a for a in d["areas"] if a.get("live") and a.get("places")]
+
+
+def hub_card(key, jp, name, scene, stays_href, stays_line, eats_href, eats_line):
+    return ('<div class="ps-se-c"><span class="ps-se-sky">%s<span class="ps-se-jp" lang="ja">%s</span></span>'
+            '<span class="ps-se-b"><b>%s</b><small>%s</small><small>%s</small>'
+            '<span class="ps-se-a"><a class="ps-se-go" href="%s" onclick="try{window.gtag&&gtag(\'event\',\'stays_banner\',{from:\'hub_%s\'});}catch(e){}">Hotels &rarr;</a>'
+            '<a class="ps-se-go ps-se-eat" href="%s" onclick="try{window.gtag&&gtag(\'event\',\'eats_link\',{from:\'hub_%s\'});}catch(e){}">Restaurants &rarr;</a></span></span></div>'
+            % (scene("pse" + key, "ps-se-svg"), jp, name, stays_line, eats_line, stays_href, key, eats_href, key))
+
+
+HUB_CSS = ('<style id="ps-se-css">.ps-se{margin:0 0 2.4rem}.ps-se-h{text-align:center;margin:0 0 1rem}'
+           '.ps-se-h h2{font-family:var(--font-display);font-size:2.2rem;margin:0;line-height:1.1}.ps-se-h p{color:#5a6378;margin:.35rem auto 0;max-width:620px}'
+           '.ps-se-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}'
+           '.ps-se-c{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;background:#0f0f23;color:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(15,15,35,.14)}'
+           '.ps-se-sky{position:relative;display:block;height:104px}.ps-se-sky svg{display:block;width:100%;height:100%;position:absolute;inset:0}'
+           '.ps-se-jp{position:absolute;left:14px;bottom:10px;font-size:1.8rem;font-weight:700;line-height:1;text-shadow:0 2px 10px rgba(15,15,35,.8);letter-spacing:.04em}'
+           '.ps-se-b{display:flex;flex-direction:column;gap:3px;padding:16px 18px;min-width:0}.ps-se-b b{font-size:1.2rem;line-height:1.2;margin-bottom:2px}'
+           '.ps-se-b small{font-size:.86rem;color:#d4d6ea;line-height:1.4}'
+           '.ps-se-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}'
+           '.ps-se-go{display:inline-block;background:#E94560;color:#fff!important;font-weight:700;border-radius:99px;padding:8px 14px;font-size:.9rem;text-decoration:none!important;white-space:nowrap}'
+           '.ps-se-go:hover{background:#d63a54}.ps-se-eat{background:#fff;color:#0f0f23!important}.ps-se-eat:hover{background:#f5d27a}'
+           '.ps-se-n{text-align:center;font-size:.84rem;color:#5a6378;margin:10px auto 0;max-width:680px}'
+           '@media(max-width:999px){.ps-se-g{grid-template-columns:1fr}}'
+           '@media(max-width:640px){.ps-se-h h2{font-size:1.8rem}.ps-se-sky{height:84px}.ps-se-b{padding:12px 14px 14px}}</style>')
+TK_EATS, HK_EATS = eats_live("tokyo_eats.json"), eats_live("hakuba_eats.json")
+if not TK_EATS or not HK_EATS:
+    die("no live where-to-eat area for Tokyo or Hakuba")
+
+
+def eats_line(areas):
+    n = sum(len(a["places"]) for a in areas)
+    names = [a.get("short") or a["name"] for a in areas]
+    where = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
+    return "%d restaurants we checked in %s, by food" % (n, where)
+
+
+tk_h = [h for a in TK_LIVE for h in a["hotels"]]
+hk_h = [h for a in HK_LIVE for h in a["hotels"]]
+hk_names = [a["name"] for a in HK_LIVE]
+hub_block = ('<!--ps-stays2:start-->' + HUB_CSS + '<section class="ps-se" id="stay-eat" aria-labelledby="psSeT"><div class="ps-se-h">'
+             '<span class="jp-kick"><span lang="ja">宿と食</span> · Stay and eat</span><h2 id="psSeT">Where to stay and eat</h2></div><div class="ps-se-g">'
+             + hub_card("tokyo", "東京", "Tokyo", skyline, "/where-to-stay-in-tokyo?src=hub_stays",
+                        "%d hotels in %s areas, budget to luxury" % (len(tk_h), WORDS.get(len(TK_LIVE), str(len(TK_LIVE)))),
+                        "/where-to-eat-in-tokyo?src=hub_eats", eats_line(TK_EATS))
+             + hub_card("hakuba", "白馬", "Hakuba", mountains, "/where-to-stay-in-hakuba?src=hub_stays",
+                        "%d hotels and lodges in %s" % (len(hk_h), ", ".join(hk_names[:-1]) + " and " + hk_names[-1] if len(hk_names) > 1 else hk_names[0]),
+                        "/where-to-eat-in-hakuba?src=hub_eats", eats_line(HK_EATS))
+             + '</div><p class="ps-se-n">Our own picks, not ads: no hotel or restaurant paid to be here, and we earn nothing if you book.</p></section><!--ps-stays2:end-->\n')
 hp = os.path.join(PUB, "japan.html")
 s = open(hp, encoding="utf-8").read()
 t = re.sub(r'<!--ps-stays2:start-->.*?<!--ps-stays2:end-->\n', "", s, flags=re.S)
 i = t.find('<section class="jp-sec" id="plan"')
-j = t.find('<section class="jp-sec" id="', i + 10)
-if i < 0 or j < 0:
+j = t.find('<section ', i + 10)
+if i < 0 or j < 0 or t.find('</section>', i) > j:
     die("japan.html: Plan section or the section after it not found")
 t = t[:j] + hub_block + t[j:]
 if t != s:
@@ -219,7 +261,6 @@ for key, area, label in PG:
         changed += 1
 
 CHECKS = [
-    ("japan.html", 'href="/where-to-stay-in-tokyo?src=hub_plan"', "w73 (MORE)"),
     ("hotels.html", 'href="/where-to-stay-in-tokyo?src=hotels"', "w191"),
     ("hotels.html", 'href="/where-to-stay-in-hakuba?src=hotels"', "w191"),
 ]
