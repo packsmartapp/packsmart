@@ -176,7 +176,7 @@ for a in live:
 LDS = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(LD, ensure_ascii=False).replace("</", "<\\/")
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
-head = head.replace("</head>", FONT + CSS + stay_eat_tabs.CSS + LDS + "</head>", 1)
+head = head.replace("</head>", FONT + CSS + stay_eat_tabs.CSS + stay_eat_tabs.JP_HEAD + LDS + "</head>", 1)
 
 TICK = ('<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0a8f78"/>'
         '<path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -226,15 +226,16 @@ def card(a, h):
         "Restaurant&rsquo;s booking page" if h.get("url_kind") == "booking" else "Restaurant&rsquo;s own website", e(host))
 
 
+SUM, PPIC = stay_eat_tabs.jp_hero(summary(), SCENE)   # B382: the Japan look
 body = ['<main class="ts">',
-        '<section class="ts-hero"><div class="ts-hero-in"><div>' + stay_eat_tabs.html(PLACE, "eat") + '<span class="ts-kicker">Our picks &middot; not ads</span>',
-        '<h1>Where to eat in %s</h1>' % P["name"],
+        '<section class="ts-hero"><div class="ts-hero-in"><div>' + stay_eat_tabs.html(PLACE, "eat") + stay_eat_tabs.kicker("Our picks &middot; not ads", data["checked"]),
+        stay_eat_tabs.h1(PLACE, "Where to eat in"),
         '<p>Pick the area, then the food. For each place: the walk from the %s in its own words, whether you can book, '
         'and how to pay.</p>' % P["near"],
         '<p>Facts from each restaurant&rsquo;s own website or booking page, checked %s. No prices: each card shows a price band '
-        'instead. No restaurant paid to be here, and we earn nothing if you eat there.</p><p class="ts-rv">Reviewed every three '
-        'months, last on %s. <a href="#how-we-pick">How we pick</a></p></div>%s</div>%s</section>'
-        % (e(data["checked"]), e(data["reviewed"]), summary(), SCENE()),
+        'instead. No restaurant paid to be here, and we earn nothing if you eat there.</p>%s<p class="ts-rv">Reviewed every three '
+        'months, last on %s. <a href="#how-we-pick">How we pick</a></p></div>%s</div></section>'
+        % (e(data["checked"]), PPIC, e(data["reviewed"]), SUM),
         '<div class="ts-wrap">',
         '<div class="ts-areas" role="tablist" aria-label="%s areas">' % P["name"]]
 for a in areas:

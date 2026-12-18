@@ -9,9 +9,16 @@ B378 (18 Dec 2026, owner: "How does an user return to the hub page from here ...
 navigation of the site"): a breadcrumb above the tabs (Japan hub > the place > this page; the hub link lands on its
 "Where to stay" card, the place links its guide where there is one, PLACE_GUIDE) with BreadcrumbList JSON-LD, and
 foot(): a "Keep planning your Japan trip" strip at the end of the page (the hub, the other tab, the place's guide or
-Pocket Guides, the trip cost calculator), every link with ?src=se_crumb or se_foot."""
+Pocket Guides, the trip cost calculator), every link with ?src=se_crumb or se_foot.
+
+B382 (18 Dec 2026, owner: "Build the Japan look"): the four pages in the Japan hub's look instead of the dark navy hero:
+the washi (seigaiha) background on light pink, a light menu, the title in Instrument Serif with the place's kanji and the
+place name in red italics, a 確認 stamp with the checked date beside the kicker, the night scene inside a glass summary card
+on wide screens and as a rounded picture under the intro on phones, glass cards below. JP_HEAD goes into the head after CSS;
+h1(), stamp() and jp_hero() build the hero's parts. Words, facts and links unchanged."""
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KANJI = {"tokyo": "東京", "hakuba": "白馬"}
@@ -113,3 +120,82 @@ def foot(place, cur):
     cards.append('<a href="/japan-budget?src=se_foot"><b>What will the trip cost? <i>&rarr;</i></b><small>The Japan trip cost calculator</small></a>')
     return ('<section class="ps-se-foot" aria-labelledby="psSeFoot"><h2 id="psSeFoot">Keep planning your Japan trip</h2>'
             '<div class="ps-se-fg">' + "".join(cards) + '</div></section>')
+
+
+# ---- B382: the Japan look -------------------------------------------------------------------------------------------
+WASHI = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E"
+         "%3Cg fill='none' stroke='%2300C9A7' stroke-width='1.1' opacity='.16'%3E%3Cpath d='M0 40a20 20 0 0 1 40 0M8 40a12 12 0 0 1 24 0M16 40a4 4 0 0 1 8 0'/%3E"
+         "%3Cpath d='M40 40a20 20 0 0 1 40 0M48 40a12 12 0 0 1 24 0M56 40a4 4 0 0 1 8 0'/%3E%3Cpath d='M-20 20a20 20 0 0 1 40 0M-12 20a12 12 0 0 1 24 0M-4 20a4 4 0 0 1 8 0'/%3E"
+         "%3Cpath d='M20 20a20 20 0 0 1 40 0M28 20a12 12 0 0 1 24 0M36 20a4 4 0 0 1 8 0'/%3E%3Cpath d='M60 20a20 20 0 0 1 40 0M68 20a12 12 0 0 1 24 0M76 20a4 4 0 0 1 8 0'/%3E"
+         "%3C/g%3E%3C/svg%3E\")")
+GLASS = ("background:radial-gradient(70% 40% at 15% 0%,rgba(255,255,255,.55),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.66),"
+         "rgba(255,255,255,.4) 50%,rgba(255,255,255,.56));border:1px solid rgba(255,255,255,.95);"
+         "box-shadow:inset 0 2px 1px rgba(255,255,255,.95),0 22px 40px -26px rgba(15,15,35,.4),0 8px 18px -12px rgba(15,15,35,.16)")
+JP_HEAD = ('<style id="ps-se-jp">'
+           'body{background:#FDF0F2 ' + WASHI + '}'
+           '.nav,.nav.scrolled{background:rgba(253,240,242,.92);border-bottom:1px solid rgba(15,15,35,.06)}'
+           '.nav .nav-brand,.nav .nav-links>a:not(.nav-cta-btn),.nav .nav-links .nav-dd-top{color:#333}'
+           '.nav-links>a:not(.nav-cta-btn):hover,.nav-dd-top:hover{color:#0a8f78}'
+           '@media (max-width:1024px){.nav-links.open{background:#fff!important}.nav-links.open a:not(.nav-cta-btn),.nav-links.open .nav-dd-top{color:#333!important}}'
+           '.mobile-menu-btn span{background:#333}'
+           '.ts-hero{background:transparent;color:#0f0f23;padding-bottom:4px}'
+           '.ts-hero-in{align-items:start}'
+           '.ps-se-crumb{color:#5a6378}.ps-se-crumb a{color:#0a8f78;text-decoration:none}.ps-se-crumb a:hover{text-decoration:underline}.ps-se-crumb span{color:#b4bccb}'
+           '.ps-se-tabs{background:rgba(255,255,255,.78);border:1px solid #BFEDE3;box-shadow:0 6px 16px -10px rgba(15,15,35,.3)}'
+           '.ps-se-tabs>span,.ps-se-tabs a{color:#0f0f23}.ps-se-tabs [aria-current]{color:#fff}.ps-se-tabs em{color:#8a8ea6}'
+           '.ps-se-tabs b{background:rgba(15,15,35,.08)}.ps-se-tabs [aria-current] b{background:rgba(255,255,255,.25)}'
+           '.ps-se-tabs a:not([aria-current]):hover{background:rgba(0,201,167,.1)}'
+           '.ts-kick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}'
+           '.ts-kicker{background:#fff;color:#0a8f78;border:1px solid #BFEDE3;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;font-weight:800}'
+           '.ts-stamp{display:inline-block;transform:rotate(-8deg);border:2px solid #E94560;color:#E94560;border-radius:8px;padding:3px 7px;'
+           'font-size:.62rem;font-weight:800;letter-spacing:.05em;text-align:center;line-height:1.15;background:rgba(255,255,255,.8)}'
+           '.ts-hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.05;letter-spacing:0;color:#0f0f23;max-width:none}'
+           '.ts-hero h1 .k{font-family:"DM Sans",sans-serif;font-weight:800;letter-spacing:.06em;font-size:.72em;margin-right:8px}'
+           '.ts-hero h1 em{font-style:italic;color:#E94560}'
+           '.ts-hero p{color:#3d4659}.ts-hero .ts-rv{color:#5a6378;opacity:1}.ts-hero .ts-rv a{color:#0a8f78}'
+           '.ts-sum{' + GLASS + ';color:#0f0f23;padding:0;overflow:hidden;align-self:start}'
+           '.ts-sum .ts-sb>b{color:#0f0f23}.ts-sum span{color:#5a6378}.ts-sum li{color:#1f2a3d}.ts-sum li i{color:#E94560}'
+           '.ts-sum .ts-pic{display:block;height:120px;margin:0 0 12px}.ts-sum .ts-sb{padding:0 18px 16px}'
+           '.ts-pic svg{width:100%;height:100%;max-width:none;margin:0;display:block}'
+           '.ts-ppic{display:none}'
+           '.ts-wrap,.ps-se-foot{max-width:calc(1080px + 2*max(5vw,16px))}'
+           '.ts-card,.ts-how,.ts-facts,.ps-se-fg a:not(.hub){' + GLASS + '}'
+           '.ts-area{background:rgba(255,255,255,.8)}.ts-area[disabled]{background:transparent}.ts-area[aria-selected="true"]{background:#0f0f23}'
+           '.ts-soon,.ts-empty{background:rgba(255,255,255,.75)}'
+           '@media(max-width:760px){.ts-sum{display:none}.ts-ppic{display:block;height:96px;border-radius:16px;overflow:hidden;margin:10px 0 6px}}'
+           '@media(max-width:600px){.ts-hero h1{font-size:2.3rem}}'
+           '</style>\n')
+
+
+def h1(place, lead):
+    """The title: kanji, the lead words, the place in red italics ("Where to eat in" + Tokyo)."""
+    return '<h1><span class="k" lang="ja">%s</span> %s <em>%s</em></h1>' % (KANJI[place], lead, NAME[place])
+
+
+def stamp(checked):
+    """The 確認 stamp from a "18 December 2026" date."""
+    m = re.fullmatch(r"(\d{1,2}) ([A-Za-z]+) (\d{4})", checked.strip())
+    if not m:
+        raise SystemExit("ABORT stay_eat_tabs: checked date not like '18 December 2026': %r" % checked)
+    return ('<span class="ts-stamp" aria-label="Checked %s"><span lang="ja">確認</span><br>%s %s<br>%s</span>'
+            % (checked, m.group(1), m.group(2)[:3].upper(), m.group(3)))
+
+
+def kicker(label, checked):
+    return '<div class="ts-kick"><span class="ts-kicker">%s</span>%s</div>' % (label, stamp(checked))
+
+
+def jp_hero(summary_html, scene):
+    """The night scene inside the summary card (wide screens) and as a picture for phones.
+    `scene` is the drawing function (skyline or mountains); each copy gets its own gradient id."""
+    if not summary_html.startswith('<aside class="ts-sum" aria-label="On this page">') or not summary_html.endswith("</aside>"):
+        raise SystemExit("ABORT stay_eat_tabs: summary card not recognised")
+    def pic(gid):   # crop from the right, so the moon stays in the picture
+        svg = scene(gid, "ts-sky")
+        if svg.count('preserveAspectRatio="xMidYMax slice"') != 1:
+            raise SystemExit("ABORT stay_eat_tabs: scene drawing not recognised")
+        return svg.replace('preserveAspectRatio="xMidYMax slice"', 'preserveAspectRatio="xMaxYMax slice"')
+    head = '<aside class="ts-sum" aria-label="On this page">'
+    card = head + '<span class="ts-pic">' + pic("tsg") + '</span><div class="ts-sb">' + summary_html[len(head):-8] + '</div></aside>'
+    phone = '<span class="ts-pic ts-ppic">' + pic("tsg2") + '</span>'
+    return card, phone
