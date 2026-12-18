@@ -24,6 +24,7 @@ Run after w76 and w128 (About's menu and footer), then w137, w97, w72, w175, w20
 python3 -I tools/check_jsonld.py.
     python3 tools/w222_tokyo_stays.py
 """
+import stay_eat_tabs   # B373: the Stay and Eat tabs above the title
 import html
 import json
 import os
@@ -277,7 +278,7 @@ for a in live:
 LDS = '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(LD, ensure_ascii=False).replace("</", "<\\/")
 if head.count("</head>") != 1:
     die("about.html head: </head> not found once")
-head = head.replace("</head>", FONT + CSS + LDS + "</head>", 1)
+head = head.replace("</head>", FONT + CSS + stay_eat_tabs.CSS + LDS + "</head>", 1)
 
 TICK = ('<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0a8f78"/>'
         '<path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -331,7 +332,7 @@ def card(a, h):
 
 
 body = ['<main class="ts">',
-        '<section class="ts-hero"><div class="ts-hero-in"><div><span class="ts-kicker">Hotels by area</span>',
+        '<section class="ts-hero"><div class="ts-hero-in"><div>' + stay_eat_tabs.html(PLACE, "stay") + '<span class="ts-kicker">Hotels by area</span>',
         '<h1>Where to stay in %s</h1>' % P["name"],
         '<p>%s</p>' % P["lead"],
         '<p>Facts from each hotel&rsquo;s own website, checked %s. No prices: they change by the night, so check them '
