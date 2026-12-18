@@ -310,6 +310,7 @@ m = re.search(r'SCRIPT = """(.*?)"""', w179, re.S)
 if not m:
     die("w179's SCRIPT not found")
 body.append(m.group(1))
+body.append(stay_eat_tabs.foot(PLACE, "eat"))   # B378: the way back to the hub and on
 body.append("</main>\n\n")
 
 page = head + "\n".join(body) + tail
