@@ -448,7 +448,7 @@ QUICK = """<div class="ps-card" id="quick">
 <h2>Quick answer: cherry blossoms in 2027</h2>
 <ul>
 <li><strong>When:</strong> on the Japan Meteorological Agency&rsquo;s 1991 to 2020 averages, the first blossoms open around 24 March in Tokyo, 26 March in Kyoto and 27 March in Osaka, with full bloom about a week later. The north follows: about 22 April in Aomori and 1 May in Sapporo.</li>
-<li><strong>The 2027 dates:</strong> not known yet. The Japan Meteorological Agency no longer forecasts; JNTO posts a forecast each spring.</li>
+<li><strong>The 2027 dates:</strong> not fixed yet. The first private forecast (Japan Meteorological Corporation, 17 December 2026) puts Tokyo&rsquo;s first bloom around 19 March and Kyoto&rsquo;s and Osaka&rsquo;s around 24 March; forecasts change with the weather. The Japan Meteorological Agency no longer forecasts; JNTO posts a forecast each spring.</li>
 <li><strong>Last year was early:</strong> in 2026 Tokyo opened on 19 March, five days before average (Japan Meteorological Agency), so allow for either.</li>
 <li><strong>Book ahead:</strong> Shinjuku Gyoen may need booking on sakura weekends, and the Japan Mint&rsquo;s cherry walk in Osaka was booking only in 2026.</li>
 <li><strong>Rules:</strong> no saving spots with an empty sheet, no alcohol at Shinjuku Gyoen, take your rubbish home.</li>
@@ -489,6 +489,7 @@ WHEN = ("""<h2 id="when">When they bloom: 14 cities</h2>
 FORECAST = """<h2 id="forecast">The 2027 forecast</h2>
 <ul>
 <li><strong>The Japan Meteorological Agency does not forecast.</strong> It forecast every spring from 1955 and stopped from 2010, it said in December 2009, because private forecasters offer the same; it still observes and reports the real dates.</li>
+<li><strong>First private forecast:</strong> published 17 December 2026 by Japan Meteorological Corporation: Tokyo first bloom around 19 March and full bloom around 27 March, Kyoto and Osaka first bloom around 24 March. Forecasts are updated through the spring; its next is due on 5 January 2027.</li>
 <li><strong>Its live page for 2027</strong> is already up, updated three times a day from December to June, with each city&rsquo;s average and last year&rsquo;s date until the first 2027 blossoms are seen.</li>
 <li><strong>JNTO</strong> publishes a forecast each spring from the Japan Weather Association. On 5 December 2026 its page still showed 2026 and gave no date for 2027. Forecasts change with the weather.</li>
 <li><strong>Tokyo&rsquo;s parks</strong> posted the bloom in eight stages, from &ldquo;not yet open&rdquo; to &ldquo;leaves&rdquo;, on weekdays from 13 March in 2026.</li>

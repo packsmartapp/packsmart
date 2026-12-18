@@ -15,10 +15,10 @@
       "how": "Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110)."
     },
     {
-      "due": "2026-12-23",
-      "what": "First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association)",
+      "due": "2027-01-05",
+      "what": "Japan Meteorological Corporation's second 2027 cherry blossom forecast (due 5 Jan 2027); also check tenki.jp (Japan Weather Association) for its first",
       "where": "/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md",
-      "how": "D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; then (B178) send the one promised email to the MailerLite subscribers tagged sakura (door sakura: they said yes to the forecast on the cherry blossom page), with the owner's OK; if none is out yet, move this date on by a week."
+      "how": "The first (JMC, 17 Dec 2026) is on the page and in the note since 18 Dec 2026. Read JMC's news list; if the second round is out, update the dated line in w156 and the page (both carry it; 'First private forecast:'), the quick answer, and the note, then w74 and node tools/packy_eval.mjs. Add a tenki.jp line once its own page shows 2027. Still open (B178): the one promised email to the MailerLite subscribers tagged sakura, only with the owner's OK."
     },
     {
       "due": "2026-12-31",
