@@ -43,7 +43,7 @@ TITLES = {
     "blog/do-i-need-a-visa-for-japan.html": "Do I Need a Visa for Japan? 2026/27 Rules by Passport",
     "blog/dubai-travel-packing-guide.html": "Dubai Travel & Packing Guide 2026: Visa and Weather",
     "blog/europe-travel-packing-list.html": "Europe Packing List 2026: What to Pack for Any Season",
-    "blog/family-summer-vacation-packing-list.html": "Family Summer Vacation Packing List 2026: Kids & Parents",
+    "blog/family-summer-vacation-packing-list.html": "Family Vacation Packing List 2027: Babies, Kids & Teens",
     "blog/family-travel-tips-with-kids.html": "Family Travel Tips 2026: Traveling with Kids",
     "blog/female-solo-travel-guide.html": "Female Solo Travel Guide 2026: Safety & Destinations",
     "blog/first-time-flying.html": "First Time Flying? Everything to Know (2026 Guide)",

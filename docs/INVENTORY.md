@@ -42,6 +42,7 @@ This page says what exists and where. It does not repeat file contents, because 
 - `api/_carryon.js`
 - `api/_checklist.js`
 - `api/_cruise.js`
+- `api/_family.js`
 - `api/_flight_routes.js`
 - `api/_guide_mail.js`
 - `api/_japan_kb.js`
@@ -305,6 +306,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w223_stays_links.py` | w223: banners into our where-to-stay pages (17 Dec 2026; B360 lines, B361 banners, owner: "most readers will definitely |
 | `w224_where_to_eat.py` | w224: /where-to-eat-in-tokyo and /where-to-eat-in-hakuba, "Where to eat, area by area" (18 Dec 2026, B368, D93, |
 | `w225_eats_links.py` | w225: a "where to eat" line under the stays banner on three Japan articles (18 Dec 2026, B370, owner: "Add the links"). |
+| `w226_japan_way_back.py` | w226: a way back to the Japan hub from every Japan page (B379, 18 Dec 2026). |
+| `w227_family_list.py` | w227: the family packing list as a list you tick, print and email, on /blog/family-summer-vacation-packing-list |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
@@ -322,8 +325,9 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `make_inventory.py` | make_inventory: regenerate docs/INVENTORY.md from the repo (what exists, where, and what each script does). |
 | `recheck_calendar.py` | Re-check calendar for facts that expire (owner, 6 Dec 2026). |
 | `sakura_reports.py` | sakura_reports.py: the 2027 cherry blossom reports for the hub's tracker (owner, 7 Dec 2026). Reads JMA's two live |
-| `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, shared by the Japan hub (w73, section #sakura) and the cherry |
+| `sakura_tracker.py` | sakura_tracker.py: the cherry blossom bloom tracker, once shared by the Japan hub (w73; off the hub since B371, 18 Dec 2026) and the cherry |
 | `selfie_cards.py` | Selfie postcards and hero-sky life for the /tours look (12 Dec 2026, owner: "in these 3 photos, maybe you can have |
+| `stay_eat_tabs.py` | Stay and Eat tabs at the top of a place's two pages (B373, 18 Dec 2026, owner: "Build the tabs"): |
 | `stays_scenes.py` | The drawn scenes for the where-to-stay pages (w222) and their banners (w223): the Tokyo skyline at dusk and the |
 | `th_pocket.py` | th_pocket: the shared shell of the Thailand Pocket Guides (16 Dec 2026, B308): the header with Chang the elephant, the |
 | `thai_tips_emails.py` | The "Thailand · trip tips" sequence in MailerLite (16 Dec 2026, B310): three emails to readers who ticked "Yes please, |
@@ -331,7 +335,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `thailand_page.py` | thailand_page: the shared frame of the Thailand pages (/thailand from w205, /thailand-budget from w206), 16 Dec 2026. |
 | `thailand_prices.py` | thailand_prices: the prices behind the Thailand trip cost calculator (/thailand-budget, w206) and its banner on |
 | `thailand_visa_block.py` | The Thailand visa check block for /thailand (16 Dec 2026, B304), used by w205. Data from api/_visa_th.js (rules from |
-| `tick_list.py` | tick_list: the shared parts of the tick-off packing lists (B300 road trip by w202, B301 cruise by w203): the CSS, the |
+| `tick_list.py` | tick_list: the shared parts of the tick-off packing lists (B300 road trip by w202, B301 cruise by w203, B387 family by w227): the CSS, the |
 | `tile_icons.py` | Drawn icons for the "What do you need first?" tiles (9 Dec 2026, owner: "these icons look dated"), in the same hand as |
 | `tours_card.py` | The guided multi-day tours card (owner, 9 Dec 2026, D80, B139), shared by w168 (Japan) and w170 (beyond Japan). |
 | `transfer_box.py` | The private airport transfer box for airports the first transfer partner does not serve (owner, 2 Dec 2026: its own |

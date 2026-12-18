@@ -33,6 +33,7 @@ import { welcomeEmail as planWelcome, SITE as PM_SITE } from './_plan_mail.js';
 import { AIRLINES as CO_AIR, SECTIONS as CO_SECTIONS } from './_carryon.js';
 import { SECTIONS as RT_SECTIONS } from './_roadtrip.js';
 import { SECTIONS as CR_SECTIONS } from './_cruise.js';
+import { SECTIONS as FA_SECTIONS } from './_family.js';
 import { ITEMS as WL_ITEMS, SECTIONS as WL_SECTIONS, BANDS as WL_BANDS, NIGHTS as WL_NIGHTS, JAPAN as WL_JAPAN } from './_winter.js';
 
 const ORIGIN_OK = /^https:\/\/(www\.)?packsmartapp\.com$|^https:\/\/packsmart-[a-z0-9-]+-packsmartapps-projects\.vercel\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -199,6 +200,7 @@ export default async function handler(req, res) {
   if (b.kind === 'carryon') return sendCarryOn(req, res, b, email, origin);
   if (b.kind === 'roadtrip') return sendTickList(req, res, b, email, origin, TICK_LISTS.roadtrip);
   if (b.kind === 'cruise') return sendTickList(req, res, b, email, origin, TICK_LISTS.cruise);
+  if (b.kind === 'family') return sendTickList(req, res, b, email, origin, TICK_LISTS.family);
   if (b.kind === 'guide') return sendGuide(req, res, b, email, origin);
   if (b.kind === 'visa') return country === 'thailand' ? sendVisaTh(req, res, b, email, origin) : sendVisa(req, res, b, email, origin);
   if (b.kind === 'sakura') return sendSakura(req, res, b, email, origin);
@@ -831,12 +833,14 @@ async function sendWinter(req, res, b, email, origin) {
 }
 
 // "Email me my list" on the tick-off packing lists (tools/tick_list.py, D58): the road trip list (kind 'roadtrip',
-// 15 Dec 2026, B300) and the cruise list (kind 'cruise', 15 Dec 2026, B301). Only the ids of ticked items and the
+// 15 Dec 2026, B300), the cruise list (kind 'cruise', 15 Dec 2026, B301) and the family list (kind 'family', 18 Dec 2026,
+// B387; several sections share one add-on key, one per age group). Only the ids of ticked items and the
 // add-on keys come from the request; every item comes from the list's module. 3 an hour per address, no partner links,
 // no trip-tips question.
 const TICK_LISTS = {
   roadtrip: { kind: 'roadtrip', sections: RT_SECTIONS, path: '/blog/road-trip-packing-checklist', name: 'road trip packing list', emoji: '&#128663;', add: { kids: 'the kids list', winter: 'the winter add-ons' } },
   cruise: { kind: 'cruise', sections: CR_SECTIONS, path: '/blog/ship-cruise-travel-tips', name: 'cruise packing list', emoji: '&#128674;', add: { ferry: 'the ferry list' } },
+  family: { kind: 'family', sections: FA_SECTIONS, path: '/blog/family-summer-vacation-packing-list', name: 'family packing list', emoji: '&#128106;', add: { baby: 'babies', kids: 'kids 3-8', teens: 'tweens and teens' } },
 };
 async function sendTickList(req, res, b, email, origin, L) {
   const SECS = L.sections, K = L.kind;
@@ -854,7 +858,7 @@ async function sendTickList(req, res, b, email, origin, L) {
   const open = SITE + L.path + '?' + (done.size ? 'done=' + [...done].sort().join('.') + '&' : '') + 'opt=' + [...opt].sort().join('.') + '&src=' + K + '_email#keep';
   const total = ids.size, left = total - done.size;
   const head = 'Your ' + L.name;
-  const sub = left + ' of ' + total + ' still to pack' + (opt.size ? ' (with ' + secs.filter(x => x.opt).map(x => L.add[x.k] || x.h).join(' and ') + ')' : '');
+  const sub = left + ' of ' + total + ' still to pack' + (opt.size ? ' (with ' + [...new Set(secs.filter(x => x.opt).map(x => x.k))].map(k => L.add[k] || k).join(' and ') + ')' : '');
   const rows = secs.map(sec => '<tr><td style="padding:14px 14px 4px;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5a6378;">' + esc(sec.h) + '</td></tr>' +
     sec.items.map(([k, t]) => { const ok = done.has(k); return '<tr><td style="padding:9px 14px;border-top:1px solid #e3e8ec;' + (ok ? 'color:#8a93a6;' : 'color:#0f0f23;') + '">' + (ok ? '&#9745; <s>' + esc(t) + '</s>' : '&#9744; ' + esc(t)) + '</td></tr>'; }).join('')).join('');
   const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
