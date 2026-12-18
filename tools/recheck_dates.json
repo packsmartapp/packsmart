@@ -516,7 +516,7 @@
     },
     {
       "due": "2027-01-05",
-      "what": "Tokyo stays: notices under D91: Keio Plaza's ransomware investigation (leak not confirmed on 26 Sep 2026), Tokyu Hotels' inquiry-form notice (14 Dec 2026), the Tokyu Stay chain site's security maintenance (down on 17 Dec 2026), Tokyu Stay Ikebukuro as an Ikebukuro premium pick",
+      "what": "Tokyo stays: notices under D91: Keio Plaza (dropped 18 Dec 2026: its own page now shows the leak notice), the Tokyu Stay chain's April 2026 mis-sent-email notice naming Tokyu Stay Shibuya's bookings (owner call), Tokyu Hotels' inquiry-form notice (14 Dec 2026), the Tokyu Stay chain site's security maintenance (down on 17 Dec 2026), Tokyu Stay Ikebukuro as an Ikebukuro premium pick",
       "where": "/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shinjuku-, shibuya- and ikebukuro-stays-sources.md",
       "how": "Re-read each notice; drop a hotel only if its own page now says guest data was or may have been leaked (D91), with the owner's OK."
     },

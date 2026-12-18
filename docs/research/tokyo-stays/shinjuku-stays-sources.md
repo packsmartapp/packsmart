@@ -8,9 +8,9 @@ Picks (updated 17 Dec 2026, owner: 4 or 5 per tier, IMANO dropped): within about
 
 | Tier | West | South | East |
 |---|---|---|---|
-| Budget (4) | Shinjuku Washington Hotel | | BOOK AND BED TOKYO SHINJUKU; Tokyu Stay Shinjuku; Hotel Villa Fontaine Tokyo-Shinjuku |
+| Budget (5) | Shinjuku Washington Hotel; Kadoya Hotel (added 18 Dec 2026) | | BOOK AND BED TOKYO SHINJUKU; Tokyu Stay Shinjuku; Hotel Villa Fontaine Tokyo-Shinjuku |
 | Premium (5) | | JR Kyushu Hotel Blossom Shinjuku; Hotel Sunroute Plaza Shinjuku | Hotel Gracery Shinjuku; HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel; Shinjuku Prince Hotel |
-| Luxury (3) | Keio Plaza Hotel Tokyo; Hyatt Regency Tokyo | | BELLUSTAR TOKYO |
+| Luxury (2) | Hyatt Regency Tokyo (Keio Plaza Hotel Tokyo dropped 18 Dec 2026, D91) | | BELLUSTAR TOKYO |
 
 Luxury stays at 3: Park Hyatt Tokyo, Hilton Tokyo and Kimpton Shinjuku Tokyo refused again on 17 Dec 2026 (see Rejected), and no other genuinely upscale hotel within about 10 minutes had a readable own site. Not stretched.
 
@@ -187,7 +187,42 @@ Tier: **Premium** (city hotel, Seibu Prince chain). Reason: 561-room city hotel 
   - Top-floor restaurant "和風ダイニング＆バー FUGA（風雅）"; buffet "ブッフェダイニング プリンスマルシェ"（B2）(ja top page)
 - Who it suits (ours): first-timers who want a full-service hotel on top of a station (Seibu line to Kawagoe), and anyone who likes help at a desk in their own language for sightseeing.
 
+## Kadoya Hotel (かどやホテル)
+Tier: **Budget** (business hotel, independent). Reason: its own title says "新宿駅西口徒歩3分のビジネスホテル" (a business hotel 3 minutes' walk from Shinjuku Station West Exit); singles of 12 ㎡, coin laundry, no room service. Column: **West** (Nishi-Shinjuku 1-chome, by the Shinjuku post office).
+
+- Official site: `https://www.kadoya-hotel.co.jp/` (HTTP 200, 18 Dec 2026); English `https://www.kadoya-hotel.co.jp/eng/` (200). Booking engine on `go-kadoya-hotel.reservation.jp`.
+- Name and address: "かどやホテル"; "〒160-0023　東京都新宿区西新宿1-23-1" (1-23-1 Nishi-Shinjuku, Shinjuku-ku) (top page and FAQ)
+- Access (`https://www.kadoya-hotel.co.jp/access/`):
+  - "■新宿駅西口より徒歩3分" = 3 minutes' walk from Shinjuku Station West Exit
+  - "■大江戸線都庁駅より徒歩3分" = 3 minutes from Tochomae Station (Oedo Line) (sic "都庁駅")
+  - "■新宿駅より地下道をご利用の場合は、S3番（甲州街道方面 出口） 、7番出口（エステック情報ビル・新宿郵便局・工学院大学方面 出口）、またはエステック情報ビル出口をご利用いただくと便利です。" = by the underground passage, use exit S3 (Koshu-Kaido side), exit 7 (S-Tec building / Shinjuku post office / Kogakuin University side) or the S-Tec building exit
+  - Route: "（4）道なりに進むと新宿郵便局のある交差点に出ます。交差点はす向かいのローソンの隣が「かどやホテル」です。" = at the crossing with Shinjuku post office, the hotel is next to the Lawson diagonally opposite
+  - Top page: "新宿西口徒歩3分、バスタ新宿徒歩7分。" = 3 minutes from the West Exit, 7 minutes from Busta Shinjuku. English page: "Located about 3-minute walk from West Gate of Shinjuku Station, or 7-minute walk from Shinjuku Expressway Bus Terminal."
+- Check-in / check-out: "チェックイン 15：00 / チェックアウト 11：00" (top page; English "Check In 15：00 / Check Out 11：00"). FAQ (`/faq/`): booked on the official site "チェックイン　14：00／チェックアウト　11：00", booked elsewhere "チェックイン　15：00／チェックアウト　11：00"; "チェックイン可能時間は24：00までです。予めご連絡頂ければ24時以降もお待ちしております。また、チェックイン後の門限はございません。" = check-in until midnight, later if you tell them in advance; no curfew.
+- Luggage (FAQ):
+  - Before check-in: "フロントにてお預かりいたします。" = held at the front desk
+  - After check-out: "当日中のお引き取りの場合は無料でお預かりいたします。" = free if collected the same day; next day or later is a paid service (fee on the page, leave it off)
+  - Between two stays: "近日中に次回のご予約を頂いている場合は、再度ご到着されるまで無料でお預かりいたします。" = if you have another booking soon, bags kept free until you come back
+  - Bags sent ahead are held until arrival (write the booking name and date); the front desk sends parcels; "お荷物のご配送について" (2026.09.23) lists same-day Airporter delivery to Tokyo hotels, Tokyo Station, Haneda and Narita ("フライトの時間帯によっては、当日配送をご利用いただけない場合がございます" = may not be possible depending on flight time)
+- Airport Limousine (hotel's own words, `/access/limousinebus/`): "羽田空港・成田空港からのアクセスはリムジンバスが便利です。当ホテルまで徒歩7分、新新宿駅南口のバス停留所「バスタ新宿」もしくは「新宿西口」、「京王プラザ」をご利用ください。" = use the Busta Shinjuku, Shinjuku West Exit or Keio Plaza stops; Busta is 7 minutes' walk. **Not at the hotel.** Operator not re-read.
+- Distinctive facts:
+  - Breakfast in two restaurants: "和の趣あふれる「炭遊酒菜 旅籠（はたご）」、ヨーロッパのカフェを彷彿とさせる「カフェ・ラ・ヴォワ」" (top page); "新宿で一番美味しい朝食を目指しています" (their claim, don't repeat as fact)
+  - Payment: cards incl. UnionPay, IC transport cards, PayPay, Alipay and WeChat Pay accepted (FAQ); pay at check-in
+  - "3階のランドリールームに、洗濯機・乾燥機がございます" (coin laundry, 3F) and a microwave in the 3F laundry room (FAQ); amenity bar in the lobby; no in-room safe (valuables at the front desk); no cots, no extra beds, no connecting rooms; under-school-age children sharing a bed stay free (FAQ "6歳以下の未就学のお子様は添い寝していただけます。料金は頂戴しておりません。")
+  - Rooms page: "シングル（12㎡）", doubles from 18 ㎡ to one "ダブル・デラックス（28㎡）", "ツイン・エコノミー（19㎡）"; some universal-design rooms without steps ("一部客室は段差が無いユニバーサルデザインになっております", FAQ); wheelchairs lent for use in the hotel
+  - English page: "Reservations & Customer Care（Available 24 hours）"
+- Room count: the top page says "全94室", the facilities page "客室数 87室". They disagree: give no number.
+- Badge ideas: "3 min from the West Exit"; "Bags kept free on the day"; (alt) "Two breakfast restaurants" / "Check in until midnight, no curfew".
+- Who it suits (ours): budget travellers and couples who want a plain, central business-hotel room on the quiet west side, a short walk from the West Exit and the airport-bus stops; not for families needing cots or extra beds.
+- D91 screen: top page and the news list (`/info/`, items back to 2012) show no leak or unauthorised-access notice. 2026 items: receipt method change for online payment "システム変更に伴い" (2026.11.20, updated 12/18; about receipts only), central heating (2026.10.27), Tokyo accommodation tax from April 2027 (2026.10.03), luggage delivery (2026.09.23), meeting room online booking (2026.03.14). **Clean.** Independent hotel (no chain page to check).
+- Trip.com (D89): ID **686284**, `https://www.trip.com/hotels/detail/?hotelId=686284&locale=en-US` (200): title "Kadoya Hotel in Tokyo - Rates, Reviews, and Deals | Trip.com", `streetAddress` "1 Chome-23-1 Nishishinjuku, Shinjuku Ward, Tokyo, 160-0023, Japan" (matches). **ratingValue 9, reviewCount 234: meets the bar.** Slug seen: `https://uk.trip.com/hotels/tokyo-hotel-detail-686284/kadoya-hotel`.
+
 ## Keio Plaza Hotel Tokyo
+
+**Dropped 18 Dec 2026 (D91).** - Its own top page (`https://www.keioplaza.co.jp/`, 200, 18 Dec 2026) lists under NEWS "2026.11.24 ランサムウェア攻撃による個人情報漏洩に関するお知らせとお詫び" (a personal-data leak from the ransomware attack), next to the older "ランサムウェア攻撃によるシステム障害に関するお知らせとお詫び".
+- Keio Corporation's release of 24 Nov 2026 (`https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261124_newsrelease.pdf`, 200): under "漏洩の可能性がある個人情報" (possibly leaked), group customers about 10.63 million people, and note ※2: "京王プレッソイン、京王プラザホテル、京王プラザホテル札幌および高山グリーンホテルに宿泊された海外からのお客様の情報約１６０万件" = about 1.6 million records of overseas guests who stayed at Keio Presso Inn, Keio Plaza Hotel, Keio Plaza Hotel Sapporo and Takayama Green Hotel (passport copies or numbers); also 382 card numbers of the Keio Plaza Hotel Executive Card (2012-2018).
+- The Shinjuku note keeps Keio Plaza "kept and flagged" on the basis of "情報漏洩の事実について現在確認できておりません" (26 Sep). That has changed: the hotel's own page now shows a 2026 notice that guest data may have leaked. **Under D91 it should be dropped** (Shinjuku Luxury would fall to 2: Hyatt Regency Tokyo and BELLUSTAR). Also check any other note or page that names Keio Plaza Hotel Sapporo or Takayama Green Hotel.
+
 Tier: **Luxury** (large full-service city hotel). Reason: Tokyo's first skyscraper hotel ("Born in Shinjuku, 1971 as Tokyo's first skyscraper hotel"), club floors (Premier Grand, "160 meters above the city"), Sky Pool, tea ceremony room. Doubt: it is a Japanese grand hotel rather than an international 5-star brand; could sit in Premium.
 
 - Official site: `https://www.keioplaza.co.jp/en/`
@@ -328,5 +363,6 @@ Trip.com's public guest score for each pick, out of 10, with its review count, r
 ## Dropped on 17 Dec 2026 (guest-data notices, D91)
 - **Shinjuku Prince Hotel**: Seibu Holdings and Seibu Prince Hotels Worldwide, "Apology and Notice Regarding Unauthorized Access to SEIBU PRINCE CLUB Member Information" (7 Dec 2026): "It has been confirmed that part of the SEIBU PRINCE CLUB member information has been leaked to the outside."; "Approximately 2.86 million people". Group-wide. Dropped.
 - **Shinjuku Washington Hotel** and **Hotel Gracery Shinjuku** (Fujita Kanko): each hotel's own Japanese page shows "【重要なお知らせ】お客さま情報の漏えいに関しまして" (and a follow-up, "（続報）") = an important notice about the leak of guest information. Dropped.
-- **Kept and flagged:** Keio Plaza Hotel Tokyo: "ランサムウェア攻撃によるシステム障害に関するお知らせとお詫び" (2026.09.26) = a system failure from a ransomware attack; "情報漏洩の事実について現在確認できておりません" = no leak confirmed so far; re-check. Tokyu Stay Shinjuku: the chain site returned 503 on 17 Dec 2026 (security maintenance, no breach stated).
+- **Was kept and flagged, dropped 18 Dec 2026 (see its section):** Keio Plaza Hotel Tokyo: "ランサムウェア攻撃によるシステム障害に関するお知らせとお詫び" (2026.09.26) = a system failure from a ransomware attack; "情報漏洩の事実について現在確認できておりません" = no leak confirmed so far; re-check. Tokyu Stay Shinjuku: the chain site returned 503 on 17 Dec 2026 (security maintenance, no breach stated).
 
+| Kadoya Hotel | Budget | 686284 | 9.0 | 234 | yes (read 18 Dec 2026) |

@@ -72,6 +72,31 @@
      "confirmed": ""
     },
     {
+     "id": "kadoya",
+     "tier": "budget",
+     "name": "Kadoya Hotel",
+     "kind": "Business hotel",
+     "site": "kadoya-hotel.co.jp",
+     "address": "1-23-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
+     "walk": "3 minutes from Shinjuku Station's West Exit; 7 minutes from Busta Shinjuku. West side.",
+     "checkin": "15:00 (14:00 when booked on its own site); until midnight, later if you tell it in advance",
+     "checkout": "11:00",
+     "luggage": "The front desk holds bags before check-in, and free after check-out if you collect them the same day. It can send bags to the airports the same day, flight times allowing.",
+     "limo": "",
+     "badges": [
+      "3 min from the West Exit",
+      "No curfew"
+     ],
+     "facts": [
+      "Breakfast in two restaurants, one Japanese, one a European-style café.",
+      "A coin laundry and a microwave on the 3rd floor.",
+      "Takes cards, transport IC cards, PayPay, Alipay and WeChat Pay."
+     ],
+     "suits": "Budget travellers and couples who want a plain room on the calm west side, a short walk from the West Exit and the airport-bus stops. No cots or extra beds.",
+     "url": "https://www.kadoya-hotel.co.jp/eng/",
+     "confirmed": ""
+    },
+    {
      "id": "blossom",
      "tier": "premium",
      "name": "JR Kyushu Hotel Blossom Shinjuku",
@@ -142,31 +167,6 @@
      ],
      "suits": "Younger couples and friends who like design and nightlife.",
      "url": "https://www.panpacific.com/en/hotels-and-resorts/hotel-groove-shinjuku.html",
-     "confirmed": ""
-    },
-    {
-     "id": "keioplaza",
-     "tier": "luxury",
-     "name": "Keio Plaza Hotel Tokyo",
-     "kind": "Grand hotel",
-     "site": "keioplaza.co.jp",
-     "address": "2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
-     "walk": "5 minutes from Shinjuku Station's West Exit; 1 minute from Tochomae Station (Oedo Line). West side.",
-     "checkin": "15:00 (may vary by plan)",
-     "checkout": "11:00 (may vary by plan)",
-     "luggage": "The bell captain desk holds bags before check-in and after check-out.",
-     "limo": "direct buses to Narita and Haneda from the hotel",
-     "badges": [
-      "Family rooms",
-      "Accessible rooms"
-     ],
-     "facts": [
-      "Tokyo's first skyscraper hotel (1971), with club floors 160 metres up.",
-      "A sky pool, a fitness room for guests and a tea ceremony room.",
-      "Family rooms for 3 to 5, and 13 wheelchair-accessible rooms (ask when booking)."
-     ],
-     "suits": "Families, first-timers who want a big full-service hotel, wheelchair users and early flights.",
-     "url": "https://www.keioplaza.co.jp/en/",
      "confirmed": ""
     },
     {
