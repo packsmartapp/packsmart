@@ -407,6 +407,7 @@ HERO_CSS = """
 .jp-hero-in{position:relative;padding:.4rem 0 0}
 .jp-hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:1rem;align-items:stretch}
 .jp-scene{position:relative;min-height:280px;pointer-events:none}
+.jp-hero-top .jp-scene.jp-fix{align-self:start}
 /* "Fuji through the seasons": a small switcher on the scene (starts on the current season) */
 .jp-seasons{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);pointer-events:auto;white-space:nowrap;display:flex;align-items:center;gap:12px}
 .jp-seasons small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0a8f78;margin:0;text-align:right;line-height:1.35;white-space:normal;width:150px}
@@ -652,6 +653,13 @@ if(!still){var A='ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789';[].forEach.call(document.
   var v=el.getAttribute('data-v'),n=0,steps=8+(i%5)*2;
   var id=setInterval(function(){n++;if(n>=steps){el.textContent=v;clearInterval(id);return;}
     el.textContent=v.split('').map(function(ch,k){return /[A-Z0-9]/.test(ch)&&k>=n-3?A[(Math.random()*A.length)|0]:ch;}).join('');},55);});}
+// Fuji keeps its place when the Pocket Guide tiles open under the hero text (owner, 18 Dec 2026): from 601px the scene's
+// height is held at its size with the tiles closed, so the taller text column no longer stretches it down
+(function(){var sc=document.querySelector('.jp-hero-top .jp-scene');if(!sc)return;
+  function fix(){if(window.innerWidth<=600){sc.style.height='';sc.classList.remove('jp-fix');return;}
+    var sp=document.getElementById('psSaveP');if(sp&&!sp.hidden)return;
+    sc.classList.remove('jp-fix');sc.style.height='';sc.style.height=Math.round(sc.getBoundingClientRect().height)+'px';sc.classList.add('jp-fix');}
+  fix();window.addEventListener('resize',fix);window.addEventListener('load',fix);})();
 // Fuji drifts as the page scrolls, like a far-away mountain (not with reduced motion)
 var fj=document.querySelector('.jp-scene .fuji');
 if(fj&&!still){var tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=Math.min(window.scrollY,700);fj.style.transform='translateY('+(y*0.08).toFixed(1)+'px) scale('+(1+y*0.00008).toFixed(4)+')';tk=false;});},{passive:true});}
