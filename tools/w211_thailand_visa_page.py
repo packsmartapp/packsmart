@@ -169,6 +169,7 @@ BODY = """<!-- th-body -->
 
 <h2 id="tdac">The TDAC arrival card: every visitor</h2>
 <p class="th-sub">The Thailand Digital Arrival Card is not a visa, and it does not replace one. You need it with or without a visa.</p>
+<p data-ps="ps-tdacpage-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;font-size:0.92rem;margin:20px 0;">The 8 official steps, families, changes and the fake paid sites: <a href="/thailand-arrival-card?src=visa_th" style="color:#00C9A7;text-decoration:underline;">How to fill in the TDAC</a></p>
 <div class="th-grid">
 """ + card("Who and when", "<p>Every non-Thai visitor entering by air, land or sea fills it in online within 3 days before arrival, the day of arrival included. You can still complete it right up until you go through immigration.</p>", "Royal Thai Embassies in Washington DC (24 November 2026), Kuala Lumpur and Buenos Aires") + """
 """ + card("Free, on one official site", "<p>It is free. Use the Immigration Bureau&rsquo;s site, tdac.immigration.go.th, and be careful of any website that charges a fee for it. An acknowledgement email arrives after you submit.</p>", "Royal Thai Embassies in Manama, Buenos Aires and Dubai") + """

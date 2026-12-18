@@ -12,7 +12,9 @@ export const KB = THAI_KB;
 // our own Thailand pages; the first whose words appear in the question is the guide shown under the answer
 export const GUIDES = [
   // 16 Dec 2026 (B318): visa and entry questions point to the visa page (B316)
-  ['Do I need a visa for Thailand?', '/thailand-visa', 'visa visas passport passports citizen citizens tdac evisa e-visa overstay overstayed exemption exempt immigration extend extension'],
+  // 18 Dec 2026 (B389): arrival card questions point to the TDAC page
+  ['How to fill in the TDAC', '/thailand-arrival-card', 'tdac arrival card digital form fill submit qr'],
+  ['Do I need a visa for Thailand?', '/thailand-visa', 'visa visas passport passports citizen citizens evisa e-visa overstay overstayed exemption exempt immigration extend extension'],
   ['Thailand 7-day itinerary', '/blog/thailand-7-day-itinerary-mid-range', 'itinerary route plan days week chiang mai phuket krabi islands'],
   ['Thailand travel guide', '/blog/thailand-travel-packing-guide', 'pack packing weather season money cash temple dress etiquette'],
 ];

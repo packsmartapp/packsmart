@@ -22,7 +22,7 @@ SRC = os.path.join(ROOT, "public", "blog", "thailand-travel-packing-guide.html")
 JP = os.path.join(ROOT, "public", "blog", "japan-travel-packing-guide.html")
 MARK = "<!-- SAFETYWING INSURANCE WIDGET -->"
 OLD_CAMP = "ari---blog---destinations---dec-2026"
-PAGES = {"thailand": "hub", "thailand-visa": "visa", "thailand-budget": "budget"}
+PAGES = {"thailand": "hub", "thailand-visa": "visa", "thailand-budget": "budget", "thailand-arrival-card": "tdac"}  # tdac: B389
 START, END = "<!-- ps-th-sw -->", "<!-- /ps-th-sw -->"
 FOOT = '<footer class="footer">'
 

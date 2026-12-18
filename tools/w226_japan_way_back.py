@@ -64,7 +64,7 @@ def pill(page, current, country="japan"):
 
 EXTRA = {"japan": ("japan.html", "where-to-stay-in-tokyo.html", "where-to-eat-in-tokyo.html",
                    "where-to-stay-in-hakuba.html", "where-to-eat-in-hakuba.html"),
-         "thailand": ("thailand.html", "thailand-visa.html", "thailand-budget.html"),
+         "thailand": ("thailand.html", "thailand-visa.html", "thailand-arrival-card.html", "thailand-budget.html"),
          "south-korea": ("south-korea.html", "south-korea-budget.html")}
 
 

@@ -26,6 +26,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "thailand.html": ("thailand", "thailand", ""),
     "thailand-budget.html": ("thailand", "thailand", ""),
     "thailand-visa.html": ("thailand", "thailand", ""),
+    "thailand-arrival-card.html": ("thailand", "thailand", ""),
     "blog/thailand-travel-packing-guide.html": ("thailand", "thailand", ' data-starters="guide"'),
     "blog/thailand-7-day-itinerary-mid-range.html": ("thailand", "thailand", ' data-starters="itinerary"'),
     # 17 Dec 2026 (B341, w218): the South Korea hub and guide, Packy scoped to Korea (api/_ask_korea.js)
