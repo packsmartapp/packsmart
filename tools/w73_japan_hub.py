@@ -1477,7 +1477,22 @@ LOWER_CSS += """
 .jp-pls{grid-template-columns:1fr;gap:8px}.jp-pl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:10px 12px}.jp-pl>*{grid-column:1}.jp-pl-a{grid-column:2;grid-row:1/span 3;align-self:center;flex-direction:column;margin:0}
 .jp-pk{padding:14px}.jp-pk h2{font-size:1.35rem}}
 """
-HERO_CSS += LOWER_CSS + SSN_CSS + PG_CSS
+
+# B377 (18 Dec 2026, owner: "make this look a little better ... the translucent background"): the More to plan box and
+# the Save a Pocket Guide box as glass, like About, Contact and /pocket-guides (w193): mostly clear white over the washi,
+# a bright top edge, a teal-to-red rim; the cards inside a lighter frosted white with a soft lift on hover.
+GLASS_CSS = """
+.jp-more,.jp-pgs-box{position:relative;isolation:isolate;background:radial-gradient(70% 40% at 15% 0%,rgba(255,255,255,.55),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.16) 50%,rgba(255,255,255,.32));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.7),inset 0 -18px 34px rgba(255,255,255,.35),0 26px 46px -26px rgba(15,15,35,.42),0 8px 18px -12px rgba(15,15,35,.18)}
+.jp-more::before,.jp-pgs-box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(135deg,rgba(0,201,167,.75),rgba(255,255,255,.6) 30%,rgba(255,255,255,.2) 70%,rgba(233,69,96,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.jp-mc,.jp-pg{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 10px 22px -14px rgba(15,15,35,.32);transition:transform .2s ease,box-shadow .2s ease}
+.jp-mc:hover,.jp-pg:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 16px 28px -14px rgba(15,15,35,.38)}
+.jp-mc-b li{border-top-color:rgba(15,15,35,.07)}.jp-pgs-sub:after{background:linear-gradient(90deg,rgba(0,201,167,.35),rgba(255,255,255,0))}
+.jp-pgs-foot{border-top-color:rgba(15,15,35,.07)}.jp-pgs-all{background:rgba(255,255,255,.7)}
+.jp-pg-s{box-shadow:0 6px 14px -6px rgba(0,150,125,.55)}
+@media (min-width:761px){.jp-more,.jp-pgs-box{-webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5)}}
+@media (prefers-reduced-motion:reduce){.jp-mc,.jp-pg{transition:none}.jp-mc:hover,.jp-pg:hover{transform:none}}
+"""
+HERO_CSS += LOWER_CSS + SSN_CSS + PG_CSS + GLASS_CSS
 
 HERO_CSS += (".jp-mini{position:fixed;left:0;right:0;top:72px;z-index:90;background:#FDF0F2 " + SEIGAIHA + ";border-bottom:1px solid #F3D3DA;"
  "box-shadow:0 10px 26px rgba(15,15,35,.10);transform:translateY(-130%);visibility:hidden;transition:transform .28s ease,visibility .28s}"
