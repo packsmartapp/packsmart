@@ -76,6 +76,8 @@ CSS = ('<style>.ps-stb{display:grid;grid-template-columns:minmax(0,1fr);backgrou
        'border-radius:99px;padding:4px 10px;color:#e6e6f4;white-space:nowrap}.ps-stb-c i b{color:#f5d27a}'
        '.ps-stb-go{display:inline-block;background:#E94560;color:#fff;font-weight:700;border-radius:99px;padding:10px 18px;font-size:.95rem}'
        '.ps-stb:hover .ps-stb-go{background:#d63a54}'
+       '.ps-stb-ad{position:absolute;top:10px;right:10px;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:#0f0f23;'
+       'background:#f5d27a;border-radius:99px;padding:4px 10px;white-space:nowrap}'
        '.ps-stb-n{display:block;font-size:.76rem;color:#a4a6c6;margin-top:11px;line-height:1.45}'
        '@media(min-width:700px){.ps-stb{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.ps-stb-sky{height:auto;min-height:220px}'
        '.ps-stb-jp{font-size:2.1rem;left:20px;bottom:14px}.ps-stb-b{padding:20px 22px}}</style>')
@@ -85,11 +87,12 @@ def banner(src, href, jp, kicker, headline, chip_list, go, scene, gid):
     sc = scene(gid, "ps-stb-svg")
     return ('<!--ps-stays:start-->%s<a class="ps-stb" href="%s" '
             'onclick="try{window.gtag&&gtag(\'event\',\'stays_banner\',{from:\'%s\'});}catch(e){}">'
-            '<span class="ps-stb-sky">%s<span class="ps-stb-jp" lang="ja">%s</span></span>'
+            '<span class="ps-stb-sky">%s<span class="ps-stb-jp" lang="ja">%s</span><span class="ps-stb-ad">Not an ad &middot; no affiliate links</span></span>'
             '<span class="ps-stb-b"><span class="ps-stb-k">%s</span><span class="ps-stb-h">%s</span>'
             '<span class="ps-stb-c">%s</span><span class="ps-stb-go">%s &rarr;</span>'
-            '<span class="ps-stb-n">Each hotel&rsquo;s walk, check-in and luggage help, read on its own website. '
-            'No prices, no booking site. Reviewed every three months.</span></span></a><!--ps-stays:end-->'
+            '<span class="ps-stb-n">No hotel paid to be here, and we earn nothing if you book. We read each one&rsquo;s '
+            'own website for the walk from the station, check-in and luggage help, and look again every three months.'
+            '</span></span></a><!--ps-stays:end-->'
             % (CSS, href, src, sc, jp, kicker, headline, "".join("<i>%s</i>" % c for c in chip_list), go))
 
 
@@ -99,28 +102,27 @@ def area_banner(slug, key, near, kicker=None):
         die("no live Tokyo stays area " + key)
     hs = a["hotels"]
     return banner(slug, "/where-to-stay-in-tokyo?src=art_%s#%s" % (slug, key), html.escape(a["jp"]),
-                  kicker or "Where to stay &middot; %s" % html.escape(a["name"]),
-                  "%d hotels near %s, budget to luxury" % (len(hs), near) if len({h["tier"] for h in hs}) == 3
-                  else "%d hotels near %s" % (len(hs), near),
-                  chips(hs, "with the airport bus"), "See the hotels in " + html.escape(a["name"]), skyline,
+                  kicker or "Our picks &middot; %s" % html.escape(a["name"]),
+                  "%d hotels we checked ourselves, near %s" % (len(hs), near),
+                  chips(hs, "with the airport bus"), "See our %s picks" % html.escape(a["name"]), skyline,
                   "psg" + slug)
 
 
-def city_banner(slug, kicker="Where to stay in Tokyo"):
+def city_banner(slug, kicker="Our picks &middot; where to stay in Tokyo"):
     hs = [h for a in TK_LIVE for h in a["hotels"]]
     n = len(TK_LIVE)
     return banner(slug, "/where-to-stay-in-tokyo?src=art_%s" % slug, "東京", kicker,
-                  "%d hotels in %s areas, from Shinjuku to Asakusa" % (len(hs), WORDS.get(n, str(n))),
-                  chips(hs, "with the airport bus"), "Pick your area", skyline, "psg" + slug)
+                  "%d hotels we checked ourselves, in %s areas from Shinjuku to Asakusa" % (len(hs), WORDS.get(n, str(n))),
+                  chips(hs, "with the airport bus"), "Find your area", skyline, "psg" + slug)
 
 
-def hakuba_banner(slug, kicker="Where to stay in Hakuba"):
+def hakuba_banner(slug, kicker="Our picks &middot; where to stay in Hakuba"):
     hs = [h for a in HK_LIVE for h in a["hotels"]]
     names = [a["name"] for a in HK_LIVE]
     where = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
     return banner(slug, "/where-to-stay-in-hakuba?src=art_%s" % slug, "白馬", kicker,
-                  "%d hotels and lodges in %s" % (len(hs), where), chips(hs, "run their own shuttle"),
-                  "See where to stay", mountains, "psg" + slug)
+                  "%d hotels and lodges we checked ourselves, in %s" % (len(hs), where), chips(hs, "run their own shuttle"),
+                  "See our Hakuba picks", mountains, "psg" + slug)
 
 
 PAGES = [   # article, heading the banner goes before, banner
@@ -201,8 +203,8 @@ for key, area, label in PG:
     span = tiers[0] + " to " + tiers[-1] if len(tiers) > 1 else tiers[0] + " only"
     card = ('<!-- ps-pg-stay -->\n%s<a id="psStay" hidden href="/where-to-stay-in-tokyo?src=pk_%s#%s" '
             'onclick="try{if(window.pgTrack)pgTrack(\'pg_stays\',{from:\'%s\'});}catch(e){}">'
-            '<span class="sk" aria-hidden="true">%s</span><span class="tx"><span><b>Where to stay near %s</b>'
-            '<small>%d hotels, %s: walk, check-in, luggage</small></span><i>Hotels &rarr;</i></span></a>'
+            '<span class="sk" aria-hidden="true">%s</span><span class="tx"><span><b>Our picks near %s</b>'
+            '<small>%d hotels we checked, %s. Not an ad.</small></span><i>Hotels &rarr;</i></span></a>'
             '<script>(function(){var e=document.getElementById("psStay");function v(){e.hidden=!navigator.onLine;}v();'
             'addEventListener("online",v);addEventListener("offline",v);})();</script>\n<!-- /ps-pg-stay -->\n'
             % (PG_CSS, key, area, key, skyline("pgs" + key, "ps-pg-sky"), html.escape(label), len(a["hotels"]), span))
