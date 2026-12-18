@@ -567,6 +567,12 @@
       "what": "Hakuba hotels: quarterly review (ratings, check-in, luggage, shuttles; read 17 Dec 2026)",
       "where": "/where-to-stay-in-hakuba (tools/hakuba_stays.json), docs/research/hakuba-stays/hakuba-stays-sources.md",
       "how": "Re-read each hotel's own pages and its guest rating; update the note and the JSON (reviewed, next_review), re-run w222 --place hakuba."
+    },
+    {
+      "due": "2027-01-25",
+      "what": "Shimbashi and Shiodome stays: the January 2027 power cuts and closures are over (InterContinental Tokyo Bay 11-12 Jan, Conrad Tokyo 17-22 Jan, Villa Fontaine Grand 23-24 Jan, Daiwa Roynet 24 Jan)",
+      "where": "tools/tokyo_stays.json, docs/research/tokyo-stays/shiodome-stays-sources.md",
+      "how": "Remove those facts from the four hotels; re-run w222 and the chain."
     }
   ]
 }

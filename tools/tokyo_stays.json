@@ -1818,6 +1818,226 @@
      "confirmed": ""
     }
    ]
+  },
+  {
+   "key": "shiodome",
+   "name": "Shimbashi and Shiodome",
+   "short": "Shimbashi",
+   "jp": "新橋・汐留",
+   "live": true,
+   "intro": [
+    "Shimbashi, Shiodome and Hamamatsucho sit side by side on the JR Yamanote Line just south of Ginza. Shimbashi is on the JR lines, the Ginza Line and the Toei Asakusa Line; Shiodome, a cluster of towers next door, is on the Toei Oedo Line and the Yurikamome to Odaiba; Hamamatsucho is where the Tokyo Monorail from Haneda ends, with Daimon on the Oedo and Asakusa lines across the road. Hama-rikyu Gardens, an Edo-period garden with a tidal pond, is about seven minutes' walk from Shiodome.",
+    "This is the easiest part of Tokyo for Haneda: the monorail runs about every five minutes to Hamamatsucho, about 20 minutes away. From Narita, the airport bus stops at several hotels here, including Conrad Tokyo, The Royal Park Hotel Iconic and InterContinental Tokyo Bay; the hotels' Haneda bus is suspended, so from Haneda take the train."
+   ],
+   "facts": [
+    "Four stations close together: Shimbashi (JR, Ginza and Asakusa lines), Shiodome (Oedo Line and Yurikamome), Hamamatsucho (JR and the Tokyo Monorail) and Daimon (Oedo and Asakusa lines).",
+    "Haneda is about 20 minutes by train to Hamamatsucho (Haneda Airport's own estimate), and the monorail runs about every five minutes.",
+    "The airport bus from Narita stops at Conrad Tokyo, The Royal Park Hotel Iconic, InterContinental Tokyo Bay and mesm Tokyo; the hotels' Haneda bus is suspended.",
+    "Hama-rikyu Gardens, an Edo-period garden with a seawater pond, is about 7 minutes from Shiodome Station, open 9:00 to 17:00 (entry until 16:30) and closed 29 December to 1 January."
+   ],
+   "facts_source": "From Haneda Airport, Tokyo Monorail, the Airport Limousine's stop list, the Tokyo Metropolitan Park Association and the hotels' own pages, read on 18 December 2026.",
+   "hotels": [
+    {
+     "id": "vfhamamatsucho",
+     "tier": "budget",
+     "name": "Hotel Villa Fontaine Tokyo-Hamamatsucho",
+     "kind": "Business hotel",
+     "site": "hvf.jp",
+     "address": "1-6-5 Shiba, Minato-ku, Tokyo",
+     "walk": "7 minutes from Hamamatsucho Station South Exit (JR and Tokyo Monorail); 8 minutes from Daimon Exit A1 (Asakusa and Oedo lines).",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk; after check-out, same day only.",
+     "limo": "",
+     "badges": [
+      "Monorail to Haneda",
+      "Bags to the airport"
+     ],
+     "facts": [
+      "The hotel names Hamamatsucho as its nearest station, 13 minutes from Haneda by monorail.",
+      "Luggage delivery from the hotel to Haneda or Narita (Airporter), applied for by 23:00 the day before check-out.",
+      "A breakfast with Soup Stock Tokyo soups, 6:30 to 9:30; an amenity bar and lending of ReFa hair tools."
+     ],
+     "suits": "Travellers flying in or out of Haneda who want a plain, quiet room a short walk from the monorail.",
+     "url": "https://www.hvf.jp/hamamatsucho/",
+     "confirmed": ""
+    },
+    {
+     "id": "mgitalia",
+     "tier": "budget",
+     "name": "Mitsui Garden Hotel Shiodome Italia-gai",
+     "kind": "Business hotel",
+     "site": "gardenhotels.co.jp",
+     "address": "2-14-24 Higashi-Shimbashi, Minato-ku, Tokyo",
+     "walk": "7 minutes from Shiodome Station (Oedo Line and Yurikamome); 8 minutes from Hamamatsucho North Exit and from Daimon Exit B1; 10 minutes from Shimbashi.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Not stated on its site: ask the hotel. It ships luggage and souvenirs for a fee.",
+     "limo": "",
+     "badges": [
+      "Public bath",
+      "Italian design"
+     ],
+     "facts": [
+      "A guests-only large public bath on the 13th floor; the hotel's page says the bath has lifted its limits on tattoos (since 3 October 2025).",
+      "Designed after Italian cities, from the lobby art to the lift doors, in the Italia-gai street.",
+      "Rooms for up to three guests, and luggage and souvenir shipping for a fee."
+     ],
+     "suits": "Couples and small groups who want a hot bath at the end of the day, between Shiodome and Hamamatsucho.",
+     "url": "https://www.gardenhotels.co.jp/shiodome-italiagai/eng/",
+     "confirmed": ""
+    },
+    {
+     "id": "roynet",
+     "tier": "budget",
+     "name": "Daiwa Roynet Hotel Shinbashi",
+     "kind": "Business hotel",
+     "site": "daiwaroynet.jp",
+     "address": "1-17-2 Shinbashi, Minato-ku, Tokyo",
+     "walk": "About 3 minutes from JR Shimbashi Station Hibiya Exit; about 2 minutes from Exits 7 and 8 (Ginza and Asakusa lines).",
+     "checkin": "14:00",
+     "checkout": "11:00",
+     "luggage": "Held for one day after check-out; before check-in, ask the front desk.",
+     "limo": "",
+     "badges": [
+      "Check-in 14:00",
+      "Women-only floor"
+     ],
+     "facts": [
+      "195 rooms, from 13 square metres; a women-only floor with ReFa rooms and a security entry.",
+      "An Italian and Japanese breakfast buffet in the hotel's restaurant, and an amenity bar.",
+      "A power cut on 24 January 2027 from 11:30 to 16:00: check-out by 11:00 and check-in from 17:00 that day."
+     ],
+     "suits": "Solo travellers and couples who want a compact, modern room three minutes from the JR Yamanote Line.",
+     "url": "https://www.daiwaroynet.jp/en/shinbashi/",
+     "confirmed": ""
+    },
+    {
+     "id": "rpiconic",
+     "tier": "premium",
+     "name": "The Royal Park Hotel Iconic Tokyo Shiodome",
+     "kind": "City hotel",
+     "site": "royalparkhotels.co.jp",
+     "address": "1-6-3 Higashi-Shimbashi, Minato-ku, Tokyo",
+     "walk": "About 1 minute from Shiodome Station (Oedo Line and Yurikamome); about 3 minutes from JR Shimbashi Shiodome Exit.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held before check-in, and after check-out on the same day only. Keep your passport with you.",
+     "limo": "from Narita, stopping at the hotel (about 90 to 120 minutes)",
+     "badges": [
+      "Airport bus at the door",
+      "Executive lounge"
+     ],
+     "facts": [
+      "Rooms of about 20 to 57 square metres high in a tower; an executive floor and lounge on the 38th floor.",
+      "An all-day restaurant looking over Hama-rikyu Gardens and Tokyo Tower, and a bar facing the city lights.",
+      "All rooms non-smoking."
+     ],
+     "suits": "Couples and first-timers who want a high-floor room over Hama-rikyu Gardens, a minute from the subway.",
+     "url": "https://www.royalparkhotels.co.jp/en/ic/tokyoshiodome/",
+     "confirmed": ""
+    },
+    {
+     "id": "mesm",
+     "tier": "premium",
+     "name": "mesm Tokyo, Autograph Collection",
+     "kind": "Design hotel",
+     "site": "mesm.jp",
+     "address": "1-10-30 Kaigan, Minato-ku, Tokyo",
+     "walk": "3 minutes from Takeshiba Station (Yurikamome); 6 minutes from Hamamatsucho North Exit (JR and Tokyo Monorail); 7 minutes from Daimon Exits B1 and B2.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "from Narita, stopping at the hotel (about 2 hours)",
+     "badges": [
+      "Rooms from 40 m²",
+      "Waterfront"
+     ],
+     "facts": [
+      "Standard rooms of 40 square metres on the 17th to 26th floors; some have a garden view; the top suite has a 65 square metre balcony.",
+      "A French restaurant, Chef's Theatre, and 24-hour in-room dining.",
+      "On the Takeshiba waterfront by the bay."
+     ],
+     "suits": "Couples who want a large, stylish room by the water, a short walk from the monorail.",
+     "url": "https://www.mesm.jp/en/",
+     "confirmed": ""
+    },
+    {
+     "id": "vfshiodome",
+     "tier": "premium",
+     "name": "Hotel Villa Fontaine Grand Tokyo-Shiodome",
+     "kind": "City hotel",
+     "site": "hvf.jp",
+     "address": "Shiodome Sumitomo Building, 1-9-2 Higashi-Shimbashi, Minato-ku, Tokyo",
+     "walk": "1 minute from Shiodome Station by underground walkway (Oedo Line) or the 2nd-floor deck (Yurikamome); 8 minutes from Shimbashi; 11 minutes from Hamamatsucho.",
+     "checkin": "15:00",
+     "checkout": "11:00",
+     "luggage": "Held at the front desk; after check-out, same day only.",
+     "limo": "",
+     "badges": [
+      "Rooms for 4",
+      "Covered walk to subway"
+     ],
+     "facts": [
+      "About 500 rooms, all renovated: 30 square metre rooms and 60 square metre executive rooms for up to four.",
+      "Self check-in machines, an amenity bar, coin laundry and a fitness room.",
+      "A power cut on 23 and 24 January 2027 from 11:00 to 19:00: guests cannot stay inside, check-in from 20:00, check-out by 10:00, no breakfast."
+     ],
+     "suits": "Families and groups who want a large room with an underground walk to the subway.",
+     "url": "https://www.hvf.jp/eng/shiodome/",
+     "confirmed": ""
+    },
+    {
+     "id": "conrad",
+     "tier": "luxury",
+     "name": "Conrad Tokyo",
+     "kind": "Luxury hotel",
+     "site": "conrad-tokyo.hiltonjapan.co.jp",
+     "address": "1-9-1 Higashi-Shimbashi, Minato-ku, Tokyo",
+     "walk": "1 minute from Shiodome Station (Oedo Line and Yurikamome); 7 minutes from Shimbashi (JR, Ginza and Asakusa lines).",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Held at the front desk if you arrive before 15:00.",
+     "limo": "Narita only, stopping at the hotel (the Haneda bus is suspended)",
+     "badges": [
+      "Airport bus at the door",
+      "25 m pool"
+     ],
+     "facts": [
+      "291 rooms; standard rooms of 48 square metres with 3-metre ceilings, suites up to 226.",
+      "A 25-metre indoor pool, gym and spa, and four restaurants and a bar; 24-hour room service.",
+      "Closed from 17:00 on 17 January to 11:30 on 18 January 2027, and the pool closed 18 to 22 January 2027."
+     ],
+     "suits": "A special-occasion stay with big rooms over the bay and Hama-rikyu Gardens, a minute from the subway.",
+     "url": "https://conrad-tokyo.hiltonjapan.co.jp/",
+     "confirmed": ""
+    },
+    {
+     "id": "ictb",
+     "tier": "luxury",
+     "name": "InterContinental Tokyo Bay",
+     "kind": "Luxury hotel",
+     "site": "interconti-tokyo.com",
+     "address": "1-16-2 Kaigan, Minato-ku, Tokyo",
+     "walk": "Directly connected to Takeshiba Station (Yurikamome); 8 minutes from Hamamatsucho (JR and Tokyo Monorail); 10 minutes from Daimon.",
+     "checkin": "15:00",
+     "checkout": "12:00",
+     "luggage": "Not stated on its site: ask the hotel.",
+     "limo": "Narita, stopping at the hotel; book the ride to Narita by the day before",
+     "badges": [
+      "Bay views",
+      "Free station shuttle"
+     ],
+     "facts": [
+      "Rooms of 35 to 52 square metres looking over the Sumida River, Rainbow Bridge and Odaiba.",
+      "A daily shuttle bus between Hamamatsucho Station and the hotel, about 5 minutes.",
+      "A power cut from 22:00 on 11 January to 9:00 on 12 January 2027."
+     ],
+     "suits": "Travellers who want a bay view and the monorail to Haneda close by, with the shuttle to Hamamatsucho.",
+     "url": "https://www.interconti-tokyo.com/en/",
+     "confirmed": ""
+    }
+   ]
   }
  ]
 }

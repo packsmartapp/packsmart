@@ -1,6 +1,6 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 17 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 18 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
@@ -10,7 +10,7 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 
 Nothing.
 
-## Next 30 days (28)
+## Next 30 days (29)
 
 - **18 Dec 2026**, Read the ad landing beacon (B179): arrivals vs GA4 visits from the ads, and how fast they leave (Vercel runtime logs (query "ps-landed"), the "PackSmart leads" sheet (gads_landings, ads tabs)). Count ps-landed in/out lines per src and page (bot=0 only), compare with GA4 visits and Google Ads clicks for the same days; report what share leave before GA4 loads (ga=0) and decide: speed, keywords or landing page.
 - **23 Dec 2026**, First private 2027 cherry blossom forecast (Japan Meteorological Corporation, usually mid-December; also Weathernews, Japan Weather Association) (/blog/japan-cherry-blossoms-2027 (w156), docs/research/cherry-blossom-sources.md). D75: once a forecaster's own page shows its first 2027 forecast, add it to the research note with the date read, add the one dated line per forecaster to w156 and re-run the chain; then (B178) send the one promised email to the MailerLite subscribers tagged sakura (door sakura: they said yes to the forecast on the cherry blossom page), with the owner's OK; if none is out yet, move this date on by a week.
@@ -40,11 +40,12 @@ Nothing.
 - **12 Jan 2027**, Hotel Metropolitan Tokyo Marunouchi's overnight power cut (11 Jan 2027) is over: remove that line from its card (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md). Edit the hotel's facts in tools/tokyo_stays.json, re-run w222.
 - **13 Jan 2027**, Ikebukuro: DEL style's power cut on 12 Jan 2027 is over (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ikebukuro-stays-sources.md). Remove that fact from DEL style; re-run w222.
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
-
-## Later (308)
-
 - **17 Jan 2027**, Roppongi: dated January notices are over (Mitsui Garden closed 6 Jan, Fresa Inn power cut 7 Jan, ANA InterContinental power cut 12 Jan, Candeo men's sauna 11 to 16 Jan) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md). Remove those facts and the Mitsui Garden badge; re-run w222.
+
+## Later (309)
+
 - **22 Jan 2027**, Dormy Inn EXPRESS Asakusa's power cut (21 Jan 2027) is over: remove that line (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md). Edit its facts, re-run w222.
+- **25 Jan 2027**, Shimbashi and Shiodome stays: the January 2027 power cuts and closures are over (InterContinental Tokyo Bay 11-12 Jan, Conrad Tokyo 17-22 Jan, Villa Fontaine Grand 23-24 Jan, Daiwa Roynet 24 Jan) (tools/tokyo_stays.json, docs/research/tokyo-stays/shiodome-stays-sources.md). Remove those facts from the four hotels; re-run w222 and the chain.
 - **1 Feb 2027**, Kamikochi 2027 opening dates (the article says 'not announced') (/blog/kamikochi-spring (w153), docs/research/kamikochi-sources.md). Check the Kamikochi official site and Alpico for 2027 dates and times; re-run w153 and w74.
 - **1 Feb 2027**, Weathernews' 2027 cherry blossom information (planned for February 2027 on its sakura page): add its first 2027 forecast line to cherry-blossom-sources.md and Packy (D75, D78) (docs/research/cherry-blossom-sources.md). Read Weathernews' sakura page; if its first 2027 forecast is out, add one dated line (forecaster's words and dates, named not linked) to the note, re-run w74 and node tools/packy_eval.mjs.
 - **2 Feb 2027**, Roppongi: Grand Hyatt Tokyo's sushi restaurant closure (6 Jan to 1 Feb 2027) is over (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md). Replace that fact with another from the hotel's own site; re-run w222.
@@ -340,6 +341,7 @@ Nothing.
 - **18 Mar 2027**, Dated facts on /south-korea-budget (/south-korea-budget). Oldest 'checked' date 17 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
 - **18 Mar 2027**, Dated facts on /where-to-stay-in-hakuba (/where-to-stay-in-hakuba). Oldest 'checked' date 17 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **18 Mar 2027**, Dated facts on /where-to-stay-in-tokyo (/where-to-stay-in-tokyo). Oldest 'checked' date 17 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **19 Mar 2027**, Re-read the official sources in docs/research/tokyo-stays/shiodome-stays-sources.md (docs/research/tokyo-stays/shiodome-stays-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **25 Mar 2027**, Kyoto travel guide: the Amanohashidate sightseeing boat's weekend special course is off until 31 March 2027 (a ps-until line); Tango Kairiku Kotsu says April 2027 is 'being arranged' (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Read tankai.jp's notices for the April 2027 boat timetable and any new spring notices; add them with until() in w41; update docs/research/amanohashidate-sources.md.
 - **30 Mar 2027**, Tokyu Stay Ginza's lobby and restaurant renovation (to spring 2027, breakfast back 29 Mar 2027) and Hotel Metropolitan's room renovation (to 31 Mar 2027) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md). Re-read both hotels' notices; remove or update the lines, re-run w222.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.

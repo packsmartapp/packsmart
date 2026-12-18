@@ -841,6 +841,7 @@ const OFF = [
   // B360 (17 Dec 2026): hotel questions in Tokyo and Hakuba get our own where-to-stay pages; visa stays do not
   ['Where should I stay in Shinjuku?', '', 'japan', 'hotel'],
   ['Any good hotels near Tokyo Station?', '', 'japan', 'hotel'],
+  ['Is Shiodome a good area to stay for Haneda?', '', 'japan', 'hotel'],
   ['Which area of Hakuba should we stay in for skiing?', '', 'japan', 'hakubastay'],
   ['Is there a lodge near Happo-one?', '', 'japan', 'hakubastay'],
   ['How long can I stay in Japan without a visa?', '', 'japan', null],

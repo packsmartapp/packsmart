@@ -440,7 +440,7 @@ function guideFor(q, topic) {
 // Which part of Japan the conversation is about: the question first, then the previous question, then the page.
 const REGION_WORDS = {
   hokkaido: /hokkaido|sapporo|chitose|\bcts\b|otaru|niseko|rusutsu|furano|biei|asahikawa|noboribetsu|hakodate|kushiro|obihiro|area pass/,
-  tokyo: /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|kanto|yokohama|disney/,
+  tokyo: /tokyo|ueno|shinjuku|shibuya|ginza|asakusa|narita|haneda|ikebukuro|akihabara|shimbashi|shiodome|hamamatsucho|kanto|yokohama|disney/,
   kansai: /kansai|\bkix\b|osaka|kyoto|nara|kobe|umeda|namba|universal studios|\busj\b/,
 };
 const TOPIC_REGION = { sapporo: 'hokkaido', 'new-chitose': 'hokkaido', ueno: 'tokyo', shinjuku: 'tokyo', tokyo: 'tokyo', shibuya: 'tokyo', narita: 'tokyo', haneda: 'tokyo', kyoto: 'kansai', osaka: 'kansai', kansai: 'kansai', nara: 'kansai' };
@@ -493,7 +493,7 @@ export function offerFor(q, prev, topic) {
     }
     if (o.id === 'budget') url += budgetParams(q + ' ' + prev);
     if (o.id === 'hotel' && region === 'tokyo') {   // B360: open the Tokyo stays page on the area the question names
-      const ar = [['shinjuku', 'shinjuku'], ['shibuya', 'shibuya'], ['tokyo station|marunouchi|yaesu|ginza|nihonbashi', 'tokyostation'], ['asakusa|skytree|kuramae', 'asakusa'], ['ueno', 'ueno'], ['roppongi|azabu', 'roppongi'], ['ikebukuro', 'ikebukuro'], ['shinagawa|takanawa', 'shinagawa']].find(x => new RegExp(x[0]).test(t));
+      const ar = [['shinjuku', 'shinjuku'], ['shibuya', 'shibuya'], ['tokyo station|marunouchi|yaesu|ginza|nihonbashi', 'tokyostation'], ['asakusa|skytree|kuramae', 'asakusa'], ['ueno', 'ueno'], ['roppongi|azabu', 'roppongi'], ['ikebukuro', 'ikebukuro'], ['shinagawa|takanawa', 'shinagawa'], ['shimbashi|shinbashi|shiodome|hamamatsucho|daimon|takeshiba', 'shiodome']].find(x => new RegExp(x[0]).test(t));
       if (ar) url += '#' + ar[1];
     }
     return { id: o.id, label, url, partner };

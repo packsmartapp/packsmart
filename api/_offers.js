@@ -108,7 +108,7 @@ export function thOfferFor(q) {
 export function knownOffer(o) {
   if (!o || typeof o.url !== 'string') return null;
   if (/^\/japan-budget\?src=packy(?:&(?:ad|tn|ch|in|nt|nk|no|nh|nf|nhr|nng|nkz|nty|nhk|dn|ds|ns|bp|pk|yt|sg|kr|jy|hn|hb|gp|lj|nc|mg)=\d{1,2})*$/.test(o.url)) return { label: 'Japan budget planner', url: o.url, partner: false };
-  if (/^\/where-to-stay-in-tokyo\?src=packy#(?:shinjuku|shibuya|tokyostation|asakusa|ueno|roppongi|ikebukuro|shinagawa)$/.test(o.url)) return { label: 'Where to stay in Tokyo, area by area', url: o.url, partner: false };   // B360: ask.js adds the area
+  if (/^\/where-to-stay-in-tokyo\?src=packy#(?:shinjuku|shibuya|tokyostation|asakusa|ueno|roppongi|ikebukuro|shinagawa|shiodome)$/.test(o.url)) return { label: 'Where to stay in Tokyo, area by area', url: o.url, partner: false };   // B360: ask.js adds the area
   if (GYG.test(o.url) || VIATOR.test(o.url)) {
     const label = String(o.label || '');
     return /^Compare [a-z ]{3,60}$/i.test(label) ? { label, url: o.url, partner: true } : null;
