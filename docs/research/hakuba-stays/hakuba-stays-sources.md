@@ -8,7 +8,7 @@ Picks (17 Dec 2026): ski-trip bases in the Hakuba Valley, grouped by the lift ba
 
 | Tier | Happo (Happo village, Wadano, Echoland) | Goryu / Hakuba47 (Kamishiro) | Tsugaike (Otari) |
 |---|---|---|---|
-| Budget (6) | Hotel Paipu no Kemuri; Morino Lodge Hakuba | Pension Obergurgl | Hotel GranJam Tsugaike; Resort Inn Marion Shinano; UNPLAN Village Hakuba |
+| Budget (7) | Hotel Paipu no Kemuri; Morino Lodge Hakuba | Pension Obergurgl; Pension Ullr (added 18 Dec 2026) | Hotel GranJam Tsugaike; Resort Inn Marion Shinano; UNPLAN Village Hakuba |
 | Premium (7) | Hakuba Tokyu Hotel; THE HAPPO; evo Hotel Hakuba; Phoenix Hotel; Marillen Hotel; Summit Views Hakuba; Hotel La Vigne Hakuba by Onko Chishin | none | none |
 | Luxury (1) | Hotel La Neige | none | none |
 
@@ -238,6 +238,24 @@ Tier: **Budget**.
 - Badge ideas: "180 m to Goryu"; "Family lofts".
 - Who it suits (ours): families who want a small pension a short walk from Goryu.
 
+## Pension Ullr (ペンションウルル)
+
+Tier: **Budget**. Reason: 13-room family pension, rooms mostly without private bath (shared men's and women's baths), bunk-bed "skiers' rooms"; nothing on the site describes an upmarket service. Its distinctive feature is the owner's jazz lounge.
+
+- Official site: `https://ullr.jp/` (200, 18 Dec 2026; Japanese; the "English" link is Google Translate, plus `https://hpdsp.jp/ullr/en`, not read). Pages read: top, `access.html`, `snow.html`, `facilities.html`, `charge.html` (prices, not copied), `lounge.html`.
+- Address: 〒399-9211 長野県北安曇郡白馬村神城22201-2; TEL 0261-75-2774.
+- Access, in its words: "白馬五竜スキー場 徒歩3分・120mの近さ" = Hakuba Goryu ski area, 3 minutes on foot, 120 m away (`snow.html`). Hakuba47: "車で15分" = 15 minutes by car (same page). Train: JR Oito Line to Kamishiro Station "（送迎あり）" = (pick-up available); bus: "長野駅下車、駅前より特急バス白馬線にて50分白馬五竜下車（送迎あり）" = express bus from Nagano Station, 50 minutes, get off at Hakuba Goryu (pick-up available) (`access.html`).
+- Check-in / check-out: "チェックイン 15：00～／ チェックアウト ～10：00" (every page footer). "アーリーチェックイン・レイトチェックアウトはご相談ください" = ask about early check-in and late check-out (`facilities.html`).
+- Luggage before / after: not stated. The bath can be used after check-out for a fee ("チェックアウト後の入浴もできます", amount not copied).
+- Own shuttle: "神城駅より送迎車あり、白馬村内送迎可能" = pick-up car from Kamishiro Station; pick-up possible within Hakuba village (`facilities.html`).
+- Winter 2026-27 open: not stated with dates. Site active: "2026年7月14日より公式ホームページのオンライン予約システムが変更になりました" = the official site's online booking system changed on 14 July 2026; `snow.html` sells winter plans with lift tickets.
+- Distinctive facts: (1) jazz lounge: "JBL・タンノイのスピーカー、マッキントッシュのアンプ" = JBL and Tannoy speakers, McIntosh amplifier, the owner's CDs and records, in a high-ceilinged lounge (`lounge.html`); (2) 13 rooms: "和室6畳4室、和室8畳ロフト付き2室、ツインロフト付き4室、スキーヤーズルーム3室" = four 6-mat Japanese rooms, two 8-mat with loft, four twins with loft, three skiers' rooms; "どの部屋も3名以上でお泊りいただける" = every room sleeps three or more; (3) a private cottage with kitchen behind the main building for 2 to 6 people; family bath bookable by the hour (fee); drying room, coin laundry, Wi-Fi; universal-design help (shower chair, bath rails, wheelchair loan, writing-pad conversation).
+- Name: "北欧神話の中に登場するスキーの神様" = the god of skiing in Norse myth.
+- Badge ideas: "120 m to Goryu"; "Jazz lounge".
+- Who it suits (ours): families and groups who want a pension a three-minute walk from the Goryu lifts, with rooms that sleep three or more.
+- D91: top page, sub-pages and the owner's livedoor blog (latest post 2018) screened: no leak or unauthorised-access notice. The July 2026 booking-system change gives no reason; not a leak notice.
+- Trip.com: 73245773, "Pension Uluru in Hakuba", "22201-2 Kamishiro Hakubamura" (matches), 9.0 from 30.
+
 ## Hotel GranJam Tsugaike (ホテル グランジャム栂池)
 
 Tier: **Budget**.
@@ -294,6 +312,13 @@ Tier: **Budget** (hostel).
 - **Goryu, unreadable or no official site**: TOKI RESORT HAKUBA (formerly Hotel Abest Hakuba Resort, 神城22199; 4439387, 8.5 from 16), Lift Inn Hakuba Goryu (53538264), Hakuba Sun Valley Hotel (28764417, 9 from 87) and Annex (136262597), RYOKAN SUI (formerly Hotel Hakuba Goryu), Hakuba Park Hotel, Ember Lodge (123027268, 10 from 6), Powderhouse (17053951), Tabist More Resort Hakuba Goryu (script-only page).
 - **Happo, Trip.com ID but no official site read**: Hotel Hakuba 703344 (8.8/55), Ougiya Ryokan 7040508 (8.5/81), Hakuba Gondola Hotel 705632 (6.1/16), Hotel la Montagne Furuhata 705642 (6.4/131), Hakuba Highland Hotel 1497640 (9.3/53; not Happo), Hatago Maruhachi 25800023 (8.5/725; no official site found), Hakuba Downtown Apartments 13675730 (9.6/112; not checked), Ringo Lodge 6275979 (9.6/99), Wakata Lodge 132687173 (8.8/63), SANU 2nd Home 130201832 (9.7/32; sanu.life parked), Hakuba Moegi 8988629 (9.2/10). HHG's Hotel Villa Hakuba ("Just steps away from Happo One's Sakka Chairlift", 13 rooms, 4PM/10AM) and Hotel Nishikan ("a few hundred meters from the Sakka Slopes") have no Trip.com ID found; not picked to keep the group's share down.
 - **Tsugaike, Trip.com ID but no official site found**: Sunny Valley 6276634 (9.3/24), Pension Kobekko 6497322 (9.4/34), Phat Packers 53876330 (8.4/10; site 403 "Just a moment"), Espoir Misawa 705651, Hotel Sunplaza 3643556 (7/21), Meribel 9911163 (4/28), Okanoue Hotel Miyagawa 60605163 (7.4/52), Ha-Mon 53996055, Belle-Cour Inomata 10748368, Alps Hotel 134500419, Cerulean Alpine 11316425, Eve Plaza 17452542.
+- **Read 18 Dec 2026 for the Goryu and Tsugaike gaps** (Pension Ullr added above):
+  - **Pension Chauchau** (ペンションちゃうちゃう, 神城22203, `https://www.chauchau.jp/` 200; Trip.com 705792, 9.2 from 838): passes D92, but the site looks unmaintained (booking calendar ends September 2026, footer "© 2017", conflicting postcodes), gives no check-in or check-out times and no 2026-27 winter opening, and three different walks to Goryu (English page: "10-minute walk from Hakuba-Goryu Ski Resort"). Not added until it is clear it takes winter guests.
+  - **Hotel Hakuba Berghaus** (Tsugaike, `https://www.tsugaike.jp/`; Trip.com 4977326, 8.4 from 9): under the 30-review bar. Own words: "ゲレンデまで0m" (ski-in ski-out); drinks and dinner and breakfast buffets included; hot spring closed 24 Aug 2016; check-in 15:00, check-out 10:00 by a self check-in machine; winter pick-up from the Tsugaike Kogen bus stop by reservation; cards only. Would be Budget.
+  - **Hakuba Park Hotel** (hakubaparkhotel.com, the real hotel; Trip.com 6070289, no score shown; gives both 700 m and 400 m to Escal Plaza), **Hotel Montblanc Hakuba** (hakubagoryu.net; 1483184, 9.1 from 12) and **Hakuba Garden Hotel** (hakubagardenhotel.com; no Trip.com page): readable, one group (Cherry Group), below D92.
+  - **Hakuba Sun Valley Hotel** (9.0 from 87): sunvalley-h.com returns a bot-check page (403); not confirmed as its site. **Lantern Rirun** (9.0 from 86), TOKI RESORT, Lift Inn: no official site found. **RYOKAN SUI**: about 1.5 km from Goryu by booking listings, not a walk. **Tabist More Resort**: script placeholders only.
+  - Tsugaike: nothing new meets D92 (Pension Kobekko 9.4 from 34 has no official site and is a drive from the slopes; Okanoue Hotel Miyagawa 7.4).
+  - Correction: Trip.com gives Hokujo addresses for Hakuba Mominoki (4683-2) and Hotel Goryukan (3353), so neither is in Goryu.
 - **Every Prince hotel, Super Hotel and the other chains listed under D91**: none had a Hakuba candidate.
 
 ## Not verified
@@ -327,6 +352,7 @@ Read 17 Dec 2026. Each ID was confirmed by opening `https://www.trip.com/hotels/
 | Hotel Paipu no Kemuri | Budget | 8991499 | `?hotelId=8991499` | yes: "Hakuba Hotel Paipu No Kemuri"; "4403-2 Hokujo" |
 | Morino Lodge Hakuba | Budget | none found | | no Trip.com page found |
 | Pension Obergurgl | Budget | 6118037 | `?hotelId=6118037` | yes: "Garden Pension Obergurgl"; "22203-67 Kamishiro" |
+| Pension Ullr | Budget | 73245773 | `?hotelId=73245773` | yes: "Pension Uluru in Hakuba"; "22201-2 Kamishiro Hakubamura" |
 | Hotel GranJam Tsugaike | Budget | 27391988 | `?hotelId=27391988` | yes: "Apprising Hotels GranJam Tsugaike in Otari"; "639-1 Chikuniotsu" |
 | Resort Inn Marion Shinano | Budget | 3705722 | `?hotelId=3705722` | yes: "Resort Inn Marion Shinano in Otari"; "12840-1 Chikuniotsu" |
 | UNPLAN Village Hakuba | Budget | 53491608 | `?hotelId=53491608` | yes: "Unplan Village Hakuba in Otari"; "12840-1 Chikuniotsu" |
@@ -350,6 +376,7 @@ Trip.com's public guest score, out of 10, with its review count, from each hotel
 | Hotel Paipu no Kemuri | Budget | 8991499 | 8.2 | 105 | yes |
 | Morino Lodge Hakuba | Budget | none | | | not on Trip.com |
 | Pension Obergurgl | Budget | 6118037 | 8.9 | 116 | yes |
+| Pension Ullr | Budget | 73245773 | 9.0 | 30 | yes (read 18 Dec 2026, exactly the D92 bar) |
 | Hotel GranJam Tsugaike | Budget | 27391988 | 8.9 | 46 | no (reviews) |
 | Resort Inn Marion Shinano | Budget | 3705722 | 8.1 | 22 | no (reviews) |
 | UNPLAN Village Hakuba | Budget | 53491608 | 8.7 | 40 | no (reviews) |

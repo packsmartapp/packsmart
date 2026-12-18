@@ -231,6 +231,31 @@
     {
      "confirmed": "",
      "limo": "",
+     "id": "ullr",
+     "tier": "budget",
+     "name": "Pension Ullr",
+     "kind": "Pension",
+     "site": "ullr.jp",
+     "address": "22201-2 Kamishiro, Hakuba-mura, Nagano",
+     "walk": "120 metres, a 3-minute walk, to Hakuba Goryu.",
+     "checkin": "15:00",
+     "checkout": "10:00",
+     "luggage": "Not stated on its site: ask the pension. It asks guests to talk to it about early check-in and late check-out.",
+     "badges": [
+      "120 m to Goryu",
+      "Jazz lounge"
+     ],
+     "facts": [
+      "A pick-up car from Kamishiro Station, and pick-ups within Hakuba village.",
+      "13 rooms, and every room sleeps three or more; a cottage with a kitchen for two to six behind the main house.",
+      "A high-ceilinged jazz lounge with the owner's records and CDs."
+     ],
+     "suits": "Families and groups who want a pension a three-minute walk from the Goryu lifts.",
+     "url": "https://ullr.jp/"
+    },
+    {
+     "confirmed": "",
+     "limo": "",
      "id": "obergurgl",
      "tier": "budget",
      "name": "Pension Obergurgl",
