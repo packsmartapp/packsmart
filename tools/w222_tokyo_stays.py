@@ -79,6 +79,14 @@ P = PLACES[PLACE]
 OUT = os.path.join(PUB, P["slug"] + ".html")
 URL = "https://www.packsmartapp.com/" + P["slug"]
 DATA = os.path.join(ROOT, "tools", P["data"])
+# B370: the matching where-to-eat page (w224), by area key (an eats area may name its stays area as stays_key)
+EATS_SLUG = "where-to-eat-in-" + PLACE
+EATS = {}
+_ep = os.path.join(ROOT, "tools", PLACE + "_eats.json")
+if os.path.isfile(_ep):
+    for _a in json.load(open(_ep, encoding="utf-8"))["areas"]:
+        if _a.get("live") and _a.get("places"):
+            EATS[_a.get("stays_key", _a["key"])] = _a
 TITLE = P["title"]
 DESC = P["desc"]  # %s: the live areas, filled below
 # the hotel's own website (D88); utm tags so the hotel sees PackSmart in its own analytics
@@ -354,6 +362,11 @@ for a in live:
         body.append('<div class="ts-pg"><img src="%s" alt="" width="40" height="40" loading="lazy">'
                     '<span>Staying here? Keep the <a href="/%s-pocket?src=stays">%s Pocket Guide</a> on your phone: %s'
                     '. No app, works offline.</span></div>' % (e(icon), a["pocket"], e(a["pocket_name"]), P["pg_line"]))
+    # B370 (18 Dec 2026): a line to our where-to-eat page (w224, D93) when that page has this area live
+    eat = EATS.get(a["key"])
+    if eat:
+        body.append('<div class="ts-pg"><span>Hungry nearby? See <a href="/%s?src=stays#%s">where to eat in %s</a>: '
+                    '%d places we checked, by food. Not an ad.</span></div>' % (EATS_SLUG, eat["key"], e(eat.get("short", eat["name"])), len(eat["places"])))
     body.append('</div><aside class="ts-facts"><h3>Good to know in %s</h3><ul>' % e(a["name"]))
     for f in a["facts"]:
         body.append("<li>%s</li>" % e(f))

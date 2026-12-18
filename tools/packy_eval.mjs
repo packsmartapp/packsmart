@@ -845,6 +845,12 @@ const OFF = [
   ['Which area of Hakuba should we stay in for skiing?', '', 'japan', 'hakubastay'],
   ['Is there a lodge near Happo-one?', '', 'japan', 'hakubastay'],
   ['How long can I stay in Japan without a visa?', '', 'japan', null],
+  // B370 (18 Dec 2026): restaurant questions in Shinjuku and Hakuba get our where-to-eat pages
+  ['Where should we eat in Shinjuku tonight?', '', 'japan', 'shinjukueat'],
+  ['Best ramen near Golden Gai?', '', 'japan', 'shinjukueat'],
+  ['Any good restaurants in Hakuba for dinner?', '', 'japan', 'hakubaeat'],
+  ['Is there soba near Happo?', '', 'japan', 'hakubaeat'],
+  ['Are there food tours in Shinjuku?', '', 'japan', 'tour'],
   // guided multi-day tours (9 Dec 2026, D80)
   ['Would a guided tour be easier?', 'About a week', 'japan', 'multitour'],
   ['Are there package tours of Japan?', '', 'japan', 'multitour'],

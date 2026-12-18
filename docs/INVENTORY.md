@@ -304,6 +304,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w222_tokyo_stays.py` | w222: /where-to-stay-in-tokyo, "Where to stay in Tokyo, area by area" (17 Dec 2026, B349, owner: "start the Shinjuku |
 | `w223_stays_links.py` | w223: banners into our where-to-stay pages (17 Dec 2026; B360 lines, B361 banners, owner: "most readers will definitely |
 | `w224_where_to_eat.py` | w224: /where-to-eat-in-tokyo and /where-to-eat-in-hakuba, "Where to eat, area by area" (18 Dec 2026, B368, D93, |
+| `w225_eats_links.py` | w225: a "where to eat" line under the stays banner on three Japan articles (18 Dec 2026, B370, owner: "Add the links"). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
