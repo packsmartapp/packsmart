@@ -8,7 +8,7 @@ the cherry blossom page and the two general Japan guides. Since 9 Dec 2026 (B139
 (the partner's widget photos show faces), no partner name in our words (D47), "(partner link)".
 
   page                                   goes before                               utm_campaign
-  japan (hub)                            <p class="jp-seas"> in the Plan section   ps-hub-tours  (one slim line since B371)
+  japan (hub)                            <!--jp-more:end--> after "More to plan" ps-hub-tours  (one slim line since B371)
   japan-7-day-itinerary-budget           <h2 id="full-budget">                     ps-itin7-tours
   japan-itinerary-10-14-days             <h2 id="jr-pass"> (after the routes)      ps-itin14-tours
   japan-cherry-blossoms-2027             <h2 id="forecast">                        ps-sakura-tours
@@ -39,7 +39,7 @@ LEAD = {
 }
 KICKER = {"tours-itin7": "Tokyo &rarr; Kyoto &rarr; Osaka", "tours-sakura": "Cherry blossom season"}
 PAGES = [
-    ("japan.html", '<p class="jp-seas">', "ps-hub-tours", "tours-hub", "default"),
+    ("japan.html", '<!--jp-more:end-->', "ps-hub-tours", "tours-hub", "default"),
     ("blog/japan-7-day-itinerary-budget.html", '<h2 id="full-budget">', "ps-itin7-tours", "tours-itin7", "default"),
     ("blog/japan-itinerary-10-14-days.html", '<h2 id="jr-pass">', "ps-itin14-tours", "tours-itin14", "default"),
     ("blog/japan-cherry-blossoms-2027.html", '<h2 id="forecast">', "ps-sakura-tours", "tours-sakura", "sakura"),

@@ -202,12 +202,20 @@ HUB_CSS = """<style id="jp-hub-css">
 .jp-budget-cta{background:linear-gradient(135deg,#0f0f23,#1d2b5a);box-shadow:0 6px 18px rgba(15,15,35,.2)}.jp-plan-2{margin-top:10px}.jp-plan-cta b em{font-style:normal;opacity:.8;font-weight:700}
 .jp-plan-cta>span{font-size:1.5rem;grid-row:span 2}.jp-plan-cta b{font-size:1.02rem}.jp-plan-cta small{grid-column:2;font-size:.82rem;opacity:.92}.jp-plan-cta i{font-style:normal;font-size:1.3rem;grid-row:1/3;grid-column:3}
 .jp-esim-line{margin:14px 0 2.4rem;text-align:center;font-size:.9rem;color:#5a6378}.jp-esim-line a{color:#0a8f78;font-weight:700}
-.jp-more{margin:16px 0 0}.jp-more-h{margin:0 0 8px;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0a8f78}
-.jp-more-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.jp-more-t{min-width:0;display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #E1F2EE;border-radius:14px;padding:11px 12px;text-decoration:none;color:#0f0f23;box-shadow:0 3px 10px rgba(15,15,35,.04);transition:transform .15s,border-color .15s}
-.jp-more-t:hover{transform:translateY(-2px);border-color:#00C9A7}
-.jp-more-i{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#E6FAF5;color:#0a8f78;margin-bottom:4px}.jp-more-i svg{display:block}.jp-more-t small{font-size:.78rem;color:#8a93a6;line-height:1.35}.jp-more-t b{font-size:.86rem;line-height:1.35;color:#1f2a3d;font-weight:600}.jp-more-t b i{font-style:normal;color:#0a8f78}
-@media (max-width:900px){.jp-more-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}.jp-more-t{flex:0 0 210px;scroll-snap-align:start}}
+.jp-more{margin:22px 0 0;background:#fff;border:1px solid #E1F2EE;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(15,15,35,.05)}
+.jp-more-h{margin:2px 0 12px;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0a8f78}
+.jp-mc-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.jp-mc{min-width:0;display:flex;flex-direction:column;background:#fbfdfc;border:1px solid #E1F2EE;border-radius:16px;overflow:hidden}
+.jp-mc-pic{position:relative;display:block;height:118px;flex:none;background:linear-gradient(180deg,#0f0f23 0%,#1a1a3e 60%,#33285a 100%);overflow:hidden}
+.jp-mc-pic .ps-scene{position:absolute;inset:0}.jp-mc-pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jp-mc-jp{position:absolute;left:12px;bottom:8px;color:#fff;font-size:1.5rem;font-weight:700;line-height:1;letter-spacing:.04em;text-shadow:0 2px 10px rgba(15,15,35,.85)}
+.jp-mc-b{padding:12px 14px 14px;min-width:0}.jp-mc-b h3{margin:0 0 6px;font-size:1.06rem;line-height:1.25;color:#0f0f23}
+.jp-mc-b ul{list-style:none;margin:0;padding:0}.jp-mc-b li{border-top:1px solid #EAF3F0}.jp-mc-b li:first-child{border-top:0}
+.jp-mc-b li a{display:block;padding:7px 0;font-size:.88rem;line-height:1.35;color:#1f2a3d;font-weight:600;text-decoration:none}
+.jp-mc-b li a i{font-style:normal;color:#0a8f78}.jp-mc-b li a:hover{color:#0a8f78}.jp-mc-b li a small{display:block;font-weight:400;color:#6b7488;font-size:.8rem}
+.jp-mc-n{margin:6px 0 0;font-size:.76rem;color:#6b7488;line-height:1.4}
+@media (max-width:1099px){.jp-mc-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.jp-more{padding:12px;border-radius:16px}.jp-mc-g{grid-template-columns:1fr;gap:10px}.jp-mc{flex-direction:row}.jp-mc-pic{width:96px;height:auto;min-height:100%}.jp-mc-jp{font-size:1.15rem;left:8px}.jp-mc-b{padding:10px 12px 10px;flex:1}}
 .jp-words-more{display:block;margin:12px 0 0;text-align:center;font-size:.86rem;font-weight:800;color:#0a8f78;background:#E6FAF5;border-radius:12px;padding:10px;text-decoration:none}
 .jp-words-note{margin:8px 0 0;font-size:.7rem;color:#8a93a6;text-align:center}
 .jp-words-mail{position:sticky;bottom:-16px;z-index:2;margin:12px 0 0;background:linear-gradient(135deg,#E6FAF5,#E8F4FC);border:1.5px solid #BFEDE3;border-radius:14px;padding:12px;font-size:.88rem;color:#0f0f23;box-shadow:0 -10px 18px rgba(255,255,255,.95)}
@@ -298,9 +306,7 @@ def links(title, lead, items):
 # (owner, 7 Dec 2026)
 SEASONS = [("/blog/japan-travel-packing-guide#best-time", "Best time to visit Japan"),
            ("/blog/japan-travel-packing-guide#packing-by-season", "What to pack by season"),
-           ("/blog/japan-travel-packing-guide#jr-pass", "Is a JR Pass worth it?"),
-           ("/blog/ueno-station-guide#park", "Cherry blossoms at Ueno Park")]
-SEASONS_HTML = '<p class="jp-seas"><b>By season:</b> ' + " · ".join('<a href="%s">%s</a>' % i for i in SEASONS) + '</p>'
+]
 
 # ---- "Going somewhere else?" row: every other country on /blog, plus the regions without a country bar
 _ctys = re.findall(r'<button type="button" class="cty-btn" data-country="([a-z-]+)" data-reg="([A-Za-z ]+)">([^<]+)</button>', blog)
@@ -887,6 +893,7 @@ MORE = [   # icon, question, link text, url, data-board
     ("♨️", "First time in an onsen?", "How to bathe, tattoos, and the onsen towns we cover", "/blog/japan-onsen-guide?src=hub_plan", "onsen"),
     ("🌸", "Coming for the cherry blossoms?", "When they bloom in 14 cities, and where to go in 2027", "/blog/japan-cherry-blossoms-2027?src=hub_plan", "sakura"),
 ]
+MORE_U = {b: u for _i, _q, _t, u, b in MORE}
 
 
 _P = '<path d="M12 12C9.6 9.4 9.6 6.2 12 3.6 14.4 6.2 14.4 9.4 12 12Z"/>'
@@ -901,10 +908,44 @@ MORE_ICONS = {   # line icons (owner, 7 Dec 2026: the emoji looked dated), drawn
 }
 
 
+import hero_scene as _hs
+
+
+def mc_scene(kind):
+    """A hero_scene drawing cut to fill a card's picture box (slice, not meet; the shared CSS left out)."""
+    out = _hs.scene(kind)
+    if not out.startswith(_hs.CSS):
+        die("hero_scene.scene(%s) no longer starts with its CSS" % kind)
+    out = out[len(_hs.CSS):]
+    if out.count('preserveAspectRatio="xMidYMax meet"') != 1:
+        die("hero_scene %s: foreground svg not found once" % kind)
+    return out.replace('preserveAspectRatio="xMidYMax meet"', 'preserveAspectRatio="xMidYMax slice"')
+
+
+def mc_card(cid, jp, title, pic, links, note=""):
+    """One of the four picture cards in "More to plan" (B372); w223 builds the stay and eat cards with the same markup."""
+    return ('<div class="jp-mc" id="%s"><div class="jp-mc-pic" aria-hidden="true">%s<span class="jp-mc-jp" lang="ja">%s</span></div>'
+            '<div class="jp-mc-b"><h3>%s</h3><ul>%s</ul>%s</div></div>' % (cid, pic, jp, title, links, note))
+
+
+def mc_link(href, text, board=""):
+    return '<li><a href="%s"%s>%s&nbsp;<i>&rarr;</i></a></li>' % (href, ' data-board="%s"' % board if board else "", text)
+
+
 def more_html():
-    return ('<div class="jp-more"><p class="jp-more-h">More to plan</p><div class="jp-more-row">' + "".join(
-        '<a class="jp-more-t" href="%s" data-board="%s"><span class="jp-more-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">%s</svg></span><small>%s</small><b>%s&nbsp;<i>&rarr;</i></b></a>'
-        % (u, b, MORE_ICONS[b], q, t) for i, q, t, u, b in MORE) + '</div></div>')
+    # B372 (18 Dec 2026, owner: "put all these together in a box, and all 4 images"): the five "More to plan" tiles, the
+    # "By season" line and w223's stay and eat cards as one box of four picture cards: more about Japan, where to stay,
+    # where to eat, when to visit and what to pack. Same links, src and data-board as before; w223 fills its slot.
+    know = mc_card("know", "文化", "More about Japan", mc_scene("genkan"),
+                   mc_link(MORE_U["etiquette"], "Japanese etiquette, and the rules that carry fines", "etiquette")
+                   + mc_link(MORE_U["onsen"], "How to bathe in an onsen, and tattoos", "onsen")
+                   + mc_link(MORE_U["living"], "Cost of living in Japan, from official figures", "living"))
+    when = mc_card("when", "季節", "When to visit and what to pack", mc_scene("sakura-river"),
+                   "".join(mc_link(u, t) for u, t in SEASONS)
+                   + mc_link(MORE_U["sakura"], "Cherry blossoms 2027: when they bloom in 14 cities", "sakura")
+                   + mc_link(MORE_U["itin14"], "10 or 14 days, and is a JR Pass worth it?", "itin14"))
+    return ('<div class="jp-more"><p class="jp-more-h">More to plan</p><div class="jp-mc-g">' + know
+            + '<!--ps-stays2-slot-->' + when + '</div></div>\n<!--jp-more:end-->')
 
 
 def plan_html():
@@ -918,7 +959,7 @@ def plan_html():
             '<p>Visas, seasons, budget, packing and a 7-day route.</p></div>' + BUDGET_CTA + '<div class="jp-plans">' + "".join(out) + '</div>'
             # "More to plan" (owner, 7 Dec 2026): the five quiet lines that grew under the Plan cards (w141, w108, w115, w147,
             # w156) as one strip of small tiles, same links, src and data-board; a new one is a new MORE entry
-            + more_html() + "\n" + SEASONS_HTML + "\n"
+            + more_html() + "\n"
             '</section>')
 
 KANJI = {"tokyo": "東京", "shinjuku": "新宿", "ueno": "上野", "kyoto": "京都", "osaka": "新大阪・大阪", "sapporo": "札幌", "hiroshima": "広島", "hakata": "博多", "kanazawa": "金沢", "takayama": "高山", "nagoya": "名古屋", "shibuya": "渋谷"}
@@ -1341,7 +1382,7 @@ LOWER_CSS += """
 .jp-pl-a{margin-top:auto;display:flex;gap:6px;align-items:center;justify-content:flex-end}.jp-pl-a .jp-pl-chk{margin-right:auto}
 .jp-pl-save{font-size:.8rem;font-weight:800;color:#0f0f23;background:#00C9A7;border-radius:999px;padding:7px 11px;text-decoration:none;white-space:nowrap}
 .jp-pl-more{text-align:center;font-size:.9rem;color:#5a6378;margin:14px 0 0}.jp-pl-more a{color:#0a8f78;font-weight:700}
-.jp-seas{text-align:center;font-size:.88rem;color:#5a6378;margin:14px auto 0;line-height:1.9}.jp-seas b{color:#0f0f23}.jp-seas a{color:#0a8f78;font-weight:700;white-space:nowrap}
+
 /* Pocket Guides band (7 Dec 2026) */
 .jp-pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:center;background:#E7FAF5;border:1px solid #bfeee2;border-radius:18px;padding:16px 18px;margin:0 0 2.4rem}
 .jp-pk h2{font-family:var(--font-display);font-size:1.6rem;margin:0;line-height:1.15;color:#0f0f23}.jp-pk p{margin:.3rem 0 .5rem;font-size:.9rem;color:#3d4659;line-height:1.45}
