@@ -1,0 +1,180 @@
+{
+ "checked": "18 December 2026",
+ "reviewed": "18 December 2026",
+ "next_review": "18 March 2027",
+ "areas": [
+  {
+   "key": "shinjuku",
+   "name": "Shinjuku",
+   "jp": "新宿",
+   "live": true,
+   "intro": [
+    "Shinjuku has places to eat at every hour, from a 24-hour ramen counter in Golden Gai to a sushi counter in a west-side tower hotel. The East Exit side runs into Shinjuku-sanchome and Kabukicho; the West Exit side has Omoide Yokocho, the old alley of grills, and the tower hotels; the south side has the Busta bus terminal.",
+    "Many small places take no bookings: go early or expect a queue at lunch and from about 18:00. Department-store and building restaurants keep the building's hours."
+   ],
+   "facts": [
+    "Shinjuku Station is huge: check which exit a place names, and use Shinjuku-sanchome Station for the east side.",
+    "Small counters and alley bars often take cash only: carry some yen.",
+    "Old coffee houses and some bars still allow smoking; the card says when a place does."
+   ],
+   "facts_source": "From the restaurants' own websites, read on 18 December 2026.",
+   "places": [
+    {
+     "id": "nagi",
+     "name": "Sugoi Niboshi Ramen Nagi, Golden Gai",
+     "jp": "すごい煮干ラーメン凪 新宿ゴールデン街店本館",
+     "type": "ramen",
+     "band": "cheap",
+     "address": "2F, 1-1-10 Kabukicho, Shinjuku-ku (inside Golden Gai)",
+     "walk": "3 minutes on foot from Shinjuku-sanchome Station, 8 minutes from JR Shinjuku's East Exit; up a stair inside Golden Gai.",
+     "booking": "Not stated; walk in.",
+     "payment": "Not stated on its site.",
+     "facts": [
+      "Open 24 hours.",
+      "The first Ramen Nagi, where the chain began: an L-shaped counter of 10 seats.",
+      "An extra-rich soup blended from more than 20 kinds of dried sardines (niboshi), with tsukemen too."
+     ],
+     "badges": [
+      "Open 24 hours",
+      "In Golden Gai"
+     ],
+     "suits": "Late arrivals and night owls who like a strong fish broth and a small counter.",
+     "url": "https://n-nagi.com/"
+    },
+    {
+     "id": "udonshin",
+     "name": "Udon Shin",
+     "jp": "うどん慎",
+     "type": "soba",
+     "band": "cheap",
+     "address": "1F Soma Building, 2-20-16 Yoyogi, Shibuya-ku",
+     "walk": "2 minutes on foot from Exit 6 of Shinjuku Station (Toei Shinjuku, Keio New Line and Oedo lines), 6 minutes from the JR New South Exit.",
+     "booking": "Book on its own booking page.",
+     "menu_en": "Its online menu gives each dish in English.",
+     "payment": "Not stated on its site.",
+     "closed": "Open every day except over New Year.",
+     "diet": "The broth is a Kansai-style dashi of shaved dried fish and kelp, so not vegetarian.",
+     "facts": [
+      "Nothing is cut or boiled ahead: every bowl is kneaded, cut and boiled to order.",
+      "There may be a 10 to 15 minute wait after ordering.",
+      "Last order 22:00."
+     ],
+     "badges": [
+      "Cut to order",
+      "Near the South Exit"
+     ],
+     "suits": "A light, fresh meal on the south side, near the Busta bus terminal, when you are not in a hurry.",
+     "url": "https://udonshin.com/"
+    },
+    {
+     "id": "ushigoro",
+     "name": "Yakiniku Ushigoro, Shinjuku 3-chome",
+     "jp": "焼肉うしごろ 新宿三丁目店",
+     "type": "yakiniku",
+     "band": "special",
+     "address": "12F HULIC & New SHINJUKU, 3-17-10 Shinjuku, Shinjuku-ku",
+     "walk": "4 minutes on foot from JR Shinjuku's East Exit, 1 minute from Exit B7 of Shinjuku-sanchome Station.",
+     "booking": "Book online or by phone.",
+     "menu_en": "Its menus give English names beside the Japanese.",
+     "payment": "Visa, Mastercard, JCB, American Express and Diners.",
+     "closed": "Open every day.",
+     "facts": [
+      "Wagyu yakiniku on the 12th floor, with two private rooms for up to eight.",
+      "Dinner from 17:00; lunch on weekends and public holidays from 11:30."
+     ],
+     "badges": [
+      "Wagyu yakiniku",
+      "Cards accepted"
+     ],
+     "suits": "A celebration dinner or a weekend wagyu lunch.",
+     "url": "https://ushigoro.com/shop/shinjuku-3chome/"
+    },
+    {
+     "id": "kyubey",
+     "name": "Ginza Kyubey, Keio Plaza Hotel",
+     "jp": "銀座 久兵衛 京王プラザホテル店",
+     "type": "sushi",
+     "band": "special",
+     "address": "7F Main Tower, Keio Plaza Hotel, 2-2-1 Nishi-Shinjuku, Shinjuku-ku",
+     "walk": "5 minutes on foot from JR Shinjuku's West Exit; right by Exit B1 of Tochomae Station.",
+     "booking": "By phone or online.",
+     "payment": "Not stated on its site.",
+     "closed": "Open every day.",
+     "facts": [
+      "A branch of the Ginza sushi house: a 12-seat sunken counter, a 7-seat counter and four tables.",
+      "Lunch 11:30 to 14:30, dinner 17:00 to 22:00."
+     ],
+     "badges": [
+      "Counter sushi",
+      "Ginza name"
+     ],
+     "suits": "A once-in-a-trip sushi counter near the west-side hotels.",
+     "url": "https://www.kyubey.jp/shoplist/keiou/"
+    },
+    {
+     "id": "manna",
+     "name": "Shinjuku Nakamuraya Manna",
+     "jp": "新宿中村屋 Manna",
+     "type": "curry",
+     "band": "mid",
+     "address": "B2F Shinjuku Nakamuraya Building, 3-26-13 Shinjuku, Shinjuku-ku",
+     "walk": "2 minutes on foot from JR Shinjuku's East Exit; linked to Exit A6 of the Marunouchi Line's Shinjuku Station.",
+     "booking": "No bookings; queue at the door.",
+     "payment": "Not stated on its site.",
+     "closed": "1 January.",
+     "facts": [
+      "Its Indian-style curry has been sold since 1927.",
+      "118 seats, no smoking."
+     ],
+     "badges": [
+      "Since 1927",
+      "Linked to the subway"
+     ],
+     "suits": "A reliable sit-down meal right by the East Exit, for families and solo travellers.",
+     "url": "https://www.nakamuraya.co.jp/manna/"
+    },
+    {
+     "id": "tajimaya",
+     "name": "Tajimaya Coffee Shop, Main Store",
+     "jp": "但馬屋珈琲店 本店",
+     "type": "cafe",
+     "band": "cheap",
+     "address": "1-2-6 Nishi-Shinjuku, Shinjuku-ku",
+     "walk": "3 minutes on foot from Shinjuku Station's West Exit.",
+     "booking": "No bookings.",
+     "payment": "Not stated on its site.",
+     "closed": "New Year's Day.",
+     "facts": [
+      "Smoking is allowed at every seat.",
+      "Beans roasted in house and made by flannel drip; 10:00 to 23:00."
+     ],
+     "badges": [
+      "Smoking allowed",
+      "Flannel-drip coffee"
+     ],
+     "suits": "Coffee lovers who like an old-style coffee house and do not mind smoke.",
+     "url": "https://tajimaya-coffeeten.com/"
+    }
+   ]
+  },
+  {
+   "key": "shibuya",
+   "name": "Shibuya",
+   "live": false,
+   "places": []
+  },
+  {
+   "key": "tokyostation",
+   "name": "Tokyo Station and Ginza",
+   "short": "Tokyo Station",
+   "live": false,
+   "places": []
+  },
+  {
+   "key": "asakusa",
+   "name": "Asakusa",
+   "live": false,
+   "places": []
+  }
+ ]
+}
