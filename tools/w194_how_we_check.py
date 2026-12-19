@@ -101,7 +101,7 @@ BODY = """<section class="page-hero">
 
 <h2>What we leave out</h2>
 <ul>
-<li>Prices in the text of our articles: they go out of date quickly. The exceptions are official fares, always with their operator and checked date, and our trip cost calculator, which names where each price comes from.</li>
+<li>Prices in the text of our articles: they go out of date quickly. The exceptions are official fares, always with their operator and checked date, our trip cost calculator, which names where each price comes from, and the "from" fares on our flights page, which come from our flight partner's recent search data and are labelled as such.</li>
 <li>Advice we can't back with a source. Visa and entry rules are given with "check the current rules" and the official page to check. PackSmart is not a visa agent.</li>
 </ul>
 
