@@ -97,6 +97,15 @@ PAGE_HTML = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fuku’s Japanese Phrasebook | PackSmart</title>
 <meta name="description" content="Japanese for your trip: starter words and Fuku's lessons for stations, food, the konbini and getting help. Tap to hear each phrase. No app, works offline.">
+<meta property="og:title" content="Fuku’s Japanese Phrasebook | PackSmart">
+<meta property="og:description" content="Japanese for your trip: starter words and Fuku's lessons for stations, food, the konbini and getting help. Tap to hear each phrase. No app, works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.packsmartapp.com/japan-phrasebook">
+<meta property="og:image" content="https://www.packsmartapp.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fuku’s Japanese Phrasebook | PackSmart">
+<meta name="twitter:description" content="Japanese for your trip: starter words and Fuku's lessons for stations, food, the konbini and getting help. Tap to hear each phrase. No app, works offline.">
+<meta name="twitter:image" content="https://www.packsmartapp.com/og-default.png">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://www.packsmartapp.com/japan-phrasebook">
 <meta name="theme-color" content="#0f0f23">

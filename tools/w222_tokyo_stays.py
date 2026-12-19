@@ -393,7 +393,7 @@ for a in live:
     body.append('</section>')
 
 body.append('<p class="ts-note">Each button goes to the hotel&rsquo;s own website, so you book with the hotel itself. '
-            'We earn nothing from these links, and no hotel paid to be on this page. Hotels change their rules: check check-in '
+            'We earn nothing from these links, and no hotel paid to be on this page. Hotels change their rules: check the check-in '
             'times and luggage help with the hotel before you go.</p>')
 # "How we pick" (17 Dec 2026, B352, owner: "an incredibly important section"): what we actually do, nothing more.
 # Guest ratings are read from one major booking site (docs/research/tokyo-stays/<area>-stays-sources.md, "Guest

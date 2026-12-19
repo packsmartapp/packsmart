@@ -90,7 +90,7 @@ BODY = """<section class="page-hero">
 <h2>Every fact shows when we checked it</h2>
 <p>Times, fares, opening hours and rules change, so a fact on our Japan pages comes with its source and the date we read it:</p>
 <p class="hwc-eg"><b>For example:</b> the bus fare, then "(the operator's name, checked 1 December 2026)".</p>
-<p>We name the source in plain text so you can look up its current page yourself. The only links that take you off PackSmart are partner links, and they are labelled "(partner link)".</p>
+<p>We name the source in plain text so you can look up its current page yourself. Most links that take you off PackSmart are partner links, labelled "(partner link)". The others are our own social media and Ko-fi pages and, on our where-to-stay pages, each hotel's own website, which earns us nothing.</p>
 
 <h2>How often we re-check</h2>
 <ul>

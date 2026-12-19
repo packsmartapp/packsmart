@@ -243,7 +243,7 @@ BODY = """<!-- kr-body -->
 <label class="kb-sel"><span>From Incheon Airport</span><select id="kbArr">""" + arrive + """</select></label>
 <label class="kb-sel"><span>Climate Card, Seoul subways and buses</span><select id="kbCc">""" + climate + """</select></label>
 <label class="kb-sel"><span>KORAIL PASS, for the KTX between cities</span><select id="kbKp">""" + korail + """</select></label>
-<label class="kb-hb"><input type="checkbox" id="kbKeta"><span><b>Add the K-ETA</b><em>10,000 won for each adult 19 to 64, if your passport needs one. Many passports are exempt until 31 December 2027: <a href="/south-korea?src=budget_kr#visa" style="color:#1f7a6a;">check yours</a>.</em></span></label>
+<label class="kb-hb"><input type="checkbox" id="kbKeta"><span><b>Add the K-ETA</b><em>10,000 won for each adult 19 to 64, if your passport needs one. Many passports are exempt until 31 December 2027: <a href="/south-korea?src=budget_kr#visa-check" style="color:#1f7a6a;">check yours</a>.</em></span></label>
 <p class="kb-note">The Climate Card counts everyone 7 and over plus the 3,000 won card each; it covers Seoul&rsquo;s subways and city buses, not airport buses, and you can ride to Incheon Airport on it but not board there. The KORAIL PASS is for foreign visitors; a 6-year-old pays the child price.</p>
 </section>
 </div>

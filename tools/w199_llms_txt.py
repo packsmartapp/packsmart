@@ -31,9 +31,9 @@ TOOLS = [
     ("/blog/japan-cherry-blossoms-2027", "Cherry blossom tracker, 2027",
      "Bloom dates for 12 cities from the Japan Meteorological Agency's own pages, with the 14-city table of averages "
      "and the 2026 dates."),
-    ("/pocket-guides", "Pocket Guides for Japan's stations and airports and Bangkok's airports",
-     "19 one-page guides (Narita, Haneda, Kansai, Tokyo, Shinjuku, Kyoto, Osaka and more, plus Bangkok's Suvarnabhumi "
-     "and Don Mueang airports): exits, platforms, lockers, cash and help. No app; they work offline once added to the Home Screen."),
+    ("/pocket-guides", "Pocket Guides for Japan's stations and airports and Thailand's airports",
+     "21 one-page guides (Narita, Haneda, Kansai, Tokyo, Shinjuku, Kyoto, Osaka and more, plus Thailand's Suvarnabhumi, "
+     "Don Mueang, Phuket and Chiang Mai airports): exits, platforms, lockers, cash and help. No app; they work offline once added to the Home Screen."),
     ("/blog/international-travel-checklist", "Trip checklist with dates",
      "Enter your travel dates and get the tasks in order, for Japan, the United Kingdom, the USA or somewhere else."),
     ("/blog/winter-travel-packing-list", "Winter packing list builder",

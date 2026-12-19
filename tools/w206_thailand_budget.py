@@ -344,7 +344,7 @@ BODY = """<!-- th-body -->
 <label class="tb-sel"><span>From the airport</span><select id="tbArr">""" + arrive + """</select></label>
 """ + stepper("tbBts", "BTS Skytrain day passes", ex["bts"], 0, 14, "150 baht a person a day") + stepper(
     "tbBoat", "Chao Phraya river boat rides", ex["boat"], 0, 20, "Orange Line, 18 baht a ride") + ferries + """
-<p class="tb-note">Boat prices are per person, as printed in the operators&rsquo; 2026 timetables and fare tables; children may pay less. From 1 January 2027 Bangkok&rsquo;s train fares are planned to change to 17 to 45 baht a trip.</p>
+<p class="tb-note">Boat prices are per person, as printed in the operators&rsquo; 2026 timetables and fare tables; children may pay less. From 1 January 2027 Bangkok&rsquo;s train fares are planned to change to 17 to 45 baht a trip for riders who register a contactless card in the Thai Pao Tang app. The official pages don&rsquo;t say whether visitors can, so this calculator uses the normal fares.</p>
 </section>
 </div>
 

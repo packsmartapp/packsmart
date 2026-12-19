@@ -33,10 +33,16 @@
       "how": "Check nothing on the site still relies on it (CLAUDE.md, Facts that expire)."
     },
     {
+      "due": "2026-12-25",
+      "what": "Hakone: the Owakudani-Sounzan ropeway closure of 7 to 24 December 2026 has ended",
+      "where": "/blog/hakone-day-trip (w140), docs/research/hakone-sources.md, Packy",
+      "how": "Read the Hakone Ropeway notice again; take the December closure out of the warning box and the note, keep the later winter closures that are still ahead (B396)."
+    },
+    {
       "due": "2027-01-01",
       "what": "Malaysia: visa-free entry for Indian passport holders ends",
-      "where": "Malaysia guides, docs/research/southeast-asia-entry-notes.md",
-      "how": "Check the pages read correctly after the change (B9)."
+      "where": "Malaysia guides, /blog/visa-free-countries-indian-passport, /web-stories/malaysia-travel-guide, docs/research/southeast-asia-entry-notes.md",
+      "how": "Move Malaysia out of the visa-free list on the Indian passport page and check the web story; check the pages read correctly after the change (B9, B396)."
     },
     {
       "due": "2027-01-04",

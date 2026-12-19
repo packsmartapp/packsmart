@@ -658,7 +658,7 @@ OFFLINE = """<h2 id="offline">No signal or no phone</h2>
 <li><strong>Stay logged in.</strong> The site&rsquo;s FAQ: &ldquo;If you stay logged in, QR code for Entry/return can be used offline.&rdquo; Log in once while you are online, and do not log out on the plane: logging in again needs a connection.</li>
 <li><strong>Add it to your Home Screen.</strong> The manual shows how: in Safari, Add to Home Screen; in Chrome on Android, add Visit Japan Web to the Home Screen. Offline you can still see your trips, edit the immigration and customs details and show the code; you cannot create an account or add a trip.</li>
 <li><strong>Use the airport&rsquo;s free Wi-Fi,</strong> as the FAQ suggests, if the code will not open.</li>
-<li><strong>No phone, or it fails?</strong> The paper forms still work. Customs forms are on the plane, the ship or at Customs, and the form can also be printed on A4 in advance. The Immigration Services Agency suggests the paper arrival card if you are not used to a smartphone; fill it in in English or Japanese.</li>
+<li><strong>No phone, or it fails?</strong> The paper forms still work. Customs forms are on the plane, the ship or at Customs, and the form can also be printed on A4 in advance. The Immigration Services Agency suggests the paper arrival card if you are not used to a smartphone; write it in English or Japanese.</li>
 </ul>
 """ + sources(["faq", "manual", "customs", "isa"])
 

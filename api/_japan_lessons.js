@@ -21,7 +21,7 @@ export const LESSONS = {
     ["Fukuro wa irimasen.", "袋はいりません。", "I don't need a bag."],
     ["Kaado wa tsukaemasu ka?", "カードは使えますか？", "Can I pay by card?"],
     ["Reshiito o kudasai.", "レシートをください。", "A receipt, please."],
-    ["Menzei de kaemasu ka?", "免税で買えますか？", "Can I buy this tax-free?"]]},
+    ["Menzei de kaemasu ka?", "免税で買えますか？", "Can I buy this tax-free? (Since 1 November 2026 you pay the tax in the shop and get it back at the airport.)"]]},
   "4": {"title": "When you don't understand", "phrases": [
     ["Wakarimasen.", "わかりません。", "I don't understand."],
     ["Yukkuri onegai shimasu.", "ゆっくりお願いします。", "Slowly, please."],
