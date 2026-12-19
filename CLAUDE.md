@@ -33,9 +33,10 @@ Call them "Pocket Guides", never "app". Never sell them as "free" (readers suspe
 - **Install wording matters:** on iPhone the home-screen icon keeps its own copy. Tell people to add to Home Screen first, open from the icon while online, and wait for "Ready offline ✓".
 - Header shows "Saved on this phone: date" (localStorage `pgSavedOn`, per home-screen copy) next to "checked <date>". The two dates mean different things.
 - Facts come from official sources (airport and operator sites), written as "checked 21 November 2026" with the source named in plain text, no outbound link (owner, 30 Nov 2026, D59: outbound links only for affiliate partners). Narita and Haneda have an "I'm connecting" sheet that follows the airports' own transit pages.
+- On a computer (19 Dec 2026, B398) `tools/w237_pocket_desktop_qr.py` puts a "Take it to your phone" QR card beside the guide (wide screens with a mouse only, never from the Home Screen; `?src=qr_desk`, GA4 `pg_qr_view`, `pg_qr_hide`); re-run it after any Pocket Guide generator, w93 or w143.
 - Floating bottom-right "Send to a buddy" WhatsApp pill (`id="waShare"`; "Share this" until 4 Dec 2026). Its message says "no app", never "free".
 - **GA4 events** via `pgTrack(name, params)`: `pg_open`, `pg_share` (`via`), `pg_connect` (`from`), `pg_xguide_tap`, `pg_partner`, `pg_install_view`. `via` and `from` are not registered as custom dimensions.
-- **`?src=` codes** (sanitised to `[a-z0-9_-]`, 40 chars): `bar box share wa hub hub_japan packy packy_email budget_email qr card pk_<guide>`. Future channels: `yt-<creator>`, `agent-<name>`, `wa-<name>`.
+- **`?src=` codes** (sanitised to `[a-z0-9_-]`, 40 chars): `bar box share wa hub hub_japan packy packy_email budget_email qr qr_desk card pk_<guide>`. Future channels: `yt-<creator>`, `agent-<name>`, `wa-<name>`.
 - Test on a phone-width viewport (390px and 360px). Ari tests on iPads (no iPhone), so say what was and was not tested on a real device.
 
 ## Generator scripts (`tools/wNN_*.py`)
