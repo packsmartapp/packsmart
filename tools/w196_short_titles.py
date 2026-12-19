@@ -9,11 +9,13 @@ og:title, twitter:title, the H1 and the JSON-LD headline keep the full wording (
 The script only replaces what is between <title> and </title>, so w177's beacon just before <title> stays.
 
 Rules for a short title: the page's main search words first (place, "day trip", "station guide"), the year where the
-page is dated, our own facts only (nothing the page does not cover), at most 70 characters with " | PackSmart".
+page is dated, our own facts only (nothing the page does not cover), at most 65 characters, with " | PackSmart" where it fits (B404, 19 Dec 2026: the cap went from 70
+to 65 after the outside site review; a title that would go over keeps its words and drops the suffix, since Google
+shows the site name above each result).
 
 When to run: last in the chain, with w195 (after any page generator, since the generators write the long title).
-A new page with a title over 70 characters gets an entry here. Idempotent. Fails if a page is missing, has no single
-<title> in its head (SVG drawings in the body have their own), or a short title is over 70 characters; `--check` also lists any indexable page still over 70.
+A new page with a title over 65 characters gets an entry here. Idempotent. Fails if a page is missing, has no single
+<title> in its head (SVG drawings in the body have their own), or a short title is over 65 characters; `--check` also lists any indexable page still over 65.
 """
 import glob
 import html
@@ -23,9 +25,29 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 SUFFIX = " | PackSmart"
-MAX = 70
+MAX = 65
 
 TITLES = {
+    # (B404, 19 Dec 2026) the outside site review: titles over 65 characters are cut in search results
+    "blog.html": "Destination Guides, Itineraries and Packing Lists",
+    "blog/beach-vacation-packing-list.html": "Beach Packing List: 40 Essentials and 12 Things People Forget",
+    "blog/carry-on-packing-list.html": "Carry-On Only Packing List: How to Travel Light in 2026",
+    "blog/france-travel-packing-guide.html": "France Travel & Packing Guide 2026: Complete Checklist",
+    "blog/japan-tax-refund-guide.html": "Japan Tax Refund at the Airport: 2026 Step by Step",
+    "blog/mexico-7-day-itinerary-mid-range.html": "Mexico 7-Day Itinerary: Mexico City, Oaxaca and Tulum",
+    "blog/mexico-travel-packing-guide.html": "Mexico Travel & Packing Guide 2026: Complete Checklist",
+    "blog/solo-travel-tips-beginners.html": "Solo Travel Tips for Beginners: The Complete Guide (2026)",
+    "blog/train-travel-tips-beginners.html": "Train Travel Tips: The Complete Guide for Beginners (2026)",
+    "blog/travel-insurance-guide.html": "Travel Insurance Guide 2026: What You Need & How to Choose",
+    "blog/travel-toiletries-checklist.html": "Travel Toiletries Checklist 2026: TSA-Approved Essentials",
+    "blog/usa-travel-packing-guide.html": "USA Travel Guide 2026: ESTA, Visa, Customs & Packing List",
+    "blog/winter-travel-packing-list.html": "How to Pack for a Winter Trip: Winter Packing List 2027",
+    "japan-budget.html": "Japan Trip Cost Calculator: Trains, Disney, Taxis and More",
+    "pocket-guides.html": "Pocket Guides: Japan and Thailand Stations and Airports",
+    "thailand.html": "Thailand Travel Hub: Visa, Bangkok Airports and Transport",
+    "where-to-eat-in-hakuba.html": "Where to Eat in Hakuba: Restaurants by Area and Food Type",
+    "where-to-eat-in-tokyo.html": "Where to Eat in Tokyo: Restaurants by Area and Food Type",
+    "where-to-stay-in-tokyo.html": "Where to Stay in Tokyo: Hotels by Area, Budget to Luxury",
     "blog/arima-onsen.html": "Arima Onsen 2026/27: Buses, Kin no Yu, Gin no Yu & Tattoos",
     "blog/asakusa-senso-ji.html": "Asakusa and Senso-ji: Hours, Stations and Winter Events",
     "blog/australia-travel-packing-guide.html": "Australia Travel Guide 2026: ETA, Biosecurity & Packing",
@@ -141,6 +163,8 @@ def main():
     changed = 0
     for rel, short in TITLES.items():
         full = short + SUFFIX
+        if len(full) > MAX:   # (B404) Google shows the site name above each result, so the suffix goes first
+            full = short
         assert len(full) <= MAX, "%s: %d characters: %s" % (rel, len(full), full)
         path = os.path.join(ROOT, rel)
         assert os.path.exists(path), "missing page " + rel
