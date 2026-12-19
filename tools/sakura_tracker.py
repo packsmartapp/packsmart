@@ -81,7 +81,7 @@ function run(user){
   var when=nice(a)+' to '+nice(b),msg;
   if(hit.length)msg='<strong>On '+esc(when)+', the blossoms usually bloom in '+esc(list(hit))+'.</strong>';
   else if(B<d(rows[0].getAttribute('data-f')))msg='<strong>'+esc(when)+' is usually before the blossoms open, even in Fukuoka (around 22 March).</strong> Okinawa&rsquo;s blossoms come in January.';
-  else msg='<strong>'+esc(when)+' is usually after full bloom in all 12 cities, even Sapporo (around 6 May).</strong>';
+  else msg='<strong>'+esc(when)+' is usually after full bloom in all 14 cities, even Sapporo (around 6 May).</strong>';
   if(near.length)msg+=' Full bloom usually comes just before your dates in '+esc(list(near.map(function(x){return x[0]+' (around '+nice(x[1])+')';})))+'.';
   R.innerHTML=msg+' <span>Usual dates (JMA&rsquo;s averages for 1991 to 2020): every year moves, and in 2026 they came up to 13 days early. JMA records first and full bloom only, not when the petals fall.</span>';
   url(a+'_'+b);
@@ -104,7 +104,7 @@ def dm(mmdd):
 
 
 def html(hash_id):
-    """The tracker (date picker, 12 city rows, source line) and its script; the caller adds CSS and the heading."""
+    """The tracker (date picker, 14 city rows, source line) and its script; the caller adds CSS and the heading."""
     d = json.load(open(DATA, encoding="utf-8"))
     t0 = datetime.date(2027, 3, 12)
     span = (datetime.date(2027, 5, 10) - t0).days

@@ -16,7 +16,7 @@ GA4 sakura_email (step open, sent, tips). Privacy: a clause with id="sakura-emai
 readers can email themselves.
 
 It fails if a row or a line of api/_sakura_mail.js (what the email says) is no longer on the page, or if the tracker's
-12 cities and averages there differ from tools/sakura_2027.json. Idempotent: the block is rebuilt on every run.
+14 cities and averages there differ from tools/sakura_2027.json. Idempotent: the block is rebuilt on every run.
 Removed after 10 May 2027, like the tracker. w69 leaves it out of the read time.
 Run after w167 (and again after w156):  python3 tools/w176_sakura_email.py
 """
@@ -74,7 +74,7 @@ if "export const CHECKED = '5 December 2026'" not in js or ("checked 5 dec 2026"
 tracker = re.findall(r"'([A-Za-z]+)'", block("TRACKER"))
 data = json.load(open(DATA, encoding="utf-8"))["cities"]
 if [c["name"] for c in data] != tracker:
-    die("TRACKER in api/_sakura_mail.js is not the tracker's 12 cities: %s" % [c["name"] for c in data])
+    die("TRACKER in api/_sakura_mail.js is not the tracker's 14 cities: %s" % [c["name"] for c in data])
 MON = {"Mar": 3, "Apr": 4, "May": 5}
 byname = {r[0]: r for r in rows}
 for c in data:

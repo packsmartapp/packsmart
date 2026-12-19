@@ -60,6 +60,8 @@ CODEBOX = ('<div class="sw-code" data-ps-placement="swj-code"><b>🎁 Reward cod
            '<li>Enter <b>' + CODE + '</b> and tap Redeem <em>before</em> you create your account.</li></ol>'
            '<small>For people who have never had a SafetyWing account, with a new Essential plan (paid every 28 days or yearly). '
            'After the 8 weeks the add-on renews as a normal paid add-on; on annual plans, the cost of 2 months of it comes off the total.</small></div>')
+# (B403) the section box leaves out the small print: the top box already says it, and the paragraph above names new members
+CODEBOX_SECTION = re.sub(r'<small>.*?</small>', '', CODEBOX)
 
 src = open(SRC, encoding="utf-8").read()
 def grab(rx, what):
@@ -219,7 +221,7 @@ BODY = """
 <h2 id="electronics">The electronics theft add-on, and our reward code</h2>
 <p>Phones, cameras and laptops do a lot of work on a trip to Japan: maps, train apps, translation and every photo. SafetyWing offers electronics theft cover as an optional add-on to Essential. Note that it covers theft; losing something, as we did with our camera, is a different matter, so read what the add-on covers before you rely on it.</p>
 <p>With our reward code <b>""" + CODE + """</b>, new SafetyWing members get <b>8 weeks of the electronics theft add-on free</b> with a new Essential plan, paid every 28 days or yearly. There is no box for the code at checkout, so the order matters:</p>
-""" + CODEBOX + """
+""" + CODEBOX_SECTION + """
 
 <h2 id="doctor">If you need a doctor in Japan: what to do</h2>
 <figure style="margin:28px 0;text-align:center;"><img src="/images/hakuba-river.webp" alt="A rocky river in Hakuba with the Northern Alps behind, under a blue sky" width="1200" height="794" style="width:100%;height:auto;border-radius:12px;" loading="lazy"><figcaption style="font-size:0.82rem;color:#999;margin-top:8px;font-style:italic;">Hakuba, in the Japanese Alps: the chilliest stop of our road trip, and a long way from a big city hospital. Photo: our own, October 2026.</figcaption></figure>

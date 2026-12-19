@@ -29,7 +29,7 @@ TOOLS = [
      "Pick a passport and a country of residence and get the answer from Japan's Ministry of Foreign Affairs list "
      "(74 visa-exempt countries and regions), with how many days and the conditions."),
     ("/blog/japan-cherry-blossoms-2027", "Cherry blossom tracker, 2027",
-     "Bloom dates for 12 cities from the Japan Meteorological Agency's own pages, with the 14-city table of averages "
+     "Bloom dates for 14 cities from the Japan Meteorological Agency's own pages, with the table of averages "
      "and the 2026 dates."),
     ("/pocket-guides", "Pocket Guides for Japan's stations and airports and Thailand's airports",
      "21 one-page guides (Narita, Haneda, Kansai, Tokyo, Shinjuku, Kyoto, Osaka and more, plus Thailand's Suvarnabhumi, "

@@ -323,6 +323,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w240_heading_levels.py` | w240: no skipped heading levels (B401, 19 Dec 2026, from the outside site review). |
 | `w241_share_images.py` | w241: a share image for each page (B401, 19 Dec 2026, from the outside site review). |
 | `w242_one_text_font.py` | w242: one text font. Plus Jakarta Sans leaves the site; DM Sans takes its place. |
+| `w243_privacy_email_list.py` | w243: the privacy policy's "Emails from Packy" paragraph as a short list (B403, 19 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |

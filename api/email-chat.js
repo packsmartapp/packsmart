@@ -975,7 +975,7 @@ async function sendSakura(req, res, b, email, origin) {
   const open = SITE + '/blog/japan-cherry-blossoms-2027?src=sakura_email' + (you ? '&sk=' + you.a + '_' + you.b : '') + '#when';
   const head = 'Your cherry blossom dates for Japan, spring 2027';
   const youLine = !you ? '' : you.hit.length ? 'On ' + you.when + ', the blossoms usually bloom in ' + (you.hit.length < 2 ? you.hit[0] : you.hit.slice(0, -1).join(', ') + ' and ' + you.hit[you.hit.length - 1]) + '.'
-    : 'On ' + you.when + ', none of the 12 cities in our tracker is usually in bloom: see the table for the nearest dates.';
+    : 'On ' + you.when + ', none of the 14 cities in our tracker is usually in bloom: see the table for the nearest dates.';
   const th = 'padding:8px 6px;font-size:11px;color:#ffffff;background:#00C9A7;text-align:left;', td = 'padding:7px 6px;border-top:1px solid #e3e8ec;font-size:14px;color:#0f0f23;';
   const table = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#ffffff;border:1px solid #d9f0ea;border-radius:10px;border-collapse:separate;overflow:hidden;">' +
     '<tr><td style="' + th + '">City</td><td style="' + th + '">First bloom<br>(average)</td><td style="' + th + '">Full bloom<br>(average)</td><td style="' + th + '">First bloom 2026</td><td style="' + th + '">Full bloom 2026</td></tr>' +

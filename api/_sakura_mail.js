@@ -16,9 +16,9 @@ export const ROWS = [
   ['Nagano', '11 Apr', '16 Apr', '31 Mar', '6 Apr'], ['Aomori', '22 Apr', '26 Apr', '13 Apr', '16 Apr'],
   ['Hakodate', '28 Apr', '2 May', '18 Apr', '20 Apr'], ['Sapporo', '1 May', '6 May', '18 Apr', '24 Apr']];
 
-// the 12 cities of the page's tracker ("Where will they be blooming on my dates?"), the same test: a city counts when
+// the 14 cities of the page's tracker ("Where will they be blooming on my dates?"), the same test: a city counts when
 // its average first bloom is on or before the reader's last day and its average full bloom on or after the first
-export const TRACKER = ['Fukuoka', 'Tokyo', 'Nagoya', 'Hiroshima', 'Kyoto', 'Osaka', 'Kanazawa', 'Sendai', 'Nagano', 'Aomori', 'Hakodate', 'Sapporo'];
+export const TRACKER = ['Fukuoka', 'Kochi', 'Tokyo', 'Nagoya', 'Hiroshima', 'Kyoto', 'Osaka', 'Nara', 'Kanazawa', 'Sendai', 'Nagano', 'Aomori', 'Hakodate', 'Sapporo'];
 
 // [bold lead, text] lines, each on the page as "<strong>lead</strong> text"
 export const MEANS = [

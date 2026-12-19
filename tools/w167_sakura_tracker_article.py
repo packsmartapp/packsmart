@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 w167: the bloom tracker on the cherry blossom article (owner, 8 Dec 2026). The Japan hub's "Cherry blossoms 2027"
-tracker (12 cities, JMA's usual first-to-full-bloom bars, the 2026 first bloom, 2027 reports as JMA posts them, and
+tracker (14 cities, JMA's usual first-to-full-bloom bars, the 2026 first bloom, 2027 reports as JMA posts them, and
 "Where will they be blooming on my dates?") also goes on /blog/japan-cherry-blossoms-2027, where the ads land, right
 under the "When they bloom: 14 cities" heading and above the table (the table stays: it has Kochi and Nara, and the
 numbers). Markup, CSS and script come from tools/sakura_tracker.py, the same module w73 uses, and the data from
