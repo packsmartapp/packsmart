@@ -319,6 +319,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w236_move_2027_slugs.py` | w236: moves the links to the two refreshed 2027 articles (B397, 19 Dec 2026), after w234 and w235: |
 | `w237_pocket_desktop_qr.py` | w237: a "Take it to your phone" QR card beside every Pocket Guide on a computer (B398, 19 Dec 2026, from the outside |
 | `w238_essentials_compact.py` | w238: Travel Essentials as compact rows (B399, 19 Dec 2026, from the outside site review: "a long, repetitive list |
+| `w239_site_consistency.py` | w239: site-wide consistency fixes from the outside site review (B400, 19 Dec 2026). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
