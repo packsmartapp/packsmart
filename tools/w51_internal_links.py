@@ -4,7 +4,7 @@ w51: internal links to four guides Google crawled but did not index (GSC "Crawle
 new-zealand, canada, south-korea (merged "-from-india" targets, 3-5 inbound links each) and road-trip-packing-checklist (1).
 
 One short callout (same look as the existing teal callouts) on ten pages where the topic really comes up:
-  best-summer-travel-destinations-india-2026 -> New Zealand + Canada      female-solo-travel-guide -> New Zealand
+  best-summer-travel-destinations-india-2027 -> New Zealand + Canada      female-solo-travel-guide -> New Zealand
   winter-travel-packing-list                 -> Canada                    road-trip-packing-checklist -> New Zealand
   japan-travel-packing-guide, japan-7-day-itinerary-budget, china-travel-packing-guide -> South Korea
   new-zealand, usa, australia travel packing guides -> Road Trip Packing Checklist
@@ -52,7 +52,7 @@ RT_TEXT = "Planning to drive? Our %s covers what to pack for long drives." % a(R
 
 # page slug: (anchor, callout text, target slugs that must exist)
 PLAN = {
-    "best-summer-travel-destinations-india-2026": (
+    "best-summer-travel-destinations-india-2027": (
         FAQ, "Want the full planning detail? See our %s and %s for visas, costs and packing checklists." % (a(NZ), a(CA)), [NZ, CA]),
     "female-solo-travel-guide": (
         FAQ, "Thinking about New Zealand for a solo trip? Our %s covers the visa, costs and a packing checklist." % a(NZ), [NZ]),

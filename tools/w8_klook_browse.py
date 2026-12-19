@@ -22,7 +22,7 @@ MAP = {
     "bali-10-day-itinerary-mid-range.html": "deD2LEh0",               # Bali
     "canada-travel-packing-guide-from-india.html": "rqzk6cB8",        # Toronto
     "china-travel-packing-guide.html": "CfIPSEoP",                    # China
-    "diwali-2026-international-trips-from-india.html": "FFtGAFj7",    # Bangkok
+    "diwali-2027-international-trips-from-india.html": "FFtGAFj7",    # Bangkok
     "dubai-travel-packing-guide-from-india.html": "Ia5Lzvpc",         # Dubai
     "malaysia-travel-packing-guide-from-india.html": "7g3wF1iF",      # Kuala Lumpur
     "maldives-travel-packing-guide-from-india.html": "dp0C8ZU4",      # Maldives
@@ -42,7 +42,7 @@ EXPECTED = {  # generic anchors per page before the swap (from the 15 Nov scan)
     "bali-10-day-itinerary-mid-range.html": 1,
     "canada-travel-packing-guide-from-india.html": 1,
     "china-travel-packing-guide.html": 1,
-    "diwali-2026-international-trips-from-india.html": 1,
+    "diwali-2027-international-trips-from-india.html": 1,
     "dubai-travel-packing-guide-from-india.html": 1,
     "malaysia-travel-packing-guide-from-india.html": 3,
     "maldives-travel-packing-guide-from-india.html": 1,

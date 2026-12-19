@@ -4,6 +4,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/diwali-2026-international-trips-from-india",
+      "destination": "/blog/diwali-2027-international-trips-from-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/diwali-2026-international-trips-from-india.html",
+      "destination": "/blog/diwali-2027-international-trips-from-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-summer-travel-destinations-india-2026",
+      "destination": "/blog/best-summer-travel-destinations-india-2027",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-summer-travel-destinations-india-2026.html",
+      "destination": "/blog/best-summer-travel-destinations-india-2027",
+      "permanent": true
+    },
+    {
       "source": "/attractions",
       "destination": "/activities",
       "permanent": true

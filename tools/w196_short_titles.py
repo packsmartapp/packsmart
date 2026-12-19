@@ -33,7 +33,7 @@ TITLES = {
     "blog/bali-10-day-itinerary-mid-range.html": "Bali 10-Day Itinerary 2026: Ubud, Uluwatu & Nusa Penida",
     "blog/bali-travel-packing-guide.html": "Bali Travel Guide 2026: Visa, Tourist Levy & Packing List",
     "blog/beppu-hells.html": "Beppu Hells 2026: The 7 Jigoku, Tickets and Buses",
-    "blog/best-summer-travel-destinations-india-2026.html": "Best Summer Destinations from India 2026: Beat the Heat",
+    "blog/best-summer-travel-destinations-india-2027.html": "Best Summer Destinations from India 2027: Beat the Heat",
     "blog/budget-travel-destinations-2026.html": "15 Best Budget Travel Destinations in 2026",
     "blog/canada-travel-packing-guide.html": "Canada Travel Guide 2026: eTA, Customs & Packing List",
     "blog/china-travel-packing-guide.html": "China Travel Guide 2026: Visa-Free Entry & Packing List",
