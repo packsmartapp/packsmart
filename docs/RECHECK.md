@@ -41,7 +41,7 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **17 Jan 2027**, Roppongi: dated January notices are over (Mitsui Garden closed 6 Jan, Fresa Inn power cut 7 Jan, ANA InterContinental power cut 12 Jan, Candeo men's sauna 11 to 16 Jan) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md). Remove those facts and the Mitsui Garden badge; re-run w222.
 
-## Later (318)
+## Later (320)
 
 - **22 Jan 2027**, Dormy Inn EXPRESS Asakusa's power cut (21 Jan 2027) is over: remove that line (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md). Edit its facts, re-run w222.
 - **25 Jan 2027**, Shimbashi and Shiodome stays: the January 2027 power cuts and closures are over (InterContinental Tokyo Bay 11-12 Jan, Conrad Tokyo 17-22 Jan, Villa Fontaine Grand 23-24 Jan, Daiwa Roynet 24 Jan) (tools/tokyo_stays.json, docs/research/tokyo-stays/shiodome-stays-sources.md). Remove those facts from the four hotels; re-run w222 and the chain.
@@ -348,7 +348,9 @@ A date moves only after a real re-check of that note or page. A weekly reminder 
 - **19 Mar 2027**, Dated facts on /thailand-arrival-card (/thailand-arrival-card). Oldest 'checked' date 18 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **19 Mar 2027**, Dated facts on /where-to-eat-in-hakuba (/where-to-eat-in-hakuba). Oldest 'checked' date 18 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **19 Mar 2027**, Dated facts on /where-to-eat-in-tokyo (/where-to-eat-in-tokyo). Oldest 'checked' date 18 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **20 Mar 2027**, Re-read the official sources in docs/research/japan-tax-refund-sources.md (docs/research/japan-tax-refund-sources.md). Last read 19 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **20 Mar 2027**, Re-read the official sources in docs/research/korea/arrival-forms-sources.md (docs/research/korea/arrival-forms-sources.md). Last read 19 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **20 Mar 2027**, Dated facts on /blog/japan-tax-refund-guide (/blog/japan-tax-refund-guide). Oldest 'checked' date 19 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **20 Mar 2027**, Dated facts on /south-korea-k-eta-arrival-card (/south-korea-k-eta-arrival-card). Oldest 'checked' date 19 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **25 Mar 2027**, Kyoto travel guide: the Amanohashidate sightseeing boat's weekend special course is off until 31 March 2027 (a ps-until line); Tango Kairiku Kotsu says April 2027 is 'being arranged' (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Read tankai.jp's notices for the April 2027 boat timetable and any new spring notices; add them with until() in w41; update docs/research/amanohashidate-sources.md.
 - **30 Mar 2027**, Tokyu Stay Ginza's lobby and restaurant renovation (to spring 2027, breakfast back 29 Mar 2027) and Hotel Metropolitan's room renovation (to 31 Mar 2027) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md). Re-read both hotels' notices; remove or update the lines, re-run w222.

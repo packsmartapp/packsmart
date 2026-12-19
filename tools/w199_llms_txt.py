@@ -45,7 +45,7 @@ SKIP = {"/contact", "/privacy-policy", "/terms"}
 BOOKING = {"/flights", "/hotels", "/tours", "/activities", "/travel-essentials"}
 JP_PLAN = ("japan-itinerary", "japan-7-day", "japan-travel-packing-guide", "cost-of-living", "japan-etiquette",
            "japan-onsen-guide", "japan-travel-medical-insurance", "do-i-need-a-visa", "japan-cherry-blossoms",
-           "visit-japan-web")
+           "visit-japan-web", "japan-tax-refund")
 
 
 def page_file(path):

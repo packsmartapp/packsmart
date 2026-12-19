@@ -372,6 +372,17 @@ const CASES = [
   ["Is Visit Japan Web free or do I have to pay a fee?", '', /pay some fees|never request/i],
   ["I changed my hotel after filling in Visit Japan Web, what do I do?", '', /not be automatically updated|create the QR code again|Edit/i],
   ["Which airports have the integrated kiosk for immigration and customs?", '', /Integrated K(IOSK|iosk)/i],
+  // 19 Dec 2026 (w232): the tax refund page's readers' questions, cold
+  ["I forgot to do the tax refund before checking my bag, can I still get it?", '', /cannot retrieve baggage|not be eligible for a tax refund|before check-in \(baggage drop\)/i],
+  ["What is the minimum purchase for tax free in Japan?", '', /5,000 yen/i],
+  ["Where is the tax refund kiosk at the airport?", '', /international departure lobby|Tax Refund Kiosk/i],
+  ["How do I get my tax refund money back in Japan?", '', /method you\s+registered|refund service\s+provider/i],
+  ["Can I get the tax refund in cash at Haneda?", '', /cash \(Japanese yen\)|no Tax refunds service in Terminal 1/i],
+  ["I ate some of the snacks I bought tax free, what happens at customs?", '', /declare this to a customs officer|consumed/i],
+  ["How many days do I have to claim the Japan tax refund?", '', /90 days/i],
+  ["I fly Osaka to Haneda and then home, where do I do the tax refund?", '', /final airport|transferring from a domestic flight/i],
+  ["What is the wifi password for the tax refund on Visit Japan Web?", '', /jcustoms/i],
+  ["Do I need my receipts for the tax refund at the airport?", '', /not always necessary to have or present receipts/i],
   ["Can I use the customs e-gate?", '', /IC\ passport\ for\ the\ e\-Gate/i],   // PK057
   ["How much alcohol and how many cigarettes can I bring in duty free?", '', /Duty-free allowance|3 bottles/i],   // PK058
   ["Do I need to declare cash? How much is too much?", '', /more\ than\ 1\ million\ yen/i],   // PK059

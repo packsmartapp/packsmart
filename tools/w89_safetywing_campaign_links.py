@@ -27,7 +27,7 @@ PAGES = {   # page -> campaign name, as created in the dashboard
 }
 # Every other Japan article and station or airport guide shares one campaign (owner created it 1 Dec 2026), so the
 # dashboard shows what the Japan guides bring in together. A new Japan page is added here.
-JAPAN_GUIDES = ["do-i-need-a-visa-for-japan", "visit-japan-web-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide",
+JAPAN_GUIDES = ["do-i-need-a-visa-for-japan", "visit-japan-web-guide", "japan-tax-refund-guide", "japan-travel-packing-guide-from-india", "japan-7-day-itinerary-budget", "kyoto-travel-guide", "osaka-travel-guide",
                 "tokyo-station-guide", "shinjuku-station-guide", "ueno-station-guide", "kyoto-station-guide", "osaka-station-guide",
                 "narita-airport-guide", "haneda-airport-guide", "kansai-airport-guide", "new-chitose-airport-guide", "sapporo-station-guide",
                 "hiroshima-station-guide", "hiroshima-peace-park", "hiroshima-to-miyajima", "osaka-to-hiroshima", "hakata-station-guide", "kanazawa-station-guide", "takayama-station-guide", "nagoya-station-guide", "shibuya-station-guide",

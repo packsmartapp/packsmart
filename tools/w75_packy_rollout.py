@@ -103,6 +103,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     "blog/hakodate-guide.html": ("japan", "sapporo", ' data-starters="hakodate"'),   # 5 Dec 2026 (w160): the Sapporo topic
     "blog/okinawa-guide.html": ("japan", "japan", ' data-starters="okinawa"'),   # 5 Dec 2026 (w161)
     "blog/visit-japan-web-guide.html": ("japan", "japan", ' data-starters="guide"'),   # 18 Dec 2026 (w230)
+    "blog/japan-tax-refund-guide.html": ("japan", "japan", ' data-starters="guide"'),   # 19 Dec 2026 (w232)
     "blog/do-i-need-a-visa-for-japan.html": ("japan", "japan", ' data-starters="guide"'),   # 7 Dec 2026 (w164): the general Japan starters, the first is the visa question
     "blog/japan-onsen-guide.html": ("japan", "japan", ' data-starters="onsen"'),   # 5 Dec 2026 (w147)   # 5 Dec 2026 (w145): no Pocket Guide of its own, so the Japan topic
     "blog/jigokudani-snow-monkey-park.html": ("japan", "japan", ' data-starters="monkey"'),   # 5 Dec 2026 (w144): no Pocket Guide of its own, so the Japan topic (as Hakuba)   # 4 Dec 2026 (w140): its own topic (Hakone notes first); the Shinjuku Station Pocket Guide in the chat

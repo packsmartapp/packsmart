@@ -35,6 +35,7 @@ const GUIDES = [
   ['Nara day trip guide', '/blog/nara-day-trip', 'nara todaiji todai-ji daibutsu kasuga kofukuji kofuku-ji naramachi isuien gangoji wakakusa omizutori'],
   ['Kyoto Station guide', '/blog/kyoto-station-guide', 'kyoto station hachijo bus'],
   ['Osaka Station guide', '/blog/osaka-station-guide', 'osaka shin-osaka umeda'],
+  ['Japan tax refund, step by step', '/blog/japan-tax-refund-guide', 'taxfree'],   // 19 Dec 2026 (w232): guideFor() sends tax-free and tax refund questions here
   ['Visit Japan Web, step by step', '/blog/visit-japan-web-guide', 'vjw disembarkation'],   // 18 Dec 2026 (w230): guideFor() sends arrival card and Visit Japan Web questions here
   ['Narita Airport guide', '/blog/narita-airport-guide', 'narita airport'],
   ['Haneda Airport guide', '/blog/haneda-airport-guide', 'haneda airport'],
@@ -234,6 +235,9 @@ function search(q, n, topicWords, chat) {
     if (/nikko pass/.test(qLow) && /NIKKO PASS/.test(KB[i].x) && s > 0) s += 3;
     if (s > 0 && /visit ?japan ?web|\bvjw\b/.test(qLow) && /\bkids?\b|child|children|family|baby|babies|spouse|wife|husband/.test(qLow) && /accompanying family members|up to 10 family members/.test(KB[i].x)) s += 8;   // 18 Dec 2026 (w230): the family rules sit in a long piece
     if (s > 0 && /visit ?japan ?web|\bvjw\b/.test(qLow) && /refund|tax.?free|departure/.test(qLow) && /Customs_WiFi_For_TaxRefund|Tax Refund procedure/.test(KB[i].x)) s += 8;   // 18 Dec 2026 (w230): the refund steps, not the entry ones
+    if (s > 0 && /^(?:japan tax refund >|Japan tax refund at the airport)/.test(KB[i].t) && !/refund|tax.?free|tax.?exempt|consumption tax|kiosk|receipt|shopping|bought|souvenir/.test(qLow)) s *= 0.5;   // 19 Dec 2026 (w232): the refund note says "tax" everywhere, so departure tax questions keep their own note
+    if (s > 0 && /refund|tax.?free/.test(qLow) && /connect|transfer|domestic|then (?:home|fly)|via\b|\b\w+ to \w+ (?:and )?then\b/.test(qLow) && /transferring from a domestic flight|carry-on baggage rather than/.test(KB[i].x)) s += 8;   // 19 Dec 2026 (w232): the connecting-flight rule sits among the departure pieces
+    if (s > 0 && /sayonara|departure tax|exit tax|leaving tax/.test(qLow) && /International Tourist Tax/.test(KB[i].x)) s += 6;   // 19 Dec 2026: "sayonara tax" names only the nickname
     if (/\bmt\.? hakodate|mount hakodate|hakodate-?yama/.test(qLow) && /Mt Hakodate/.test(KB[i].t.split(' > ').pop()) && s > 0) s += 4;   // 5 Dec 2026 (w160): every Hakodate heading says "Hakodate in winter", so the Mt Hakodate section needs its name
     if (/hakata/.test(qLow) && /dazaifu/.test(qLow) && /Hakata Bus Terminal 1F, stop 11/.test(KB[i].x) && s > 0) s += 3;   // 5 Dec 2026 (w160): where the Dazaifu bus leaves, among its timetable pieces   // 5 Dec 2026 (w152): the pass's own piece among the many Nikko getting-there pieces
     if (s > 0 && KB[i].t.startsWith('snow festival >') && !/snow festival|yuki ?matsuri|tsudome|odori|susukino|sculpture|sakaemachi|otaru snow|asahikawa winter|white illumination|sapporo/.test(qLow)) s *= 0.5;   // 5 Dec 2026 (w154): the festival's rules and entry pieces name drinking, smoking and parks
@@ -411,6 +415,7 @@ const ETQ_GUIDE = /etiquette|manners?\b|\brude\b|impolite|tipping|\btip\b|tattoo
 function guideFor(q, topic) {
   if (BUDGETQ.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-7-day-itinerary-budget');
   if (/\b(?:1[0-4]|ten|eleven|twelve|thirteen|fourteen)[ -]?days?\b|\b(?:two|2)[ -]?weeks?\b|fortnight|(?:jr|japan rail) ?pass\b.{0,40}\b(?:worth|pay off|pays off|save|cheaper)|\b(?:worth|pay off|cheaper)\b.{0,40}(?:jr|japan rail) ?pass/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-itinerary-10-14-days');   // 4 Dec 2026 (w141)
+  if (/tax[- ]?(?:free|refund|exempt)|refund (?:kiosk|method|procedure)|consumption tax (?:back|refund)/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/japan-tax-refund-guide');   // 19 Dec 2026 (w232): before Visit Japan Web and etiquette, which also mention tax-free
   if (/visit ?japan ?web|\bvjw\b|arrival card|disembarkation|\bed card|customs (?:declaration|form)|declaration form/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/visit-japan-web-guide');   // 18 Dec 2026 (w230)
   if (/\bnara\b|todai-?ji|kasuga taisha|kofuku-?ji|naramachi|isuien|wakakusa|omizutori|shika-?yose/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/nara-day-trip');   // 4 Dec 2026 (w139): "Kyoto to Nara" would score the Kyoto Station guide on a tie
   if (/dazaifu|tenmangu|futsukaichi|tabito/.test(q.toLowerCase())) return GUIDES.find(g => g[1] === '/blog/dazaifu');   // 1 Dec 2026 (w113): "Tenjin to Dazaifu by Nishitetsu" would score Hakata higher
