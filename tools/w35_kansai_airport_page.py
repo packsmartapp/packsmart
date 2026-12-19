@@ -907,7 +907,7 @@ LEAVING = """<h2 id="leaving">Leaving Kansai Airport</h2>
 <li><strong>Taking the JR Kansai Airport Rapid to the airport?</strong> The train splits at Hineno on the way to the airport. JR West says to ride one of the first four cars.</li>
 <li><strong>Return rented gear first.</strong> If you rented a pocket Wi-Fi, check how to return it. Some companies take it back at the airport counter, others at a postbox.</li>
 <li><strong>Allow time.</strong> Check-in, security and passport control all take time, so arrive early. Your airline sets its own advice for international flights, so check your ticket.</li>
-<li><strong>Shopped tax-free?</strong> From 1 November 2026 you pay the tax at the shop and claim it back at the airport. Within 90 days of buying, scan your passport at a tax-free procedure terminal <em>before</em> you board, with your receipts and the items with you, because they may be inspected and cannot be checked in first. Ask at an information counter where the terminals are at Kansai Airport.</li>
+<li><strong>Shopped tax-free?</strong> From 1 November 2026 you pay the tax at the shop and claim it back at the airport. Within 90 days of buying, scan your passport at a tax-free procedure terminal <em>before</em> you check in your bags, with your receipts and the items with you, because they may be inspected and cannot be checked in first (Japan Customs). Ask at an information counter where the terminals are at Kansai Airport.</li>
 <li><strong>Cash left over?</strong> Currency exchange counters in Terminal 1 are on 1F, 3F (after immigration) and 4F.</li>
 </ul>"""
 AFFILIATE_P = ('<p style="font-size:0.82rem;color:#999;margin-bottom:0.5rem;padding-bottom:0.8rem;border-bottom:1px solid #eee;">'
@@ -1656,7 +1656,7 @@ POCKET_HTML = """<!DOCTYPE html>
     if(term==='T1') return 'Terminal 1: international departures are on the 4th floor, before security. Check your ticket for the terminal.';
     return 'Terminal 2 is used by Peach, Jeju Air and Spring Airlines. Check in at your airline counter there.';
   }
-  var DEP=[['Tax-free procedure, if you shopped','Scan your passport at a tax-free procedure terminal before you board, with your receipts and the items with you. Ask at an information counter where the terminals are.'],
+  var DEP=[['Tax-free procedure, if you shopped','Scan your passport at a tax-free procedure terminal before you check in your bags, with your receipts and the items with you. Ask at an information counter where the terminals are.'],
     ['Check in',ckText],
     ['Before security','Change money, sort roaming or insurance, hand back or post rented Wi-Fi. Check any train card balance.'],
     ['Security',"Have your passport, boarding pass and carry-on ready. Check your airline's rules on liquids."],
@@ -1691,7 +1691,7 @@ POCKET_HTML = """<!DOCTYPE html>
   function taxHTML(){
     return '<p class="n2">From <b>1 November 2026</b> you pay the full price, tax included, at the shop. You claim the tax back at the airport.</p>'
       +'<ul class="pl"><li>Applies when you spend <b>&yen;5,000 or more</b> (before tax) at one shop in one day.</li>'
-      +'<li>Within <b>90 days</b> of buying, scan your passport at a <b>tax-free procedure terminal</b> before you board, with your receipts and the items with you. Do not check the items in first.</li>'
+      +'<li>Within <b>90 days</b> of buying, scan your passport at a <b>tax-free procedure terminal</b> before you check in your bags, with your receipts and the items with you. Do not check the items in first.</li>'
       +'<li>Ask at an information counter where the terminals are at Kansai Airport.</li>'
       +'<li><b>Green</b> result: you are done. <b>Red</b> result: take the items to the customs inspection area.</li></ul>'
       +'<div class="tipbox">Finish this before you board. If you miss your flight, neither customs nor the airline pays you back. Queues are likely while the system is new, so allow extra time.</div>'

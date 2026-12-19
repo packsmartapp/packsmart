@@ -7540,17 +7540,16 @@ export default [
 },
 {
 "t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant > 6. Money, phones, power, tax-free, emergencies, tipping",
-"x": "- Change: \"For purchases made on or after November 1, 2026, the revised system adopts a 'refund method,' under which the consumption tax equivalent is refunded after Customs confirms at departure that the goods are being taken out of Japan.\" Since 1 April 2025, items the buyer posts overseas are not tax-free. Same source. (Refund-method details: https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html, blocked here.)\n- Bring your passport; \"You must have an entry stamp to be eligible for tax exemption. When using the automatic gates, make sure to get an entry stamp from a nearby immigration officer.\" Source: https://www.japan.travel/en/faq/, checked 24 Nov 2026. Note: the FAQ's \"procedures must be done at the time of purchase\" text predates the 1 Nov 2026 refund method; prefer the Tax Exemption page.\n\n**Emergencies**",
+"x": "- Change: \"For purchases made on or after November 1, 2026, the revised system adopts a 'refund method,' under which the consumption tax equivalent is refunded after Customs confirms at departure that the goods are being taken out of Japan.\" Since 1 April 2025, items the buyer posts overseas are not tax-free. Same source. (Refund-method details: https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html, blocked here.)\n- Bring your passport. At departure, the refund-method customs check is done before you check in your bags: see japan-tax-refund-sources.md (read 19 Dec 2026).\n\n**Emergencies**\n- Police 110; Fire/Ambulance 119. Source: https://www.japan.travel/en/plan/hotline/, checked 24 Nov 2026.",
 "u": [
 "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html",
-"https://www.japan.travel/en/faq/"
+"https://www.japan.travel/en/plan/hotline/"
 ]
 },
 {
 "t": "japan basics > Japan basics: official-source facts for the \"Ask about Japan\" assistant > 6. Money, phones, power, tax-free, emergencies, tipping",
-"x": "- Police 110; Fire/Ambulance 119. Source: https://www.japan.travel/en/plan/hotline/, checked 24 Nov 2026.\n- JNTO Japan Visitor Hotline: 050-3816-2787 (from overseas +81-50-3816-2787), \"24 hours a day, 365 days a year\", English, Chinese, Korean; for \"emergencies (accident, illness etc.) or natural disasters, general tourist information\". Same source.\n- Tokyo Metropolitan Police English helpline 03-3501-0110, 24 hours. For petty crime, go to a koban (police box); a police report is needed for passport reissue or insurance. Source: https://www.japan.travel/en/plan/emergencies/, checked 24 Nov 2026.\n- Disaster info: JNTO points to Japan Safe Travel Information, the Safety Tips app and NHK WORLD-JAPAN. Same source.\n- \"Japan is considered one of the safest countries in the world.\" Tap water \"is safe to drink\". Source: https://www.japan.travel/en/faq/, checked 24 Nov 2026.\n\n**Tipping**",
+"x": "- JNTO Japan Visitor Hotline: 050-3816-2787 (from overseas +81-50-3816-2787), \"24 hours a day, 365 days a year\", English, Chinese, Korean; for \"emergencies (accident, illness etc.) or natural disasters, general tourist information\". Same source.\n- Tokyo Metropolitan Police English helpline 03-3501-0110, 24 hours. For petty crime, go to a koban (police box); a police report is needed for passport reissue or insurance. Source: https://www.japan.travel/en/plan/emergencies/, checked 24 Nov 2026.\n- Disaster info: JNTO points to Japan Safe Travel Information, the Safety Tips app and NHK WORLD-JAPAN. Same source.\n- \"Japan is considered one of the safest countries in the world.\" Tap water \"is safe to drink\". Source: https://www.japan.travel/en/faq/, checked 24 Nov 2026.\n\n**Tipping**",
 "u": [
-"https://www.japan.travel/en/plan/hotline/",
 "https://www.japan.travel/en/plan/emergencies/",
 "https://www.japan.travel/en/faq/"
 ]

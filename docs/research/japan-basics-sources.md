@@ -154,7 +154,7 @@ Shinkansen lines (JNTO): Tokaido: Tokyo, Shin-Yokohama, Nagoya, Kyoto, Shin-Osak
 **Tax-free shopping**
 - "tax exemption is available only under certain conditions". Official page: https://www.mlit.go.jp/kankocho/tax-free/page01_000113.html. Source: https://www.japan.travel/en/plan/japans-tax-exemption/, checked 24 Nov 2026.
 - Change: "For purchases made on or after November 1, 2026, the revised system adopts a 'refund method,' under which the consumption tax equivalent is refunded after Customs confirms at departure that the goods are being taken out of Japan." Since 1 April 2025, items the buyer posts overseas are not tax-free. Same source. (Refund-method details: https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html, blocked here.)
-- Bring your passport; "You must have an entry stamp to be eligible for tax exemption. When using the automatic gates, make sure to get an entry stamp from a nearby immigration officer." Source: https://www.japan.travel/en/faq/, checked 24 Nov 2026. Note: the FAQ's "procedures must be done at the time of purchase" text predates the 1 Nov 2026 refund method; prefer the Tax Exemption page.
+- Bring your passport. At departure, the refund-method customs check is done before you check in your bags: see japan-tax-refund-sources.md (read 19 Dec 2026).
 
 **Emergencies**
 - Police 110; Fire/Ambulance 119. Source: https://www.japan.travel/en/plan/hotline/, checked 24 Nov 2026.
@@ -211,6 +211,7 @@ A short packing list built only from facts elsewhere in our notes (8 Dec 2026). 
 ---
 
 ## Gaps (no reachable official source)
+- Entry stamp for tax-free (19 Dec 2026): JNTO's FAQ says "You must have an entry stamp to be eligible for tax exemption" (checked 24 Nov 2026), but that FAQ predates the 1 Nov 2026 refund method and no refund-method page confirms it. Do not repeat it.
 
 - City-to-city distances in km (Tokyo–Osaka, Tokyo–Hakata etc.): not on JR Central's English site; JR East is still refused.
 - JR Central times for Tokyo–Kyoto and for Kodama trains (timetable PDFs are images); Tokyo–Shin-Osaka is filled.
