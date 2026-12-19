@@ -56,6 +56,13 @@ main{max-width:520px;margin:-40px auto 0;padding:0 16px 28px;position:relative;z
 .social{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
 .social a{width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid #ece4da;display:grid;place-items:center}
 .social svg{width:18px;height:18px;fill:var(--dark)}
+.forms{background:#fff;border:1.5px solid #ece4da;border-radius:18px;padding:14px 14px 6px;margin:0 0 12px;box-shadow:0 4px 14px rgba(15,15,35,.07)}
+.forms h2{font-size:1.08rem;margin:0 0 2px;line-height:1.2}
+.forms p{margin:0 0 10px;color:var(--muted);font-size:.9rem;line-height:1.35}
+.forms a{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid #f1ebe3;text-decoration:none;color:var(--text);font-weight:700;font-size:.98rem;min-height:48px}
+.forms a span{flex:1;min-width:0}
+.forms a small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.forms a i{font-style:normal;color:var(--accent);font-size:1.3rem}
 footer{text-align:center;font-size:.8rem;color:var(--muted);padding:6px 16px 96px}
 footer a{color:var(--muted)}
 </style>
@@ -103,6 +110,14 @@ document.addEventListener('click',function(e){try{var a=e.target.closest&&e.targ
     <span class="txt"><b>Ask Packy anything</b><span>Trains, money, weather, packing. Answers from official sources</span></span>
     <span class="arrow" aria-hidden="true">›</span>
   </a>
+  <section class="forms" id="forms" aria-labelledby="forms-h">
+    <h2 id="forms-h">Arrival forms, step by step</h2>
+    <p>The official steps, and the fake sites to avoid</p>
+    <a data-go="vjw" href="/blog/visit-japan-web-guide"><span>🇯🇵 Visit Japan Web<small>Japan's arrival card and customs QR code</small></span><i aria-hidden="true">›</i></a>
+    <a data-go="taxrefund" href="/blog/japan-tax-refund-guide"><span>🇯🇵 Japan tax refund<small>The airport kiosk, since 1 November 2026</small></span><i aria-hidden="true">›</i></a>
+    <a data-go="tdac" href="/thailand-arrival-card"><span>🇹🇭 Thailand arrival card (TDAC)<small>Free, within 3 days before you land</small></span><i aria-hidden="true">›</i></a>
+    <a data-go="keta" href="/south-korea-k-eta-arrival-card"><span>🇰🇷 South Korea K-ETA<small>Which form you need, and how</small></span><i aria-hidden="true">›</i></a>
+  </section>
   <a class="hub" data-go="hub" href="/japan">Everything for your Japan trip →</a>
   <div class="social" aria-label="Follow PackSmart">
     <a href="https://www.youtube.com/@packsmartapp" aria-label="YouTube" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
