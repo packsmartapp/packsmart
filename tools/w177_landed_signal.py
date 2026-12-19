@@ -38,12 +38,14 @@ START, END = "<!-- ps-landed:start -->", "<!-- ps-landed:end -->"
 JS = ("(function(){try{var m=/[?&]src=([^&#]*)/.exec(location.search);if(!m)return;"
       "var s=decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);if(!s)return;"
       "var t0=Date.now(),d=0,u='/api/landed?p=%s&s='+s+'&e=';"
+      "var v0=(document.prerendering||document.visibilityState!=='visible')?0:1,sn=v0;"
       "function b(x){try{if(navigator.sendBeacon&&navigator.sendBeacon(x))return;}catch(_){}try{new Image().src=x;}catch(_){}}"
-      "b(u+'in');"
+      "b(u+'in&v='+v0);"
       "function o(){if(d)return;d=1;var ms;try{ms=Math.round(performance.now());}catch(_){ms=Date.now()-t0;}"
-      "b(u+'out&ms='+ms+'&ga='+(window.google_tag_manager?1:0));}"
+      "b(u+'out&ms='+ms+'&ga='+(window.google_tag_manager?1:0)+'&v='+v0+'&sn='+sn);}"
       "addEventListener('pagehide',o);"
-      "document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')o();});"
+      "document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!document.prerendering){sn=1;return;}if(document.visibilityState==='hidden'&&sn)o();});"
+      "addEventListener('pageshow',function(){if(document.visibilityState==='visible')sn=1;});"
       "}catch(_){}})();")
 
 changed = 0
@@ -68,7 +70,7 @@ PRIV = os.path.join(PUB, "privacy-policy.html")
 pv = open(PRIV, encoding="utf-8").read()
 para = ('<p id="landed-privacy">When you open our trip cost calculator or one of our main Japan pages (or our link page, /go) from a link that '
         'carries a source code (such as an ad or a link someone shared), the page tells our server that code, the page&rsquo;s '
-        'name, how long the page was open and whether our analytics had loaded. Nothing is stored in your browser and nothing '
+        'name, how long the page was open, whether it was on screen and whether our analytics had loaded. Nothing is stored in your browser and nothing '
         'identifies you; we use it only to check that visitors from our ads and shared links reach the page.</p>')
 pv0 = pv
 if 'id="landed-privacy"' in pv:
