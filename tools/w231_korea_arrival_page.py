@@ -323,7 +323,7 @@ for path in (HUBPART, os.path.join(PUB, "south-korea.html")):
         print("w231: link added to " + os.path.relpath(path, ROOT))
 g = open(GUIDE, encoding="utf-8").read()
 if "ps-krarrival-link" not in g:
-    a = '</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>\n\n<div class="tip-box">\n    <strong>&#x1F4A1; Jeju Island:</strong>'
+    a = '</table></div><p class="ps-tscroll-hint" aria-hidden="true">Swipe the table to see more &rarr;</p>\n\n<div class="warning-box">\n    <strong>&#x26A0;&#xFE0F; Important:</strong>'
     if g.count(a) != 1:
         kp.die(W, "the South Korea guide: the end of the entry table was not found once")
     line = ('<p data-ps="ps-krarrival-link" style="background:#f0faf7;border-left:3px solid #00C9A7;padding:12px 16px;border-radius:0 8px 8px 0;'
