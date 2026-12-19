@@ -355,8 +355,8 @@
     {
       "due": "2027-01-07",
       "what": "South Korea: the e-Arrival Card site's maintenance (14 Dec 2026 to 6 Jan 2027) ends; the hub says 'paper until 6 January'",
-      "where": "/south-korea (tools/korea_hub_body.html, w218), docs/research/korea/entry-sources.md",
-      "how": "Read e-arrivalcard.go.kr and KTO's entry page; once the site is back, change the 'Arrival card' card from a warning to the normal wording; re-run w218, w217 and node tools/korea_eval.mjs."
+      "where": "/south-korea (tools/korea_hub_body.html, w218), /south-korea-k-eta-arrival-card (w231: the chip, card and FAQ), docs/research/korea/entry-sources.md and arrival-forms-sources.md",
+      "how": "Read e-arrivalcard.go.kr and KTO's entry page; once the site is back, change the 'Arrival card' card from a warning to the normal wording; re-run w218, w231 (and its chain), w217 and node tools/korea_eval.mjs."
     },
     {
       "due": "2027-02-15",

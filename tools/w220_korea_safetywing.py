@@ -20,7 +20,8 @@ SRC = os.path.join(ROOT, "public", "blog", "south-korea-travel-packing-guide.htm
 JP = os.path.join(ROOT, "public", "blog", "japan-travel-packing-guide.html")
 MARK = "<!-- SAFETYWING INSURANCE WIDGET -->"
 OLD_CAMP = "ari---blog---destinations---dec-2026"
-PAGES = {"south-korea": "hub", "south-korea-budget": "budget"}  # (B347) and the trip cost calculator
+PAGES = {"south-korea": "hub", "south-korea-budget": "budget",  # (B347) and the trip cost calculator
+         "south-korea-k-eta-arrival-card": "arrival"}  # (B391) and the K-ETA and arrival card page
 START, END = "<!-- ps-kr-sw -->", "<!-- /ps-kr-sw -->"
 FOOT = '<footer class="footer">'
 

@@ -32,6 +32,7 @@ PAGES = {  # page: (country, topic, extra attributes)
     # 17 Dec 2026 (B341, w218): the South Korea hub and guide, Packy scoped to Korea (api/_ask_korea.js)
     "south-korea.html": ("korea", "korea", ""),
     "south-korea-budget.html": ("korea", "korea", ""),  # (B347) the trip cost calculator
+    "south-korea-k-eta-arrival-card.html": ("korea", "korea", ""),  # (B391, w231) the K-ETA and arrival card page
     "blog/south-korea-travel-packing-guide.html": ("korea", "korea", ' data-starters="guide"'),
     "go.html": ("japan", "japan", ' data-hide-when=".btn.ask"'),   # 11 Dec 2026: the /go link menu for social profiles; its "Ask Packy" card opens the pop-up
     "blog/japan-travel-packing-guide.html": ("japan", "japan", ' data-starters="guide"'),

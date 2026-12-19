@@ -1,18 +1,17 @@
 # Re-check calendar
 
-Built by `tools/recheck_calendar.py` on 18 December 2026. Do not edit by hand: re-run the script.
+Built by `tools/recheck_calendar.py` on 19 December 2026. Do not edit by hand: re-run the script.
 
 What expires and when. Research notes and pages come due 91 days after their last read or oldest
 "checked" date (D64); fixed dates (promos, closures, 2027 announcements) come from `tools/recheck_dates.json`.
 A date moves only after a real re-check of that note or page. A weekly reminder lists what is due in the next 14 days.
 
-## Overdue (0)
-
-Nothing.
-
-## Next 30 days (29)
+## Overdue (1)
 
 - **18 Dec 2026**, Read the ad landing beacon (B179): arrivals vs GA4 visits from the ads, and how fast they leave (Vercel runtime logs (query "ps-landed"), the "PackSmart leads" sheet (gads_landings, ads tabs)). Count ps-landed in/out lines per src and page (bot=0 only), compare with GA4 visits and Google Ads clicks for the same days; report what share leave before GA4 loads (ga=0) and decide: speed, keywords or landing page.
+
+## Next 30 days (28)
+
 - **23 Dec 2026**, Sapporo Snow Festival 2027 details are posted from mid-December (/blog/sapporo-snow-festival (w154), docs/research/snow-festival-sources.md). Read the festival's own site; replace the 'in 2026' lines with 2027 facts; re-run w154 and w74 (B110).
 - **28 Dec 2026**, Ghibli Park: the March 2027 ticket sale date (not posted on 11 Dec 2026; by the rule, the 10th two months ahead). The Nagoya guide and Pocket Guide say 'the park had not posted the March 2027 sale date' (/blog/nagoya-station-guide, /nagoya-pocket). Re-read ghibli-park.jp/en/ticket/; once posted, put the date in tools/w123_nagoya_station_page.py (FAQ, tickets list, Pocket Guide heroline and ticket sheet) and docs/research/nagoya-sources.md, then patch the two pages and run w74 + packy_eval
 - **31 Dec 2026**, Luggage storage label '30% off until 31 Dec' ends (pages with the luggage storage block (dated labels in the page code)). Check the partner's current rate; add the next dated label, or let the label end (it switches by date on its own).
@@ -33,7 +32,7 @@ Nothing.
 - **5 Jan 2027**, Ueno: Sotetsu Hotels' site and member system notice (both Sotetsu hotels in Ueno, as in Tokyo Station) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ueno-stays-sources.md). Re-read Sotetsu's notice; if a breach is reported, drop both with the owner's OK.
 - **6 Jan 2027**, Hub: New Year section off (the cherry blossom section moves up) (/japan (w73: NEWYEAR_UNTIL 2027-01-05)). Re-run w73 and the chain after it; check the hub at 390px; push after the owner's OK (B117).
 - **6 Jan 2027**, New Year in Japan 2026/27 section and its tours row expire after 5 Jan (/japan (w73), w124). Re-run w73 and w124 so the scripts remove them, then the chain after w73.
-- **7 Jan 2027**, South Korea: the e-Arrival Card site's maintenance (14 Dec 2026 to 6 Jan 2027) ends; the hub says 'paper until 6 January' (/south-korea (tools/korea_hub_body.html, w218), docs/research/korea/entry-sources.md). Read e-arrivalcard.go.kr and KTO's entry page; once the site is back, change the 'Arrival card' card from a warning to the normal wording; re-run w218, w217 and node tools/korea_eval.mjs.
+- **7 Jan 2027**, South Korea: the e-Arrival Card site's maintenance (14 Dec 2026 to 6 Jan 2027) ends; the hub says 'paper until 6 January' (/south-korea (tools/korea_hub_body.html, w218), /south-korea-k-eta-arrival-card (w231: the chip, card and FAQ), docs/research/korea/entry-sources.md and arrival-forms-sources.md). Read e-arrivalcard.go.kr and KTO's entry page; once the site is back, change the 'Arrival card' card from a warning to the normal wording; re-run w218, w231 (and its chain), w217 and node tools/korea_eval.mjs.
 - **7 Jan 2027**, Ueno: Mitsui Garden Hotel Ueno's one-day closure on 6 Jan 2027 and Sotetsu Fresa Inn Ueno-Okachimachi's breakfast break (31 Dec 2026 to 4 Jan 2027) are over (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/ueno-stays-sources.md). Remove the closure badge and fact from Mitsui Garden and the breakfast line from Fresa Inn; re-run w222.
 - **9 Jan 2027**, Asakusa: OMO3's building closure (5-7 Jan 2027) and The Gate Hotel's closed night (7 Jan 2027) are over: remove both lines (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md). Edit the two hotels' facts in tools/tokyo_stays.json, re-run w222.
 - **10 Jan 2027**, Shibuya Granbell Hotel's power cut (6 Jan 2027) and Cerulean Tower's pool closure (4 to 9 Jan 2027) are over: remove both lines from the cards (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/shibuya-stays-sources.md). Edit the two hotels' facts in tools/tokyo_stays.json (a new fact from their own sites if one fits), re-run w222.
@@ -42,7 +41,7 @@ Nothing.
 - **15 Jan 2027**, Kawazu Sakura Matsuri 2027 light-up times (the festival site still has one 'to be announced' line) (docs/research/cherry-blossom-sources.md (day trips from Tokyo), Packy). Re-read kawazuzakura.jp; confirm 6 Feb-7 Mar 2027 and the 18:00-21:00 light-up; re-run w74.
 - **17 Jan 2027**, Roppongi: dated January notices are over (Mitsui Garden closed 6 Jan, Fresa Inn power cut 7 Jan, ANA InterContinental power cut 12 Jan, Candeo men's sauna 11 to 16 Jan) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/roppongi-stays-sources.md). Remove those facts and the Mitsui Garden badge; re-run w222.
 
-## Later (313)
+## Later (318)
 
 - **22 Jan 2027**, Dormy Inn EXPRESS Asakusa's power cut (21 Jan 2027) is over: remove that line (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/asakusa-stays-sources.md). Edit its facts, re-run w222.
 - **25 Jan 2027**, Shimbashi and Shiodome stays: the January 2027 power cuts and closures are over (InterContinental Tokyo Bay 11-12 Jan, Conrad Tokyo 17-22 Jan, Villa Fontaine Grand 23-24 Jan, Daiwa Roynet 24 Jan) (tools/tokyo_stays.json, docs/research/tokyo-stays/shiodome-stays-sources.md). Remove those facts from the four hotels; re-run w222 and the chain.
@@ -308,7 +307,6 @@ Nothing.
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/bangkok-airports-sources.md (docs/research/thailand/bangkok-airports-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/chiangmai-sources.md (docs/research/thailand/chiangmai-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/donmueang-sources.md (docs/research/thailand/donmueang-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
-- **17 Mar 2027**, Re-read the official sources in docs/research/thailand/entry-sources.md (docs/research/thailand/entry-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/getting-around-sources.md (docs/research/thailand/getting-around-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/money-safety-sources.md (docs/research/thailand/money-safety-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **17 Mar 2027**, Re-read the official sources in docs/research/thailand/phuket-sources.md (docs/research/thailand/phuket-sources.md). Last read 16 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
@@ -319,7 +317,7 @@ Nothing.
 - **17 Mar 2027**, Dated facts on /dmk-pocket (/dmk-pocket). Oldest 'checked' date 16 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /hkt-pocket (/hkt-pocket). Oldest 'checked' date 16 Dec 2026 (3 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand (/thailand). Oldest 'checked' date 16 Dec 2026 (14 dated facts). Fix in the generator that owns the page.
-- **17 Mar 2027**, Dated facts on /thailand-budget (/thailand-budget). Oldest 'checked' date 16 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
+- **17 Mar 2027**, Dated facts on /thailand-budget (/thailand-budget). Oldest 'checked' date 16 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **17 Mar 2027**, Dated facts on /thailand-visa (/thailand-visa). Oldest 'checked' date 16 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **18 Mar 2027**, Re-read the official sources in docs/research/amanohashidate-sources.md (docs/research/amanohashidate-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **18 Mar 2027**, Re-read the official sources in docs/research/korea/entry-sources.md (docs/research/korea/entry-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
@@ -334,18 +332,24 @@ Nothing.
 - **18 Mar 2027**, Re-read the official sources in docs/research/tokyo-stays/tokyostation-stays-sources.md (docs/research/tokyo-stays/tokyostation-stays-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **18 Mar 2027**, Re-read the official sources in docs/research/tokyo-stays/ueno-stays-sources.md (docs/research/tokyo-stays/ueno-stays-sources.md). Last read 17 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **18 Mar 2027**, Dated facts on /south-korea (/south-korea). Oldest 'checked' date 17 Dec 2026 (11 dated facts). Fix in the generator that owns the page.
-- **18 Mar 2027**, Dated facts on /south-korea-budget (/south-korea-budget). Oldest 'checked' date 17 Dec 2026 (5 dated facts). Fix in the generator that owns the page.
-- **18 Mar 2027**, Dated facts on /where-to-stay-in-hakuba (/where-to-stay-in-hakuba). Oldest 'checked' date 17 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
-- **18 Mar 2027**, Dated facts on /where-to-stay-in-tokyo (/where-to-stay-in-tokyo). Oldest 'checked' date 17 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **18 Mar 2027**, Dated facts on /south-korea-budget (/south-korea-budget). Oldest 'checked' date 17 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **18 Mar 2027**, Dated facts on /where-to-stay-in-hakuba (/where-to-stay-in-hakuba). Oldest 'checked' date 17 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **18 Mar 2027**, Dated facts on /where-to-stay-in-tokyo (/where-to-stay-in-tokyo). Oldest 'checked' date 17 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
 - **19 Mar 2027**, Re-read the official sources in docs/research/cherry-blossom-sources.md (docs/research/cherry-blossom-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **19 Mar 2027**, Re-read the official sources in docs/research/hakuba-eats/hakuba-eats-sources.md (docs/research/hakuba-eats/hakuba-eats-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **19 Mar 2027**, Re-read the official sources in docs/research/hakuba-stays/hakuba-stays-sources.md (docs/research/hakuba-stays/hakuba-stays-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **19 Mar 2027**, Re-read the official sources in docs/research/thailand/entry-sources.md (docs/research/thailand/entry-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w204 (Thailand's Packy notes).
 - **19 Mar 2027**, Re-read the official sources in docs/research/tokyo-eats/shinjuku-eats-sources.md (docs/research/tokyo-eats/shinjuku-eats-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **19 Mar 2027**, Re-read the official sources in docs/research/tokyo-stays/shibuya-stays-sources.md (docs/research/tokyo-stays/shibuya-stays-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **19 Mar 2027**, Re-read the official sources in docs/research/tokyo-stays/shinjuku-stays-sources.md (docs/research/tokyo-stays/shinjuku-stays-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
 - **19 Mar 2027**, Re-read the official sources in docs/research/tokyo-stays/shiodome-stays-sources.md (docs/research/tokyo-stays/shiodome-stays-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
-- **19 Mar 2027**, Dated facts on /where-to-eat-in-hakuba (/where-to-eat-in-hakuba). Oldest 'checked' date 18 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
-- **19 Mar 2027**, Dated facts on /where-to-eat-in-tokyo (/where-to-eat-in-tokyo). Oldest 'checked' date 18 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **19 Mar 2027**, Re-read the official sources in docs/research/visit-japan-web-sources.md (docs/research/visit-japan-web-sources.md). Last read 18 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **19 Mar 2027**, Dated facts on /blog/visit-japan-web-guide (/blog/visit-japan-web-guide). Oldest 'checked' date 18 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **19 Mar 2027**, Dated facts on /thailand-arrival-card (/thailand-arrival-card). Oldest 'checked' date 18 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
+- **19 Mar 2027**, Dated facts on /where-to-eat-in-hakuba (/where-to-eat-in-hakuba). Oldest 'checked' date 18 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **19 Mar 2027**, Dated facts on /where-to-eat-in-tokyo (/where-to-eat-in-tokyo). Oldest 'checked' date 18 Dec 2026 (2 dated facts). Fix in the generator that owns the page.
+- **20 Mar 2027**, Re-read the official sources in docs/research/korea/arrival-forms-sources.md (docs/research/korea/arrival-forms-sources.md). Last read 19 Dec 2026. Update facts and dates, then re-run the page's generator and w74.
+- **20 Mar 2027**, Dated facts on /south-korea-k-eta-arrival-card (/south-korea-k-eta-arrival-card). Oldest 'checked' date 19 Dec 2026 (1 dated facts). Fix in the generator that owns the page.
 - **25 Mar 2027**, Kyoto travel guide: the Amanohashidate sightseeing boat's weekend special course is off until 31 March 2027 (a ps-until line); Tango Kairiku Kotsu says April 2027 is 'being arranged' (/blog/kyoto-travel-guide (tools/w41_kyoto_city_page.py)). Read tankai.jp's notices for the April 2027 boat timetable and any new spring notices; add them with until() in w41; update docs/research/amanohashidate-sources.md.
 - **30 Mar 2027**, Tokyu Stay Ginza's lobby and restaurant renovation (to spring 2027, breakfast back 29 Mar 2027) and Hotel Metropolitan's room renovation (to 31 Mar 2027) (/where-to-stay-in-tokyo (tools/tokyo_stays.json), docs/research/tokyo-stays/tokyostation-stays-sources.md). Re-read both hotels' notices; remove or update the lines, re-run w222.
 - **1 Apr 2027**, N Seoul Tower closed for remodelling January to March 2027 (/blog/south-korea-travel-packing-guide (Top Experiences)). Check VISITKOREA's N Seoul Tower page that it has reopened, then remove the closure line.

@@ -1,6 +1,6 @@
 # PackSmart: file inventory
 
-Generated 18 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
+Generated 19 Dec 2026 by `tools/make_inventory.py` (re-run it after adding scripts, pages or docs).
 Every file below is already saved in git (`packsmartapp/packsmart`, branch `main`); `git clone` is the full backup.
 This page says what exists and where. It does not repeat file contents, because git always has the latest version.
 
@@ -311,6 +311,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w228_list_partner_lines.py` | w228: partner offers we can measure on the evergreen packing lists (B388, 18 Dec 2026, from the GA4 review). |
 | `w229_thailand_tdac_page.py` | w229: the page /thailand-arrival-card, "Thailand Digital Arrival Card (TDAC): how to fill it in" (18 Dec 2026, B389). |
 | `w230_visit_japan_web_page.py` | w230: new page /blog/visit-japan-web-guide, "Visit Japan Web: How to Use It, Step by Step" (18 Dec 2026, B390, |
+| `w231_korea_arrival_page.py` | w231: the page /south-korea-k-eta-arrival-card, "South Korea K-ETA and arrival card: which you need, and how" (19 Dec 2026, B391). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
@@ -381,7 +382,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 
 ## public/ pages
 
-**Top-level pages (34):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea-budget.html`, `south-korea.html`, `terms.html`, `thailand-arrival-card.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`, `where-to-eat-in-hakuba.html`, `where-to-eat-in-tokyo.html`, `where-to-stay-in-hakuba.html`, `where-to-stay-in-tokyo.html`
+**Top-level pages (35):** `404.html`, `about.html`, `activities.html`, `affiliate-disclosure.html`, `blog.html`, `book.html`, `contact.html`, `flights.html`, `go.html`, `gyg-preview.html`, `hotels.html`, `how-we-check.html`, `index.html`, `japan-budget.html`, `japan-phrasebook.html`, `japan-quiz.html`, `japan.html`, `pocket-guides.html`, `privacy-policy.html`, `share.html`, `south-korea-budget.html`, `south-korea-k-eta-arrival-card.html`, `south-korea.html`, `terms.html`, `thailand-arrival-card.html`, `thailand-budget.html`, `thailand-visa.html`, `thailand.html`, `tours.html`, `travel-essentials.html`, `travel-quiz.html`, `where-to-eat-in-hakuba.html`, `where-to-eat-in-tokyo.html`, `where-to-stay-in-hakuba.html`, `where-to-stay-in-tokyo.html`
 
 **Pocket Guides (21):** `bkk-pocket.html`, `cnx-pocket.html`, `dmk-pocket.html`, `hakata-pocket.html`, `haneda-pocket.html`, `hiroshima-pocket.html`, `hkt-pocket.html`, `kanazawa-pocket.html`, `kix-pocket.html`, `kyoto-pocket.html`, `miyajima-pocket.html`, `nagoya-pocket.html`, `narita-pocket.html`, `new-chitose-pocket.html`, `osaka-pocket.html`, `sapporo-pocket.html`, `shibuya-pocket.html`, `shinjuku-pocket.html`, `takayama-pocket.html`, `tokyo-pocket.html`, `ueno-pocket.html`
 Each also has `<key>-sw.js` (service worker) and `<key>-pocket.webmanifest`.

@@ -12,6 +12,7 @@ export const KB = KOREA_KB;
 
 // our own South Korea pages; the first whose words appear in the question is the guide shown under the answer
 export const GUIDES = [
+  ['K-ETA and arrival card, step by step', '/south-korea-k-eta-arrival-card', 'k-eta keta eta arrival e-arrival disembarkation immigration fingerprint fingerprints q-code customs declaration'],   // 19 Dec 2026 (w231)
   ['South Korea travel guide', '/blog/south-korea-travel-packing-guide', 'pack packing weather season seasons winter summer clothes money cash plug etiquette'],
 ];
 const HUB = ['South Korea travel hub', '/south-korea'];
