@@ -40,8 +40,8 @@ def die(msg):
 
 
 FOOT_RE = re.compile(
-    r'<div class="footer-col">\s*<h4>Product</h4>.*?</div>\s*'
-    r'<div class="footer-col">\s*<h4>Company</h4>.*?</div>', re.S)
+    r'<div class="footer-col">\s*<h[2-4][^>]*>Product</h[2-4]>.*?</div>\s*'
+    r'<div class="footer-col">\s*<h[2-4][^>]*>Company</h[2-4]>.*?</div>', re.S)
 FOOT_NEW = (
     '<div class="footer-col"><h4>Plan and book</h4><a href="/#plan">Plan my trip</a>'
     '<a href="/flights">Flights</a><a href="/hotels">Hotels</a>'
@@ -58,7 +58,7 @@ MAIN_CLOSE = '</main><!--/ps-main-->'
 
 
 def footer(s, f):
-    if '<h4>Product</h4>' not in s:
+    if not re.search(r'<h[2-4][^>]*>Product</h[2-4]>', s):
         return s
     s2, n = FOOT_RE.subn(FOOT_NEW, s)
     if n != 1:

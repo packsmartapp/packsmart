@@ -30,7 +30,7 @@ ABOUT_LINE = ('<p class="ps-hwc-about">For Japan, our guides, Pocket Guides and 
               '<a href="/how-we-check?src=about" style="color:#00C9A7;text-decoration:underline;">How we check facts</a></p>')
 ABOUT_ANCHOR = 'so you can go from planning to booking in one seamless flow.</p>\n</section>'
 
-LEGAL = re.compile(r'(<h4>Legal</h4>)(.*?)(</div>)', re.S)
+LEGAL = re.compile(r'(<h[2-4](?: data-hl="\d+")?>Legal</h[2-4]>)(.*?)(</div>)', re.S)  # w240 may have moved the level
 
 
 def die(msg):

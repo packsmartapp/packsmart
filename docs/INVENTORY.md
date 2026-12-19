@@ -320,6 +320,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `w237_pocket_desktop_qr.py` | w237: a "Take it to your phone" QR card beside every Pocket Guide on a computer (B398, 19 Dec 2026, from the outside |
 | `w238_essentials_compact.py` | w238: Travel Essentials as compact rows (B399, 19 Dec 2026, from the outside site review: "a long, repetitive list |
 | `w239_site_consistency.py` | w239: site-wide consistency fixes from the outside site review (B400, 19 Dec 2026). |
+| `w240_heading_levels.py` | w240: no skipped heading levels (B401, 19 Dec 2026, from the outside site review). |
+| `w241_share_images.py` | w241: a share image for each page (B401, 19 Dec 2026, from the outside site review). |
 | `arigato_row.py` | The Hiroshima food and sake tours row (owner, 30 Nov 2026): a direct partner the owner joined (Arigato Travel, tracked |
 | `budget_banner.py` | budget_banner: the "What will your Japan trip cost?" banner for the trip cost calculator (/japan-budget), shaped like a |
 | `budget_banner_kr.py` | budget_banner_kr: the "What will your South Korea trip cost?" banner for /south-korea (w218), linking the trip cost |
@@ -375,6 +377,7 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `pocket_guides.json` | data file read by the scripts above |
 | `recheck_dates.json` | data file read by the scripts above |
 | `sakura_2027.json` | data file read by the scripts above |
+| `share_images.json` | data file read by the scripts above |
 | `thailand_eval.mjs` | data file read by the scripts above |
 | `thailand_hub_body.html` | data file read by the scripts above |
 | `tokyo_eats.json` | data file read by the scripts above |
@@ -386,6 +389,8 @@ Run order for a full rebuild of the Japan pages is in `CLAUDE.md` ("Generator sc
 | `visa_kr_eval.mjs` | data file read by the scripts above |
 | `visa_th_eval.mjs` | data file read by the scripts above |
 | `w175_photos.json` | data file read by the scripts above |
+| `w240_measure.cjs` | data file read by the scripts above |
+| `w241_cards.cjs` | data file read by the scripts above |
 | `w62_photo_fixes.json` | data file read by the scripts above |
 
 ## public/ pages
